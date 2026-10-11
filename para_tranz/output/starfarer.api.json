@@ -2935,9 +2935,9 @@
     {
         "key": "starfarer.api.jar:com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl.class#\"Fleet member [%s] from fleet [%s] with hull id [%s] and variant id [%s] in location [%s] has [%s] module statuses but only [%s] modules\"",
         "original": "Fleet member [%s] from fleet [%s] with hull id [%s] and variant id [%s] in location [%s] has [%s] module statuses but only [%s] modules",
-        "translation": "舰队成员 [{%s}] 来自舰队 [{%s}]，其舰体 ID 为 [{%s}]，装配方案 ID 为 [{%s}]，当前位置为 [{%s}]，拥有 [{%s}] 个模块状态，但仅有 [{%s}] 个模块",
+        "translation": "舰队成员 [{%s}] 来自舰队 [{%s}]，其船体 ID 为 [{%s}]，装配方案 ID 为 [{%s}]，当前位置为 [{%s}]，拥有 [{%s}] 个模块状态，但仅有 [{%s}] 个模块",
         "stage": 1,
-        "context": "版本：0.98-RC8 词条格式：v2\n文件：starfarer.api.jar\n类：com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl.class\n常量号：0434\n原始数据：\"Fleet member [%s] from fleet [%s] with hull id [%s] and variant id [%s] in location [%s] has [%s] module statuses but only [%s] modules\"\n译文数据：\"舰队成员 [{%s}] 来自舰队 [{%s}]，其舰体 ID 为 [{%s}]，装配方案 ID 为 [{%s}]，当前位置为 [{%s}]，拥有 [{%s}] 个模块状态，但仅有 [{%s}] 个模块\""
+        "context": "版本：0.98-RC8 词条格式：v2\n文件：starfarer.api.jar\n类：com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl.class\n常量号：0434\n原始数据：\"Fleet member [%s] from fleet [%s] with hull id [%s] and variant id [%s] in location [%s] has [%s] module statuses but only [%s] modules\"\n译文数据：\"舰队成员 [{%s}] 来自舰队 [{%s}]，其船体 ID 为 [{%s}]，装配方案 ID 为 [{%s}]，当前位置为 [{%s}]，拥有 [{%s}] 个模块状态，但仅有 [{%s}] 个模块\""
     },
     {
         "key": "starfarer.api.jar:com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl.class#\"Unknown\"",
@@ -6400,9 +6400,9 @@
     {
         "key": "starfarer.api.jar:com/fs/starfarer/api/impl/campaign/NavBuoyEntityPlugin.class#\"%s burn level for in-system fleets\"",
         "original": "%s burn level for in-system fleets",
-        "translation": "{%s} 星系内该设备控制方舰队宇宙航速",
+        "translation": "{%s} 星系内该设备控制方舰队的最大宇宙航速",
         "stage": 1,
-        "context": "版本：0.98-RC8 词条格式：v2\n文件：starfarer.api.jar\n类：com/fs/starfarer/api/impl/campaign/NavBuoyEntityPlugin.class\n常量号：0215\n原始数据：\"%s burn level for in-system fleets\"\n译文数据：\"{%s} 星系内该设备控制方舰队宇宙航速\""
+        "context": "版本：0.98-RC8 词条格式：v2\n文件：starfarer.api.jar\n类：com/fs/starfarer/api/impl/campaign/NavBuoyEntityPlugin.class\n常量号：0215\n原始数据：\"%s burn level for in-system fleets\"\n译文数据：\"{%s} 星系内该设备控制方舰队的最大宇宙航速\""
     },
     {
         "key": "starfarer.api.jar:com/fs/starfarer/api/impl/campaign/NavBuoyEntityPlugin.class#\"Makeshift nav buoy\"",
@@ -8570,9 +8570,9 @@
     {
         "key": "starfarer.api.jar:com/fs/starfarer/api/impl/campaign/abilities/SustainedBurnAbility.class#\"The burn level increase does not apply to flat burn bonuses, such as those from Nav Buoys or tugs.\"",
         "original": "The burn level increase does not apply to flat burn bonuses, such as those from Nav Buoys or tugs.",
-        "translation": "所提高的航速不包括其他因素带来增益，如导航浮标或拖船。",
+        "translation": "所提高的最大宇宙航速不包括其他因素带来增益，如导航浮标或拖船。",
         "stage": 1,
-        "context": "版本：0.98-RC8 词条格式：v2\n文件：starfarer.api.jar\n类：com/fs/starfarer/api/impl/campaign/abilities/SustainedBurnAbility.class\n常量号：0399\n原始数据：\"The burn level increase does not apply to flat burn bonuses, such as those from Nav Buoys or tugs.\"\n译文数据：\"所提高的航速不包括其他因素带来增益，如导航浮标或拖船。\""
+        "context": "版本：0.98-RC8 词条格式：v2\n文件：starfarer.api.jar\n类：com/fs/starfarer/api/impl/campaign/abilities/SustainedBurnAbility.class\n常量号：0399\n原始数据：\"The burn level increase does not apply to flat burn bonuses, such as those from Nav Buoys or tugs.\"\n译文数据：\"所提高的最大宇宙航速不包括其他因素带来增益，如导航浮标或拖船。\""
     },
     {
         "key": "starfarer.api.jar:com/fs/starfarer/api/impl/campaign/abilities/ToggleAbilityWithCost.class#\"      ... and several other ships\"",
@@ -18825,9 +18825,9 @@
     {
         "key": "starfarer.api.jar:com/fs/starfarer/api/impl/campaign/intel/bar/events/LuddicCraftBarEvent.class#\"\"Praise be to Providence for bringing you to me!\" exclaims the guild-master with a broad smile and a clap on the back. Soo~\"@3c0b2677",
         "original": "\"Praise be to Providence for bringing you to me!\" exclaims the guild-master with a broad smile and a clap on the back. Soon enough, your cargo manifest counts %s additional units of domestic goods, \"recovered from deep space salvage\".",
-        "translation": "\"感谢天意把你送到我的身边！\" 公会会长拍了拍你的后背，笑容满面地大声说道。很快，你的货仓统计列表上多了 {%s} 个 \"从深空打捞回来的\" 的日用品。",
+        "translation": "\"感谢天意把你送到我的身边！\" 公会会长拍了拍你的后背，笑容满面地大声说道。很快，你的货物统计列表上多了 {%s} 个 \"从深空打捞回来的\" 的日用品。",
         "stage": 1,
-        "context": "版本：0.98-RC8 词条格式：v2\n文件：starfarer.api.jar\n类：com/fs/starfarer/api/impl/campaign/intel/bar/events/LuddicCraftBarEvent.class\n常量号：0245\n原始数据：\"\"Praise be to Providence for bringing you to me!\" exclaims the guild-master with a broad smile and a clap on the back. Soon enough, your cargo manifest counts %s additional units of domestic goods, \"recovered from deep space salvage\".\"\n译文数据：\"\"感谢天意把你送到我的身边！\" 公会会长拍了拍你的后背，笑容满面地大声说道。很快，你的货仓统计列表上多了 {%s} 个 \"从深空打捞回来的\" 的日用品。\""
+        "context": "版本：0.98-RC8 词条格式：v2\n文件：starfarer.api.jar\n类：com/fs/starfarer/api/impl/campaign/intel/bar/events/LuddicCraftBarEvent.class\n常量号：0245\n原始数据：\"\"Praise be to Providence for bringing you to me!\" exclaims the guild-master with a broad smile and a clap on the back. Soon enough, your cargo manifest counts %s additional units of domestic goods, \"recovered from deep space salvage\".\"\n译文数据：\"\"感谢天意把你送到我的身边！\" 公会会长拍了拍你的后背，笑容满面地大声说道。很快，你的货物统计列表上多了 {%s} 个 \"从深空打捞回来的\" 的日用品。\""
     },
     {
         "key": "starfarer.api.jar:com/fs/starfarer/api/impl/campaign/intel/bar/events/LuddicCraftBarEvent.class#\"A tough looking \"",
@@ -40376,13 +40376,6 @@
         "context": "版本：0.98-RC8 词条格式：v2\n文件：starfarer.api.jar\n类：com/fs/starfarer/api/impl/campaign/procgen/NameAssigner.class\n常量号：0392\n原始数据：\" Nebula\"\n译文数据：\" 星云\""
     },
     {
-        "key": "starfarer.api.jar:com/fs/starfarer/api/impl/campaign/procgen/NameAssigner.class#\"nebula\"",
-        "original": "nebula",
-        "translation": "星云",
-        "stage": 1,
-        "context": "版本：0.98-RC8 词条格式：v2\n文件：starfarer.api.jar\n类：com/fs/starfarer/api/impl/campaign/procgen/NameAssigner.class\n常量号：0248\n原始数据：\"nebula\"\n译文数据：\"星云\""
-    },
-    {
         "key": "starfarer.api.jar:com/fs/starfarer/api/impl/campaign/procgen/NameAssigner.class#\"the \"",
         "original": "the ",
         "translation": "这处 ",
@@ -53216,9 +53209,9 @@
     {
         "key": "starfarer.api.jar:com/fs/starfarer/api/impl/campaign/velfield/SlipstreamTerrainPlugin2.class#\"In addition, traveling at burn levels above %s is even more fuel-efficient. For example, a fleet traveling at burn %s will~\"@c3163691",
         "original": "In addition, traveling at burn levels above %s is even more fuel-efficient. For example, a fleet traveling at burn %s will consume half as much fuel for the distance it covers.",
-        "translation": "此外，以高于 {%s} 的航速航行更加节约燃料。举例，一支航速为 {%s} 的舰队只需要耗费正常所需燃料的 一半 便能航行同样的距离。",
+        "translation": "此外，以高于 {%s} 的最大宇宙航速航行更加节约燃料。举例，一支航速为 {%s} 的舰队只需要耗费正常所需燃料的 一半 便能航行同样的距离。",
         "stage": 1,
-        "context": "版本：0.98-RC8 词条格式：v2\n文件：starfarer.api.jar\n类：com/fs/starfarer/api/impl/campaign/velfield/SlipstreamTerrainPlugin2.class\n常量号：1527\n原始数据：\"In addition, traveling at burn levels above %s is even more fuel-efficient. For example, a fleet traveling at burn %s will consume half as much fuel for the distance it covers.\"\n译文数据：\"此外，以高于 {%s} 的航速航行更加节约燃料。举例，一支航速为 {%s} 的舰队只需要耗费正常所需燃料的 一半 便能航行同样的距离。\""
+        "context": "版本：0.98-RC8 词条格式：v2\n文件：starfarer.api.jar\n类：com/fs/starfarer/api/impl/campaign/velfield/SlipstreamTerrainPlugin2.class\n常量号：1527\n原始数据：\"In addition, traveling at burn levels above %s is even more fuel-efficient. For example, a fleet traveling at burn %s will consume half as much fuel for the distance it covers.\"\n译文数据：\"此外，以高于 {%s} 的最大宇宙航速航行更加节约燃料。举例，一支航速为 {%s} 的舰队只需要耗费正常所需燃料的 一半 便能航行同样的距离。\""
     },
     {
         "key": "starfarer.api.jar:com/fs/starfarer/api/impl/campaign/velfield/SlipstreamTerrainPlugin2.class#\"Inside slipstream\"",

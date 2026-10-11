@@ -399,9 +399,9 @@ FireBest DialogOptionSelected",你发现技术军官与总工程师正在 '特�
 ShroudedHullmodItemRCMantle1b,DialogOptionSelected,"$option == ShroudedHMM_talk1
 $player.didAShroudedHullmodUnlock","$option = ShroudedHMM_talk2 0
 FireBest DialogOptionSelected",你发现技术军官与总工程师又一次在 '特种打捞' 舱内对一件异常样本进行探讨。,,
-ShroudedHullmodItemRCMantle2,DialogOptionSelected,$option == ShroudedHMM_talk2,,"工程师皱着眉头，在界面上急促地滑动舰船示意图，""这玩意必须锚定在幅能网络上。只有这样才能让它紧贴舰体的几何结构。""
+ShroudedHullmodItemRCMantle2,DialogOptionSelected,$option == ShroudedHMM_talk2,,"工程师皱着眉头，在界面上急促地滑动舰船示意图，""这玩意必须锚定在幅能网络上。只有这样才能让它紧贴船体的几何结构。""
 
-""正是如此，"" 技官说道，""这是为了防止特异材料的衰减！它将汲取来袭弹丸的能量，储存在...呃...元等离子体中？""
+""正是如此，"" 技官说道，""这是为了防止特异材料的衰减！它将汲取来袭弹体的能量，储存在...呃...元等离子体中？""
 
 工程师对此嗤之以鼻。
 
@@ -461,7 +461,7 @@ ShroudedHullmodItemRCL2,DialogOptionSelected,$option == ShroudedHML_talk2,,"""�
 
 技术官正深入讲解一幅玄奥的全息图解。从工程师不耐烦的白眼中，你能看出他们已经争论了数分钟。
 
-""它可以被深嵌在舰体内部，置于特制的稳定基座中 —— 安全起见的话，"" 技官继续道。
+""它可以被深嵌在船体内部，置于特制的稳定基座中 —— 安全起见的话，"" 技官继续道。
 
 在听到 '安全' 这个描述时，工程师显得痛苦不堪。",ShroudedHML_talk3:继续,
 ShroudedHullmodItemRCL3,DialogOptionSelected,$option == ShroudedHML_talk3,,"技术官无视任何异议继续阐述。
@@ -853,13 +853,13 @@ ShowLargePlanet","在降向 Asher 的途中，你透过穿梭机的舷窗向外�
 oyaTanaicaVambrace0,DialogOptionSelected,$option == oyaTanaica_vambrace0,"BeginConversation nanoforge_engineer
 ShowPersonVisual","* * *
 
-""看着没什么特别，是吧，"" 高级工程师 Tanaica 说着从你手中接过样本 —— 一块装甲复合材料，其边缘因打捞员们的等离子切割而粗糙不平。
+""看着没什么特别的，是吧，"" 高级工程师 Tanaica 边说边从你手中接过样本 —— 那是切下来的一块复合装甲，边缘被打捞员们用等离子切割机搞得粗糙不平。
 
-她将样本放入一个隔层，隔层随即缩进高耸的白色分析套件外壳中。透明面板展示着仪器精密的内部构造。
+她将样本放上载物架，收进了高耸的白色分析套件外壳内部。透明面板展示着仪器精密的内部构造。
 
-""你说这是在深渊发现的？""
+""你说这是在深渊里找到的？""
 
-一道防护罩咔嗒一声落在样品端口上方，发出利落的声响。","oyaTanaica_vambrace1:""深渊里的一颗小行星。一颗无名岩质星球。""",
+防护罩落下，封住了样品入口，发出了让人身心舒畅的哐当声。","oyaTanaica_vambrace1:""深渊里的一颗小行星。某个无名的石块罢了。""",
 oyaTanaicaVambrace1,DialogOptionSelected,$option == oyaTanaica_vambrace1,"SetTextHighlights ""10,000""
 DoCanAffordCheck 10000 oyaTanaica_vambrace2 false","""多数样本不都这样吗。""
 
@@ -1442,7 +1442,7 @@ TTmarketWeirdMods2,DialogOptionSelected,$option == TTmarket_weirdMods2,,"""你�
 ""听着，"" $heOrShe快速眨眼，""您触发了欢迎分析算法的某种机制，而我也收到了一条前所未见的指令。""","TTmarket_weirdMods3a:""哦？""
 TTmarket_weirdMods3b:""会有什么麻烦吗？""",
 TTmarketWeirdMods2OMKI,DialogOptionSelected,"$option == TTmarket_weirdMods2
-PlayerFleetHasShipWithBaseHull onslaught_mk1",,"""我们忍不住注意到您的$shipOrFleet中有一艘...独特的舰体。那很不寻常...极其不寻常。""
+PlayerFleetHasShipWithBaseHull onslaught_mk1",,"""我们忍不住注意到您的$shipOrFleet中有一艘...独特的船体。那很不寻常...极其不寻常。""
 
 $heOrShe倾身向前，""它真的是我想的那艘吗？天外星辰啊，我...""
 
@@ -14222,11 +14222,11 @@ sal_hypershuntDescAddIntel,ShowSalvageEntityDetails,$customType == coronal_tap s
 PrintDescription 1
 MiscCMD addHypershuntIntel
 $player.knowsWhereCorTap = true",,,
-cTap_defenderDesc,TriggerAutomatedDefenses,$customType == coronal_tap score:1000,SalvageDefenderInteraction,"当你的$shipOrFleet进入了近距离保持轨道时，你的 TriPad 上的拟 AI 助手帮你调出了一份超空间分流器的规格概要。
+cTap_defenderDesc,TriggerAutomatedDefenses,$customType == coronal_tap score:1000,SalvageDefenderInteraction,"当你的$shipOrFleet驶入近距离保持轨道时，你的 TriPad 上的拟 AI 助手贴心地呈上了一份超空间分流器的规格概要。
 
-舰桥里警报声大作：有几个先前无法正常识别的复杂几何造物从你面前的巨构中分离了出来，平稳地朝你的$shipOrFleet加速移动。这时你正好才读到，""—— 而且出于安全考虑，不再将自主防御无人舰作为标准配置。""
+舰桥里突然警报声大作 —— 数个先前未被辨识的虚影从你面前的巨构上脱离，平稳地朝你的$shipOrFleet加速袭来。这时你刚好读到：""...且出于安全考虑，不再将自主防御无人舰作为标准配置。""
 
-你的战术军官向你挥手，示意有情况要汇报，""我们现在离巨型设施的磁场足够近，预计我们在这里作战可以免受星冕的影响，大概，但..."" 对方查看了一下控制台，""敌舰... 舰型未知。而且来得很快。"" 气氛开始变得不安，对方用发紧的声音说道，""这是些没人见过的东西，舰长。""",,
+你的战术官向你挥手示意有情况: ""我们距离巨型设施产生的磁场足够近，预计交战宙域不会受星冕活动的影响，很可能吧。但..."" 对方扫了一眼控制台，""敌舰... 特征未知。正高速来袭。"" 战术官的神色开始变得不安，声音也愈发紧张，""这恐怕是些没人见过的东西，舰长。""",,
 cTap_infoText,BeginSalvage,"$customType == coronal_tap score:1000
 !$usable","$crewReq = 1000 0
 $metalsReq = 20000 0
@@ -18598,7 +18598,7 @@ MakeOtherFleetGoAway true","""尽管工业上的进步和革新与 霸主 的利
 这位霸主 $personRank 毫无感情地结束道，""请你将这次谈话视作警告。"" 接着，$HeOrShe切断了通讯，连一句惯例的 '航行无阻' 都没有说。",cutCommLinkNoText:继续,
 gaPZ_heg1,DialogOptionSelected,$option == gaPZ_heg1,,"你找了些借口来拖延这位 霸主 $personRank 几分钟的时间，以便和你的舰桥组员商讨对策。
 
-""这... 很难说得上是标准流程，但是从技术层面上说，他们的确可以在不持有关税违反令的情况下要求进行扫描，"" 你的传感器技官解释道。""我听说这项条款以前确实被使用过，但大都是为了对付可能载有左径渗透者的运载舰。他们不会检查整艘船，只能，呃，检查那些主要部件：主气闸、货仓、反应堆、超空间引擎。检查一下船体完整性，确保你的反应堆不会突然炸掉。理论上是这样。""",gaPZ_heg2:继续,
+""这... 很难说得上是标准流程，但是从技术层面上说，他们的确可以在不持有关税违反令的情况下要求进行扫描，"" 你的传感器技官解释道。""我听说这项条款以前确实被使用过，但大都是为了对付可能载有左径渗透者的运载舰。他们不会检查整艘船，只能，呃，检查那些主要部件：主气闸、货舱、反应堆、超空间引擎。检查一下船体完整性，确保你的反应堆不会突然炸掉。理论上是这样。""",gaPZ_heg2:继续,
 gaPZ_heg2,DialogOptionSelected,$option == gaPZ_heg2,FireAll GAPZHegHub,"""我觉得这种说法在法庭上站不住脚。呃，至少在民事法庭里。但如果你拒绝的话，他们会想别的办法的。大概吧。""
 
 你意识到，霸主 是想全面扫描一遍 通灵塔-级 船体的主要系统。你可以命令舰内警卫严禁他们的扫描小组靠近与 光尘系统 有关的任何东西。或许他们的目的只是烦一烦你。但说不定他们打算使用特制的扫描仪器来尝试获知 通灵塔-级 的真实能力。
@@ -19648,9 +19648,9 @@ FireBest DialogOptionSelected","安全总管检查起你的武器，好像这不
 gaATGdaudMeeting4,DialogOptionSelected,$option == gaATG_daudMeeting4,,"Rivas 转向少尉，""我会护送这位舰长去和至高霸主见面。""
 
 少尉想要敬礼，但立刻意识到了什么 —— 毕竟 Rivas 并非军人，至少现在不是 —— 然后只是点了点头，""是，长官，"" 便返回了登陆台。",gaATG_daudMeeting5:跟随 Rivas,
-gaATGdaudMeeting5,DialogOptionSelected,$option == gaATG_daudMeeting5,,"Rivas 带着你走过六七个设立在造船厂腹地的检查站。每到一个检查站，你们都要接受一次生物特征扫描，守卫向 Rivas 点头示意后方可通行。
+gaATGdaudMeeting5,DialogOptionSelected,$option == gaATG_daudMeeting5,,"Rivas 带着你通过了六七个沿造船厂腹地设立的检查站。每到一个检查站，你们两人都要接受生物特征扫描的闪烁扫视，等到守卫向 Rivas 点头示意后方可通行。
 
-终于，你们来到了一处实用主义风格的前厅。墙边满是紧急真空服锁柜、灭火装备和安全告示牌。金刚石方窗外是封闭的太空船坞 —— 一艘崭新而完美的雄鹰-级舰体停靠在那里，一座装饰有飘扬的彩带和霸主旗帜的龙门架正对舰首。",gaATG_daudMeeting6:继续,
+终于，你们来到了一间实用主义风格的前厅。应急真空服锁柜、灭火装备和安全告示牌铺满了整面墙。金刚石方窗外是封闭的太空船坞 —— 一艘完美崭新的雄鹰-级船体停靠在那里，一座饰有彩带和 霸主 旗帜的登舰塔架正对舰首。",gaATG_daudMeeting6:继续,
 gaATGdaudMeeting6,DialogOptionSelected,$option == gaATG_daudMeeting6,"#EndConversation DO_NOT_FIRE
 BeginConversation daud false true
 $player.metDaud = true","Rivas 走到一旁，显露出原本被挡在他的大块头后面的至高霸主本尊 Baikal Daud。他坐在一个简易小折凳上，华丽的制服外套挂在一边的衣帽架上。一位造型师和一名顾问在旁边念念有词。
@@ -20320,7 +20320,7 @@ FireAll GAATGscavScanHub","随着通讯链接建立，拾荒舰队的舰长勉�
 ""你好啊，远行者！"" $heOrShe和善地说道，""在这附近有捞到什么好东西吗？我们近来运气不怎么好，啊哈哈... 要是您能分我们点物资就再好不过了。""",,
 gaATGscavScanHub1,GAATGscavScanHub,"!$willingToLeave
 !$cacheLie",,,"gaATG_scavScanDialog1:""不好意思，不行。""",
-gaATGscavScanHub2,GAATGscavScanHub,!$cacheLie,,,"gaATG_scavScanDialog2:""星系那头有一整箱补给。我的货仓满了，干脆让给你吧。""",
+gaATGscavScanHub2,GAATGscavScanHub,!$cacheLie,,,"gaATG_scavScanDialog2:""星系那头有一整箱补给。我的货舱满了，干脆让给你吧。""",
 gaATGscavScanHub21,GAATGscavScanHub,"$cacheLie
 !$cacheLiePressIssue",,,"gaATG_scavScanDialog21:""可是这附近什么都没有。为什么要在这里干等？""",
 gaATGscavScanHub22,GAATGscavScanHub,$askedWhyStay,,,"gaATG_scavScanDialog22:""我再说一次，你是时候离开了。""",
@@ -33845,7 +33845,7 @@ $didPayment = true 0","""自然。"" Macario 按了下数据平板。",,
 sdtuNewsEndOptions,SDTUNewsEndOptions,,Call $global.sdtu_ref playMusicMacario,"""决断的一刻总会来临的，我亲爱的舰长。"" 他按了下数据平板。
 
 ""我相信你应该能喜欢我...慷慨的领导方式。""","sdtu_returnNewsEndLoyal:""你到底效忠谁，Macario？""
-sdtu_returnNewsEndHull:""上次谈话时你提到了一个 '实验舰体' ...""",
+sdtu_returnNewsEndHull:""上次谈话时你提到了一个 '实验船体' ...""",
 sdtuNewsEndOptionsPay,SDTUNewsEndOptions,!$didPayment,"AddCredits 150000
 $didPayment = true 0
 FireBest SDTUNewsEndOptions",,,
@@ -37025,7 +37025,7 @@ pk_proceedSel,DialogOptionSelected,$option == pk_proceed,PK_CMD removePKDefenses
 这份悬念并未保持很久，在代码传输完成后不到一秒，对方的响应便已闪烁于通讯军官的控制面板上。小行星如花苞绽放般打开，原先未被探测到的敌机从中释放而出，在战术显示器上被投影为一个个发亮的图标。它们以一种人类所无法企及的协调性组建成了标准的巡逻阵型。
 
 刚才若是贸然接近，一定会上演一场华丽的伏击战吧。",pk_proceed2:继续,
-pk_proceedSel2,DialogOptionSelected,$option == pk_proceed2,$player.encounteredPKDefenderFleet = true,"舷号映入眼帘，第十四战斗群舰体上刻着被战火洗礼所留下的痕迹，那是不使用轨道船坞进行修复的证明。毫无疑问，这是一支久经沙场的舰队。从它们在数十个星历年间隐藏于此的事实，以及你收集的信号情报来看，这些舰船显然并非由人类指挥。
+pk_proceedSel2,DialogOptionSelected,$option == pk_proceed2,$player.encounteredPKDefenderFleet = true,"舷号映入眼帘，第十四战斗群船体上刻着被战火洗礼所留下的痕迹，那是不使用轨道船坞进行修复的证明。毫无疑问，这是一支久经沙场的舰队。从它们在数十个星历年间隐藏于此的事实，以及你收集的信号情报来看，这些舰船显然并非由人类指挥。
 
 但至少，前路已然畅通无阻。战术军官低语着吩咐传感器技官，让其对自动化舰队时刻保持警惕。",pk_salvage:派遣打捞小组前往藏匿点,
 pk_salvageSel,DialogOptionSelected,$option == pk_salvage,,"你的行动长官一如以往，以粗中带细的风格指挥着打捞行动。
