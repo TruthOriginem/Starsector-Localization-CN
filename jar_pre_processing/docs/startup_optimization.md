@@ -174,6 +174,8 @@ python -X utf8 build.py jar --optimizations `
 | Janino 缓存 | `disableJaninoBytecodeCache`、`janinoBytecodeCacheDirectory`、`janinoBytecodeCacheMaximumBytes`、`janinoBytecodeCacheMaximumPacks` | 默认 32 MiB/8 pack |
 | 公共清理 | `cacheRetentionDays`、`cacheCleanupDelaySeconds`、`cacheCleanupMaximumScannedPaths`、`disablePersistentCacheCleanup` | 默认 30 天、首帧后 60 s、最多扫描 250,000 路径 |
 
+图片预读因 `Error` 终止时，在 `starsector.log` 搜索 `[SS-PRELOAD]` 可查看资源路径、线程和完整异常链。
+
 表中省略了共同前缀 `starsector.optimization.`。纹理、PCM 和 Janino 默认目录位于
 `starsector-core/cache/startup-optimization/`。缓存按内容命中，带格式/完整性验证和原子发布；
 失效或损坏时回原加载路径。清理仅注册实际打包并运行的 namespace，不跟随

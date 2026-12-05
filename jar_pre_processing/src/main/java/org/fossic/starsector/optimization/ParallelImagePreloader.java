@@ -223,20 +223,37 @@ public final class ParallelImagePreloader {
         Method error = logger.getClass().getMethod(
                 "error", Object.class, Throwable.class);
         error.setAccessible(true);
-        return failure -> {
+        return (message, failure) -> error.invoke(logger, message, failure);
+    }
+
+    private static void reportFailure(ErrorReporter reporter, Throwable failure) {
+        try {
+            reporter.report(failure.getMessage(), failure);
+        } catch (ReflectiveOperationException loggingFailure) {
+            failure.printStackTrace(System.err);
+            loggingFailure.printStackTrace(System.err);
+        }
+    }
+
+    private static void reportImageError(
+            ErrorReporter reporter, String path, Error failure) {
+        try {
+            String message = "[SS-PRELOAD] Image preload failed: " + path;
             try {
-                error.invoke(logger, failure.getMessage(), failure);
-            } catch (ReflectiveOperationException loggingFailure) {
+                reporter.report(message, failure);
+            } catch (Throwable loggingFailure) {
+                System.err.println("[" + Thread.currentThread().getName() + "] " + message);
                 failure.printStackTrace(System.err);
-                loggingFailure.printStackTrace(System.err);
             }
-        };
+        } catch (Throwable ignored) {
+            // 即使诊断本身失败，也要让 worker 抛出原始 Error。
+        }
     }
 
     private static void reportSetupFailure(
             Object logger, Exception failure) {
         try {
-            reflectiveReporter(logger).report(failure);
+            reportFailure(reflectiveReporter(logger), failure);
         } catch (ReflectiveOperationException | RuntimeException ignored) {
             failure.printStackTrace(System.err);
         }
@@ -260,7 +277,7 @@ public final class ParallelImagePreloader {
 
     @FunctionalInterface
     interface ErrorReporter {
-        void report(Throwable failure);
+        void report(String message, Throwable failure) throws ReflectiveOperationException;
     }
 
     @FunctionalInterface
@@ -339,9 +356,12 @@ public final class ParallelImagePreloader {
                     // worker。先释放协调器中的 sentinel，避免等待者永久阻塞，
                     // 再保持原有的 Error 传播语义。
                     if (failure instanceof Error error) {
+                        if (channel == images) {
+                            reportImageError(reporter, path, error);
+                        }
                         throw error;
                     }
-                    reporter.report(failure);
+                    reportFailure(reporter, failure);
                 }
                 if (Thread.interrupted()) {
                     return false;
