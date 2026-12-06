@@ -254,7 +254,7 @@
     {
         "key": "hull_mods.csv#andrada_mods$desc",
         "original": "During an inspection of an early prototype, the Supreme Executor was heard to comment unfavorably on exposed conduits running along the passageways, and the danger these must pose to the brave and loyal crew under combat conditions. \n\nThe new chief designer, a loyal officer appointed by the Supreme Executor himself, instructed the forge-programmers to make accommodations for the installation of special blast-proof insulated paneling produced by Sindria itself.\n\nIf the passages are a bit narrower, conduits prone to overheating, and flush-set panels somewhat unwieldy to access, the official readiness reports include no criticism of the changes. Everyone agrees in both public and - as the Internal Security Ministry can attest - in private, that the stark grandeur of the Lion's Guard fleet is breathtaking.\n\nCrew casualties in combat are increased by %s. The base flux dissipation rate is reduced by %s, and the repair rate for disabled weapons and engines is reduced by %s.",
-        "translation": "在检查早期原型船体时，最高元首批评了人员过道中裸露的管线，指出它们必然会在战斗中对英勇而忠诚的船员们构成危险。\n\n为此，由最高元首钦点上任的新任首席设计师下令让锻炉工程师修改了蓝图，为船体添加了 Sindria 出产的特制防爆绝缘镶板。\n\n虽然这一改动令通道更难通行，又令导管更易过热，还让检修面板更难以触及，不过官方报道对此毫无意见。辛达强权内安部也可以证明，无论是公开还是私下，所有人都认为它让狮心舰队更加伟大。\n\n提高 {%s} 战斗中因船体结构受损而造成的船员伤亡。降低 {%s} 舰船基础幅能耗散，降低 {%s} 在战斗中修复受损武器及引擎的速率。",
+        "translation": "在视察早期原型船体期间，最高元首本人对人员过道中裸露铺设的管线提出了批评，指出它们在实战环境中必定会对忠诚英勇的船员们构成危害。\n\n为此，一位忠诚的军官在最高元首的钦点之下出任新的首席设计师，并即刻下令让锻炉程序员执行调整，追加了 Sindria 本地特制的防爆绝缘镶板。\n\n虽然这一改动令通道狭窄难行，导管更易过热，且光鲜平整的镶板不易打开维护，但官方的整备报告对此毫无意见。就内安部掌握的情况来看，无论是在公开场合还是私下讨论，人们一致认为它让狮心舰队的威严更具气魄。\n\n战斗中船员的损失增加 {%s}。降低 {%s} 舰船基础幅能耗散，降低 {%s} 在战斗中修复受损武器及引擎的速率。",
         "stage": 1,
         "context": "版本：0.98-RC8 词条格式：v2\n文件：hull_mods.csv\n行：00101"
     },
@@ -1017,7 +1017,7 @@
     {
         "key": "hull_mods.csv#design_compromises$desc",
         "original": "The ship's performance suffers from competing design priorities, with multiple bleeding-edge projects integrated too late in the design cycle.\n\nThe ship's flux dissipation and capacity, even the nominal base values, are reduced by %s.\n\nThe range of ballistic weapons is reduced by %s, the rate of fire of missile weapons is reduced by %s, and the flux generation of energy weapons is increased by %s.\n\nOn the plus side, extra nanoforge capacity can be brought online more easily, allowing the installation of a %s despite the ship already having a fighter bay, increasing the number of operational fighter bays to %s.",
-        "translation": "多个仓促整合上舰的尖端项目在设计周期中互相争夺拉扯设计优先权，直接影响了舰船的性能表现。\n\n包括基础值在内，舰船的幅能散热与幅能容量下降 {%s}。\n\n实弹武器射程缩短 {%s}，导弹武器射速降低 {%s}，能量武器的幅能产生量增加 {%s}。\n\n不过也有可取之处：额外的纳米锻炉产能可以更容易地启用上线。即便舰船本身已配备一个战机甲板，仍能额外加装 {%s}，从而使甲板总数达到 {%s} 个。",
+        "translation": "多个仓促整合上舰的尖端项目在设计周期中互相争夺设计优先权，直接影响了舰船的性能表现。\n\n包括基础值在内，舰船的幅能散热与幅能容量下降 {%s}。\n\n实弹武器射程缩短 {%s}，导弹武器射速降低 {%s}，能量武器的幅能产生量增加 {%s}。\n\n不过也有可取之处：额外的纳米锻炉产能可以更容易地启用上线。即便舰船本身已配备一个战机甲板，仍能额外加装 {%s}，从而使甲板总数达到 {%s} 个。",
         "stage": 1,
         "context": "版本：0.98-RC8 词条格式：v2\n文件：hull_mods.csv\n行：00081"
     },
@@ -1731,7 +1731,7 @@
     {
         "key": "hull_mods.csv#glitched_sensors$desc",
         "original": "The ship's sensor array is damaged past any repair short of a complete hull overhaul. Weapon range in combat reduced by %s. Sensor strength reduced by %s.\n\nSupply cost to recover from deployment reduced by %s.",
-        "translation": "该舰的传感器阵列遭受了严重的损伤，需要彻底翻修舰体才能修复。武器射程降低 {%s}，探测范围降低 {%s}。\n\n但部署所需补给下降 {%s}。",
+        "translation": "该舰的传感器阵列遭受了严重的损伤，需要彻底翻修船体才能修复。武器射程降低 {%s}，探测范围降低 {%s}。\n\n但部署所需补给下降 {%s}。",
         "stage": 1,
         "context": "版本：0.98-RC8 词条格式：v2\n文件：hull_mods.csv\n行：00138"
     },
@@ -2802,7 +2802,7 @@
     {
         "key": "hull_mods.csv#shrouded_mantle$desc",
         "original": "The ship will attempt to recoil (hopefully) away from danger when taking substantial hull damage.\n\nCrew casualties in combat are increased by %s.",
-        "translation": "舰船在受到严重船体损伤时，会尝试向后撤退以远离危险。\n\n战斗中的船员伤亡增加 {%s}。",
+        "translation": "舰船在受到严重船体损伤时，会尝试向后撤退以远离危险。\n\n战斗中船员的损失增加 {%s}。",
         "stage": 1,
         "context": "版本：0.98-RC8 词条格式：v2\n文件：hull_mods.csv\n行：00121"
     },
@@ -3096,7 +3096,7 @@
     {
         "key": "hull_mods.csv#tow_cable$desc",
         "original": "Improves the maximum burn level of the slowest ship in the fleet by 1. Multiple tugs can not be used to speed up the same ship by more than 1.\n\nCan not be used in combat.",
-        "translation": "使舰队中最慢舰船的宇宙航行速度提高 1 点。多个拖船不能提高同一艘船的航速。\n\n战斗中无效。",
+        "translation": "使舰队中最慢舰船的最大宇宙航速提高 1 点。多个拖船不能提高同一艘船的航速。\n\n战斗中无效。",
         "stage": 1,
         "context": "版本：0.98-RC8 词条格式：v2\n文件：hull_mods.csv\n行：00085"
     },

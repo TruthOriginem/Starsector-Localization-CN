@@ -143,7 +143,7 @@ In addition, all point-defense weapons deal %s more damage to all targets.","Red
 民用级船体,civgrade,,,,,,,,TRUE,,0,0,0,0,data.hullmods.CivGrade,提高 {%s} 传感器截面，降低 {%s} 传感器探测强度。,提高传感器截面，降低传感器探测强度。,,graphics/hullmods/civilian_grade.png
 高维护需求,high_maintenance,,,,,,,,TRUE,,0,0,0,0,data.hullmods.HighMaintenance,提高 {%s} 的每月维护所需补给。,提高维护成本。,,graphics/hullmods/high_maintenance.png
 能量弹体同调器,coherer,,,,,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.EnergyBoltCoherer,<tooltip created in the script>,提高非光束能量武器的基础射程。,,graphics/hullmods/coherer.png
-权衡设计,design_compromises,,,,,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.DesignCompromises,"多个仓促整合上舰的尖端项目在设计周期中互相争夺拉扯设计优先权，直接影响了舰船的性能表现。
+权衡设计,design_compromises,,,,,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.DesignCompromises,"多个仓促整合上舰的尖端项目在设计周期中互相争夺设计优先权，直接影响了舰船的性能表现。
 
 包括基础值在内，舰船的幅能散热与幅能容量下降 {%s}。
 
@@ -153,7 +153,7 @@ In addition, all point-defense weapons deal %s more damage to all targets.","Red
 ,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,
-牵引线缆,tow_cable,,,,hide_in_codex,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.campaign.TowCable,"使舰队中最慢舰船的宇宙航行速度提高 1 点。多个拖船不能提高同一艘船的航速。
+牵引线缆,tow_cable,,,,hide_in_codex,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.campaign.TowCable,"使舰队中最慢舰船的最大宇宙航速提高 1 点。多个拖船不能提高同一艘船的航速。
 
 战斗中无效。",提高另一舰船的最大宇宙航速。,,graphics/hullmods/monofilament_cable.png
 驱动场稳定器,drive_field_stabilizer,,,,,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.DriveFieldStabilizer,"稳定舰队航行时的驱动泡，来提高 {%s} 的舰队最高航速。多个稳定器的效果可以累加。
@@ -185,13 +185,13 @@ In addition, all point-defense weapons deal %s more damage to all targets.","Red
 将装甲伤害减免计算的有效装甲强度降低到其实际值的 {%s}。不过，采用这种设计的舰船往往拥有极其厚重的装甲。",降低装甲伤害减免效果。,,graphics/hullmods/ablative_armor.png
 分布式火控系统,distributed_fire_control,,,,,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.DistributedFireControl,大部分导致武器系统离线的伤害都发生在外部控制线路和供电线路上。这艘船的武器系统设计布局具备更强的独立运作能力，降低 {%s} 武器系统所受伤害，并降低 {%s} 全船受到的 EMP 损害。,增加武器耐久度并降低受到的 EMP 损害。,,graphics/hullmods/distributed_fire_control2.png
 货舱改装,converted_bay,1,,,,,,,TRUE,,0,0,0,0,data.hullmods.ConvertedCargoBay,该舰的标准货舱已被改装成临时战机甲板。不可靠的简易制造车间只能产出劣质的战机底盘，且大量内部构件都具有轻微缺陷，导致战机航速降低 {%s} 且所受伤害提高 {%s}。,用货舱临时改装成的战机甲板。,,graphics/hullmods/converted_hangar.png
-忠诚改装,andrada_mods,,,,"dmod, codex_require_related",,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.AndradaMods,"在检查早期原型船体时，最高元首批评了人员过道中裸露的管线，指出它们必然会在战斗中对英勇而忠诚的船员们构成危险。
+忠诚改装,andrada_mods,,,,"dmod, codex_require_related",,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.AndradaMods,"在视察早期原型船体期间，最高元首本人对人员过道中裸露铺设的管线提出了批评，指出它们在实战环境中必定会对忠诚英勇的船员们构成危害。
 
-为此，由最高元首钦点上任的新任首席设计师下令让锻炉工程师修改了蓝图，为船体添加了 Sindria 出产的特制防爆绝缘镶板。
+为此，一位忠诚的军官在最高元首的钦点之下出任新的首席设计师，并即刻下令让锻炉程序员执行调整，追加了 Sindria 本地特制的防爆绝缘镶板。
 
-虽然这一改动令通道更难通行，又令导管更易过热，还让检修面板更难以触及，不过官方报道对此毫无意见。辛达强权内安部也可以证明，无论是公开还是私下，所有人都认为它让狮心舰队更加伟大。
+虽然这一改动令通道狭窄难行，导管更易过热，且光鲜平整的镶板不易打开维护，但官方的整备报告对此毫无意见。就内安部掌握的情况来看，无论是在公开场合还是私下讨论，人们一致认为它让狮心舰队的威严更具气魄。
 
-提高 {%s} 战斗中因船体结构受损而造成的船员伤亡。降低 {%s} 舰船基础幅能耗散，降低 {%s} 在战斗中修复受损武器及引擎的速率。",降低舰船性能。,,graphics/hullmods/special_modifications.png
+战斗中船员的损失增加 {%s}。降低 {%s} 舰船基础幅能耗散，降低 {%s} 在战斗中修复受损武器及引擎的速率。",降低舰船性能。,,graphics/hullmods/special_modifications.png
 庞然大物,vastbulk,,,,,,,,TRUE,,0,0,0,0,data.hullmods.VastBulk,其巨大的主体结构几乎可以承受所有常规伤害而不被摧毁。,,,graphics/hullmods/vast_bulk.png
 绕轴旋转,axialrotation,,,,,,,,TRUE,,0,0,0,0,data.hullmods.AxialRotation,该结构一直绕着其中心轴旋转。,,,graphics/hullmods/axial_rotation.png
 固定旋转,anchorrotation,,,,,,,,TRUE,TRUE,0,0,0,0,data.hullmods.AnchorRotation,该结构围绕着固定锚点进行旋转，仅适用于空间站模块。,,,graphics/hullmods/axial_rotation.png
@@ -217,7 +217,7 @@ In addition, all point-defense weapons deal %s more damage to all targets.","Red
 渊幕原种改造,dweller_hullmod,,,,dweller,,,,TRUE,TRUE,0,0,0,0,com.fs.starfarer.api.impl.combat.dweller.DwellerHullmod,添加 渊幕原种 视觉特效及所有自定义机制。对玩家隐藏。,,,
 渊幕套膜,shrouded_mantle,,,,"codex_unlockable, shrouded, no_drop_salvage",特殊,,,,,3,6,9,15,com.fs.starfarer.api.impl.combat.dweller.ShroudedMantleHullmod,"舰船在受到严重船体损伤时，会尝试向后撤退以远离危险。
 
-战斗中的船员伤亡增加 {%s}。",舰船会在受到伤害时向后撤退。,饥渴裂隙 为该舰船提供 {%s} 的治疗量。,graphics/hullmods/shrouded_mantle.png
+战斗中船员的损失增加 {%s}。",舰船会在受到伤害时向后撤退。,饥渴裂隙 为该舰船提供 {%s} 的治疗量。,graphics/hullmods/shrouded_mantle.png
 渊幕云砧,shrouded_thunderhead,,,,"codex_unlockable, shrouded, no_drop_salvage","武器, 特殊",,,,,5,10,15,25,com.fs.starfarer.api.impl.combat.dweller.ShroudedThunderheadHullmod,<created by script>,该舰船会向其武器最近攻击过的目标发射 裂隙闪电。,,graphics/hullmods/shrouded_thunderhead.png
 渊幕瞳晶,shrouded_lens,,,,"codex_unlockable, shrouded, no_drop_salvage",特殊,,,,,3,6,9,15,com.fs.starfarer.api.impl.combat.dweller.ShroudedLensHullmod,<created by script>,这些瞳晶会自动聚焦于附近目标，并对目标区域造成伤害。,,graphics/hullmods/shrouded_lens.png
 ,,,,,,,,,,,,,,,,,,,
@@ -254,7 +254,7 @@ In addition, all point-defense weapons deal %s more damage to all targets.","Red
 结构损伤,comp_structure,,,,"dmod, damageStruct, destroyedDamageAlways",,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.CompromisedStructure,"该舰的结构曾在过去受到一些极大的损伤，而导致其被重创后更容易会四分五裂。降低 {%s} 装甲值，降低 {%s} 船体结构值。
 
 但部署所需补给下降 {%s}。",,,graphics/hullmods/structural_damage.png
-传感器阵列失灵,glitched_sensors,,,,"dmod, damage",,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.GlitchedSensorArray,"该舰的传感器阵列遭受了严重的损伤，需要彻底翻修舰体才能修复。武器射程降低 {%s}，探测范围降低 {%s}。
+传感器阵列失灵,glitched_sensors,,,,"dmod, damage",,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.GlitchedSensorArray,"该舰的传感器阵列遭受了严重的损伤，需要彻底翻修船体才能修复。武器射程降低 {%s}，探测范围降低 {%s}。
 
 但部署所需补给下降 {%s}。",,,graphics/hullmods/glitched_sensor_array.png
 通讯系统故障,malfunctioning_comms,,,,"dmod, fighterBayDamage",,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.MalfunctioningComms,"该舰的通讯系统遭到严重破坏，难以在复杂战况下保持通讯信号的稳定性。战机联队的最大交战距离降低 {%s}。
