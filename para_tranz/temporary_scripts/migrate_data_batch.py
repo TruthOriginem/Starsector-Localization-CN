@@ -1,0 +1,403 @@
+"""Materialize audited non-rule RC9 data candidates on an isolated upstream tree."""
+
+import argparse
+import csv
+import io
+import json
+import re
+import warnings
+from bisect import bisect_left
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from pathlib import Path, PurePosixPath
+from typing import TypeAlias
+
+from para_tranz.java_loader.java_file import JavaSourceFile
+from para_tranz.json_loader.alexson.lexer import Lexer
+from para_tranz.json_loader.alexson.parser import AlexsonParser
+from para_tranz.json_loader.alexson.syntax_tree import Array, BlockNode, Object
+from para_tranz.json_loader.alexson.syntax_tree import String as AlexString
+from para_tranz.json_loader.json_file import (
+    _ALEXSON_CONFIG,
+    _parse_exact_path,
+    _parse_path_segments,
+    _traverse_path,
+)
+from para_tranz.utils.mapping import (
+    PARA_TRANZ_MAP,
+    CsvMapItem,
+    JavaMapItem,
+    JsonMapItem,
+    TxtMapItem,
+)
+from para_tranz.utils.util import replace_weird_chars
+
+RULES = 'data/campaign/rules.csv'
+CANDIDATES = {'unchanged_file_candidate', 'same_key_same_source_candidate'}
+CSV_FIELD = re.compile(r'"(?:[^"]|"")*"|[^,\r\n]*')
+NEWLINE = re.compile(r'\r\n?|\n')
+DataMap: TypeAlias = CsvMapItem | JsonMapItem | JavaMapItem | TxtMapItem
+
+
+class ReviewRequired(ValueError):
+    """The file/key cannot be established by the current automatic checks."""
+
+
+@dataclass(frozen=True)
+class Site:
+    start: int
+    end: int
+    value: str
+
+
+@dataclass(frozen=True)
+class Candidate:
+    kind: str
+    path: str
+    key: str
+    status: str
+    source: str
+    translation: str
+    target: str | None
+
+
+def normalize(text: str) -> str:
+    return NEWLINE.sub('\n', text)
+
+
+def splice(text: str, edits: list[tuple[Site, str]]) -> str:
+    parts = []
+    end = 0
+    for site, replacement in sorted(edits, key=lambda edit: edit[0].start):
+        if not end <= site.start <= site.end <= len(text):
+            raise ReviewRequired('重叠或无效的写入区间')
+        parts.extend((text[end : site.start], replacement))
+        end = site.end
+    return ''.join([*parts, text[end:]])
+
+
+def csv_fields(raw: str, offset: int, row: list[str]) -> list[Site]:
+    fields = []
+    start = 0
+    for value in row:
+        match = CSV_FIELD.match(raw, start)
+        if not match:
+            raise ReviewRequired('无法定位 CSV 字段')
+        token = match[0]
+        end = match.end()
+        decoded = token[1:-1].replace('""', '"') if token.startswith('"') else token
+        if decoded != value or (end < len(raw) and raw[end] != ','):
+            raise ReviewRequired('CSV 字段边界或原值不一致')
+        fields.append(Site(offset + start, offset + end, value))
+        start = end + 1
+    if start != len(raw) + 1:
+        raise ReviewRequired('CSV 记录未完整分列')
+    return fields
+
+
+def csv_sites(text: str, path: str, item: CsvMapItem) -> dict[str, Site]:
+    lines = io.StringIO(text, newline='').readlines()
+    offsets = [0]
+    for line in lines:
+        offsets.append(offsets[-1] + len(line))
+    rows = csv.reader(lines)
+    header = next(rows)
+    id_cols = item.id_column_name
+    names = [id_cols] if isinstance(id_cols, str) else id_cols
+    columns = {name: header.index(name) for name in (*names, *item.text_column_names)}
+    sites = {}
+    prev = rows.line_num
+    for row in rows:
+        start, end = offsets[prev], offsets[rows.line_num]
+        prev = rows.line_num
+        if not row or row[0].startswith('#'):
+            continue
+        ids = tuple(
+            row[columns[name]] if columns[name] < len(row) else '' for name in names
+        )
+        if not any(ids):
+            continue
+        row_id = ids[0] if len(ids) == 1 else str(ids)
+        fields = csv_fields(
+            text[start:end].removesuffix('\n').removesuffix('\r'), start, row
+        )
+        for name in item.text_column_names:
+            index = columns[name]
+            if index >= len(fields):
+                continue
+            key = f'{Path(path).name}#{row_id}${name}'
+            if key in sites:
+                raise ReviewRequired(f'重复 CSV 定位键：{key}')
+            sites[key] = fields[index]
+    return sites
+
+
+class SpannedLexer(Lexer):
+    def __init__(self, text: str):
+        super().__init__(text)
+        self.strings: list[Site] = []
+
+    def string(self):
+        start = self.pos
+        token = super().string()
+        self.strings.append(Site(start, self.pos, token.value))
+        return token
+
+
+def json_sites(text: str, path: str, item: JsonMapItem) -> dict[str, Site]:
+    # Alexson 通过通用换行读取。这里把归一化后的词法位置投回原始文件。
+    normalized = normalize(text)
+    lexer = SpannedLexer(normalized)
+    lexer.tokenize()
+    with warnings.catch_warnings():
+        warnings.simplefilter('error')
+        root = AlexsonParser(normalized, _ALEXSON_CONFIG).parse()
+
+    def strings(node):
+        if isinstance(node, BlockNode):
+            for child in node.children:
+                yield from strings(child)
+        elif isinstance(node, AlexString) and node.quoted:
+            yield node
+
+    crlf = [match.start() for match in re.finditer(r'\r\n', text)]
+    # 每个 CRLF 在归一化坐标中少占一个字符。
+    positions = [pos - i for i, pos in enumerate(crlf)]
+    by_node = {}
+    for node, site in zip(strings(root), lexer.strings, strict=True):
+        if node.value != site.value:
+            raise ReviewRequired('Alexson 字符串节点和词法位置不一致')
+        start = site.start + bisect_left(positions, site.start)
+        end = site.end + bisect_left(positions, site.end)
+        by_node[id(node)] = Site(start, end, site.value)
+
+    sites = {}
+    for expr in item.text_paths:
+        for json_path, parent, accessor, rename in _traverse_path(
+            root, _parse_path_segments(expr), '$'
+        ):
+            if rename:
+                continue
+            if isinstance(parent, Object) and isinstance(accessor, str):
+                node = parent[accessor]
+            elif isinstance(parent, Array) and isinstance(accessor, int):
+                node = parent[accessor]
+            else:
+                raise ReviewRequired('Alexson 访问路径类型不符')
+            if (site := by_node.get(id(node))) is not None:
+                key = f'{path}{json_path}'
+                if key in sites and sites[key] != site:
+                    raise ReviewRequired(f'重复 Alexson 定位键：{key}')
+                sites[key] = site
+    return sites
+
+
+def java_sites(text: str, path: str, item: JavaMapItem) -> dict[str, Site]:
+    literals = JavaSourceFile._parse_string_literals(text)
+    # 复用现有工具的白名单和键生成逻辑，不读取默认工作区文件。
+    source = JavaSourceFile.__new__(JavaSourceFile)
+    source.path = Path(path)
+    source.map_item = item
+    source.original_literals = source.translation_literals = literals
+    sites = {}
+    for occurrence in source._get_included_string_occurrences():
+        literal = occurrence.original_literal
+        ordinal = (
+            occurrence.occurrence_index if occurrence.include_occurrence_index else None
+        )
+        key = source.generate_string_key(literal, ordinal)
+        if key in sites:
+            raise ReviewRequired(f'重复 Java 定位键：{key}')
+        sites[key] = Site(literal.start, literal.end, literal.value)
+    return sites
+
+
+def index(text: str, path: str, item: DataMap) -> dict[str, Site]:
+    if isinstance(item, CsvMapItem):
+        return csv_sites(text, path, item)
+    if isinstance(item, JsonMapItem):
+        return json_sites(text, path, item)
+    if isinstance(item, JavaMapItem):
+        return java_sites(text, path, item)
+    if isinstance(item, TxtMapItem):
+        return {path: Site(0, len(text), normalize(text))}
+    raise ReviewRequired('未映射的文件类型')
+
+
+def audit_value(value: str, item: DataMap) -> str:
+    value = normalize(value)
+    if isinstance(item, CsvMapItem):
+        return replace_weird_chars(value).replace('\\n', '^n')
+    return value.replace('\\n', '\n')
+
+
+def materialize(
+    old: str, translated: str, new: str, path: str, item, rows: list[Candidate]
+) -> tuple[str, list[str], dict[str, str]]:
+    sites = index(new, path, item)
+    old_sites = sites if old == new else index(old, path, item)
+    if isinstance(item, JavaMapItem):
+        if old != new:
+            raise ReviewRequired('Java 原文文件发生变化')
+        en = JavaSourceFile._parse_string_literals(old)
+        zh = JavaSourceFile._parse_string_literals(translated)
+        if len(en) != len(zh) or normalize(
+            splice(old, [(Site(v.start, v.end, v.value), '') for v in en])
+        ) != normalize(
+            splice(translated, [(Site(v.start, v.end, v.value), '') for v in zh])
+        ):
+            raise ReviewRequired('RC8 原译 Java 字符串外的源码不一致')
+        translated_sites = {
+            v.start: Site(w.start, w.end, w.value) for v, w in zip(en, zh, strict=True)
+        }
+        old_zh = {key: translated_sites[site.start] for key, site in old_sites.items()}
+    else:
+        old_zh = index(translated, path, item)
+
+    def structure(text: str, fields: dict[str, Site]):
+        masked = splice(text, [(site, '""') for site in set(fields.values())])
+        return (
+            AlexsonParser(normalize(masked), _ALEXSON_CONFIG).parse().to_dict_or_array()
+        )
+
+    have_positional_json = isinstance(item, JsonMapItem) and any(
+        not row.key.endswith('#key')
+        and any(isinstance(seg, int) for seg in _parse_exact_path(row.key[len(path) :]))
+        for row in rows
+    )
+    old_structure_matches = not have_positional_json or structure(
+        old, old_sites
+    ) == structure(translated, old_zh)
+    edits = []
+    expected = {key: site.value for key, site in sites.items()}
+    written = []
+    held = {}
+    for row in rows:
+        if row.status == 'unchanged_file_candidate' and old != new:
+            raise ValueError(f'台账中的同文件前提不成立：{path}')
+        if row.key.endswith('#key'):
+            held[row.key] = 'JSON 键重命名须核对用法和旁路引用'
+            continue
+        if (
+            isinstance(item, JsonMapItem)
+            and any(
+                isinstance(seg, int) for seg in _parse_exact_path(row.key[len(path) :])
+            )
+            and (old != new or not old_structure_matches)
+        ):
+            held[row.key] = 'JSON 位置键的原文文件或旧译结构不一致'
+            continue
+        if row.key not in sites or row.key not in old_sites or row.key not in old_zh:
+            held[row.key] = '实际定位未命中'
+            continue
+        site = sites[row.key]
+        en_site, zh_site = old_sites[row.key], old_zh[row.key]
+        if (
+            normalize(site.value) != normalize(en_site.value)
+            or audit_value(site.value, item) != row.target
+            or audit_value(en_site.value, item) != row.source
+            or audit_value(zh_site.value, item) != row.translation
+            or normalize(site.value) == normalize(zh_site.value)
+        ):
+            held[row.key] = '复读原文或译文与台账不一致'
+            continue
+        lexeme = translated[zh_site.start : zh_site.end]
+        edits.append((site, lexeme))
+        expected[row.key] = zh_site.value
+        written.append(row.key)
+
+    result = splice(new, edits)
+    if isinstance(item, JavaMapItem):
+        values = {site.start: expected[key] for key, site in sites.items()}
+        expected_literals = [values.get(v.start, v.value) for v in en]
+        if [
+            v.value for v in JavaSourceFile._parse_string_literals(result)
+        ] != expected_literals:
+            raise ValueError(f'写入后 Java 字面量回读不符：{path}')
+    else:
+        after = index(result, path, item) if edits else sites
+        if {key: site.value for key, site in after.items()} != expected:
+            raise ValueError(f'写入后完整词条回读不符：{path}')
+    if isinstance(item, CsvMapItem) and edits:
+        # 用独立 CSV reader 复验行列边界，避免首尾空字段、引号改变行结构。
+        before_records = list(csv.reader(io.StringIO(new, newline='')))
+        after_records = list(csv.reader(io.StringIO(result, newline='')))
+        if [len(r) for r in before_records] != [len(r) for r in after_records]:
+            raise ValueError(f'写入改变 CSV 行列结构：{path}')
+        if sum(
+            a != b
+            for u, v in zip(before_records, after_records, strict=True)
+            for a, b in zip(u, v, strict=True)
+        ) != len(written):
+            raise ValueError(f'实际变化的 CSV 字段数与清单不符：{path}')
+    return result, written, held
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ('old', 'translation', 'target', 'inventory', 'output'):
+        parser.add_argument(name, type=Path)
+    args = parser.parse_args()
+    output = args.output.resolve()
+    if any(
+        output.is_relative_to(root.resolve())
+        for root in (args.old, args.translation, args.target)
+    ):
+        parser.error('输出必须在所有源树之外')
+    items = defaultdict(list)
+    for item in PARA_TRANZ_MAP:
+        if isinstance(item, (CsvMapItem, JsonMapItem, JavaMapItem, TxtMapItem)):
+            for path in args.target.glob(item.path):
+                items[path.relative_to(args.target).as_posix()].append(item)
+    candidates = defaultdict(list)
+    seen = set()
+    for raw in json.loads(args.inventory.read_text(encoding='utf-8')):
+        row = Candidate(*raw)
+        if row.status in CANDIDATES and row.path != RULES:
+            path = PurePosixPath(row.path)
+            identity = (row.path, row.key)
+            if (
+                path.is_absolute()
+                or '..' in path.parts
+                or row.path not in items
+                or identity in seen
+            ):
+                parser.error(f'无效或重复的候选：{identity}')
+            candidates[row.path].append(row)
+            seen.add(identity)
+    output.mkdir(exist_ok=False)
+    report = []
+    for path, rows in sorted(candidates.items()):
+        if len(items[path]) != 1:
+            raise ValueError(f'文件存在多个映射：{path}')
+
+        def read(root: Path) -> str:
+            return (root / path).read_bytes().decode('utf-8', errors='surrogateescape')
+
+        try:
+            result, written, held = materialize(
+                read(args.old),
+                read(args.translation),
+                read(args.target),
+                path,
+                items[path][0],
+                rows,
+            )
+        except (ReviewRequired, UserWarning, csv.Error, StopIteration) as exc:
+            result, written, held = '', [], {row.key: str(exc) for row in rows}
+        for row in rows:
+            report.append(
+                [row.kind, path, row.key, held.get(row.key, 'verified_write')]
+            )
+        if written:
+            dest = output / 'overlay' / path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(result.encode('utf-8', errors='surrogateescape'))
+    (output / 'result.json').write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'
+    )
+    print(Counter((kind, status) for kind, _, _, status in report))
+
+
+if __name__ == '__main__':
+    main()
