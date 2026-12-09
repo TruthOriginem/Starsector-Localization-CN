@@ -54,6 +54,30 @@ final class IntelPutFirstTagIdPatchTest {
         assertThrows(PatchException.class, () -> apply(classNode));
     }
 
+    @Test
+    void usesResolvedTagGettersWithoutChangingDisplayReads() {
+        ClassNode node = classWithMethod(1, true);
+        MethodNode method = node.methods.get(0);
+        node.name = "mapped/Events";
+        method.name = "populate";
+        method.desc = "(Lmapped/IntelCommand;Z)V";
+        for (var instruction : method.instructions) {
+            if (instruction instanceof TypeInsnNode type && TAG_SPEC.equals(type.desc)) {
+                type.desc = "mapped/Tag";
+            }
+            if (instruction instanceof MethodInsnNode call && TAG_SPEC.equals(call.owner)) {
+                call.owner = "mapped/Tag";
+                call.name = "display";
+            }
+        }
+        var patch = new IntelPutFirstTagIdPatch(new IntelPutFirstTagIdPatch.Target(
+                node.name, method.name, method.desc, "mapped/Tag", "display", "identifier"));
+        patch.applyAndVerify(node, new PatchContext("starfarer_obf.jar",
+                "mapped/Events.class")).requireSuccess();
+        assertEquals(1, countCalls(method, "mapped/Tag", "identifier", STRING_GETTER_DESC));
+        assertEquals(2, countCalls(method, "mapped/Tag", "display", STRING_GETTER_DESC));
+    }
+
     private static PatchResult apply(ClassNode classNode) {
         return new IntelPutFirstTagIdPatch().applyAndVerify(
                 classNode,
