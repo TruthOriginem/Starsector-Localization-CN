@@ -303,18 +303,26 @@ class JavaClassFile:
     def generate_string_key(
         self, original_constant: Utf8Constant, occurrence_index: Optional[int] = None
     ) -> str:
+        return self.make_legacy_key(
+            str(self.jar_file.path),
+            str(self.path),
+            original_constant.string,
+            occurrence_index,
+        )
+
+    @staticmethod
+    def make_legacy_key(
+        jar_path: str, class_path: str, original: str, occurrence_index: Optional[int]
+    ) -> str:
         # 生成词条key
         # 唯一原文格式：  jar文件路径:类文件路径.class#"原文内容"
         # 重复原文格式：  jar文件路径:类文件路径.class#"原文内容":同值序号
         # 同值序号仅在 occurrence_total > 1 时传入，见 get_strings()。
         # key 只用于唯一标识和平台同步；导入以 context 中的同值序号定位。
         if occurrence_index is None:
-            full_key = f'{self.jar_file.path}:{self.path}#"{original_constant.string}"'
+            full_key = f'{jar_path}:{class_path}#"{original}"'
         else:
-            full_key = (
-                f'{self.jar_file.path}:{self.path}#'
-                f'"{original_constant.string}":{occurrence_index}'
-            )
+            full_key = f'{jar_path}:{class_path}#"{original}":{occurrence_index}'
 
         # 测量key长度
         full_key_escaped = json.dumps(full_key)[1:-1]
@@ -329,24 +337,21 @@ class JavaClassFile:
         new_string_length: int = new_length - new_path_length
 
         key_hash = hash_string(full_key)
-        path_str = str(self.path)
+        path_str = class_path
         new_path = (
             path_str
             if len(path_str) <= new_path_length
             else path_str[: new_path_length - 1] + '~'
         )
         new_string = (
-            original_constant.string
-            if len(original_constant.string) <= new_string_length
-            else original_constant.string[: new_string_length - 1] + '~'
+            original
+            if len(original) <= new_string_length
+            else original[: new_string_length - 1] + '~'
         )
 
         if occurrence_index is None:
-            return f'{self.jar_file.path}:{new_path}#"{new_string}"@{key_hash}'
-        return (
-            f'{self.jar_file.path}:{new_path}#"{new_string}":'
-            f'{occurrence_index}@{key_hash}'
-        )
+            return f'{jar_path}:{new_path}#"{new_string}"@{key_hash}'
+        return f'{jar_path}:{new_path}#"{new_string}":{occurrence_index}@{key_hash}'
 
     def get_strings(self) -> List[String]:
         strings = []
