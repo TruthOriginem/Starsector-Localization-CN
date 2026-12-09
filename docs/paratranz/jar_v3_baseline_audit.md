@@ -239,5 +239,5 @@ RC8 的 `campaign/A/E` 协议族和 RC9 的 `campaign/super/o0OO` 协议族分�
 运行范围检查类名、常量池描述符及资源，族外只有归档条目摘要，没有找到注册或配置入口。窗口下主动接触霸主巡逻队，
 打开通讯再点击 `Cut the comm link`，回到原舰队交互菜单；JRE 跟踪加载 `FleetInteractionDialogPluginImpl`，未加载
 旧协议族。该现行选项及其他巡逻／任务选项仍需按 `FleetInteractionDialogPluginImpl` 和 `data/campaign/rules.csv` 等实际落点
-分别迁移，不能用旧协议族的同文充数；也未将其他舰队或任务行为视作这一条实机路径已测。17 处旧协议触点不属于表中的
+分别迁移，不能用旧协议族的同文充数。现行巡逻通讯的两个规则标签已另行[试写复核](data_migration_rc9_audit.md)。17 处旧协议触点不属于表中的
 12,518 个普通加载点。
