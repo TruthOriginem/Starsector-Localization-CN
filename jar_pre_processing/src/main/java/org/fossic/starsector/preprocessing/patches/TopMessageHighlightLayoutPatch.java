@@ -22,15 +22,24 @@ import java.util.Set;
 
 /** Reflows top-of-screen messages before resolving their highlight range. */
 public final class TopMessageHighlightLayoutPatch implements JarPatch {
-    private static final String TARGET_CLASS = "com/fs/starfarer/campaign/ui/O00O$o.class";
-    private static final String TARGET_CLASS_NAME = "com/fs/starfarer/campaign/ui/O00O$o";
-    private static final String TARGET_METHOD = "o00000";
     private static final String TARGET_METHOD_DESC = "()V";
-    private static final String LABEL = "com/fs/starfarer/ui/d";
-    private static final String POSITION = "com/fs/starfarer/ui/OO0O";
-    private static final String RENDERER = "com/fs/graphics/A/oo" + "O".repeat(254);
-    private static final String HIGHLIGHT_TEXT_FIELD = "Ò00000";
-    private static final String HIGHLIGHT_METHOD = "Ø00000";
+    private final Target target;
+    private final String autoSizeDescriptor;
+
+    /** Names resolved from the target version's symbol mappings. */
+    public record Target(String owner, String method, String label, String position,
+                         String renderer, String textField, String highlightMethod) {}
+
+    public TopMessageHighlightLayoutPatch() {
+        this(new Target("com/fs/starfarer/campaign/ui/O00O$o", "o00000",
+                "com/fs/starfarer/ui/d", "com/fs/starfarer/ui/OO0O",
+                "com/fs/graphics/A/oo" + "O".repeat(254), "Ò00000", "Ø00000"));
+    }
+
+    public TopMessageHighlightLayoutPatch(Target target) {
+        this.target = target;
+        this.autoSizeDescriptor = "()L" + target.position() + ";";
+    }
 
     @Override
     public String id() {
@@ -49,35 +58,35 @@ public final class TopMessageHighlightLayoutPatch implements JarPatch {
 
     @Override
     public Set<String> targetClasses() {
-        return Set.of(TARGET_CLASS);
+        return Set.of(target.owner() + ".class");
     }
 
     @Override
     public PatchResult applyAndVerify(ClassNode classNode, PatchContext context) {
-        if (!TARGET_CLASS_NAME.equals(classNode.name)) {
+        if (!target.owner().equals(classNode.name)) {
             throw failure(context, "unexpected class " + classNode.name);
         }
         MethodNode method = requireTargetMethod(classNode, context);
         requireOriginalShape(method, context);
 
-        MethodInsnNode setColor = calls(method, LABEL, "setColor", "(Ljava/awt/Color;)V")
+        MethodInsnNode setColor = calls(method, target.label(), "setColor", "(Ljava/awt/Color;)V")
                 .get(0);
         InsnList layout = new InsnList();
         layout.add(new VarInsnNode(Opcodes.ALOAD, 1));
         layout.add(new MethodInsnNode(
-                Opcodes.INVOKEVIRTUAL, LABEL, "autoSize", "()L" + POSITION + ";", false));
+                Opcodes.INVOKEVIRTUAL, target.label(), "autoSize", autoSizeDescriptor, false));
         layout.add(new InsnNode(Opcodes.POP));
         method.instructions.insert(setColor, layout);
         method.maxStack = Math.max(method.maxStack, 1);
 
-        int verified = calls(method, LABEL, "autoSize", "()L" + POSITION + ";").size();
+        int verified = calls(method, target.label(), "autoSize", autoSizeDescriptor).size();
         return PatchResult.of(id(), context.classPath(), 1, 1, verified,
                 "auto-size the final CJK text before resolving its highlight substring");
     }
 
-    private static MethodNode requireTargetMethod(ClassNode classNode, PatchContext context) {
+    private MethodNode requireTargetMethod(ClassNode classNode, PatchContext context) {
         List<MethodNode> methods = classNode.methods.stream()
-                .filter(method -> TARGET_METHOD.equals(method.name)
+                .filter(method -> target.method().equals(method.name)
                         && TARGET_METHOD_DESC.equals(method.desc))
                 .toList();
         if (methods.size() != 1) {
@@ -86,29 +95,29 @@ public final class TopMessageHighlightLayoutPatch implements JarPatch {
         return methods.get(0);
     }
 
-    private static void requireOriginalShape(MethodNode method, PatchContext context) {
-        requireCallCount(method, LABEL, "createSmallInsigniaLabel",
-                "(Ljava/lang/String;Lcom/fs/starfarer/api/ui/Alignment;)L" + LABEL + ";",
+    private void requireOriginalShape(MethodNode method, PatchContext context) {
+        requireCallCount(method, target.label(), "createSmallInsigniaLabel",
+                "(Ljava/lang/String;Lcom/fs/starfarer/api/ui/Alignment;)L" + target.label() + ";",
                 1, context);
-        requireCallCount(method, LABEL, "setColor", "(Ljava/awt/Color;)V", 1, context);
-        requireCallCount(method, LABEL, "autoSize", "()L" + POSITION + ";", 0, context);
-        requireCallCount(method, RENDERER, HIGHLIGHT_METHOD,
+        requireCallCount(method, target.label(), "setColor", "(Ljava/awt/Color;)V", 1, context);
+        requireCallCount(method, target.label(), "autoSize", autoSizeDescriptor, 0, context);
+        requireCallCount(method, target.renderer(), target.highlightMethod(),
                 "(Ljava/lang/String;)V", 1, context);
 
-        MethodInsnNode setColor = calls(method, LABEL, "setColor", "(Ljava/awt/Color;)V")
+        MethodInsnNode setColor = calls(method, target.label(), "setColor", "(Ljava/awt/Color;)V")
                 .get(0);
-        MethodInsnNode highlight = calls(method, RENDERER, HIGHLIGHT_METHOD,
+        MethodInsnNode highlight = calls(method, target.renderer(), target.highlightMethod(),
                 "(Ljava/lang/String;)V").get(0);
         if (indexOf(method, setColor) >= indexOf(method, highlight)) {
             throw failure(context, "highlight call no longer follows label color setup");
         }
 
-        AbstractInsnNode target = previousExecutable(highlight);
-        AbstractInsnNode renderer = previousExecutable(target);
-        if (!(target instanceof FieldInsnNode field)
+        AbstractInsnNode textLoad = previousExecutable(highlight);
+        AbstractInsnNode renderer = previousExecutable(textLoad);
+        if (!(textLoad instanceof FieldInsnNode field)
                 || field.getOpcode() != Opcodes.GETFIELD
-                || !TARGET_CLASS_NAME.equals(field.owner)
-                || !HIGHLIGHT_TEXT_FIELD.equals(field.name)
+                || !target.owner().equals(field.owner)
+                || !target.textField().equals(field.name)
                 || !"Ljava/lang/String;".equals(field.desc)
                 || !(renderer instanceof VarInsnNode load)
                 || load.getOpcode() != Opcodes.ALOAD

@@ -29,13 +29,24 @@ public final class RendererHighlightColorNullPatch implements JarPatch {
     static final String NORMALIZE_COLORS_DESC =
             "([Ljava/awt/Color;Ljava/awt/Color;)[Ljava/awt/Color;";
 
-    private static final String TARGET_CLASS_FILE = RENDERER_CLASS + ".class";
     private static final String COLOR_DESC = "Ljava/awt/Color;";
     private static final String COLOR_ARRAY_DESC = "[Ljava/awt/Color;";
     private static final String COLOR_ARRAY_SETTER_DESC = "(" + COLOR_ARRAY_DESC + ")V";
-    private static final String DEFAULT_HIGHLIGHT_FIELD = "Ô00000";
-    private static final String HIGHLIGHT_COLORS_FIELD = "ØÓ0000";
     private static final String TEMPLATE_METHOD = "normalizeHighlightColorsTemplate";
+
+    private final Target target;
+
+    /** Names resolved from the target version's symbol mapping. */
+    public record Target(String owner, String setColorsMethod,
+                         String defaultColorField, String colorsField) {}
+
+    public RendererHighlightColorNullPatch() {
+        this(new Target(RENDERER_CLASS, "o00000", "Ô00000", "ØÓ0000"));
+    }
+
+    public RendererHighlightColorNullPatch(Target target) {
+        this.target = target;
+    }
 
     @Override
     public String id() {
@@ -54,12 +65,12 @@ public final class RendererHighlightColorNullPatch implements JarPatch {
 
     @Override
     public Set<String> targetClasses() {
-        return Set.of(TARGET_CLASS_FILE);
+        return Set.of(target.owner() + ".class");
     }
 
     @Override
     public PatchResult applyAndVerify(ClassNode classNode, PatchContext context) {
-        if (!RENDERER_CLASS.equals(classNode.name)) {
+        if (!target.owner().equals(classNode.name)) {
             throw failure(context, "unexpected class " + classNode.name);
         }
 
@@ -73,7 +84,7 @@ public final class RendererHighlightColorNullPatch implements JarPatch {
         int injectedMethods = countMethods(
                 classNode, INJECTED_METHOD, NORMALIZE_COLORS_DESC);
         int calls = countCalls(
-                classNode, RENDERER_CLASS, INJECTED_METHOD, NORMALIZE_COLORS_DESC);
+                classNode, target.owner(), INJECTED_METHOD, NORMALIZE_COLORS_DESC);
         int verified = injectedMethods == 1 && calls == 1 ? 1 : 0;
         return PatchResult.of(id(), context.classPath(), 1, 1, verified,
                 "normalize null per-range colors to the renderer default without mutating callers");
@@ -103,14 +114,14 @@ public final class RendererHighlightColorNullPatch implements JarPatch {
         return normalized;
     }
 
-    private static MethodNode requireHighlightColorSetter(
+    private MethodNode requireHighlightColorSetter(
             ClassNode node, PatchContext context) {
         long defaultFields = node.fields.stream()
-                .filter(field -> DEFAULT_HIGHLIGHT_FIELD.equals(field.name)
+                .filter(field -> target.defaultColorField().equals(field.name)
                         && COLOR_DESC.equals(field.desc))
                 .count();
         long arrayFields = node.fields.stream()
-                .filter(field -> HIGHLIGHT_COLORS_FIELD.equals(field.name)
+                .filter(field -> target.colorsField().equals(field.name)
                         && COLOR_ARRAY_DESC.equals(field.desc))
                 .count();
         if (defaultFields != 1 || arrayFields != 1) {
@@ -119,7 +130,7 @@ public final class RendererHighlightColorNullPatch implements JarPatch {
         }
 
         List<MethodNode> methods = node.methods.stream()
-                .filter(method -> "o00000".equals(method.name)
+                .filter(method -> target.setColorsMethod().equals(method.name)
                         && COLOR_ARRAY_SETTER_DESC.equals(method.desc))
                 .toList();
         if (methods.size() != 1) {
@@ -132,8 +143,8 @@ public final class RendererHighlightColorNullPatch implements JarPatch {
         for (AbstractInsnNode insn : setter.instructions) {
             if (insn instanceof FieldInsnNode field
                     && field.getOpcode() == Opcodes.PUTFIELD
-                    && RENDERER_CLASS.equals(field.owner)
-                    && HIGHLIGHT_COLORS_FIELD.equals(field.name)
+                    && target.owner().equals(field.owner)
+                    && target.colorsField().equals(field.name)
                     && COLOR_ARRAY_DESC.equals(field.desc)) {
                 stores++;
             }
@@ -193,13 +204,13 @@ public final class RendererHighlightColorNullPatch implements JarPatch {
         return copy;
     }
 
-    private static void injectNormalizationCall(MethodNode setter) {
+    private void injectNormalizationCall(MethodNode setter) {
         InsnList code = new InsnList();
         code.add(new VarInsnNode(Opcodes.ALOAD, 1));
         code.add(new VarInsnNode(Opcodes.ALOAD, 0));
-        code.add(new FieldInsnNode(Opcodes.GETFIELD, RENDERER_CLASS,
-                DEFAULT_HIGHLIGHT_FIELD, COLOR_DESC));
-        code.add(new MethodInsnNode(Opcodes.INVOKESTATIC, RENDERER_CLASS,
+        code.add(new FieldInsnNode(Opcodes.GETFIELD, target.owner(),
+                target.defaultColorField(), COLOR_DESC));
+        code.add(new MethodInsnNode(Opcodes.INVOKESTATIC, target.owner(),
                 INJECTED_METHOD, NORMALIZE_COLORS_DESC, false));
         code.add(new VarInsnNode(Opcodes.ASTORE, 1));
         setter.instructions.insert(code);
