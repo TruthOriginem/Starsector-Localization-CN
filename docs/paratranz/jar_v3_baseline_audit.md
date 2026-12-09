@@ -198,6 +198,22 @@ JRE 按原版启动器的 `-noverify` 设置加载及读取成员签名。这里
 其余 2,322 处方法变化点继续留在隔离复核队列。优先从 474 处中追踪拼接结果、返回值和格式化实参到最终 UI，
 排除逻辑比较、内部标识和不可分离的混用；之后再处理尚缺定位证据的 1,848 处。
 
+### 重跑方法内用途追踪
+
+`LiteralUseEvidence` 只读指定的已定位 Jar。从仓库根目录运行：
+
+```powershell
+mvn -q -f jar_pre_processing/pom.xml '-Dfile.encoding=UTF-8' compile exec:java `
+    '-Dexec.mainClass=org.fossic.starsector.preprocessing.LiteralUseEvidence' `
+    "-Dexec.args=`"$stagedJar`" `"$requestsTsv`""
+```
+
+输入是 UTF-8 无表头的五列 TSV：旧 key、斜线路径类名、方法名、JVM 描述符、从 0 开始的 ASM 可执行指令序号。
+序号只用于当前已定位的 Jar，不用于跨版本匹配。输出记录每条数据流边、使用指令及实参位置（实例调用的接收者占第 0 位），
+`forward_to` 表示继续追踪的来源，`merged` 表示入边汇合。它能跟踪局部变量、栈复制、本地 `StringBuilder` 的拼接结果，以及
+`String.format` 和 `String.valueOf(Object)` 的返回值。同一分配点的多次 `toString()` 都作为候选；返回值、字段、数组写入
+和未知调用留作边界供复核。工具不判断词条用途、不校验格式串译文，也不批准写入。
+
 ## 专用处理队列
 
 | 分类 | 条目与处置 |
