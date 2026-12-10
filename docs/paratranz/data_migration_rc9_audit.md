@@ -9,11 +9,11 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,325 | 5,144 条选项、3,054 条正文、127 条脚本的显示参数 |
-| 规则同源候选待核对 | 3,928 | 其中 2,855 条正文关联待核实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,333 | 5,144 条选项、3,062 条正文、127 条脚本的显示参数 |
+| 规则同源候选待核对 | 3,920 | 高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 501 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,413 处已试写，5 处已核销，4,429 处待核对** |
+| **合计** | **17,847** | **13,421 处已试写，5 处已核销，4,421 处待核对** |
 
 ## 非规则文件隔离重建
 
@@ -209,6 +209,14 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_firebest_story_rc9 --baseline $ChainBodyOut --stock "$Core/data/campaign/rules.csv" --output $StoryBodyOut
+```
+
+### 锁定市场入口的 FireAll 正文
+
+[Mazalot 和 Asharu 的 8 个旧正文](../../para_tranz/temporary_scripts/rule_body_fireall_market_rc9.tsv)按原版[完整派发桶](../../para_tranz/temporary_scripts/rule_body_fireall_market_routes_rc9.json)及[市场入口图](../../para_tranz/temporary_scripts/rule_body_fireall_market_graph_rc9.json)写入。只放行 Virens 及 Asharu 酒馆已核对的字面正文。53 个选项门槛、两个目标桶的 16 条选项规则及 Kanta 拦截器保持原样；Virens 两条带连字符的竞争分支只作对照，不写入。附带 JRE 通过 72 对正常场景及 2 对 Kanta 重入场景，核对 15 个选项 ID；上游 Hesperus／Elek 的 20 对定向回归仍通过。完整 674 文件层只变 `rules.csv` 的 8 个 `text` 字段，逆替换后恢复基底字节。未实机游玩。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_fireall_market_rc9 --baseline $StoryBodyOut --stock "$Core/data/campaign/rules.csv" --output $MarketBodyOut
 ```
 
 ### 势力关系正文
