@@ -319,6 +319,122 @@ class DataBatchTest(unittest.TestCase):
                     guard_rule(source, dict(source, text='你好'), source, 'text')
                 )
 
+    def test_body_and_small_text_are_independently_written(self):
+        item = CsvMapItem('csv', RULES, 'id', ['text', 'options', 'script'])
+        before = 'EndConversation DO_NOT_FIRE\nAddTextSmall "Gained cargo" highlight'
+        after = before.replace('Gained cargo', '已收到货物')
+        csv_script = before.replace('"', '""')
+        old = (
+            'id,trigger,conditions,script,text,options\r\n'
+            f'r1,Open,,"{csv_script}",Hello,leave:Leave\r\n'
+        )
+        translated_script = old.replace('Gained cargo', '已收到货物')
+        translated_body = old.replace('Hello', '你好')
+        both = translated_script.replace('Hello', '你好')
+        zh = both.replace('leave:Leave', 'leave:离开')
+        text = Candidate(
+            'csv',
+            RULES,
+            'rules.csv#r1$text',
+            'same_key_same_source_candidate',
+            'Hello',
+            '你好',
+            'Hello',
+        )
+        script = Candidate(
+            'csv',
+            RULES,
+            'rules.csv#r1$script',
+            'review_rule_action_or_markup',
+            before,
+            after,
+            before,
+        )
+        for candidates, expected in (
+            ([text], translated_body),
+            ([script], translated_script),
+            ([text, script], both),
+        ):
+            with self.subTest(candidates=candidates):
+                self.assertEqual(
+                    materialize(old, zh, old, RULES, item, candidates),
+                    (expected, [row.key for row in candidates], {}),
+                )
+
+    def test_body_holds_unproven_small_text_differences_and_other_commands(self):
+        script = 'ShowDefaultVisual\nAddTextSmall "Use the $name now" highlight'
+        before = {
+            'trigger': 'Open',
+            'conditions': '',
+            'script': script,
+            'text': 'Hello $name',
+            'options': '',
+        }
+        after = script.replace('Use the $name now', '请使用 $name')
+        zh = dict(before, text='你好 $name', script=after)
+        self.assertIsNone(guard_rule(before, zh, before, 'text'))
+        for bad in (
+            after.replace('highlight', 'good'),
+            after.replace('$name', '$other'),
+            after.replace('请使用', '[请使用]'),
+            after.replace('"请使用 $name"', '"请使用\nOR\n$name"'),
+            after.replace('ShowDefaultVisual', 'HideVisual'),
+            after.replace('AddTextSmall', 'Highlight'),
+        ):
+            with self.subTest(script=bad):
+                self.assertIsNotNone(
+                    guard_rule(before, dict(zh, script=bad), before, 'text')
+                )
+        for line in (
+            'Highlight "Hello"',
+            'SetTextHighlights "Hello"',
+            'Call $mission update',
+            'FireAll Leaf',
+        ):
+            with self.subTest(line=line):
+                audit = RuleDispatchAudit(
+                    {'leaf': dict(before, trigger='Leaf', script='')}
+                )
+                source = dict(before, script=f'{script}\n{line}')
+                localized = dict(zh, script=f'{after}\n{line}')
+                self.assertIsNotNone(
+                    guard_rule(source, localized, source, 'text', audit)
+                )
+        for column in before:
+            with self.subTest(column=column):
+                self.assertEqual(
+                    guard_rule(before, zh, before | {column: 'changed'}, 'text'),
+                    f'RC9 同规则的 {column} 变化',
+                )
+        self.assertEqual(
+            guard_rule(before, dict(zh, text='你好'), before, 'text'),
+            '变量拼写或次数不同',
+        )
+
+    def test_end_conversation_requires_exact_no_dispatch_argument(self):
+        for command in (
+            'EndConversation',
+            'EndConversation NO_CONTINUE',
+            'EndConversation $endMode',
+            'EndConversation DO_NOT_FIRE true',
+            'EndConversation DO_NOT_FIRE\nFireAll Leaf',
+        ):
+            with self.subTest(command=command):
+                audit = RuleDispatchAudit(
+                    {'r1': {'trigger': 'Leaf', 'conditions': '', 'script': command}}
+                )
+                self.assertFalse(audit.script_is_independent('FireBest Leaf'))
+        audit = RuleDispatchAudit(
+            {
+                'r1': {
+                    'trigger': 'Leaf',
+                    'conditions': '',
+                    'script': 'EndConversation DO_NOT_FIRE',
+                }
+            }
+        )
+        self.assertTrue(audit.script_is_independent('FireBest Leaf'))
+
     def test_script_copies_only_proven_display_argument(self):
         before = 'ShowDefaultVisual\nAddTextSmall "Use the $name now" highlight'
         after = 'ShowDefaultVisual\nAddTextSmall "请使用 $name" highlight'

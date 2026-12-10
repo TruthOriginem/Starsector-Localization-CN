@@ -48,6 +48,8 @@ CONDITION = re.compile(
 STATIC_FIRE_BEST = re.compile(
     r'FireBest[ \t]+([A-Za-z_][A-Za-z_0-9]*)(?:[ \t]+(?:true|false))?\Z'
 )
+# RC9 的字面量 DO_NOT_FIRE 跳过 reinit、FireBest 和 FireAll；其余参数不推断。
+END_CONVERSATION_NO_DISPATCH = re.compile(r'EndConversation[ \t]+DO_NOT_FIRE\Z')
 ADD_TEXT_SMALL = re.compile(
     r'(?P<prefix>\s*AddTextSmall[ \t]+")(?P<label>[^"\\\r\n]+)'
     r'(?P<suffix>"(?:[ \t]+(?:highlight|positive|negative|good|bad))?[ \t]*)\Z'
@@ -60,6 +62,7 @@ def independent_command(line: str) -> bool:
         not command
         or command.startswith('#')
         or command.split()[0] in TEXT_INDEPENDENT
+        or END_CONVERSATION_NO_DISPATCH.fullmatch(command) is not None
         or MEMORY_COMMAND.fullmatch(command) is not None
     )
 
@@ -227,12 +230,15 @@ def guard_rule(
         return check_options(source[column], localized[column])
     if column == 'text':
         script = target['script']
-        independent = (
-            dispatch.script_is_independent(script)
-            if dispatch is not None
-            else all(independent_command(line) for line in script.split('\n'))
-        )
-        if source['script'] != localized['script'] or not independent:
+        if script != localized['script']:
+            # Verify every unchanged line and every AddTextSmall edit even when
+            # the batch is only writing the body. Keep dispatch out of this path.
+            independent = check_script_display(script, localized['script']) is None
+        elif dispatch is not None:
+            independent = dispatch.script_is_independent(script)
+        else:
+            independent = all(independent_command(line) for line in script.split('\n'))
+        if not independent:
             return '正文关联脚本，需联合验证高亮和行为'
         return check_rule_text(source[column], localized[column])
     if column == 'script':
