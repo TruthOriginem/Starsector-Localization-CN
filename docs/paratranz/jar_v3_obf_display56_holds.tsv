@@ -1,0 +1,15 @@
+old_key	original_json	draft_json	hold_reason
+starfarer_obf.jar#001156	"""Around 50% fewer star systems compared to normal."""	"""与正常相比，星系数量降低了约 50%。"""	保持原译不通过现有守卫：starfarer_obf.jar#001156: unsupported percent sequence in original
+starfarer_obf.jar#002440	"""increased effectiveness of ground operations"""	"""地面作战的效率"""	进入 MutableStat 修改项描述，未独立核清所生成描述行的所有消费者。
+starfarer_obf.jar#002441	"""reduction to marine casualties suffered during ground operations"""	"""地面作战的伤亡"""	进入 MutableStat 修改项描述，未独立核清所生成描述行的所有消费者。
+starfarer_obf.jar#002442	"""Base value: %s per unit"""	"""基础价值：{%s} 每单位"""	旧译使用 {%s}，涉及动态单价格式与高亮，不在本轮加守卫。
+starfarer_obf.jar#002443	"""Industry"""	"""工业设施"""	随后与 Type: %s 共同入段落；两种类型名和模板留在同一组单审。
+starfarer_obf.jar#002444	"""Structure"""	"""其他设施"""	随后与 Type: %s 共同入段落；两种类型名和模板留在同一组单审。
+starfarer_obf.jar#002445	"""Type: %s"""	"""类型：{%s}"""	同文 Type: %s 在 Codex 不同类别重复；工商业模板旧译使用 {%s}，本批不扩展守卫。
+starfarer_obf.jar#002446	"""the colony"""	"""殖民地"""	原始值进入模板 token Map；需同组验证大小写及替换次序，不独写。
+starfarer_obf.jar#002447	"""The colony"""	"""殖民地"""	原始值进入模板 token Map；需同组验证大小写及替换次序，不独写。
+starfarer_obf.jar#002448	"""the colony"""	"""殖民地"""	原始值进入模板 token Map；需同组验证大小写及替换次序，不独写。
+starfarer_obf.jar#002449	"""The colony"""	"""殖民地"""	原始值进入模板 token Map；需同组验证大小写及替换次序，不独写。
+starfarer_obf.jar#002450	"""Can be upgraded to: %s"""	"""可升级至：{%s}"""	动态设施名称与颜色高亮模板；旧译花括号暂不纳入。
+starfarer_obf.jar#002451	"""Can be upgraded from: %s"""	"""可从此升级：{%s}"""	动态设施名称与颜色高亮模板；旧译花括号暂不纳入。
+starfarer_obf.jar#002454	"""Construction cost: %s"""	"""建造成本：{%s}"""	动态建造成本与颜色高亮模板；旧译花括号暂不纳入。

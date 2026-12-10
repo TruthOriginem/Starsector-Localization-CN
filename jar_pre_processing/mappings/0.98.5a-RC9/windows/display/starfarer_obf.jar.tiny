@@ -512,6 +512,7 @@ c	com/fs/starfarer/campaign/ui/marketinfo/V	shadow/starfarer_obf/class_000173
 c	com/fs/starfarer/campaign/ui/marketinfo/b	shadow/starfarer_obf/class_000182
 	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000315
 	m	(Lcom/fs/starfarer/ui/public;I)V	dialogDismissed	method_000316
+	m	(Lcom/fs/starfarer/api/campaign/econ/Industry;Lcom/fs/starfarer/campaign/ui/marketinfo/intnew;Lcom/fs/starfarer/api/campaign/econ/MarketAPI$MarketInteractionMode;Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
 c	com/fs/starfarer/campaign/ui/marketinfo/b$2	shadow/starfarer_obf/class_000183
 	m	(Z)V	createImpl	method_000317
 c	com/fs/starfarer/campaign/ui/marketinfo/b$3	shadow/starfarer_obf/class_000184
@@ -662,6 +663,7 @@ c	com/fs/starfarer/codex2/CodexDetailPanel	shadow/starfarer_obf/class_000233
 	m	(FF)V	<init>	<init>
 	m	(Lcom/fs/starfarer/api/impl/codex/CodexEntryPlugin;Lcom/fs/starfarer/codex2/CodexDialog;)Lcom/fs/starfarer/ui/z;	createRelatedEntriesPanel	method_000409
 	m	(Ljava/lang/String;Ljava/util/Set;ZLcom/fs/starfarer/campaign/ui/UITable$Oo;)Lcom/fs/starfarer/ui/z;	createRelatedEntriesPanel	method_000410
+	m	(Lcom/fs/starfarer/api/impl/codex/CodexEntryPlugin;Lcom/fs/starfarer/codex2/CodexDialog;)V	showDetail	method_000411
 c	com/fs/starfarer/codex2/CodexDetailPanel$2	shadow/starfarer_obf/class_000234
 	m	(Z)V	createImpl	method_000412
 c	com/fs/starfarer/codex2/CodexDialog	shadow/starfarer_obf/class_000235
@@ -969,6 +971,8 @@ c	com/fs/starfarer/coreui/refit/auto/F	shadow/starfarer_obf/class_000365
 	m	()V	<init>	<init>
 c	com/fs/starfarer/coreui/refit/auto/FleetActionMenu	shadow/starfarer_obf/class_000368
 	m	(F)V	Ò00000	method_000628
+	m	()V	ø00000	method_000627
+	m	(FF)V	sizeChanged	method_000626
 c	com/fs/starfarer/coreui/refit/auto/FleetActionMenu$1	shadow/starfarer_obf/class_000369
 	m	(Z)V	createImpl	method_000629
 c	com/fs/starfarer/coreui/refit/auto/FleetActionMenu$2	shadow/starfarer_obf/class_000370
@@ -1503,3 +1507,9 @@ c	com/fs/graphics/oOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
 	m	()Ljava/lang/String;	int	patch_colonyLayout
 	m	([Z)V	o00000	patch_colonyMask
 	m	([I)V	o00000	patch_colonyPaletteIndices
+c	com/fs/starfarer/campaign/command/MarketTooltipFactory$1	shadow/starfarer_obf/class_000051
+	m	(Z)V	createImpl	method_000120
+c	com/fs/starfarer/campaign/command/OutpostItemRow	shadow/starfarer_obf/class_000059
+	m	()V	recreate	method_000130
+c	com/fs/starfarer/campaign/ui/marketinfo/ShippingPanel	shadow/starfarer_obf/class_000179
+	m	(FF)V	sizeChanged	method_000311
