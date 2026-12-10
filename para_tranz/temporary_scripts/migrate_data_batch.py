@@ -24,6 +24,11 @@ from para_tranz.json_loader.json_file import (
     _parse_path_segments,
     _traverse_path,
 )
+from para_tranz.temporary_scripts.design_type_aliases import (
+    PALETTE,
+    SETTINGS,
+    add_design_type_aliases,
+)
 from para_tranz.temporary_scripts.rule_data_guards import (
     guard_rule,
     rule_rows,
@@ -279,6 +284,7 @@ def materialize(
     old_structure_matches = not have_positional_json or structure(
         old, old_sites
     ) == structure(translated, old_zh)
+    palette_rows = []
     edits = []
     expected = {key: site.value for key, site in sites.items()}
     written = []
@@ -287,6 +293,15 @@ def materialize(
         if row.status == 'unchanged_file_candidate' and old != new:
             raise ValueError(f'台账中的同文件前提不成立：{path}')
         if row.key.endswith('#key'):
+            if (
+                isinstance(item, JsonMapItem)
+                and path == SETTINGS
+                and row.key.startswith(f'{path}$.{PALETTE}')
+            ):
+                segments = _parse_exact_path(row.key[len(path) : -len('#key')])
+                if segments == [PALETTE, row.source] and row.source == row.target:
+                    palette_rows.append(row)
+                    continue
             held[row.key] = 'JSON 键重命名须核对用法和旁路引用'
             continue
         if (
@@ -347,6 +362,16 @@ def materialize(
             for a, b in zip(u, v, strict=True)
         ) != len(written):
             raise ValueError(f'实际变化的 CSV 字段数与清单不符：{path}')
+    if palette_rows:
+        pairs = {row.source: row.translation for row in palette_rows}
+        if len(pairs) != len(palette_rows):
+            raise ValueError('重复设计色映射')
+        try:
+            result = add_design_type_aliases(old, translated, result, pairs)
+        except (ValueError, UserWarning) as error:
+            held.update({row.key: str(error) for row in palette_rows})
+        else:
+            written.extend(row.key for row in palette_rows)
     return result, written, held
 
 

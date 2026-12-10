@@ -1,5 +1,6 @@
 import unittest
 
+from para_tranz.temporary_scripts.design_type_aliases import SETTINGS
 from para_tranz.temporary_scripts.migrate_data_batch import (
     RULES,
     Candidate,
@@ -206,3 +207,41 @@ class DataBatchTest(unittest.TestCase):
         self.assertIsNotNone(
             check_script_display(before + '\nFireAll Extra', after + '\nFireAll Extra')
         )
+
+    def test_design_alias_uses_current_color_and_preserves_english(self):
+        item = JsonMapItem('json', SETTINGS, ['$.designTypeColors.$key'])
+        old = (
+            '{\n "designTypeColors":{\n'
+            '  "Common":[1,2,3,255],\n  "Common":[1,2,3,255],\n },\n "other":1\n}\n'
+        )
+        zh = old.replace('"Common"', '"普通"', 1)
+        current = (
+            '{\r\n "designTypeColors":{\r\n'
+            '  "Common":[4,5,6,255], # Keep\r\n },\r\n "other":2\r\n}\r\n'
+        )
+        key = f'{SETTINGS}$.designTypeColors.Common#key'
+        row = Candidate(
+            'json',
+            SETTINGS,
+            key,
+            'same_key_same_source_candidate',
+            'Common',
+            '普通',
+            'Common',
+        )
+        result, written, held = materialize(old, zh, current, SETTINGS, item, [row])
+        self.assertEqual(
+            result,
+            current.replace('  "Common"', ' \t"普通":[4,5,6,255],\r\n  "Common"'),
+        )
+        self.assertEqual(written, [key])
+        self.assertFalse(held)
+        conflict = old.replace(
+            '"Common":[1,2,3,255],\n },', '"Common":[1,2,4,255],\n },'
+        )
+        result, written, held = materialize(
+            conflict, zh, current, SETTINGS, item, [row]
+        )
+        self.assertEqual(result, current)
+        self.assertEqual(written, [])
+        self.assertIn(key, held)
