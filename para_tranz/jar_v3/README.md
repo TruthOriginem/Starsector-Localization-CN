@@ -1,14 +1,15 @@
 # Jar v3 本地快照：审阅原子组
 
 组表用于必须一起写入的同 Jar 显示词条，例如正文与高亮，或动态拼接的前后半句。
-从仓库根目录运行；先用 API 稳定目录和对应版本绑定生成 `$ApiManifest`，确认其中已包含组表的全部 key：
+从仓库根目录运行；先用各 Jar 的稳定目录和对应版本绑定生成清单，确认清单包含该 Jar 组表的全部 key：
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_snapshot import $ApiManifest $ApiReviewed $ApiWrites --review-groups para_tranz/jar_v3/review_groups/starfarer.api.jar.tsv
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_snapshot import $ObfManifest $ObfReviewed $ObfWrites --review-groups para_tranz/jar_v3/review_groups/starfarer_obf.jar.tsv
 ```
 
 `--review-groups` 可与 `--literal-percent-sites $ApiLiteralPercentSites` 同时传入；省略原子组参数则沿用原流程。
-[API 组表](review_groups/starfarer.api.jar.tsv) 仅用于 API Jar；不得用于混淆 Jar 或缺少组员的旧清单。
+[API 组表](review_groups/starfarer.api.jar.tsv)与[混淆 Jar 组表](review_groups/starfarer_obf.jar.tsv)不可互用，也不得用于缺少组员的旧清单。
 
 组表是 UTF-8 TSV，表头为 `group<TAB>key`（`<TAB>` 表示制表符），每行登记一个稳定 key，不含版本或指令序号。
 组名以 ASCII 字母或数字开头，其余字符可为 ASCII 字母、数字、`_` 或 `-`。表内至少有一条成员记录；

@@ -325,6 +325,8 @@ c	com/fs/starfarer/campaign/save/CampaignGameManager	shadow/starfarer_obf/class_
 	m	(Ljava/io/File;Ljava/io/File;)V	super	method_000191
 	m	(Ljava/lang/String;Lcom/fs/starfarer/campaign/oOoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO;Lcom/fs/starfarer/campaign/CampaignEngine$o;ZZ)Ljava/lang/String;	super	method_000192
 	m	(Ljava/io/File;)V	Ó00000	method_000193
+	m	(Lcom/fs/starfarer/campaign/CampaignEngine$o;JZ)Ljava/lang/String;	super	method_000188
+	m	(Lcom/fs/starfarer/campaign/save/F;Lcom/fs/starfarer/campaign/CampaignState;)Ljava/lang/String;	super	method_000189
 c	com/fs/starfarer/campaign/save/CampaignGameManager$2	shadow/starfarer_obf/class_000096
 	m	(II)V	o00000	method_000194
 c	com/fs/starfarer/campaign/save/D	shadow/starfarer_obf/class_000103
@@ -759,6 +761,7 @@ c	com/fs/starfarer/combat/tasks/CombatTaskManager	shadow/starfarer_obf/class_000
 	m	()V	orderFullRetreat	method_000466
 c	com/fs/starfarer/coreui/B	shadow/starfarer_obf/class_000290
 	m	(I)V	dismiss	method_000500
+	m	(FF)V	sizeChanged	method_000501
 c	com/fs/starfarer/coreui/CaptainPickerDialog	shadow/starfarer_obf/class_000292
 	m	()V	recreate	review_site_002844
 	m	(F)V	advance	method_000504
@@ -868,6 +871,7 @@ c	com/fs/starfarer/coreui/oOOO/oooOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
 	m	()V	this.return	method_000473
 c	com/fs/starfarer/coreui/oOOO/void	shadow/starfarer_obf/class_000269
 	m	(Lcom/fs/starfarer/coreui/oOOO/void$o;FFLcom/fs/starfarer/ui/newui/S;)V	<init>	<init>
+	m	(Lcom/fs/starfarer/api/campaign/SectorEntityToken;)V	centerOnEntity	method_000471
 c	com/fs/starfarer/coreui/oOOO/void$o	com/fs/starfarer/coreui/A/G$o
 c	com/fs/starfarer/coreui/oOoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO	shadow/starfarer_obf/class_000294
 	m	(Ljava/lang/String;Lcom/fs/starfarer/api/util/Highlights;Lcom/fs/starfarer/campaign/CharacterStats;Lcom/fs/starfarer/campaign/CharacterStats;Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
@@ -1026,6 +1030,7 @@ c	com/fs/starfarer/coreui/t	shadow/starfarer_obf/class_000328
 	m	(Lcom/fs/starfarer/api/characters/PersonAPI;)V	showUnremovable	method_000562
 	m	()V	Ôo0000	method_000564
 	m	()V	recreate	method_000561
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000560
 c	com/fs/starfarer/coreui/t$1	shadow/starfarer_obf/class_000329
 	m	(Z)V	createImpl	method_000565
 c	com/fs/starfarer/coreui/t$10	shadow/starfarer_obf/class_000334
@@ -1519,3 +1524,11 @@ c	com/fs/starfarer/coreui/refit/wgd2/WeaponGroupDialogV2	shadow/starfarer_obf/cl
 	m	(Lcom/fs/starfarer/coreui/refit/U;Lcom/fs/starfarer/loading/specs/HullVariantSpec;Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
 c	com/fs/starfarer/tutorial/oOoO	shadow/starfarer_obf/class_000478
 	m	()V	createScript	method_000802
+c	com/fs/starfarer/coreui/oOOO/A	shadow/starfarer_obf/class_000268
+	m	(Lcom/fs/starfarer/coreui/oOOO/B;)Lcom/fs/starfarer/coreui/oOOO/returnsuper;	Object	method_000469
+	m	(Lcom/fs/starfarer/ui/classnew;Ljava/lang/Object;)V	o00000	method_000467
+	m	(Lcom/fs/starfarer/util/oOOO/new;)V	o00000	method_000468
+c	com/fs/starfarer/coreui/oOOO/B	com/fs/starfarer/coreui/A/ooOO
+c	com/fs/starfarer/coreui/oOOO/ooOO	shadow/starfarer_obf/class_000273
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	o00000	method_000481
+c	com/fs/starfarer/coreui/oOOO/returnsuper	com/fs/starfarer/coreui/A/X
