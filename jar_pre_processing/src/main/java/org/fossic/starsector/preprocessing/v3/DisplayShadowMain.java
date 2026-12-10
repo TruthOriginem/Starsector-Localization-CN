@@ -58,6 +58,7 @@ public final class DisplayShadowMain {
         var codexProducer = obfMap.owner(CodexTooltipDisplayPatch.PRODUCER_OWNER);
         var personNone = obfMap.owner(PersonNoneDisplayPatch.OWNER);
         var crNoun = obfMap.owner(CombatReadinessNounDisplayPatch.OWNER);
+        var shipDetail = obfMap.owner(ShipDetailStatDisplayPatch.OWNER);
         var colony = obfMap.owner(ColonyWarningDisplayPatch.OWNER);
         var colonyTooltip = obfMap.owner(ColonyWarningDisplayPatch.TOOLTIP);
         var colonyLabel = obfMap.owner(ColonyWarningDisplayPatch.LABEL);
@@ -88,7 +89,11 @@ public final class DisplayShadowMain {
                 planetTitle.entry(), bake(stock.resolve(OBF), input.resolve(OBF), planetTitle, sites, MarketPlanetTitleDisplayPatch::apply),
                 colony.entry(), bake(stock.resolve(OBF), input.resolve(OBF), colony, sites, ColonyWarningDisplayPatch::apply),
                 personNone.entry(), bake(stock.resolve(OBF), input.resolve(OBF), personNone, sites, PersonNoneDisplayPatch::apply),
-                crNoun.entry(), bake(stock.resolve(OBF), input.resolve(OBF), crNoun, sites, CombatReadinessNounDisplayPatch::apply));
+                crNoun.entry(), bake(stock.resolve(OBF), input.resolve(OBF), crNoun, sites, CombatReadinessNounDisplayPatch::apply),
+                shipDetail.entry(), bake(stock.resolve(OBF), input.resolve(OBF), shipDetail, sites, (map, before, after) -> {
+                    ShipDetailStatDisplayPatch.apply(map, before, after);
+                    ShipDetailPhaseDisplayPatch.apply(map, before, after);
+                }));
         var stage = Files.createTempDirectory(parent, "display-");
         try {
             rewrite(input.resolve(API), stage.resolve(API), apiEdits);
@@ -105,7 +110,7 @@ public final class DisplayShadowMain {
         }
         System.out.println("Display ASM verified: " + api.entry() + ", " + skill.entry() + ", " + picker.entry()
                 + ", " + adminCommodity.entry() + ", " + adminMarket.entry() + ", " + codex.entry() + ", " + planetTitle.entry()
-                + ", " + colony.entry() + ", " + personNone.entry() + ", " + crNoun.entry());
+                + ", " + colony.entry() + ", " + personNone.entry() + ", " + crNoun.entry() + ", " + shipDetail.entry());
     }
 
     @FunctionalInterface

@@ -62,13 +62,18 @@ starfarer_obf.jar#001942	asm	殖民地威胁段由局部 ASM 重新组成自然�
 starfarer_obf.jar#001943	asm	殖民地威胁段由局部 ASM 重新组成自然中文；在当前标签的实际排版字符范围设置势力色与负面色。保留受委任分支、势力名获取和全局渲染器。
 starfarer_obf.jar#001944	asm	殖民地威胁段由局部 ASM 重新组成自然中文；在当前标签的实际排版字符范围设置势力色与负面色。保留受委任分支、势力名获取和全局渲染器。
 starfarer_obf.jar#001945	asm	殖民地威胁段由局部 ASM 重新组成自然中文；在当前标签的实际排版字符范围设置势力色与负面色。保留受委任分支、势力名获取和全局渲染器。
+starfarer_obf.jar#002182	asm	两个布局以 spec ID phasecloak 辨别内置相位线圈；缺省或内置的原版名称显示为「相位线圈」，原防御分类、getter 次数、第三方同名与异名保留。
 starfarer_obf.jar#002184	internal_control	RC9 @378 只作为 @379 String.equals 参数；另一值来自舰船系统名称或默认值。保留英文比较，显示 fallback 另见 #002182。
+starfarer_obf.jar#002192	asm	不改传入格式化的 Shield arc；仅末端六种行调用换标题，护盾角度上限、数值、颜色与高亮不动。
+starfarer_obf.jar#002200	asm	数值格式化继续读取原英文；末端行调用换标题，正负修正、颜色及其他标题不动。
 starfarer_obf.jar#002238	retired_use	RC8 @1387 的正常后勤分支舰级 switch 输出到 @1412；RC9 正常分支燃料行 @1458 后不再构造此行。唯一同文在不可用分支，已用独立旧 key #002202 写入，保留其原分支。
 starfarer_obf.jar#002239	retired_use	RC8 @1387 的正常后勤分支舰级 switch 输出到 @1412；RC9 正常分支燃料行 @1458 后不再构造此行。唯一同文在不可用分支，已用独立旧 key #002203 写入，保留其原分支。
 starfarer_obf.jar#002240	retired_use	RC8 @1387 的正常后勤分支舰级 switch 输出到 @1412；RC9 正常分支燃料行 @1458 后不再构造此行。唯一同文在不可用分支，已用独立旧 key #002204 写入，保留其原分支。
 starfarer_obf.jar#002241	retired_use	RC8 @1387 的正常后勤分支舰级 switch 输出到 @1412；RC9 正常分支燃料行 @1458 后不再构造此行。唯一同文在不可用分支，已用独立旧 key #002205 写入，保留其原分支。
 starfarer_obf.jar#002242	retired_use	RC8 @1387 的正常后勤分支舰级 switch 输出到 @1412；RC9 正常分支燃料行 @1458 后不再构造此行。唯一同文在不可用分支，已用独立旧 key #002206 写入，保留其原分支。
+starfarer_obf.jar#002246	asm	两个布局以 spec ID phasecloak 辨别内置相位线圈；缺省或内置的原版名称显示为「相位线圈」，原防御分类、getter 次数、第三方同名与异名保留。
 starfarer_obf.jar#002248	internal_control	RC9 @1630 只作为 @1631 String.equals 参数，完整布局后续标题选择依赖结果。保留英文比较，显示 fallback 另见 #002246。
+starfarer_obf.jar#002256	asm	不改传入格式化的 Shield arc；仅末端六种行调用换标题，护盾角度上限、数值、颜色与高亮不动。
 starfarer_obf.jar#002752	overwritten_or_unused	@118 保证 local5（下一站）== local2（目的地），@120 isInHyperspace=true：LDC@122→local9→renderer.setText arg1@136；同一相等条件使 @139 必跳 @143，目的地名称 local8 在 @160 覆盖同一标签/renderer（旧 õÔø000，新 ØØø000）。中间未读出或绘制该文本；@160 后才有外部回调 @187。仅退休显示写入，不删指令。
 starfarer_obf.jar#002753	overwritten_or_unused	@118 保证 local5==local2，@120 isInHyperspace=false：LDC@125→local9→renderer.setText arg1@136；@139 必跳 @143，@160 用 local8 覆盖 @136 的同一标签（旧 õÔø000，新 ØØø000）；中间未读出或绘制，故该文字留不到渲染。
 starfarer_obf.jar#002841	merged	军官选取器与 #002850 同目标，由其写入。

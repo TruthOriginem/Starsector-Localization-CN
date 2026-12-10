@@ -618,6 +618,13 @@ c	com/fs/starfarer/campaign/ui/supersuper$1	shadow/starfarer_obf/class_000116
 	m	(Z)V	createImpl	method_000221
 c	com/fs/starfarer/campaign/ui/trade/B	shadow/starfarer_obf/class_000216
 	m	()V	Object.if	method_000377
+	m	(IILjava/lang/String;Lcom/fs/starfarer/api/combat/StatBonus;F)V	o00000	formatDetailStat
+	m	(IILjava/lang/String;Lcom/fs/starfarer/api/combat/StatBonus;FZZZ)V	o00000	formatDetailStat
+	m	(IILjava/lang/String;Lcom/fs/starfarer/api/combat/StatBonus;FFZZZ)V	o00000	formatDetailStat
+	m	(IILjava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/combat/MutableStat;Z)V	o00000	formatDetailManeuverability
+	m	(IILjava/lang/String;Ljava/lang/String;)Lcom/fs/starfarer/campaign/ui/trade/B$o;	o00000	addDetailRow
+	m	(IILjava/lang/String;Ljava/lang/String;Ljava/awt/Color;)Lcom/fs/starfarer/campaign/ui/trade/B$o;	o00000	addDetailRow
+c	com/fs/starfarer/campaign/ui/trade/B$o	shadow/starfarer_obf/shipDetailRow
 c	com/fs/starfarer/campaign/ui/trade/CargoDataGridView$o	com/fs/starfarer/campaign/ui/trade/CargoDataGridView$o
 c	com/fs/starfarer/campaign/ui/trade/CargoItemStack	shadow/starfarer_obf/class_000213
 	m	()Ljava/lang/String;	getDisplayName	method_000372
