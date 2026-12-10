@@ -110,11 +110,22 @@ public final class DisplayShadowMain {
                 parse(new ClassReader(read(stock.resolve(API), fuelEntry))),
                 parse(new ClassReader(read(input.resolve(API), fuelEntry))));
         SkillDisplayPatch.checkStoryConstant(read(input.resolve(API), SkillDisplayPatch.MISC + ".class"));
+        var installReq = apiMap.owner(InstallRequirementDisplayPatch.OWNER);
+        var installReqUi = InstallRequirementDisplayPatch.preflight(obfMap,
+                parse(new ClassReader(read(inputObf, colonyTooltip.entry()))),
+                parse(new ClassReader(read(inputObf, colonyLabel.entry()))),
+                parse(new ClassReader(read(stock.resolve("fs.common_obf.jar"), colonyRenderer.entry()))),
+                parse(new ClassReader(read(input.resolve(API), InstallRequirementDisplayPatch.REPO + ".class"))),
+                parse(new ClassReader(read(inputObf, InstallRequirementDisplayPatch.UI_ELEMENT_PRODUCER + ".class"))),
+                parse(new ClassReader(read(inputObf, InstallRequirementDisplayPatch.CARGO_PRODUCER + ".class"))),
+                parse(new ClassReader(read(inputObf, InstallRequirementDisplayPatch.PLANET_SEARCH_PRODUCER + ".class"))));
         var apiEdits = Map.of(
                 api.entry(), bake(stock.resolve(API), input.resolve(API), api, sites,
                         beforeOrdinary ? SkillDisplayPatch::aptitudeBeforeOrdinary : SkillDisplayPatch::aptitude),
                 bountyProducer.entry(), bake(stock.resolve(API), input.resolve(API), bountyProducer, sites,
-                        (map, before, after) -> BountyMapTargetDisplayPatch.producer(map, before, after, bountyPanel, bountyMarker)));
+                        (map, before, after) -> BountyMapTargetDisplayPatch.producer(map, before, after, bountyPanel, bountyMarker)),
+                installReq.entry(), bake(stock.resolve(API), input.resolve(API), installReq, sites,
+                        (map, before, after) -> InstallRequirementDisplayPatch.apply(map, before, after, installReqUi)));
         var obfEdits = Map.ofEntries(
                 Map.entry(bountyMarker.entry(), bake(stockObf, inputObf, bountyMarker, sites,
                         (map, before, after) -> BountyMapTargetDisplayPatch.marker(map, before, after, bountyPanel, bountyLabel))),
@@ -163,7 +174,8 @@ public final class DisplayShadowMain {
                 + ", " + colony.entry() + ", " + personNone.entry() + ", " + crNoun.entry() + ", " + shipDetail.entry()
                 + ", " + fighterWing.entry() + ", " + saveManager.entry() + ", " + saveWidget.entry()
                 + ", " + codexHullmodCaller.entry() + ", " + codexHullmodTable.entry() + ", " + hullmodCommonRow.entry()
-                + ", " + bountyProducer.entry() + ", " + bountyMarker.entry() + ", " + BountyMapTargetDisplayPatch.carrierEntry(bountyMarker));
+                + ", " + bountyProducer.entry() + ", " + bountyMarker.entry() + ", " + BountyMapTargetDisplayPatch.carrierEntry(bountyMarker)
+                + ", " + installReq.entry());
     }
 
     @FunctionalInterface

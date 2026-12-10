@@ -18,6 +18,19 @@ starfarer.api.jar#000851	overwritten_or_unused	两版 optionSelected 的黑洞�
 starfarer.api.jar#001206	overwritten_or_unused	RC9 非玩家分支 @179 的 removed 只作为 @181 的备用高亮槽 1；固定正文只含 negated，无 removed。原版和译文均不产生槽 1 的匹配，原值保留；玩家分支的独立词条 #001203 随配对正文写入。
 starfarer.api.jar#001369	asm	管理员加成由商品和市场提示的专用显示补丁覆盖。
 starfarer.api.jar#001370	internal_control	需求减免说明在 RC9 仅供数值统计，原版英文控制值保留。
+starfarer.api.jar#001430	asm	英文控制字段及资格、筛选和 Codex 消费者保持。GenericSpecialItemPlugin.addReqsSection 只在已验证的原生提示中投影着色正文。
+starfarer.api.jar#001431	asm	英文控制字段及资格、筛选和 Codex 消费者保持。GenericSpecialItemPlugin.addReqsSection 只在已验证的原生提示中投影着色正文。
+starfarer.api.jar#001432	asm	英文控制字段及资格、筛选和 Codex 消费者保持。GenericSpecialItemPlugin.addReqsSection 只在已验证的原生提示中投影着色正文。
+starfarer.api.jar#001433	asm	英文控制字段及资格、筛选和 Codex 消费者保持。GenericSpecialItemPlugin.addReqsSection 只在已验证的原生提示中投影着色正文。
+starfarer.api.jar#001434	asm	英文控制字段及资格、筛选和 Codex 消费者保持。GenericSpecialItemPlugin.addReqsSection 只在已验证的原生提示中投影着色正文。
+starfarer.api.jar#001435	asm	英文控制字段及资格、筛选和 Codex 消费者保持。GenericSpecialItemPlugin.addReqsSection 只在已验证的原生提示中投影着色正文。
+starfarer.api.jar#001436	asm	英文控制字段及资格、筛选和 Codex 消费者保持。GenericSpecialItemPlugin.addReqsSection 只在已验证的原生提示中投影着色正文。
+starfarer.api.jar#001437	asm	英文控制字段及资格、筛选和 Codex 消费者保持。GenericSpecialItemPlugin.addReqsSection 只在已验证的原生提示中投影着色正文。
+starfarer.api.jar#001438	asm	英文控制字段及资格、筛选和 Codex 消费者保持。GenericSpecialItemPlugin.addReqsSection 只在已验证的原生提示中投影着色正文。
+starfarer.api.jar#001439	asm	英文控制字段及资格、筛选和 Codex 消费者保持。GenericSpecialItemPlugin.addReqsSection 只在已验证的原生提示中投影着色正文。
+starfarer.api.jar#001440	asm	英文控制字段及资格、筛选和 Codex 消费者保持。GenericSpecialItemPlugin.addReqsSection 只在已验证的原生提示中投影着色正文。
+starfarer.api.jar#001441	asm	原版 live CORONAL_TAP_RANGE 字符串保持；仅原生提示识别完整动态键并保留数字，旧前后缀由同一次匹配成对覆盖。
+starfarer.api.jar#001442	asm	原版 live CORONAL_TAP_RANGE 字符串保持；仅原生提示识别完整动态键并保留数字，旧前后缀由同一次匹配成对覆盖。
 starfarer.api.jar#001617	retired_use	RC8 只用 Alpha core 为需求减免 MutableStat.modifyFlat 标注。RC9 Waystation 该 override 只有 RETURN，效果与说明同时消失。其他行业的 Alpha core 同文不对应。
 starfarer.api.jar#002451	retired_use	RC8 join_id 已达人数上限时 setEnabled(false) 并 setTooltip；RC9 同一 join_id 仍 addOption，但已无该上限禁用分支与提示。
 starfarer.api.jar#002776	merged	历史学家句段在 RC9 与 #002777 合流。
