@@ -1063,6 +1063,7 @@ c	com/fs/starfarer/api/impl/campaign/intel/deciv/DecivIntel	shadow/starfarer_api
 	m	()Ljava/lang/String;	getName	method_000755
 	m	()Ljava/lang/String;	getSortString	method_000756
 c	com/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel	shadow/starfarer_api/class_000273
+	m	(Lcom/fs/starfarer/api/ui/CustomPanelAPI;FF)V	createLargeDescription	method_000757
 c	com/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel$1	shadow/starfarer_api/class_000274
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	method_000758
 c	com/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel$2	shadow/starfarer_api/class_000275
