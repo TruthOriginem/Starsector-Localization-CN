@@ -33,6 +33,7 @@ from para_tranz.temporary_scripts.rule_data_guards import (
     BEGIN_CONVERSATION_LITERAL,
     RuleDispatchAudit,
     guard_rule,
+    repair_person_token_case,
     rule_rows,
     rule_text_alternatives,
     script_witnesses,
@@ -378,15 +379,38 @@ def materialize(
         ):
             held[row.key] = '复读原文或译文与台账不一致'
             continue
+        lexeme = translated[zh_site.start : zh_site.end]
+        value = zh_site.value
         if rule_inputs:
             rule, column = row.key.removeprefix('rules.csv#').rsplit('$', 1)
             orig_rule, loc_rule, target_rule = (table[rule] for table in rule_inputs)
             if error := guard_rule(orig_rule, loc_rule, target_rule, column, dispatch):
-                held[row.key] = error
-                continue
-        lexeme = translated[zh_site.start : zh_site.end]
+                fixed = (
+                    repair_person_token_case(
+                        orig_rule[column], value, target_rule['script']
+                    )
+                    if column == 'text'
+                    and error.endswith('变量拼写或次数不同')
+                    and target_rule['script'] == loc_rule['script']
+                    else None
+                )
+                if fixed is None or guard_rule(
+                    orig_rule,
+                    dict(loc_rule, text=normalize(fixed)),
+                    target_rule,
+                    column,
+                    dispatch,
+                ):
+                    held[row.key] = error
+                    continue
+                value = fixed
+                lexeme = (
+                    '"' + value.replace('"', '""') + '"'
+                    if lexeme.startswith('"')
+                    else value
+                )
         edits.append((site, lexeme))
-        expected[row.key] = zh_site.value
+        expected[row.key] = value
         written.append(row.key)
 
     result = splice(new, edits)
@@ -435,8 +459,11 @@ def b64_tsv(parts: tuple[str, ...]) -> str:
     )
 
 
-def write_rule_witnesses(output: Path, base: str, result: str, written: list[str]):
-    original, patched = map(rule_rows, (base, result))
+def write_rule_witnesses(
+    output: Path, base: str, result: str, legacy: str, written: list[str]
+):
+    original, patched, archived = map(rule_rows, (base, result, legacy))
+    token_repairs = []
     conversations: set[str] = set()
     body_audit = RuleDispatchAudit(original)
     body_witnesses: set[tuple[str, ...]] = set()
@@ -461,6 +488,13 @@ def write_rule_witnesses(output: Path, base: str, result: str, written: list[str
                 for witness in script_witnesses(rule, before, after):
                     scripts.write(b64_tsv(witness))
             elif field == 'text':
+                previous = archived[rule][field]
+                if after != previous:
+                    if after != repair_person_token_case(
+                        before, previous, original[rule]['script']
+                    ):
+                        raise ValueError(f'正文与旧译的差异不符合变量修复规则：{rule}')
+                    token_repairs.append(b64_tsv((rule, before, previous, after)))
                 if len(rule_text_alternatives(before)) > 1:
                     alternatives.write(b64_tsv((rule, before, after)))
                 body_witnesses.update(
@@ -471,6 +505,9 @@ def write_rule_witnesses(output: Path, base: str, result: str, written: list[str
         ''.join(b64_tsv(witness) for witness in sorted(body_witnesses)),
         encoding='utf-8',
         newline='\n',
+    )
+    (output / 'person-token-case.tsv').write_text(
+        ''.join(token_repairs), encoding='utf-8', newline='\n'
     )
     (output / 'begin-conversation.txt').write_text(
         ''.join(f'{command}\n' for command in sorted(conversations)),
@@ -551,7 +588,9 @@ def main() -> None:
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(result.encode('utf-8', errors='surrogateescape'))
         if path == RULES and written:
-            write_rule_witnesses(output, read(args.target), result, written)
+            write_rule_witnesses(
+                output, read(args.target), result, read(args.translation), written
+            )
     (output / 'result.json').write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'
     )

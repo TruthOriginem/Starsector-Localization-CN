@@ -15,12 +15,62 @@ from para_tranz.temporary_scripts.rule_data_guards import (
     check_rule_text,
     check_script_display,
     guard_rule,
+    repair_person_token_case,
     script_witnesses,
 )
 from para_tranz.utils.mapping import CsvMapItem, JavaMapItem, JsonMapItem, TxtMapItem
 
 
 class DataBatchTest(unittest.TestCase):
+    def test_person_token_case_repairs_each_alternative_without_moving_it(self):
+        source = 'Did $HeOrShe see $himOrHer?\nOR\nDid $hisOrHer ship arrive?'
+        old = '$heOrShe 看到了$himOrHer吗？\r\nOR\r\n$HisOrHer的船到了吗？  '
+        self.assertEqual(
+            repair_person_token_case(source, old, 'RemoveOption ask'),
+            old.replace('$heOrShe', '$HeOrShe').replace('$HisOrHer', '$hisOrHer'),
+        )
+
+    def test_person_token_case_leaves_ambiguous_or_semantic_edits_held(self):
+        for source, old, script in (
+            ('$HeOrShe told $heOrShe.', '$heOrShe告诉了$heOrShe。', ''),
+            ('$HeOrShe and $hisOrHer ship.', '$heOrShe来了。', ''),
+            ('$HeOrShe says hi.', '$heOrshe打招呼。', ''),
+            ('$HeOrShe says hi.', r'[$heOrShe]打招呼。', ''),
+            ('$HeOrShe says hi.', '$heOrShe打招呼。', 'FireAll PopulateOptions'),
+            ('$HeOrShe says hi.', '$heOrShe打招呼。', 'Highlight $heOrShe'),
+            ('$HeOrShe says hi.', '$heOrShe打招呼。', 'RemoveOption $dynamic'),
+            ('$HeOrShe says hi.', '$heOrShe打招呼。', 'ShowPersonVisual true ID true'),
+        ):
+            with self.subTest(source=source, old=old, script=script):
+                self.assertIsNone(repair_person_token_case(source, old, script))
+
+    def test_person_token_case_write_requires_same_old_and_target_rule(self):
+        item = CsvMapItem('csv', RULES, 'id', ['text'])
+        key = 'rules.csv#x$text'
+        header = 'id,trigger,conditions,script,text,options\r\n'
+        raw = header + 'x,Start,,RemoveOption ask,"$HeOrShe: ""Hello""",\r\n'
+        translated = raw.replace('$HeOrShe: ""Hello""', '$heOrShe：""你好""')
+        candidate = Candidate(
+            'csv',
+            RULES,
+            key,
+            'same_key_same_source_candidate',
+            '$HeOrShe: "Hello"',
+            '$heOrShe："你好"',
+            '$HeOrShe: "Hello"',
+        )
+        self.assertEqual(
+            materialize(raw, translated, raw, RULES, item, [candidate]),
+            (translated.replace('$heOrShe', '$HeOrShe'), [key], {}),
+        )
+        for base, legacy in (
+            (raw.replace('RemoveOption ask', 'RemoveOption other'), translated),
+            (raw, translated.replace('RemoveOption ask', 'RemoveOption other')),
+        ):
+            self.assertEqual(
+                materialize(raw, legacy, base, RULES, item, [candidate])[:2], (base, [])
+            )
+
     def test_csv_only_replaces_the_target_field(self):
         path = 'example.csv'
         item = CsvMapItem('csv', path, ['id', 'variant'], ['name'])

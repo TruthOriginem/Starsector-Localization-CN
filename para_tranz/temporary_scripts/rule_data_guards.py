@@ -281,6 +281,55 @@ def check_rule_text(before: str, after: str) -> str | None:
     return None
 
 
+# RC9 CoreRuleTokenReplacementGeneratorImpl supplies both exact spellings.
+# Repair only this finite family; never infer renamed/missing/mixed-case tokens.
+PERSON_TOKEN_CASE = (
+    ('$heOrShe', '$HeOrShe'),
+    ('$hisOrHer', '$HisOrHer'),
+    ('$playerSirOrMadam', '$PlayerSirOrMadam'),
+)
+# The repair has its own full-script fixture. Keep dispatch, variables in command
+# arguments, custom handlers and any highlighting outside this proof.
+PERSON_TOKEN_SCRIPT = re.compile(
+    rf'(?:{MEMORY}[ \t]+=[ \t]+true(?:[ \t]+[01])?|{MEMORY}\+\+'
+    rf'|RemoveOption[ \t]+{_LITERAL_ID}|SetShortcut[ \t]+{_LITERAL_ID}[ \t]+ESCAPE'
+    rf'|ShowPersonVisual(?:[ \t]+true[ \t]+{_LITERAL_ID})?'
+    r'|MakeOtherFleet(?:NonHostile|GoAway)[ \t]+true)\Z'
+)
+_OR_SEPARATOR = re.compile(r'((?:\r\n?|\n)OR(?:\r\n?|\n))')
+
+
+def repair_person_token_case(source: str, localized: str, script: str) -> str | None:
+    """Recover an unambiguous source variable spelling, leaving other bytes alone."""
+    original = rule_text_alternatives(source)
+    chunks = _OR_SEPARATOR.split(localized)
+    if len(original) != len(chunks[::2]) or not all(
+        not line or line.startswith('#') or PERSON_TOKEN_SCRIPT.fullmatch(line)
+        for line in (raw.strip(' \t') for raw in script.split('\n'))
+    ):
+        return None
+    for i, before in enumerate(original):
+        after = chunks[2 * i]
+        orig_counts, zh_counts = (Counter(VARIABLE.findall(t)) for t in (before, after))
+        substitutions = {}
+        for pair in PERSON_TOKEN_CASE:
+            expected = [name for name in pair if orig_counts[name]]
+            actual = [name for name in pair if zh_counts[name]]
+            if (
+                len(expected) == 1
+                and sum(zh_counts[n] for n in actual) == orig_counts[expected[0]]
+            ):
+                substitutions.update(
+                    (name, expected[0]) for name in actual if name != expected[0]
+                )
+        chunks[2 * i] = VARIABLE.sub(lambda m: substitutions.get(m[0], m[0]), after)
+    corrected = ''.join(chunks)
+    normalized = corrected.replace('\r\n', '\n').replace('\r', '\n')
+    if corrected == localized or check_rule_text(source, normalized):
+        return None
+    return corrected
+
+
 def guard_rule(
     source: dict[str, str],
     localized: dict[str, str],
