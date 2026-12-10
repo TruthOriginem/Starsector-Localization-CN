@@ -9,11 +9,11 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,227 | 5,132 条选项、2,968 条正文、127 条脚本的显示参数 |
-| 规则同源候选待核对 | 4,026 | 其中 2,941 条正文关联待核实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,277 | 5,132 条选项、3,018 条正文、127 条脚本的显示参数 |
+| 规则同源候选待核对 | 3,976 | 其中 2,891 条正文关联待核实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 501 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,315 处已试写，5 处已核销，4,527 处待核对** |
+| **合计** | **17,847** | **13,365 处已试写，5 处已核销，4,477 处待核对** |
 
 ## 非规则文件隔离重建
 
@@ -165,6 +165,16 @@ RC9 随附 JRE 使用完整 6,546 条原版规则桶，分别在原版、v13、v
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_academy --baseline $ParameterLayer --baseline-count 13261 --stock "$Core/data/campaign/rules.csv" --output $AcademyOut
+```
+
+### 单步选项转接正文
+
+[50 条白名单](../../para_tranz/temporary_scripts/rule_body_firebest50_rc9.tsv)仅写原版 `DialogOptionSelected` 的单段正文。入口只改写当前对话的选项内存并触发一次 `FireBest`；[有序路由证据](../../para_tranz/temporary_scripts/rule_body_firebest50_routes_rc9.json)固定 37 个选项发布者、50 个入口、26 个目标选项及 33 个无脚本后继。保留 2 个脚本入口和完整 6,546 条触发器桶；变量只接受本批已核对的原版称谓写法。复杂脚本、高亮与多段正文继续单审。
+
+实际 RC9 匹配器隔离对照通过 100 对常规输入和 1 对 Siyavong 抢占压力输入，保留赢家、分流及选项；测试观察正文变量替换边界，不计实机游玩。合并产物的 674 个文件仅 `rules.csv` 变化；逆还原 50 个 `text` 字段后原版合并层字节一致，选项、条件和脚本不改。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_firebest50 --baseline $SameSourceOut --stock "$Core/data/campaign/rules.csv" --output $FireBestOut
 ```
 
 ### 势力关系正文
