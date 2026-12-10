@@ -17,9 +17,9 @@ import org.objectweb.asm.tree.TableSwitchInsnNode;
 import org.objectweb.asm.tree.TypeInsnNode;
 import org.objectweb.asm.tree.analysis.Analyzer;
 import org.objectweb.asm.tree.analysis.BasicVerifier;
-import static org.fossic.starsector.preprocessing.v3.SkillShadowMain.ops;
-import static org.fossic.starsector.preprocessing.v3.SkillShadowMain.require;
-import static org.fossic.starsector.preprocessing.v3.SkillShadowMain.requireStockShape;
+import static org.fossic.starsector.preprocessing.v3.DisplayShadowMain.ops;
+import static org.fossic.starsector.preprocessing.v3.DisplayShadowMain.require;
+import static org.fossic.starsector.preprocessing.v3.DisplayShadowMain.requireStockShape;
 import static org.objectweb.asm.Opcodes.*;
 
 /** Local display construction only. Do not change shared STORY or the original color/control flow. */
@@ -29,7 +29,8 @@ final class SkillDisplayPatch {
     static final String MISC = "com/fs/starfarer/api/util/Misc";
     private static final String STRING = "Ljava/lang/String;";
     private static final String BUILDER = "java/lang/StringBuilder";
-    private static final String TERM = "故事点";
+    static final String STORY_CN = "故事";
+    private static final String TERM = STORY_CN + "点";
     private static final String POINT = " point";
     private static final String ELITE = " point to make elite";
     private static final String PARA1 = "Reassigning your skills uses a ";
@@ -47,7 +48,7 @@ final class SkillDisplayPatch {
         }
     }
 
-    static void panel(SkillShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) throws Exception {
+    static void panel(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) throws Exception {
         var need = new Slice(244, 252, List.of("Requires a ", ELITE), "需要一个故事点才能将其升级为精英技能");
         patchPanelMethod(map, stock, overlay, "method_000542", "(Ljava/lang/String;)Lcom/fs/starfarer/coreui/k$oo;", 323,
                 List.of(new Slice(178, 186, List.of("Spend a ", ELITE), "花费一个 故事点 来将其升级为精英技能"),
@@ -63,7 +64,7 @@ final class SkillDisplayPatch {
                         new Slice(100, 107, List.of(POINT), TERM), new Slice(111, 118, List.of(POINT), TERM)));
     }
 
-    private static void patchPanelMethod(SkillShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay,
+    private static void patchPanelMethod(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay,
                                          String name, String desc, int count, List<Slice> slices) throws Exception {
         var original = map.method(stock, name, desc);
         var method = map.method(overlay, name, desc);
@@ -173,12 +174,12 @@ final class SkillDisplayPatch {
         return targets;
     }
 
-    static void aptitude(SkillShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) {
+    static void aptitude(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) {
         patchAptitudeMethod(map, stock, overlay, "method_001563", "()[Ljava/lang/String;", "点", false);
         patchAptitudeMethod(map, stock, overlay, "method_001564", "()Ljava/lang/String;", "点\n", true);
     }
 
-    private static void patchAptitudeMethod(SkillShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay,
+    private static void patchAptitudeMethod(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay,
                                             String name, String desc, String suffix, boolean body) {
         var original = map.method(stock, name, desc);
         var method = map.method(overlay, name, desc);
@@ -203,11 +204,11 @@ final class SkillDisplayPatch {
             var text = (String) prefix.cst;
             prefix.cst = text.substring(0, text.length() - LEGACY.length()) + CORRECT;
         }
-        method.instructions.set(read, new LdcInsnNode("故事"));
+        method.instructions.set(read, new LdcInsnNode(STORY_CN));
     }
 
     static void checkStoryConstant(byte[] bytes) {
-        var owner = SkillShadowMain.parse(new ClassReader(bytes));
+        var owner = DisplayShadowMain.parse(new ClassReader(bytes));
         require(MISC.equals(owner.name), "unexpected Misc class identity");
         int count = 0;
         for (var method : owner.methods) for (var node : ops(method)) {

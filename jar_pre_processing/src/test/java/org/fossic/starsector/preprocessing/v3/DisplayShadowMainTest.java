@@ -13,7 +13,7 @@ import org.objectweb.asm.tree.MethodNode;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.objectweb.asm.Opcodes.*;
 
-class SkillShadowMainTest {
+class DisplayShadowMainTest {
     @TempDir Path temp;
 
     @Test
@@ -22,7 +22,7 @@ class SkillShadowMainTest {
         Files.writeString(input, "tiny\t2\t0\tobf\tintermediary\n"
                 + "c\ta\tstable/Owner\n\tm\t([Lb;)Lb;\trun\tmethod_001\n"
                 + "c\tb\tstable/Argument\n");
-        var map = SkillShadowMain.ResolvedClass.load(input, "stable/Owner");
+        var map = DisplayShadowMain.Symbols.load(input).owner("stable/Owner");
         var node = new ClassNode();
         node.name = "a";
         var method = new MethodNode(ACC_PUBLIC, "run", "([Lb;)Lb;", null, null);
@@ -36,13 +36,13 @@ class SkillShadowMainTest {
     void permitsOrdinaryWritesButRejectsBranchDriftAndMissingInstructions() {
         var stock = display("story", false);
         var translated = display("故事点", false);
-        var count = SkillShadowMain.ops(stock).size();
-        assertDoesNotThrow(() -> SkillShadowMain.requireStockShape(stock, translated, count));
+        var count = DisplayShadowMain.ops(stock).size();
+        assertDoesNotThrow(() -> DisplayShadowMain.requireStockShape(stock, translated, count));
         assertEquals("故事点", ((LdcInsnNode) translated.instructions.get(2)).cst);
         assertThrows(IllegalArgumentException.class,
-                () -> SkillShadowMain.requireStockShape(stock, display("故事点", true), count));
+                () -> DisplayShadowMain.requireStockShape(stock, display("故事点", true), count));
         assertThrows(IllegalArgumentException.class,
-                () -> SkillShadowMain.requireStockShape(stock, display("故事点", false), count - 1));
+                () -> DisplayShadowMain.requireStockShape(stock, display("故事点", false), count - 1));
     }
 
     private static MethodNode display(String text, boolean branchToThird) {

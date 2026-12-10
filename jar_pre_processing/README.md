@@ -70,19 +70,25 @@ Patch 通过系统属性按组选择。当前主分支只有始终默认启用�
 - `target/preprocess-work/preprocess-report.json`（处理报告）
 - `target/preprocess-work/reports/*.decoupler.json`（解耦报告）
 
-## RC9 技能显示隔离构建
+## RC9 专用显示补丁隔离构建
 
 使用 RC9 Windows 原版 core、同版已通过普通加载点写入校验的两份 Jar、各自 `obf → intermediary` Tiny 表。输出目录须尚不存在，
 且父目录已在 `%TEMP%` 的独立子目录下。以下命令从 `jar_pre_processing/` 运行：
 
 ```powershell
 $arguments = '"{0}" "{1}" "{2}" "{3}" "{4}"' -f $StockCore, $OrdinaryOverlay, $ApiTiny, $ObfTiny, $NewTempOutput
-.\mvnw.cmd compile exec:java '-Dexec.mainClass=org.fossic.starsector.preprocessing.v3.SkillShadowMain' "-Dexec.args=$arguments"
+.\mvnw.cmd compile exec:java '-Dexec.mainClass=org.fossic.starsector.preprocessing.v3.DisplayShadowMain' "-Dexec.args=$arguments"
 ```
 
-此步骤先查 Tiny 定位技能面板和技能树方法，再核对原版方法结构、对应的输入字面量、分支及栈边界。两个 Jar 都成功通过校验后
-才一并输出，每个 Jar 只改目标类，全局 `Misc.STORY` 保持原值。当前特地放在普通写入之后验证，不重用结构变动后的普通位点序号，
+此步骤用 Tiny 定位技能面板、技能树和船体插件选择器，再核对原版方法结构、输入字面量及显示用途。两个 Jar 成功通过校验后
+才一并输出，只有三份目标类改变，全局 `Misc.STORY` 保持原值。当前特地放在普通写入之后验证，不重用结构变动后的普通位点序号，
 不执行字符串解耦，也不写入正式产物。后续合并到完整 v3 构建时须保留普通点与专用点的写入边界。
+
+若要复跑船体插件点数通知的无界面回归，在此目录执行 `mvnw.cmd test-compile dependency:build-classpath`，并用随附 JRE
+运行 `org.fossic.starsector.preprocessing.v3.ModPickerStoryProbe`。类路径包含 `target/test-classes`、Maven 依赖、输出的两份
+Jar 和 RC9 其他游戏依赖，游戏原版的 API 和混淆 Jar 不重复加入。参数依次为普通写入后的 `starfarer_obf.jar`、专用补丁输出的
+`starfarer_obf.jar`。沿用游戏的 `-noverify --enable-preview` 启动参数。探针替身只提供故事点余额等输入、取色哨兵和消息捕获器，
+执行两份真实字节码中抽取的比较分支与正文拼接，未执行整个界面的扣点操作。
 
 ## 目录结构
 

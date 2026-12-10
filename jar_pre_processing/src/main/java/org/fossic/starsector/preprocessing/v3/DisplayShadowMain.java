@@ -7,7 +7,7 @@ import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
+import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
@@ -23,11 +23,11 @@ import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 
 /** RC9-only display ASM on an already verified ordinary-write overlay. Never distributes to the game. */
-public final class SkillShadowMain {
+public final class DisplayShadowMain {
     private static final String API = "starfarer.api.jar";
     private static final String OBF = "starfarer_obf.jar";
 
-    private SkillShadowMain() {}
+    private DisplayShadowMain() {}
 
     public static void main(String[] args) throws Exception {
         require(args.length == 5, "usage: stock-dir ordinary-overlay-dir api.tiny obf.tiny new-temp-output-dir");
@@ -41,15 +41,20 @@ public final class SkillShadowMain {
         require(!Files.exists(output, LinkOption.NOFOLLOW_LINKS), "output already exists: " + output);
         require(!stock.equals(input), "stock and ordinary overlay must be distinct");
 
-        var api = ResolvedClass.load(Path.of(args[2]), SkillDisplayPatch.API_OWNER);
-        var obf = ResolvedClass.load(Path.of(args[3]), SkillDisplayPatch.OBF_OWNER);
+        var apiMap = Symbols.load(Path.of(args[2]));
+        var obfMap = Symbols.load(Path.of(args[3]));
+        var api = apiMap.owner(SkillDisplayPatch.API_OWNER);
+        var skill = obfMap.owner(SkillDisplayPatch.OBF_OWNER);
+        var picker = obfMap.owner(ModPickerDisplayPatch.OWNER);
         SkillDisplayPatch.checkStoryConstant(read(input.resolve(API), SkillDisplayPatch.MISC + ".class"));
-        var apiBytes = bake(stock.resolve(API), input.resolve(API), api, SkillDisplayPatch::aptitude);
-        var obfBytes = bake(stock.resolve(OBF), input.resolve(OBF), obf, SkillDisplayPatch::panel);
-        var stage = Files.createTempDirectory(parent, "skills-");
+        var apiEdits = Map.of(api.entry(), bake(stock.resolve(API), input.resolve(API), api, SkillDisplayPatch::aptitude));
+        var obfEdits = Map.of(
+                skill.entry(), bake(stock.resolve(OBF), input.resolve(OBF), skill, SkillDisplayPatch::panel),
+                picker.entry(), bake(stock.resolve(OBF), input.resolve(OBF), picker, ModPickerDisplayPatch::apply));
+        var stage = Files.createTempDirectory(parent, "display-");
         try {
-            rewrite(input.resolve(API), stage.resolve(API), api.entry(), apiBytes);
-            rewrite(input.resolve(OBF), stage.resolve(OBF), obf.entry(), obfBytes);
+            rewrite(input.resolve(API), stage.resolve(API), apiEdits);
+            rewrite(input.resolve(OBF), stage.resolve(OBF), obfEdits);
             Files.move(stage, output); // No replacement; publish only after both staged archives are complete.
         } finally {
             if (Files.exists(stage)) {
@@ -58,7 +63,7 @@ public final class SkillShadowMain {
                 Files.deleteIfExists(stage);
             }
         }
-        System.out.println("Skill display ASM verified: " + api.entry() + ", " + obf.entry());
+        System.out.println("Display ASM verified: " + api.entry() + ", " + skill.entry() + ", " + picker.entry());
     }
 
     @FunctionalInterface
@@ -66,18 +71,23 @@ public final class SkillShadowMain {
         void apply(ResolvedClass map, ClassNode before, ClassNode after) throws Exception;
     }
 
-    record ResolvedClass(MemoryMappingTree tree, int mid, String intermediary, String source) {
-        static ResolvedClass load(Path path, String name) throws IOException {
+    record Symbols(MemoryMappingTree tree, int mid) {
+        static Symbols load(Path path) throws IOException {
             var tree = new MemoryMappingTree();
             MappingReader.read(path, tree);
             require("obf".equals(tree.getSrcNamespace()) && List.of("intermediary").equals(tree.getDstNamespaces()),
                     "unexpected Tiny namespaces: " + path);
-            var mid = tree.getNamespaceId("intermediary");
+            return new Symbols(tree, tree.getNamespaceId("intermediary"));
+        }
+
+        ResolvedClass owner(String name) {
             var owner = tree.getClass(name, mid);
             require(owner != null, "missing intermediary class: " + name);
             return new ResolvedClass(tree, mid, name, owner.getSrcName());
         }
+    }
 
+    record ResolvedClass(MemoryMappingTree tree, int mid, String intermediary, String source) {
         String entry() { return source + ".class"; }
 
         MethodNode method(ClassNode node, String name, String descriptor) {
@@ -147,7 +157,7 @@ public final class SkillShadowMain {
         }
     }
 
-    private static void rewrite(Path input, Path output, String entry, byte[] bytes) throws IOException {
+    private static void rewrite(Path input, Path output, Map<String, byte[]> edits) throws IOException {
         try (var zip = new ZipFile(input.toFile()); var out = new ZipOutputStream(Files.newOutputStream(output))) {
             out.setComment(zip.getComment());
             var names = new HashSet<String>();
@@ -159,14 +169,14 @@ public final class SkillShadowMain {
                 if (old.getLastModifiedTime() != null) item.setLastModifiedTime(old.getLastModifiedTime());
                 item.setComment(old.getComment());
                 out.putNextEntry(item);
-                if (Objects.equals(name, entry)) {
-                    out.write(bytes);
+                if (edits.containsKey(name)) {
+                    out.write(edits.get(name));
                 } else {
                     try (var in = zip.getInputStream(old)) { in.transferTo(out); }
                 }
                 out.closeEntry();
             }
-            require(names.contains(entry), "edited entry missing: " + entry);
+            require(names.containsAll(edits.keySet()), "edited entry missing: " + input);
         }
     }
 }
