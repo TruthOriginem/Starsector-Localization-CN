@@ -1,0 +1,90 @@
+{
+  "controls": {
+    "lppGileadShrineVisitOption": ["PopulateOptions", "$market.id == gilead\n$faction.id == luddic_church\n$market.tag:luddic_shrine\n$menuState == main\n$player.transponderOn\n!$justVisitedShrine\n!$market.lpp_finishPilgrimage", "", ["21:lpp_gileadShrineVisitStart"]],
+    "lppGileadPilgrimageEndOption": ["PopulateOptions", "$market.id == gilead\n$market.tag:luddic_shrine\n$menuState == main\n!$justVisitedShrine\n$market.lpp_finishPilgrimage score:1000", "SetOptionColor lpp_gileadShrineVisitStart buttonShortcut", ["21:lpp_gileadShrineVisitStart"]],
+    "lppGileadShrineVisitStart": ["DialogOptionSelected", "$option == lpp_gileadShrineVisitStart", "ShowLargePlanet", ["lpp_gileadShrineVisitStart2"]],
+    "lppGileadShrineVisitAgain": ["DialogOptionSelected", "$option == lpp_gileadShrineVisitStart\n$global.lpp_visitedShrineGilead", "ShowLargePlanet", ["lpp_gileadShrineVisitStart2"]],
+    "lppGileadShrineVisitAgainEnd": ["DialogOptionSelected", "$option == lpp_gileadShrineVisitStart\n$lpp_finishPilgrimage score:1000", "ShowLargePlanet\nFireBest LPPGileadDescriptionOrbit", []],
+    "lppGileadShrineVisitAgainEndB1": ["LPPGileadDescriptionOrbit", "$player.luddicAttitudePather >= 3", "FireBest LPPGileadDescriptionOrbit2", []],
+    "lppGileadShrineVisitAgainEndB2": ["LPPGileadDescriptionOrbit", "$player.luddicAttitudeFaithful >= 3", "FireBest LPPGileadDescriptionOrbit2", []],
+    "lppGileadShrineVisitAgainEndB3": ["LPPGileadDescriptionOrbit", "$player.luddicAttitudeCynical >= 3", "FireBest LPPGileadDescriptionOrbit2", []],
+    "lppGileadShrineVisitAgainEndB4": ["LPPGileadDescriptionOrbit", "$player.luddicAttitudeAtheistic >= 3", "FireBest LPPGileadDescriptionOrbit2", []],
+    "lppGileadShrineVisitAgainEndB5": ["LPPGileadDescriptionOrbit", "", "FireBest LPPGileadDescriptionOrbit2", []],
+    "lppGileadShrineVisitAgainEndC": ["LPPGileadDescriptionOrbit2", "", "", ["lpp_gileadShrineVisitStart2"]],
+    "lppGileadShrineJaspisRetryA": ["DialogOptionSelected", "$option == lpp_gileadShrineVisitStart\n$global.lpp_playerRejectedJaspisRoute\n$global.lpp_visitedShrineGilead", "ShowLargePlanet", ["lpp_ending1", "lpp_startEndingAbort"]],
+    "lppGileadShrineJaspisRetryB": ["DialogOptionSelected", "$option == lpp_gileadShrineVisitStart\n$global.lpp_playerRejectedFirstJaspisMeeting\n$global.lpp_visitedShrineGilead", "ShowLargePlanet", ["lpp_ending1", "lpp_startEndingAbort"]],
+    "lppJangalaVisitOptionCheckMission": ["PopulateOptions", "$market.id == jangala\n$menuState == main\n$global.lpp_inProgress\n!$global.lpp_missionCompleted\n!$justVisitedShrine", "", ["21:lpp_jangalaVisitStart"]],
+    "lppJangalaVisitOptionCheckRevisit": ["PopulateOptions", "$market.id == jangala\n$menuState == main\n$global.lpp_missionCompleted\n!$justVisitedShrine", "", ["21:lpp_jangalaVisitStart"]],
+    "lppJangalaVisitOptionCheckProtest": ["PopulateOptions", "$market.id == jangala\n$menuState == main\n!$global.lpp_inProgress\n!$global.lpp_missionCompleted\n$global.lpp_didJangalaProtest\n!$justVisitedShrine", "", ["21:lpp_jangalaVisitStart"]],
+    "lppJangalaVisitAgain": ["DialogOptionSelected", "$option == lpp_jangalaVisitStart\n$market.didFirstShrineVisit", "ShowLargePlanet\nShrineCMD playMusic", ["lpp_JangalaEnter1"]],
+    "lppJangalaFirstVisit1": ["DialogOptionSelected", "$option == lpp_jangalaVisitStart", "$market.didFirstShrineVisit = true\nShowLargePlanet\nShrineCMD playMusic", ["lpp_JangalaFirstVisit2"]],
+    "BFFIapRaidOutro7": ["DialogOptionSelected", "$option == bffi_mpRaidOutro7", "", ["bffi_mpRaidOutro8"]],
+    "BFFIapRaidOutro8": ["DialogOptionSelected", "$option == bffi_mpRaidOutro8", "", ["bffi_mpRaidOutro9"]],
+    "bairdIntro7": ["DialogOptionSelected", "$option == bairdIntroC6", "Highlight \"Kallichore's secret archive\"\nHighlight \"Scylla Coureuse\"", ["bairdIntro_archive", "bairdIntro_scylla"]],
+    "bairdIntroArchive1": ["DialogOptionSelected", "$option == bairdIntro_archive", "AddTextSmall \"Received comms ID for Rayan Arroyo\" highlight", ["bairdIntro_archive1"]],
+    "bairdIntroScyllaSel": ["DialogOptionSelected", "$option == bairdIntro_scylla", "", ["bairdIntro_scylla1"]],
+    "bairdIntro_archiveCheckOutro1": ["BairdIntroCheckOutro", "!$bairdIntro_scylla", "", ["bairdIntro_scylla"]],
+    "bairdIntro_archiveCheckOutro2": ["BairdIntroCheckOutro", "!$bairdIntro_archive", "", ["bairdIntro_archive"]],
+    "gaATGcontactYaribay1": ["DialogOptionSelected", "$option == gaATG_contactYaribay1", "", ["gaATG_contactYaribay2a", "gaATG_contactYaribay2b"]],
+    "gaATGcontactYaribay2a": ["DialogOptionSelected", "$option == gaATG_contactYaribay2a", "", ["gaATG_contactYaribay3"]],
+    "gaATGcontactYaribay2b": ["DialogOptionSelected", "$option == gaATG_contactYaribay2b", "", ["gaATG_contactYaribay3"]],
+    "ZGRtalkPostGADHOimplyOpt": ["PopulateOptions", "$id == glamor_rotanev\n!$saidPitchElek\n$global.foundOneslaught\n$global.gaDHO_elekRevealedTriTachyonAsPatron\n!$global.gaDHO_elekRevealedZGRasPatron\n!$didGADHOtalk", "", ["ZGR_postGADHOimply1"]],
+    "ZGRpostGADHOconfrontStart": ["DialogOptionSelected", "$option == ZGR_postGADHOconfront1", "", ["ZGR_postGADHOimply1"]],
+    "ZGRpostGADHOimplyStart": ["DialogOptionSelected", "$option == ZGR_postGADHOimply1", "", ["ZGR_postGADHOimply2"]]
+  },
+  "routes": {
+    "lpp_gileadShrineVisitStart": [
+      "lppGileadShrineVisitStart",
+      "lppGileadShrineVisitAgain",
+      "lppGileadShrineVisitAgainEnd",
+      "lppGileadShrineJaspisRetryA",
+      "lppGileadShrineJaspisRetryB"
+    ],
+    "lpp_jangalaVisitStart": [
+      "lppJangalaVisitAgain",
+      "lppJangalaFirstVisit1"
+    ],
+    "bffi_mpRaidOutro8": [
+      "BFFIapRaidOutro8"
+    ],
+    "gaATG_contactYaribay2a": [
+      "gaATGcontactYaribay2a"
+    ],
+    "gaATG_contactYaribay2b": [
+      "gaATGcontactYaribay2b"
+    ],
+    "ZGR_postGADHOimply1": [
+      "ZGRpostGADHOimplyStart"
+    ],
+    "bairdIntro_archive": [
+      "bairdIntroArchive1"
+    ],
+    "bairdIntro_scylla": [
+      "bairdIntroScyllaSel"
+    ]
+  },
+  "gilead_buckets": {
+    "LPPGileadDescriptionOrbit": [
+      "lppGileadShrineVisitAgainEndB1",
+      "lppGileadShrineVisitAgainEndB2",
+      "lppGileadShrineVisitAgainEndB3",
+      "lppGileadShrineVisitAgainEndB4",
+      "lppGileadShrineVisitAgainEndB5"
+    ],
+    "LPPGileadDescriptionOrbit2": [
+      "lppGileadShrineVisitAgainEndC"
+    ]
+  },
+  "stock_text_anchors": {
+    "BFFIapRaidOutro7": "the demarchon of Olinadu",
+    "gaATGcontactYaribay1": "Now you've got his full attention.",
+    "ZGRpostGADHOconfrontStart": "You have something more to say about Elek. Proceed.",
+    "bairdIntro7": "Kallichore's secret archive"
+  },
+  "existing_baird_script": "AddTextSmall \"收到了 Rayan Arroyo 的通讯 ID\" highlight",
+  "zgr_other_publisher_options": [
+    "ZGR_postGADHOimply1:\"An Academician Elek said something funny- that he was being funded by Tri-Tachyon.\"",
+    "ZGR_postGADHOimply1:\"一位叫 Elek 的院士说了件有趣的事 —— 他说自己在接受 速子科技 的资助。\""
+  ],
+  "tartessus_held": "contact_acceptBar:Accept\ncontact_declineBarNoContinue:Decline"
+}
