@@ -9,13 +9,13 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,514 | 5,169 条旧选项、3,165 条正文、180 条脚本的显示参数；实际写入 5,170 个选项字段 |
-| 规则同源候选待核对 | 3,760 | 高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,544 | 5,169 条旧选项、3,195 条正文、180 条脚本的显示参数；实际写入 5,170 个选项字段 |
+| 规则同源候选待核对 | 3,730 | 高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 480 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,602 条旧译已试写，5 条已核销，4,240 条待核对** |
+| **合计** | **17,847** | **13,632 条旧译已试写，5 条已核销，4,210 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,603 个写入回执对应 13,602 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,139、同源但需核对动作或标记 621、改词 366、缺旧锚 114。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,633 个写入回执对应 13,632 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,109、同源但需核对动作或标记 621、改词 366、缺旧锚 114。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -405,4 +405,22 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_fireall_followup_rc9 --baseline $NestedOptionOut --stock "$Core/data/campaign/rules.csv" --output $FiveHubsOut
+```
+
+### 返回通用菜单的选项正文
+
+[30 条正文](../../para_tranz/temporary_scripts/rule_body_populate_rc9.tsv)均有同源旧译、唯一的选项入口和明确的选项发布者。点击后原规则仍只执行 `FireAll PopulateOptions`；正文由原版派发器选取，完成变量替换后追加到文本面板。校验保留原文、变量和 `OR` 边界、完整有序选项桶与既有脚本；沿固定转接检查后继能否读到上一段。Kanta 敌对拦截仍清整块文本面板；工具提示的高亮仍只作用于选项。反向恢复 30 个 `text` 后，`rules.csv` 逐字节等于合并前；其余文件不变。该批仅做自动校验，未实机。
+
+同一入口还有分支、上游跨任务状态、交易或脚本改派发时不纳入此批。例如：
+
+| 暂挂场景 | 待核对 |
+| --- | --- |
+| 热点数据、Cotton、Umbra 回退 | 同一选项有竞争分支，需同时复核分支文案和动态称谓 |
+| Jangala 抗议、Yaribay 情报、Coureuse 扫描汇报、Jaspis 问候 | 分开核对骚乱和声望、任务阶段、扫描门槛及会话重新进入 |
+| Mazalot 说谎、Gargoyle 改答、Umbra 对 Andrada 的回应 | 区分直接点击和脚本重定向，核对原有记忆标志及声望 |
+| Sebestyen 奖学金、Tri-Tachyon 贿赂、Arroyo 的行星杀手报价 | 上游有金额高亮或可支付检查，单独设计验证 |
+| 朝圣舰队通讯 | 审核舰队对话插件的关闭与恢复路径 |
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_populate_rc9 --baseline $FiveHubsOut --stock "$Core/data/campaign/rules.csv" --output $PopulateOptionsOut
 ```
