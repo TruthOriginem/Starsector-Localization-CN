@@ -142,6 +142,8 @@ starfarer_obf.jar#002753	overwritten_or_unused	@118 保证 local5==local2，@120
 starfarer_obf.jar#002841	merged	军官选取器与 #002850 同目标，由其写入。
 starfarer_obf.jar#002852	retired_use	CaptainPickerDialog$1 的原提示分支和原文不再使用。
 starfarer_obf.jar#002853	retired_use	CaptainPickerDialog$1 的原提示分支和原文不再使用。
+starfarer_obf.jar#002909	overwritten_or_unused	RC8 预处理构造器 @398 String ship → ASTORE 20；RC9 原版 @474 → ASTORE 21。两版完整构造器均无该槽读取，动态舰名另由 getShortName 提供。
+starfarer_obf.jar#002910	overwritten_or_unused	RC8 预处理构造器 @410 String fighter wing → ASTORE 20；RC9 原版 @486 → ASTORE 21。战机联队分支仅覆盖死写槽，标题单独按 isFighterWing 分派。
 starfarer_obf.jar#002963	overwritten_or_unused	两版补丁基底 @112 ACONST_NULL / @113 ASTORE 8 无条件盖掉先前 same-tier 技能；@114 ALOAD 8 / @115 IFNULL 必跳 @146，无外部跳入 @116..145（也无异常处理入口）。故 @121 的 SkillSpec.getName 拼接→字段@127、高亮@143 均不可达。
 starfarer_obf.jar#002967	asm	技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。
 starfarer_obf.jar#002968	asm	技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。
