@@ -70,6 +70,20 @@ Patch 通过系统属性按组选择。当前主分支只有始终默认启用�
 - `target/preprocess-work/preprocess-report.json`（处理报告）
 - `target/preprocess-work/reports/*.decoupler.json`（解耦报告）
 
+## RC9 技能显示隔离构建
+
+使用 RC9 Windows 原版 core、同版已通过普通加载点写入校验的两份 Jar、各自 `obf → intermediary` Tiny 表。输出目录须尚不存在，
+且父目录已在 `%TEMP%` 的独立子目录下。以下命令从 `jar_pre_processing/` 运行：
+
+```powershell
+$arguments = '"{0}" "{1}" "{2}" "{3}" "{4}"' -f $StockCore, $OrdinaryOverlay, $ApiTiny, $ObfTiny, $NewTempOutput
+.\mvnw.cmd compile exec:java '-Dexec.mainClass=org.fossic.starsector.preprocessing.v3.SkillShadowMain' "-Dexec.args=$arguments"
+```
+
+此步骤先查 Tiny 定位技能面板和技能树方法，再核对原版方法结构、对应的输入字面量、分支及栈边界。两个 Jar 都成功通过校验后
+才一并输出，每个 Jar 只改目标类，全局 `Misc.STORY` 保持原值。当前特地放在普通写入之后验证，不重用结构变动后的普通位点序号，
+不执行字符串解耦，也不写入正式产物。后续合并到完整 v3 构建时须保留普通点与专用点的写入边界。
+
 ## 目录结构
 
 ```
