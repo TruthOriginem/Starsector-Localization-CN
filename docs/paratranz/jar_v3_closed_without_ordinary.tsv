@@ -16,6 +16,7 @@ starfarer.api.jar#000516	asm	月报 OUTPOSTS/市场 ID/incentives：保留历史
 starfarer.api.jar#000519	asm	月报 FLEET：保留英文节点名；仅在经原生报表根节点身份核验的 Label 文本实参投影为「舰队」。
 starfarer.api.jar#000520	asm	月报 FLEET/CREW：原版 RC9 在役英文名称只在最终 Label 文本实参投影；RC8 精确 Crew payroll 按旧语义显示船员工资；历史中文及不明节点原样，存档与原生排序不回写。
 starfarer.api.jar#000523	asm	月报 OUTPOSTS：保留经济 tick 写入的英文节点名；原生「殖民地」根行与 #000511 由同一个 Label 显示专补覆盖。
+starfarer.api.jar#000552	overwritten_or_unused	RC8/RC9 applyExtendedCRLossIfNeeded 拷贝同一次 getBaseCR() 返回值至局部槽 4/5；ASM @38–41 比较自身（NaN 走 FCMPL=-1）；IFLE 总跳至 @50 RETURN，@48 LDC 不执行。原英文保留。
 starfarer.api.jar#000780	overwritten_or_unused	两版 LDC 后只 ASTORE 8，后续没有读取 local 8；显示句的 jump-point 是 @140 整段内的另一个原文，不是此加载点。
 starfarer.api.jar#000781	overwritten_or_unused	两版 LDC 后只 ASTORE 8，无后续读取；开头 isWormhole 成立直接返回，且即便第二次为 true，此值也不会流向输出。
 starfarer.api.jar#000848	overwritten_or_unused	两版 optionSelected 的 @97 LDC → @98 ASTORE 4。到 @109 覆盖或方法退出均不读取槽 4；createInitialOptions 的同文显示 #000837 独立、继续写入。
