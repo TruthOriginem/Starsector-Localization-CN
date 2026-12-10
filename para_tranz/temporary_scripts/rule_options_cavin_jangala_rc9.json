@@ -1,0 +1,49 @@
+{
+  "controls": {
+    "lppJangalaattendantVisit": ["DialogOptionSelected", "$option == lpp_jangalaattendantVisit", "", ["lpp_jangalaVisitShrine", "lpp_jangalaattendantVisitOutside", "lpp_jangalaShrineLeaveNoHook"]],
+    "lppJangalaattendantVisitOutside": ["DialogOptionSelected", "$option == lpp_jangalaattendantVisitOutside", "$option = lpp_jangalaattendantOutsideChoice 0\nFireBest DialogOptionSelected", []],
+    "lppJangalaattendantOutsideChoice": ["DialogOptionSelected", "$option == lpp_jangalaattendantOutsideChoice", "", ["lpp_jangalaVisitShrine", "lpp_jangalaattendantVisitOutside2", "lpp_jangalaShrineLeave"]],
+    "lppJangalaattendantVisitOutsideC": ["DialogOptionSelected", "$option == lpp_jangalaattendantVisitOutside\n$wasAnnoying", "", ["lpp_jangalaattendantVisitOutsideC2"]],
+    "lppJangalaattendantVisitOutsideC2": ["DialogOptionSelected", "$option == lpp_jangalaattendantVisitOutsideC2", "", ["lpp_jangalaVisitShrine"]],
+    "lppJangalaVisitShrine": ["DialogOptionSelected", "$option == lpp_jangalaVisitShrine", "ShowImageVisual jangala_shrine", ["lpp_jangalaVisitShrine2"]],
+    "lppJangalaShrineLeaveNoHook": ["DialogOptionSelected", "$option == lpp_jangalaShrineLeaveNoHook", "ShowDefaultVisual\nFireAll PopulateOptions\nShrineCMD endMusic", []],
+    "gaFCFikenhildCavinStartInterrupt": ["DialogOptionSelected", "$option == gaFC_fikenhildCavinStartInterrupt", "$siyavongDidInterrupt = true\nFireAll GAFCCavinInterruptOptions\nShowPersonVisual true siyavong", []],
+    "gaFCFikenhildCavinStartInterruptPL": ["DialogOptionSelected", "$option == gaFC_fikenhildCavinStartInterrupt\n$player.isLeagueMember\n$global.gaFC_calledFavorFromVIP", "$siyavongDidInterrupt = true\nFireAll GAFCCavinInterruptOptions\nShowPersonVisual true siyavong", []],
+    "gaFCCavinInterruptOptions1a": ["GAFCCavinInterruptOptions", "$global.gaFC_knowFinlaysName\n!$player.metSiyavong", "", ["10:gaFC_fikenhildSiyavongInterruptA"]],
+    "gaFCCavinInterruptOptions1b": ["GAFCCavinInterruptOptions", "$player.metSiyavong", "", ["10:gaFC_fikenhildSiyavongInterruptA"]],
+    "gaFCFikenhildSiyavongInterruptA": ["DialogOptionSelected", "$option == gaFC_fikenhildSiyavongInterruptA", "$option = gaFC_fikenhildSiyavongInterruptEnd 0\nFireBest DialogOptionSelected", []],
+    "gaFCFikenhildSiyavongInterruptEnd": ["DialogOptionSelected", "$option == gaFC_fikenhildSiyavongInterruptEnd", "ShowPersonVisual false siyavong\n$global.gaFC_knowSiyavongContact = true\nAddTextSmall \"Received comms ID for Finlay Siyavong\" highlight\nMovePersonToMarket siyavong fikenhild true\nSetPersonHidden siyavong false", ["gaFC_fikenhildCavinLeave", "gaFC_fikenhildCavinKnockAnyway"]]
+  },
+  "routes": {
+    "gaFC_fikenhildSiyavongInterruptA": [
+      "gaFCFikenhildSiyavongInterruptA"
+    ],
+    "gaFC_fikenhildSiyavongInterruptEnd": [
+      "gaFCFikenhildSiyavongInterruptEnd"
+    ],
+    "lpp_jangalaShrineLeaveNoHook": [
+      "lppJangalaShrineLeaveNoHook"
+    ],
+    "lpp_jangalaVisitShrine": [
+      "lppJangalaVisitShrine"
+    ],
+    "lpp_jangalaattendantOutsideChoice": [
+      "lppJangalaattendantOutsideChoice"
+    ],
+    "lpp_jangalaattendantVisitOutside": [
+      "lppJangalaattendantVisitOutside",
+      "lppJangalaattendantVisitOutsideC"
+    ],
+    "lpp_jangalaattendantVisitOutsideC2": [
+      "lppJangalaattendantVisitOutsideC2"
+    ]
+  },
+  "cavin_bucket": [
+    "gaFCCavinInterruptOptions1a",
+    "gaFCCavinInterruptOptions1b",
+    "gaFCCavinInterruptOptions2",
+    "gaFCCavinInterruptOptions3"
+  ],
+  "cavin_known_agent_options": "10:gaFC_fikenhildSiyavongInterruptA:\"This is the voice of Special Agent Finlay Siyavong, is it not?\"",
+  "tartessus_options": "contact_acceptBar:Accept\ncontact_declineBarNoContinue:Decline"
+}

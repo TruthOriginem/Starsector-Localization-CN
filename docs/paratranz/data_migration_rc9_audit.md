@@ -9,13 +9,13 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,470 | 5,163 条选项、3,127 条正文、180 条脚本的显示参数 |
+| 已隔离试写规则译文 | 8,472 | 5,165 条选项、3,127 条正文、180 条脚本的显示参数 |
 | 规则同源候选待核对 | 3,798 | 高亮、递归派发、反射和复杂分支继续单审 |
-| 规则原文变化或旧锚点未命中 | 486 | 单独判断用途、改词与 ID 变化 |
+| 规则原文变化或旧锚点未命中 | 484 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,558 处已试写，5 处已核销，4,284 处待核对** |
+| **合计** | **17,847** | **13,560 处已试写，5 处已核销，4,282 处待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,177、同源但需核对动作或标记 621、改词 367、缺旧锚 119。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,177、同源但需核对动作或标记 621、改词 366、缺旧锚 118。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -295,6 +295,12 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_shrine_dialogue --baseline $MarketFlavorOut --stock "$Core/data/campaign/rules.csv" --output $ShrineDialogueOut
+```
+
+[Cavin 与 Jangala 的两个选项字段](../../para_tranz/temporary_scripts/rule_options_cavin_jangala_rc9.tsv)另覆盖 4 个显示标签。Cavin 旧键 `gaFCCavinInterruptOptions1$options` 只迁首次确认身份的 `gaFCCavinInterruptOptions1a$options`，保留优先级 `10` 和目标动作；新版已知特工的 `1b` 独立选项保持原样。Jangala 保留继续、到室外和离开的三个新版动作，包括新版 `LeaveNoHook` 分支。全量仅改批准的两个 `options` 字段，复跑写入 0；随附 JRE 用完整规则核对四种 Cavin 标记组合、四个解析标签及八个派发赢家。未在战役内触发后续任务。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_cavin_jangala --baseline $DialogueHubsOut --stock "$Core/data/campaign/rules.csv" --output $CavinJangalaOut
 ```
 
 ### Hesperus 接待与学院任务的脚本正文

@@ -19,6 +19,10 @@ from para_tranz.temporary_scripts.migrate_nonrule_followup import (
     require,
 )
 from para_tranz.temporary_scripts.rule_data_guards import rule_rows
+from para_tranz.temporary_scripts.rule_options_cavin_jangala import (
+    CAVIN_FIRST,
+    OLD_CAVIN,
+)
 from para_tranz.temporary_scripts.rule_options_changed_source import MOVED
 from para_tranz.temporary_scripts.rule_options_first_batch import read_rules_file
 
@@ -31,8 +35,12 @@ def rule_key(rule: str, field: str) -> Key:
 
 
 RELOCATED = {
-    rule_key(old, 'options'): rule_key(new, 'options')
-    for old, (new, _, _) in MOVED.items()
+    **{
+        rule_key(old, 'options'): rule_key(new, 'options')
+        for old, (new, _, _) in MOVED.items()
+    },
+    # RC9 splits first identification from a separate line for the known agent.
+    rule_key(OLD_CAVIN, 'options'): rule_key(CAVIN_FIRST, 'options'),
 }
 
 
