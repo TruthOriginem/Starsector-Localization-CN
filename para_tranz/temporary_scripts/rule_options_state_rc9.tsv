@@ -1,0 +1,8 @@
+old_key	expected_options_json	approved_options_json
+rules.csv#GS_ADVENTURERS_cont2Sel$options	"""salExplore:Assess the ship's salvage value\ndefaultLeave:Leave"""	"""salExplore:评估舰船的打捞价值\ndefaultLeave:离开"""
+rules.csv#GS_ACADEMY_cont7Sel$options	"""salExplore:Assess the ship's salvage value\ndefaultLeave:Leave"""	"""salExplore:评估舰船的打捞价值\ndefaultLeave:离开"""
+rules.csv#StrandedInDeepSpace2$options	"""strandedInDeepSpace3a:\""Will it work?\""\nstrandedInDeepSpace3b:\""What are the risks?\""\nstrandedInDeepSpace3c:\""Make the modifications and prepare to jump.\"""""	"""strandedInDeepSpace3a:\""能行吗？\""\nstrandedInDeepSpace3b:\""有什么风险？\""\nstrandedInDeepSpace3c:\""进行改造，准备跳跃。\"""""
+rules.csv#gateHaulerStart4$options	"""gh_selectDestination:Select a destination for the Gate Hauler\ngh_deployGate:Initiate Gate deployment\ndefaultLeave:Leave"""	"""gh_selectDestination:为星门运输舰选择一个目的地\ngh_deployGate:开始部署星门\ndefaultLeave:离开"""
+rules.csv#greetingDiktatHostileStronger$options	"""cutCommLink:Cut the comm link"""	"""cutCommLink:切断通讯链接"""
+rules.csv#defaultJaspisGreeting$options	"""0:cutCommLinkPolite:Cut the comm link"""	"""0:cutCommLinkPolite:切断通讯链接"""
+rules.csv#anhDiktatPatrolGreeting$options	"""anh_diktatPatrolStall:\""I'll need a moment to review my passenger manifest.\"" (stall)\nanh_diktatPatrolBluff:\""I'm transporting a couple sand farmers. It's a charitable act.\""\nanh_diktatPatrolRights:\""You have no right to kidnap my passengers.\""\nanh_diktatPatrolNope:\""That isn't going to happen.\""\nanh_patrolHostileEnd:Cut the comm link"""	"""anh_diktatPatrolStall:\""我需要时间检查下我的乘客列表。\"" (拖延时间)\nanh_diktatPatrolBluff:\""我就是搭载了几个沙漠农夫，这是做慈善。\""\nanh_diktatPatrolRights:\""你无权劫持我的乘客。\""\nanh_diktatPatrolNope:\""不，那不可能。\""\nanh_patrolHostileEnd:切断通讯链接"""
