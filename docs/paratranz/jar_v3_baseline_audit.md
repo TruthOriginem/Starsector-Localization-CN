@@ -364,6 +364,8 @@ mvn -q -f jar_pre_processing/pom.xml '-Dfile.encoding=UTF-8' compile exec:java `
 `String.format` 和 `String.valueOf(Object)` 的返回值。同一分配点的多次 `toString()` 都作为候选；返回值、字段、数组写入
 和未知调用留作边界供复核。工具不判断词条用途、不校验格式串译文，也不批准写入。
 
+低风险显示点按批进行自动回读，涉及行为和派发继续做定向回归。自动、离屏和实机的覆盖差异在 [Windows 集中游玩验收](rc9_windows_playtest.md) 对账。
+
 ## 专用处理队列
 
 | 分类 | 条目与处置 |
