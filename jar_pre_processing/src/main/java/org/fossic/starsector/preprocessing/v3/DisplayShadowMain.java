@@ -57,6 +57,7 @@ public final class DisplayShadowMain {
         var planetTitle = obfMap.owner(MarketPlanetTitleDisplayPatch.OWNER);
         var codexProducer = obfMap.owner(CodexTooltipDisplayPatch.PRODUCER_OWNER);
         var personNone = obfMap.owner(PersonNoneDisplayPatch.OWNER);
+        var crNoun = obfMap.owner(CombatReadinessNounDisplayPatch.OWNER);
         var colony = obfMap.owner(ColonyWarningDisplayPatch.OWNER);
         var colonyTooltip = obfMap.owner(ColonyWarningDisplayPatch.TOOLTIP);
         var colonyLabel = obfMap.owner(ColonyWarningDisplayPatch.LABEL);
@@ -86,7 +87,8 @@ public final class DisplayShadowMain {
                 codex.entry(), bake(stock.resolve(OBF), input.resolve(OBF), codex, sites, CodexTooltipDisplayPatch::apply),
                 planetTitle.entry(), bake(stock.resolve(OBF), input.resolve(OBF), planetTitle, sites, MarketPlanetTitleDisplayPatch::apply),
                 colony.entry(), bake(stock.resolve(OBF), input.resolve(OBF), colony, sites, ColonyWarningDisplayPatch::apply),
-                personNone.entry(), bake(stock.resolve(OBF), input.resolve(OBF), personNone, sites, PersonNoneDisplayPatch::apply));
+                personNone.entry(), bake(stock.resolve(OBF), input.resolve(OBF), personNone, sites, PersonNoneDisplayPatch::apply),
+                crNoun.entry(), bake(stock.resolve(OBF), input.resolve(OBF), crNoun, sites, CombatReadinessNounDisplayPatch::apply));
         var stage = Files.createTempDirectory(parent, "display-");
         try {
             rewrite(input.resolve(API), stage.resolve(API), apiEdits);
@@ -103,7 +105,7 @@ public final class DisplayShadowMain {
         }
         System.out.println("Display ASM verified: " + api.entry() + ", " + skill.entry() + ", " + picker.entry()
                 + ", " + adminCommodity.entry() + ", " + adminMarket.entry() + ", " + codex.entry() + ", " + planetTitle.entry()
-                + ", " + colony.entry() + ", " + personNone.entry());
+                + ", " + colony.entry() + ", " + personNone.entry() + ", " + crNoun.entry());
     }
 
     @FunctionalInterface

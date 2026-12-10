@@ -96,6 +96,9 @@ starfarer_obf.jar#004003	internal_control	未绑定键位的内部哨兵沿用�
 starfarer_obf.jar#004004	internal_control	未绑定键位的内部哨兵沿用原版。
 starfarer_obf.jar#004450	internal_control	双版 class_000495/method_000827(Z) 的 LDC @609（'(?is)Jump Point'）：@611 调 String.replaceAll(regex, 空串)；显示用另一条后缀 @627。保留原版英文。
 starfarer_obf.jar#004483	internal_control	双版 class_000497/method_000830(Z) 的 LDC @228（'unidentified vessel'）：@229 调 String.equals 作为小写比较；命中改读 Description.getText3 @232，显示另走 addPara @246。保留原版英文。
+starfarer_obf.jar#004547	asm	战备面板只替换自身四处 String.format 的词根入参；传给配置插件的英文、CR 数值及 FleetMemberAPI 保持。
+starfarer_obf.jar#004548	asm	战备面板只替换自身四处 String.format 的词根入参；传给配置插件的英文、CR 数值及 FleetMemberAPI 保持。
+starfarer_obf.jar#004549	asm	战备面板只替换自身四处 String.format 的词根入参；传给配置插件的英文、CR 数值及 FleetMemberAPI 保持。
 starfarer_obf.jar#004633	asm	Codex 单／双键提示由专用 ASM 在显示边界处理。
 starfarer_obf.jar#004634	asm	Codex 单／双键提示由专用 ASM 在显示边界处理。
 starfarer_obf.jar#004635	internal_control	Codex 匹配或双键清理值保持原版。
