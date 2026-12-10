@@ -13,7 +13,7 @@
 
 - **两个本地化开关已隔离试写。** 从已含中英文设计色的 RC9 数据层读取 `data/config/settings.json`，只将顶层 `cjkMode`、`showCNTranslationCredits` 的 `false` 改为 `true`。两版原文值和旧译逐项对证；保留注释、行尾、原英文配置与已写的 48 个配色键。另核对了 `designTypeColors` 的 24 组中英文键及色值，RC9 的 24 个英文键和色值均与 RC8 一致；键翻译已在基准台账中，不重复计数。完整旧原译行差异可查到分隔符等语法改动；解析后，配色表以外的顶层值变化只有这两个开关。
 - **未映射的 35 项名称已隔离试写。** `data/campaign/procgen/name_gen_data.csv` 的 RC8、RC9 原文逐字节相同，按完整六列记录定位，只替换 35 个唯一命中的 `name` 单元格。34 项原样继承；`Asteroid Field` 改用 RC8 `NameAssigner` 已有译法「小行星群」，与可复用的 `Asteroid Belt`「小行星带」区分。RC9 `SpecStore` 按名称和标签装载，`ProcgenUsedNames` 却按裸名称记录占用；若沿用这两处相同的旧译，会改变跨标签的占用行为。命名表字段不计入 17,847 条映射译文。
-- **仅有旧汉化 29 个文件。** 22 个字体文件（11 份 `.fnt` 和 11 张图集）、5 张 UI 图片、2 个汉化包元数据文件。RC9 有 26 个同路径文件；另 3 个路径缺失，其中 `localization_license.txt`、`localization_version.json` 按合包元数据处理。`orbitron12condensed.fnt` 两版同路径，但旧汉化引用 `orbitron12condensed_0.png`，RC9 原版引用 `orbitron12_0.png`，两张图都在各自的输入树中。字体待按 `.fnt` 和图集成对验收；5 张 UI 图待在启动器和载入界面核对尺寸、透明边缘及文字。不能单凭文件存在性决定覆盖或删除。
+- **仅有旧汉化 29 个文件。** 22 个字体文件（11 份 `.fnt` 和 11 张图集）、5 张 UI 图片、2 个汉化包元数据文件。RC9 有 26 个同路径文件；另 3 个路径缺失，其中 `localization_license.txt`、`localization_version.json` 按合包元数据处理。`orbitron12condensed.fnt` 两版同路径，但旧汉化引用 `orbitron12condensed_0.png`，RC9 原版引用 `orbitron12_0.png`，两张图都在各自的输入树中。字体待按 `.fnt` 和图集成对验收；5 张 UI 图中，启动器背景、常态／悬停按钮和载入进度纹理共 4 张已隔离试写；双语主标题另待验收。不能单凭文件存在性决定覆盖或删除。
 - **实存空译 0 项。** 在 687 个旧原译有差异、适用文本定位的文件中，没有发现 RC8 非空原文对应旧译侧真实存在的空单元格、空字符串字面量或零字节 TXT。`settings.json` 的映射只翻译键，单独检查；`manticore_pather.skin` 复用既有的结尾语法和皮肤 ID 检查，仅在内存处理后盘点。缺文件、缺列、缺键、`null`、空白字符以及 loader 导出时用空值表示“未翻译”的情况不算实存空译。该数字不含 Jar、未列入映射的内部字段或平台状态，也不推断作者是否有意留空。
 
 **确认停用 0 项。** `missing_at_path` 只描述同路径缺失。已映射的 `data/variants/kite/kite_Stock.variant` 和 `data/variants/ziggurat_HF.variant` 在 RC9 都有同 `hullId`、同 `variantId` 的平铺路径（`data/variants/kite_original_Stock.variant`、`data/variants/ziggurat_Experimental.variant`）；这些路径在 RC8 也存在，且显示名和译文分别是 `Stock / 货运`、`Experimental / 实验性`。保留为同 ID 证据，合并台账时按现行路径核对一份，不能据此推断旧路径的加载顺序或恢复旧文件。唯一仅有旧原文的 `data/missions/mission_list.csv` 在 RC9 同路径原样存在，旧端没有译文可继承。
@@ -27,6 +27,22 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 uv run --project para_tranz --locked python -X utf8 -m unittest para_tranz.temporary_scripts.test_migrate_rc9_localization_switches
 javac '-J-Dfile.encoding=UTF-8' -encoding UTF-8 --release 17 -cp "$Rc9/*" -d "$Run/classes" para_tranz/temporary_scripts/VerifyLocalizationSwitchesRc9.java
 & $Rc9Java '-Dfile.encoding=UTF-8' "-Djava.library.path=$Rc9/native/windows" --enable-preview -noverify -cp "$Run/classes;$Rc9/*" VerifyLocalizationSwitchesRc9 "$Run/switches/overlay" true 48
+```
+
+## 启动器与载入界面贴图
+
+| 路径（`graphics/ui/`） | RC9 路径与用途 | 处置 |
+| --- | --- | --- |
+| `launcher_bg.jpg` | Swing 与 OpenGL 启动器的默认背景 | 原样迁入含汉化组署名的 597×373 JPEG；原作背景和标识保留 |
+| `play_button0.png`、`play_button1.png` | Swing 与 OpenGL 启动器的常态／悬停图 | 两张 172×32 PNG 成组复制，文字为「开始游戏」，透明度逐像素与 RC9 原图一致 |
+| `loading_widget_glow.png` | 启动载入与存档读取共用的 414×48 进度纹理 | 迁入含汉化组字样的纹理，透明度逐像素不变，保留原进度裁切 |
+| `starsector_title_alpha.png` | 主菜单及启动载入屏的同一标题精灵 | **暂挂**。RC9 原图为 450×50，旧双语图为 450×100。两处都读精灵实际大小，但定位基点不同：载入屏对标题居中，主菜单按坐标偏移绘制。须确认窗口中双语标题完整且不压住进度条或菜单，再决定直接沿用或重排 |
+
+静态核对 RC9 的实际图片引用并检查可见文字和边缘。工具验证四张图的格式、尺寸、透明度及可见译文差异，全部通过才原样写入独立 overlay。误用原版当作旧译、尺寸错误或目标已存在时拒绝写入。使用系统 JDK 的 ImageIO（游戏随附 JRE 缺 JPEG 解码所需的 `javajpeg`）；未做实际渲染或更改游戏设置。
+
+```powershell
+javac '-J-Dfile.encoding=UTF-8' -encoding UTF-8 --release 17 -d "$Run/classes" para_tranz/temporary_scripts/MigrateUiArtworkRc9.java
+java '-Dfile.encoding=UTF-8' '-Djava.awt.headless=true' -cp "$Run/classes" MigrateUiArtworkRc9 $Localized $Rc9 "$Run/artwork"
 ```
 
 ## 命名表运行时回归
