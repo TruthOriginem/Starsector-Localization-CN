@@ -26,16 +26,16 @@ import org.json.JSONObject;
 public final class VerifyAddTextSmall {
     private record Paragraph(String text, Color color) {}
 
-    private static <T> T proxy(Class<T> type, InvocationHandler handler) {
+    static <T> T proxy(Class<T> type, InvocationHandler handler) {
         return type.cast(Proxy.newProxyInstance(
                 type.getClassLoader(), new Class<?>[] {type}, handler));
     }
 
-    private static void check(boolean ok, String context) {
+    static void check(boolean ok, String context) {
         if (!ok) throw new AssertionError(context);
     }
 
-    private static void bootParser() throws ReflectiveOperationException, JSONException {
+    static void bootParser() throws ReflectiveOperationException, JSONException {
         // Initialize only the RC9 parser's command configuration and class resolver.
         var settings = Class.forName("com.fs.starfarer.settings.StarfarerSettings");
         var config = settings.getDeclaredField("öØ0000");
@@ -44,7 +44,10 @@ public final class VerifyAddTextSmall {
         for (String suffix : List.of("", ".salvage", ".newgame", ".missions", ".academy")) {
             packages.put("com.fs.starfarer.api.impl.campaign.rulecmd" + suffix);
         }
-        config.set(null, new JSONObject().put("ruleCommandPackages", packages));
+        config.set(null, new JSONObject()
+                .put("ruleCommandPackages", packages)
+                .put("rules", new JSONArray())
+                .put("devMode", false));
         var store = Class.forName("com.fs.starfarer.loading.scripts.ScriptStore");
         var loader = store.getDeclaredField("ø00000");
         loader.setAccessible(true);

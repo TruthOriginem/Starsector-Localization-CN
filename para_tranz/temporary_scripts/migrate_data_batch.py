@@ -30,6 +30,7 @@ from para_tranz.temporary_scripts.design_type_aliases import (
     add_design_type_aliases,
 )
 from para_tranz.temporary_scripts.rule_data_guards import (
+    RuleDispatchAudit,
     guard_rule,
     rule_rows,
     script_witnesses,
@@ -288,6 +289,7 @@ def materialize(
         if path == RULES
         else ()
     )
+    dispatch = RuleDispatchAudit(rule_inputs[2]) if rule_inputs else None
     sites = index(new, path, item)
     old_sites = sites if old == new else index(old, path, item)
     if isinstance(item, JavaMapItem):
@@ -377,7 +379,7 @@ def materialize(
         if rule_inputs:
             rule, column = row.key.removeprefix('rules.csv#').rsplit('$', 1)
             orig_rule, loc_rule, target_rule = (table[rule] for table in rule_inputs)
-            if error := guard_rule(orig_rule, loc_rule, target_rule, column):
+            if error := guard_rule(orig_rule, loc_rule, target_rule, column, dispatch):
                 held[row.key] = error
                 continue
         lexeme = translated[zh_site.start : zh_site.end]

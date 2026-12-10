@@ -9,6 +9,7 @@ from para_tranz.temporary_scripts.migrate_data_batch import (
     materialize,
 )
 from para_tranz.temporary_scripts.rule_data_guards import (
+    RuleDispatchAudit,
     check_options,
     check_script_display,
     guard_rule,
@@ -166,6 +167,62 @@ class DataBatchTest(unittest.TestCase):
         self.assertEqual(result, old)
         self.assertEqual(written, [])
         self.assertIn(path, held)
+
+    def test_rules_follow_every_static_fire_best_alternative(self):
+        header = 'id,trigger,conditions,script,text,options\n'
+        root = 'r1,Open,,FireBest Check,Source,\n'
+        branches = (
+            'r2,Check,$branch == yes score:10,FireBest End true,,\n'
+            'r3,Check,!$branch,,,leave:Leave\n'
+            'r4,End,,,More text,\n'
+        )
+        old = header + root + branches
+        zh = old.replace('Source', '正文')
+        item = CsvMapItem('csv', RULES, 'id', ['text', 'options', 'script'])
+        key = 'rules.csv#r1$text'
+        row = Candidate(
+            'csv',
+            RULES,
+            key,
+            'same_key_same_source_candidate',
+            'Source',
+            '正文',
+            'Source',
+        )
+        self.assertEqual(materialize(old, zh, old, RULES, item, [row]), (zh, [key], {}))
+        for branch in (
+            'r3,Check,!$branch,Highlight Source,,leave:Leave\n',
+            'r3,Check,Call $mission canStart,,,leave:Leave\n',
+            'r3,Check,!$branch,FireBest Check,,leave:Leave\n',
+            'r3,Check,!$branch,FireAll End,,leave:Leave\n',
+        ):
+            with self.subTest(branch=branch):
+                blocked = old.replace('r3,Check,!$branch,,,leave:Leave\n', branch)
+                self.assertEqual(
+                    materialize(
+                        blocked,
+                        blocked.replace('Source,', '正文,'),
+                        blocked,
+                        RULES,
+                        item,
+                        [row],
+                    ),
+                    (blocked, [], {key: '正文关联脚本，需联合验证高亮和行为'}),
+                )
+
+    def test_dispatch_requires_static_known_targets(self):
+        audit = RuleDispatchAudit(
+            {'r1': {'trigger': 'Leaf', 'conditions': '', 'script': ''}}
+        )
+        self.assertTrue(audit.script_is_independent('FireBest Leaf false'))
+        for script in (
+            'FireBest $trigger',
+            'FireBest Missing',
+            'FireBest Leaf $flag',
+            'FireAll Leaf',
+        ):
+            with self.subTest(script=script):
+                self.assertFalse(audit.script_is_independent(script))
 
     def test_rules_copy_labels_but_not_legacy_scripts(self):
         item = CsvMapItem('csv', RULES, 'id', ['text', 'options', 'script'])

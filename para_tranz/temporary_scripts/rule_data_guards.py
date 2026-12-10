@@ -3,7 +3,7 @@
 import csv
 import io
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 
 OPTION_ID = re.compile(r'[A-Za-z_][A-Za-z_0-9]*\Z')
 PRIORITY = re.compile(r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)\Z')
@@ -37,6 +37,17 @@ MEMORY_COMMAND = re.compile(
     rf'(?:{MEMORY}(?:(?:\+\+|--)|\s+=\s+[^\s"#]+(?:\s+-?\d+(?:\.\d+)?)?)'
     rf'|unset\s+{MEMORY})\Z'
 )
+# Only direct memory conditions, no commands/callbacks. ASCII identifier operands
+# cannot introduce a second expression or alter the per-rule matching score.
+CONDITION = re.compile(
+    rf'(?:!?{MEMORY}|{MEMORY}[ \t]+(?:==|!=|<=|>=|<|>)[ \t]+'
+    rf'(?:{MEMORY}|[A-Za-z_][A-Za-z_0-9]*|[+-]?\d+(?:\.\d+)?))'
+    r'(?:[ \t]+score:[0-9]{1,8})?\Z',
+    re.ASCII,
+)
+STATIC_FIRE_BEST = re.compile(
+    r'FireBest[ \t]+([A-Za-z_][A-Za-z_0-9]*)(?:[ \t]+(?:true|false))?\Z'
+)
 ADD_TEXT_SMALL = re.compile(
     r'(?P<prefix>\s*AddTextSmall[ \t]+")(?P<label>[^"\\\r\n]+)'
     r'(?P<suffix>"(?:[ \t]+(?:highlight|positive|negative|good|bad))?[ \t]*)\Z'
@@ -44,13 +55,55 @@ ADD_TEXT_SMALL = re.compile(
 
 
 def independent_command(line: str) -> bool:
-    command = line.strip()
+    command = line.strip(' \t')
     return (
         not command
         or command.startswith('#')
         or command.split()[0] in TEXT_INDEPENDENT
         or MEMORY_COMMAND.fullmatch(command) is not None
     )
+
+
+class RuleDispatchAudit:
+    """Prove text independence across reachable RC9 FireBest targets."""
+
+    def __init__(self, rows: dict[str, dict[str, str]]) -> None:
+        self.by_trigger: dict[str, list[dict[str, str]]] = defaultdict(list)
+        for row in rows.values():
+            self.by_trigger[row['trigger']].append(row)
+        self.proven: set[str] = set()
+
+    def script_is_independent(
+        self, script: str, active: frozenset[str] = frozenset()
+    ) -> bool:
+        for line in script.split('\n'):
+            if independent_command(line):
+                continue
+            match = STATIC_FIRE_BEST.fullmatch(line.strip(' \t'))
+            # FireAll also dispatches FireAllIntercept; local/entity memory may
+            # differ, so do not infer the interceptor is unreachable.
+            if not match or not self.trigger_is_independent(match[1], active):
+                return False
+        return True
+
+    def trigger_is_independent(self, trigger: str, active: frozenset[str]) -> bool:
+        if trigger in active or len(active) >= 16:
+            return False
+        if trigger in self.proven:
+            return True
+        rows = self.by_trigger.get(trigger)
+        if not rows:
+            return False  # An absent target is not evidence of independent behavior.
+        for row in rows:
+            conditions = (ln.strip(' \t') for ln in row['conditions'].split('\n'))
+            if any(
+                not (line.startswith('#') or CONDITION.fullmatch(line))
+                for line in conditions
+                if line
+            ) or not self.script_is_independent(row['script'], active | {trigger}):
+                return False
+        self.proven.add(trigger)
+        return True
 
 
 def check_script_display(before: str, after: str) -> str | None:
@@ -143,6 +196,7 @@ def guard_rule(
     localized: dict[str, str],
     target: dict[str, str],
     column: str,
+    dispatch: RuleDispatchAudit | None = None,
 ) -> str | None:
     for field in ('trigger', 'conditions', 'script', 'text', 'options'):
         if source[field] != target[field]:
@@ -153,9 +207,13 @@ def guard_rule(
     if column == 'options':
         return check_options(source[column], localized[column])
     if column == 'text':
-        if source['script'] != localized['script'] or not all(
-            independent_command(line) for line in target['script'].split('\n')
-        ):
+        script = target['script']
+        independent = (
+            dispatch.script_is_independent(script)
+            if dispatch is not None
+            else all(independent_command(line) for line in script.split('\n'))
+        )
+        if source['script'] != localized['script'] or not independent:
             return '正文关联脚本，需联合验证高亮和行为'
         original, translation = source[column], localized[column]
         if any(re.search(r'(?:^|\n)OR(?:\n|$)', v) for v in (original, translation)):
