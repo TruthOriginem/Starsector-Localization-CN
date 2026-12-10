@@ -38,6 +38,7 @@ final class Rc9WriteDependencies {
     private Rc9WriteDependencies() {}
 
     static void validate(WritePlan api, WritePlan obf) {
+        validatePlanetHazard(obf);
         for (var group : GROUPS) {
             if (!group.selected(api)) continue;
             for (var key : group.members()) {
@@ -59,8 +60,24 @@ final class Rc9WriteDependencies {
     }
 
     static void requireStandalone(WritePlan plan) {
+        validatePlanetHazard(plan);
         for (var group : GROUPS) {
             require(!group.selected(plan), "write dependency " + group.name() + " requires Rc9BuildMain");
+        }
+    }
+
+    private static void validatePlanetHazard(WritePlan plan) {
+        // The PRELIMINARY and FULL labels use the same template but separate LDCs.
+        // RC9's highlight matcher needs an ASCII word boundary after the dynamic percentage.
+        for (var id : List.of("001274", "001279")) {
+            var key = OBF_JAR + "#" + id;
+            var text = plan.change(key);
+            if (text == null) continue;
+            int specifier = text.translated().indexOf('%');
+            require(text.expected().equals(" has a hazard rating of %s.") && specifier >= 0
+                            && specifier == text.translated().lastIndexOf('%')
+                            && text.translated().startsWith("%s ", specifier),
+                    "write dependency planet-hazard: " + key + " requires one %s followed by an ASCII space");
         }
     }
 
