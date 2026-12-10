@@ -9,13 +9,13 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,560 | 5,185 条旧选项、3,195 条正文、180 条脚本的显示参数；实际写入 5,186 个选项字段 |
+| 已隔离试写规则译文 | 8,584 | 5,185 条旧选项、3,219 条正文、180 条脚本的显示参数；实际写入 5,186 个选项字段 |
 | 规则同源候选待核对 | 3,714 | 高亮、递归派发、反射和复杂分支继续单审 |
-| 规则原文变化或旧锚点未命中 | 480 | 单独判断用途、改词与 ID 变化 |
+| 规则原文变化或旧锚点未命中 | 456 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,648 条旧译已试写，5 条已核销，4,194 条待核对** |
+| **合计** | **17,847** | **13,672 条旧译已试写，5 条已核销，4,170 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,649 个写入回执对应 13,648 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,109、同源但需核对动作或标记 605、改词 366、缺旧锚 114。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,673 个写入回执对应 13,672 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,109、同源但需核对动作或标记 605、改词 342、缺旧锚 114。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -269,6 +269,16 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_transaction --baseline $AcademyOut --stock "$Core/data/campaign/rules.csv" --output $FreighterOut --freighter-only --merge-layer
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_transaction_freighter_replay --game $Rc9Game --baseline $AcademyOut
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_same_source --baseline $FreighterOut --stock "$Core/data/campaign/rules.csv" --output $SameSourceOut
+```
+
+### 唯一选项入口的改词正文
+
+[24 段正文](../../para_tranz/temporary_scripts/rule_body_copyedits_rc9.tsv)覆盖隐匿船体插件、Jangala、Bornanew、学院、Rao、ZGR、辛达和深渊探索。拼写、英语时态等不影响含义的改动复用旧译；新增分段、补引号、删对白引导语等按 RC9 调整。每行保留双版原文、旧译和采用理由。`sdtuRamSafehouse10` 有竞争入口，`gaDHOjustFoundArray3` 的相关动作索引在隔离层与原版不一致，均未写入；需核对实际后继。
+
+守卫只接受无脚本、双版唯一 `$option` 入口，核对原文、译文标记及 RC9 合并层的选项 ID、优先级与派发成员。完整隔离层仅改 24 个 `text` 字段，逆向还原后字节一致，重复运行零写入；尚未实机。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_copyedits_rc9 --baseline $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output $CopyEditsOut
 ```
 
 ### 选项改词与发布规则迁位
