@@ -9,13 +9,13 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,679 | 5,195 条旧选项、3,298 条正文、186 条脚本的显示参数；实际写入 5,196 个选项字段 |
-| 规则同源候选待核对 | 3,621 | 高亮、递归派发、反射和复杂分支继续单审 |
-| 规则原文变化或旧锚点未命中 | 454 | 单独判断用途、改词与 ID 变化 |
+| 已隔离试写规则译文 | 8,688 | 5,195 条旧选项、3,307 条正文、186 条脚本的显示参数；实际写入 5,196 个选项字段 |
+| 规则同源候选待核对 | 3,617 | 高亮、递归派发、反射和复杂分支继续单审 |
+| 规则原文变化或旧锚点未命中 | 449 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,767 条旧译已试写，5 条已核销，4,075 条待核对** |
+| **合计** | **17,847** | **13,776 条旧译已试写，5 条已核销，4,066 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,768 个写入回执对应 13,767 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,030、同源但需核对动作或标记 591、改词 340、缺旧锚 114。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,777 个写入回执对应 13,776 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,026、同源但需核对动作或标记 591、改词 335、缺旧锚 114。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -173,10 +173,15 @@ Windows 兰亭黑体 `1280×720` 窗口下复测霸主巡逻队：打开通讯�
 
 同批流程还覆盖 [31 条问候正文](../../para_tranz/temporary_scripts/rule_body_greetings_rc9.tsv)：16 条舰队通讯、15 条联络人问候。四个有序桶共 788 条控制规则，保留选择条件、首次回访标志、人物肖像、拦截和菜单派发；三个既有脚本显示译文须与台账和固定原／译字面量相符。随附 JRE 用原版规则解析和派发对照 31 次正文回调、58 个随机备选；完整隔离层只写批准的 `text` 字段。没有进行游戏内通讯验收。
 
-辛达中立舰队和六类联络人问候须分别处理称谓、改词或重新分段（可按规则 ID 从回执差集定位）。无名舰队的声望特例、敌对海盗拒接及遇险主动终止仍需分别核对条件、临时标志及定向通讯。待核项保持英文，不作停用处理。
+[6 条后续问候](../../para_tranz/temporary_scripts/rule_body_greeting_followup_rc9.tsv)覆盖五类默认联络人和中立无人舰，按 RC9 原文修整称谓和改词。最新隔离层的随附 JRE 对照 6 个正文回调、10 个随机备选及四桶 788 条规则，未改回访标志、肖像和后继菜单。另有 [3 条状态问候](../../para_tranz/temporary_scripts/rule_body_greeting_state_rc9.tsv)：臭名声望特例、优势敌对海盗和遇险不友善舰队。随附 JRE 对照完整 185 条候选桶、3 个命中与 5 个未命中或近邻场景、9 个正文备选，确认拒接标志、第二次通讯、清除任务状态与离场指令的轨迹保持。两个批次仅写 9 个 `text` 字段，另 673 个文件字节不变。辛达中立舰队及其余未通过审查的联络人问候仍待核；未触发这 9 条的游戏内通讯。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_greetings_rc9 --baseline $CopyEditsOut --stock "$Core/data/campaign/rules.csv" --output $GreetingsOut
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_greeting_followup_rc9 --baseline $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output $GreetingFollowupOut --probe-fixture
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_greeting_state_rc9 --baseline $GreetingFollowupOut --stock "$Core/data/campaign/rules.csv" --output $GreetingStateOut --probe-fixture
+# $Core 需来自含随附 JRE 的完整 Windows RC9 游戏目录
+.\para_tranz\temporary_scripts\rule_body_greeting_state_rc9_native.ps1 -Batch followup -Core $Core -Baseline $CheckedLayer -Layer $GreetingFollowupOut -Logs $FollowupProbeLogs
+.\para_tranz\temporary_scripts\rule_body_greeting_state_rc9_native.ps1 -Batch state -Core $Core -Baseline $GreetingFollowupOut -Layer $GreetingStateOut -Logs $StateProbeLogs
 ```
 
 ### 舰队、人物及其他独立命令正文
