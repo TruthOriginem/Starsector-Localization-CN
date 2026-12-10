@@ -9,13 +9,13 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,688 | 5,195 条旧选项、3,307 条正文、186 条脚本的显示参数；实际写入 5,196 个选项字段 |
-| 规则同源候选待核对 | 3,617 | 高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,759 | 5,195 条旧选项、3,378 条正文、186 条脚本的显示参数；实际写入 5,196 个选项字段 |
+| 规则同源候选待核对 | 3,546 | 高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 449 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,776 条旧译已试写，5 条已核销，4,066 条待核对** |
+| **合计** | **17,847** | **13,847 条旧译已试写，5 条已核销，3,995 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,777 个写入回执对应 13,776 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,026、同源但需核对动作或标记 591、改词 335、缺旧锚 114。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,848 个写入回执对应 13,847 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,955、同源但需核对动作或标记 591、改词 335、缺旧锚 114。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -334,6 +334,8 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_copyedits_rc9 --baseline $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output $CopyEditsOut
 ```
 
+同源的 [10 段无脚本正文](../../para_tranz/temporary_scripts/rule_body_scriptless_display_rc9.tsv)另行试写，涵盖 Jangala、人物称谓、星门扫描、不受控 AI、ZGR、卢德援助与 Elek。守卫只写无脚本目标的 `text`，检查其现行触发器、条件、选项动作及标记。方括号只放行逐条核对的叙事文本，不放宽变量、嵌套或跨行标记。原版 loader 回读 10,627 个规则 ID，只改变批准的 10 个解析后正文字段；其他 673 个文件逐字节相同。未实机。
+
 ### 选项改词与发布规则迁位
 
 [10 个选项字段](../../para_tranz/temporary_scripts/rule_options_changed_source_rc9.tsv)按 RC9 原文与[派发证据](../../para_tranz/temporary_scripts/rule_options_changed_source_rc9.json)重译，共 11 个按钮标签。星际反射镜和遮阳板的「离开」分别从旧规则 `stellarMirrorOpenDialog`、`stellarShadeDialog` 移到 `stellarMirrorLeaveOpt`、`stellarShadeLeaveOpt`，只为新版发布规则写入回执，旧词条各记一次迁移。Rao 的优先级 `5`、动作 ID 及 ZGR 两个按钮的顺序均保持原样。
@@ -413,6 +415,15 @@ RC9 随附 JRE 对照 654 组正文、派发和内存轨迹，并核验 41 个�
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_fireall_dialogue_hubs_rc9 --baseline $BarEventsOut --stock "$Core/data/campaign/rules.csv" --output $DialogueHubsOut
 ```
+
+另有 [61 段纯菜单转接正文](../../para_tranz/temporary_scripts/rule_body_pure_menu_rc9.tsv)。[路由清单](../../para_tranz/temporary_scripts/rule_body_pure_menu_rc9_routes.json)冻结 61 个入口和 40 个后继桶的 228 条选项发布规则，单独守卫拦截、调用引用、贷款前置和既有翻译脚本。这些后继只发布菜单选项；保留进入条件、所选项、后继顺序及选项动作。原版 loader 回读 10,627 个规则 ID，只改变批准的 61 个解析后正文字段；其他 673 个文件逐字节相同。未实机。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_scriptless_display_rc9 --baseline $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output $ScriptlessOut
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_pure_menu_rc9 --baseline $ScriptlessOut --stock "$Core/data/campaign/rules.csv" --output $PureMenuOut
+```
+
+两条命令的 `$Core` 使用含随附 JRE 的完整 Windows RC9 游戏目录，输出分别为新建 TEMP 目录。
 
 ### 选项悬停提示
 
