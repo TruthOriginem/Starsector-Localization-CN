@@ -1274,6 +1274,7 @@ c	com/fs/starfarer/ui/impl/C	shadow/starfarer_obf/class_000544
 	m	()V	ÔÓO000	method_000903
 c	com/fs/starfarer/ui/impl/CargoTooltipFactory	shadow/starfarer_obf/class_000483
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FLcom/fs/starfarer/api/campaign/econ/CommoditySpecAPI;IZZZ)V	super	method_000812
+	m	(Lcom/fs/starfarer/loading/specs/BaseWeaponSpec;Lcom/fs/starfarer/campaign/CharacterStats;Lcom/fs/starfarer/combat/entities/ship/E;Lcom/fs/starfarer/ui/impl/CargoTooltipFactory$o;)Lcom/fs/starfarer/ui/impl/StandardTooltipV2Expandable;	super	method_000813
 c	com/fs/starfarer/ui/impl/CargoTooltipFactory$2	shadow/starfarer_obf/class_000484
 	m	(Z)V	createImpl	method_000814
 c	com/fs/starfarer/ui/impl/CargoTooltipFactory$2$1	shadow/starfarer_obf/class_000485
@@ -1340,6 +1341,8 @@ c	com/fs/starfarer/ui/impl/StandardTooltipV2	shadow/starfarer_obf/class_000520
 	m	(Lcom/fs/starfarer/campaign/save/SaveGameData;)Lcom/fs/starfarer/ui/impl/StandardTooltipV2;	createSaveGameTooltip	method_000856
 	m	(Lcom/fs/starfarer/api/characters/LevelBasedEffect$ScopeDescription;)Ljava/lang/String;	o00000	method_000857
 	m	()V	toggleExpandedLabelAndBoolean	method_000858
+c	com/fs/starfarer/ui/impl/StandardTooltipV2$1	shadow/starfarer_obf/class_000521
+	m	()V	beforeShown	method_000859
 c	com/fs/starfarer/ui/impl/StandardTooltipV2$15	shadow/starfarer_obf/class_000523
 	m	(F)V	advance	method_000861
 c	com/fs/starfarer/ui/impl/StandardTooltipV2$16	shadow/starfarer_obf/class_000524
