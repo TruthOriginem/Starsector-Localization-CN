@@ -1,0 +1,445 @@
+{
+  "stock": {
+    "gaOpenDialogDuringTutorial": {
+      "id": "gaOpenDialogDuringTutorial",
+      "trigger": "GAHegOfficerInteraction",
+      "conditions": "$global.isInTutorial\n!$doneFirstVisit",
+      "script": "$doneFirstVisit = true\nShowPersonVisual true heg_ga_officer\nSetShortcut gaDuringTutorialLeave ESCAPE",
+      "text": "As you approach the stark white torus-hulls of Galatia Academy Station, your request to the automated docking queue is denied. The codes are Hegemony. After a moment, the comms link opens to a Hegemony sigil. Encryption kicks in, and your viewscreen cuts to a harried-looking Hegemony lieutenant using a handheld comms unit.  \n\n\"Apologies, captain. The Academy is closed during the, uh, crisis. I have to ask you to leave immediately.\" \n\nAn adjutant leans into frame and whispers something in his ear.\n\n\"Oh, you\udc92re the freelancer my CO on Ancyra got to help us out?\" $HeOrShe relaxes $hisOrHer tone, \"I'm Lieutenant Tseen Ke. We're carrying out the investigation into who screwed up here while you take care of the problem out there. I wish you luck, captain, because if you don't solve this it's going to get ugly.\udc94",
+      "options": "0:gaDuringTutorialMoreInfo1:\"What's going on?\"\n100:gaDuringTutorialLeave:Thank the officer and sign off.",
+      "notes": ""
+    },
+    "gaDuringTutorialMoreInfo2": {
+      "id": "gaDuringTutorialMoreInfo2",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == gaDuringTutorialMoreInfo2",
+      "script": "ShowPersonVisual true heg_ga_officer\nSetShortcut gaDuringTutorialLeave ESCAPE",
+      "text": "\"We were briefed about the experiment. It was only supposed to cause a minor increase in comms noise, maybe some odd readings near the jump-points. Nothing like this! Obviously something more was going on, something big enough that the provost had to know about it, and-\"\n\nThe lieutenant's adjutant whispers in $hisOrHer ear again. If you're not mistaken, there is shouting in the background, barely picked up by the lieutenant's handheld comm unit.\n\n\"The mob grows restless,\" the lieutenant says with a joyless smile. $HeOrShe barks some orders to someone; the holo feed jostles and flickers with static as they begin to move. \"We'll chat later, captain. I'll buy you a pint on Coatl Station someday if you can get us out of this mess.\"",
+      "options": "100:gaDuringTutorialLeave:Thank the officer and sign off.",
+      "notes": ""
+    },
+    "gaOpenDialogDuringTutorialAgain": {
+      "id": "gaOpenDialogDuringTutorialAgain",
+      "trigger": "GAHegOfficerInteraction",
+      "conditions": "$global.isInTutorial\n$doneFirstVisit",
+      "script": "SetShortcut gaDuringTutorialLeave ESCAPE\nShowPersonVisual true heg_ga_officer",
+      "text": "As you approach the stark white torus-hulls of Galatia Academy Station, your request to the automated docking queue is denied. After a moment, the comms link opens to show lieutenant $personName, who looks like $heOrShe could use some R&R. \n\n\"Captain. You're back? I'm sorry but we've got the academy on complete lockdown - strict orders - until the, uh, present crisis is resolved. That means no one enters and no one leaves. If you have any business with my chain of command you should speak with my CO on Ancyra.\"\n\nAn adjutant leans into frame and whispers something to $himOrHer.\n\n\"I have to go.\" The lieutenant sighs. \"Between you and me, these academicians? Always questions, never following directions, and disagreeing with absolutely anything anyone says. I hope you fix the mess out there soon.\"",
+      "options": "100:gaDuringTutorialLeave:Leave",
+      "notes": ""
+    },
+    "gaMeetHegLieutenantOnCoatlSel": {
+      "id": "gaMeetHegLieutenantOnCoatlSel",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == coatlOfficer_barEvent\n$global.metTseenKeDuringTutorial",
+      "script": "$player.metTseenKe = true\nAddGAOfficerToCoatl\nAddPotentialContact heg_ga_officer\nBeginConversation heg_ga_officer",
+      "text": "You start to introduce yourself, but before you get two words out Lieutenant Tseen Ke interrupts, \"Captain $playerName! Of course, how could I forget? What an operation,\" he rolls his eyes in mock-exasperation - dealing with academicians, right?\n\nHe buys you that pint - and a couple more - as he relives those memories. \"We got 'im, you know,\" he says, \"Kallichore. That's his name. Was the boss of the academy who approved that mad science experiment, almost doomed everyone in the system, can you believe that?\"",
+      "options": "coatlOfficer_barEvent1:Just smile and nod\ncoatlOfficer_barEvent2:\"You're right. Totally irresponsible.\"\ncoatlOfficer_barEvent3:\"Maybe the risk was worth it.\"",
+      "notes": ""
+    },
+    "gaMeetHegLieutenantOnCoatlSelB": {
+      "id": "gaMeetHegLieutenantOnCoatlSelB",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == coatlOfficer_barEvent",
+      "script": "$player.metTseenKe = true\nAddGAOfficerToCoatl\nAddPotentialContact heg_ga_officer\nBeginConversation heg_ga_officer",
+      "text": "You start to introduce yourself, but before you can get out two words the lieutenant interrupts, \"Captain $playerName! Of course, how could I forget? What an operation,\" he rolls his eyes in mock-exasperation.\n\n\"I'm Caliban Tseen Ke. I was on the Galatia Academy station arresting the irresponsible parties,\" he lets out a laugh, \"while you cleaned up the mess those eggheads made of the jump-points.\"\n\nHe buys you a pint - and a couple more - as he relieves those memories. \"We got 'im, you know,\" he says, \"Kallichore. That's his name. Was the boss of the academy who approved that mad science experiment. Almost doomed everyone in the system, can you believe that?\"",
+      "options": "coatlOfficer_barEvent1:Just smile and nod\ncoatlOfficer_barEvent2:\"You're right. Totally irresponsible.\"\ncoatlOfficer_barEvent3:\"Maybe the risk was worth it.\"",
+      "notes": ""
+    },
+    "DevTseenKeAppear2": {
+      "id": "DevTseenKeAppear2",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == devTseenKe_appear2",
+      "script": "$player.metTseenKe = true\nAddGAOfficerToCoatl\nAddPotentialContact heg_ga_officer",
+      "text": "",
+      "options": "",
+      "notes": ""
+    },
+    "TseenKeAskRao": {
+      "id": "TseenKeAskRao",
+      "trigger": "PopulateOptions",
+      "conditions": "$id == heg_ga_officer\n$global.metOrcusRao\n!$saidRao",
+      "script": "",
+      "text": "",
+      "options": "tseenKe_askRao:\"What's your impression of Admiral Orcus Rao?\"",
+      "notes": ""
+    },
+    "TseenKeAskDaud": {
+      "id": "TseenKeAskDaud",
+      "trigger": "PopulateOptions",
+      "conditions": "$id == heg_ga_officer\n$player.metDaud\n!$saidDaud",
+      "script": "",
+      "text": "",
+      "options": "tseenKe_askDaud:\"What do you think of the High Hegemon, Baikal Daud?\"",
+      "notes": ""
+    },
+    "TseenKeAskDaud2": {
+      "id": "TseenKeAskDaud2",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == tseenKe_askDaud",
+      "script": "FireAll TseenKeAskDaudOpts\n$saidDaud = true",
+      "text": "\"What is this question, did INTSEC send you to check my loyalty? Ha-ha.\" \n\nDoes the jocular affect cover an edge in his voice?",
+      "options": "\n\n",
+      "notes": ""
+    },
+    "TseenKeAskDaudOptA": {
+      "id": "TseenKeAskDaudOptA",
+      "trigger": "TseenKeAskDaudOpts",
+      "conditions": "!$gaveINTSECopinion\n!$gaveDaudOpinion",
+      "script": "",
+      "text": "",
+      "options": "tseenKe_askDaudSelA:\"Ha-ha, of course not.\" (stare intently)",
+      "notes": ""
+    },
+    "TseenKeAskDaudOptB": {
+      "id": "TseenKeAskDaudOptB",
+      "trigger": "TseenKeAskDaudOpts",
+      "conditions": "!$saidINTSECreally\n!$gaveDaudOpinion",
+      "script": "",
+      "text": "",
+      "options": "tseenKe_askDaudSelB:\"Do they really send INTSEC to check on your loyalty?\"",
+      "notes": ""
+    },
+    "TseenKeAskDaudOptC": {
+      "id": "TseenKeAskDaudOptC",
+      "trigger": "TseenKeAskDaudOpts",
+      "conditions": "!$gaveDaudOpinion",
+      "script": "",
+      "text": "",
+      "options": "tseenKe_askDaudSelC:\"No, I'm really interested in your perspective on the man.\"",
+      "notes": ""
+    },
+    "TseenKeAskDaudOptD": {
+      "id": "TseenKeAskDaudOptD",
+      "trigger": "TseenKeAskDaudOpts",
+      "conditions": "$gaveDaudOpinion\n!$saidDaudOp",
+      "script": "",
+      "text": "\"How about yourself, captain?\" He turns the question around with cheerful bluster.\n\n\"Are you up or down on the Old Man? Not like we get a vote on it, ha-ha.\"",
+      "options": "tseenKe_askDaudOpA:\"It's not my place to judge.\"\ntseenKe_askDaudOpB:\"He's practical. Knows how to keep his feet on the deck.\"\ntseenKe_askDaudOpC:\"He should be bolder. The Hegemony has great power, he should use it!\"\ntseenKe_askDaudOpD:\"I think he's in over his head. Maybe it's his background, maybe his character.\"\ntseenKe_askDaudOpE:\"Honestly, I could do a better job as High Hegemon.\"\ntseenKe_askDaudOpF:\"Someone like Orcus Rao should be in charge. He knows when to bend the rules.\"",
+      "notes": ""
+    },
+    "TseenKeAskDaudOptE": {
+      "id": "TseenKeAskDaudOptE",
+      "trigger": "TseenKeAskDaudOpts",
+      "conditions": "$gaveDaudOpinion\n!$global.metOrcusRao",
+      "script": "RemoveOption tseenKe_askDaudOpF",
+      "text": "",
+      "options": "",
+      "notes": ""
+    },
+    "TseenKeAskDaudOptF": {
+      "id": "TseenKeAskDaudOptF",
+      "trigger": "TseenKeAskDaudOpts",
+      "conditions": "$saidDaudOp",
+      "script": "FireAll PopulateOptions",
+      "text": "\"Let's leave the old man alone,\" he says. \"He's got enough problems.\"",
+      "options": "",
+      "notes": ""
+    },
+    "TseenKeAskDaudSelA": {
+      "id": "TseenKeAskDaudSelA",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == tseenKe_askDaudSelA",
+      "script": "$gaveINTSECopinion = true\nFireAll TseenKeAskDaudOpts",
+      "text": "\"Ha... ha.\"\n\nHis half-hearted chuckle dies into an awkward silence.\n\n\"Captain, you're not... no,\" he shakes his head. \"You were saying something about the Hegemon?\"",
+      "options": "",
+      "notes": ""
+    },
+    "TseenKeAskDaudSelB": {
+      "id": "TseenKeAskDaudSelB",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == tseenKe_askDaudSelB",
+      "script": "$saidINTSECreally = true\n$gaveINTSECopinion = true\nFireAll TseenKeAskDaudOpts",
+      "text": "\"They, uh...\" He glances to the side.\n\n\"Well, not like that. INTSEC does... I believe track certain queries, communications, and so on to combat, you know, the usual sort of thing. Terrorists, mutiny, treason...\"\n\nHe trails off with a distant look. Then shakes his head.\n\n\"They're a bunch of grim sticks, that's a truth for you. But they're not going to bother battering my hatch for making a joke or two. If they did, half the brass and all the hands'd be traitors, ha-ha.\"",
+      "options": "",
+      "notes": ""
+    },
+    "TseenKeAskDaudSelC": {
+      "id": "TseenKeAskDaudSelC",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == tseenKe_askDaudSelC",
+      "script": "$gaveDaudOpinion = true\nFireAll TseenKeAskDaudOpts",
+      "text": "\"Ah, he's my Hegemon!\" He thumps his chest for emphasis.\n\n\"Old Man Daud came up from the bottom of Chicomoztoc and climbed all the way to the top. Didn't matter what the aristos on Eventide thought, there was a war on, and he went about winning it. Not on his lonesome, of course, but it was him that saved the big Mozzy. Without Mozzy, there's no Hegemony. Without Mozzy, there's no Persean Sector, no future at all. That's not something to shake your head at.\"",
+      "options": "",
+      "notes": ""
+    },
+    "TseenKeAskDaudOpA": {
+      "id": "TseenKeAskDaudOpA",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == tseenKe_askDaudOpA",
+      "script": "$saidDaudOp = true\nFireAll TseenKeAskDaudOpts",
+      "text": "\"Oh, ho- you're a diplomat now, are you? Suit yourself.\"",
+      "options": "",
+      "notes": ""
+    },
+    "TseenKeAskDaudOpB": {
+      "id": "TseenKeAskDaudOpB",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == tseenKe_askDaudOpB",
+      "script": "$saidDaudOp = true\nFireAll TseenKeAskDaudOpts",
+      "text": "\"Aye, that's right!\" Caliban thumps his console. \"That's why he's the old man! None of those flighty notions aristos and academicians love dreaming up.\"",
+      "options": "",
+      "notes": ""
+    },
+    "TseenKeAskDaudOpC": {
+      "id": "TseenKeAskDaudOpC",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == tseenKe_askDaudOpC",
+      "script": "",
+      "text": "\"Well...\" Caliban rubs his head. \"You're right on that, the Hegemony- we've got the guns, the best minds to aim 'em, and the best hands to fire 'em!\"\n\n\"And,\" he grins, \"If they're not the best, no matter. We've got more of all of 'em than anyone else in the big Mozzy alone!\"\n\n\"As for the old man...\" He settles down a little as your subtle criticism of Daud sinks in. \"See, even if we've got more than anyone, he cares about us, right? He won't throw us away. The aristos might be inclined, but we're his people.\"",
+      "options": "tseenKe_askDaudOpC2:\"You don't think sacrifices are ever necessary?\"",
+      "notes": ""
+    },
+    "TseenKeAskDaudOpC2": {
+      "id": "TseenKeAskDaudOpC2",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == tseenKe_askDaudOpC2",
+      "script": "$saidDaudOp = true\nFireAll TseenKeAskDaudOpts",
+      "text": "He sits back, puffs his cheeks out and blows air. As if to dispense with the heavy implications.\n\n\"That's above my pay-grade, captain. And I'm thankful for it.\" A grim look crosses his face. \"If Daud asks it, I'll do it. That much I'll say.\"",
+      "options": "",
+      "notes": ""
+    },
+    "TseenKeAskDaudOpD": {
+      "id": "TseenKeAskDaudOpD",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == tseenKe_askDaudOpD",
+      "script": "$saidDaudOp = true\nFireAll TseenKeAskDaudOpts",
+      "text": "\"Captain,\" Caliban shakes his head. \"I don't think that's fair to the old man.\"\n\n\"Now, you're entitled to your opinion on the matter, don't get me wrong. That's part of the Hegemony, we can have our own thoughts and our words- within reasonable limits considering the emergency of course.\"\n\n\"But Daud? He's given everything and made the best of a bad situation, and,\" he pre-emptively raises a hand to ward off any objections. \"He's done it under pressure.\"",
+      "options": "",
+      "notes": ""
+    },
+    "TseenKeAskDaudOpE": {
+      "id": "TseenKeAskDaudOpE",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == tseenKe_askDaudOpE",
+      "script": "$saidDaudOp = true\nFireAll TseenKeAskDaudOpts",
+      "text": "\"Ha-ha! Could you now? I've heard that said often enough in the mess over one thing or another.\"\n\n\"Those are easy words when there's a logistics mixup or you're on the short end of command policy,\" Caliban says, taking on a philosophical tone. \"But to be up there and have to make the call that's most right for all the millions? The higher you are, the more someone's always on the short end of your decision.\"",
+      "options": "",
+      "notes": ""
+    },
+    "TseenKeAskDaudOpE2": {
+      "id": "TseenKeAskDaudOpE2",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == tseenKe_askDaudOpE2",
+      "script": "$saidDaudOp = true\nFireAll TseenKeAskDaudOpts",
+      "text": " \"Lot of stress, that. No right decision, sometimes. It makes enemies no matter what you do, sometimes.\" He shakes his head. \"No, I'm best pleased where Command decides I should be. My problems are small and I can set 'em aside after a liter of beer and get a good sleep.\"\n\n\"Hear me, captain,\" he looks at you more seriously. \"You don't want that.\"",
+      "options": "",
+      "notes": ""
+    },
+    "TseenKeAskDaudOpF": {
+      "id": "TseenKeAskDaudOpF",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == tseenKe_askDaudOpF",
+      "script": "$saidDaudOp = true\nFireAll TseenKeAskDaudOpts",
+      "text": "\"Ohhh, well now...\" He rubs his chin. \"He's a bit of a fancy lad, is Admiral Rao. Though not a bad one, not bad.\"\n\n\"Maybe when it's the old man's time to step aside,\" Caliban speaks with a shrug. \"Rao wouldn't be so bad, maybe.\"",
+      "options": "",
+      "notes": ""
+    }
+  },
+  "base": {
+    "gaOpenDialogDuringTutorial": {
+      "options": "0:gaDuringTutorialMoreInfo1:\"\u53d1\u751f\u4ec0\u4e48\u4e8b\u4e86\uff1f\"\n100:gaDuringTutorialLeave:\u611f\u8c22\u8fd9\u4f4d\u519b\u5b98\u5e76\u6302\u65ad"
+    },
+    "gaDuringTutorialMoreInfo2": {
+      "text": "\"\u6211\u4eec\u542c\u53d6\u4e86\u6709\u5173\u5b9e\u9a8c\u7684\u7b80\u62a5\u3002\u4f46\u5b83\u672c\u5e94\u8be5\u53ea\u4f1a\u7565\u5fae\u589e\u52a0\u901a\u4fe1\u566a\u97f3\uff0c\u9876\u591a\u5728\u8df3\u8dc3\u70b9\u9644\u8fd1\u51fa\u73b0\u4e00\u4e9b\u5947\u602a\u7684\u8bfb\u6570\u4e4b\u7c7b\u7684\u3002\u7edd\u4e0d\u4f1a\u662f\u73b0\u5728\u8fd9\u6837\uff01\u663e\u7136\u8fd9\u91cc\u9762\u53e6\u6709\u9690\u60c5\uff0c\u91cc\u9762\u7684\u5185\u5e55\u5927\u5230\u9662\u957f\u4e0d\u53ef\u80fd\u4e0d\u77e5\u60c5\uff0c\u800c\u4e14 \u2014\u2014\"\n\n\u4e0a\u5c09\u7684\u526f\u5b98\u518d\u6b21\u5728$hisOrHer\u8033\u8fb9\u4f4e\u8bed\u3002\u5982\u679c\u4f60\u6ca1\u542c\u9519\u7684\u8bdd\uff0c\u80cc\u666f\u4e2d\u6709\u4e00\u4e9b\u558a\u53eb\u58f0\uff0c\u52c9\u5f3a\u80fd\u88ab\u4e0a\u5c09\u7684\u624b\u6301\u5f0f\u901a\u8baf\u88c5\u7f6e\u62fe\u5230\u3002\n\n\"\u8fd9\u5e2e\u4eba\u53c8\u4e0d\u5b89\u5206\u8d77\u6765\u4e86\uff0c\"\u4e0a\u5c09\u6beb\u65e0\u7b11\u610f\u5730\u7b11\u7740\u8bf4\u3002$HeOrShe\u5411\u4ec0\u4e48\u4eba\u5389\u58f0\u4e0b\u4e86\u51e0\u9053\u547d\u4ee4\uff1b\u4ed6\u4eec\u5f00\u59cb\u884c\u52a8\uff0c\u5168\u606f\u89c6\u9891\u4fe1\u53f7\u5939\u6742\u7740\u6742\u8baf\uff0c\u7d0a\u4e71\u800c\u95ea\u70c1\u3002\"\u6211\u4eec\u4e4b\u540e\u518d\u804a\uff0c\u8230\u957f\u3002\u5982\u679c\u4f60\u80fd\u5e2e\u6211\u4eec\u6446\u8131\u8fd9\u4e2a\u70c2\u644a\u5b50\uff0c\u6211\u4f1a\u5728 Coatl \u7a7a\u95f4\u7ad9\u8bf7\u4f60\u559d\u4e0a\u4e00\u676f\u3002\"",
+      "options": "100:gaDuringTutorialLeave:\u611f\u8c22\u8fd9\u4f4d\u519b\u5b98\u5e76\u6302\u65ad"
+    },
+    "gaOpenDialogDuringTutorialAgain": {
+      "text": "\u5f53\u4f60\u63a5\u8fd1 Galatia \u5b66\u9662\u7a7a\u95f4\u7ad9\u7684\u7eaf\u767d\u8272\u73af\u5f62\u5916\u58f3\u65f6\uff0c\u4f60\u5411\u81ea\u52a8\u5316\u505c\u9760\u961f\u5217\u53d1\u9001\u7684\u8bf7\u6c42\u906d\u5230\u4e86\u62d2\u7edd\u3002\u8fc7\u4e86\u4e00\u4f1a\u513f\uff0c\u901a\u8baf\u94fe\u63a5\u63a5\u901a\u5e76\u663e\u793a\u51fa\u4e86 $personName \u4e0a\u5c09\u7684\u5f71\u50cf\uff0c$heOrShe\u770b\u8d77\u6765\u4e00\u526f\u65e9\u8be5\u7533\u8bf7\u4f11\u5047\u7684\u6837\u5b50\u3002\n\n\"\u8230\u957f\u3002\u4f60\u56de\u6765\u4e86\uff1f\u5f88\u62b1\u6b49\uff0c\u6211\u4eec\u5df2\u7ecf\u5bf9\u5b66\u9662\u5b9e\u884c\u4e86\u5168\u9762\u5c01\u9501 \u2014\u2014 \u8fd9\u662f\u4e25\u683c\u547d\u4ee4 \u2014\u2014 \u76f4\u5230\uff0c\u5443\uff0c\u76ee\u524d\u7684\u5371\u673a\u5f97\u5230\u89e3\u51b3\u3002\u8fd9\u610f\u5473\u7740\uff0c\u6ca1\u6709\u4eba\u8fdb\u5165\uff0c\u4e5f\u6ca1\u6709\u4eba\u79bb\u5f00\u3002\u5982\u679c\u4f60\u60f3\u627e\u6211\u7684\u6307\u6325\u94fe\u5546\u8c08\u4e8b\u8981\uff0c\u4f60\u5e94\u8be5\u548c\u6211\u5728 Ancyra \u4e0a\u7684\u6307\u6325\u5b98\u8c08\u8c08\u3002\"\n\n\u4e00\u540d\u526f\u5b98\u659c\u9760\u5728\u955c\u5934\u524d\uff0c\u4f4e\u58f0\u5bf9$himOrHer\u8bf4\u4e86\u4e9b\u4ec0\u4e48\u3002\n\n\"\u6211\u5f97\u8d70\u4e86\u3002\" \u4e0a\u5c09\u53f9\u4e86\u53e3\u6c14\u3002\"\u79c1\u5e95\u4e0b\u8bb2\uff0c\u600e\u4e48\u8bf4\u8fd9\u4e9b\u5b66\u9662\u7684\u4eba\u5462\uff1f\u603b\u662f\u6709\u95ee\u9898\uff0c\u4ece\u6765\u4e0d\u542c\u6307\u6325\uff0c\u53c8\u603b\u7231\u5bf9\u7740\u6240\u6709\u4eba\u3001\u6240\u6709\u4e8b\u5531\u53cd\u8c03\u3002\u5e0c\u671b\u4f60\u80fd\u5c3d\u5feb\u89e3\u51b3\u8fd9\u4e2a\u70c2\u644a\u5b50\u3002\"",
+      "options": "100:gaDuringTutorialLeave:\u79bb\u5f00"
+    },
+    "gaMeetHegLieutenantOnCoatlSel": {
+      "options": "coatlOfficer_barEvent1:\u5fae\u7b11\u70b9\u5934\ncoatlOfficer_barEvent2:\"\u4f60\u662f\u5bf9\u7684\u3002\u592a\u4e0d\u8d1f\u8d23\u4efb\u4e86\u3002\"\ncoatlOfficer_barEvent3:\"\u4e5f\u8bb8\u5192\u8fd9\u4e2a\u9669\u662f\u503c\u5f97\u7684\u3002\""
+    },
+    "gaMeetHegLieutenantOnCoatlSelB": {
+      "options": "coatlOfficer_barEvent1:\u5fae\u7b11\u70b9\u5934\ncoatlOfficer_barEvent2:\"\u4f60\u662f\u5bf9\u7684\u3002\u592a\u4e0d\u8d1f\u8d23\u4efb\u4e86\u3002\"\ncoatlOfficer_barEvent3:\"\u4e5f\u8bb8\u5192\u8fd9\u4e2a\u9669\u662f\u503c\u5f97\u7684\u3002\""
+    },
+    "TseenKeAskRao": {
+      "options": "tseenKe_askRao:\"\u4f60\u5bf9\u6d77\u519b\u4e0a\u5c06 Orcus Rao \u7684\u5370\u8c61\u5982\u4f55\uff1f\""
+    },
+    "TseenKeAskDaudOptA": {
+      "options": "tseenKe_askDaudSelA:\"\u54c8\u54c8\uff0c\u5f53\u7136\u4e0d\u662f\u3002\" (\u51dd\u89c6)"
+    },
+    "TseenKeAskDaudOptB": {
+      "options": "tseenKe_askDaudSelB:\"\u4ed6\u4eec\u771f\u7684\u4f1a\u6d3e INTSEC \u6765\u5ba1\u67e5\u4f60\u7684\u5fe0\u8bda\u5ea6\u5417\uff1f\""
+    },
+    "TseenKeAskDaudOptC": {
+      "options": "tseenKe_askDaudSelC:\"\u4e0d\uff0c\u6211\u662f\u771f\u5fc3\u60f3\u4e86\u89e3\u4f60\u5bf9\u8fd9\u4e2a\u4eba\u7684\u770b\u6cd5\u3002\""
+    },
+    "TseenKeAskDaudOptD": {
+      "text": "\"\u90a3\u4f60\u81ea\u5df1\u5462\uff0c\u8230\u957f\uff1f\" \u4ed6\u5e26\u7740\u723d\u6717\u7684\u548b\u547c\u58f0\u628a\u95ee\u9898\u629b\u4e86\u56de\u6765\u3002\n\n\"\u4f60\u5bf9\u8001\u7237\u5b50\u662f\u8912\u662f\u8d2c\uff1f\u53cd\u6b63\u54b1\u4eec\u4e5f\u6ca1\u6709\u6295\u7968\u6743\uff0c\u54c8\u54c8\u3002\"",
+      "options": "tseenKe_askDaudOpA:\"\u6211\u65e0\u6743\u8bc4\u5224\u3002\"\ntseenKe_askDaudOpB:\"\u4ed6\u5f88\u52a1\u5b9e\uff0c\u61c2\u5f97\u5982\u4f55\u811a\u8e0f\u5b9e\u5730\u3002\"\ntseenKe_askDaudOpC:\"\u4ed6\u5e94\u8be5\u66f4\u5927\u80c6\u4e9b\u3002\u65e2\u7136 \u9738\u4e3b \u624b\u63e1\u91cd\u6743\uff0c\u5c31\u8be5\u5584\u52a0\u5229\u7528\uff01\"\ntseenKe_askDaudOpD:\"\u6211\u89c9\u5f97\u4ed6\u6709\u4e9b\u529b\u4e0d\u4ece\u5fc3\uff0c\u4e5f\u8bb8\u662f\u51fa\u8eab\u6216\u6027\u683c\u6240\u81f4\u3002\"\ntseenKe_askDaudOpE:\"\u8bf4\u5b9e\u8bdd\uff0c\u6211\u6765\u81f3\u9ad8\u9738\u4e3b\u4f1a\u505a\u5f97\u66f4\u597d\u3002\"\ntseenKe_askDaudOpF:\"\u5e94\u8be5\u7531 Orcus Rao \u8fd9\u7c7b\u4eba\u638c\u6743\uff0c\u4ed6\u61c2\u5f97\u4f55\u65f6\u8be5\u53d8\u901a\u89c4\u5219\u3002\""
+    },
+    "TseenKeAskDaudOpC": {
+      "text": "\"\u8fd9\u4e2a\u561b...\" Caliban \u6320\u6320\u5934\uff0c\"\u4f60\u8bf4\u5f97\u5bf9\uff0c\u9738\u4e3b \u2014\u2014 \u6211\u4eec\u6709\u67aa\u70ae\uff0c\u4e5f\u6709\u6700\u597d\u7684\u6307\u6325\u67aa\u70ae\u7684\u610f\u8bc6\uff0c\u66f4\u6709\u6700\u597d\u7684\u64cd\u7eb5\u67aa\u70ae\u7684\u53cc\u624b\uff01\"\n\n\"\u800c\u4e14\uff0c\" \u4ed6\u54a7\u5634\u7b11\u9053\uff0c\"\u5c31\u7b97\u4e0d\u662f\u6700\u597d\u7684\u4e5f\u65e0\u59a8\u3002\u56e0\u4e3a\u5355\u662f\u5728 Mozzy \u4e0a\uff0c\u6211\u4eec\u8fd9\u4e09\u6837\u4e1c\u897f\u5c31\u6bd4\u8c01\u90fd\u591a\uff01\"\n\n\"\u81f3\u4e8e\u8001\u7237\u5b50\u561b...\" \u4ed6\u7a0d\u655b\u795e\u8272\uff0c\u56de\u5473\u7740\u4f60\u542b\u84c4\u7684\u6279\u8bc4\uff0c\"\u4f60\u770b\uff0c\u5c31\u7b97\u6211\u4eec\u6bd4\u8c01\u90fd\u6709\u4f59\u88d5\uff0c\u4ed6\u4e5f\u5728\u4e4e\u54b1\u4eec\uff0c\u5bf9\u5427\uff1f\u4ed6\u4e0d\u4f1a\u628a\u6211\u4eec\u5f53\u8017\u6750\u6254\u6389\u3002\u90a3\u4e9b\u8d35\u65cf\u8001\u7237\u6216\u8bb8\u4f1a\u8fd9\u4e48\u5e72\uff0c\u4f46\u6211\u4eec\u662f\u4ed6\u7684\u4eba\u3002\"",
+      "options": "tseenKe_askDaudOpC2:\"\u4f60\u8ba4\u4e3a\u727a\u7272\u4ece\u6765\u90fd\u4e0d\u4f1a\u662f\u5fc5\u8981\u7684\u5417\uff1f\""
+    }
+  },
+  "old": {
+    "gaMeetHegLieutenantOnCoatlSel": {
+      "text": "You start to introduce yourself, but before you get two words out Lieutenant Tseen Ke interrupts, \"Captain $playerName! Of course, how could I forget? What an operation,\" he rolls his eyes in mock-exasperation - dealing with academicians, right?\n\nHe buys you that pint - and a couple more - as he relieves those memories. \"We got 'im, you know,\" he says, \"Kallichore. That's his name. Was the boss of the academy who approved that mad science experiment, almost doomed everyone in the system, can you believe that?\""
+    },
+    "TseenKeAskRao": {
+      "conditions": "$id == heg_ga_officer\n#$global.metOrcusRao\n!$saidRao"
+    },
+    "TseenKeAskDaud": {
+      "conditions": "$id == heg_ga_officer\n#$player.metDaud\n!$saidDaud"
+    }
+  },
+  "donor": {
+    "gaOpenDialogDuringTutorial": {
+      "text": "\u5f53\u4f60\u63a5\u8fd1 Galatia \u5b66\u9662\u7a7a\u95f4\u7ad9\u7684\u7eaf\u767d\u8272\u73af\u5f62\u5916\u58f3\u65f6\uff0c\u4f60\u5411\u81ea\u52a8\u5316\u505c\u9760\u961f\u5217\u53d1\u9001\u7684\u8bf7\u6c42\u906d\u5230\u4e86\u62d2\u7edd\u3002\u90a3\u8bc6\u522b\u7801\u663e\u793a\u662f\u9738\u4e3b\u3002\u7247\u523b\u4e4b\u540e\uff0c\u901a\u8baf\u94fe\u63a5\u6253\u5f00\u4e86\uff0c\u663e\u793a\u51fa\u9738\u4e3b\u7684\u5fbd\u8bb0\u3002\u8fd9\u662f\u52a0\u5bc6\u901a\u8baf\uff0c\u4f60\u7684\u663e\u793a\u5c4f\u5207\u6362\u5230\u4e00\u4f4d\u4f7f\u7528\u624b\u6301\u901a\u8baf\u88c5\u7f6e\uff0c\u770b\u8d77\u6765\u4e00\u8138\u4e0d\u8010\u70e6\u7684\u9738\u4e3b\u4e0a\u5c09\u3002\n\n\"\u62b1\u6b49\uff0c\u8230\u957f\u3002\u5b66\u9662\u5728\u8fd9\u671f\u95f4\u5173\u95ed\uff0c\u5443\uff0c\u5371\u673a\u671f\u95f4\u3002\u6211\u4e0d\u5f97\u4e0d\u8bf7\u4f60\u7acb\u5373\u79bb\u5f00\u3002\"\n\n\u4e00\u540d\u526f\u5b98\u63a2\u8fdb\u4e86\u955c\u5934\u524d\uff0c\u5728\u4ed6\u8033\u8fb9\u4f4e\u8bed\u3002\n\n\"\u54e6\uff0c\u6240\u4ee5\u4f60\u5c31\u662f\u6211 Ancyra \u4e0a\u7684\u6307\u6325\u5b98\u8bf7\u6765\u5e2e\u5fd9\u7684\u90a3\u4f4d\u81ea\u7531\u4f63\u5175\uff1f\" $HeOrShe\u7684\u8bed\u6c14\u542c\u4e0a\u53bb\u8f7b\u677e\u4e86\u4e0b\u6765\uff0c\"\u6211\u662f Tseen Ke \u4e0a\u5c09\u3002\u6211\u4eec\u6b63\u5728\u8c03\u67e5\u8fd9\u4e9b\u628a Galatia \u661f\u7cfb\u641e\u5f97\u4e00\u56e2\u7cdf\u7684\u5bb6\u4f19\uff0c\u800c\u4f60\u5e2e\u6211\u4eec\u89e3\u51b3\u5916\u9762\u7684\u5176\u4ed6\u9ebb\u70e6\u3002\u795d\u4f60\u597d\u8fd0\uff0c\u8230\u957f\uff0c\u56e0\u4e3a\u4e07\u4e00\u4f60\u6ca1\u6709\u89e3\u51b3\u95ee\u9898\uff0c\u90a3\u4e8b\u60c5\u53ef\u5c31\u5927\u6761\u4e86\u3002\"",
+      "options": "0:gaDuringTutorialMoreInfo1:\"\u53d1\u751f\u4ec0\u4e48\u4e8b\u4e86\uff1f\"\n100:gaDuringTutorialLeave:\u611f\u8c22\u8fd9\u4f4d\u519b\u5b98\u5e76\u6302\u65ad"
+    },
+    "gaDuringTutorialMoreInfo2": {
+      "text": "\"\u6211\u4eec\u542c\u53d6\u4e86\u6709\u5173\u5b9e\u9a8c\u7684\u7b80\u62a5\u3002\u4f46\u5b83\u672c\u5e94\u8be5\u53ea\u4f1a\u7565\u5fae\u589e\u52a0\u901a\u4fe1\u566a\u97f3\uff0c\u9876\u591a\u5728\u8df3\u8dc3\u70b9\u9644\u8fd1\u51fa\u73b0\u4e00\u4e9b\u5947\u602a\u7684\u8bfb\u6570\u4e4b\u7c7b\u7684\u3002\u7edd\u4e0d\u4f1a\u662f\u73b0\u5728\u8fd9\u6837\uff01\u663e\u7136\u8fd9\u91cc\u9762\u53e6\u6709\u9690\u60c5\uff0c\u91cc\u9762\u7684\u5185\u5e55\u5927\u5230\u9662\u957f\u4e0d\u53ef\u80fd\u4e0d\u77e5\u60c5\uff0c\u800c\u4e14 \u2014\u2014\"\n\n\u4e0a\u5c09\u7684\u526f\u5b98\u518d\u6b21\u5728$hisOrHer\u8033\u8fb9\u4f4e\u8bed\u3002\u5982\u679c\u4f60\u6ca1\u542c\u9519\u7684\u8bdd\uff0c\u80cc\u666f\u4e2d\u6709\u4e00\u4e9b\u558a\u53eb\u58f0\uff0c\u52c9\u5f3a\u80fd\u88ab\u4e0a\u5c09\u7684\u624b\u6301\u5f0f\u901a\u8baf\u88c5\u7f6e\u62fe\u5230\u3002\n\n\"\u8fd9\u5e2e\u4eba\u53c8\u4e0d\u5b89\u5206\u8d77\u6765\u4e86\uff0c\"\u4e0a\u5c09\u6beb\u65e0\u7b11\u610f\u5730\u7b11\u7740\u8bf4\u3002$HeOrShe\u5411\u4ec0\u4e48\u4eba\u5389\u58f0\u4e0b\u4e86\u51e0\u9053\u547d\u4ee4\uff1b\u4ed6\u4eec\u5f00\u59cb\u884c\u52a8\uff0c\u5168\u606f\u89c6\u9891\u4fe1\u53f7\u5939\u6742\u7740\u6742\u8baf\uff0c\u7d0a\u4e71\u800c\u95ea\u70c1\u3002\"\u6211\u4eec\u4e4b\u540e\u518d\u804a\uff0c\u8230\u957f\u3002\u5982\u679c\u4f60\u80fd\u5e2e\u6211\u4eec\u6446\u8131\u8fd9\u4e2a\u70c2\u644a\u5b50\uff0c\u6211\u4f1a\u5728 Coatl \u7a7a\u95f4\u7ad9\u8bf7\u4f60\u559d\u4e0a\u4e00\u676f\u3002\"",
+      "options": "100:gaDuringTutorialLeave:\u611f\u8c22\u8fd9\u4f4d\u519b\u5b98\u5e76\u6302\u65ad"
+    },
+    "gaOpenDialogDuringTutorialAgain": {
+      "text": "\u5f53\u4f60\u63a5\u8fd1 Galatia \u5b66\u9662\u7a7a\u95f4\u7ad9\u7684\u7eaf\u767d\u8272\u73af\u5f62\u5916\u58f3\u65f6\uff0c\u4f60\u5411\u81ea\u52a8\u5316\u505c\u9760\u961f\u5217\u53d1\u9001\u7684\u8bf7\u6c42\u906d\u5230\u4e86\u62d2\u7edd\u3002\u8fc7\u4e86\u4e00\u4f1a\u513f\uff0c\u901a\u8baf\u94fe\u63a5\u63a5\u901a\u5e76\u663e\u793a\u51fa\u4e86 $personName \u4e0a\u5c09\u7684\u5f71\u50cf\uff0c$HeOrShe\u770b\u8d77\u6765\u4e00\u526f\u65e9\u8be5\u7533\u8bf7\u4f11\u5047\u7684\u6837\u5b50\u3002\n\n\"\u8230\u957f\u3002\u4f60\u56de\u6765\u4e86\uff1f\u5f88\u62b1\u6b49\uff0c\u6211\u4eec\u5df2\u7ecf\u5bf9\u5b66\u9662\u5b9e\u884c\u4e86\u5168\u9762\u5c01\u9501 \u2014\u2014 \u8fd9\u662f\u4e25\u683c\u547d\u4ee4 \u2014\u2014 \u76f4\u5230\uff0c\u5443\uff0c\u76ee\u524d\u7684\u5371\u673a\u5f97\u5230\u89e3\u51b3\u3002\u8fd9\u610f\u5473\u7740\uff0c\u6ca1\u6709\u4eba\u8fdb\u5165\uff0c\u4e5f\u6ca1\u6709\u4eba\u79bb\u5f00\u3002\u5982\u679c\u4f60\u60f3\u627e\u6211\u7684\u6307\u6325\u94fe\u5546\u8c08\u4e8b\u8981\uff0c\u4f60\u5e94\u8be5\u548c\u6211\u5728 Ancyra \u4e0a\u7684\u6307\u6325\u5b98\u8c08\u8c08\u3002\"\n\n\u4e00\u540d\u526f\u5b98\u659c\u9760\u5728\u955c\u5934\u524d\uff0c\u4f4e\u58f0\u5bf9$himOrHer\u8bf4\u4e86\u4e9b\u4ec0\u4e48\u3002\n\n\"\u6211\u5f97\u8d70\u4e86\u3002\" \u4e0a\u5c09\u53f9\u4e86\u53e3\u6c14\u3002\"\u79c1\u5e95\u4e0b\u8bb2\uff0c\u600e\u4e48\u8bf4\u8fd9\u4e9b\u5b66\u9662\u7684\u4eba\u5462\uff1f\u603b\u662f\u6709\u95ee\u9898\uff0c\u4ece\u6765\u4e0d\u542c\u6307\u6325\uff0c\u53c8\u603b\u7231\u5bf9\u7740\u6240\u6709\u4eba\u3001\u6240\u6709\u4e8b\u5531\u53cd\u8c03\u3002\u5e0c\u671b\u4f60\u80fd\u5c3d\u5feb\u89e3\u51b3\u8fd9\u4e2a\u70c2\u644a\u5b50\u3002\"",
+      "options": "100:gaDuringTutorialLeave:\u79bb\u5f00"
+    },
+    "gaMeetHegLieutenantOnCoatlSel": {
+      "text": "\u4f60\u5f00\u59cb\u81ea\u6211\u4ecb\u7ecd\uff0c\u8fd8\u6ca1\u7b49\u4f60\u8bf4\u5b8c\u4e24\u4e2a\u5b57\uff0cTseen Ke \u4e0a\u5c09\u5c31\u6253\u65ad\u4e86\u4f60\uff0c\"$playerName \u8230\u957f\uff01\u5f53\u7136\uff0c\u6211\u600e\u4e48\u4f1a\u5fd8\u8bb0\uff1f\u4e0a\u6b21\u7684\u884c\u52a8\u8fd8\u771f\u5fd9\u554a\u3002\" \u4ed6\u5047\u88c5\u607c\u6012\u5730\u7ffb\u4e86\u4e2a\u767d\u773c \u2014\u2014 \u90a3\u662f\u505a\u7ed9\u65c1\u8fb9\u90a3\u4e9b\u9662\u58eb\u4eec\u770b\u7684\uff0c\u5bf9\u5427\uff1f\n\n\u4ed6\u66ff\u4f60\u7684\u90a3\u4e00\u624e\u5564\u9152\u4e70\u4e86\u5355\uff0c\u63a5\u7740\u4e00\u8fb9\u548c\u4f60\u53d9\u65e7\u4e00\u8fb9\u4e5f\u7ed9\u81ea\u5df1\u6765\u4e0a\u4e86\u51e0\u676f\u3002\"\u4f60\u770b\uff0c\u6211\u4eec\u6210\u529f\u4e86\u3002\" \u4ed6\u8bf4\uff0c\"Kallichore\u3002\u90a3\u662f\u4ed6\u7684\u540d\u5b57\uff0c\u6279\u51c6\u90a3\u9879\u75af\u72c2\u79d1\u5b66\u5b9e\u9a8c\u7684\u5b66\u9662\u4e3b\u7ba1\uff0c\u4ed6\u5dee\u70b9\u5bb3\u6b7b\u4e86\u661f\u7cfb\u91cc\u7684\u6240\u6709\u4eba\uff0c\u4f60\u6562\u4fe1\uff1f\"",
+      "options": "coatlOfficer_barEvent1:\u5fae\u7b11\u70b9\u5934\ncoatlOfficer_barEvent2:\"\u4f60\u662f\u5bf9\u7684\u3002\u592a\u4e0d\u8d1f\u8d23\u4efb\u4e86\u3002\"\ncoatlOfficer_barEvent3:\"\u4e5f\u8bb8\u5192\u8fd9\u4e2a\u9669\u662f\u503c\u5f97\u7684\u3002\""
+    },
+    "gaMeetHegLieutenantOnCoatlSelB": {
+      "text": "\u8fd8\u6ca1\u7b49\u4f60\u7684\u81ea\u6211\u4ecb\u7ecd\u8bf4\u51fa\u4e24\u4e2a\u5b57\uff0c\u4e0a\u5c09\u4fbf\u6253\u65ad\u4e86\u4f60\u3002\" $playerName \u8230\u957f\uff01\u5f53\u7136\uff0c\u6211\u600e\u4e48\u5fd8\u5f97\u6389\uff1f\u90a3\u53ef\u771f\u662f\u573a\u8fc7\u763e\u7684\u884c\u52a8\u3002\" \u4ed6\u6545\u4f5c\u5938\u5f20\u5730\u7ffb\u4e86\u7ffb\u767d\u773c\u3002\n\n\"\u6211\u662f Caliban Tseen Ke\u3002\u5f53\u65f6\u5728 Galatia \u5b66\u9662\u7a7a\u95f4\u7ad9 \u4e0a\u902e\u6355\u90a3\u4e9b\u4e0d\u8d1f\u8d23\u7684\u4eba\u4eec\u3002\" \u4ed6\u7b11\u9053\uff0c\"\u800c\u90a3\u65f6\u4f60\u6b63\u5728\u5904\u7406\u90a3\u4e9b\u5f80\u8df3\u8dc3\u70b9\u8dd1\u8def\u7684\u6002\u5305\u4eec\u3002\"\n\n\u4ed6\u4e70\u7ed9\u4e86\u4f60\u4e00\u676f\u9152 \u2014\u2014 \u4e4b\u540e\u53c8\u4e70\u4e86\u51e0\u676f \u2014\u2014 \u56de\u5fc6\u7740\u5f80\u4e8b\u3002\"\u6211\u4eec\u641e\u5b9a\u4ed6\u4e86\uff0c\u77e5\u9053\u5417\u3002\" \u4ed6\u8bf4\u7740\uff0c\"\u90a3\u4e2a Kallichore\uff0c\u540c\u610f\u4e86\u90a3\u4e2a\u75af\u72c2\u79d1\u5b66\u5b9e\u9a8c\u7684\u5b66\u9662\u4e3b\u7ba1\u3002\u5dee\u70b9\u8ba9\u6574\u4e2a\u661f\u7cfb\u91cc\u7684\u6240\u6709\u4eba\u5b8c\u86cb\uff0c\u4f60\u80fd\u76f8\u4fe1\u5417\uff1f\"",
+      "options": "coatlOfficer_barEvent1:\u5fae\u7b11\u70b9\u5934\ncoatlOfficer_barEvent2:\"\u4f60\u662f\u5bf9\u7684\u3002\u592a\u4e0d\u8d1f\u8d23\u4efb\u4e86\u3002\"\ncoatlOfficer_barEvent3:\"\u4e5f\u8bb8\u5192\u8fd9\u4e2a\u9669\u662f\u503c\u5f97\u7684\u3002\""
+    },
+    "TseenKeAskRao": {
+      "conditions": "$id == heg_ga_officer\n#$global.metOrcusRao\n!$saidRao",
+      "options": "tseenKe_askRao:\"\u4f60\u5bf9\u6d77\u519b\u4e0a\u5c06 Orcus Rao \u7684\u5370\u8c61\u5982\u4f55\uff1f\""
+    },
+    "TseenKeAskDaud": {
+      "conditions": "$id == heg_ga_officer\n#$player.metDaud\n!$saidDaud",
+      "options": "tseenKe_askDaud:\"\u4f60\u5bf9\u81f3\u9ad8\u9738\u4e3b Baikal Daud \u6709\u4ec0\u4e48\u770b\u6cd5\uff1f\""
+    },
+    "TseenKeAskDaud2": {
+      "text": "\"\u8fd9\u7b97\u662f\u4ec0\u4e48\u95ee\u9898\uff0c\u96be\u9053\u662f INTSEC \u6d3e\u4f60\u6765\u5ba1\u67e5\u6211\u7684\u5fe0\u8bda\u5ea6\u5417\uff1f\u54c8\u54c8\u3002\"\n\n\u8fd9\u73a9\u7b11\u822c\u7684\u8bed\u6c14\u91cc\u662f\u5426\u85cf\u7740\u4e00\u4e1d\u950b\u8292\uff1f"
+    },
+    "TseenKeAskDaudOptA": {
+      "options": "tseenKe_askDaudSelA:\"\u54c8\u54c8\uff0c\u5f53\u7136\u4e0d\u662f\u3002\" (\u51dd\u89c6)"
+    },
+    "TseenKeAskDaudOptB": {
+      "options": "tseenKe_askDaudSelB:\"\u4ed6\u4eec\u771f\u7684\u4f1a\u6d3e INTSEC \u6765\u5ba1\u67e5\u4f60\u7684\u5fe0\u8bda\u5ea6\u5417\uff1f\""
+    },
+    "TseenKeAskDaudOptC": {
+      "options": "tseenKe_askDaudSelC:\"\u4e0d\uff0c\u6211\u662f\u771f\u5fc3\u60f3\u4e86\u89e3\u4f60\u5bf9\u8fd9\u4e2a\u4eba\u7684\u770b\u6cd5\u3002\""
+    },
+    "TseenKeAskDaudOptD": {
+      "text": "\"\u90a3\u4f60\u81ea\u5df1\u5462\uff0c\u8230\u957f\uff1f\" \u4ed6\u5e26\u7740\u723d\u6717\u7684\u548b\u547c\u58f0\u628a\u95ee\u9898\u629b\u4e86\u56de\u6765\u3002\n\n\"\u4f60\u5bf9\u8001\u7237\u5b50\u662f\u8912\u662f\u8d2c\uff1f\u53cd\u6b63\u54b1\u4eec\u4e5f\u6ca1\u6709\u6295\u7968\u6743\uff0c\u54c8\u54c8\u3002\"",
+      "options": "tseenKe_askDaudOpA:\"\u6211\u65e0\u6743\u8bc4\u5224\u3002\"\ntseenKe_askDaudOpB:\"\u4ed6\u5f88\u52a1\u5b9e\uff0c\u61c2\u5f97\u5982\u4f55\u811a\u8e0f\u5b9e\u5730\u3002\"\ntseenKe_askDaudOpC:\"\u4ed6\u5e94\u8be5\u66f4\u5927\u80c6\u4e9b\u3002\u65e2\u7136 \u9738\u4e3b \u624b\u63e1\u91cd\u6743\uff0c\u5c31\u8be5\u5584\u52a0\u5229\u7528\uff01\"\ntseenKe_askDaudOpD:\"\u6211\u89c9\u5f97\u4ed6\u6709\u4e9b\u529b\u4e0d\u4ece\u5fc3\uff0c\u4e5f\u8bb8\u662f\u51fa\u8eab\u6216\u6027\u683c\u6240\u81f4\u3002\"\ntseenKe_askDaudOpE:\"\u8bf4\u5b9e\u8bdd\uff0c\u6211\u6765\u81f3\u9ad8\u9738\u4e3b\u4f1a\u505a\u5f97\u66f4\u597d\u3002\"\ntseenKe_askDaudOpF:\"\u5e94\u8be5\u7531 Orcus Rao \u8fd9\u7c7b\u4eba\u638c\u6743\uff0c\u4ed6\u61c2\u5f97\u4f55\u65f6\u8be5\u53d8\u901a\u89c4\u5219\u3002\""
+    },
+    "TseenKeAskDaudOptF": {
+      "text": "\"\u54b1\u4eec\u522b\u8bae\u8bba\u8001\u7237\u5b50\u4e86\uff0c\" \u4ed6\u8bf4\u9053\uff0c\"\u4ed6\u7684\u9ebb\u70e6\u5df2\u7ecf\u591f\u591a\u4e86\u3002\""
+    },
+    "TseenKeAskDaudSelA": {
+      "text": "\"\u54c8...\u54c8\u3002\"\n\n\u4ed6\u6577\u884d\u7684\u5e72\u7b11\u5316\u4f5c\u4e86\u5c34\u5c2c\u7684\u6c89\u9ed8\u3002\n\n\"\u8230\u957f\uff0c\u4f60\u4e0d\u662f...\u4e0d\uff0c\" \u4ed6\u6447\u6447\u5934\uff0c\"\u4f60\u521a\u624d\u662f\u5728\u8bc4\u8bba \u9738\u4e3b \u7684\u4ec0\u4e48\u6765\u7740\uff1f\""
+    },
+    "TseenKeAskDaudSelB": {
+      "text": "\"\u4ed6\u4eec\uff0c\u5443...\" \u4ed6\u77a5\u5411\u4e00\u65c1\u3002\n\n\"\u5176\u5b9e\u4e0d\u662f\u90a3\u6837\u3002INTSEC \u786e\u5b9e\u4f1a...\u76d1\u63a7\u7279\u5b9a\u7684\u8d28\u8be2\u548c\u901a\u8baf\uff0c\u4f60\u77e5\u9053\uff0c\u4e3a\u4e86\u9632\u8303\u90a3\u4e9b\u5e38\u5e38\u53d1\u751f\u7684\u4e8b\u60c5\uff0c\u50cf\u6050\u6016\u5206\u5b50\u3001\u5175\u53d8\u3001\u53db\u56fd...\"\n\n\u4ed6\u76ee\u5149\u6da3\u6563\u5730\u987f\u4f4f\uff0c\u968f\u5373\u6447\u6447\u5934\u3002\n\n\"\u5b9e\u8bdd\u544a\u8bc9\u4f60\uff0c\u4ed6\u4eec\u5c31\u662f\u4e00\u5e2e\u9634\u6c89\u7684\u6728\u5934\u4eba\uff0c\u4f46\u4e5f\u4e0d\u4f1a\u56e0\u4e3a\u6211\u8bf4\u4e86\u51e0\u53e5\u73a9\u7b11\u8bdd\u5c31\u6765\u7838\u6211\u7684\u8231\u95e8\u3002\u8981\u771f\u90a3\u6837\uff0c\u4e00\u534a\u7684\u9ad8\u5c42\u548c\u6240\u6709\u58eb\u5175\u90fd\u5f97\u7b97\u53db\u5f92\u4e86\uff0c\u54c8\u54c8\u3002\""
+    },
+    "TseenKeAskDaudSelC": {
+      "text": "\"\u554a\uff0c\u4ed6\u53ef\u662f\u6211\u7684\u9738\u4e3b\uff01\" \u4ed6\u6376\u80f8\u5f3a\u8c03\u9053\u3002\n\n\"\u8001\u7237\u5b50 Daud \u4ece Chicomoztoc \u7684\u5e95\u5c42\u722c\u4e0a\u6765\uff0c\u6700\u540e\u722c\u5230\u4e86\u91d1\u5b57\u5854\u7684\u9876\u7aef\u3002\u4e0d\u7ba1 Eventide \u4e0a\u7684\u8d35\u65cf\u4eec\u600e\u4e48\u60f3\uff0c\u6218\u4e89\u5c31\u662f\u6253\u54cd\u4e86\uff0c\u800c\u4ed6\u60f3\u529e\u6cd5\u6253\u8d62\u4e86\u3002\u5f53\u7136\u4e0d\u662f\u5355\u67aa\u5339\u9a6c\uff0c\u4f46\u786e\u5b9e\u662f\u4ed6\u62ef\u6551\u4e86 Mozzy\u3002\u6ca1\u6709 Mozzy \u5c31\u6ca1\u6709 \u9738\u4e3b\uff0c\u6ca1\u6709 Mozzy \u5c31\u6ca1\u6709\u82f1\u4ed9\u5ea7\u661f\u57df\uff0c\u4e00\u5207\u672a\u6765\u90fd\u65e0\u4ece\u8c08\u8d77\u3002\u8fd9\u53ef\u4e0d\u662f\u80fd\u8f7b\u6613\u5426\u5b9a\u7684\u529f\u7ee9\u3002\""
+    },
+    "TseenKeAskDaudOpA": {
+      "text": "\"\u54e6\u8c41 \u2014\u2014 \u4f60\u73b0\u5728\u6210\u5916\u4ea4\u5bb6\u4e86\u662f\u5427\uff1f\u968f\u4f60\u4fbf\u3002\""
+    },
+    "TseenKeAskDaudOpB": {
+      "text": "\"\u5bf9\uff0c\u8bf4\u5f97\u597d\uff01\" Caliban \u6376\u4e86\u4e0b\u63a7\u5236\u53f0\uff0c\"\u6240\u4ee5\u4ed6\u624d\u88ab\u79f0\u4e3a '\u8001\u7237\u5b50'\uff01\u4e0d\u50cf\u90a3\u4e9b\u8d35\u65cf\u548c\u5b66\u8005\u6574\u5929\u505a\u4e0d\u5207\u5b9e\u9645\u7684\u68a6\u3002\""
+    },
+    "TseenKeAskDaudOpC": {
+      "text": "\"\u8fd9\u4e2a\u561b...\" Caliban \u6320\u6320\u5934\uff0c\"\u4f60\u8bf4\u5f97\u5bf9\uff0c\u9738\u4e3b \u2014\u2014 \u6211\u4eec\u6709\u67aa\u70ae\uff0c\u4e5f\u6709\u6700\u597d\u7684\u6307\u6325\u67aa\u70ae\u7684\u610f\u8bc6\uff0c\u66f4\u6709\u6700\u597d\u7684\u64cd\u7eb5\u67aa\u70ae\u7684\u53cc\u624b\uff01\"\n\n\"\u800c\u4e14\uff0c\" \u4ed6\u54a7\u5634\u7b11\u9053\uff0c\"\u5c31\u7b97\u4e0d\u662f\u6700\u597d\u7684\u4e5f\u65e0\u59a8\u3002\u56e0\u4e3a\u5355\u662f\u5728 Mozzy \u4e0a\uff0c\u6211\u4eec\u8fd9\u4e09\u6837\u4e1c\u897f\u5c31\u6bd4\u8c01\u90fd\u591a\uff01\"\n\n\"\u81f3\u4e8e\u8001\u7237\u5b50\u561b...\" \u4ed6\u7a0d\u655b\u795e\u8272\uff0c\u56de\u5473\u7740\u4f60\u542b\u84c4\u7684\u6279\u8bc4\uff0c\"\u4f60\u770b\uff0c\u5c31\u7b97\u6211\u4eec\u6bd4\u8c01\u90fd\u6709\u4f59\u88d5\uff0c\u4ed6\u4e5f\u5728\u4e4e\u54b1\u4eec\uff0c\u5bf9\u5427\uff1f\u4ed6\u4e0d\u4f1a\u628a\u6211\u4eec\u5f53\u8017\u6750\u6254\u6389\u3002\u90a3\u4e9b\u8d35\u65cf\u8001\u7237\u6216\u8bb8\u4f1a\u8fd9\u4e48\u5e72\uff0c\u4f46\u6211\u4eec\u662f\u4ed6\u7684\u4eba\u3002\"",
+      "options": "tseenKe_askDaudOpC2:\"\u4f60\u8ba4\u4e3a\u727a\u7272\u4ece\u6765\u90fd\u4e0d\u4f1a\u662f\u5fc5\u8981\u7684\u5417\uff1f\""
+    },
+    "TseenKeAskDaudOpC2": {
+      "text": "\u4ed6\u9760\u4e86\u56de\u53bb\uff0c\u9f13\u8d77\u816e\u5e2e\u5b50\u5439\u4e86\u53e3\u6c14\uff0c\u4eff\u4f5b\u8981\u9a71\u6563\u90a3\u4e9b\u6c89\u91cd\u7684\u8a00\u5916\u4e4b\u610f\u3002\n\n\"\u8fd9\u8d85\u51fa\u4e86\u6211\u7684\u804c\u6743\u8303\u56f4\uff0c\u8230\u957f\u3002\u800c\u6211\u4e5f\u4e3a\u6b64\u5e86\u5e78\u3002\" \u4ed6\u7684\u8138\u4e0a\u63a0\u8fc7\u4e00\u4e1d\u9634\u90c1\uff0c\"\u5982\u679c\u662f Daud \u8981\u6c42\u7684\uff0c\u90a3\u4e48\u6211\u4f1a\u6267\u884c\u3002\u6211\u53ea\u80fd\u8bf4\u5230\u8fd9\u91cc\u3002\""
+    },
+    "TseenKeAskDaudOpD": {
+      "text": "\"\u8230\u957f\uff0c\" Caliban \u6447\u5934\u9053\uff0c\"\u6211\u89c9\u5f97\u8fd9\u6837\u8bf4\u8001\u7237\u5b50\u4e0d\u5408\u9002\u3002\"\n\n\"\u5f53\u7136\uff0c\u4f60\u6709\u6743\u6301\u6709\u4e0d\u540c\u770b\u6cd5\uff0c\u522b\u8bef\u4f1a\u3002\u8fd9\u4e5f\u662f \u9738\u4e3b \u4f53\u5236\u7684\u4e00\u90e8\u5206 \u2014\u2014 \u6211\u4eec\u80fd\u5728\u5408\u7406\u7684\u8303\u56f4\u5185\u4fdd\u7559\u81ea\u5df1\u7684\u601d\u60f3\u548c\u8a00\u8bba\u81ea\u7531\uff0c\u8003\u8651\u5230\u7d27\u6025\u72b6\u6001\u7684\u8bdd\u3002\"\n\n\"\u4f46 Daud\uff1f\u4ed6\u5df2\u7ecf\u5949\u732e\u4e00\u5207\uff0c\u5728\u9006\u5883\u4e2d\u7aed\u5c3d\u6240\u80fd\uff0c\u5e76\u4e14\uff0c\" \u4ed6\u9884\u5148\u62ac\u624b\u793a\u610f\u4e0d\u8981\u6253\u65ad\uff0c\"\u8fd9\u4e00\u5207\u90fd\u662f\u5728\u91cd\u538b\u4e4b\u4e0b\u5b8c\u6210\u7684\u3002\""
+    },
+    "TseenKeAskDaudOpE": {
+      "text": "\"\u54c8\u54c8\uff01\u4f60\u771f\u7684\u884c\u5417\uff1f\u5728\u98df\u5802\u91cc\u6211\u53ef\u6ca1\u5c11\u542c\u4eba\u8fd9\u4e48\u62b1\u6028\u3002\"\n\n\"\u5f53\u8865\u7ed9\u641e\u7838\u4e86\u6216\u662f\u4e0a\u5934\u653f\u7b56\u4e0d\u516c\u65f6\uff0c\u8bf4\u8fd9\u79cd\u8bdd\u5f53\u7136\u5bb9\u6613\uff0c\" Caliban \u5e26\u4e0a\u54f2\u601d\u7684\u8bed\u6c14\uff0c\"\u4f46\u5982\u679c\u771f\u5230\u4e86\u90a3\u4e2a\u4f4d\u7f6e\uff0c\u8981\u4e3a\u5343\u767e\u4e07\u4eba\u7684\u6700\u5927\u5229\u76ca\u505a\u6289\u62e9\u65f6\u5462\uff1f\u7ad9\u5f97\u8d8a\u9ad8\uff0c\u4f60\u7684\u51b3\u5b9a\u5c31\u8d8a\u4f1a\u8ba9\u67d0\u4e9b\u4eba\u5403\u4e8f\u3002\""
+    },
+    "TseenKeAskDaudOpE2": {
+      "text": "\"\u538b\u529b\u5c71\u5927\u554a\u3002\u6709\u65f6\u5019\u6839\u672c\u6ca1\u6709\u6b63\u786e\u7684\u9009\u9879\u3002\u4e0d\u7ba1\u600e\u4e48\u505a\u90fd\u4f1a\u6811\u654c\uff0c\u6709\u65f6\u5019\u5c31\u662f\u8fd9\u6837\u3002\" \u4ed6\u6447\u6447\u5934\uff0c\"\u4e0d\uff0c\u6211\u6700\u6ee1\u610f\u7684\u5c31\u662f\u6307\u6325\u90e8\u628a\u6211\u5b89\u7f6e\u5728\u73b0\u5728\u7684\u4f4d\u7f6e\u3002\u6211\u7684\u70e6\u607c\u90fd\u5f88\u5c0f\uff0c\u53ea\u8981\u559d\u4e0a\u4e00\u5347\u5564\u9152\u518d\u7761\u4e2a\u597d\u89c9\uff0c\u5c31\u80fd\u5168\u90e8\u629b\u5728\u8111\u540e\u3002\"\n\n\"\u542c\u6211\u8bf4\uff0c\u8230\u957f\uff0c\" \u4ed6\u795e\u8272\u66f4\u8ba4\u771f\u5730\u770b\u5411\u4f60\uff0c\"\u4f60\u4e0d\u4f1a\u60f3\u8981\u5230\u90a3\u79cd\u4f4d\u7f6e\u4e0a\u53bb\u7684\u3002\""
+    },
+    "TseenKeAskDaudOpF": {
+      "text": "\"\u54e6\u54df\uff0c\u8fd9\u4e2a\u561b...\" \u4ed6\u6469\u6332\u7740\u4e0b\u5df4\uff0c\"Rao \u4e0a\u5c06\u786e\u5b9e\u6709\u70b9\u516c\u5b50\u54e5\u505a\u6d3e\u3002\u4e0d\u8fc7\u4eba\u4e0d\u574f\uff0c\u771f\u7684\u4e0d\u574f\u3002\"\n\n\"\u6216\u8bb8\u7b49\u8001\u7237\u5b50\u8be5\u9000\u4f11\u7684\u65f6\u5019\uff0c\" Caliban\u8038\u80a9\u9053\uff0c\"\u8ba9 Rao \u63a5\u624b\u4e5f\u4e0d\u662f\u4e0d\u884c\u3002\""
+    }
+  },
+  "approved": [
+    [
+      "TseenKeAskDaud",
+      "options",
+      "tseenKe_askDaud:\"What do you think of the High Hegemon, Baikal Daud?\"",
+      "tseenKe_askDaud:\"\u4f60\u5bf9\u81f3\u9ad8\u9738\u4e3b Baikal Daud \u6709\u4ec0\u4e48\u770b\u6cd5\uff1f\""
+    ],
+    [
+      "TseenKeAskDaud2",
+      "text",
+      "\"What is this question, did INTSEC send you to check my loyalty? Ha-ha.\" \n\nDoes the jocular affect cover an edge in his voice?",
+      "\"\u8fd9\u7b97\u662f\u4ec0\u4e48\u95ee\u9898\uff0c\u96be\u9053\u662f INTSEC \u6d3e\u4f60\u6765\u5ba1\u67e5\u6211\u7684\u5fe0\u8bda\u5ea6\u5417\uff1f\u54c8\u54c8\u3002\"\n\n\u8fd9\u73a9\u7b11\u822c\u7684\u8bed\u6c14\u91cc\u662f\u5426\u85cf\u7740\u4e00\u4e1d\u950b\u8292\uff1f"
+    ],
+    [
+      "TseenKeAskDaudOptF",
+      "text",
+      "\"Let's leave the old man alone,\" he says. \"He's got enough problems.\"",
+      "\"\u54b1\u4eec\u522b\u8bae\u8bba\u8001\u7237\u5b50\u4e86\uff0c\" \u4ed6\u8bf4\u9053\uff0c\"\u4ed6\u7684\u9ebb\u70e6\u5df2\u7ecf\u591f\u591a\u4e86\u3002\""
+    ],
+    [
+      "TseenKeAskDaudSelA",
+      "text",
+      "\"Ha... ha.\"\n\nHis half-hearted chuckle dies into an awkward silence.\n\n\"Captain, you're not... no,\" he shakes his head. \"You were saying something about the Hegemon?\"",
+      "\"\u54c8...\u54c8\u3002\"\n\n\u4ed6\u6577\u884d\u7684\u5e72\u7b11\u5316\u4f5c\u4e86\u5c34\u5c2c\u7684\u6c89\u9ed8\u3002\n\n\"\u8230\u957f\uff0c\u4f60\u4e0d\u662f...\u4e0d\uff0c\" \u4ed6\u6447\u6447\u5934\uff0c\"\u4f60\u521a\u624d\u662f\u5728\u8bc4\u8bba \u9738\u4e3b \u7684\u4ec0\u4e48\u6765\u7740\uff1f\""
+    ],
+    [
+      "TseenKeAskDaudSelB",
+      "text",
+      "\"They, uh...\" He glances to the side.\n\n\"Well, not like that. INTSEC does... I believe track certain queries, communications, and so on to combat, you know, the usual sort of thing. Terrorists, mutiny, treason...\"\n\nHe trails off with a distant look. Then shakes his head.\n\n\"They're a bunch of grim sticks, that's a truth for you. But they're not going to bother battering my hatch for making a joke or two. If they did, half the brass and all the hands'd be traitors, ha-ha.\"",
+      "\"\u4ed6\u4eec\uff0c\u5443...\" \u4ed6\u77a5\u5411\u4e00\u65c1\u3002\n\n\"\u5176\u5b9e\u4e0d\u662f\u90a3\u6837\u3002INTSEC \u786e\u5b9e\u4f1a...\u76d1\u63a7\u7279\u5b9a\u7684\u8d28\u8be2\u548c\u901a\u8baf\uff0c\u4f60\u77e5\u9053\uff0c\u4e3a\u4e86\u9632\u8303\u90a3\u4e9b\u5e38\u5e38\u53d1\u751f\u7684\u4e8b\u60c5\uff0c\u50cf\u6050\u6016\u5206\u5b50\u3001\u5175\u53d8\u3001\u53db\u56fd...\"\n\n\u4ed6\u76ee\u5149\u6da3\u6563\u5730\u987f\u4f4f\uff0c\u968f\u5373\u6447\u6447\u5934\u3002\n\n\"\u5b9e\u8bdd\u544a\u8bc9\u4f60\uff0c\u4ed6\u4eec\u5c31\u662f\u4e00\u5e2e\u9634\u6c89\u7684\u6728\u5934\u4eba\uff0c\u4f46\u4e5f\u4e0d\u4f1a\u56e0\u4e3a\u6211\u8bf4\u4e86\u51e0\u53e5\u73a9\u7b11\u8bdd\u5c31\u6765\u7838\u6211\u7684\u8231\u95e8\u3002\u8981\u771f\u90a3\u6837\uff0c\u4e00\u534a\u7684\u9ad8\u5c42\u548c\u6240\u6709\u58eb\u5175\u90fd\u5f97\u7b97\u53db\u5f92\u4e86\uff0c\u54c8\u54c8\u3002\""
+    ],
+    [
+      "TseenKeAskDaudSelC",
+      "text",
+      "\"Ah, he's my Hegemon!\" He thumps his chest for emphasis.\n\n\"Old Man Daud came up from the bottom of Chicomoztoc and climbed all the way to the top. Didn't matter what the aristos on Eventide thought, there was a war on, and he went about winning it. Not on his lonesome, of course, but it was him that saved the big Mozzy. Without Mozzy, there's no Hegemony. Without Mozzy, there's no Persean Sector, no future at all. That's not something to shake your head at.\"",
+      "\"\u554a\uff0c\u4ed6\u53ef\u662f\u6211\u7684\u9738\u4e3b\uff01\" \u4ed6\u6376\u80f8\u5f3a\u8c03\u9053\u3002\n\n\"\u8001\u7237\u5b50 Daud \u4ece Chicomoztoc \u7684\u5e95\u5c42\u722c\u4e0a\u6765\uff0c\u6700\u540e\u722c\u5230\u4e86\u91d1\u5b57\u5854\u7684\u9876\u7aef\u3002\u4e0d\u7ba1 Eventide \u4e0a\u7684\u8d35\u65cf\u4eec\u600e\u4e48\u60f3\uff0c\u6218\u4e89\u5c31\u662f\u6253\u54cd\u4e86\uff0c\u800c\u4ed6\u60f3\u529e\u6cd5\u6253\u8d62\u4e86\u3002\u5f53\u7136\u4e0d\u662f\u5355\u67aa\u5339\u9a6c\uff0c\u4f46\u786e\u5b9e\u662f\u4ed6\u62ef\u6551\u4e86 Mozzy\u3002\u6ca1\u6709 Mozzy \u5c31\u6ca1\u6709 \u9738\u4e3b\uff0c\u6ca1\u6709 Mozzy \u5c31\u6ca1\u6709\u82f1\u4ed9\u5ea7\u661f\u57df\uff0c\u4e00\u5207\u672a\u6765\u90fd\u65e0\u4ece\u8c08\u8d77\u3002\u8fd9\u53ef\u4e0d\u662f\u80fd\u8f7b\u6613\u5426\u5b9a\u7684\u529f\u7ee9\u3002\""
+    ],
+    [
+      "TseenKeAskDaudOpA",
+      "text",
+      "\"Oh, ho- you're a diplomat now, are you? Suit yourself.\"",
+      "\"\u54e6\u8c41 \u2014\u2014 \u4f60\u73b0\u5728\u6210\u5916\u4ea4\u5bb6\u4e86\u662f\u5427\uff1f\u968f\u4f60\u4fbf\u3002\""
+    ],
+    [
+      "TseenKeAskDaudOpB",
+      "text",
+      "\"Aye, that's right!\" Caliban thumps his console. \"That's why he's the old man! None of those flighty notions aristos and academicians love dreaming up.\"",
+      "\"\u5bf9\uff0c\u8bf4\u5f97\u597d\uff01\" Caliban \u6376\u4e86\u4e0b\u63a7\u5236\u53f0\uff0c\"\u6240\u4ee5\u4ed6\u624d\u88ab\u79f0\u4e3a '\u8001\u7237\u5b50'\uff01\u4e0d\u50cf\u90a3\u4e9b\u8d35\u65cf\u548c\u5b66\u8005\u6574\u5929\u505a\u4e0d\u5207\u5b9e\u9645\u7684\u68a6\u3002\""
+    ],
+    [
+      "TseenKeAskDaudOpC2",
+      "text",
+      "He sits back, puffs his cheeks out and blows air. As if to dispense with the heavy implications.\n\n\"That's above my pay-grade, captain. And I'm thankful for it.\" A grim look crosses his face. \"If Daud asks it, I'll do it. That much I'll say.\"",
+      "\u4ed6\u9760\u4e86\u56de\u53bb\uff0c\u9f13\u8d77\u816e\u5e2e\u5b50\u5439\u4e86\u53e3\u6c14\uff0c\u4eff\u4f5b\u8981\u9a71\u6563\u90a3\u4e9b\u6c89\u91cd\u7684\u8a00\u5916\u4e4b\u610f\u3002\n\n\"\u8fd9\u8d85\u51fa\u4e86\u6211\u7684\u804c\u6743\u8303\u56f4\uff0c\u8230\u957f\u3002\u800c\u6211\u4e5f\u4e3a\u6b64\u5e86\u5e78\u3002\" \u4ed6\u7684\u8138\u4e0a\u63a0\u8fc7\u4e00\u4e1d\u9634\u90c1\uff0c\"\u5982\u679c\u662f Daud \u8981\u6c42\u7684\uff0c\u90a3\u4e48\u6211\u4f1a\u6267\u884c\u3002\u6211\u53ea\u80fd\u8bf4\u5230\u8fd9\u91cc\u3002\""
+    ],
+    [
+      "TseenKeAskDaudOpD",
+      "text",
+      "\"Captain,\" Caliban shakes his head. \"I don't think that's fair to the old man.\"\n\n\"Now, you're entitled to your opinion on the matter, don't get me wrong. That's part of the Hegemony, we can have our own thoughts and our words- within reasonable limits considering the emergency of course.\"\n\n\"But Daud? He's given everything and made the best of a bad situation, and,\" he pre-emptively raises a hand to ward off any objections. \"He's done it under pressure.\"",
+      "\"\u8230\u957f\uff0c\" Caliban \u6447\u5934\u9053\uff0c\"\u6211\u89c9\u5f97\u8fd9\u6837\u8bf4\u8001\u7237\u5b50\u4e0d\u5408\u9002\u3002\"\n\n\"\u5f53\u7136\uff0c\u4f60\u6709\u6743\u6301\u6709\u4e0d\u540c\u770b\u6cd5\uff0c\u522b\u8bef\u4f1a\u3002\u8fd9\u4e5f\u662f \u9738\u4e3b \u4f53\u5236\u7684\u4e00\u90e8\u5206 \u2014\u2014 \u6211\u4eec\u80fd\u5728\u5408\u7406\u7684\u8303\u56f4\u5185\u4fdd\u7559\u81ea\u5df1\u7684\u601d\u60f3\u548c\u8a00\u8bba\u81ea\u7531\uff0c\u8003\u8651\u5230\u7d27\u6025\u72b6\u6001\u7684\u8bdd\u3002\"\n\n\"\u4f46 Daud\uff1f\u4ed6\u5df2\u7ecf\u5949\u732e\u4e00\u5207\uff0c\u5728\u9006\u5883\u4e2d\u7aed\u5c3d\u6240\u80fd\uff0c\u5e76\u4e14\uff0c\" \u4ed6\u9884\u5148\u62ac\u624b\u793a\u610f\u4e0d\u8981\u6253\u65ad\uff0c\"\u8fd9\u4e00\u5207\u90fd\u662f\u5728\u91cd\u538b\u4e4b\u4e0b\u5b8c\u6210\u7684\u3002\""
+    ],
+    [
+      "TseenKeAskDaudOpE",
+      "text",
+      "\"Ha-ha! Could you now? I've heard that said often enough in the mess over one thing or another.\"\n\n\"Those are easy words when there's a logistics mixup or you're on the short end of command policy,\" Caliban says, taking on a philosophical tone. \"But to be up there and have to make the call that's most right for all the millions? The higher you are, the more someone's always on the short end of your decision.\"",
+      "\"\u54c8\u54c8\uff01\u4f60\u771f\u7684\u884c\u5417\uff1f\u5728\u98df\u5802\u91cc\u6211\u53ef\u6ca1\u5c11\u542c\u4eba\u8fd9\u4e48\u62b1\u6028\u3002\"\n\n\"\u5f53\u8865\u7ed9\u641e\u7838\u4e86\u6216\u662f\u4e0a\u5934\u653f\u7b56\u4e0d\u516c\u65f6\uff0c\u8bf4\u8fd9\u79cd\u8bdd\u5f53\u7136\u5bb9\u6613\uff0c\" Caliban \u5e26\u4e0a\u54f2\u601d\u7684\u8bed\u6c14\uff0c\"\u4f46\u5982\u679c\u771f\u5230\u4e86\u90a3\u4e2a\u4f4d\u7f6e\uff0c\u8981\u4e3a\u5343\u767e\u4e07\u4eba\u7684\u6700\u5927\u5229\u76ca\u505a\u6289\u62e9\u65f6\u5462\uff1f\u7ad9\u5f97\u8d8a\u9ad8\uff0c\u4f60\u7684\u51b3\u5b9a\u5c31\u8d8a\u4f1a\u8ba9\u67d0\u4e9b\u4eba\u5403\u4e8f\u3002\""
+    ],
+    [
+      "TseenKeAskDaudOpF",
+      "text",
+      "\"Ohhh, well now...\" He rubs his chin. \"He's a bit of a fancy lad, is Admiral Rao. Though not a bad one, not bad.\"\n\n\"Maybe when it's the old man's time to step aside,\" Caliban speaks with a shrug. \"Rao wouldn't be so bad, maybe.\"",
+      "\"\u54e6\u54df\uff0c\u8fd9\u4e2a\u561b...\" \u4ed6\u6469\u6332\u7740\u4e0b\u5df4\uff0c\"Rao \u4e0a\u5c06\u786e\u5b9e\u6709\u70b9\u516c\u5b50\u54e5\u505a\u6d3e\u3002\u4e0d\u8fc7\u4eba\u4e0d\u574f\uff0c\u771f\u7684\u4e0d\u574f\u3002\"\n\n\"\u6216\u8bb8\u7b49\u8001\u7237\u5b50\u8be5\u9000\u4f11\u7684\u65f6\u5019\uff0c\" Caliban\u8038\u80a9\u9053\uff0c\"\u8ba9 Rao \u63a5\u624b\u4e5f\u4e0d\u662f\u4e0d\u884c\u3002\""
+    ]
+  ]
+}

@@ -9,14 +9,14 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,822 | 5,198 条旧选项、3,438 条旧正文、186 条脚本的显示参数；实际写入 5,199 个选项字段、3,439 个正文字段 |
-| 规则同源候选待核对 | 3,492 | 高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,834 | 5,199 条旧选项、3,449 条旧正文、186 条脚本的显示参数；实际写入 5,200 个选项字段、3,450 个正文字段 |
+| 规则同源候选待核对 | 3,480 | 高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 433 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
 | 规则已核销，不重复写入 | 7 | 6 个旧 DevBar 字段不再加载；1 个佣兵离开选项已由通用同译文覆盖 |
-| **合计** | **17,847** | **13,910 条旧译已试写，12 条已核销，3,925 条待核对** |
+| **合计** | **17,847** | **13,922 条旧译已试写，12 条已核销，3,913 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,912 个写入回执对应 13,910 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,901、同源但需核对动作或标记 591、改词 334、缺旧锚 99。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,924 个写入回执对应 13,922 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,890、同源但需核对动作或标记 590、改词 334、缺旧锚 99。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -234,6 +234,14 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 ```
 
 可额外传 `--native-fixtures "$AiCoreOut/native-fixtures"`，为 [RC9 原生派发夹具](../../para_tranz/temporary_scripts/VerifyAiCoreBodiesRc9.java)导出原版、基底及试写三个规则子表。
+
+#### Tseen Ke 的 Daud 话题
+
+[11 段正文和 1 个选项](../../para_tranz/temporary_scripts/rule_tseen_ke_daud_witness_rc9.json)沿用同源旧译。入口只改标签，保留 RC9 生效的 `$player.metDaud` 门槛和未认识 Rao 时的选项移除逻辑；同族七个已有回执保持原样。`TseenKeAskDaudOpE2` 有接收规则，但原版 CSV 未找到发布者或脚本转接，保留待查。RC9 UTF-8 合并器逐字段回读全部 10,627 个规则 ID，只改批准的 12 个字段，另 673 个文件字节一致。原版、基底、试写层各用随附 JRE 对照 15 个入口和意见分支，规则选择、选项增删、内存标记轨迹一致；未启动游戏。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_tseen_ke_daud_rc9 --baseline $AiCoreOut --stock "$Core/data/campaign/rules.csv" --structured-jars $Structured --output $TseenKeOut
+```
 
 ### Bornanew 逮捕对话
 
