@@ -138,7 +138,10 @@ $arguments = '"{0}" "{1}" "{2}" "{3}" "{4}" "{5}"' -f $StockCore, $StructureMaps
 .\mvnw.cmd compile exec:java '-Dexec.mainClass=org.fossic.starsector.preprocessing.v3.Rc9BuildMain' "-Dexec.args=$arguments"
 ```
 
-入口从原版 RC9 依次执行结构补丁、专用显示补丁、普通写入。只有两个普通写入和四个归档均通过校验才发布到
+入口先校验两份普通写入清单，再从原版 RC9 依次执行结构补丁、专用显示补丁、普通写入。卢德多数条件的翻倍句和 Coureuse
+探针指引依赖两份 Jar 的译文；只要选择相关 API 词条，`Rc9WriteDependencies` 就要求本组齐全，且配套原文、译文（包括空串和空格）
+与已验证的组合完全一致。配套词条可以独立审阅。单 Jar 隔离入口不能写入这些依赖组。
+只有两个普通写入和四个归档均通过校验才发布到
 `$NewTempOutput`，同时附结构补丁、普通落点变化和写入计数报告。输出目录必须是独立 TEMP 子目录下尚不存在的路径；不调用旧版
 解耦器、ParaTranz API 或打包脚本，不覆盖现有汉化或安装目录。下面两个分阶段入口用于定位失败或独立复跑。
 

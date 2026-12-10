@@ -1,0 +1,67 @@
+package org.fossic.starsector.preprocessing.v3;
+
+import static org.fossic.starsector.preprocessing.JarWorkspace.API_JAR;
+import static org.fossic.starsector.preprocessing.JarWorkspace.OBF_JAR;
+import static org.fossic.starsector.preprocessing.v3.DisplayShadowMain.require;
+
+import java.util.List;
+import org.fossic.starsector.preprocessing.v3.OrdinaryShadowMain.LiteralChange;
+import org.fossic.starsector.preprocessing.v3.OrdinaryShadowMain.WritePlan;
+
+/** RC9 display sentences whose reviewed fragments depend on actual writes in both core Jars. */
+final class Rc9WriteDependencies {
+    private record Prerequisite(String key, LiteralChange change) {}
+    private record Group(String name, List<String> members, List<Prerequisite> prerequisites) {
+        boolean selected(WritePlan api) {
+            return members.stream().anyMatch(key -> api.change(key) != null);
+        }
+    }
+
+    // Exact strings are intentional: the visible sentences are checked with these spaces and empty translations.
+    private static final List<Group> GROUPS = List.of(
+            new Group("luddic-doubled", List.of(api("001214"), api("001215"), api("001216"), api("001217")),
+                    List.of(prerequisite(OBF_JAR, "000835", "at", ""), prerequisite(OBF_JAR, "000836", "on", ""))),
+            new Group("coureuse-probe", List.of(api("004821")), List.of(
+                    prerequisite(API_JAR, "005094", "Go to the ", "前往 "),
+                    prerequisite(OBF_JAR, "000013", "Nebula", "星云"),
+                    prerequisite(OBF_JAR, "000014", "nebula", "星云"),
+                    prerequisite(OBF_JAR, "000015", "Star System", "星系"),
+                    prerequisite(OBF_JAR, "000016", "system", "星系"))));
+
+    private Rc9WriteDependencies() {}
+
+    static void validate(WritePlan api, WritePlan obf) {
+        for (var group : GROUPS) {
+            if (!group.selected(api)) continue;
+            for (var key : group.members()) {
+                var change = api.change(key);
+                require(change != null && !change.translated().isBlank(),
+                        "write dependency " + group.name() + ": missing or blank member " + key);
+            }
+            for (var item : group.prerequisites()) {
+                var actual = item.key().startsWith(API_JAR + "#") ? api.change(item.key()) : obf.change(item.key());
+                require(item.change().equals(actual),
+                        "write dependency " + group.name() + ": missing or changed prerequisite " + item.key());
+            }
+            if (group.name().equals("luddic-doubled")) {
+                var body = api.change(api("001214")).translated();
+                var highlight = api.change(api("001217")).translated();
+                require(body.contains(highlight), "write dependency luddic-doubled: #001217 must match #001214");
+            }
+        }
+    }
+
+    static void requireStandalone(WritePlan plan) {
+        for (var group : GROUPS) {
+            require(!group.selected(plan), "write dependency " + group.name() + " requires Rc9BuildMain");
+        }
+    }
+
+    private static String api(String id) {
+        return API_JAR + "#" + id;
+    }
+
+    private static Prerequisite prerequisite(String jar, String id, String expected, String translated) {
+        return new Prerequisite(jar + "#" + id, new LiteralChange(expected, translated));
+    }
+}

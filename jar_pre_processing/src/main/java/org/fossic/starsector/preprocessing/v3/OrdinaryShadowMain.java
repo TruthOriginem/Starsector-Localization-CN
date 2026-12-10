@@ -36,15 +36,40 @@ public final class OrdinaryShadowMain {
     private record Site(String owner, String method, String desc, int ordinal) {}
     private record Write(String key, Site site, String expected, String translated) {}
 
+    record LiteralChange(String expected, String translated) {}
+
+    static final class WritePlan {
+        private final String jar;
+        private final Map<String, List<Write>> byOwner;
+        private final Map<String, LiteralChange> changes;
+
+        private WritePlan(String jar, Map<String, List<Write>> byOwner, Map<String, LiteralChange> changes) {
+            this.jar = jar;
+            this.byOwner = byOwner;
+            this.changes = Map.copyOf(changes);
+        }
+
+        LiteralChange change(String key) {
+            return changes.get(key);
+        }
+    }
+
     public static void main(String[] args) throws IOException {
         require(args.length == 4, "usage: patched.jar rc9.tiny writes.tsv new-temp-output.jar");
         run(Path.of(args[0]), Path.of(args[1]), Path.of(args[2]), Path.of(args[3]));
     }
 
     static int run(Path input, Path tiny, Path manifest, Path output) throws IOException {
+        var jar = input.toRealPath().getFileName().toString();
+        var plan = readManifest(tiny, manifest, jar);
+        Rc9WriteDependencies.requireStandalone(plan);
+        return apply(input, plan, output);
+    }
+
+    static int apply(Path input, WritePlan plan, Path output) throws IOException {
         input = input.toRealPath();
         var jar = input.getFileName().toString();
-        require(JARS.contains(jar), "not a v3 core Jar: " + jar);
+        require(plan.jar.equals(jar), "write plan Jar does not match input: " + jar);
         require(input.getParent().getFileName().toString().equals("patched"), "use the post-patch baseline Jar");
         output = output.toAbsolutePath().normalize();
         var parent = output.getParent().toRealPath();
@@ -53,7 +78,7 @@ public final class OrdinaryShadowMain {
         require(output.getFileName().toString().equals(jar), "output Jar name must match input");
         output = parent.resolve(jar);
         require(!Files.exists(output, LinkOption.NOFOLLOW_LINKS), "output already exists: " + output);
-        var writes = readManifest(tiny, manifest, jar);
+        var writes = plan.byOwner;
 
         var stage = Files.createTempFile(parent, "ordinary-", ".tmp");
         try {
@@ -65,13 +90,14 @@ public final class OrdinaryShadowMain {
         return writes.values().stream().mapToInt(List::size).sum();
     }
 
-    private static Map<String, List<Write>> readManifest(Path tiny, Path manifest, String jar) throws IOException {
+    static WritePlan readManifest(Path tiny, Path manifest, String jar) throws IOException {
+        require(JARS.contains(jar), "not a v3 core Jar: " + jar);
         var tree = new MemoryMappingTree();
         MappingReader.read(tiny, tree);
         require("obf".equals(tree.getSrcNamespace()) && List.of("intermediary").equals(tree.getDstNamespaces()),
                 "unexpected Tiny namespaces");
         var byOwner = new LinkedHashMap<String, List<Write>>();
-        var keys = new HashSet<String>();
+        var changes = new LinkedHashMap<String, LiteralChange>();
         var sites = new HashSet<Site>();
         var keyPattern = Pattern.compile(Pattern.quote(jar) + "#[0-9]{6}");
         var mid = tree.getNamespaceId("intermediary");
@@ -79,7 +105,7 @@ public final class OrdinaryShadowMain {
         for (var row : Files.readAllLines(manifest, StandardCharsets.UTF_8)) {
             ++lineNumber;
             var col = row.split("\t", -1);
-            require(col.length == 7 && keyPattern.matcher(col[0]).matches() && keys.add(col[0]),
+            require(col.length == 7 && keyPattern.matcher(col[0]).matches() && !changes.containsKey(col[0]),
                     "invalid or duplicate key on manifest line " + lineNumber);
             var owners = tree.getClasses().stream().filter(c -> col[1].equals(c.getName(mid))).toList();
             require(owners.size() == 1, "missing or ambiguous intermediary owner: " + col[0]);
@@ -95,10 +121,11 @@ public final class OrdinaryShadowMain {
             var expected = decode(col[5]);
             var translated = decode(col[6]);
             require(!expected.isEmpty() && !expected.equals(translated), "empty source or no-op: " + col[0]);
+            changes.put(col[0], new LiteralChange(expected, translated));
             byOwner.computeIfAbsent(site.owner() + ".class", key -> new ArrayList<>())
                     .add(new Write(col[0], site, expected, translated));
         }
-        return byOwner;
+        return new WritePlan(jar, byOwner, changes);
     }
 
     private static String decode(String value) throws IOException {

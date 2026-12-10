@@ -31,8 +31,9 @@ public final class Rc9BuildMain {
         require(!Files.exists(output, LinkOption.NOFOLLOW_LINKS), "output already exists: " + output);
         var apiWrites = requiredFile(writes.resolve(API_JAR + ".writes.tsv"));
         var obfWrites = requiredFile(writes.resolve(OBF_JAR + ".writes.tsv"));
-        requiredFile(apiTiny);
-        requiredFile(obfTiny);
+        var apiPlan = OrdinaryShadowMain.readManifest(requiredFile(apiTiny), apiWrites, API_JAR);
+        var obfPlan = OrdinaryShadowMain.readManifest(requiredFile(obfTiny), obfWrites, OBF_JAR);
+        Rc9WriteDependencies.validate(apiPlan, obfPlan);
 
         try (var stage = new Stage(Files.createTempDirectory(parent, "rc9-v3-"))) {
             var structured = stage.root.resolve("structured");
@@ -41,8 +42,8 @@ public final class Rc9BuildMain {
             DisplayShadowMain.main(new String[] {stock.toString(), structured.toString(), apiTiny.toString(),
                     obfTiny.toString(), patched.toString(), "--before-ordinary"});
             var release = Files.createDirectory(stage.root.resolve("release"));
-            int api = OrdinaryShadowMain.run(patched.resolve(API_JAR), apiTiny, apiWrites, release.resolve(API_JAR));
-            int obf = OrdinaryShadowMain.run(patched.resolve(OBF_JAR), obfTiny, obfWrites, release.resolve(OBF_JAR));
+            int api = OrdinaryShadowMain.apply(patched.resolve(API_JAR), apiPlan, release.resolve(API_JAR));
+            int obf = OrdinaryShadowMain.apply(patched.resolve(OBF_JAR), obfPlan, release.resolve(OBF_JAR));
             for (var jar : List.of(COMMON_OBF_JAR, SOUND_OBF_JAR)) Files.copy(structured.resolve(jar), release.resolve(jar));
             Files.copy(structured.resolve("patches.tsv"), release.resolve("structure-patches.tsv"));
             Files.copy(patched.resolve("ordinary-site-delta.tsv"), release.resolve("ordinary-site-delta.tsv"));
