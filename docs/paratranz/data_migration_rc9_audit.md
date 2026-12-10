@@ -9,12 +9,12 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,071 | CSV 3,298、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,089 | 5,101 条选项、2,861 条正文、127 条脚本的显示参数 |
-| 规则同源候选待核对 | 4,164 | 其中 3,048 条正文关联待核实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,163 | 5,101 条选项、2,935 条正文、127 条脚本的显示参数 |
+| 规则同源候选待核对 | 4,090 | 其中 2,974 条正文关联待核实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 501 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 3 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值 |
 | 非规则待核对 | 19 | 已记录调用语义、目标字段或旧内容未找到的具体证据，不计作退役 |
-| **合计** | **17,847** | **13,160 处已试写，3 处已核销，4,684 处待核对** |
+| **合计** | **17,847** | **13,234 处已试写，3 处已核销，4,610 处待核对** |
 
 ## 非规则文件隔离重建
 
@@ -127,6 +127,18 @@ RC9 原版按 18 个规则 ID 白名单放行正文：10 条固定货物或星�
 
 RC9 随附 JRE 使用完整 6,546 条原版规则桶，分别在原版、v13、v14 重放 84 组正常场景及 3 组分流压力场景。对照覆盖受伤分流、同分双赢家、贷款 `CallEvent` 在选项条件前求值、无 `$option` 的 `GAFCSiyavongStonewall1*` 抢占，以及 `$entity.option` 作用域反例。选项 ID、赢家和事件轨迹不变；待集中游玩验收逮捕对话。
 
+### 势力关系正文
+
+[74 条白名单](../../para_tranz/temporary_scripts/rule_relationship_body_rc9.tsv)覆盖情报界面的八个势力。原版 `SelectedFactionInfo` 以该势力内存触发 `FireBest RelationshipLevelDesc`，命中规则先显示主段落，再以字面量 `FireAll RelLevelMoreDescription` 追加说明。合并前核对完整的 94 条主规则、16 条无脚本和选项的追加规则，以及唯一的 Kanta 拦截规则。该界面的 `FireAll` 在 `local` 写入目标触发器，Kanta 的首条件只接受 `PopulateOptions`，因此不会触发其脚本。这里不放宽其他 `FireAll` 路径。
+
+只移植 RC8 和 RC9 同原文的正文，条件、脚本、选项、变量及字段换行不变。两条原文变化的辛达强权正文和 9 条 RC9 新增的 Achilles 正文不纳入本批。以含状态选项的 13,160 条完整合并层试写，仅变更 74 个 `text` 字段；其余 CSV 字节及其他覆盖文件不变，合并台账为 13,234 条。采用原版命令静态核对与完整 CSV 差分，未新增运行时探针。
+
+从仓库根目录运行，`$MergedDataLayer` 指向包含 `overlay/` 与 `verified-mapped.json` 的 13,160 条合并层，`$RelationshipOut` 为尚不存在的 TEMP 目录。输出为完整合并层，另含本批增量 `result.json` 和字段字面量差分 `changes.json`：
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_relationship_body_batch --baseline $MergedDataLayer --stock "$Core/data/campaign/rules.csv" --output $RelationshipOut
+```
+
 ### 正文变化后的中性、剧情与状态选项
 
 119 条候选的触发、条件、脚本和英文选项结构在两版保持一致，仅正文改动。首批按 [63 条白名单](../../para_tranz/temporary_scripts/rule_options_first_batch_rc9.tsv)试写 55 条继续、7 条离开、1 条切断通讯；逐行核对 10,627 条规则，只改批准的 `options` 字段，保留动作 ID、顺序和 14 条另有旧译的脚本。两个基底生成的规则文件逐字节相同，对产物复跑时写入 0 条。再按 [31 条剧情白名单](../../para_tranz/temporary_scripts/rule_options_context31_rc9.tsv)写入 54 个标签（51 个动作 ID）。逐项核对两版接收规则和新版上下文，保持深渊学院三路回答、见过与未见 Caspian 的分流，以及选项原有括注和行尾空白。用实际 RC9 CSV 读取和 `OptionAdder` 核对全部 54 个 ID、顺序及接收标签；整张 CSV 只变 31 个批准字段，复跑时写入 0 条。另有 [7 条状态选项](../../para_tranz/temporary_scripts/rule_options_state_rc9.tsv)已核对打捞、跳跃准备、星门部署确认、礼貌断联和辛达巡逻。回放前检查 RC9 与合并基底的入口、关键条件与脚本、后继动作及优先级；随附 JRE 的 `OptionAdder` 对照通过 17 个实际标签，未执行任务或消耗。`BFFIapRaidOutro7` 的后继嫌疑变化，以及 `ZGRpreFirstVisitGreeting` 的邀约标记变化暂挂，12 条交易选项仍待核对。`sdtuUmbraTrickVIPending1`、`gaATGcontactYaribay1`、`ZGRpostGADHOconfrontStart` 和 `sdtuPatrolAgainDidWarrantOpen` 暂挂，分别涉及答复语义、外交凭证归属、发现行为归属和转敌对时序。
@@ -155,7 +167,7 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.migrate_nonrule_display original localization <RC9原版目录> <非规则 v6 批次目录> <非规则补充输出目录> --compile
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.migrate_data_batch --rules original localization <RC9原版目录> <台账目录>/data-audit.json <规则输出目录>
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_tooltip_batch original localization <RC9原版目录> <7,923 条 v14 规则输出目录> <临时提示批次目录>
-uv run --project para_tranz --locked python -X utf8 -m unittest para_tranz.temporary_scripts.test_migrate_data_batch para_tranz.temporary_scripts.test_migrate_nonrule_display para_tranz.temporary_scripts.test_rule_tooltip_batch
+uv run --project para_tranz --locked python -X utf8 -m unittest para_tranz.temporary_scripts.test_migrate_data_batch para_tranz.temporary_scripts.test_migrate_nonrule_display para_tranz.temporary_scripts.test_rule_tooltip_batch para_tranz.temporary_scripts.test_rule_relationship_body_batch
 ```
 
 规则批次另输出 `add-text-small.tsv`、`text-alternatives.tsv`、`begin-conversation.txt` 和 `person-token-case.tsv`。在合格的 RC9 原版上还输出 `fire-all-routes.json`。若保留上批 7,873 条规则的输出目录，在 `--rules` 后加 `--fire-all-baseline <上批规则输出目录>`；写出前要求台账及规则 CSV 仅变化上述 18 条正文。交易批次改用 `--rules --cargo-baseline <7,891 条 v12 规则输出目录>`，另输出 `cargo-bodies.tsv` 供交易回归。逮捕对话批次用 `--rules --bornanew-baseline <7,909 条 v13 规则输出目录>`，另输出 `bornanew-bodies.json`。将下列 `$Core`、`$RulesOut` 设为 RC9 原版 `starsector-core` 与规则批次输出的绝对路径，用该版随附 JRE 运行命令级回归：

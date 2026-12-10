@@ -9,6 +9,7 @@ from collections import Counter
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from typing import Literal
 
 from para_tranz.temporary_scripts.migrate_data_batch import (
     NEWLINE,
@@ -97,12 +98,12 @@ def read_manifest(path: Path = MANIFEST) -> list[Approval]:
     return approvals
 
 
-def option_csv_token(token: str, current: str, translation: str) -> str:
+def rule_csv_token(token: str, current: str, translation: str) -> str:
     # rule_rows normalizes CRLF; csv_sites retains each physical separator.
     separators = NEWLINE.findall(current)
     lines = translation.split('\n')
     if len(lines) != len(separators) + 1:
-        raise ReviewRequired('写入将改变选项单元格的实际行数')
+        raise ReviewRequired('写入将改变规则单元格的实际行数')
     value = lines[0] + ''.join(
         ending + line for ending, line in zip(separators, lines[1:], strict=True)
     )
@@ -112,27 +113,37 @@ def option_csv_token(token: str, current: str, translation: str) -> str:
 
 
 def apply_batch(
-    baseline: str, stock: str, approvals: list[Approval]
+    baseline: str,
+    stock: str,
+    approvals: list[Approval],
+    *,
+    column: Literal['options', 'text'] = 'options',
 ) -> tuple[str, list[Change], list[str]]:
     base_rows, stock_rows = rule_rows(baseline), rule_rows(stock)
-    base_sites = csv_sites(baseline, RULES, OPTION_MAP)
+    item = (
+        OPTION_MAP if column == 'options' else CsvMapItem('csv', RULES, 'id', [column])
+    )
+    field = '选项' if column == 'options' else '正文'
+    base_sites = csv_sites(baseline, RULES, item)
     edits = []
     changes = []
     already_applied = []
     changed_values = {}
     for approval in approvals:
         key, rid = approval.key, approval.rule_id
+        if key != f'rules.csv#{rid}${column}':
+            raise ReviewRequired(f'{key}：不是指定规则的 ${column} 字段')
         base = base_rows.get(rid)
         original = stock_rows.get(rid)
         site = base_sites.get(key)
         if base is None or original is None or site is None:
-            raise ReviewRequired(f'{key}：指定基底或 RC9 原版缺少选项')
-        if original['options'] != approval.source:
-            raise ReviewRequired(f'{key}：RC9 原版选项与批准原文不符')
+            raise ReviewRequired(f'{key}：指定基底或 RC9 原版缺少{field}')
+        if original[column] != approval.source:
+            raise ReviewRequired(f'{key}：RC9 原版{field}与批准原文不符')
         if any(base[f] != original[f] for f in ('trigger', 'conditions')):
             raise ReviewRequired(f'{key}：基底触发或条件与 RC9 原版不符')
         current = normalize(site.value)
-        if current != base['options']:
+        if current != base[column]:
             raise ReviewRequired(f'{key}：CSV 字段定位结果不一致')
         if current == approval.translation:
             already_applied.append(key)
@@ -140,7 +151,7 @@ def apply_batch(
         if current != approval.source:
             raise ReviewRequired(f'{key}：基底已有其他内容，拒绝覆盖')
         token = baseline[site.start : site.end]
-        value = option_csv_token(token, site.value, approval.translation)
+        value = rule_csv_token(token, site.value, approval.translation)
         edits.append((site, value))
         changes.append(Change(key, token, value))
         changed_values[rid] = approval.translation
@@ -151,11 +162,11 @@ def apply_batch(
         raise ReviewRequired('写入后规则 ID 或顺序发生变化')
     for rid, row in base_rows.items():
         expected = (
-            {**row, 'options': changed_values[rid]} if rid in changed_values else row
+            {**row, column: changed_values[rid]} if rid in changed_values else row
         )
         if patched_rows[rid] != expected:
-            raise ReviewRequired(f'{rid}：写入偏离批准的 $options 字段')
-    patched_sites = csv_sites(patched, RULES, OPTION_MAP)
+            raise ReviewRequired(f'{rid}：写入偏离批准的 ${column} 字段')
+    patched_sites = csv_sites(patched, RULES, item)
     reverse = [(patched_sites[entry.key], entry.before) for entry in changes]
     if splice(patched, reverse) != baseline:
         raise ReviewRequired('还原批准字段后，文件与基底不一致')
