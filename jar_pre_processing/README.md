@@ -125,6 +125,8 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_snapshot import $ObfManifest $ObfReviewed $ObfWrites --review-groups para_tranz/jar_v3/review_groups/starfarer_obf.jar.tsv
 ```
 
+自动存档标题 `starfarer_obf.jar#000897` 绑定专用 ASM 创建的独立显示槽，仍通过 v3 快照管理译文。普通写入不得绑定存档管理器的原 `Autosaving...` 控制串；没有批准译文时，新显示槽保留英文。
+
 变更专用补丁后，按 `ordinary-site-delta.tsv` 的同一指令节点和原文重绑；同时复跑两个稳定目录，不把旧序号沿用到新基底。 字面百分号表也须重新核实并更新，缺失或失配的落点不得继续沿用。
 
 ## RC9 v3 四 Jar 构建入口

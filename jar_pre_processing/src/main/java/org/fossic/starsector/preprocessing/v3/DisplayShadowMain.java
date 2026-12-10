@@ -59,6 +59,8 @@ public final class DisplayShadowMain {
         var personNone = obfMap.owner(PersonNoneDisplayPatch.OWNER);
         var crNoun = obfMap.owner(CombatReadinessNounDisplayPatch.OWNER);
         var shipDetail = obfMap.owner(ShipDetailStatDisplayPatch.OWNER);
+        var saveManager = obfMap.owner(AutosaveTitleDisplayPatch.MANAGER);
+        var saveWidget = obfMap.owner(AutosaveTitleDisplayPatch.WIDGET);
         var colony = obfMap.owner(ColonyWarningDisplayPatch.OWNER);
         var colonyTooltip = obfMap.owner(ColonyWarningDisplayPatch.TOOLTIP);
         var colonyLabel = obfMap.owner(ColonyWarningDisplayPatch.LABEL);
@@ -80,20 +82,24 @@ public final class DisplayShadowMain {
         SkillDisplayPatch.checkStoryConstant(read(input.resolve(API), SkillDisplayPatch.MISC + ".class"));
         var apiEdits = Map.of(api.entry(), bake(stock.resolve(API), input.resolve(API), api, sites,
                 beforeOrdinary ? SkillDisplayPatch::aptitudeBeforeOrdinary : SkillDisplayPatch::aptitude));
-        var obfEdits = Map.of(
-                skill.entry(), bake(stock.resolve(OBF), input.resolve(OBF), skill, sites, SkillDisplayPatch::panel),
-                picker.entry(), bake(stock.resolve(OBF), input.resolve(OBF), picker, sites, ModPickerDisplayPatch::apply),
-                adminCommodity.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminCommodity, sites, MarketAdminDisplayPatch::commodity),
-                adminMarket.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminMarket, sites, MarketAdminDisplayPatch::market),
-                codex.entry(), bake(stock.resolve(OBF), input.resolve(OBF), codex, sites, CodexTooltipDisplayPatch::apply),
-                planetTitle.entry(), bake(stock.resolve(OBF), input.resolve(OBF), planetTitle, sites, MarketPlanetTitleDisplayPatch::apply),
-                colony.entry(), bake(stock.resolve(OBF), input.resolve(OBF), colony, sites, ColonyWarningDisplayPatch::apply),
-                personNone.entry(), bake(stock.resolve(OBF), input.resolve(OBF), personNone, sites, PersonNoneDisplayPatch::apply),
-                crNoun.entry(), bake(stock.resolve(OBF), input.resolve(OBF), crNoun, sites, CombatReadinessNounDisplayPatch::apply),
-                shipDetail.entry(), bake(stock.resolve(OBF), input.resolve(OBF), shipDetail, sites, (map, before, after) -> {
+        var obfEdits = Map.ofEntries(
+                Map.entry(skill.entry(), bake(stock.resolve(OBF), input.resolve(OBF), skill, sites, SkillDisplayPatch::panel)),
+                Map.entry(picker.entry(), bake(stock.resolve(OBF), input.resolve(OBF), picker, sites, ModPickerDisplayPatch::apply)),
+                Map.entry(adminCommodity.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminCommodity, sites, MarketAdminDisplayPatch::commodity)),
+                Map.entry(adminMarket.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminMarket, sites, MarketAdminDisplayPatch::market)),
+                Map.entry(codex.entry(), bake(stock.resolve(OBF), input.resolve(OBF), codex, sites, CodexTooltipDisplayPatch::apply)),
+                Map.entry(planetTitle.entry(), bake(stock.resolve(OBF), input.resolve(OBF), planetTitle, sites, MarketPlanetTitleDisplayPatch::apply)),
+                Map.entry(colony.entry(), bake(stock.resolve(OBF), input.resolve(OBF), colony, sites, ColonyWarningDisplayPatch::apply)),
+                Map.entry(personNone.entry(), bake(stock.resolve(OBF), input.resolve(OBF), personNone, sites, PersonNoneDisplayPatch::apply)),
+                Map.entry(crNoun.entry(), bake(stock.resolve(OBF), input.resolve(OBF), crNoun, sites, CombatReadinessNounDisplayPatch::apply)),
+                Map.entry(shipDetail.entry(), bake(stock.resolve(OBF), input.resolve(OBF), shipDetail, sites, (map, before, after) -> {
                     ShipDetailStatDisplayPatch.apply(map, before, after);
                     ShipDetailPhaseDisplayPatch.apply(map, before, after);
-                }));
+                })),
+                Map.entry(saveManager.entry(), bake(stock.resolve(OBF), input.resolve(OBF), saveManager, sites,
+                        AutosaveTitleDisplayPatch::manager)),
+                Map.entry(saveWidget.entry(), bake(stock.resolve(OBF), input.resolve(OBF), saveWidget, sites,
+                        AutosaveTitleDisplayPatch::widget)));
         var stage = Files.createTempDirectory(parent, "display-");
         try {
             rewrite(input.resolve(API), stage.resolve(API), apiEdits);
@@ -110,7 +116,8 @@ public final class DisplayShadowMain {
         }
         System.out.println("Display ASM verified: " + api.entry() + ", " + skill.entry() + ", " + picker.entry()
                 + ", " + adminCommodity.entry() + ", " + adminMarket.entry() + ", " + codex.entry() + ", " + planetTitle.entry()
-                + ", " + colony.entry() + ", " + personNone.entry() + ", " + crNoun.entry() + ", " + shipDetail.entry());
+                + ", " + colony.entry() + ", " + personNone.entry() + ", " + crNoun.entry() + ", " + shipDetail.entry()
+                + ", " + saveManager.entry() + ", " + saveWidget.entry());
     }
 
     @FunctionalInterface
