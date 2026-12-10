@@ -9,11 +9,11 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,277 | 5,132 条选项、3,018 条正文、127 条脚本的显示参数 |
-| 规则同源候选待核对 | 3,976 | 其中 2,891 条正文关联待核实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,289 | 5,144 条选项、3,018 条正文、127 条脚本的显示参数 |
+| 规则同源候选待核对 | 3,964 | 其中 2,891 条正文关联待核实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 501 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,365 处已试写，5 处已核销，4,477 处待核对** |
+| **合计** | **17,847** | **13,377 处已试写，5 处已核销，4,465 处待核对** |
 
 ## 非规则文件隔离重建
 
@@ -175,6 +175,16 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_firebest50 --baseline $SameSourceOut --stock "$Core/data/campaign/rules.csv" --output $FireBestOut
+```
+
+### 退出通讯与单步对话选项
+
+[12 个选项字段](../../para_tranz/temporary_scripts/rule_options_exit_dialogue_rc9.tsv)含 13 个显示标签。守卫保留原选项 ID、顺序、`$playerName`、引号、优先级及[接收规则](../../para_tranz/temporary_scripts/rule_options_exit_dialogue_rc9.json)。区分普通通讯退出、联络人的二次派发、酒吧「继续」与后继「离开」、以及学院的双选项。Tartessus 线索的接受／拒绝仍保留原文，待复制存档核对。
+
+在 RC9 原版、13,365 条基线及 13,377 条合并层上，用随附 JRE 的原版规则解析器回读 13 个标签，并在完整选项桶匹配 11 个后继（含有／无联络人任务中心）；未执行后继脚本，也未做实机游玩。674 个覆盖文件仅 `rules.csv` 改动，只变化这 12 个 `options` 字段，重放不重复写入。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_exit_dialogue --baseline $FireBestOut --stock "$Core/data/campaign/rules.csv" --output $ExitDialogueOut
 ```
 
 ### 势力关系正文
