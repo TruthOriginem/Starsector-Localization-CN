@@ -9,11 +9,11 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,312 | 5,144 条选项、3,041 条正文、127 条脚本的显示参数 |
-| 规则同源候选待核对 | 3,941 | 其中 2,868 条正文关联待核实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,321 | 5,144 条选项、3,050 条正文、127 条脚本的显示参数 |
+| 规则同源候选待核对 | 3,932 | 其中 2,859 条正文关联待核实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 501 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,400 处已试写，5 处已核销，4,442 处待核对** |
+| **合计** | **17,847** | **13,409 处已试写，5 处已核销，4,433 处待核对** |
 
 ## 非规则文件隔离重建
 
@@ -195,6 +195,14 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_firebest_shared23 --baseline $ExitDialogueOut --stock "$Core/data/campaign/rules.csv" --output $SharedBodyOut
+```
+
+### 多级转接的规则正文
+
+[9 个同源正文](../../para_tranz/temporary_scripts/rule_body_firebest_chain_rc9.tsv)覆盖 Usulmus 安保简报、Virens 谈及 Sedge、Neriene 对话和卢德祭司回应。按[固定路由](../../para_tranz/temporary_scripts/rule_body_firebest_chain_routes_rc9.json)核对 7 个入口组及完整后继，保留 11 个已迁后继正文、选项及卢德态度后置变化。对原版、上批及本批分别用真实 RC9 规则匹配器对照 86 对输入，包括全部目标分支、外层与嵌套拦截，均通过；尚未实机游玩。完整 674 文件层只改 `rules.csv` 的 9 个 `text` 字段，可逐字段逆转。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_firebest_chain_rc9 --baseline $SharedBodyOut --stock "$Core/data/campaign/rules.csv" --output $ChainBodyOut
 ```
 
 ### 势力关系正文
