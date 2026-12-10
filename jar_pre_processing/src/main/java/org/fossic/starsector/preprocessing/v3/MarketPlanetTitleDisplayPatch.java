@@ -47,7 +47,7 @@ final class MarketPlanetTitleDisplayPatch {
     private static final String GET_SPEC = "()L" + SPEC + ";";
     private static final String GET_PRIMARY = "()L" + ENTITY + ";";
     private static final String VALUE_OF = "(Ljava/lang/Object;)" + STR;
-    private static final String HELPER_DESC = "(L" + SPEC + ";" + STR + ")" + STR;
+    static final String HELPER_DESC = "(L" + SPEC + ";" + STR + ")" + STR;
 
     private enum Kind { PLANET, GIANT, STAR }
     private record Names(Kind kind, String name, String... ids) {}
@@ -294,10 +294,15 @@ final class MarketPlanetTitleDisplayPatch {
     }
 
     private static MethodNode makeHelper(String owner) {
+        return makeHelper(owner, HELPER, false);
+    }
+
+    // Used by planet intel, where only the surviving stock " World" fragment may change.
+    static MethodNode makeHelper(String owner, String helper, boolean worldOnly) {
         // Compute frames for the generated helper in isolation, never for the game's method/class.
         var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
         writer.visit(V17, ACC_SUPER, owner, null, "java/lang/Object", null);
-        var m = writer.visitMethod(ACC_PRIVATE | ACC_STATIC | ACC_SYNTHETIC, HELPER, HELPER_DESC, null, null);
+        var m = writer.visitMethod(ACC_PRIVATE | ACC_STATIC | ACC_SYNTHETIC, helper, HELPER_DESC, null, null);
         var fallback = new Label();
         m.visitCode();
         specGetter(m, "getPlanetType", GET_STRING);
@@ -319,6 +324,14 @@ final class MarketPlanetTitleDisplayPatch {
             m.visitVarInsn(ALOAD, 3);
             equals(m);
             m.visitJumpInsn(IFEQ, fallback);
+            if (worldOnly) {
+                m.visitVarInsn(ALOAD, 3);
+                m.visitLdcInsn(" World");
+                m.visitMethodInsn(INVOKEVIRTUAL, STRING, "concat", "(" + STR + ")" + STR, false);
+                m.visitVarInsn(ALOAD, 1);
+                equals(m);
+                m.visitJumpInsn(IFEQ, fallback);
+            }
             specGetter(m, "isStar", "()Z");
             m.visitJumpInsn(names.kind() == Kind.STAR ? IFEQ : IFNE, fallback);
             specGetter(m, "isGasGiant", "()Z");

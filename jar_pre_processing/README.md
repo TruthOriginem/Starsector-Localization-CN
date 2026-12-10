@@ -177,7 +177,7 @@ $arguments = '"{0}" "{1}" "{2}" "{3}" "{4}"' -f $StockCore, $OrdinaryOverlay, $A
 .\mvnw.cmd compile exec:java '-Dexec.mainClass=org.fossic.starsector.preprocessing.v3.DisplayShadowMain' "-Dexec.args=$arguments"
 ```
 
-此步骤用 Tiny 定位技能面板、技能树、船体插件选择器、两个管理员提示、Codex 快捷键、市场行星标题、殖民警告、人物缺省字段、战备词根、舰船详情及联队技术数据卡，再核对原版方法结构、输入字面量及显示用途。
+此步骤用 Tiny 定位技能面板、技能树、船体插件选择器、两个管理员提示、Codex 快捷键、市场与情报行星标题、殖民警告、人物缺省字段、战备词根、舰船详情及联队技术数据卡，再核对原版方法结构、输入字面量及显示用途。
 普通输入须排除下列加载点：
 
 - `starfarer.api.jar#004976`：原版 `Target: ` 仍供情报名称和排序；仅在原版悬赏地图的标签使用中文。补丁在混淆 Jar 额外生成一个本次调用的内部载体类，原 Set 进入标记后原样取回。

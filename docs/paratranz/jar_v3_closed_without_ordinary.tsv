@@ -146,6 +146,7 @@ starfarer_obf.jar#001228	overwritten_or_unused	市场页构造后续不读取该
 starfarer_obf.jar#001229	overwritten_or_unused	市场页构造后续不读取该地点局部变量。
 starfarer_obf.jar#001230	overwritten_or_unused	市场页构造后续不读取该地点局部变量。
 starfarer_obf.jar#001266	overwritten_or_unused	getSpec().getName().toLowerCase()+suffix → ASTORE 10 @158；后续第二次无条件 ASTORE 10 @186，区间无读/跳入/异常处理入口。
+starfarer_obf.jar#001267	asm	局部显示：保留原版后缀与 giant/isStar 分支；仅在存活的 World 路径投影已核准的简中类型，气态／冰态巨行星及恒星不重复加后缀，未知或第三方类型保持原版回退。
 starfarer_obf.jar#001268	internal_control	类型名 lower-case 后 endsWith("giant")，决定是否在气态巨行星后附加 World；替换会改变进入 @215 的条件。
 starfarer_obf.jar#001461	asm	Codex 单／双键提示由专用 ASM 在显示边界处理。
 starfarer_obf.jar#001462	asm	Codex 单／双键提示由专用 ASM 在显示边界处理。

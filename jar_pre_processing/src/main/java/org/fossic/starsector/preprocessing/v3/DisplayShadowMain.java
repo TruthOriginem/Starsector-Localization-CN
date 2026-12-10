@@ -84,6 +84,7 @@ public final class DisplayShadowMain {
                 parse(new ClassReader(read(stockObf, hullmodReceiver))),
                 parse(new ClassReader(read(inputObf, hullmodReceiver))));
         var planetTitle = obfMap.owner(MarketPlanetTitleDisplayPatch.OWNER);
+        var planetIntel = obfMap.owner(PlanetIntelTitleDisplayPatch.OWNER);
         var codexProducer = obfMap.owner(CodexTooltipDisplayPatch.PRODUCER_OWNER);
         var personNone = obfMap.owner(PersonNoneDisplayPatch.OWNER);
         var crNoun = obfMap.owner(CombatReadinessNounDisplayPatch.OWNER);
@@ -157,6 +158,7 @@ public final class DisplayShadowMain {
                 Map.entry(adminMarket.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminMarket, sites, MarketAdminDisplayPatch::market)),
                 Map.entry(codex.entry(), bake(stock.resolve(OBF), input.resolve(OBF), codex, sites, CodexTooltipDisplayPatch::apply)),
                 Map.entry(planetTitle.entry(), bake(stock.resolve(OBF), input.resolve(OBF), planetTitle, sites, MarketPlanetTitleDisplayPatch::apply)),
+                Map.entry(planetIntel.entry(), bake(stock.resolve(OBF), input.resolve(OBF), planetIntel, sites, PlanetIntelTitleDisplayPatch::apply)),
                 Map.entry(colony.entry(), bake(stock.resolve(OBF), input.resolve(OBF), colony, sites, ColonyWarningDisplayPatch::apply)),
                 Map.entry(personNone.entry(), bake(stock.resolve(OBF), input.resolve(OBF), personNone, sites, PersonNoneDisplayPatch::apply)),
                 Map.entry(crNoun.entry(), bake(stock.resolve(OBF), input.resolve(OBF), crNoun, sites, CombatReadinessNounDisplayPatch::apply)),
