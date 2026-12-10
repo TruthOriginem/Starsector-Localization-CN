@@ -19,6 +19,9 @@ from para_tranz.temporary_scripts.migrate_nonrule_followup import (
     read_followup,
     require,
 )
+from para_tranz.temporary_scripts.rule_body_arroyo_zgr_rc9 import (
+    RELOCATED as ARROYO_ZGR_BODIES,
+)
 from para_tranz.temporary_scripts.rule_body_kanta_audience_rc9 import (
     RELOCATED as KANTA_BODIES,
 )
@@ -69,6 +72,10 @@ RELOCATED = {
     **{
         rule_key(old, 'text'): (rule_key(new, 'text'),)
         for old, (new, _) in KANTA_BODIES.items()
+    },
+    **{
+        rule_key(old, 'text'): tuple(rule_key(new, 'text') for new in targets)
+        for old, targets in ARROYO_ZGR_BODIES.items()
     },
 }
 

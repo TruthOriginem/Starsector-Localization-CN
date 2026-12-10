@@ -3,6 +3,7 @@
 import unittest
 
 from para_tranz.temporary_scripts.audit_rc9_data_dispositions import (
+    RELOCATED,
     Closure,
     Resolution,
     reconcile,
@@ -63,6 +64,19 @@ class DispositionTest(unittest.TestCase):
             reconcile(self.inventory, receipts | {OLD}, split, self.closures)
         with self.assertRaisesRegex(ValueError, '撞到另一旧键'):
             reconcile(self.inventory, receipts, {OLD: (NEW, NEW)}, self.closures)
+
+    def test_approved_arroyo_split_and_zgr_relocation_in_canonical_ledger(self) -> None:
+        self.assertEqual(
+            RELOCATED[rule_key('ArroyoAskAboutZGR4', 'text')],
+            (
+                rule_key('ArroyoAskAboutZGR4found', 'text'),
+                rule_key('ArroyoAskAboutZGR4noOMKI', 'text'),
+            ),
+        )
+        self.assertEqual(
+            RELOCATED[rule_key('ZGRstartPitch10z', 'text')],
+            (rule_key('ZGRstartPitch10mercs', 'text'),),
+        )
 
     def test_due_relocation_is_pending_without_new_receipt(self) -> None:
         reconciled = reconcile(
