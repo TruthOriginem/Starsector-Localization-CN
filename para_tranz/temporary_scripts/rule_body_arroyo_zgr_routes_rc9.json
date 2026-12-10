@@ -1,0 +1,669 @@
+{
+  "buckets": {
+    "ArroyoAskAboutZGR1opts": [
+      "ArroyoAskAboutZGRoptE",
+      "ArroyoAskAboutZGRoptB",
+      "ArroyoAskAboutZGRoptA",
+      "ArroyoAskAboutZGRoptC",
+      "ArroyoAskAboutZGRoptD"
+    ],
+    "ArroyoAskAboutZGR2opts": [
+      "ArroyoAskAboutZGR2optC",
+      "ArroyoAskAboutZGR2optA",
+      "ArroyoAskAboutZGR2optD",
+      "ArroyoAskAboutZGR2optB"
+    ],
+    "ZGRstartPitch8opts": [
+      "ZGRstartPitch8OMKIknow",
+      "ZGRstartPitch8elek",
+      "ZGRstartPitch8OMKIbuy",
+      "ZGRstartPitch8respA",
+      "ZGRstartPitch8respB",
+      "ZGRstartPitch8respC",
+      "ZGRstartPitch8respD",
+      "ZGRstartPitch8respE",
+      "ZGRstartPitch8respF"
+    ],
+    "FireAllIntercept": [
+      "gaATGkantasDenHostileOverride1"
+    ]
+  },
+  "gates": {
+    "arroyo_askAboutZGR": [
+      "RayanArroyoAskAboutZGR1"
+    ],
+    "arroyo_askAboutZGR2": [
+      "ArroyoAskAboutZGR2"
+    ],
+    "arroyo_askAboutZGR3a": [
+      "ArroyoAskAboutZGR3a"
+    ],
+    "arroyo_askAboutZGR3b": [
+      "ArroyoAskAboutZGR3b"
+    ],
+    "arroyo_askAboutZGR3c": [
+      "ArroyoAskAboutZGR3c"
+    ],
+    "arroyo_askAboutZGR3d": [
+      "ArroyoAskAboutZGR3d"
+    ],
+    "arroyo_askAboutZGR4": [
+      "ArroyoAskAboutZGR4found",
+      "ArroyoAskAboutZGR4noOMKI",
+      "ArroyoAskAboutZGR4b"
+    ],
+    "arroyo_askAboutZGRoptAresp": [
+      "ArroyoAskAboutZGRoptAresp",
+      "ArroyoAskAboutZGRoptArespB"
+    ],
+    "arroyo_askAboutZGRoptEresp": [
+      "ArroyoAskAboutZGRoptEresp"
+    ],
+    "zgr_makePitch10": [
+      "ZGRstartPitch10",
+      "ZGRstartPitch10another",
+      "ZGRstartPitch10mercsAnother",
+      "ZGRstartPitch10mercs"
+    ],
+    "zgr_makePitch7": [
+      "ZGRstartPitch7"
+    ],
+    "zgr_makePitch8": [
+      "ZGRstartPitch8"
+    ],
+    "zgr_makePitch9a": [
+      "ZGRstartPitch9a",
+      "ZGRstartPitch9aNoThreat"
+    ],
+    "zgr_makePitch9b": [
+      "ZGRstartPitch9b"
+    ]
+  },
+  "publishers": {
+    "arroyo_askAboutZGR2": [
+      "ArroyoAskAboutZGRoptEresp",
+      "ArroyoAskAboutZGRoptBresp",
+      "ArroyoAskAboutZGRoptDresp"
+    ],
+    "ArroyoAskAboutZGR2opts": [],
+    "arroyo_askAboutZGR3a": [
+      "ArroyoAskAboutZGR2optA"
+    ],
+    "zgr_makePitch8": [
+      "ZGRstartPitch7"
+    ],
+    "arroyo_askAboutZGR3d": [
+      "ArroyoAskAboutZGR2optD"
+    ],
+    "arroyo_askAboutZGR3b": [
+      "ArroyoAskAboutZGR2optB"
+    ],
+    "arroyo_askAboutZGR4": [
+      "ArroyoAskAboutZGR3a",
+      "ArroyoAskAboutZGR3b",
+      "ArroyoAskAboutZGR3c",
+      "ArroyoAskAboutZGR3d"
+    ],
+    "ArroyoAskAboutZGR1opts": [],
+    "zgr_makePitch9a": [
+      "ZGRstartPitch8respA"
+    ],
+    "arroyo_askAboutZGR3c": [
+      "ArroyoAskAboutZGR2optC"
+    ],
+    "zgr_makePitch7": [],
+    "arroyo_askAboutZGRoptAresp": [
+      "ArroyoAskAboutZGRoptA"
+    ],
+    "arroyo_askAboutZGRoptEresp": [
+      "ArroyoAskAboutZGRoptE"
+    ],
+    "ZGRstartPitch8opts": [],
+    "zgr_makePitch10": [],
+    "FireAllIntercept": [],
+    "zgr_makePitch9b": [
+      "ZGRstartPitch8respB"
+    ],
+    "arroyo_askAboutZGR": [
+      "RayanArroyoAskAboutZGRoptB",
+      "RayanArroyoAskAboutZGRopt"
+    ]
+  },
+  "scripts": {
+    "arroyo_askAboutZGR2": [
+      "ArroyoAskAboutZGRoptAresp",
+      "ArroyoAskAboutZGRoptArespB",
+      "ArroyoAskAboutZGRoptCresp"
+    ],
+    "ArroyoAskAboutZGR2opts": [
+      "ArroyoAskAboutZGR2"
+    ],
+    "arroyo_askAboutZGR3a": [],
+    "zgr_makePitch8": [],
+    "arroyo_askAboutZGR3d": [],
+    "arroyo_askAboutZGR3b": [],
+    "arroyo_askAboutZGR4": [],
+    "ArroyoAskAboutZGR1opts": [
+      "RayanArroyoAskAboutZGR1"
+    ],
+    "zgr_makePitch9a": [],
+    "arroyo_askAboutZGR3c": [],
+    "zgr_makePitch7": [
+      "ZGRstartPitch6a",
+      "ZGRstartPitch6b",
+      "ZGRstartPitch6c"
+    ],
+    "arroyo_askAboutZGRoptAresp": [],
+    "arroyo_askAboutZGRoptEresp": [],
+    "ZGRstartPitch8opts": [
+      "ZGRstartPitch4OMKI",
+      "ZGRstartPitch4OMKIelek",
+      "ZGRstartPitch8"
+    ],
+    "zgr_makePitch10": [
+      "ZGRstartPitch9a",
+      "ZGRstartPitch9aNoThreat",
+      "ZGRstartPitch9b"
+    ],
+    "FireAllIntercept": [],
+    "zgr_makePitch9b": [],
+    "arroyo_askAboutZGR": []
+  },
+  "controls": {
+    "ArroyoAskAboutZGR2": {
+      "id": "ArroyoAskAboutZGR2",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == arroyo_askAboutZGR2",
+      "script": "FireAll ArroyoAskAboutZGR2opts",
+      "text": "\"What she believes is that if she makes a show of how much she doesn't care about anything, anyone, it'll look like she's the most ruthless and focused executive in the Company. Just see how much she's willing to destroy to succeed! There must be something to it, right?\"\n\nHe sits back, fists clenched. \"It's a waste of capital! Human resources, too. Do you know how expensive it is to train good techs, competent management? Of course loyalty can be bought, but then her performance gets attached to the Company brand and makes buying it more expensive for the rest of us. So now I'm paying higher labor premiums? To boost HER career?\"",
+      "options": "",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGR2optA": {
+      "id": "ArroyoAskAboutZGR2optA",
+      "trigger": "ArroyoAskAboutZGR2opts",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "arroyo_askAboutZGR3a:\"I had no idea you were such a humanitarian.\"",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGR2optB": {
+      "id": "ArroyoAskAboutZGR2optB",
+      "trigger": "ArroyoAskAboutZGR2opts",
+      "conditions": "!$global.foundZGRabyssMercs",
+      "script": "",
+      "text": "",
+      "options": "arroyo_askAboutZGR3b:\"So her plan is to get me killed?\"",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGR2optC": {
+      "id": "ArroyoAskAboutZGR2optC",
+      "trigger": "ArroyoAskAboutZGR2opts",
+      "conditions": "$global.foundZGRabyssMercs\n!$player.metZGR\n$toldAboutMercs",
+      "script": "",
+      "text": "",
+      "options": "arroyo_askAboutZGR3c:\"So her plan was to get those mercs killed?\"",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGR2optD": {
+      "id": "ArroyoAskAboutZGR2optD",
+      "trigger": "ArroyoAskAboutZGR2opts",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "arroyo_askAboutZGR3d:\"Surely you can use this against her.\"",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGR3a": {
+      "id": "ArroyoAskAboutZGR3a",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == arroyo_askAboutZGR3a",
+      "script": "",
+      "text": "He gives you a look.\n\n\"Don't even start.\"",
+      "options": "arroyo_askAboutZGR4:Continue",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGR3b": {
+      "id": "ArroyoAskAboutZGR3b",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == arroyo_askAboutZGR3b",
+      "script": "",
+      "text": "\"Probably not.\" He gives you a look.\n\n\"But she'll use your death if she finds a way to make it useful. And she will.\"",
+      "options": "arroyo_askAboutZGR4:Continue",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGR3c": {
+      "id": "ArroyoAskAboutZGR3c",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == arroyo_askAboutZGR3c",
+      "script": "",
+      "text": "\"Probably not.\" He gives you a look.\n\n\"But she'll use their death if she finds a way to make it useful to her. And she will.\"",
+      "options": "arroyo_askAboutZGR4:Continue",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGR3d": {
+      "id": "ArroyoAskAboutZGR3d",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == arroyo_askAboutZGR3d",
+      "script": "",
+      "text": "He gives you a look.\n\n\"We'll see.\"",
+      "options": "arroyo_askAboutZGR4:Continue",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGR4b": {
+      "id": "ArroyoAskAboutZGR4b",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == arroyo_askAboutZGR4\n$global.foundZGRabyssMercs\n!$player.metZGR",
+      "script": "$player.askedArroyoAboutZGR = true",
+      "text": "\"My advice is don't get involved. And you're not going to listen, are you.\"\n\nHe looks away, thinking. His hands held together in front of his mouth, not quite the form of Luddic prayer.\n\n\"Seen a few fleet operators fall right off the map. She's looking for something. Big risk. I'd bet if I knew what it was I'd say it wasn't worth it.\"",
+      "options": "arroyo_askAboutZGR5c:\"I'm going to find out.\"\narroyo_askAboutZGR6c:\"I'll stay away.\" (lie)\narroyo_askAboutZGR6d:\"...Thanks for the warning.\"",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGR4found": {
+      "id": "ArroyoAskAboutZGR4found",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == arroyo_askAboutZGR4\n$global.foundOneslaught",
+      "script": "$player.askedArroyoAboutZGR = true",
+      "text": "\"My advice is, if you get involved? Watch your back. Mind yourself. Don't trust her.\"\n\nHe looks away, thinking. His hands held together in front of his mouth, not quite the form of Luddic prayer.\n\n\"Seen a few fleet operators fall right off the map. She's looking for something. Big risk. I'd bet if I knew what it was I'd say it wasn't worth it.\"",
+      "options": "arroyo_askAboutZGR5a:\"We'll just have to find out.\"\narroyo_askAboutZGR5b:\"Thank you for your warning.\"\narroyo_askAboutZGR5c:\"She wants me to find something called the 'Threat'.\"",
+      "notes": "\n"
+    },
+    "ArroyoAskAboutZGR4noOMKI": {
+      "id": "ArroyoAskAboutZGR4noOMKI",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == arroyo_askAboutZGR4\n$global.gaDHO_zgrHintedButDidNotNameThreat\n!$global.foundOneslaught",
+      "script": "$player.askedArroyoAboutZGR = true",
+      "text": "\"My advice is, if you get involved? Watch your back. Mind yourself. Don't trust her.\"\n\nHe looks away, thinking. His hands held together in front of his mouth, not quite the form of Luddic prayer.\n\n\"Seen a few fleet operators fall right off the map. She's looking for something. Big risk. I'd bet if I knew what it was I'd say it wasn't worth it.\"",
+      "options": "arroyo_askAboutZGR5a:\"We'll just have to find out.\"\narroyo_askAboutZGR5b:\"Thank you for your warning.\"\narroyo_askAboutZGR5c:\"She wants me to find something called the 'Threat'.\"",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGRoptA": {
+      "id": "ArroyoAskAboutZGRoptA",
+      "trigger": "ArroyoAskAboutZGR1opts",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "arroyo_askAboutZGRoptAresp:\"Not... exactly.\"",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGRoptAresp": {
+      "id": "ArroyoAskAboutZGRoptAresp",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == arroyo_askAboutZGRoptAresp",
+      "script": "$option = arroyo_askAboutZGR2 0\nFireBest DialogOptionSelected",
+      "text": "\"You did, didn't you.\" He glares. Then makes an exasperated sigh.",
+      "options": "",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGRoptArespB": {
+      "id": "ArroyoAskAboutZGRoptArespB",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == arroyo_askAboutZGRoptAresp\n$global.foundZGRabyssMercs\n!$player.metZGR",
+      "script": "$option = arroyo_askAboutZGR2 0\nFireBest DialogOptionSelected",
+      "text": "He glares at you for a moment. Then sighs, looking away.",
+      "options": "",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGRoptB": {
+      "id": "ArroyoAskAboutZGRoptB",
+      "trigger": "ArroyoAskAboutZGR1opts",
+      "conditions": "$global.ZGRcommentedOnArroyo",
+      "script": "",
+      "text": "",
+      "options": "arroyo_askAboutZGRoptBresp:\"She told me you didn't have the 'killer instinct for senior leadership'.\"",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGRoptBresp": {
+      "id": "ArroyoAskAboutZGRoptBresp",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == arroyo_askAboutZGRoptBresp",
+      "script": "",
+      "text": "\"She would,\" he says.\n\n\"What I know is that business is about people. Business is deals, and people make deals. I'm a people person. That's why I'm looking out for you, $playerFirstName. Remember that.\"\n\nThen makes an exasperated sigh.\n\n\"Now. Glamor-Rotanev,\" he frowns and puts his hands together.",
+      "options": "arroyo_askAboutZGR2:Continue",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGRoptC": {
+      "id": "ArroyoAskAboutZGRoptC",
+      "trigger": "ArroyoAskAboutZGR1opts",
+      "conditions": "$player.metZGR",
+      "script": "",
+      "text": "",
+      "options": "arroyo_askAboutZGRoptCresp:\"I, uh, couldn't say. I was interested in your impression of her.\"",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGRoptCresp": {
+      "id": "ArroyoAskAboutZGRoptCresp",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == arroyo_askAboutZGRoptCresp",
+      "script": "$option = arroyo_askAboutZGR2 0\nFireBest DialogOptionSelected",
+      "text": "He glares at you for a moment. Then sighs, exasperated.",
+      "options": "",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGRoptD": {
+      "id": "ArroyoAskAboutZGRoptD",
+      "trigger": "ArroyoAskAboutZGR1opts",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "arroyo_askAboutZGRoptDresp:\"You know what? Never mind.\"",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGRoptDresp": {
+      "id": "ArroyoAskAboutZGRoptDresp",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == arroyo_askAboutZGRoptDresp",
+      "script": "",
+      "text": "\"No, you can't just back out of this,\" he says with a glare. \"You need to know who you're dealing with.\"\n\nHe pauses for moment, considering you.\n\nThen sighs, exasperated.",
+      "options": "arroyo_askAboutZGR2:Continue",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGRoptE": {
+      "id": "ArroyoAskAboutZGRoptE",
+      "trigger": "ArroyoAskAboutZGR1opts",
+      "conditions": "$global.foundZGRabyssMercs",
+      "script": "",
+      "text": "",
+      "options": "arroyo_askAboutZGRoptEresp:\"I found a dead ship. Full of recordings of hatred for this Glamor-Rotanev.\"",
+      "notes": ""
+    },
+    "ArroyoAskAboutZGRoptEresp": {
+      "id": "ArroyoAskAboutZGRoptEresp",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == arroyo_askAboutZGRoptEresp",
+      "script": "$toldAboutMercs = true 0",
+      "text": "\"Of course!\" Arroyo says with a laugh. \"Oh, that's our Zunya alright.\"\n\nHe takes a deep breath and rubs his forehead, suddenly somber. \"Let me tell you about her.\"",
+      "options": "arroyo_askAboutZGR2:Continue",
+      "notes": ""
+    },
+    "GAFCSiyavongStonewall1": {
+      "id": "GAFCSiyavongStonewall1",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$siyavongStonewall",
+      "script": "unset $siyavongStonewall",
+      "text": "\"I'm afraid I don't know what you're talking about.\"\n\nSiyavong watches you with an impeccable simulation of polite, bureaucratic confusion.\n\n\"If you would like to report a crime in interfactional space, or a crime in the local polity involving non-citizens of this League member-state, I can forward you to the appropriate contact.\"\n\nNo matter what you try, he's stonewalling. And he's good at it.",
+      "options": "cutCommLinkNoText:Cut the comm link",
+      "notes": ""
+    },
+    "GAFCSiyavongStonewall1mem": {
+      "id": "GAFCSiyavongStonewall1mem",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$siyavongStonewall\n$player.isLeagueMember",
+      "script": "unset $siyavongStonewall",
+      "text": "\"$PlayerSirOrMadam, I have only the utmost respect for your office as executive leader of $player.theFactionName, a member polity of the Persean League in good standing. If you wish to officially coordinate on matters relating to intelligence concerning an individual of interest with the Persean League Fleet Intelligence Service, I must direct you toward the official channels.\"\n\nSiyavong's simulation of polite, bureaucratic non-helpfulness is immaculate. He's stonewalling.\n\nHe pauses for a significant moment, then adds \"It would be highly irregular if I were to discuss potentially classified matters outside of official channels.\"",
+      "options": "cutCommLinkNoText:Cut the comm link",
+      "notes": ""
+    },
+    "GS_ZGR_MERC_cont1Sel": {
+      "id": "GS_ZGR_MERC_cont1Sel",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == GS_ZGR_MERC_cont1",
+      "script": "$explored = true\nUniqueEncounter setInteractedWith $gsType\n$global.foundZGRabyssMercs = true",
+      "text": "As your salvors approach, some kind of proximity sensor is triggered - a faint comms transmission begins. The power system is clearly degraded and running down, causing the transmission to sputter and warble.\n\nIt's a repeating recording, not an active feed. Your comms officer does their best to clean it up, and forwards it to your command console.\n\nA face appears, presumably the unfortunate ship's captain, his expression twisted by an appalling mixture of privation and hatred.",
+      "options": "GS_ZGR_MERC_cont2:Continue",
+      "notes": ""
+    },
+    "RayanArroyoAskAboutZGR1": {
+      "id": "RayanArroyoAskAboutZGR1",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == arroyo_askAboutZGR",
+      "script": "$player.askedArroyoAboutZGR = true\nFireAll ArroyoAskAboutZGR1opts",
+      "text": "\"The Director of Special Acquisitions.\"\n\nHis eyes narrow.\n\n\"What'd you get into? You didn't agree to anything she offered, did you?\"",
+      "options": "",
+      "notes": ""
+    },
+    "RayanArroyoAskAboutZGRopt": {
+      "id": "RayanArroyoAskAboutZGRopt",
+      "trigger": "PopulateOptions",
+      "conditions": "$id == arroyo score:1000\n$player.metZGR\n!$player.askedArroyoAboutZGR",
+      "script": "",
+      "text": "",
+      "options": "arroyo_askAboutZGR:\"Have you had any dealing with Zunya Glamor-Rotanev?\"",
+      "notes": ""
+    },
+    "RayanArroyoAskAboutZGRoptB": {
+      "id": "RayanArroyoAskAboutZGRoptB",
+      "trigger": "PopulateOptions",
+      "conditions": "$id == arroyo score:1000\n$global.foundZGRabyssMercs\n!$player.metZGR\n!$player.askedArroyoAboutZGR",
+      "script": "",
+      "text": "",
+      "options": "arroyo_askAboutZGR:\"Have you had any dealing with Zunya Glamor-Rotanev?\"",
+      "notes": ""
+    },
+    "ZGRfirstVisitIntro6": {
+      "id": "ZGRfirstVisitIntro6",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == ZGR_firstVisitIntro6",
+      "script": "$player.metZGR = true\nBeginConversation glamor_rotanev\nPlayCustomMusic music_tritach_market_hostile",
+      "text": "\"Captain $playerName. I offer vast wealth in exchange for your unique facility in navigating exceptional scenarios.\"\n\nShe blinks once. Her gaze is fixed on you, but you can't help but feel it is slightly vague, apparently attentive but not present in spirit. The look of a cyber-aug.\n\nHer tech must be absolutely top-of-the-line, of course.",
+      "options": "ZGR_firstVisit7a:\"I'll hear you out. What's the proposal?\"\nZGR_firstVisit7b:\"What's the catch?\"\nZGR_firstVisit7c:\"Directly to business, huh? No small-talk?\"",
+      "notes": ""
+    },
+    "ZGRstartPitch10": {
+      "id": "ZGRstartPitch10",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == zgr_makePitch10",
+      "script": "",
+      "text": "\"I insist that you spare no expense in outfitting your expedition. Bring more fuel and supplies than you anticipate needing so that you don't embarrass yourself like the- well, never mind them. You're a winner, and we place our bets on winners.\"",
+      "options": "zgr_makePitch11:\"Like the who? Was there another expedition before me?\"",
+      "notes": ""
+    },
+    "ZGRstartPitch10another": {
+      "id": "ZGRstartPitch10another",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == zgr_makePitch10\n$global.foundOneslaught",
+      "script": "",
+      "text": "\"I insist that you spare no expense in outfitting another expedition. Bring more fuel and supplies than you anticipate needing so that you don't embarrass yourself like the- well, never mind them. You're a winner, and we place our bets on winners.\"",
+      "options": "zgr_makePitch11:\"Like the who? Was there another expedition before me?\"",
+      "notes": ""
+    },
+    "ZGRstartPitch10mercs": {
+      "id": "ZGRstartPitch10mercs",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == zgr_makePitch10\n$global.foundZGRabyssMercs",
+      "script": "",
+      "text": "\"I insist that you spare no expense in outfitting your expedition. Bring more fuel and supplies than you anticipate needing so that you don't embarrass yourself like the- well, never mind them. You're a winner, and we place our bets on winners.\"",
+      "options": "zgr_makePitch11:\"Like the who? Was there another expedition that succeeded before me?\"",
+      "notes": ""
+    },
+    "ZGRstartPitch10mercsAnother": {
+      "id": "ZGRstartPitch10mercsAnother",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == zgr_makePitch10\n$global.foundZGRabyssMercs\n$global.foundOneslaught",
+      "script": "",
+      "text": "\"I insist that you spare no expense in outfitting another expedition. Bring more fuel and supplies than you anticipate needing so that you don't embarrass yourself like the- well, never mind them. You're a winner, and we place our bets on winners.\"",
+      "options": "zgr_makePitch11:\"Like the who? Was there another expedition that succeeded before me?\"",
+      "notes": ""
+    },
+    "ZGRstartPitch4OMKI": {
+      "id": "ZGRstartPitch4OMKI",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == zgr_makePitch4\n$global.foundOneslaught score:2",
+      "script": "Highlight \"Threat\"\nSetTextHighlightColors bad\nFireAll ZGRstartPitch8opts",
+      "text": "\"You know the Perseus-Orion Abyss. You went there, and there you found the Onslaught Mk.I... and the 'Threat'.\"\n\nShe looks at you anew, more present somehow.\n\n\"I very much desire to have a look at the Mk.I.\"",
+      "options": "",
+      "notes": ""
+    },
+    "ZGRstartPitch4OMKIelek": {
+      "id": "ZGRstartPitch4OMKIelek",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == zgr_makePitch4\n$global.foundOneslaught score:2\n$global.gaDHO_missionCompleted",
+      "script": "Highlight \"Threat\"\nSetTextHighlightColors bad\nFireAll ZGRstartPitch8opts",
+      "text": "\"You know the Perseus-Orion Abyss. You know of the 'Threat'.\" She looks away. \"A typically non-descriptive name passed to us from some primitive government committee, I'm sure.\"\n\n\"You found Academician Cornelius Elek's enigma, the Onslaught Mk.I... among other things.\"\n\nShe looks at you anew, more present somehow.\n\n\"This is what I want.\"",
+      "options": "",
+      "notes": ""
+    },
+    "ZGRstartPitch6a": {
+      "id": "ZGRstartPitch6a",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == zgr_makePitch6a",
+      "script": "$option = zgr_makePitch7 0\nFireBest DialogOptionSelected",
+      "text": "\"Those old things?\" She gives her head an abbreviated shake. \n\n\"No, we have people for that. Although,\" she fixes you with a look, \"they've made quite a mess of it, haven't they? The wasted possibilities... but no, we're looking for something older... different.\"",
+      "options": "",
+      "notes": ""
+    },
+    "ZGRstartPitch6b": {
+      "id": "ZGRstartPitch6b",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == zgr_makePitch6b",
+      "script": "$option = zgr_makePitch7 0\nFireBest DialogOptionSelected",
+      "text": "\"No, nothing like that.\" She emits a joyless laugh, like a machine, then pauses suddenly.\n\n\"Although if you did happen to find alien technology... provide me with exclusive access and I would ensure you credits enough to purchase your own solar system. Or,\" she waves a hand in an unconscious arc, \"Build yourself a new one out of dross, if that's what you enjoy.\"",
+      "options": "",
+      "notes": ""
+    },
+    "ZGRstartPitch6c": {
+      "id": "ZGRstartPitch6c",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == zgr_makePitch6c",
+      "script": "$option = zgr_makePitch7 0\nFireBest DialogOptionSelected",
+      "text": "\"There's no need. Our strategic indicators forecast a reasonably likely chance of your survival if your outlook is unbiased by speculation, so take heart.\" She trails off.",
+      "options": "",
+      "notes": ""
+    },
+    "ZGRstartPitch7": {
+      "id": "ZGRstartPitch7",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == zgr_makePitch7",
+      "script": "$global.gaDHO_zgrHintedButDidNotNameThreat = true",
+      "text": "Sensing the insufficiency of her pep-talk, she begins anew: \"What it is, is old. Early Domain. Pre-Persean Frontier, but we have reason to believe some part of it is out... here. Whether it followed us or we followed it. Whatever it is, wherever there is.\"",
+      "options": "zgr_makePitch8:Continue",
+      "notes": ""
+    },
+    "ZGRstartPitch8": {
+      "id": "ZGRstartPitch8",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == zgr_makePitch8",
+      "script": "FireAll ZGRstartPitch8opts",
+      "text": "\"Not exactly,\" she says, self-satisfied. \"Something more valuable.\"",
+      "options": "",
+      "notes": ""
+    },
+    "ZGRstartPitch8OMKIbuy": {
+      "id": "ZGRstartPitch8OMKIbuy",
+      "trigger": "ZGRstartPitch8opts",
+      "conditions": "$global.foundOneslaught",
+      "script": "",
+      "text": "",
+      "options": "zgr_makePitch9OMKIbuy:\"...You want to buy the Onslaught Mk.I from me?\"",
+      "notes": ""
+    },
+    "ZGRstartPitch8OMKIknow": {
+      "id": "ZGRstartPitch8OMKIknow",
+      "trigger": "ZGRstartPitch8opts",
+      "conditions": "$global.foundOneslaught\n!$saidPitchKnow",
+      "script": "",
+      "text": "",
+      "options": "zgr_makePitch9know:\"You know a lot about what I've been doing.\"",
+      "notes": ""
+    },
+    "ZGRstartPitch8elek": {
+      "id": "ZGRstartPitch8elek",
+      "trigger": "ZGRstartPitch8opts",
+      "conditions": "$global.gaDHO_missionCompleted\n!$saidPitchElek",
+      "script": "",
+      "text": "",
+      "options": "zgr_makePitch9elek:\"You've been prompting Elek. How'd you know where to make him look?\"",
+      "notes": ""
+    },
+    "ZGRstartPitch8respA": {
+      "id": "ZGRstartPitch8respA",
+      "trigger": "ZGRstartPitch8opts",
+      "conditions": "!$player.encounteredWeird\n!$global.foundOneslaught",
+      "script": "",
+      "text": "",
+      "options": "zgr_makePitch9a:\"But what IS it?\"",
+      "notes": ""
+    },
+    "ZGRstartPitch8respB": {
+      "id": "ZGRstartPitch8respB",
+      "trigger": "ZGRstartPitch8opts",
+      "conditions": "!$player.encounteredWeird\n!$global.foundOneslaught",
+      "script": "",
+      "text": "",
+      "options": "zgr_makePitch9b:\"How will I know when I find it?\"",
+      "notes": ""
+    },
+    "ZGRstartPitch8respC": {
+      "id": "ZGRstartPitch8respC",
+      "trigger": "ZGRstartPitch8opts",
+      "conditions": "$player.encounteredThreat\n!$player.encounteredDweller\n!$global.foundOneslaught ",
+      "script": "",
+      "text": "",
+      "options": "zgr_makePitch9threat:\"I've seen them. Ancient, automated warfleets deep in the Abyss.\"",
+      "notes": ""
+    },
+    "ZGRstartPitch8respD": {
+      "id": "ZGRstartPitch8respD",
+      "trigger": "ZGRstartPitch8opts",
+      "conditions": "$player.encounteredDweller\n!$player.encounteredThreat\n!$global.foundOneslaught ",
+      "script": "",
+      "text": "",
+      "options": "zgr_makePitch9dweller:\"I've encountered... entities in the Abyss. Non-material, high energy. Hostile.\"",
+      "notes": ""
+    },
+    "ZGRstartPitch8respE": {
+      "id": "ZGRstartPitch8respE",
+      "trigger": "ZGRstartPitch8opts",
+      "conditions": "$player.encounteredDweller\n$player.encounteredThreat\n!$global.foundOneslaught ",
+      "script": "",
+      "text": "",
+      "options": "zgr_makePitch9both:\"I've seen ancient warfleets deep in the abyss. And... non-material hostile entities.\"",
+      "notes": ""
+    },
+    "ZGRstartPitch8respF": {
+      "id": "ZGRstartPitch8respF",
+      "trigger": "ZGRstartPitch8opts",
+      "conditions": "$player.encounteredWeird\n!$global.foundOneslaught",
+      "script": "",
+      "text": "",
+      "options": "zgr_makePitch9lie:\"I've never encountered such a thing.\" (lie)",
+      "notes": ""
+    },
+    "ZGRstartPitch9a": {
+      "id": "ZGRstartPitch9a",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == zgr_makePitch9a",
+      "script": "$option = zgr_makePitch10 0\nFireBest DialogOptionSelected",
+      "text": "\"A threat, presumably. The hostile connotation lives in the name.\" A quick, bloodless smile. \"You'll prepare yourself for anything, I'm sure.\"",
+      "options": "",
+      "notes": ""
+    },
+    "ZGRstartPitch9aNoThreat": {
+      "id": "ZGRstartPitch9aNoThreat",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == zgr_makePitch9a\n!$global.foundOneslaught",
+      "script": "$option = zgr_makePitch10 0\nFireBest DialogOptionSelected",
+      "text": "\"Something which threatened the Domain, presumably.\" A quick, bloodless smile. \"You'll prepare yourself for anything, I'm sure.\"",
+      "options": "",
+      "notes": ""
+    },
+    "ZGRstartPitch9b": {
+      "id": "ZGRstartPitch9b",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == zgr_makePitch9b",
+      "script": "$option = zgr_makePitch10 0\nFireBest DialogOptionSelected",
+      "text": "\"We assume it'll engage in some sort of hostile action against you or your $shipOrFleet,\" she says indifferently. \"Only this won't be pirate, Pather, or tariff patrol.\"\n\n\"Nor,\" she fixes you with a cool look, \"Some remnant AI warfleet. Those, those we know about.\"\n\n\"Disappointing conversationalists,\" she mutters. \"Superintelligence with no mind for business. Simply unbelievable...\"",
+      "options": "",
+      "notes": ""
+    },
+    "gaATGkantasDenHostileOverride1": {
+      "id": "gaATGkantasDenHostileOverride1",
+      "trigger": "FireAllIntercept",
+      "conditions": "$fireAllTrigger == PopulateOptions\n$menuState == main\n$market.id == kantas_den\nCall $global.gaATG_ref updateData\n$gaATG_stage == GO_TO_MAGEC_GATE score:1000",
+      "script": "ClearText\nAddText \"Your $shipOrFleet maintains its position near $entityName.\"\nAddText \"The armored asteroid-station bristles with weapons, targeting arrays active and hungry. Small warships flit about like hornets, and the comms channels are flooded with the screech of electronic warfare.\"\nAddText \"Doing any kind of business here will not be possible until things calm down.\"",
+      "text": "",
+      "options": "marketConsiderHostile:Consider your military options\ndefaultLeave:Leave",
+      "notes": "# post-raid, potentially."
+    },
+    "ttli_noRepaymentMessageMajor": {
+      "id": "ttli_noRepaymentMessageMajor",
+      "trigger": "DialogOptionSelected",
+      "conditions": "CallEvent $global.ttli_unpaidEventRef isMajorLoan\n$option == ttli_continue2",
+      "script": "CallEvent $global.ttli_unpaidEventRef noPaymentMessage\nAddText \"You recall the name immediately, as well as the ageless face of the Tri-Tachyon investor that appears on your screen. \\\"I'm disappointed\\\" is all $heOrShe says before the recording ends.\"",
+      "text": "",
+      "options": "0:ttli_continue3:Continue",
+      "notes": ""
+    }
+  }
+}
