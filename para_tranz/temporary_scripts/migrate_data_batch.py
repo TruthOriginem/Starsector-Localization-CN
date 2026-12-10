@@ -31,7 +31,10 @@ from para_tranz.temporary_scripts.design_type_aliases import (
 )
 from para_tranz.temporary_scripts.rule_data_guards import (
     BEGIN_CONVERSATION_LITERAL,
+    FIRE_ALL_BODY_ROUTES,
+    FIRE_ALL_INTERCEPT,
     RuleDispatchAudit,
+    fire_all_option_layout,
     guard_rule,
     repair_person_token_case,
     rule_rows,
@@ -459,6 +462,73 @@ def b64_tsv(parts: tuple[str, ...]) -> str:
     )
 
 
+def verify_fire_all_v11_delta(
+    baseline: Path, result: str, item: CsvMapItem, report: list[list[str]]
+) -> None:
+    """Pin the FireAll replay to the verified v11 rules batch and its 18 additions."""
+    prior = json.loads((baseline / 'result.json').read_text(encoding='utf-8'))
+    expected = {f'rules.csv#{ident}$text' for ident in FIRE_ALL_BODY_ROUTES}
+    changed = set()
+    if len(prior) != len(report) or len({row[2] for row in prior}) != len(prior):
+        raise ValueError('v11 台账行数或唯一键不符')
+    for old, new in zip(prior, report, strict=True):
+        if old[:3] != new[:3] or old[:2] != ['csv', RULES]:
+            raise ValueError('v11 台账条目或顺序不符')
+        if old != new:
+            if not (old[3].startswith('正文关联脚本') and new[3] == 'verified_write'):
+                raise ValueError(f'v11 台账状态不应变化：{old[2]}')
+            changed.add(old[2])
+    if changed != expected or sum(row[3] == 'verified_write' for row in prior) != 7873:
+        raise ValueError('相对 v11 应恰好写入 18 条指定的 FireAll 正文')
+    prior_csv = (
+        (baseline / 'overlay' / RULES)
+        .read_bytes()
+        .decode('utf-8', errors='surrogateescape')
+    )
+    before, after = (csv_sites(text, RULES, item) for text in (prior_csv, result))
+    if any(before[key].value == after[key].value for key in expected) or (
+        splice(prior_csv, [(before[key], '') for key in expected])
+        != splice(result, [(after[key], '') for key in expected])
+    ):
+        raise ValueError('相对 v11 的 CSV 字节差异不限于 18 条正文')
+
+
+def fire_all_route_witnesses(
+    audit: RuleDispatchAudit,
+    patched: dict[str, dict[str, str]],
+    written_roots: set[str],
+) -> list[dict[str, str | bool]]:
+    if not written_roots:
+        return []
+    triggers = {FIRE_ALL_BODY_ROUTES[ident] for ident in written_roots}
+    rows = []
+    for ident, stock in audit.rows.items():
+        root = ident in written_roots
+        if not root and stock['trigger'] not in triggers | {FIRE_ALL_INTERCEPT}:
+            continue
+        overlay = patched[ident]
+        layout = fire_all_option_layout(stock['options'])
+        if (
+            any(
+                stock[field] != overlay[field]
+                for field in ('id', 'trigger', 'conditions', 'script')
+            )
+            or layout is None
+            or layout != fire_all_option_layout(overlay['options'])
+            or (not root and stock['text'] != overlay['text'])
+        ):
+            raise ValueError(f'FireAll 回归夹具的派发或选项布局不一致：{ident}')
+        rows.append(
+            dict(
+                stock,
+                candidate=root,
+                localized=overlay['text'],
+                overlay_options=overlay['options'],
+            )
+        )
+    return rows
+
+
 def write_rule_witnesses(
     output: Path, base: str, result: str, legacy: str, written: list[str]
 ):
@@ -467,6 +537,7 @@ def write_rule_witnesses(
     conversations: set[str] = set()
     body_audit = RuleDispatchAudit(original)
     body_witnesses: set[tuple[str, ...]] = set()
+    fire_all_roots: set[str] = set()
     with (
         (output / 'add-text-small.tsv').open(
             'w', encoding='utf-8', newline='\n'
@@ -488,6 +559,8 @@ def write_rule_witnesses(
                 for witness in script_witnesses(rule, before, after):
                     scripts.write(b64_tsv(witness))
             elif field == 'text':
+                if body_audit.allows_fire_all_body(original[rule]):
+                    fire_all_roots.add(rule)
                 previous = archived[rule][field]
                 if after != previous:
                     if after != repair_person_token_case(
@@ -501,6 +574,12 @@ def write_rule_witnesses(
                     (rule, owner, family, line)
                     for owner, family, line in body_audit.body_witnesses(original[rule])
                 )
+    if fire_all_rows := fire_all_route_witnesses(body_audit, patched, fire_all_roots):
+        (output / 'fire-all-routes.json').write_text(
+            json.dumps(fire_all_rows, ensure_ascii=False, indent=2) + '\n',
+            encoding='utf-8',
+            newline='\n',
+        )
     (output / 'rule-body-command-families.tsv').write_text(
         ''.join(b64_tsv(witness) for witness in sorted(body_witnesses)),
         encoding='utf-8',
@@ -523,7 +602,14 @@ def main() -> None:
     parser.add_argument(
         '--rules', action='store_true', help='只处理经规则结构检查的显示文本'
     )
+    parser.add_argument(
+        '--fire-all-baseline',
+        type=Path,
+        help='只与 --rules 联用：核对指定 v11 批次的 7,873 条及 18 处正文差分',
+    )
     args = parser.parse_args()
+    if args.fire_all_baseline and not args.rules:
+        parser.error('--fire-all-baseline 需要 --rules')
     output = args.output.resolve()
     if any(
         output.is_relative_to(root.resolve())
@@ -559,6 +645,8 @@ def main() -> None:
                 parser.error(f'无效或重复的候选：{identity}')
             candidates[row.path].append(row)
             seen.add(identity)
+    if args.fire_all_baseline and set(candidates) != {RULES}:
+        parser.error('--fire-all-baseline 需要 rules.csv 的迁移台账')
     output.mkdir(exist_ok=False)
     report = []
     for path, rows in sorted(candidates.items()):
@@ -583,6 +671,11 @@ def main() -> None:
             report.append(
                 [row.kind, path, row.key, held.get(row.key, 'verified_write')]
             )
+        if args.fire_all_baseline:
+            item = items[path][0]
+            if path != RULES or not isinstance(item, CsvMapItem):
+                raise ValueError('v11 差分必须使用 rules.csv 映射')
+            verify_fire_all_v11_delta(args.fire_all_baseline, result, item, report)
         if written:
             dest = output / 'overlay' / path
             dest.parent.mkdir(parents=True, exist_ok=True)

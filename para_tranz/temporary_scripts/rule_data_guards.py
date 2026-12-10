@@ -1,10 +1,13 @@
 """Conservative display-only rules.csv migration guards for the RC9 shadow tree."""
 
 import csv
+import hashlib
 import io
+import json
 import re
 from collections import Counter, defaultdict
 from collections.abc import Iterator
+from functools import cached_property
 
 OPTION_ID = re.compile(r'[A-Za-z_][A-Za-z_0-9]*\Z')
 PRIORITY = re.compile(r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)\Z')
@@ -90,6 +93,87 @@ BODY_COMMAND_FAMILIES = {
 }
 
 
+# 只批准这 18 个原版根规则的正文。FireAll 不进入通用脚本或递归白名单。
+FIRE_ALL_BODY_ROUTES = dict.fromkeys(
+    (
+        'LKEjethroAngelsTalkA1-1',
+        'LKEjethroAngelsTalkA2-1',
+        'LKEjethroAngelsTalkA3-1',
+        'LKEjethroDeadHopelessA',
+        'LKEjethroDeadHopelessB',
+        'LKEjethroIntroA',
+        'LKEjethroIntroB',
+        'LKEjethroJeffA',
+        'LKEjethroJeffB',
+        'LKEjethroWhatSedgeKilled2A',
+        'LKEjethroWhatSedgeKilled2B',
+        'LKEjethroWhatSedgeKilled3B',
+        'LKEjethroWhyOptBRespNo',
+        'LKEjethroWhyOptBRespNotImp',
+        'LKEjethroWhyOptBRespYes',
+        'LKEjethroWhyOptDResp',
+    ),
+    'LKEjethroOptions',
+) | {
+    'aiCores_turnInOptionSelPerseanKazeron': 'PopulateCoresTurnInOptions',
+    'gaATGscavScanDialog': 'GAATGscavScanHub',
+}
+FIRE_ALL_LEAVES = {
+    'LKEjethroOptions': 10,
+    'PopulateCoresTurnInOptions': 2,
+    'GAATGscavScanHub': 10,
+}
+FIRE_ALL_INTERCEPT = 'FireAllIntercept'
+_FIRE_ALL_INTERCEPT_ID = 'gaATGkantasDenHostileOverride1'
+_FIRE_ALL_INTERCEPT_CONDITIONS = (
+    '$fireAllTrigger == PopulateOptions\n'
+    '$menuState == main\n'
+    '$market.id == kantas_den\n'
+    'Call $global.gaATG_ref updateData\n'
+    '$gaATG_stage == GO_TO_MAGEC_GATE score:1000'
+)
+_SCAVENGER_MENU_WRITE = '$menuState = fleetConvMain 0\n'
+# 这是原版 RC9 派发图的安全门槛，而非迁移文件的完整性校验。锁定原版
+# 行序及所有条件、脚本、选项，连同未迁移的选项生产者一起校验；仅核对
+# 18 个调用行会漏掉新入口或拦截器。正文和备注不参与，无关派发变动也
+# 有意要求复核；不要仅换摘要来批准其他版本或模组规则。
+_FIRE_ALL_STOCK_LAYOUT = (
+    '931630a6223b70c31c0747d7969b0d82acf9494f2dfe0584542da54371e88565'
+)
+_FIRE_ALL_LAYOUT_FIELDS = ('id', 'trigger', 'conditions', 'script', 'options')
+
+
+def _fire_all_layout_digest(rows: dict[str, dict[str, str]]) -> str:
+    values = [
+        [row[field] for field in _FIRE_ALL_LAYOUT_FIELDS] for row in rows.values()
+    ]
+    return hashlib.sha256(
+        json.dumps(values, ensure_ascii=True, separators=(',', ':')).encode('ascii')
+    ).hexdigest()
+
+
+def fire_all_option_layout(text: str) -> list[tuple[str, str]] | None:
+    result = []
+    for raw in text.split('\n'):
+        line = raw.strip(' \t')
+        if not line or line.startswith('#'):
+            continue
+        parts = line.split(':')
+        if len(parts) not in (2, 3):
+            return None
+        ident, label = parts[-2:]
+        order = parts[0] if len(parts) == 3 else ''
+        if (
+            not OPTION_ID.fullmatch(ident)
+            or not label.strip()
+            or '$' in label
+            or (len(parts) == 3 and not PRIORITY.fullmatch(order))
+        ):
+            return None
+        result.append((ident, order))
+    return result
+
+
 def body_command_family(line: str) -> str | None:
     command = line.strip(' \t')
     return next(
@@ -119,13 +203,73 @@ def _body_command_is_independent(line: str) -> bool:
 
 
 class RuleDispatchAudit:
-    """Prove text independence across reachable RC9 FireBest targets."""
+    """Prove FireBest independence and gate the explicit RC9 FireAll batch."""
 
     def __init__(self, rows: dict[str, dict[str, str]]) -> None:
+        self.rows = rows
         self.by_trigger: dict[str, list[dict[str, str]]] = defaultdict(list)
         for row in rows.values():
             self.by_trigger[row['trigger']].append(row)
         self.proven: set[str] = set()
+
+    @cached_property
+    def fire_all_stock_routes(self) -> bool:
+        entry = self.rows.get('LKEbornanewVisitOption', {})
+        initiator = self.rows.get('LKEbornanewShuttle5', {})
+        intercept = self.by_trigger.get(FIRE_ALL_INTERCEPT, [])
+        if (
+            entry.get('trigger') != 'PopulateOptions'
+            or '$market.id == mazalot' not in entry.get('conditions', '').split('\n')
+            or 'BeginConversation bornanew'
+            not in initiator.get('script', '').split('\n')
+            or len(intercept) != 1
+            or intercept[0]['id'] != _FIRE_ALL_INTERCEPT_ID
+            or intercept[0]['conditions'] != _FIRE_ALL_INTERCEPT_CONDITIONS
+            or intercept[0]['text'].strip()
+        ):
+            return False
+        for trigger, size in FIRE_ALL_LEAVES.items():
+            bucket = self.by_trigger.get(trigger, [])
+            if len(bucket) != size:
+                return False
+            options = []
+            for leaf in bucket:
+                cond = (line.strip(' \t') for line in leaf['conditions'].split('\n'))
+                layout = fire_all_option_layout(leaf['options'])
+                if (
+                    leaf['text'].strip()
+                    or leaf['script'].strip()
+                    or not layout
+                    or any(not CONDITION.fullmatch(line) for line in cond if line)
+                ):
+                    return False
+                options.extend(ident for ident, _ in layout)
+            if len(options) != size or len(set(options)) != size:
+                return False
+        return _fire_all_layout_digest(self.rows) == _FIRE_ALL_STOCK_LAYOUT
+
+    def allows_fire_all_body(self, row: dict[str, str]) -> bool:
+        ident = row['id']
+        if not (trigger := FIRE_ALL_BODY_ROUTES.get(ident)):
+            return False
+        script = f'FireAll {trigger}'
+        if ident == 'gaATGscavScanDialog':
+            # The interceptor reads local.$menuState even when entity is separate.
+            script = _SCAVENGER_MENU_WRITE + script
+            if row['trigger'] != 'OpenCommLink':
+                return False
+        elif row['trigger'] != 'DialogOptionSelected':
+            return False
+        if ident == 'aiCores_turnInOptionSelPerseanKazeron' and (
+            '$market.id == kazeron' not in row['conditions'].split('\n')
+        ):
+            return False
+        return (
+            row['script'] == script
+            and not row['options'].strip()
+            and self.rows.get(ident) == row
+            and self.fire_all_stock_routes
+        )
 
     def script_is_independent(
         self, script: str, active: frozenset[str] = frozenset()
@@ -134,8 +278,8 @@ class RuleDispatchAudit:
             if _body_command_is_independent(line):
                 continue
             match = STATIC_FIRE_BEST.fullmatch(line.strip(' \t'))
-            # FireAll also dispatches FireAllIntercept; local/entity memory may
-            # differ, so do not infer the interceptor is unreachable.
+            # Do not let the explicit FireAll body approvals propagate here.
+            # Other callers can reach FireAllIntercept with different scopes.
             if not match or not self.trigger_is_independent(match[1], active):
                 return False
         return True
@@ -352,7 +496,11 @@ def guard_rule(
             # the batch is only writing the body. Keep dispatch out of this path.
             independent = check_script_display(script, localized['script']) is None
         elif dispatch is not None:
-            independent = dispatch.script_is_independent(script)
+            independent = dispatch.script_is_independent(script) or (
+                len(rule_text_alternatives(source[column])) == 1
+                and len(rule_text_alternatives(localized[column])) == 1
+                and dispatch.allows_fire_all_body(target)
+            )
         else:
             independent = all(
                 _body_command_is_independent(line) for line in script.split('\n')

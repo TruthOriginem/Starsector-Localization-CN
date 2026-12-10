@@ -9,15 +9,15 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 4,997 | CSV 3,245、JSON 1,467、Java 266、TXT 19，共 665 个文件 |
-| 已隔离试写规则译文 | 7,873 | 5,000 条选项、2,811 条正文、62 条脚本的显示参数 |
-| 规则同源候选待核对 | 4,380 | 其中 3,098 条正文涉及未证实的脚本，高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 7,891 | 5,000 条选项、2,829 条正文、62 条脚本的显示参数 |
+| 规则同源候选待核对 | 4,362 | 其中 3,080 条正文关联待核实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 501 | 单独判断用途、改词与 ID 变化 |
 | 非规则待核对 | 96 | 原文变化 76、缺文件 2、缺 key 2、位置锚点待确认 16 |
-| **合计** | **17,847** | **12,870 处已试写，4,977 处待核对** |
+| **合计** | **17,847** | **12,888 处已试写，4,959 处待核对** |
 
 ## 非规则文件隔离重建
 
-批次工具 `para_tranz.temporary_scripts.migrate_data_batch` 从 RC9 原版文件开始，逐项与 RC8 原文、旧译、盘点台账交叉核对，只替换已定位字段的原始字符区间。CSV 用稳定 ID 和字段名定位，独立回读全部记录确认行列和实际变化数；Alexson 保留注释、分隔符和未选中节点，数组项要求原文文件完全相同且旧译不改变数组及其非译文结构；Java 要求原文文件完全相同、旧原译字面量之外的源码一致（仅允许行首和行尾的空格或 Tab 差异；含文本块或 Unicode 转义时不忽略空白），回读全部字符串字面量；TXT 只处理整文件原文相同的项。补丁保留新版文件的其他字节，不复制旧文件的人工改动。含规则和配色夹具的 26 项批次测试通过。输出为隔离 `overlay/` 与逐条 `result.json`，没有写入正式 `localization/`；尚未实机遍历这一批。
+批次工具 `para_tranz.temporary_scripts.migrate_data_batch` 从 RC9 原版文件开始，逐项与 RC8 原文、旧译、盘点台账交叉核对，只替换已定位字段的原始字符区间。CSV 用稳定 ID 和字段名定位，独立回读全部记录确认行列和实际变化数；Alexson 保留注释、分隔符和未选中节点，数组项要求原文文件完全相同且旧译不改变数组及其非译文结构；Java 要求原文文件完全相同、旧原译字面量之外的源码一致（仅允许行首和行尾的空格或 Tab 差异；含文本块或 Unicode 转义时不忽略空白），回读全部字符串字面量；TXT 只处理整文件原文相同的项。补丁保留新版文件的其他字节，不复制旧文件的人工改动。含规则和配色夹具的 28 项批次测试通过。输出为隔离 `overlay/` 与逐条 `result.json`，没有写入正式 `localization/`；尚未实机遍历这一批。
 
 ### Java 排版与旧皮肤语法
 
@@ -47,7 +47,7 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 选项、正文和脚本均要求同规则 ID、触发、条件、原文脚本、原文正文与原文选项一致。参照 RC9 `Rules` 的读取路径，选项逐行对比标签以外的字段，保留浮点优先级、动作 ID、行序、空行及注释。显示变量逐个核对拼写与次数，正文遇到复杂标记或未经验证的变量差异时保留原文；用 `OR` 定义的随机备选按段比较。
 
-带脚本的正文要求命令不依赖当前正文。旧原译脚本可相同，也可只改 `AddTextSmall` 的首个带引号显示参数；后一种情况仍逐行核对其余命令。颜色参数、变量、控制标记和同行结构必须不变，遇到依赖正文的高亮、不明派发或未知命令时挂起。独立回读全部 12,083 条 CSV 记录，差异只出现在 7,873 个批准字段。用 RC9 原始表达式解析器与 `AddTextSmall.execute` 回归了 74 个命令位置：实际传入文本面板的译文和行数符合预期，颜色及其他参数不变。测试用替身接收面板调用，未模拟整场任务。
+带脚本的正文要求命令不依赖当前正文。旧原译脚本可相同，也可只改 `AddTextSmall` 的首个带引号显示参数；后一种情况仍逐行核对其余命令。颜色参数、变量、控制标记和同行结构必须不变，遇到依赖正文的高亮、不明派发或未知命令时挂起。独立回读全部 12,083 条 CSV 记录，差异只出现在批准的字段。用 RC9 原始表达式解析器与 `AddTextSmall.execute` 回归了 74 个命令位置：实际传入文本面板的译文和行数符合预期，颜色及其他参数不变。测试用替身接收面板调用，未模拟整场任务。
 
 最近一次新生涯实机合包包含 7,738 条规则译文、4,973 条非规则译文、35 个未映射名称与 Jar 试写。Windows 兰亭黑体 `1280×720` 窗口成功进入中文主菜单、新建 RC9 战役、保存到隔离空槽。16,141 条规则加载日志与前一合包顺序完全一致，两项已知的 `flare` 和 `module_hightech_decor` 舰体规格告警仍在。未逐条触发新增规则，命令行为由下文的 RC9 JVM 夹具验证。
 
@@ -84,7 +84,7 @@ Windows 兰亭黑体 `1280×720` 窗口下复测霸主巡逻队：打开通讯�
 
 [102 条正文](data_migration_rule_body_families.tsv)仅改 `text`，包括 45 条舰队状态、30 条人物显隐或肖像、16 条历史学家延时标记、
 6 条恢复音乐及 5 条变量自增。96 条直接走经验证的命令，6 条通过静态 `FireBest` 逐分支验证。只放行核对过的命令和参数语法；
-`FireAll`、正文高亮及反射仍保留挂起。增量与上一版本逐字节比较只改 102 个字段，另有 27 条变量差异和 1 条控制标记继续挂起。
+通用 `FireAll`、正文高亮及反射仍保留挂起。增量与上一版本逐字节比较只改 102 个字段，另有 27 条变量差异和 1 条控制标记继续挂起。
 随附 JRE 执行实际 CSV 解析、命令与派发，覆盖 155 个规则／命令证据点（51 种命令形式）及 10 个对照用例；两种正文下的命令
 副作用一致。尚未在战役中逐条触发。复跑时 `$PreviousRulesOverlay` 指向这 102 条写入之前的 7,738 条规则试写 overlay。
 
@@ -95,6 +95,12 @@ Windows 兰亭黑体 `1280×720` 窗口下复测霸主巡逻队：打开通讯�
 不猜测原文同段混用两种拼写的变量，也不补缺失的变量。未知脚本、正文高亮或递归派发仍须单审。
 相较 7,840 条规则的上一批，仅这 33 个 `text` 字段有变化。随附 JRE 使用原版 CSV 与称谓解析器，
 对 60 个备选执行 480 次隔离重放，验证两种正文的命令副作用一致，称谓和句首大小写符合预期；未做战役实机遍历。
+
+### 三条原版 `FireAll` 路径
+
+对本版 RC9 的 18 个明确规则 ID 放行正文：Mazalot 的 Jethro 对话 16 条、Kazeron 提交 AI 核心 1 条、Kanta's Den 拾荒舰队扫描 1 条。只修改 `text`，保留入口、条件、脚本和选项。批次仅接受原版 RC9 的派发表布局，并检查完整目标桶和 Kanta 原版拦截规则；其余调用仍不进入通用递归白名单。
+
+随附 JRE 对原版选项和试写后的选项各跑 159 组原文／译文对照，覆盖 22 个末端选项 ID。对照用例显示，内存分离可能让 Kanta 拦截器读取 `local` 的旧值；移除拾荒舰队设置 `$menuState` 的命令同样会使正文被拦截清空。测试覆盖实际解析、派发和文本替换边界，没有进入战役画面。
 
 ## 复现
 
@@ -107,13 +113,14 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 uv run --project para_tranz --locked python -X utf8 -m unittest para_tranz.temporary_scripts.test_migrate_data_batch
 ```
 
-规则批次另输出 `add-text-small.tsv`、`text-alternatives.tsv`、`begin-conversation.txt` 和 `person-token-case.tsv`。将下列 `$Core`、`$RulesOut` 设为 RC9 原版 `starsector-core` 与规则批次输出的绝对路径，用该版随附 JRE 运行命令级回归：
+规则批次另输出 `add-text-small.tsv`、`text-alternatives.tsv`、`begin-conversation.txt` 和 `person-token-case.tsv`。在合格的 RC9 原版上还输出 `fire-all-routes.json`。若保留上批 7,873 条规则的输出目录，在 `--rules` 后加 `--fire-all-baseline <上批规则输出目录>`；写出前要求台账及规则 CSV 仅变化上述 18 条正文。将下列 `$Core`、`$RulesOut` 设为 RC9 原版 `starsector-core` 与规则批次输出的绝对路径，用该版随附 JRE 运行命令级回归：
 
 ```powershell
 $ClassPath = "$RulesOut;" + ((Get-ChildItem -LiteralPath $Core -Filter *.jar -File).FullName -join ';')
-javac '-J-Dfile.encoding=UTF-8' -encoding UTF-8 --release 17 -cp $ClassPath -d $RulesOut para_tranz/temporary_scripts/VerifyAddTextSmall.java para_tranz/temporary_scripts/VerifyRuleDispatch.java para_tranz/temporary_scripts/VerifyEndConversation.java para_tranz/temporary_scripts/VerifyBeginConversation.java para_tranz/temporary_scripts/VerifyRuleBodyCommandFamilies.java para_tranz/temporary_scripts/VerifyRulePersonTokenCase.java
+javac '-J-Dfile.encoding=UTF-8' -encoding UTF-8 --release 17 -cp $ClassPath -d $RulesOut para_tranz/temporary_scripts/VerifyAddTextSmall.java para_tranz/temporary_scripts/VerifyRuleDispatch.java para_tranz/temporary_scripts/VerifyEndConversation.java para_tranz/temporary_scripts/VerifyBeginConversation.java para_tranz/temporary_scripts/VerifyRuleBodyCommandFamilies.java para_tranz/temporary_scripts/VerifyRulePersonTokenCase.java para_tranz/temporary_scripts/VerifyRuleFireAll.java
 & (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' --enable-preview -noverify -cp $ClassPath VerifyAddTextSmall "$RulesOut/add-text-small.tsv"
 & (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' --enable-preview -noverify -cp $ClassPath VerifyEndConversation
+& (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' "-Djava.library.path=$Core/native/windows" --enable-preview -noverify -cp $ClassPath VerifyRuleFireAll "$RulesOut/fire-all-routes.json"
 & (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' --enable-preview -noverify -cp $ClassPath VerifyBeginConversation "$RulesOut/begin-conversation.txt"
 & (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' --enable-preview -noverify -cp $ClassPath VerifyRuleBodyCommandFamilies "$Core/data/campaign/rules.csv" "$PreviousRulesOverlay/data/campaign/rules.csv" "$RulesV10Out/overlay/data/campaign/rules.csv" "$RulesV10Out/rule-body-command-families.tsv"
 & (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' --enable-preview -noverify -cp $ClassPath VerifyRuleDispatch

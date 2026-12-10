@@ -1,14 +1,21 @@
+import csv
+import io
 import unittest
+from unittest.mock import patch
 
+from para_tranz.temporary_scripts import rule_data_guards
 from para_tranz.temporary_scripts.design_type_aliases import SETTINGS
 from para_tranz.temporary_scripts.migrate_data_batch import (
     MANTICORE,
     RULES,
     Candidate,
     ReviewRequired,
+    fire_all_route_witnesses,
     materialize,
 )
 from para_tranz.temporary_scripts.rule_data_guards import (
+    FIRE_ALL_INTERCEPT,
+    FIRE_ALL_LEAVES,
     RuleDispatchAudit,
     body_command_family,
     check_options,
@@ -19,6 +26,194 @@ from para_tranz.temporary_scripts.rule_data_guards import (
     script_witnesses,
 )
 from para_tranz.utils.mapping import CsvMapItem, JavaMapItem, JsonMapItem, TxtMapItem
+
+
+class FireAllBatchTest(unittest.TestCase):
+    @staticmethod
+    def _rows():
+        def row(ident, trigger, conditions='', script='', text='', options=''):
+            return dict(
+                id=ident,
+                trigger=trigger,
+                conditions=conditions,
+                script=script,
+                text=text,
+                options=options,
+            )
+
+        items = [
+            row('LKEbornanewVisitOption', 'PopulateOptions', '$market.id == mazalot'),
+            row(
+                'LKEbornanewShuttle5',
+                'DialogOptionSelected',
+                script='BeginConversation bornanew\nFireAll LKEjethroOptions',
+            ),
+            row(
+                'LKEjethroIntroA',
+                'DialogOptionSelected',
+                '$option == lke_jethroIntro',
+                'FireAll LKEjethroOptions',
+                'Hello',
+            ),
+            row(
+                'outside', 'OtherRoot', script='FireAll LKEjethroOptions', text='Hello'
+            ),
+            row(
+                'aiCores_turnInOptionSelPerseanKazeron',
+                'DialogOptionSelected',
+                '$market.id == kazeron',
+                'FireAll PopulateCoresTurnInOptions',
+                'Hello',
+            ),
+            row(
+                'gaATGscavScanDialog',
+                'OpenCommLink',
+                '$entity.gaATG_scavScanFleet',
+                '$menuState = fleetConvMain 0\nFireAll GAATGscavScanHub',
+                'Hello',
+            ),
+            row(
+                'gaATGkantasDenHostileOverride1',
+                FIRE_ALL_INTERCEPT,
+                '$fireAllTrigger == PopulateOptions\n$menuState == main\n'
+                '$market.id == kantas_den\nCall $global.gaATG_ref updateData\n'
+                '$gaATG_stage == GO_TO_MAGEC_GATE score:1000',
+                'ClearText',
+                options='defaultLeave:Leave',
+            ),
+        ]
+        items.extend(
+            row(f'{trigger}{i}', trigger, options=f'opt{i}:Continue')
+            for trigger, count in FIRE_ALL_LEAVES.items()
+            for i in range(count)
+        )
+        return {item['id']: item for item in items}
+
+    @staticmethod
+    def _pin(rows):
+        # Pin the synthetic dispatch metadata only in tests; production needs stock RC9.
+        return patch.object(
+            rule_data_guards,
+            '_FIRE_ALL_STOCK_LAYOUT',
+            rule_data_guards._fire_all_layout_digest(rows),
+        )
+
+    def test_fire_all_only_accepts_reviewed_root_bodies_and_keeps_bytes(self):
+        stock = self._rows()
+        roots = {
+            'LKEjethroIntroA',
+            'gaATGscavScanDialog',
+            'aiCores_turnInOptionSelPerseanKazeron',
+        }
+        keys = {f'rules.csv#{ident}$text' for ident in roots}
+        item = CsvMapItem('csv', RULES, 'id', ['text'])
+
+        def write(table):
+            with io.StringIO(newline='') as output:
+                writer = csv.DictWriter(
+                    output, fieldnames=list(next(iter(table.values())))
+                )
+                writer.writeheader()
+                writer.writerows(table.values())
+                return output.getvalue()
+
+        archived = {
+            ident: dict(row, text='你好') if row['text'] else row.copy()
+            for ident, row in stock.items()
+        }
+        plan = [
+            Candidate(
+                'csv',
+                RULES,
+                f'rules.csv#{ident}$text',
+                'same_key_same_source_candidate',
+                'Hello',
+                '你好',
+                'Hello',
+            )
+            for ident in sorted(roots | {'outside'})
+        ]
+        base_csv, archive_csv = write(stock), write(archived)
+        with self._pin(stock):
+            audit = RuleDispatchAudit(stock)
+            audit_result = materialize(
+                base_csv, archive_csv, base_csv, RULES, item, plan
+            )
+            result, written, held = audit_result
+            self.assertEqual(set(written), keys)
+            self.assertEqual(set(held), {'rules.csv#outside$text'})
+            self.assertEqual(result.replace('你好', 'Hello'), base_csv)
+            self.assertFalse(
+                audit.script_is_independent('FireBest DialogOptionSelected')
+            )
+            for ident in roots:
+                root = stock[ident]
+                self.assertFalse(audit.script_is_independent(root['script']))
+                self.assertIsNotNone(
+                    guard_rule(root, archived[ident], root, 'script', audit)
+                )
+                changed = dict(
+                    archived[ident], script=root['script'] + '\nShowLargePlanet'
+                )
+                self.assertIsNotNone(guard_rule(root, changed, root, 'text', audit))
+                changed = dict(archived[ident], text='你好 $unverified')
+                self.assertIsNotNone(guard_rule(root, changed, root, 'text', audit))
+            witnesses = fire_all_route_witnesses(
+                audit, rule_data_guards.rule_rows(result), roots
+            )
+            self.assertEqual({r['id'] for r in witnesses if r['candidate']}, roots)
+            self.assertEqual(len(witnesses), len(roots) + 22 + 1)
+
+    def test_fire_all_fails_closed_for_changed_dispatch_or_new_entry(self):
+        for ident, field, changed in (
+            (
+                'gaATGscavScanDialog',
+                'script',
+                '$entity.menuState = fleetConvMain 0\nFireAll GAATGscavScanHub',
+            ),
+            (
+                'gaATGkantasDenHostileOverride1',
+                'conditions',
+                '$menuState == fleetConvMain',
+            ),
+            ('GAATGscavScanHub0', 'script', 'ClearText'),
+            ('LKEjethroOptions0', 'text', 'Unexpected downstream body'),
+            ('LKEjethroOptions1', 'options', 'opt0:Repeated ID'),
+        ):
+            with self.subTest(ident=ident, field=field):
+                stock = self._rows()
+                stock[ident][field] = changed
+                # Repin just the synthetic fixture to isolate the semantic checks.
+                with self._pin(stock):
+                    root = (
+                        stock[ident]
+                        if ident == 'gaATGscavScanDialog'
+                        else stock['LKEjethroIntroA']
+                    )
+                    self.assertFalse(
+                        RuleDispatchAudit(stock).allows_fire_all_body(root)
+                    )
+        for change in ('entry', 'new-producer', 'new-target-row', 'new-interceptor'):
+            with self.subTest(change=change):
+                stock = self._rows()
+                with self._pin(stock):
+                    if change == 'entry':
+                        stock['LKEbornanewVisitOption']['conditions'] = (
+                            '$market.id == kantas_den'
+                        )
+                    elif change == 'new-producer':
+                        stock['outside']['options'] = 'lke_jethroIntro:Introduction'
+                    else:
+                        copy = (
+                            'LKEjethroOptions0'
+                            if change == 'new-target-row'
+                            else 'gaATGkantasDenHostileOverride1'
+                        )
+                        stock['new'] = dict(stock[copy], id='new')
+                    audit = RuleDispatchAudit(stock)
+                    self.assertFalse(
+                        audit.allows_fire_all_body(stock['LKEjethroIntroA'])
+                    )
 
 
 class DataBatchTest(unittest.TestCase):
