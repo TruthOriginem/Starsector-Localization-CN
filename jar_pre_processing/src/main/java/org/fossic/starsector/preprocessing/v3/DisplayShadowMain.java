@@ -56,6 +56,14 @@ public final class DisplayShadowMain {
         var codex = obfMap.owner(CodexTooltipDisplayPatch.OWNER);
         var planetTitle = obfMap.owner(MarketPlanetTitleDisplayPatch.OWNER);
         var codexProducer = obfMap.owner(CodexTooltipDisplayPatch.PRODUCER_OWNER);
+        var colony = obfMap.owner(ColonyWarningDisplayPatch.OWNER);
+        var colonyTooltip = obfMap.owner(ColonyWarningDisplayPatch.TOOLTIP);
+        var colonyLabel = obfMap.owner(ColonyWarningDisplayPatch.LABEL);
+        var colonyRenderer = obfMap.owner(ColonyWarningDisplayPatch.RENDERER);
+        ColonyWarningDisplayPatch.checkDependencies(colony,
+                parse(new ClassReader(read(input.resolve(OBF), colonyTooltip.entry()))),
+                parse(new ClassReader(read(input.resolve(OBF), colonyLabel.entry()))),
+                parse(new ClassReader(read(stock.resolve("fs.common_obf.jar"), colonyRenderer.entry()))));
         CodexTooltipDisplayPatch.checkProducer(codexProducer,
                 parse(new ClassReader(read(stock.resolve(OBF), codexProducer.entry()))),
                 parse(new ClassReader(read(input.resolve(OBF), codexProducer.entry()))));
@@ -75,7 +83,8 @@ public final class DisplayShadowMain {
                 adminCommodity.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminCommodity, sites, MarketAdminDisplayPatch::commodity),
                 adminMarket.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminMarket, sites, MarketAdminDisplayPatch::market),
                 codex.entry(), bake(stock.resolve(OBF), input.resolve(OBF), codex, sites, CodexTooltipDisplayPatch::apply),
-                planetTitle.entry(), bake(stock.resolve(OBF), input.resolve(OBF), planetTitle, sites, MarketPlanetTitleDisplayPatch::apply));
+                planetTitle.entry(), bake(stock.resolve(OBF), input.resolve(OBF), planetTitle, sites, MarketPlanetTitleDisplayPatch::apply),
+                colony.entry(), bake(stock.resolve(OBF), input.resolve(OBF), colony, sites, ColonyWarningDisplayPatch::apply));
         var stage = Files.createTempDirectory(parent, "display-");
         try {
             rewrite(input.resolve(API), stage.resolve(API), apiEdits);
@@ -91,7 +100,8 @@ public final class DisplayShadowMain {
             }
         }
         System.out.println("Display ASM verified: " + api.entry() + ", " + skill.entry() + ", " + picker.entry()
-                + ", " + adminCommodity.entry() + ", " + adminMarket.entry() + ", " + codex.entry() + ", " + planetTitle.entry());
+                + ", " + adminCommodity.entry() + ", " + adminMarket.entry() + ", " + codex.entry() + ", " + planetTitle.entry()
+                + ", " + colony.entry());
     }
 
     @FunctionalInterface

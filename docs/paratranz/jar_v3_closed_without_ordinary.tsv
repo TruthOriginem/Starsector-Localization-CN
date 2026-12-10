@@ -57,6 +57,10 @@ starfarer_obf.jar#001461	asm	Codex 单／双键提示由专用 ASM 在显示边�
 starfarer_obf.jar#001462	asm	Codex 单／双键提示由专用 ASM 在显示边界处理。
 starfarer_obf.jar#001474	internal_control	商品数量提示用的 Administrator 判断保持原版。
 starfarer_obf.jar#001475	asm	商品提示中的管理员加成由专用 ASM 在显示边界处理。
+starfarer_obf.jar#001942	asm	殖民地威胁段由局部 ASM 重新组成自然中文；在当前标签的实际排版字符范围设置势力色与负面色。保留受委任分支、势力名获取和全局渲染器。
+starfarer_obf.jar#001943	asm	殖民地威胁段由局部 ASM 重新组成自然中文；在当前标签的实际排版字符范围设置势力色与负面色。保留受委任分支、势力名获取和全局渲染器。
+starfarer_obf.jar#001944	asm	殖民地威胁段由局部 ASM 重新组成自然中文；在当前标签的实际排版字符范围设置势力色与负面色。保留受委任分支、势力名获取和全局渲染器。
+starfarer_obf.jar#001945	asm	殖民地威胁段由局部 ASM 重新组成自然中文；在当前标签的实际排版字符范围设置势力色与负面色。保留受委任分支、势力名获取和全局渲染器。
 starfarer_obf.jar#002752	overwritten_or_unused	@118 保证 local5（下一站）== local2（目的地），@120 isInHyperspace=true：LDC@122→local9→renderer.setText arg1@136；同一相等条件使 @139 必跳 @143，目的地名称 local8 在 @160 覆盖同一标签/renderer（旧 õÔø000，新 ØØø000）。中间未读出或绘制该文本；@160 后才有外部回调 @187。仅退休显示写入，不删指令。
 starfarer_obf.jar#002753	overwritten_or_unused	@118 保证 local5==local2，@120 isInHyperspace=false：LDC@125→local9→renderer.setText arg1@136；@139 必跳 @143，@160 用 local8 覆盖 @136 的同一标签（旧 õÔø000，新 ØØø000）；中间未读出或绘制，故该文字留不到渲染。
 starfarer_obf.jar#002841	merged	军官选取器与 #002850 同目标，由其写入。

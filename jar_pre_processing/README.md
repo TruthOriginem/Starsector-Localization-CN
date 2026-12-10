@@ -100,17 +100,16 @@ $arguments = '"{0}" "{1}" "{2}" "{3}" "{4}"' -f $StockCore, $OrdinaryOverlay, $A
 .\mvnw.cmd compile exec:java '-Dexec.mainClass=org.fossic.starsector.preprocessing.v3.DisplayShadowMain' "-Dexec.args=$arguments"
 ```
 
-此步骤用 Tiny 定位技能面板、技能树、船体插件选择器、两个管理员提示、Codex 快捷键及市场行星标题，再核对原版方法结构、输入字面量及显示用途。
+此步骤用 Tiny 定位技能面板、技能树、船体插件选择器、两个管理员提示、Codex 快捷键、市场行星标题及殖民警告，再核对原版方法结构、输入字面量及显示用途。
 普通输入须排除下列加载点：
 
 - `starfarer.api.jar#001369–001370`：管理员统计沿用原版 `Administrator`。
 - `starfarer_obf.jar#001461–001462`、`#004633–004636`、`#004671–004672`：保留商品图例／默认／Codex 模板存储与英文谓词、清理值，只在显示边界应用专用处理。
-
-将[市场提示映射增量](../docs/paratranz/jar_v3_market_admin_mapping.tiny)和 [Codex 方法映射增量](src/test/resources/v3/CodexTooltipDisplayPatch.tiny)与同版混淆 Jar Tiny 按类合并。
-两个 Jar 通过校验后才一并输出；七份目标类之外的归档条目保持不变。默认命令以上批已验证的普通写入包为输入，供对照复跑。
+- `starfarer_obf.jar#001942–001945`：非受委任分支的警告语句和两色高亮统一由局部专用补丁生成。
+两个 Jar 通过校验后才一并输出；八份目标类之外的归档条目保持不变。默认命令以上批已验证的普通写入包为输入，供对照复跑。
 **先补丁后写入的隔离流程**以仅完成结构补丁的两份原文字串 Jar 为输入，将 `$OrdinaryOverlay` 换为该目录，并在 exec 参数末尾加 `--before-ordinary`。将输出目录命名为 `patched`，再基于此目录生成普通词条的新版同版定位表，最后通过普通写入器构建译文。
 
-该模式同时输出 `ordinary-site-delta.tsv`：记录七个目标类中补丁前的字符串加载点、原文和补丁后的可执行指令序号。只追踪仍在原方法中的同一个 ASM 指令节点，且其字符串操作数未变；`-1` 表示补丁改写或移除，不可自动转交普通写入。表只用于同一版本的补丁前后核对，不作为跨版本匹配依据。`starfarer.api.jar#006030` 的精英化句式与标点从审阅后的普通译文写入，专用补丁只改局部的故事点构造，不再读取旧译前缀。两种隔离顺序都不解耦、不分发正式产物。
+该模式同时输出 `ordinary-site-delta.tsv`：记录八个目标类中补丁前的字符串加载点、原文和补丁后的可执行指令序号。只追踪仍在原方法中的同一个 ASM 指令节点，且其字符串操作数未变；`-1` 表示补丁改写或移除，不可自动转交普通写入。表只用于同一版本的补丁前后核对，不作为跨版本匹配依据。`starfarer.api.jar#006030` 的精英化句式与标点从审阅后的普通译文写入，专用补丁只改局部的故事点构造，不再读取旧译前缀。两种隔离顺序都不解耦、不分发正式产物。
 
 若要复跑船体插件点数通知的无界面回归，在此目录执行 `mvnw.cmd test-compile dependency:build-classpath`，并用随附 JRE
 运行 `org.fossic.starsector.preprocessing.v3.ModPickerStoryProbe`。类路径包含 `target/test-classes`、Maven 依赖、输出的两份
@@ -126,7 +125,10 @@ Jar 和 RC9 其他游戏依赖，游戏原版的 API 和混淆 Jar 不重复加�
 运行时类路径选对应的 `before/` 或 `after/`、探针编译目录、同阶段两份游戏 Jar 及 RC9 其他依赖，不重复加入原版 API／混淆 Jar。
 探针执行真实生产方法和从对应 Jar 抽取的提示分支，核对说明、行业后缀与数值；不渲染提示框或验证字体裁剪。
 
-## 目录结构
+用实际 RC9 归档复跑殖民补丁的指令差分测试时，给 `mvnw.cmd test` 提供 `colony.stockObf`、`colony.overlayObf`
+和 `colony.common` 三个 `-D` 路径，分别指向原版混淆 Jar、尚未应用殖民专用补丁的同版混淆 Jar 和原版 `fs.common_obf.jar`。
+
+殖民警告的离屏探针为 `src/test/resources/v3/ColonyWarningRuntimeProbe.java`。用 `javac -encoding UTF-8 --release 17`
 
 ```
 jar_pre_processing/
