@@ -190,6 +190,8 @@ c	com/fs/starfarer/campaign/command/CustomProductionPanel$7	shadow/starfarer_obf
 	m	(Z)V	createImpl	method_000100
 c	com/fs/starfarer/campaign/command/D	shadow/starfarer_obf/class_000069
 	m	()V	createRow	method_000146
+c	com/fs/starfarer/campaign/command/F	shadow/starfarer_obf/class_000041
+	m	()V	ØØ0000	method_000101
 c	com/fs/starfarer/campaign/command/FighterBlueprintBrowser	shadow/starfarer_obf/class_000042
 	m	()V	<clinit>	<clinit>
 	m	()Lcom/fs/starfarer/campaign/ui/UITable;	createTable	method_000103
@@ -380,6 +382,8 @@ c	com/fs/starfarer/campaign/ui/fleet/B	shadow/starfarer_obf/class_000123
 	m	(F)V	advanceImpl	method_000234
 c	com/fs/starfarer/campaign/ui/intel/B	shadow/starfarer_obf/class_000139
 	m	()V	create	method_000250
+c	com/fs/starfarer/campaign/ui/intel/J	shadow/starfarer_obf/class_000132
+	m	(FF)V	afterSizeFirstChanged	method_000243
 c	com/fs/starfarer/campaign/ui/intel/OooO	shadow/starfarer_obf/class_000126
 	m	(FFLcom/fs/starfarer/campaign/ui/intel/PlanetListV2;)V	<init>	<init>
 c	com/fs/starfarer/campaign/ui/intel/OooO$1	shadow/starfarer_obf/class_000127
@@ -904,6 +908,7 @@ c	com/fs/starfarer/coreui/ooOO	shadow/starfarer_obf/class_000291
 	m	()Ljava/lang/String;	getFuelUseStr	method_000502
 c	com/fs/starfarer/coreui/refit/C	shadow/starfarer_obf/class_000375
 	m	(Lcom/fs/starfarer/coreui/refit/U;)V	<init>	<init>
+	m	(Lcom/fs/starfarer/loading/specs/HullVariantSpec;)V	syncWithVariant	method_000641
 c	com/fs/starfarer/coreui/refit/C$1	shadow/starfarer_obf/class_000376
 	m	(Z)V	createImpl	method_000642
 c	com/fs/starfarer/coreui/refit/C$10	shadow/starfarer_obf/class_000377
@@ -964,6 +969,7 @@ c	com/fs/starfarer/coreui/refit/T	shadow/starfarer_obf/class_000351
 c	com/fs/starfarer/coreui/refit/U	shadow/starfarer_obf/class_000356
 	m	(Z)V	saveCurrentVariant	method_000606
 c	com/fs/starfarer/coreui/refit/WeaponGroupDialog	shadow/starfarer_obf/class_000357
+	m	(Lcom/fs/starfarer/coreui/refit/U;Lcom/fs/starfarer/loading/specs/HullVariantSpec;Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
 c	com/fs/starfarer/coreui/refit/WeaponGroupDialog$Oo	shadow/starfarer_obf/class_000358
 	m	(Lcom/fs/starfarer/coreui/refit/WeaponGroupDialog;)V	<init>	<init>
 c	com/fs/starfarer/coreui/refit/WeaponGroupDialog$o	shadow/starfarer_obf/class_000359
@@ -1514,6 +1520,8 @@ c	org/json/JSONObject	org/json/JSONObject
 c	org/lwjgl/util/vector/Vector2f	org/lwjgl/util/vector/Vector2f
 c	com/fs/starfarer/campaign/command/MarketTooltipFactory$8	shadow/starfarer_obf/class_000057
 	m	(Z)V	createImpl	method_000126
+c	com/fs/starfarer/coreui/refit/interface	shadow/starfarer_obf/class_000352
+	m	(Lcom/fs/starfarer/coreui/refit/U;)V	<init>	<init>
 c	com/fs/starfarer/coreui/refit/interface$2	shadow/starfarer_obf/class_000353
 	m	(Z)V	createImpl	method_000603
 c	com/fs/starfarer/campaign/ui/fleet/FleetMemberView	shadow/starfarer_obf/class_000122
