@@ -19,6 +19,9 @@ from para_tranz.temporary_scripts.migrate_nonrule_followup import (
     read_followup,
     require,
 )
+from para_tranz.temporary_scripts.rule_body_kanta_audience_rc9 import (
+    RELOCATED as KANTA_BODIES,
+)
 from para_tranz.temporary_scripts.rule_data_guards import rule_rows
 from para_tranz.temporary_scripts.rule_options_cavin_jangala import (
     CAVIN_FIRST,
@@ -62,6 +65,10 @@ RELOCATED = {
     **{
         rule_key(old, 'options'): (rule_key(new, 'options'),)
         for old, new in RELOCATED_OPTIONS.items()
+    },
+    **{
+        rule_key(old, 'text'): (rule_key(new, 'text'),)
+        for old, (new, _) in KANTA_BODIES.items()
     },
 }
 

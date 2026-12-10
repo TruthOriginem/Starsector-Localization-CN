@@ -9,14 +9,14 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,762 | 5,198 条旧选项、3,378 条正文、186 条脚本的显示参数；实际写入 5,199 个选项字段 |
-| 规则同源候选待核对 | 3,546 | 高亮、递归派发、反射和复杂分支继续单审 |
-| 规则原文变化或旧锚点未命中 | 439 | 单独判断用途、改词与 ID 变化 |
+| 已隔离试写规则译文 | 8,792 | 5,198 条旧选项、3,408 条正文、186 条脚本的显示参数；实际写入 5,199 个选项字段 |
+| 规则同源候选待核对 | 3,519 | 高亮、递归派发、反射和复杂分支继续单审 |
+| 规则原文变化或旧锚点未命中 | 436 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
 | 规则已核销，不重复写入 | 7 | 6 个旧 DevBar 字段不再加载；1 个佣兵离开选项已由通用同译文覆盖 |
-| **合计** | **17,847** | **13,850 条旧译已试写，12 条已核销，3,985 条待核对** |
+| **合计** | **17,847** | **13,880 条旧译已试写，12 条已核销，3,955 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,851 个写入回执对应 13,850 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,955、同源但需核对动作或标记 591、改词 335、缺旧锚 104。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,881 个写入回执对应 13,880 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,928、同源但需核对动作或标记 591、改词 335、缺旧锚 101。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -425,6 +425,22 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 ```
 
 两条命令的 `$Core` 使用含随附 JRE 的完整 Windows RC9 游戏目录，输出分别为新建 TEMP 目录。
+
+### Kanta 接见迁位与两阶段菜单转接
+
+[3 段 Kanta 接见正文](../../para_tranz/temporary_scripts/rule_body_kanta_audience_rc9.tsv)从旧 ID 迁至 `kdKantaAudienceInGAATG`、`kdKantaAudienceInProt` 和 `kdKantaAudienceInProtLost`，分别对应 Nashyan 令牌、仍受庇护和失去庇护。条件、变量、所有者门槛和后续选项沿用 RC9。随附 JRE 对照 26 条首次与回访轨迹及完整派发桶，没有改变原选项、评分或内存行为。
+
+[27 段两阶段转接正文](../../para_tranz/temporary_scripts/rule_body_firebest_tail_menu_rc9.tsv)覆盖 Arroyo、Menes、Ulmus、Virens、Elek、学院、Daud、左径及 Rao。守卫核对原版挂载、转接条件、局部赋值、间接派发和末端菜单。随附 JRE 对照 1,916 条轨迹、4 组同分对照，以及 80 组末端选项（含原版条件抑制）；只有批准的正文变化。两批合计只写 30 个 `text` 字段，其他 673 个文件字节相同；双版内容与原版派发已核对，未实机。
+
+RC9 原版读取器按最多 1 MiB 分块独立解码 UTF-8。仅叠加 27 段时，字节偏移 3,145,728 切开了不在本批的 `ZGRacknowledgeChurchOpsG$options` 的「荒」，原版全表回读拒绝。下列顺序合入的 3 段 Kanta 正文均有独立迁位证据，未增加填充字节或跳过校验；合包回读显示 10,627 个 ID 不变、合计精确变更 30 个正文。后续改动仍需复核完整数据层的原版 UTF-8 回读，不能因为本次组合通过而推定以后无跨块问题。
+
+```powershell
+$Stock = "$Core/data/campaign/rules.csv"
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_kanta_audience_rc9 --baseline $CheckedLayer --stock $Stock --output $KantaLayer
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_firebest_tail_menu_rc9 --baseline $KantaLayer --stock $Stock --output $NewLayer
+.\para_tranz\temporary_scripts\rule_body_kanta_audience_rc9_native.ps1 -Core $Core -Baseline $CheckedLayer -Layer $KantaLayer -Logs $KantaLogs
+.\para_tranz\temporary_scripts\rule_body_firebest_tail_menu_rc9_native.ps1 -Core $Core -Baseline $KantaLayer -Layer $NewLayer -Logs $HandoffLogs
+```
 
 ### 选项悬停提示
 

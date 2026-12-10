@@ -1,0 +1,419 @@
+{
+  "rc8": {
+    "buckets": {
+      "KDKantaRouteTo": [
+        "kdKantaFirstIntroRouteToGAATG",
+        "kdKantaFirstIntroRouteToKP"
+      ]
+    },
+    "scopes": {
+      "gaATG_kantaMeeting2": [
+        "gaATGkantaMeeting2"
+      ],
+      "kd_kantaIntro5": [
+        "kdKantaFirstIntro5"
+      ],
+      "kd_kantaRevisit3": [
+        "kdLandingRevisit3"
+      ],
+      "kpAudience1": [
+        "kpAudienceHasProtection",
+        "kpAudienceHadProtection",
+        "kpAudience1"
+      ]
+    },
+    "publishers": {
+      "kd_kantaRevisit3": [
+        "kdLandingRevisit2"
+      ],
+      "gaATG_kantaMeeting2": [
+        "kdKantaFirstIntroRouteToGAATG"
+      ],
+      "KDKantaRouteTo": [],
+      "kd_kantaIntro5": [
+        "kdKantaFirstIntro4kneel",
+        "kdKantaFirstIntro4stand"
+      ],
+      "kpLeave2": [
+        "kpAudienceHasProtection",
+        "kpAudienceHadProtection",
+        "kpGiftsLeaveSel"
+      ],
+      "kpAudience1": [],
+      "KDaudienceIntro": []
+    },
+    "refs": {
+      "kd_kantaRevisit3": [],
+      "gaATG_kantaMeeting2": [],
+      "KDKantaRouteTo": [
+        "kdKantaFirstIntro5",
+        "kdLandingRevisit3"
+      ],
+      "kd_kantaIntro5": [],
+      "kpLeave2": [],
+      "kpAudience1": [
+        "kdKantaFirstIntroRouteToKP"
+      ],
+      "KDaudienceIntro": []
+    },
+    "fields": {
+      "gaATGkantaMeeting2": [
+        "DialogOptionSelected",
+        "$option == gaATG_kantaMeeting2",
+        "",
+        "gaATG_kantaMeetingThief:\"I am no thief. I come openly, having taken this prize from your kin.\"\ngaATG_kantaServicesForZal:\"I'll waste no time. I'm here for Elissa Zal.\"\n"
+      ],
+      "kdKantaFirstIntro4kneel": [
+        "DialogOptionSelected",
+        "$option == kd_kantaIntro4kneel",
+        "",
+        "kd_kantaIntro5:Continue"
+      ],
+      "kdKantaFirstIntro4stand": [
+        "DialogOptionSelected",
+        "$option == kd_kantaIntro4stand",
+        "AdjustRepActivePerson COOPERATIVE 5",
+        "kd_kantaIntro5:Continue"
+      ],
+      "kdKantaFirstIntro5": [
+        "DialogOptionSelected",
+        "$option == kd_kantaIntro5",
+        "FireBest KDKantaRouteTo\n$global.didKantasDenIntro = true",
+        ""
+      ],
+      "kdKantaFirstIntroRouteToGAATG": [
+        "KDKantaRouteTo",
+        "$market.gaATG_talkToKanta",
+        "",
+        "gaATG_kantaMeeting2:Continue"
+      ],
+      "kdKantaFirstIntroRouteToKP": [
+        "KDKantaRouteTo",
+        "!$market.gaATG_talkToKanta",
+        "$option = kpAudience1 0\nFireBest DialogOptionSelected",
+        ""
+      ],
+      "kdLandingRevisit2": [
+        "DialogOptionSelected",
+        "$option == kd_kantaRevisit2",
+        "BeginConversation kanta false true\nShowSecondPerson cydonia",
+        "kd_kantaRevisit3:Continue"
+      ],
+      "kdLandingRevisit3": [
+        "DialogOptionSelected",
+        "$option == kd_kantaRevisit3",
+        "FireBest KDKantaRouteTo",
+        ""
+      ],
+      "kpAudience1": [
+        "DialogOptionSelected",
+        "$option == kpAudience1",
+        "",
+        "kpAudience2:Continue"
+      ],
+      "kpAudienceHadProtection": [
+        "DialogOptionSelected",
+        "$option == kpAudience1\n!$player.kantaProtection\n$player.everHadKantaProtection",
+        "",
+        "kpLeave2:Leave"
+      ],
+      "kpAudienceHasProtection": [
+        "DialogOptionSelected",
+        "$option == kpAudience1\n$player.kantaProtection",
+        "",
+        "kpLeave2:Leave"
+      ],
+      "kpGiftsLeaveSel": [
+        "DialogOptionSelected",
+        "$option == kpLeave",
+        "",
+        "kpLeave2:Leave"
+      ]
+    }
+  },
+  "rc9": {
+    "buckets": {
+      "KDaudienceIntro": [
+        "kdKantaAudienceInGAATG",
+        "kdKantaAudienceIn",
+        "kdKantaAudienceInColNoProt",
+        "kdKantaAudienceInProt",
+        "kdKantaAudienceInProtLost",
+        "kpAudience1StoleZal",
+        "kpAudience1StoleZalRaid",
+        "kdKantaAudience1Bluffs"
+      ],
+      "kdKantaAudienceHubOpts": [
+        "kdKantaAudienceHubNashA",
+        "kdKantaAudienceHubNashB",
+        "kdKantaAudienceHubNashC",
+        "kdKantaAudienceHubNashD",
+        "kdKantaAudienceHubNashE",
+        "kdKantaAudienceHubA",
+        "kdKantaAudienceHubLeave",
+        "kdKantaAudienceHubGAATG"
+      ],
+      "FireAllIntercept": [
+        "gaATGkantasDenHostileOverride1"
+      ]
+    },
+    "scopes": {
+      "gaATG_kantaMeeting2": [
+        "gaATGkantaMeeting2"
+      ],
+      "kd_kantaIntro5": [
+        "kdKantaFirstIntro5"
+      ],
+      "kd_kantaRevisit3": [
+        "kdLandingRevisit3"
+      ],
+      "kpAudience1": [],
+      "kp_audienceBluffs2": [
+        "kdKantaAudience1Bluffs2"
+      ],
+      "kp_stoleZal2": [
+        "kpAudience1StoleZal2"
+      ]
+    },
+    "publishers": {
+      "kdKantaAudienceHubOpts": [],
+      "kd_kantaRevisit3": [
+        "kdLandingRevisit2"
+      ],
+      "kp_audienceBluffs2": [
+        "kdKantaAudience1Bluffs"
+      ],
+      "gaATG_kantaMeeting2": [
+        "kdKantaAudienceInGAATG"
+      ],
+      "KDKantaRouteTo": [],
+      "kd_kantaIntro5": [
+        "kdKantaFirstIntro4kneel",
+        "kdKantaFirstIntro4stand"
+      ],
+      "kpLeave2": [
+        "kpGiftsLeaveSel"
+      ],
+      "kpAudience1": [],
+      "kp_stoleZal2": [],
+      "KDaudienceIntro": []
+    },
+    "refs": {
+      "kdKantaAudienceHubOpts": [
+        "gaATGkantaMeeting2",
+        "gaATGkantaMeetingThief",
+        "kdKantaAudienceIn",
+        "kdKantaAudienceInColNoProt",
+        "kdKantaAudienceInProt",
+        "kdKantaAudienceInProtLost",
+        "kdKantaAudience1Bluffs2"
+      ],
+      "kd_kantaRevisit3": [],
+      "kp_audienceBluffs2": [],
+      "gaATG_kantaMeeting2": [],
+      "KDKantaRouteTo": [],
+      "kd_kantaIntro5": [],
+      "kpLeave2": [],
+      "kpAudience1": [
+        "kdKantaAudienceHubGAATG",
+        "kdKantaFirstIntroRouteToKP"
+      ],
+      "kp_stoleZal2": [
+        "kpAudience1StoleZal",
+        "kpAudience1StoleZalRaid"
+      ],
+      "KDaudienceIntro": [
+        "kdKantaFirstIntro5",
+        "kdLandingRevisit3"
+      ]
+    },
+    "fields": {
+      "GAFCSiyavongStonewall1": [
+        "DialogOptionSelected",
+        "$siyavongStonewall",
+        "unset $siyavongStonewall",
+        "cutCommLinkNoText:Cut the comm link"
+      ],
+      "GAFCSiyavongStonewall1mem": [
+        "DialogOptionSelected",
+        "$siyavongStonewall\n$player.isLeagueMember",
+        "unset $siyavongStonewall",
+        "cutCommLinkNoText:Cut the comm link"
+      ],
+      "gaATGkantaMeeting2": [
+        "DialogOptionSelected",
+        "$option == gaATG_kantaMeeting2",
+        "FireAll kdKantaAudienceHubOpts",
+        ""
+      ],
+      "gaATGkantaMeetingThief": [
+        "DialogOptionSelected",
+        "$option == gaATG_kantaMeetingThief",
+        "AdjustRep pirates COOPERATIVE 1\n$doingNashyanTokenIntro2 = true 0\nFireAll kdKantaAudienceHubOpts",
+        ""
+      ],
+      "gaATGkantasDenHostileOverride1": [
+        "FireAllIntercept",
+        "$fireAllTrigger == PopulateOptions\n$menuState == main\n$market.id == kantas_den\nCall $global.gaATG_ref updateData\n$gaATG_stage == GO_TO_MAGEC_GATE score:1000",
+        "ClearText\nAddText \"Your $shipOrFleet maintains its position near $entityName.\"\nAddText \"The armored asteroid-station bristles with weapons, targeting arrays active and hungry. Small warships flit about like hornets, and the comms channels are flooded with the screech of electronic warfare.\"\nAddText \"Doing any kind of business here will not be possible until things calm down.\"",
+        "marketConsiderHostile:Consider your military options\ndefaultLeave:Leave"
+      ],
+      "kdKantaAudience1Bluffs": [
+        "KDaudienceIntro",
+        "$player.kantaBluffs > 0\n!$didBluffResponse score:5",
+        "",
+        "kp_audienceBluffs2:Continue"
+      ],
+      "kdKantaAudience1Bluffs2": [
+        "DialogOptionSelected",
+        "$option == kp_audienceBluffs2",
+        "$didBluffResponse = true 30\n$makeUseOfYou = true 0\n$presumedVisitPurpose = true 0\nAdjustRepPerson cydonia VENGEFUL -2\nFireAll kdKantaAudienceHubOpts",
+        "#kpAudiencePresume:Continue"
+      ],
+      "kdKantaAudienceHubA": [
+        "kdKantaAudienceHubOpts",
+        "!$player.kantaProtection",
+        "",
+        "kpAudienceStart:\"I seek the Warlord Kanta's protection.\""
+      ],
+      "kdKantaAudienceHubGAATG": [
+        "kdKantaAudienceHubOpts",
+        "",
+        "$option = kpAudience1 0\nFireBest DialogOptionSelected",
+        ""
+      ],
+      "kdKantaAudienceHubLeave": [
+        "kdKantaAudienceHubOpts",
+        "",
+        "",
+        "kpLeave:Say something impressive yet meaningless, then leave"
+      ],
+      "kdKantaAudienceHubNashA": [
+        "kdKantaAudienceHubOpts",
+        "$market.gaATG_talkToKanta\n$doingNashyanTokenIntro\n!$doingNashyanTokenIntro2",
+        "",
+        "gaATG_kantaMeetingThief:\"I am no thief. I come openly, having taken this prize from your kin.\""
+      ],
+      "kdKantaAudienceHubNashB": [
+        "kdKantaAudienceHubOpts",
+        "$market.gaATG_talkToKanta\n$doingNashyanTokenIntro2",
+        "",
+        "gaATG_kantaServicesForZal:\"My services. In exchange for Elissa Zal.\" "
+      ],
+      "kdKantaAudienceHubNashC": [
+        "kdKantaAudienceHubOpts",
+        "$market.gaATG_talkToKanta\n$doingNashyanTokenIntro2",
+        "",
+        "gaATG_kantaWield:\"What does the warlord desire?\""
+      ],
+      "kdKantaAudienceHubNashD": [
+        "kdKantaAudienceHubOpts",
+        "$market.gaATG_talkToKanta\n$doingNashyanTokenIntro",
+        "",
+        "gaATG_kantaServicesForZalb:\"I'll waste no time. I'm here for Elissa Zal.\""
+      ],
+      "kdKantaAudienceHubNashE": [
+        "kdKantaAudienceHubOpts",
+        "$market.gaATG_talkToKanta\n!$doingNashyanTokenIntro\n!$doingNashyanTokenIntro2",
+        "",
+        "gaATG_kantaServicesForZalc:\"I'm here for Elissa Zal.\""
+      ],
+      "kdKantaAudienceIn": [
+        "KDaudienceIntro",
+        "!$player.kantaProtection\n!$player.everHadKantaProtection",
+        "FireAll kdKantaAudienceHubOpts",
+        ""
+      ],
+      "kdKantaAudienceInColNoProt": [
+        "KDaudienceIntro",
+        "!$player.kantaProtection\n!$player.everHadKantaProtection\n$player.numColonies > 0",
+        "FireAll kdKantaAudienceHubOpts",
+        ""
+      ],
+      "kdKantaAudienceInGAATG": [
+        "KDaudienceIntro",
+        "$market.gaATG_talkToKanta score:1000\n$global.kd_usedNasyanToken\n!$didNashyanToken",
+        "$didNashyanToken = true\n$doingNashyanTokenIntro = true 0",
+        "gaATG_kantaMeeting2:Continue"
+      ],
+      "kdKantaAudienceInProt": [
+        "KDaudienceIntro",
+        "$player.kantaProtection",
+        "FireAll kdKantaAudienceHubOpts",
+        ""
+      ],
+      "kdKantaAudienceInProtLost": [
+        "KDaudienceIntro",
+        "!$player.kantaProtection\n$player.everHadKantaProtection",
+        "FireAll kdKantaAudienceHubOpts",
+        ""
+      ],
+      "kdKantaFirstIntro4kneel": [
+        "DialogOptionSelected",
+        "$option == kd_kantaIntro4kneel",
+        "",
+        "kd_kantaIntro5:Continue"
+      ],
+      "kdKantaFirstIntro4stand": [
+        "DialogOptionSelected",
+        "$option == kd_kantaIntro4stand",
+        "AdjustRepActivePerson COOPERATIVE 5",
+        "kd_kantaIntro5:Continue"
+      ],
+      "kdKantaFirstIntro5": [
+        "DialogOptionSelected",
+        "$option == kd_kantaIntro5",
+        "FireBest KDaudienceIntro\n$global.didKantasDenIntro = true",
+        ""
+      ],
+      "kdKantaFirstIntroRouteToKP": [
+        "KDKantaRouteTo",
+        "!$market.gaATG_talkToKanta",
+        "$option = kpAudience1 0\nFireBest DialogOptionSelected",
+        ""
+      ],
+      "kdLandingRevisit2": [
+        "DialogOptionSelected",
+        "$option == kd_kantaRevisit2",
+        "BeginConversation kanta false true\nShowSecondPerson cydonia",
+        "kd_kantaRevisit3:Continue"
+      ],
+      "kdLandingRevisit3": [
+        "DialogOptionSelected",
+        "$option == kd_kantaRevisit3",
+        "FireBest KDaudienceIntro",
+        ""
+      ],
+      "kpAudience1StoleZal": [
+        "KDaudienceIntro",
+        "$global.gaATG_missionCompleted\n!$global.gaATG_gotZalViaRaid\n!$didZalResponse",
+        "$option = kp_stoleZal2 0\nFireBest DialogOptionSelected",
+        ""
+      ],
+      "kpAudience1StoleZal2": [
+        "DialogOptionSelected",
+        "$option == kp_stoleZal2",
+        "$didZalResponse = true\n$assumeGift = true 0\n$presumedVisitPurpose = true 0\n$global.kantaPettyRevenge++",
+        "kpAudienceStart:Continue"
+      ],
+      "kpAudience1StoleZalRaid": [
+        "KDaudienceIntro",
+        "$global.gaATG_missionCompleted\n$global.gaATG_gotZalViaRaid\n!$didZalResponse",
+        "$option = kp_stoleZal2 0\nFireBest DialogOptionSelected",
+        ""
+      ],
+      "kpGiftsLeaveSel": [
+        "DialogOptionSelected",
+        "$option == kpLeave",
+        "",
+        "kpLeave2:Leave"
+      ],
+      "ttli_noRepaymentMessageMajor": [
+        "DialogOptionSelected",
+        "CallEvent $global.ttli_unpaidEventRef isMajorLoan\n$option == ttli_continue2",
+        "CallEvent $global.ttli_unpaidEventRef noPaymentMessage\nAddText \"You recall the name immediately, as well as the ageless face of the Tri-Tachyon investor that appears on your screen. \\\"I'm disappointed\\\" is all $heOrShe says before the recording ends.\"",
+        "0:ttli_continue3:Continue"
+      ]
+    }
+  }
+}
