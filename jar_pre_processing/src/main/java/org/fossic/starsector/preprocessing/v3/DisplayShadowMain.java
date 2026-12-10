@@ -59,6 +59,7 @@ public final class DisplayShadowMain {
         var personNone = obfMap.owner(PersonNoneDisplayPatch.OWNER);
         var crNoun = obfMap.owner(CombatReadinessNounDisplayPatch.OWNER);
         var shipDetail = obfMap.owner(ShipDetailStatDisplayPatch.OWNER);
+        var fighterWing = obfMap.owner(FighterWingPhaseDisplayPatch.OWNER);
         var saveManager = obfMap.owner(AutosaveTitleDisplayPatch.MANAGER);
         var saveWidget = obfMap.owner(AutosaveTitleDisplayPatch.WIDGET);
         var colony = obfMap.owner(ColonyWarningDisplayPatch.OWNER);
@@ -96,6 +97,8 @@ public final class DisplayShadowMain {
                     ShipDetailStatDisplayPatch.apply(map, before, after);
                     ShipDetailPhaseDisplayPatch.apply(map, before, after);
                 })),
+                Map.entry(fighterWing.entry(), bake(stock.resolve(OBF), input.resolve(OBF), fighterWing, sites,
+                        FighterWingPhaseDisplayPatch::apply)),
                 Map.entry(saveManager.entry(), bake(stock.resolve(OBF), input.resolve(OBF), saveManager, sites,
                         AutosaveTitleDisplayPatch::manager)),
                 Map.entry(saveWidget.entry(), bake(stock.resolve(OBF), input.resolve(OBF), saveWidget, sites,
@@ -117,7 +120,7 @@ public final class DisplayShadowMain {
         System.out.println("Display ASM verified: " + api.entry() + ", " + skill.entry() + ", " + picker.entry()
                 + ", " + adminCommodity.entry() + ", " + adminMarket.entry() + ", " + codex.entry() + ", " + planetTitle.entry()
                 + ", " + colony.entry() + ", " + personNone.entry() + ", " + crNoun.entry() + ", " + shipDetail.entry()
-                + ", " + saveManager.entry() + ", " + saveWidget.entry());
+                + ", " + fighterWing.entry() + ", " + saveManager.entry() + ", " + saveWidget.entry());
     }
 
     @FunctionalInterface
