@@ -1,2 +1,0 @@
-key	owner	method	descriptor	rc9_ldc	original_json	legacy_draft_json	counterexample	followup
-starfarer_obf.jar#004574	shadow/starfarer_obf/class_000511	<init>	(Lshadow/starfarer_obf/class_000257;)V	423	"Search & Destroy"	"搜索并摧毁"	标题 @423 进入 ui/ooo0 sprite 构造 @30–42，精确 equals("Search & Destroy") 控制模式字段与真实渲染文本 "Full Assault!"；不得普通回写。	右上全军突击图标；需只改构造 @41 的展示文本或单独映射该点，保留比较值及根据模式分支的样式。
