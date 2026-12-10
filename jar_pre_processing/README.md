@@ -80,10 +80,14 @@ $arguments = '"{0}" "{1}" "{2}" "{3}" "{4}"' -f $StockCore, $OrdinaryOverlay, $A
 .\mvnw.cmd compile exec:java '-Dexec.mainClass=org.fossic.starsector.preprocessing.v3.DisplayShadowMain' "-Dexec.args=$arguments"
 ```
 
-此步骤用 Tiny 定位技能面板、技能树、船体插件选择器及两个管理员提示，再核对原版方法结构、输入字面量及显示用途。
-普通输入须排除 `starfarer.api.jar#001369–001370`，保留原版统计的 `Administrator`。
-将[市场提示映射增量](../docs/paratranz/jar_v3_market_admin_mapping.tiny)与同版混淆 Jar Tiny 按类合并。
-两个 Jar 成功通过校验后才一并输出，只有五份目标类改变，`Misc.STORY` 和管理员统计的原值保持。当前特地放在普通写入之后验证，不重用结构变动后的普通位点序号，
+此步骤用 Tiny 定位技能面板、技能树、船体插件选择器、两个管理员提示及 Codex 快捷键提示，再核对原版方法结构、输入字面量及显示用途。
+普通输入须排除下列加载点：
+
+- `starfarer.api.jar#001369–001370`：管理员统计沿用原版 `Administrator`。
+- `starfarer_obf.jar#001461–001462`、`#004633–004636`、`#004671–004672`：保留商品图例／默认／Codex 模板存储与英文谓词、清理值，只在显示边界应用专用处理。
+
+将[市场提示映射增量](../docs/paratranz/jar_v3_market_admin_mapping.tiny)和 [Codex 方法映射增量](src/test/resources/v3/CodexTooltipDisplayPatch.tiny)与同版混淆 Jar Tiny 按类合并。
+两个 Jar 成功通过校验后才一并输出，只有六份目标类改变，`Misc.STORY`、管理员统计和 Codex 判断使用的原值保持。当前特地放在普通写入之后验证，不重用结构变动后的普通位点序号，
 不执行字符串解耦，也不写入正式产物。后续合并到完整 v3 构建时须保留普通点与专用点的写入边界。
 
 若要复跑船体插件点数通知的无界面回归，在此目录执行 `mvnw.cmd test-compile dependency:build-classpath`，并用随附 JRE

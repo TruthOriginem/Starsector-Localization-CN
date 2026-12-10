@@ -49,6 +49,11 @@ public final class DisplayShadowMain {
         var adminProducer = apiMap.owner(MarketAdminDisplayPatch.PRODUCER_OWNER);
         var adminCommodity = obfMap.owner(MarketAdminDisplayPatch.COMMODITY_OWNER);
         var adminMarket = obfMap.owner(MarketAdminDisplayPatch.MARKET_OWNER);
+        var codex = obfMap.owner(CodexTooltipDisplayPatch.OWNER);
+        var codexProducer = obfMap.owner(CodexTooltipDisplayPatch.PRODUCER_OWNER);
+        CodexTooltipDisplayPatch.checkProducer(codexProducer,
+                parse(new ClassReader(read(stock.resolve(OBF), codexProducer.entry()))),
+                parse(new ClassReader(read(input.resolve(OBF), codexProducer.entry()))));
         MarketAdminDisplayPatch.checkProducers(adminProducer,
                 parse(new ClassReader(read(stock.resolve(API), adminProducer.entry()))),
                 parse(new ClassReader(read(input.resolve(API), adminProducer.entry()))));
@@ -62,7 +67,8 @@ public final class DisplayShadowMain {
                 skill.entry(), bake(stock.resolve(OBF), input.resolve(OBF), skill, SkillDisplayPatch::panel),
                 picker.entry(), bake(stock.resolve(OBF), input.resolve(OBF), picker, ModPickerDisplayPatch::apply),
                 adminCommodity.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminCommodity, MarketAdminDisplayPatch::commodity),
-                adminMarket.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminMarket, MarketAdminDisplayPatch::market));
+                adminMarket.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminMarket, MarketAdminDisplayPatch::market),
+                codex.entry(), bake(stock.resolve(OBF), input.resolve(OBF), codex, CodexTooltipDisplayPatch::apply));
         var stage = Files.createTempDirectory(parent, "display-");
         try {
             rewrite(input.resolve(API), stage.resolve(API), apiEdits);
@@ -76,7 +82,7 @@ public final class DisplayShadowMain {
             }
         }
         System.out.println("Display ASM verified: " + api.entry() + ", " + skill.entry() + ", " + picker.entry()
-                + ", " + adminCommodity.entry() + ", " + adminMarket.entry());
+                + ", " + adminCommodity.entry() + ", " + adminMarket.entry() + ", " + codex.entry());
     }
 
     @FunctionalInterface
