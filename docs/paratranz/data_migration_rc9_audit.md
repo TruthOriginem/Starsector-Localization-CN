@@ -9,13 +9,13 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,667 | 5,189 条旧选项、3,298 条正文、180 条脚本的显示参数；实际写入 5,190 个选项字段 |
-| 规则同源候选待核对 | 3,633 | 高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,679 | 5,195 条旧选项、3,298 条正文、186 条脚本的显示参数；实际写入 5,196 个选项字段 |
+| 规则同源候选待核对 | 3,621 | 高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 454 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,755 条旧译已试写，5 条已核销，4,087 条待核对** |
+| **合计** | **17,847** | **13,767 条旧译已试写，5 条已核销，4,075 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,756 个写入回执对应 13,755 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,030、同源但需核对动作或标记 603、改词 340、缺旧锚 114。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,768 个写入回执对应 13,767 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,030、同源但需核对动作或标记 591、改词 340、缺旧锚 114。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -101,6 +101,14 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 带脚本的正文要求命令不依赖当前正文。旧原译脚本可相同，也可只改 `AddTextSmall` 的首个带引号显示参数；后一种情况仍逐行核对其余命令。颜色参数、变量、控制标记和同行结构必须不变，遇到依赖正文的高亮、不明派发或未知命令时挂起。独立回读全部 12,083 条 CSV 记录，差异只出现在批准的字段。用 RC9 原始表达式解析器与 `AddTextSmall.execute` 回归了 74 个命令位置：实际传入文本面板的译文和行数符合预期，颜色及其他参数不变。测试用替身接收面板调用，未模拟整场任务。
 
 最近一次新生涯实机合包包含 7,738 条规则译文、4,973 条非规则译文、35 个未映射名称与 Jar 试写。Windows 兰亭黑体 `1280×720` 窗口成功进入中文主菜单、新建 RC9 战役、保存到隔离空槽。16,141 条规则加载日志与前一合包顺序完全一致，两项已知的 `flare` 和 `module_hightech_decor` 舰体规格告警仍在。未逐条触发新增规则，命令行为由下文的 RC9 JVM 夹具验证。
+
+### 标准模式职业开局标签及悬停
+
+[六组旧职业开局](../../para_tranz/temporary_scripts/rule_new_game_choices_rc9.tsv)各成对迁移一个标签和一条 `SetTooltip` 字面量，共 12 个字段。RC9 新增 `!$extendedMode` 门槛，继续保留；太空佬仍需 `enableSpacerStart`，同 ID 的扩展模式分支原样保留。校验入口、选项 ID、优先级、唯一接收者和 CSV 逆差分，原舰队、星币、军官及难度分派未写。随附 JRE 对照原译 6 对实际悬停实参，断行和转义引号正常，未执行新游戏分派或扣款。复跑零写入。扩展模式新增职业留在 RC9 新增内容台账范围，本批不借旧词条覆盖。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_new_game_choices_rc9 --baseline $PreviousLayer --stock "$Core/data/campaign/rules.csv" --output $NewGameChoicesOut
+```
 
 ### 幽灵残骸首次接近正文
 
