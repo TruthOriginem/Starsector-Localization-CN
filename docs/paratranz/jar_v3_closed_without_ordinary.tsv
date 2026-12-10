@@ -1,6 +1,7 @@
 old_key	disposition	evidence
 starfarer.api.jar#000780	overwritten_or_unused	两版 LDC 后只 ASTORE 8，后续没有读取 local 8；显示句的 jump-point 是 @140 整段内的另一个原文，不是此加载点。
 starfarer.api.jar#000781	overwritten_or_unused	两版 LDC 后只 ASTORE 8，无后续读取；开头 isWormhole 成立直接返回，且即便第二次为 true，此值也不会流向输出。
+starfarer.api.jar#001206	overwritten_or_unused	RC9 非玩家分支 @179 的 removed 只作为 @181 的备用高亮槽 1；固定正文只含 negated，无 removed。原版和译文均不产生槽 1 的匹配，原值保留；玩家分支的独立词条 #001203 随配对正文写入。
 starfarer.api.jar#001369	asm	管理员加成由商品和市场提示的专用显示补丁覆盖。
 starfarer.api.jar#001370	internal_control	需求减免说明在 RC9 仅供数值统计，原版英文控制值保留。
 starfarer.api.jar#001617	retired_use	RC8 只用 Alpha core 为需求减免 MutableStat.modifyFlat 标注。RC9 Waystation 该 override 只有 RETURN，效果与说明同时消失。其他行业的 Alpha core 同文不对应。

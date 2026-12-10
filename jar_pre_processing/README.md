@@ -108,9 +108,9 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_catalog merge $Catalog $Bindings $Manifest
 ```
 
-当前分支已收录 10,759 个核对过的普通落点，其中 API 6,835 个，混淆 Jar 3,924 个，含两个 RC9 新点。位置和原文均在
+当前分支已收录 10,802 个核对过的普通落点，其中 API 6,849 个，混淆 Jar 3,953 个，含两个 RC9 新点。位置和原文均在
 RC9 Windows 补丁后基底确认。旧译只作为本地草稿，导出会标记为 stage 0；直接回导写入 0 条。新点和平台文件尚未冻结，不上传平台。
-本地检查这批旧译时，9,639 条符合快照文本守卫，其中 130 条使用已核实的字面百分号绑定；另有 1,120 条需单审。
+本地检查这批旧译时，9,723 条通过快照模拟审阅，其中 130 条使用已核实的字面百分号绑定，另有 1,079 条需单审。
 能通过格式守卫不代表已审核；需单审的落点保留在映射，不通过导入绕过校验。
 
 - 可跨版本维护的词条目录：[para_tranz/jar_v3/stable/](../para_tranz/jar_v3/stable/)。
@@ -118,10 +118,10 @@ RC9 Windows 补丁后基底确认。旧译只作为本地草稿，导出会标�
 - 对应两个核心 Jar 的完整 Tiny：[mappings/0.98.5a-RC9/windows/display/](mappings/0.98.5a-RC9/windows/display/)。
 
 技能说明中的字面百分号使用 [RC9 API 专用表](../para_tranz/jar_v3/bindings/0.98.5a-RC9/windows/post-display/starfarer.api.jar.literal-percent.tsv)。它是版本绑定的严格子集，列和表头完全相同；只有逐点核实 `%` 由技能界面直接显示，才复制对应行。导入规则要求有序的百分号数值（含正负号）不变，动态整数后的 `%` 保持在词条开头，脚注 `*` 数量一致。旧有控制标记及未知格式串仍拒绝。
-该表由本地版本控制维护，不出现在 ParaTranz 快照中；混淆 Jar 不传此表。对 API 回导时显式传入：
+字面百分号表和[审阅原子组表](../para_tranz/jar_v3/README.md)由本地版本控制维护，不出现在 ParaTranz 快照中。回导分支的完整 API 快照时必须显式传入两表；混淆 Jar 不传：
 
 ```powershell
-uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_snapshot import $Manifest $Reviewed $Writes --literal-percent-sites $ApiLiteralPercentSites
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_snapshot import $Manifest $Reviewed $Writes --literal-percent-sites $ApiLiteralPercentSites --review-groups para_tranz/jar_v3/review_groups/starfarer.api.jar.tsv
 ```
 
 变更专用补丁后，按 `ordinary-site-delta.tsv` 的同一指令节点和原文重绑；同时复跑两个稳定目录，不把旧序号沿用到新基底。 字面百分号表也须重新核实并更新，缺失或失配的落点不得继续沿用。

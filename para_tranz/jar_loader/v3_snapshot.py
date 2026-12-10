@@ -16,6 +16,7 @@ _OWNER = r'[\w$]+(?:/[\w$]+)*'
 _METHOD = re.compile(r'[\w$]+|<init>|<clinit>')
 _FIELD_TYPE = rf'\[*(?:[BCDFIJSZ]|L{_OWNER};)'
 _DESCRIPTOR = re.compile(rf'\((?:{_FIELD_TYPE})*\)(?:{_FIELD_TYPE}|V)')
+_REVIEW_GROUP = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]*')
 _GAME_VERSION = re.compile(r'[0-9]+(?:\.[0-9]+)+[a-z]?(?:-RC[0-9]+)?')
 _STAGES = {-1, 0, 1, 2, 3, 5, 9}
 # Default guard supports simple placeholders only.
@@ -126,6 +127,35 @@ def _read_display_percent_sites(path: Path, sites: dict[str, _Site]) -> set[str]
             raise ValueError(f'{label}: expected a literal percent in {key}')
         approved.add(key)
     return approved
+
+
+def _read_review_groups(path: Path, sites: dict[str, _Site]) -> dict[str, list[str]]:
+    groups: dict[str, list[str]] = {}
+    membership: dict[str, str] = {}
+    with path.open(encoding='utf-8') as stream:
+        if stream.readline().removesuffix('\n') != 'group\tkey':
+            raise ValueError(f'{path}:1: expected TSV header group<TAB>key')
+        for number, line in enumerate(stream, 2):
+            label = f'{path}:{number}'
+            fields = line.removesuffix('\n').split('\t')
+            if len(fields) != 2:
+                raise ValueError(f'{label}: expected group and key TSV columns')
+            group, key = fields
+            if not _REVIEW_GROUP.fullmatch(group):
+                raise ValueError(f'{label}: invalid review group ID {group!r}')
+            if key not in sites:
+                raise ValueError(f'{label}: unknown review group key {key!r}')
+            if (previous := membership.get(key)) is not None:
+                if previous == group:
+                    raise ValueError(f'{label}: duplicate member {key} in {group!r}')
+                raise ValueError(
+                    f'{label}: {key} belongs to both {previous!r} and {group!r}'
+                )
+            membership[key] = group
+            groups.setdefault(group, []).append(key)
+    if not groups:
+        raise ValueError(f'{path}: expected at least one review group member')
+    return groups
 
 
 def _read_snapshot(
@@ -263,11 +293,13 @@ def import_snapshot(
     output: Path,
     *,
     literal_percent_sites: Path | None = None,
+    review_groups: Path | None = None,
 ) -> int:
     """Emit BuildShadow TSV for active changes; check the whole snapshot first.
 
     Stage 0 and hidden entries keep the original, even if they have draft text.
-    A positive stage uses its explicit text (which can be empty, as in Jar v2).
+    Outside review groups, a positive stage can write an empty string (as in Jar v2).
+    If any group member would emit a write, all members must emit nonempty writes.
     An optional reviewed binding subset permits literal percentages at those sites.
     The pilot does not infer review status or support markup / advanced formatting.
     The snapshot must cover exactly the keys of the single-Jar manifest.
@@ -279,6 +311,17 @@ def import_snapshot(
         else set()
     )
     translations = _read_snapshot(snapshot, sites, approved)
+    if review_groups is not None:
+        for group, members in _read_review_groups(review_groups, sites).items():
+            if any(key in translations for key in members):
+                incomplete = ', '.join(
+                    key for key in members if not translations.get(key)
+                )
+                if incomplete:
+                    raise ValueError(
+                        f'{review_groups}: review group {group!r} requires nonempty '
+                        f'approved rewrites for: {incomplete}'
+                    )
     writes = ''.join(
         site.render_write(translations[key])
         for key, site in sites.items()
@@ -287,6 +330,8 @@ def import_snapshot(
     inputs = (manifest, snapshot)
     if literal_percent_sites is not None:
         inputs += (literal_percent_sites,)
+    if review_groups is not None:
+        inputs += (review_groups,)
     _write_output(output, writes, *inputs)
     return len(translations)
 
@@ -304,6 +349,9 @@ def main(argv: list[str] | None = None) -> int:
     load.add_argument('snapshot', type=Path)
     load.add_argument('output', type=Path)
     load.add_argument('--literal-percent-sites', type=Path)
+    load.add_argument(
+        '--review-groups', type=Path, help='optional same-Jar review groups TSV'
+    )
     args = parser.parse_args(argv)
     try:
         if args.command == 'export':
@@ -319,6 +367,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.snapshot,
                 args.output,
                 literal_percent_sites=args.literal_percent_sites,
+                review_groups=args.review_groups,
             )
     except (OSError, ValueError) as exc:
         parser.exit(1, f'{parser.prog}: {exc}\n')

@@ -11,6 +11,8 @@ from para_tranz.jar_loader.v3_snapshot import export_snapshot, import_snapshot, 
 _JAR = 'starfarer_obf.jar'
 _KEY = f'{_JAR}#004967'
 _OTHER = f'{_JAR}#004968'
+_UNGROUPED = f'{_JAR}#004969'
+_GROUP_HEADER = 'group\tkey\n'
 _VERSION = '0.98.5a-RC9'
 _OWNER = 'shadow/starfarer_obf/class_000551'
 _DESCRIPTOR = '(Lshadow/starfarer_obf/class_000115;Ljava/util/List;)V'
@@ -69,6 +71,7 @@ class SnapshotTest(unittest.TestCase):
         self.manifest = self.root / 'manifest.tsv'
         self.snapshot = self.root / 'snapshot.json'
         self.writes = self.root / 'writes.tsv'
+        self.groups = self.root / 'review-groups.tsv'
 
     def put_manifest(self, text: str) -> None:
         self.manifest.write_text(text, encoding='utf-8', newline='')
@@ -328,6 +331,180 @@ class SnapshotTest(unittest.TestCase):
                 self.manifest, self.snapshot, percent, literal_percent_sites=percent
             )
         self.assertEqual(percent.read_text(encoding='utf-8'), binding)
+
+    def put_review_group(self) -> None:
+        self.groups.write_text(
+            f'{_GROUP_HEADER}body-highlight\t{_KEY}\nbody-highlight\t{_OTHER}\n',
+            encoding='utf-8',
+        )
+
+    def test_review_groups_accept_complete_and_ignore_inactive_groups(self) -> None:
+        first_only = _tsv('Other', '其他', key=_UNGROUPED, ordinal=124)
+        self.put_manifest(
+            _tsv('Name') + _tsv('OK', key=_OTHER, ordinal=123) + first_only
+        )
+        self.put_review_group()
+        ungrouped = _row('Other', '其他', key=_UNGROUPED)
+        for stage, translation, other_stage in (
+            (0, '{草稿}', 0),
+            (-1, '{隐藏}', -1),
+            (2, 'Name', 0),
+        ):
+            with self.subTest(stage=stage):
+                rows = [
+                    _row('Name', translation, stage),
+                    _row('OK', '确认', other_stage, key=_OTHER),
+                ]
+                self.put_snapshot([*rows, {**ungrouped, 'stage': 0}])
+                self.assertEqual(
+                    import_snapshot(
+                        self.manifest,
+                        self.snapshot,
+                        self.writes,
+                        review_groups=self.groups,
+                    ),
+                    0,
+                )
+                self.assertEqual(self.writes.read_bytes(), b'')
+                self.put_snapshot([*rows, ungrouped])
+                self.assertEqual(
+                    import_snapshot(
+                        self.manifest,
+                        self.snapshot,
+                        self.writes,
+                        review_groups=self.groups,
+                    ),
+                    1,
+                )
+                self.assertEqual(self.writes.read_bytes(), first_only.encode('utf-8'))
+        self.put_snapshot(
+            [_row('OK', '确认', 9, key=_OTHER), ungrouped, _row('Name', '名称', 3)]
+        )
+        self.assertEqual(
+            import_snapshot(
+                self.manifest, self.snapshot, self.writes, review_groups=self.groups
+            ),
+            3,
+        )
+        self.assertEqual(
+            self.writes.read_text(encoding='utf-8'),
+            _tsv('Name', '名称')
+            + _tsv('OK', '确认', key=_OTHER, ordinal=123)
+            + first_only,
+        )
+
+    def test_incomplete_review_group_never_replaces_output(self) -> None:
+        self.put_manifest(
+            _tsv('Name')
+            + _tsv('OK', key=_OTHER, ordinal=123)
+            + _tsv('Other', key=_UNGROUPED, ordinal=124)
+        )
+        self.put_review_group()
+        self.writes.write_bytes(b'previous success')
+        for stage, translation in ((0, '确认'), (-1, '确认'), (2, 'OK'), (2, '')):
+            with self.subTest(stage=stage, translation=translation):
+                self.put_snapshot(
+                    [
+                        _row('Name', '名称'),
+                        _row('OK', translation, stage, key=_OTHER),
+                        _row('Other', '其他', key=_UNGROUPED),
+                    ]
+                )
+                with self.assertRaisesRegex(
+                    ValueError, rf"review group 'body-highlight'.*{_OTHER}"
+                ):
+                    import_snapshot(
+                        self.manifest,
+                        self.snapshot,
+                        self.writes,
+                        review_groups=self.groups,
+                    )
+                self.assertEqual(self.writes.read_bytes(), b'previous success')
+
+    def test_only_approved_empty_member_also_triggers_group(self) -> None:
+        self.put_manifest(_tsv('Name') + _tsv('OK', key=_OTHER, ordinal=123))
+        self.put_snapshot([_row('Name', ''), _row('OK', '确认', 0, key=_OTHER)])
+        self.put_review_group()
+        with self.assertRaisesRegex(ValueError, rf'nonempty.*{_KEY}.*{_OTHER}'):
+            import_snapshot(
+                self.manifest, self.snapshot, self.writes, review_groups=self.groups
+            )
+        self.assertFalse(self.writes.exists())
+        self.assertEqual(import_snapshot(self.manifest, self.snapshot, self.writes), 1)
+        self.assertEqual(self.writes.read_bytes(), _tsv('Name').encode('utf-8'))
+
+    def test_invalid_review_group_table_fails_even_for_drafts(self) -> None:
+        self.put_manifest(_tsv('Name') + _tsv('OK', key=_OTHER, ordinal=123))
+        self.put_snapshot([_row('Name', '草稿', 0), _row('OK', '', 0, key=_OTHER)])
+        row = f'group-one\t{_KEY}\n'
+        for text, error in (
+            ('', 'expected TSV header'),
+            ('key\tgroup\n' + row, 'expected TSV header'),
+            (_GROUP_HEADER, 'at least one review group member'),
+            (_GROUP_HEADER + '\n', 'expected group and key TSV columns'),
+            (_GROUP_HEADER + f'group-one\t{_KEY}\textra\n', 'expected group and key'),
+            (_GROUP_HEADER + f'\t{_KEY}\n', 'invalid review group ID'),
+            (_GROUP_HEADER + 'empty-group\t\n', 'unknown review group key'),
+            (_GROUP_HEADER + f'group-one\t{_UNGROUPED}\n', 'unknown review group key'),
+            (
+                _GROUP_HEADER + 'group-one\tstarfarer.api.jar#004967\n',
+                'unknown review group key',
+            ),
+            (_GROUP_HEADER + row + row, 'duplicate member'),
+            (_GROUP_HEADER + row + f'group-two\t{_KEY}\n', 'belongs to both'),
+        ):
+            with self.subTest(text=text):
+                self.groups.write_text(text, encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, error):
+                    import_snapshot(
+                        self.manifest,
+                        self.snapshot,
+                        self.writes,
+                        review_groups=self.groups,
+                    )
+                self.assertFalse(self.writes.exists())
+
+    def test_review_group_cli_composes_with_literal_percent_and_protects_input(
+        self,
+    ) -> None:
+        original = '25% bonus'
+        self.put_manifest(_tsv(original) + _tsv('OK', key=_OTHER, ordinal=123))
+        self.put_snapshot([_row(original, '25% 增益'), _row('OK', '确认', key=_OTHER)])
+        percent = self.root / 'literal-percent.tsv'
+        percent.write_text(_binding(original), encoding='utf-8')
+        self.put_review_group()
+        with self.assertRaisesRegex(ValueError, 'unsupported percent sequence'):
+            import_snapshot(
+                self.manifest, self.snapshot, self.writes, review_groups=self.groups
+            )
+        self.assertFalse(self.writes.exists())
+        with redirect_stdout(StringIO()) as stdout:
+            self.assertEqual(
+                main(
+                    [
+                        'import',
+                        str(self.manifest),
+                        str(self.snapshot),
+                        str(self.writes),
+                        '--literal-percent-sites',
+                        str(percent),
+                        '--review-groups',
+                        str(self.groups),
+                    ]
+                ),
+                0,
+            )
+        self.assertIn('2 entries', stdout.getvalue())
+        group_input = self.groups.read_bytes()
+        with self.assertRaisesRegex(ValueError, 'output must be distinct'):
+            import_snapshot(
+                self.manifest,
+                self.snapshot,
+                self.groups,
+                literal_percent_sites=percent,
+                review_groups=self.groups,
+            )
+        self.assertEqual(self.groups.read_bytes(), group_input)
 
     def test_invalid_manifest_is_rejected_on_export(self) -> None:
         row = _tsv('Name')
