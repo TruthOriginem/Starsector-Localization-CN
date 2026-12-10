@@ -1,0 +1,10 @@
+key	formal_raw_owner	method	ldc_ordinal	renderer_failure_count	reason
+starfarer.api.jar#000143	com/fs/starfarer/api/combat/BaseHullMod	addRequiredItemSection	30	0	普通正文不是独立 LDC；它先在 @31 append 到 StringBuilder，再由 @32 toString 跨片段进入 addPara @41；需同段核查。
+starfarer.api.jar#000144	com/fs/starfarer/api/combat/BaseHullMod	addRequiredItemSection	67	0	@68 进入 StringBuilder 构造器，后面有物品显示名拼接；不能按独立正文处理。
+starfarer.api.jar#007225	com/fs/starfarer/api/impl/hullmods/Automated	addPostDescriptionSection	41	29	固定中文高亮词已存在，短语一旦折行失去全部高亮。
+starfarer.api.jar#007228	com/fs/starfarer/api/impl/hullmods/BallisticRangefinder	addPostDescriptionSection	16	84	三个固定中文搜索词已有独立 LDC；离屏部分宽度丢失第一和/或第三段高亮。
+starfarer.api.jar#007264	com/fs/starfarer/api/impl/hullmods/ConvertedHangar	addPostDescriptionSection	14	6	槽 1、2 均为同一格式化倍率，槽 3 为重新出击时间百分比；部分宽度丢失第三段高亮。
+starfarer.api.jar#007305	com/fs/starfarer/api/impl/hullmods/HighResSensors	addPostDescriptionSection	153	0	addPara @182 后保留 Label；@195 setHighlightColors、@223 setHighlight 改写高亮，不能按本组覆盖。
+starfarer.api.jar#007316	com/fs/starfarer/api/impl/hullmods/MissileAutoloader	addPostDescriptionSection	9	77	固定中文高亮词已存在，长词组跨行丢失原预期高亮。
+starfarer.api.jar#007336	com/fs/starfarer/api/impl/hullmods/NeuralInterface	addPostDescriptionSection	17	11	正式基底传入含中英混排的 `2倍`，部分宽度丢失高亮。
+starfarer.api.jar#007354	com/fs/starfarer/api/impl/hullmods/PhaseField	addPostDescriptionSection	13	0	同一数组含 2 个数字槽和第 3 个固定中文搜索词，未覆盖相位场独立条件；不与本组一起解除守卫。
