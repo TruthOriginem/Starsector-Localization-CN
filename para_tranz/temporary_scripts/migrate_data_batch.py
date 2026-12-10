@@ -9,6 +9,7 @@ import re
 import warnings
 from bisect import bisect_left
 from collections import Counter, defaultdict
+from collections.abc import Collection
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import TypeAlias
@@ -31,9 +32,13 @@ from para_tranz.temporary_scripts.design_type_aliases import (
 )
 from para_tranz.temporary_scripts.rule_data_guards import (
     BEGIN_CONVERSATION_LITERAL,
+    CARGO_BODY_RULES,
+    CARGO_SHUTTLE_TRIGGER,
     FIRE_ALL_BODY_ROUTES,
     FIRE_ALL_INTERCEPT,
     RuleDispatchAudit,
+    cargo_special_items_match,
+    check_options,
     fire_all_option_layout,
     guard_rule,
     repair_person_token_case,
@@ -286,7 +291,14 @@ def check_manticore_history(old: str, translated: str, target: str) -> str:
 
 
 def materialize(
-    old: str, translated: str, new: str, path: str, item, rows: list[Candidate]
+    old: str,
+    translated: str,
+    new: str,
+    path: str,
+    item,
+    rows: list[Candidate],
+    *,
+    cargo: bool = False,
 ) -> tuple[str, list[str], dict[str, str]]:
     if path == MANTICORE and any(row.status == 'review_parse_warning' for row in rows):
         old = check_manticore_history(old, translated, new)
@@ -387,7 +399,9 @@ def materialize(
         if rule_inputs:
             rule, column = row.key.removeprefix('rules.csv#').rsplit('$', 1)
             orig_rule, loc_rule, target_rule = (table[rule] for table in rule_inputs)
-            if error := guard_rule(orig_rule, loc_rule, target_rule, column, dispatch):
+            if error := guard_rule(
+                orig_rule, loc_rule, target_rule, column, dispatch, cargo=cargo
+            ):
                 fixed = (
                     repair_person_token_case(
                         orig_rule[column], value, target_rule['script']
@@ -462,35 +476,54 @@ def b64_tsv(parts: tuple[str, ...]) -> str:
     )
 
 
-def verify_fire_all_v11_delta(
-    baseline: Path, result: str, item: CsvMapItem, report: list[list[str]]
+def verify_rule_batch_delta(
+    baseline: Path,
+    result: str,
+    item: CsvMapItem,
+    report: list[list[str]],
+    *,
+    batch: str,
+    version: str,
+    writes: int,
+    rule_ids: Collection[str],
 ) -> None:
-    """Pin the FireAll replay to the verified v11 rules batch and its 18 additions."""
+    """Require an exact ledger delta and byte-identical CSV outside approved text."""
     prior = json.loads((baseline / 'result.json').read_text(encoding='utf-8'))
-    expected = {f'rules.csv#{ident}$text' for ident in FIRE_ALL_BODY_ROUTES}
+    expected = {f'rules.csv#{ident}$text' for ident in rule_ids}
     changed = set()
     if len(prior) != len(report) or len({row[2] for row in prior}) != len(prior):
-        raise ValueError('v11 台账行数或唯一键不符')
+        raise ValueError(f'{version} 台账行数或唯一键不符')
     for old, new in zip(prior, report, strict=True):
         if old[:3] != new[:3] or old[:2] != ['csv', RULES]:
-            raise ValueError('v11 台账条目或顺序不符')
+            raise ValueError(f'{version} 台账条目或顺序不符')
         if old != new:
             if not (old[3].startswith('正文关联脚本') and new[3] == 'verified_write'):
-                raise ValueError(f'v11 台账状态不应变化：{old[2]}')
+                raise ValueError(f'{version} 台账状态不应变化：{old[2]}')
             changed.add(old[2])
-    if changed != expected or sum(row[3] == 'verified_write' for row in prior) != 7873:
-        raise ValueError('相对 v11 应恰好写入 18 条指定的 FireAll 正文')
+    if (
+        changed != expected
+        or sum(row[3] == 'verified_write' for row in prior) != writes
+    ):
+        raise ValueError(
+            f'相对 {version} 应恰好写入 {len(expected)} 条指定正文（{batch}）'
+        )
     prior_csv = (
         (baseline / 'overlay' / RULES)
         .read_bytes()
         .decode('utf-8', errors='surrogateescape')
     )
     before, after = (csv_sites(text, RULES, item) for text in (prior_csv, result))
-    if any(before[key].value == after[key].value for key in expected) or (
-        splice(prior_csv, [(before[key], '') for key in expected])
-        != splice(result, [(after[key], '') for key in expected])
+    if (
+        not expected <= before.keys() & after.keys()
+        or any(before[key].value == after[key].value for key in expected)
+        or splice(prior_csv, [(before[key], '') for key in expected]).encode(
+            'utf-8', errors='surrogateescape'
+        )
+        != splice(result, [(after[key], '') for key in expected]).encode(
+            'utf-8', errors='surrogateescape'
+        )
     ):
-        raise ValueError('相对 v11 的 CSV 字节差异不限于 18 条正文')
+        raise ValueError(f'相对 {version} 的 CSV 字节差异不限于 {len(expected)} 条正文')
 
 
 def fire_all_route_witnesses(
@@ -529,8 +562,61 @@ def fire_all_route_witnesses(
     return rows
 
 
+def cargo_body_witnesses(
+    audit: RuleDispatchAudit,
+    patched: dict[str, dict[str, str]],
+    written: list[str],
+) -> list[tuple[str, ...]]:
+    roots = {
+        key.removeprefix('rules.csv#').removesuffix('$text')
+        for key in written
+        if key.endswith('$text')
+    } & CARGO_BODY_RULES.keys()
+    witnesses = []
+    if 'kdKPAudienceAcceptSel' in roots:
+        overlay_audit = RuleDispatchAudit(patched)
+        if not overlay_audit.cargo_shuttle_bucket_matches or any(
+            check_options(stock['options'], patched[stock['id']]['options'])
+            for stock in audit.by_trigger[CARGO_SHUTTLE_TRIGGER]
+        ):
+            raise ValueError('交易回归夹具的穿梭机派发不一致')
+    for ident in sorted(roots):
+        stock, overlay = audit.rows[ident], patched[ident]
+        commands = audit.cargo_body_commands(stock)
+        if (
+            not commands
+            or stock['text'] == overlay['text']
+            or any(
+                stock[field] != overlay[field]
+                for field in ('trigger', 'conditions', 'script')
+            )
+            or (
+                stock['options'] != overlay['options']
+                and check_options(stock['options'], overlay['options'])
+            )
+        ):
+            raise ValueError(f'交易回归夹具的条件、脚本或选项布局不一致：{ident}')
+        witness = '\n'.join(commands)
+        witnesses.append(
+            (
+                'amount_scope' if '$' in witness else 'literal',
+                ident,
+                witness,
+                stock['text'],
+                overlay['text'],
+            )
+        )
+    return witnesses
+
+
 def write_rule_witnesses(
-    output: Path, base: str, result: str, legacy: str, written: list[str]
+    output: Path,
+    base: str,
+    result: str,
+    legacy: str,
+    written: list[str],
+    *,
+    cargo: bool = False,
 ):
     original, patched, archived = map(rule_rows, (base, result, legacy))
     token_repairs = []
@@ -580,6 +666,15 @@ def write_rule_witnesses(
             encoding='utf-8',
             newline='\n',
         )
+    if cargo:
+        (output / 'cargo-bodies.tsv').write_text(
+            ''.join(
+                b64_tsv(witness)
+                for witness in cargo_body_witnesses(body_audit, patched, written)
+            ),
+            encoding='utf-8',
+            newline='\n',
+        )
     (output / 'rule-body-command-families.tsv').write_text(
         ''.join(b64_tsv(witness) for witness in sorted(body_witnesses)),
         encoding='utf-8',
@@ -602,14 +697,22 @@ def main() -> None:
     parser.add_argument(
         '--rules', action='store_true', help='只处理经规则结构检查的显示文本'
     )
-    parser.add_argument(
+    baselines = parser.add_mutually_exclusive_group()
+    baselines.add_argument(
         '--fire-all-baseline',
         type=Path,
         help='只与 --rules 联用：核对指定 v11 批次的 7,873 条及 18 处正文差分',
     )
+    baselines.add_argument(
+        '--cargo-baseline',
+        type=Path,
+        help='只与 --rules 联用：启用 18 条交易正文，并与 7,891 条 v12 批次核对',
+    )
     args = parser.parse_args()
-    if args.fire_all_baseline and not args.rules:
-        parser.error('--fire-all-baseline 需要 --rules')
+    baseline = args.cargo_baseline or args.fire_all_baseline
+    cargo = args.cargo_baseline is not None
+    if baseline and not args.rules:
+        parser.error('批次基线需要 --rules')
     output = args.output.resolve()
     if any(
         output.is_relative_to(root.resolve())
@@ -645,8 +748,14 @@ def main() -> None:
                 parser.error(f'无效或重复的候选：{identity}')
             candidates[row.path].append(row)
             seen.add(identity)
-    if args.fire_all_baseline and set(candidates) != {RULES}:
-        parser.error('--fire-all-baseline 需要 rules.csv 的迁移台账')
+    if baseline and set(candidates) != {RULES}:
+        parser.error('批次基线需要 rules.csv 的迁移台账')
+    if cargo:
+        specs = args.target / 'data/campaign/special_items.csv'
+        if not specs.is_file() or not cargo_special_items_match(
+            specs.read_text(encoding='utf-8-sig', errors='surrogateescape')
+        ):
+            parser.error('交易批次需要 RC9 原版特殊物品的名称和插件')
     output.mkdir(exist_ok=False)
     report = []
     for path, rows in sorted(candidates.items()):
@@ -664,6 +773,7 @@ def main() -> None:
                 path,
                 items[path][0],
                 rows,
+                cargo=cargo,
             )
         except (ReviewRequired, UserWarning, csv.Error, StopIteration) as exc:
             result, written, held = '', [], {row.key: str(exc) for row in rows}
@@ -671,19 +781,33 @@ def main() -> None:
             report.append(
                 [row.kind, path, row.key, held.get(row.key, 'verified_write')]
             )
-        if args.fire_all_baseline:
+        if baseline:
             item = items[path][0]
             if path != RULES or not isinstance(item, CsvMapItem):
-                raise ValueError('v11 差分必须使用 rules.csv 映射')
-            verify_fire_all_v11_delta(args.fire_all_baseline, result, item, report)
+                raise ValueError('批次差分必须使用 rules.csv 映射')
+            verify_rule_batch_delta(
+                baseline,
+                result,
+                item,
+                report,
+                batch='交易' if cargo else 'FireAll',
+                version='v12' if cargo else 'v11',
+                writes=7891 if cargo else 7873,
+                rule_ids=CARGO_BODY_RULES if cargo else FIRE_ALL_BODY_ROUTES,
+            )
+        if path == RULES and written:
+            write_rule_witnesses(
+                output,
+                read(args.target),
+                result,
+                read(args.translation),
+                written,
+                cargo=cargo,
+            )
         if written:
             dest = output / 'overlay' / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(result.encode('utf-8', errors='surrogateescape'))
-        if path == RULES and written:
-            write_rule_witnesses(
-                output, read(args.target), result, read(args.translation), written
-            )
     (output / 'result.json').write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'
     )

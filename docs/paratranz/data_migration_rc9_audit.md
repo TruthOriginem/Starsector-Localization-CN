@@ -9,15 +9,15 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 4,997 | CSV 3,245、JSON 1,467、Java 266、TXT 19，共 665 个文件 |
-| 已隔离试写规则译文 | 7,891 | 5,000 条选项、2,829 条正文、62 条脚本的显示参数 |
-| 规则同源候选待核对 | 4,362 | 其中 3,080 条正文关联待核实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 7,909 | 5,000 条选项、2,847 条正文、62 条脚本的显示参数 |
+| 规则同源候选待核对 | 4,344 | 其中 3,062 条正文关联待核实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 501 | 单独判断用途、改词与 ID 变化 |
 | 非规则待核对 | 96 | 原文变化 76、缺文件 2、缺 key 2、位置锚点待确认 16 |
-| **合计** | **17,847** | **12,888 处已试写，4,959 处待核对** |
+| **合计** | **17,847** | **12,906 处已试写，4,941 处待核对** |
 
 ## 非规则文件隔离重建
 
-批次工具 `para_tranz.temporary_scripts.migrate_data_batch` 从 RC9 原版文件开始，逐项与 RC8 原文、旧译、盘点台账交叉核对，只替换已定位字段的原始字符区间。CSV 用稳定 ID 和字段名定位，独立回读全部记录确认行列和实际变化数；Alexson 保留注释、分隔符和未选中节点，数组项要求原文文件完全相同且旧译不改变数组及其非译文结构；Java 要求原文文件完全相同、旧原译字面量之外的源码一致（仅允许行首和行尾的空格或 Tab 差异；含文本块或 Unicode 转义时不忽略空白），回读全部字符串字面量；TXT 只处理整文件原文相同的项。补丁保留新版文件的其他字节，不复制旧文件的人工改动。含规则和配色夹具的 28 项批次测试通过。输出为隔离 `overlay/` 与逐条 `result.json`，没有写入正式 `localization/`；尚未实机遍历这一批。
+批次工具 `para_tranz.temporary_scripts.migrate_data_batch` 从 RC9 原版文件开始，逐项与 RC8 原文、旧译、盘点台账交叉核对，只替换已定位字段的原始字符区间。CSV 用稳定 ID 和字段名定位，独立回读全部记录确认行列和实际变化数；Alexson 保留注释、分隔符和未选中节点，数组项要求原文文件完全相同且旧译不改变数组及其非译文结构；Java 要求原文文件完全相同、旧原译字面量之外的源码一致（仅允许行首和行尾的空格或 Tab 差异；含文本块或 Unicode 转义时不忽略空白），回读全部字符串字面量；TXT 只处理整文件原文相同的项。补丁保留新版文件的其他字节，不复制旧文件的人工改动。含规则、配色及交易守卫的 32 项批次测试通过。输出为隔离 `overlay/` 与逐条 `result.json`，没有写入正式 `localization/`；尚未实机遍历这一批。
 
 ### Java 排版与旧皮肤语法
 
@@ -102,6 +102,12 @@ Windows 兰亭黑体 `1280×720` 窗口下复测霸主巡逻队：打开通讯�
 
 随附 JRE 对原版选项和试写后的选项各跑 159 组原文／译文对照，覆盖 22 个末端选项 ID。对照用例显示，内存分离可能让 Kanta 拦截器读取 `local` 的旧值；移除拾荒舰队设置 `$menuState` 的命令同样会使正文被拦截清空。测试覆盖实际解析、派发和文本替换边界，没有进入战役画面。
 
+### 交易正文与货物追加提示
+
+RC9 原版按 18 个规则 ID 白名单放行正文：10 条固定货物或星币，3 条特殊物品，5 条固定 ID 搭配受控的作用域变量或数值。守卫绑定原版触发器、条件和完整脚本，核对选项布局；特殊物品另核对原版名称和插件，Kanta 穿梭机入口另核对其目标桶的两个原版叶节点。不把整个交易命令族加入通用正文白名单。相对 7,891 条的 v12 规则批次，只有指定 18 个 `text` 字段变化，规则 CSV 的其他字节完全一致。
+
+随附 JRE 走实际规则和命令派发，33 对英文／中文轨迹中的交易结果、内存、追加提示和高亮保持一致，覆盖余额下限。对照确认正文联动高亮会被检测；直接定位正文的 `SetTextHighlights`、动态货物 ID、插件或穿梭机派发结构漂移均不放行。上述为隔离运行，未做实机交易验收。
+
 ## 复现
 
 从仓库根目录运行，`<RC9原版目录>` 指向 Windows 版 `starsector-core`，三个输出目录必须尚不存在，且位于输入树之外：
@@ -113,14 +119,15 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 uv run --project para_tranz --locked python -X utf8 -m unittest para_tranz.temporary_scripts.test_migrate_data_batch
 ```
 
-规则批次另输出 `add-text-small.tsv`、`text-alternatives.tsv`、`begin-conversation.txt` 和 `person-token-case.tsv`。在合格的 RC9 原版上还输出 `fire-all-routes.json`。若保留上批 7,873 条规则的输出目录，在 `--rules` 后加 `--fire-all-baseline <上批规则输出目录>`；写出前要求台账及规则 CSV 仅变化上述 18 条正文。将下列 `$Core`、`$RulesOut` 设为 RC9 原版 `starsector-core` 与规则批次输出的绝对路径，用该版随附 JRE 运行命令级回归：
+规则批次另输出 `add-text-small.tsv`、`text-alternatives.tsv`、`begin-conversation.txt` 和 `person-token-case.tsv`。在合格的 RC9 原版上还输出 `fire-all-routes.json`。若保留上批 7,873 条规则的输出目录，在 `--rules` 后加 `--fire-all-baseline <上批规则输出目录>`；写出前要求台账及规则 CSV 仅变化上述 18 条正文。交易批次改用 `--rules --cargo-baseline <7,891 条 v12 规则输出目录>`，另输出 `cargo-bodies.tsv` 供交易回归。将下列 `$Core`、`$RulesOut` 设为 RC9 原版 `starsector-core` 与规则批次输出的绝对路径，用该版随附 JRE 运行命令级回归：
 
 ```powershell
 $ClassPath = "$RulesOut;" + ((Get-ChildItem -LiteralPath $Core -Filter *.jar -File).FullName -join ';')
-javac '-J-Dfile.encoding=UTF-8' -encoding UTF-8 --release 17 -cp $ClassPath -d $RulesOut para_tranz/temporary_scripts/VerifyAddTextSmall.java para_tranz/temporary_scripts/VerifyRuleDispatch.java para_tranz/temporary_scripts/VerifyEndConversation.java para_tranz/temporary_scripts/VerifyBeginConversation.java para_tranz/temporary_scripts/VerifyRuleBodyCommandFamilies.java para_tranz/temporary_scripts/VerifyRulePersonTokenCase.java para_tranz/temporary_scripts/VerifyRuleFireAll.java
+javac '-J-Dfile.encoding=UTF-8' -encoding UTF-8 --release 17 -cp $ClassPath -d $RulesOut para_tranz/temporary_scripts/VerifyAddTextSmall.java para_tranz/temporary_scripts/VerifyRuleDispatch.java para_tranz/temporary_scripts/VerifyEndConversation.java para_tranz/temporary_scripts/VerifyBeginConversation.java para_tranz/temporary_scripts/VerifyRuleBodyCommandFamilies.java para_tranz/temporary_scripts/VerifyRulePersonTokenCase.java para_tranz/temporary_scripts/VerifyRuleFireAll.java para_tranz/temporary_scripts/VerifyRuleCargoBody.java
 & (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' --enable-preview -noverify -cp $ClassPath VerifyAddTextSmall "$RulesOut/add-text-small.tsv"
 & (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' --enable-preview -noverify -cp $ClassPath VerifyEndConversation
 & (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' "-Djava.library.path=$Core/native/windows" --enable-preview -noverify -cp $ClassPath VerifyRuleFireAll "$RulesOut/fire-all-routes.json"
+& (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' "-Djava.library.path=$Core/native/windows" --enable-preview -noverify -cp $ClassPath VerifyRuleCargoBody "$CargoRulesOut/cargo-bodies.tsv"
 & (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' --enable-preview -noverify -cp $ClassPath VerifyBeginConversation "$RulesOut/begin-conversation.txt"
 & (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' --enable-preview -noverify -cp $ClassPath VerifyRuleBodyCommandFamilies "$Core/data/campaign/rules.csv" "$PreviousRulesOverlay/data/campaign/rules.csv" "$RulesV10Out/overlay/data/campaign/rules.csv" "$RulesV10Out/rule-body-command-families.tsv"
 & (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' --enable-preview -noverify -cp $ClassPath VerifyRuleDispatch
@@ -128,4 +135,4 @@ javac '-J-Dfile.encoding=UTF-8' -encoding UTF-8 --release 17 -cp $ClassPath -d $
 & (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' "-Djava.library.path=$Core/native/windows" --enable-preview -noverify -cp $ClassPath VerifyRulePersonTokenCase "$Core/data/campaign/rules.csv" "$RulesV10Out/overlay/data/campaign/rules.csv" "$RulesOut/overlay/data/campaign/rules.csv" "$RulesOut/person-token-case.tsv"
 ```
 
-`$PreviousRulesOverlay` 指向 7,738 条规则的 overlay。`$RulesV10Out` 指向 7,840 条规则的批次目录（含 `overlay/` 和见证 TSV），用于分别验证 102 条命令批次和 33 条称谓批次。
+`$PreviousRulesOverlay` 指向 7,738 条规则的 overlay。`$RulesV10Out` 指向 7,840 条规则的批次目录（含 `overlay/` 和见证 TSV），用于分别验证 102 条命令批次和 33 条称谓批次。`$CargoRulesOut` 指向启用 `--cargo-baseline` 后生成的批次目录。

@@ -174,6 +174,167 @@ def fire_all_option_layout(text: str) -> list[tuple[str, str]] | None:
     return result
 
 
+# RC9 只批准这些完整的入口与脚本。交易命令不进入通用或递归白名单。
+# 定位元组依次为 trigger、conditions、script。字面参数和变量作用域都必须原样匹配。
+CARGO_BODY_RULES = {
+    'LCP_complySel': (
+        'DialogOptionSelected',
+        '$option == LCP_comply',
+        'MakeOtherFleetPreventDisengage hassle false\n'
+        'RemoveCommodity supplies $SP_supplies',
+    ),
+    'extr_barStoryOption1': (
+        'DialogOptionSelected',
+        '$option == extr_storyOption',
+        'RemoveCommodity credits $extr_storyCost',
+    ),
+    'gaATGpostSebestyenGetPaid2': (
+        'DialogOptionSelected',
+        '$option == gaATG_postSebestyenGetPaid2',
+        '$gotGAATGpay = true\nAddCommodity credits 200000',
+    ),
+    'gaFCKapteynBossAppeal': (
+        'DialogOptionSelected',
+        '$option == gaFC_kapteynBossBribe',
+        'AdjustRepActivePerson COOPERATIVE 10\n'
+        'RemoveCommodity credits $gaFC_kapteynBribeCost',
+    ),
+    'gaPZ_hamatsuWreckOpen1': (
+        'ShipRecoveryCustomText',
+        '$customType == wreck\n'
+        '$hamatsu score:1000\n'
+        '$global.metCallisto score:100\n'
+        '!$foundStuff',
+        'AddCredits 50000\n'
+        'AddCommodity fuel 73\n'
+        'AddCommodity supplies 126\n'
+        '$foundStuff = true',
+    ),
+    'gaPZ_hamatsuWreckOpen1NIP': (
+        'ShipRecoveryCustomText',
+        '$customType == wreck\n$hamatsu score:1000\n!$foundStuff',
+        'AddCredits 50000\n'
+        'AddCommodity fuel 73\n'
+        'AddCommodity supplies 126\n'
+        '$foundStuff = true',
+    ),
+    'gaRRMissionReturnPlayerOwes': (
+        'PickGreeting',
+        '$global.gaRR_playerOwes score:1000\n'
+        '$player.credits >= $global.gaRR_failedCredits',
+        'RemoveCommodity credits $global.gaRR_failedCredits\n'
+        'unset $global.gaRR_playerOwes\n'
+        'unset $global.gaRR_failedCredits',
+    ),
+    'gaVIPRevengeTrick3b': (
+        'DialogOptionSelected',
+        '$entity.relativeStrength <= 0\n$option == gaVIP_revTrick3',
+        'MakeOtherFleetNonHostile gaVIP true\n'
+        'MakeOtherFleetGoAway true\n'
+        'AddCommodity supplies 50\n'
+        'AddCommodity fuel 100\n'
+        'AdjustRepActivePerson COOPERATIVE 30',
+    ),
+    'kdKPAudienceAcceptSel': (
+        'DialogOptionSelected',
+        '$option == kdKP_audienceAccept',
+        '$market.kpAudience = true 3\n'
+        '$market.numAudiences++\n'
+        'RemoveCommodity credits $kpBribeAmount\n'
+        '$market.gotPermissionToLandFromSK = true 3\n'
+        'FireBest KDSKShuttleCheck',
+    ),
+    'kp1milSel': (
+        'DialogOptionSelected',
+        '$option == kpGift1mil',
+        'RemoveCommodity credits 1000000',
+    ),
+    'kpDealmakerSel': (
+        'DialogOptionSelected',
+        '$option == kpDealmaker',
+        'AddRemoveAnyItem SPECIAL dealmaker_holosuite -1',
+    ),
+    'kpDroneReplicatorSel2': (
+        'DialogOptionSelected',
+        '$option == kpDroneReplicator2',
+        'AddRemoveAnyItem SPECIAL drone_replicator -1',
+    ),
+    'kpLobsterSel': (
+        'DialogOptionSelected',
+        '$option == kpLobster',
+        'RemoveCommodity lobster 1000',
+    ),
+    'pk_diktatCreditsSel2': (
+        'DialogOptionSelected',
+        '$option == pk_diktatCredits2',
+        'AddCommodity credits 500000\n'
+        'AdjustRep sindrian_diktat -10\n'
+        'AdjustRepActivePerson -25\n'
+        'AddRemoveAnyItem SPECIAL planetkiller -1\n'
+        '$player.turnedInPlanetkiller = true\n'
+        '$global.gavePKtoDiktat = true\n'
+        '$global.soldPKtoDiktat = true\n'
+        '$player.ethosMercenary++',
+    ),
+    'rdsmPlanetGetDataDistraction': (
+        'DialogOptionSelected',
+        '$option == rdsm_getAvoidCombat',
+        'AddRemoveCommodity supplies -10',
+    ),
+    'salSMOLstory1': (
+        'DialogOptionSelected',
+        '$option == salSMOL_story1',
+        'AddCommodity drugs 100',
+    ),
+    'tut_mainContactReturnCore': (
+        'PickGreeting',
+        '$tut_mainContact score:100\n$global.tutStage == GOT_AI_CORE',
+        'ShowPersonVisual\n'
+        'AddRemoveCommodity credits 8000 true\n'
+        'AdjustRep $personFaction.id COOPERATIVE 3\n'
+        'AdjustRepActivePerson COOPERATIVE 6\n'
+        'AddRemoveCommodity gamma_core -1 true',
+    ),
+    'tut_mainGetDataWhatsInIt': (
+        'DialogOptionSelected',
+        '$option == tutCont2b',
+        'AddRemoveCommodity credits 2000 true',
+    ),
+}
+
+_CARGO_COMMANDS = frozenset(
+    {'AddCommodity', 'RemoveCommodity', 'AddRemoveCommodity', 'AddRemoveAnyItem'}
+)
+CARGO_SHUTTLE_TRIGGER = 'KDSKShuttleCheck'
+_CARGO_SHUTTLE_LEAVES = {
+    'kdSKnowStartShuttle': ('!$market.alreadyOnShuttle', 'kantasDen_visit1'),
+    'kdSKkeepTakingShuttle': ('$market.alreadyOnShuttle', 'kd_landing1'),
+}
+_CARGO_SPECIAL_ITEMS = {
+    'drone_replicator': ('Combat Drone Replicator', 'GenericSpecialItemPlugin'),
+    'dealmaker_holosuite': ('Dealmaker Holosuite', 'GenericSpecialItemPlugin'),
+    'planetkiller': ('Planetkiller', 'BaseSpecialItemPlugin'),
+}
+
+
+def cargo_special_items_match(text: str) -> bool:
+    """Do not assume a substituted special item plugin has the stock name path."""
+    found = set()
+    for row in csv.DictReader(io.StringIO(text, newline=None)):
+        ident = row.get('id', '')
+        if ident not in _CARGO_SPECIAL_ITEMS:
+            continue
+        name, plugin = _CARGO_SPECIAL_ITEMS[ident]
+        if (
+            ident in found
+            or row.get('name') != name
+            or row.get('plugin') != f'com.fs.starfarer.api.campaign.impl.items.{plugin}'
+        ):
+            return False
+        found.add(ident)
+    return found == _CARGO_SPECIAL_ITEMS.keys()
+
+
 def body_command_family(line: str) -> str | None:
     command = line.strip(' \t')
     return next(
@@ -269,6 +430,40 @@ class RuleDispatchAudit:
             and not row['options'].strip()
             and self.rows.get(ident) == row
             and self.fire_all_stock_routes
+        )
+
+    @cached_property
+    def cargo_shuttle_bucket_matches(self) -> bool:
+        bucket = self.by_trigger.get(CARGO_SHUTTLE_TRIGGER, [])
+        if len(bucket) != len(_CARGO_SHUTTLE_LEAVES):
+            return False
+        return all(
+            (leaf := self.rows.get(ident)) is not None
+            and leaf['trigger'] == CARGO_SHUTTLE_TRIGGER
+            and leaf['conditions'] == condition
+            and not leaf['script']
+            and not leaf['text']
+            and fire_all_option_layout(leaf['options']) == [(option, '')]
+            for ident, (condition, option) in _CARGO_SHUTTLE_LEAVES.items()
+        )
+
+    def cargo_body_commands(self, row: dict[str, str]) -> tuple[str, ...]:
+        """Return the exact transaction commands for a reviewed root (body only)."""
+        ident = row['id']
+        if (
+            self.rows.get(ident) != row
+            or CARGO_BODY_RULES.get(ident)
+            != (row['trigger'], row['conditions'], row['script'])
+            or (
+                ident == 'kdKPAudienceAcceptSel'
+                and not self.cargo_shuttle_bucket_matches
+            )
+        ):
+            return ()
+        return tuple(
+            line
+            for line in row['script'].split('\n')
+            if line.partition(' ')[0] in _CARGO_COMMANDS
         )
 
     def script_is_independent(
@@ -480,6 +675,8 @@ def guard_rule(
     target: dict[str, str],
     column: str,
     dispatch: RuleDispatchAudit | None = None,
+    *,
+    cargo: bool = False,
 ) -> str | None:
     for field in ('trigger', 'conditions', 'script', 'text', 'options'):
         if source[field] != target[field]:
@@ -499,7 +696,10 @@ def guard_rule(
             independent = dispatch.script_is_independent(script) or (
                 len(rule_text_alternatives(source[column])) == 1
                 and len(rule_text_alternatives(localized[column])) == 1
-                and dispatch.allows_fire_all_body(target)
+                and (
+                    dispatch.allows_fire_all_body(target)
+                    or (cargo and bool(dispatch.cargo_body_commands(target)))
+                )
             )
         else:
             independent = all(

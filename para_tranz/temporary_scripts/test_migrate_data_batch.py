@@ -1,6 +1,9 @@
 import csv
 import io
+import json
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from para_tranz.temporary_scripts import rule_data_guards
@@ -10,14 +13,19 @@ from para_tranz.temporary_scripts.migrate_data_batch import (
     RULES,
     Candidate,
     ReviewRequired,
+    cargo_body_witnesses,
     fire_all_route_witnesses,
     materialize,
+    verify_rule_batch_delta,
 )
 from para_tranz.temporary_scripts.rule_data_guards import (
+    CARGO_BODY_RULES,
+    CARGO_SHUTTLE_TRIGGER,
     FIRE_ALL_INTERCEPT,
     FIRE_ALL_LEAVES,
     RuleDispatchAudit,
     body_command_family,
+    cargo_special_items_match,
     check_options,
     check_rule_text,
     check_script_display,
@@ -214,6 +222,211 @@ class FireAllBatchTest(unittest.TestCase):
                     self.assertFalse(
                         audit.allows_fire_all_body(stock['LKEjethroIntroA'])
                     )
+
+
+class CargoBatchTest(unittest.TestCase):
+    _LOCALIZED = '中文正文 $person'
+    _STOCK = 'Original prose $person'
+    _ITEM = CsvMapItem('csv', RULES, 'id', ['text', 'options', 'script'])
+
+    @classmethod
+    def _rows(cls):
+        def row(ident, trigger, conditions, script='', text='', options=''):
+            return dict(
+                id=ident,
+                trigger=trigger,
+                conditions=conditions,
+                script=script,
+                text=text,
+                options=options,
+                notes='untouched',
+            )
+
+        roots = {
+            ident: row(ident, *layout, text=cls._STOCK)
+            for ident, layout in CARGO_BODY_RULES.items()
+        }
+        outside = dict(roots['salSMOLstory1'], id='outside', text='Outside')
+        return roots | {
+            'outside': outside,
+            'kdSKnowStartShuttle': row(
+                'kdSKnowStartShuttle',
+                CARGO_SHUTTLE_TRIGGER,
+                '!$market.alreadyOnShuttle',
+                options='kantasDen_visit1:Shuttle',
+            ),
+            'kdSKkeepTakingShuttle': row(
+                'kdSKkeepTakingShuttle',
+                CARGO_SHUTTLE_TRIGGER,
+                '$market.alreadyOnShuttle',
+                options='kd_landing1:Dock',
+            ),
+        }
+
+    @staticmethod
+    def _csv(table):
+        with io.StringIO(newline='') as output:
+            writer = csv.DictWriter(output, fieldnames=list(next(iter(table.values()))))
+            writer.writeheader()
+            writer.writerows(table.values())
+            return output.getvalue()
+
+    def test_only_opted_in_bodies_are_written_and_byte_delta_is_strict(self):
+        stock = self._rows()
+        texts = {ident: self._LOCALIZED for ident in CARGO_BODY_RULES} | {
+            'outside': '另一个'
+        }
+        translated = {
+            ident: dict(row, text=texts[ident]) if ident in texts else row
+            for ident, row in stock.items()
+        }
+        plan = [
+            Candidate(
+                'csv',
+                RULES,
+                f'rules.csv#{ident}$text',
+                'same_key_same_source_candidate',
+                stock[ident]['text'],
+                value,
+                stock[ident]['text'],
+            )
+            for ident, value in texts.items()
+        ]
+        stock_csv, translation_csv = map(self._csv, (stock, translated))
+        args = (stock_csv, translation_csv, stock_csv, RULES, self._ITEM, plan)
+        prior, unchanged, prior_holds = materialize(*args)
+        actual, written, holds = materialize(*args, cargo=True)
+        self.assertEqual(prior, stock_csv)
+        self.assertFalse(unchanged)
+        self.assertEqual(len(prior_holds), 19)
+        self.assertEqual(
+            set(written), {f'rules.csv#{ident}$text' for ident in CARGO_BODY_RULES}
+        )
+        self.assertEqual(set(holds), {'rules.csv#outside$text'})
+        self.assertEqual(actual, prior.replace(self._STOCK, self._LOCALIZED))
+        patched = rule_data_guards.rule_rows(actual)
+        witnesses = cargo_body_witnesses(RuleDispatchAudit(stock), patched, written)
+        self.assertEqual(len(witnesses), 18)
+        self.assertEqual(sum(w[0] == 'amount_scope' for w in witnesses), 5)
+        self.assertIn(
+            (
+                'amount_scope',
+                'gaRRMissionReturnPlayerOwes',
+                'RemoveCommodity credits $global.gaRR_failedCredits',
+                self._STOCK,
+                self._LOCALIZED,
+            ),
+            witnesses,
+        )
+
+        old_report = [[p.kind, p.path, p.key, prior_holds[p.key]] for p in plan]
+        report = [
+            [p.kind, p.path, p.key, holds.get(p.key, 'verified_write')] for p in plan
+        ]
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            csv_file = root / 'overlay' / RULES
+            csv_file.parent.mkdir(parents=True)
+            csv_file.write_bytes(prior.encode('utf-8'))
+            (root / 'result.json').write_text(json.dumps(old_report), encoding='utf-8')
+
+            def verify(text: str, ledger: list[list[str]]) -> None:
+                verify_rule_batch_delta(
+                    root,
+                    text,
+                    self._ITEM,
+                    ledger,
+                    batch='交易',
+                    version='v12',
+                    writes=0,
+                    rule_ids=CARGO_BODY_RULES,
+                )
+
+            verify(actual, report)
+            for bad in (
+                actual.replace('AddCommodity drugs 100', 'AddCommodity drugs 101', 1),
+                actual.replace('kantasDen_visit1:Shuttle', 'kantasDen_visit1:Board', 1),
+                actual.replace('untouched', 'changed', 1),
+                actual.replace('\r\n', '\n', 1),
+                actual.replace(self._LOCALIZED, self._STOCK, 1),
+            ):
+                with self.assertRaisesRegex(ValueError, '字节差异'):
+                    verify(bad, report)
+            outside_written = [*report[:-1], [*report[-1][:3], 'verified_write']]
+            with self.assertRaisesRegex(ValueError, '恰好写入 18 条'):
+                verify(actual, outside_written)
+
+    def test_rejects_scope_entry_hook_and_dispatch_drift(self):
+        for ident, field, text in (
+            (
+                'gaRRMissionReturnPlayerOwes',
+                'script',
+                CARGO_BODY_RULES['gaRRMissionReturnPlayerOwes'][2].replace(
+                    '$global.gaRR_failedCredits', '$gaRR_failedCredits', 1
+                ),
+            ),
+            ('gaRRMissionReturnPlayerOwes', 'trigger', 'DialogOptionSelected'),
+            ('salSMOLstory1', 'conditions', '$option == unrelated'),
+            ('salSMOLstory1', 'script', 'AddCommodity drugs 100\nHighlight "Original"'),
+            ('kpDroneReplicatorSel2', 'script', 'AddRemoveAnyItem SPECIAL $item -1'),
+            ('kdSKnowStartShuttle', 'conditions', '!$entity.alreadyOnShuttle'),
+            ('kdSKnowStartShuttle', 'script', 'Highlight "Original"'),
+            ('kdSKkeepTakingShuttle', 'text', 'Unexpected paragraph'),
+            ('kdSKkeepTakingShuttle', 'options', 'bad_action:Dock'),
+        ):
+            with self.subTest(ident=ident, field=field):
+                stock = self._rows()
+                stock[ident][field] = text
+                root = stock[
+                    'kdKPAudienceAcceptSel' if ident.startswith('kdSK') else ident
+                ]
+                localized = dict(root, text=self._LOCALIZED)
+                audit = RuleDispatchAudit(stock)
+                self.assertIn(
+                    '正文关联脚本',
+                    guard_rule(root, localized, root, 'text', audit, cargo=True) or '',
+                )
+        stock = self._rows()
+        stock['extra'] = dict(stock['kdSKkeepTakingShuttle'], id='extra')
+        self.assertFalse(RuleDispatchAudit(stock).cargo_shuttle_bucket_matches)
+
+    def test_cargo_does_not_widen_script_recursion_or_text_guards(self):
+        stock = self._rows()
+        root = stock['salSMOLstory1']
+        audit = RuleDispatchAudit(stock)
+        self.assertFalse(audit.script_is_independent(root['script']))
+        localized = dict(root, text=self._LOCALIZED)
+        for bad in (
+            dict(localized, text='中文正文 $wrong'),
+            dict(localized, text='中文正文 $person\nOR\n另一个'),
+            dict(localized, script=root['script'] + '\nHighlight "Original"'),
+        ):
+            self.assertIsNotNone(guard_rule(root, bad, root, 'text', audit, cargo=True))
+        self.assertIsNotNone(
+            guard_rule(root, localized, root, 'script', audit, cargo=True)
+        )
+
+    def test_rejects_replaced_special_item_name_or_plugin(self):
+        prefix = 'com.fs.starfarer.api.campaign.impl.items.'
+        spec = (
+            'id,name,plugin\n'
+            'drone_replicator,Combat Drone Replicator,'
+            f'{prefix}GenericSpecialItemPlugin\n'
+            'dealmaker_holosuite,Dealmaker Holosuite,'
+            f'{prefix}GenericSpecialItemPlugin\n'
+            f'planetkiller,Planetkiller,{prefix}BaseSpecialItemPlugin\n'
+        )
+        self.assertTrue(cargo_special_items_match(spec))
+        self.assertFalse(
+            cargo_special_items_match(
+                spec.replace('BaseSpecialItemPlugin', 'CustomPlugin')
+            )
+        )
+        self.assertFalse(
+            cargo_special_items_match(spec.replace('Planetkiller', 'Unverified name'))
+        )
+        self.assertFalse(cargo_special_items_match(spec + spec.splitlines()[1] + '\n'))
+        self.assertFalse(cargo_special_items_match(spec.rsplit('\n', 2)[0]))
 
 
 class DataBatchTest(unittest.TestCase):
