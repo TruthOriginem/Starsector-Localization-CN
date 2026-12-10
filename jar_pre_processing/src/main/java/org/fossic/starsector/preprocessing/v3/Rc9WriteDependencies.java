@@ -8,7 +8,7 @@ import java.util.List;
 import org.fossic.starsector.preprocessing.v3.OrdinaryShadowMain.LiteralChange;
 import org.fossic.starsector.preprocessing.v3.OrdinaryShadowMain.WritePlan;
 
-/** RC9 display sentences whose reviewed fragments depend on actual writes in both core Jars. */
+/** RC9 display sentences whose reviewed fragments depend on actual writes in one or both core Jars. */
 final class Rc9WriteDependencies {
     private record Prerequisite(String key, LiteralChange change) {}
     private record Group(String name, List<String> members, List<Prerequisite> prerequisites) {
@@ -26,7 +26,14 @@ final class Rc9WriteDependencies {
                     prerequisite(OBF_JAR, "000013", "Nebula", "星云"),
                     prerequisite(OBF_JAR, "000014", "nebula", "星云"),
                     prerequisite(OBF_JAR, "000015", "Star System", "星系"),
-                    prerequisite(OBF_JAR, "000016", "system", "星系"))));
+                    prerequisite(OBF_JAR, "000016", "system", "星系"))),
+            salvorsTally("004029", emptyPlural("004027"), emptyPlural("004028")),
+            salvorsTally("004031", emptyPlural("004030")),
+            salvorsTally("004033", emptyPlural("004032")),
+            salvorsTally("004035", emptyPlural("004034")),
+            salvorsTally("004037", emptyPlural("004036"), prerequisite(API_JAR, "004038", " of salvage", "打捞来源")),
+            salvorsTally("004042", prerequisite(API_JAR, "004041",
+                    "A log of the salvage known to be available in the ", "一份记录，列出了已知在 ")));
 
     private Rc9WriteDependencies() {}
 
@@ -55,6 +62,15 @@ final class Rc9WriteDependencies {
         for (var group : GROUPS) {
             require(!group.selected(plan), "write dependency " + group.name() + " requires Rc9BuildMain");
         }
+    }
+
+    // A body selects only its own prerequisites; existing fragment-only builds remain valid.
+    private static Group salvorsTally(String member, Prerequisite... prerequisites) {
+        return new Group("salvors-tally-" + member, List.of(api(member)), List.of(prerequisites));
+    }
+
+    private static Prerequisite emptyPlural(String id) {
+        return prerequisite(API_JAR, id, "s", "");
     }
 
     private static String api(String id) {
