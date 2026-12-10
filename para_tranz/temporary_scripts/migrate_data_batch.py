@@ -32,6 +32,9 @@ from para_tranz.temporary_scripts.design_type_aliases import (
 )
 from para_tranz.temporary_scripts.rule_data_guards import (
     BEGIN_CONVERSATION_LITERAL,
+    BORNANEW_BODY_ROUTES,
+    BORNANEW_OPTION_GATE,
+    BORNANEW_TRIGGER,
     CARGO_BODY_RULES,
     CARGO_SHUTTLE_TRIGGER,
     FIRE_ALL_BODY_ROUTES,
@@ -299,6 +302,7 @@ def materialize(
     rows: list[Candidate],
     *,
     cargo: bool = False,
+    bornanew: bool = False,
 ) -> tuple[str, list[str], dict[str, str]]:
     if path == MANTICORE and any(row.status == 'review_parse_warning' for row in rows):
         old = check_manticore_history(old, translated, new)
@@ -308,6 +312,8 @@ def materialize(
         else ()
     )
     dispatch = RuleDispatchAudit(rule_inputs[2]) if rule_inputs else None
+    if bornanew and (dispatch is None or not dispatch.bornanew_stock_routes):
+        raise ValueError('Bornanew 前置校验失败：需要完整且未改动的 RC9 原版派发布局')
     sites = index(new, path, item)
     old_sites = sites if old == new else index(old, path, item)
     if isinstance(item, JavaMapItem):
@@ -400,7 +406,13 @@ def materialize(
             rule, column = row.key.removeprefix('rules.csv#').rsplit('$', 1)
             orig_rule, loc_rule, target_rule = (table[rule] for table in rule_inputs)
             if error := guard_rule(
-                orig_rule, loc_rule, target_rule, column, dispatch, cargo=cargo
+                orig_rule,
+                loc_rule,
+                target_rule,
+                column,
+                dispatch,
+                cargo=cargo,
+                bornanew=bornanew,
             ):
                 fixed = (
                     repair_person_token_case(
@@ -609,6 +621,58 @@ def cargo_body_witnesses(
     return witnesses
 
 
+def bornanew_body_witness(
+    stock: RuleDispatchAudit, patched: dict[str, dict[str, str]], written: list[str]
+) -> dict:
+    """Link the approved text pairs and the entire bucket to the native RC9 replay."""
+    overlay = RuleDispatchAudit(patched)
+    before = stock.by_trigger[BORNANEW_TRIGGER]
+    after = overlay.by_trigger[BORNANEW_TRIGGER]
+    expected = {f'rules.csv#{ident}$text' for ident in BORNANEW_BODY_ROUTES}
+    if not (
+        stock.bornanew_stock_routes
+        and overlay.bornanew_route_shapes()
+        and expected <= set(written)
+        and [(row['id'], row['conditions']) for row in before]
+        == [(row['id'], row['conditions']) for row in after]
+    ):
+        raise ValueError('Bornanew 回归夹具的完整规则桶或正文批次不一致')
+    # The stock signature fixes the executable layout. Do not send a reduced
+    # bucket to the replay: even a foreign row may run a predicate before its gate.
+    index = []
+    routes: dict[str, list[str]] = {
+        o: [] for route in BORNANEW_BODY_ROUTES.values() for o in route
+    }
+    for row in before:
+        conditions = [
+            line.strip()
+            for line in row['conditions'].split('\n')
+            if line.strip() and not line.strip().startswith('#')
+        ]
+        gate, option = next(
+            (
+                (i, match[1])
+                for i, condition in enumerate(conditions)
+                if (match := BORNANEW_OPTION_GATE.fullmatch(condition))
+            ),
+            (-1, None),
+        )
+        index.append([row['id'], conditions, gate, option])
+        if option is not None and option in routes:
+            routes[option].append(row['id'])
+    bodies = {
+        ident: [stock.rows[ident]['text'], patched[ident]['text']]
+        for ident in BORNANEW_BODY_ROUTES
+    }
+    if any(english == chinese for english, chinese in bodies.values()):
+        raise ValueError('Bornanew 回归夹具缺少译文')
+    return {
+        'idx': index,
+        'routes': routes,
+        'roots': bodies,
+    }
+
+
 def write_rule_witnesses(
     output: Path,
     base: str,
@@ -617,6 +681,7 @@ def write_rule_witnesses(
     written: list[str],
     *,
     cargo: bool = False,
+    bornanew: bool = False,
 ):
     original, patched, archived = map(rule_rows, (base, result, legacy))
     token_repairs = []
@@ -675,6 +740,15 @@ def write_rule_witnesses(
             encoding='utf-8',
             newline='\n',
         )
+    if bornanew:
+        (output / 'bornanew-bodies.json').write_text(
+            json.dumps(
+                bornanew_body_witness(body_audit, patched, written), ensure_ascii=False
+            )
+            + '\n',
+            encoding='utf-8',
+            newline='\n',
+        )
     (output / 'rule-body-command-families.tsv').write_text(
         ''.join(b64_tsv(witness) for witness in sorted(body_witnesses)),
         encoding='utf-8',
@@ -708,15 +782,22 @@ def main() -> None:
         type=Path,
         help='只与 --rules 联用：启用 18 条交易正文，并与 7,891 条 v12 批次核对',
     )
+    baselines.add_argument(
+        '--bornanew-baseline',
+        type=Path,
+        help='只与 --rules 联用：启用 14 条 Bornanew 正文，并与 7,909 条 v13 批次核对',
+    )
     args = parser.parse_args()
-    baseline = args.cargo_baseline or args.fire_all_baseline
-    cargo = args.cargo_baseline is not None
+    baseline = args.bornanew_baseline or args.cargo_baseline or args.fire_all_baseline
+    bornanew = args.bornanew_baseline is not None
+    cargo = bornanew or args.cargo_baseline is not None
     if baseline and not args.rules:
         parser.error('批次基线需要 --rules')
     output = args.output.resolve()
     if any(
         output.is_relative_to(root.resolve())
-        for root in (args.old, args.translation, args.target)
+        for root in (args.old, args.translation, args.target, baseline)
+        if root is not None
     ):
         parser.error('输出必须在所有源树之外')
     items = defaultdict(list)
@@ -774,6 +855,7 @@ def main() -> None:
                 items[path][0],
                 rows,
                 cargo=cargo,
+                bornanew=bornanew,
             )
         except (ReviewRequired, UserWarning, csv.Error, StopIteration) as exc:
             result, written, held = '', [], {row.key: str(exc) for row in rows}
@@ -785,15 +867,31 @@ def main() -> None:
             item = items[path][0]
             if path != RULES or not isinstance(item, CsvMapItem):
                 raise ValueError('批次差分必须使用 rules.csv 映射')
+            if bornanew:
+                label, version, writes, ids = (
+                    'Bornanew',
+                    'v13',
+                    7909,
+                    BORNANEW_BODY_ROUTES,
+                )
+            elif cargo:
+                label, version, writes, ids = '交易', 'v12', 7891, CARGO_BODY_RULES
+            else:
+                label, version, writes, ids = (
+                    'FireAll',
+                    'v11',
+                    7873,
+                    FIRE_ALL_BODY_ROUTES,
+                )
             verify_rule_batch_delta(
                 baseline,
                 result,
                 item,
                 report,
-                batch='交易' if cargo else 'FireAll',
-                version='v12' if cargo else 'v11',
-                writes=7891 if cargo else 7873,
-                rule_ids=CARGO_BODY_RULES if cargo else FIRE_ALL_BODY_ROUTES,
+                batch=label,
+                version=version,
+                writes=writes,
+                rule_ids=ids,
             )
         if path == RULES and written:
             write_rule_witnesses(
@@ -803,6 +901,7 @@ def main() -> None:
                 read(args.translation),
                 written,
                 cargo=cargo,
+                bornanew=bornanew,
             )
         if written:
             dest = output / 'overlay' / path

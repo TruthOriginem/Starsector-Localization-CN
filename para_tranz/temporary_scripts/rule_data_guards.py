@@ -135,21 +135,78 @@ _FIRE_ALL_INTERCEPT_CONDITIONS = (
 _SCAVENGER_MENU_WRITE = '$menuState = fleetConvMain 0\n'
 # 这是原版 RC9 派发图的安全门槛，而非迁移文件的完整性校验。锁定原版
 # 行序及所有条件、脚本、选项，连同未迁移的选项生产者一起校验；仅核对
-# 18 个调用行会漏掉新入口或拦截器。正文和备注不参与，无关派发变动也
+# 获准调用行会漏掉新入口或拦截器。正文和备注不参与，无关派发变动也
 # 有意要求复核；不要仅换摘要来批准其他版本或模组规则。
-_FIRE_ALL_STOCK_LAYOUT = (
+_RC9_STOCK_RULE_LAYOUT = (
     '931630a6223b70c31c0747d7969b0d82acf9494f2dfe0584542da54371e88565'
 )
-_FIRE_ALL_LAYOUT_FIELDS = ('id', 'trigger', 'conditions', 'script', 'options')
+_RULE_LAYOUT_FIELDS = ('id', 'trigger', 'conditions', 'script', 'options')
 
 
-def _fire_all_layout_digest(rows: dict[str, dict[str, str]]) -> str:
-    values = [
-        [row[field] for field in _FIRE_ALL_LAYOUT_FIELDS] for row in rows.values()
-    ]
+def _rule_layout_digest(rows: dict[str, dict[str, str]]) -> str:
+    values = [[row[field] for field in _RULE_LAYOUT_FIELDS] for row in rows.values()]
     return hashlib.sha256(
         json.dumps(values, ensure_ascii=True, separators=(',', ':')).encode('ascii')
     ).hexdigest()
+
+
+# This approval is for nine actual choices in one Bornanew conversation, not a
+# rule for following arbitrary FireBest commands. The pinned stock layout also
+# covers the option publishers, competing predicates and conditions before a gate.
+BORNANEW_TRIGGER = 'DialogOptionSelected'
+_BORNANEW_OPPOSITION = 'bffi_arrestOpposition'
+_BORNANEW_ARREST = 'bffi_arrestOppo2'
+BORNANEW_BODY_ROUTES = {
+    **{
+        f'BFFIidolTalk{topic}{injury}': (f'bffi_idolTalk{topic}', _BORNANEW_OPPOSITION)
+        for topic in ('Boring', 'Trouble')
+        for injury in ('', 'Inj')
+    },
+    **{
+        f'BFFIarrestOppo{letter}{badboy}': (
+            f'bffi_arrestOppo{letter}',
+            _BORNANEW_ARREST,
+        )
+        for letter in 'ABCDE'
+        for badboy in ('', 'bb')
+    },
+}
+_BORNANEW_LEAVES = {
+    'BFFIidolTalkOpposition': (_BORNANEW_OPPOSITION, '', ('A', 'B', 'C', 'D')),
+    'BFFIidolTalkOppositionInjured': (
+        _BORNANEW_OPPOSITION,
+        '\n$global.bornanewWasShotBySedge',
+        ('E', 'A', 'C', 'D'),
+    ),
+    'BFFIarrestOppo2': (_BORNANEW_ARREST, '', ('3a', '3d', '3b', '3c')),
+    'BFFIarrestOppo2bb': (_BORNANEW_ARREST, '', ('3a', '3b', '3c')),
+}
+_BORNANEW_STONEWALL = {
+    'GAFCSiyavongStonewall1': '$siyavongStonewall',
+    'GAFCSiyavongStonewall1mem': '$siyavongStonewall\n$player.isLeagueMember',
+}
+_BORNANEW_LOAN = 'ttli_noRepaymentMessageMajor'
+_BORNANEW_LOAN_CONDITIONS = (
+    'CallEvent $global.ttli_unpaidEventRef isMajorLoan\n$option == ttli_continue2'
+)
+_BORNANEW_INJURY = 'BFFIidolTalkInjuredMomentA'
+_BORNANEW_INJURY_CONDITIONS = (
+    '$option == bffi_idolTalkTrouble\n$global.bornanewWasShotBySedge\n!$didInjuredTalk'
+)
+# Used to build the probe's full condition census, not to grant other routes.
+# The JVM checks the parsed values and evaluates every gate for all nine choices.
+BORNANEW_OPTION_GATE = re.compile(
+    r'\$option[ \t]+==[ \t]+([^\s$"=]+)(?:[ \t]+(?:score:[0-9]+|0))*\Z'
+)
+_BORNANEW_BODY_MARKUP = re.compile(r'[$%\\|<>]')
+
+
+def bornanew_literal_text(text: str) -> bool:
+    return (
+        len(rule_text_alternatives(text)) == 1
+        and not _BORNANEW_BODY_MARKUP.search(text)
+        and check_rule_text(text, text) is None
+    )
 
 
 def fire_all_option_layout(text: str) -> list[tuple[str, str]] | None:
@@ -407,7 +464,7 @@ class RuleDispatchAudit:
                 options.extend(ident for ident, _ in layout)
             if len(options) != size or len(set(options)) != size:
                 return False
-        return _fire_all_layout_digest(self.rows) == _FIRE_ALL_STOCK_LAYOUT
+        return _rule_layout_digest(self.rows) == _RC9_STOCK_RULE_LAYOUT
 
     def allows_fire_all_body(self, row: dict[str, str]) -> bool:
         ident = row['id']
@@ -430,6 +487,76 @@ class RuleDispatchAudit:
             and not row['options'].strip()
             and self.rows.get(ident) == row
             and self.fire_all_stock_routes
+        )
+
+    @cached_property
+    def bornanew_stock_routes(self) -> bool:
+        return self.bornanew_route_shapes() and (
+            _rule_layout_digest(self.rows) == _RC9_STOCK_RULE_LAYOUT
+        )
+
+    def bornanew_route_shapes(self) -> bool:
+        """Check executable route shapes in stock or the localized overlay."""
+        if len(self.by_trigger.get(BORNANEW_TRIGGER, ())) != 6546:
+            return False
+        for ident, (option, target) in BORNANEW_BODY_ROUTES.items():
+            row = self.rows.get(ident, {})
+            suffix = (
+                '\n$global.bornanewWasShotBySedge'
+                if ident.endswith('Inj')
+                else '\n$global.bornanewBadBoy > 2'
+                if ident.endswith('bb')
+                else ''
+            )
+            if not (
+                row.get('trigger') == BORNANEW_TRIGGER
+                and row.get('conditions') == f'$option == {option}{suffix}'
+                and row.get('script')
+                == f'$option = {target} 0\nFireBest {BORNANEW_TRIGGER}'
+                and not row.get('options', '').strip()
+                and bornanew_literal_text(row.get('text', ''))
+            ):
+                return False
+        for ident, (option, suffix, outputs) in _BORNANEW_LEAVES.items():
+            row = self.rows.get(ident, {})
+            if not (
+                row.get('trigger') == BORNANEW_TRIGGER
+                and row.get('conditions') == f'$option == {option}{suffix}'
+                and not row.get('script', '').strip()
+                and not row.get('text', '').strip()
+                and fire_all_option_layout(row.get('options', ''))
+                == [(f'bffi_arrestOppo{out}', '') for out in outputs]
+            ):
+                return False
+        for ident, conditions in _BORNANEW_STONEWALL.items():
+            row = self.rows.get(ident, {})
+            if not (
+                row.get('trigger') == BORNANEW_TRIGGER
+                and row.get('conditions') == conditions
+                and row.get('script') == 'unset $siyavongStonewall'
+                and row.get('text', '').strip()
+                and fire_all_option_layout(row.get('options', ''))
+                == [('cutCommLinkNoText', '')]
+            ):
+                return False
+        loan = self.rows.get(_BORNANEW_LOAN, {})
+        injury = self.rows.get(_BORNANEW_INJURY, {})
+        return (
+            loan.get('trigger') == injury.get('trigger') == BORNANEW_TRIGGER
+            and loan.get('conditions') == _BORNANEW_LOAN_CONDITIONS
+            and injury.get('conditions') == _BORNANEW_INJURY_CONDITIONS
+            and injury.get('script') == '$didInjuredTalk = true 0'
+            and injury.get('text', '').strip() != ''
+            and fire_all_option_layout(injury.get('options', ''))
+            == [('bffi_idolTalkTrouble', '')]
+        )
+
+    def allows_bornanew_body(self, row: dict[str, str], localized: str) -> bool:
+        return (
+            row['id'] in BORNANEW_BODY_ROUTES
+            and self.rows.get(row['id']) == row
+            and bornanew_literal_text(localized)
+            and self.bornanew_stock_routes
         )
 
     @cached_property
@@ -677,6 +804,7 @@ def guard_rule(
     dispatch: RuleDispatchAudit | None = None,
     *,
     cargo: bool = False,
+    bornanew: bool = False,
 ) -> str | None:
     for field in ('trigger', 'conditions', 'script', 'text', 'options'):
         if source[field] != target[field]:
@@ -699,6 +827,10 @@ def guard_rule(
                 and (
                     dispatch.allows_fire_all_body(target)
                     or (cargo and bool(dispatch.cargo_body_commands(target)))
+                    or (
+                        bornanew
+                        and dispatch.allows_bornanew_body(target, localized[column])
+                    )
                 )
             )
         else:

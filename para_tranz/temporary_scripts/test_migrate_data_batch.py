@@ -13,12 +13,15 @@ from para_tranz.temporary_scripts.migrate_data_batch import (
     RULES,
     Candidate,
     ReviewRequired,
+    bornanew_body_witness,
     cargo_body_witnesses,
     fire_all_route_witnesses,
     materialize,
     verify_rule_batch_delta,
 )
 from para_tranz.temporary_scripts.rule_data_guards import (
+    BORNANEW_BODY_ROUTES,
+    BORNANEW_TRIGGER,
     CARGO_BODY_RULES,
     CARGO_SHUTTLE_TRIGGER,
     FIRE_ALL_INTERCEPT,
@@ -102,8 +105,8 @@ class FireAllBatchTest(unittest.TestCase):
         # Pin the synthetic dispatch metadata only in tests; production needs stock RC9.
         return patch.object(
             rule_data_guards,
-            '_FIRE_ALL_STOCK_LAYOUT',
-            rule_data_guards._fire_all_layout_digest(rows),
+            '_RC9_STOCK_RULE_LAYOUT',
+            rule_data_guards._rule_layout_digest(rows),
         )
 
     def test_fire_all_only_accepts_reviewed_root_bodies_and_keeps_bytes(self):
@@ -427,6 +430,192 @@ class CargoBatchTest(unittest.TestCase):
         )
         self.assertFalse(cargo_special_items_match(spec + spec.splitlines()[1] + '\n'))
         self.assertFalse(cargo_special_items_match(spec.rsplit('\n', 2)[0]))
+
+
+class BornanewBatchTest(unittest.TestCase):
+    @staticmethod
+    def _rows():
+        def row(ident, conditions, script='', text='', options=''):
+            return dict(
+                id=ident,
+                trigger=BORNANEW_TRIGGER,
+                conditions=conditions,
+                script=script,
+                text=text,
+                options=options,
+            )
+
+        roots = {}
+        for ident, (option, target) in BORNANEW_BODY_ROUTES.items():
+            conditions = f'$option == {option}'
+            if ident.endswith('Inj'):
+                conditions += '\n$global.bornanewWasShotBySedge'
+            if ident.endswith('bb'):
+                conditions += '\n$global.bornanewBadBoy > 2'
+            roots[ident] = row(
+                ident,
+                conditions,
+                f'$option = {target} 0\nFireBest {BORNANEW_TRIGGER}',
+                'Hello',
+            )
+        destinations = [
+            (
+                'BFFIidolTalkOpposition',
+                '$option == bffi_arrestOpposition',
+                ('A', 'B', 'C', 'D'),
+            ),
+            (
+                'BFFIidolTalkOppositionInjured',
+                '$option == bffi_arrestOpposition\n$global.bornanewWasShotBySedge',
+                ('E', 'A', 'C', 'D'),
+            ),
+            (
+                'BFFIarrestOppo2',
+                '$option == bffi_arrestOppo2',
+                ('3a', '3d', '3b', '3c'),
+            ),
+            ('BFFIarrestOppo2bb', '$option == bffi_arrestOppo2', ('3a', '3b', '3c')),
+        ]
+        for ident, conditions, ids in destinations:
+            roots[ident] = row(
+                ident,
+                conditions,
+                options='\n'.join(f'bffi_arrestOppo{i}:Continue' for i in ids),
+            )
+        for ident, conditions in (
+            ('GAFCSiyavongStonewall1mem', '$siyavongStonewall\n$player.isLeagueMember'),
+            ('GAFCSiyavongStonewall1', '$siyavongStonewall'),
+        ):
+            roots[ident] = row(
+                ident,
+                conditions,
+                'unset $siyavongStonewall',
+                'Fallback',
+                'cutCommLinkNoText:Leave',
+            )
+        roots['ttli_noRepaymentMessageMajor'] = row(
+            'ttli_noRepaymentMessageMajor',
+            'CallEvent $global.ttli_unpaidEventRef isMajorLoan\n'
+            '$option == ttli_continue2',
+        )
+        roots['BFFIidolTalkInjuredMomentA'] = row(
+            'BFFIidolTalkInjuredMomentA',
+            '$option == bffi_idolTalkTrouble\n'
+            '$global.bornanewWasShotBySedge\n!$didInjuredTalk',
+            '$didInjuredTalk = true 0',
+            'Injured',
+            'bffi_idolTalkTrouble:Continue',
+        )
+        roots['unrelated'] = row(
+            'unrelated',
+            '$option == unrelated',
+            '$option = bffi_arrestOppo2 0\nFireBest DialogOptionSelected',
+            'Not in scope',
+        )
+        roots.update(
+            {
+                f'other{i}': row(f'other{i}', f'$option == stockOption{i}')
+                for i in range(6546 - len(roots))
+            }
+        )
+        return roots
+
+    def test_only_explicit_bornanew_batch_writes_the_14_bodies(self):
+        rows = self._rows()
+        keys = {
+            ident: f'rules.csv#{ident}$text'
+            for ident in (*BORNANEW_BODY_ROUTES, 'unrelated')
+        }
+        old = CargoBatchTest._csv(rows)
+        texts = {
+            ident: dict(row, text='译文') if ident in keys else row
+            for ident, row in rows.items()
+        }
+        item = CargoBatchTest._ITEM
+        plan = [
+            Candidate(
+                'csv',
+                RULES,
+                key,
+                'same_key_same_source_candidate',
+                rows[ident]['text'],
+                '译文',
+                rows[ident]['text'],
+            )
+            for ident, key in keys.items()
+        ]
+        args = (old, CargoBatchTest._csv(texts), old, RULES, item, plan)
+        with FireAllBatchTest._pin(rows):
+            self.assertEqual(materialize(*args, cargo=True)[:2], (old, []))
+            result, written, held = materialize(*args, bornanew=True)
+            self.assertEqual(len(written), 14)
+            self.assertEqual(set(written), {keys[i] for i in BORNANEW_BODY_ROUTES})
+            self.assertEqual(set(held), {keys['unrelated']})
+            self.assertEqual(result.replace('译文', 'Hello'), old)
+            witness = bornanew_body_witness(
+                RuleDispatchAudit(rows), rule_data_guards.rule_rows(result), written
+            )
+        self.assertEqual(len(witness['idx']), 6546)
+        self.assertEqual(
+            witness['routes']['bffi_arrestOppo2'],
+            ['BFFIarrestOppo2', 'BFFIarrestOppo2bb'],
+        )
+        self.assertEqual(len(witness['roots']), 14)
+
+    def test_rejects_scope_competitor_plugin_or_fallback_drift(self):
+        stock = self._rows()
+        ident = 'BFFIidolTalkBoring'
+        with FireAllBatchTest._pin(stock):
+            for rule, field, value in (
+                (
+                    ident,
+                    'script',
+                    '$entity.option = bffi_arrestOpposition 0\n'
+                    'FireBest DialogOptionSelected',
+                ),
+                ('unrelated', 'conditions', '$option == bffi_arrestOppo2'),
+                ('BFFIarrestOppo2', 'text', 'Unexpected body'),
+                (
+                    'ttli_noRepaymentMessageMajor',
+                    'conditions',
+                    'CallEvent $global.ttli_unpaidEventRef noPaymentMessage\n'
+                    '$option == ttli_continue2',
+                ),
+                (
+                    'GAFCSiyavongStonewall1mem',
+                    'script',
+                    'FireBest DialogOptionSelected',
+                ),
+                (
+                    'BFFIidolTalkInjuredMomentA',
+                    'conditions',
+                    '$option == bffi_idolTalkTrouble',
+                ),
+            ):
+                with self.subTest(rule=rule, field=field):
+                    bad = stock | {rule: dict(stock[rule], **{field: value})}
+                    root = bad[ident]
+                    self.assertIn(
+                        '正文关联脚本',
+                        guard_rule(
+                            root,
+                            dict(root, text='译文'),
+                            root,
+                            'text',
+                            RuleDispatchAudit(bad),
+                            bornanew=True,
+                        )
+                        or '',
+                    )
+            root = stock[ident]
+            audit = RuleDispatchAudit(stock)
+            for body in ('译文 $wrong', '译文\nOR\n另一段', '译文 | 控制标记'):
+                self.assertIsNotNone(
+                    guard_rule(
+                        root, dict(root, text=body), root, 'text', audit, bornanew=True
+                    )
+                )
+            self.assertFalse(audit.script_is_independent(root['script']))
 
 
 class DataBatchTest(unittest.TestCase):
