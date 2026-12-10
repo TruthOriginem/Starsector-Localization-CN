@@ -1,0 +1,13 @@
+tiny	2	0	obf	intermediary
+c	com/fs/starfarer/StarfarerLauncher	shadow/starfarer_obf/class_000001
+	m	(Z)V	<init>	<init>
+c	com/fs/starfarer/campaign/save/F	com/fs/starfarer/campaign/save/return
+c	com/fs/starfarer/campaign/save/oooO	shadow/starfarer_obf/class_000106
+	m	(Lcom/fs/starfarer/campaign/save/F;Lcom/fs/starfarer/ui/z;)V	<init>	<init>
+c	com/fs/starfarer/campaign/ui/J	shadow/starfarer_obf/class_000108
+	m	(Lcom/fs/starfarer/campaign/econ/Submarket;Z)V	recreate	method_000213
+c	com/fs/starfarer/campaign/ui/trade/B	shadow/starfarer_obf/class_000216
+	m	()V	Object.if	method_000377
+c	com/fs/starfarer/coreui/CaptainPickerDialog	shadow/starfarer_obf/class_000292
+	m	(F)V	advance	method_000504
+	m	(F)V	renderImpl	method_000505
