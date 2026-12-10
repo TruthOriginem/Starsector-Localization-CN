@@ -2262,6 +2262,8 @@ c	com/fs/starfarer/api/impl/campaign/skills/CarrierCommand$Level2	shadow/starfar
 	m	(F)Ljava/lang/String;	getEffectDescription	method_001604
 c	com/fs/starfarer/api/impl/campaign/skills/CarrierCommand$Level3	shadow/starfarer_api/class_000624
 	m	(F)Ljava/lang/String;	getEffectDescription	method_001605
+c	com/fs/starfarer/api/impl/campaign/skills/CarrierGroup$Level1	shadow/starfarer_api/class_000625
+	m	(Lcom/fs/starfarer/api/characters/MutableCharacterStatsAPI;Lcom/fs/starfarer/api/characters/SkillSpecAPI;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;F)V	createCustomDescription	method_001606
 c	com/fs/starfarer/api/impl/campaign/skills/ColonyManagement$Level0	shadow/starfarer_api/class_000626
 	m	()Ljava/lang/String;	getString	method_001607
 c	com/fs/starfarer/api/impl/campaign/skills/ColonyManagement$Level1	shadow/starfarer_api/class_000627
@@ -2351,6 +2353,8 @@ c	com/fs/starfarer/api/impl/campaign/skills/DefensiveSystems$Level3B	shadow/star
 	m	(F)Ljava/lang/String;	getEffectDescription	method_001651
 c	com/fs/starfarer/api/impl/campaign/skills/DerelictContingent$Level0	shadow/starfarer_api/class_000668
 	m	()Ljava/lang/String;	getString	method_001652
+c	com/fs/starfarer/api/impl/campaign/skills/DerelictContingent$Level1	shadow/starfarer_api/class_000669
+	m	(Lcom/fs/starfarer/api/characters/MutableCharacterStatsAPI;Lcom/fs/starfarer/api/characters/SkillSpecAPI;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;F)V	createCustomDescription	method_001654
 c	com/fs/starfarer/api/impl/campaign/skills/DerelictContingent$Level2	shadow/starfarer_api/class_000670
 	m	(F)Ljava/lang/String;	getEffectDescription	method_001655
 c	com/fs/starfarer/api/impl/campaign/skills/ElectronicWarfare$Level0	shadow/starfarer_api/class_000671
@@ -2406,6 +2410,8 @@ c	com/fs/starfarer/api/impl/campaign/skills/FighterDoctrine$Test	shadow/starfare
 	m	(F)Ljava/lang/String;	getEffectDescription	method_001682
 c	com/fs/starfarer/api/impl/campaign/skills/FighterUplink$Level1	shadow/starfarer_api/class_000697
 	m	(Lcom/fs/starfarer/api/characters/MutableCharacterStatsAPI;Lcom/fs/starfarer/api/characters/SkillSpecAPI;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;F)V	createCustomDescription	method_001683
+c	com/fs/starfarer/api/impl/campaign/skills/FighterUplink$Level2	shadow/starfarer_api/class_000698
+	m	(Lcom/fs/starfarer/api/characters/MutableCharacterStatsAPI;Lcom/fs/starfarer/api/characters/SkillSpecAPI;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;F)V	createCustomDescription	method_001684
 c	com/fs/starfarer/api/impl/campaign/skills/FleetLogistics$Level1	shadow/starfarer_api/class_000699
 	m	(F)Ljava/lang/String;	getEffectDescription	method_001685
 c	com/fs/starfarer/api/impl/campaign/skills/FleetLogistics$Level1B	shadow/starfarer_api/class_000700
