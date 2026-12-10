@@ -9,11 +9,11 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,206 | 5,111 条选项、2,968 条正文、127 条脚本的显示参数 |
-| 规则同源候选待核对 | 4,047 | 其中 2,941 条正文关联待核实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,207 | 5,112 条选项、2,968 条正文、127 条脚本的显示参数 |
+| 规则同源候选待核对 | 4,046 | 其中 2,941 条正文关联待核实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 501 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,294 处已试写，5 处已核销，4,548 处待核对** |
+| **合计** | **17,847** | **13,295 处已试写，5 处已核销，4,547 处待核对** |
 
 ## 非规则文件隔离重建
 
@@ -183,7 +183,9 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 119 条候选的触发、条件、脚本和英文选项结构在两版保持一致，仅正文改动。首批按 [63 条白名单](../../para_tranz/temporary_scripts/rule_options_first_batch_rc9.tsv)试写 55 条继续、7 条离开、1 条切断通讯；逐行核对 10,627 条规则，只改批准的 `options` 字段，保留动作 ID、顺序和 14 条另有旧译的脚本。两个基底生成的规则文件逐字节相同，对产物复跑时写入 0 条。再按 [31 条剧情白名单](../../para_tranz/temporary_scripts/rule_options_context31_rc9.tsv)写入 54 个标签（51 个动作 ID）。逐项核对两版接收规则和新版上下文，保持深渊学院三路回答、见过与未见 Caspian 的分流，以及选项原有括注和行尾空白。用实际 RC9 CSV 读取和 `OptionAdder` 核对全部 54 个 ID、顺序及接收标签；整张 CSV 只变 31 个批准字段，复跑时写入 0 条。另有 [7 条状态选项](../../para_tranz/temporary_scripts/rule_options_state_rc9.tsv)已核对打捞、跳跃准备、星门部署确认、礼貌断联和辛达巡逻。回放前检查 RC9 与合并基底的入口、关键条件与脚本、后继动作及优先级；随附 JRE 的 `OptionAdder` 对照通过 17 个实际标签，未执行任务或消耗。`BFFIapRaidOutro7` 的后继嫌疑变化，以及 `ZGRpreFirstVisitGreeting` 的邀约标记变化暂挂。`sdtuUmbraTrickVIPending1`、`gaATGcontactYaribay1`、`ZGRpostGADHOconfrontStart` 和 `sdtuPatrolAgainDidWarrantOpen` 暂挂，分别涉及答复语义、外交凭证归属、发现行为归属和转敌对时序。
 
-[10 条交易与委托选项](../../para_tranz/temporary_scripts/rule_options_transaction_rc9.tsv)覆盖 21 个按钮标签和 20 个动作 ID。对照 64 条关键规则的条件、脚本和后继，保留学院预拨与后付、故事点确认、三联报酬方向、无偿委托与拒绝／取消路径。在 13,234 条合并层复跑，10,627 条规则仅改这 10 个 `options` 字段，势力关系等已迁入正文原样保留；二次重放写入 0。这里验证路径和字段，不计作实际交易。完整派发证据与暂挂项详见 [交易守卫表](../../para_tranz/temporary_scripts/rule_options_transaction_rc9.json)。`hmdfLookAtFreighterAristo` 的 RC9 定价系数已变，待核对显示价、余额下限、实际扣款、交付与取消；`lptOfferTextBarRich` 的 Tartessus 线索有新增条件，待确认目标变量实值、报酬和一次性标记。
+[10 条交易与委托选项](../../para_tranz/temporary_scripts/rule_options_transaction_rc9.tsv)覆盖 21 个按钮标签和 20 个动作 ID。对照 64 条关键规则的条件、脚本和后继，保留学院预拨与后付、故事点确认、三联报酬方向、无偿委托与拒绝／取消路径。在 13,234 条合并层复跑，10,627 条规则仅改这 10 个 `options` 字段，势力关系等已迁入正文原样保留；二次重放写入 0。这里验证路径和字段，不计作实际交易。完整派发证据与暂挂项详见 [交易守卫表](../../para_tranz/temporary_scripts/rule_options_transaction_rc9.json)。
+
+贵族联系人旧货船另写 [1 个选项字段](../../para_tranz/temporary_scripts/rule_options_transaction_freighter_rc9.tsv)，仅购买与婉拒两个标签。用实际 RC9 定价、条件匹配、扣款和加船命令在两种语言 × 普通与 Extended 模式下做了 20 个[JRE 场景对照](../../para_tranz/temporary_scripts/rule_options_transaction_freighter_runtime/evidence.md)；样本金额 12,000／77,000，余额不足禁购，等额可买，成交只扣一次并交付同一预览船，拒绝不扣费不交船。合入完整学院层仅变该 `options` 字段。`lptOfferTextBarRich` 的 Tartessus 线索仍保留英文：在未领线索的复制存档上分别接受／拒绝，待到港记录目标变量原值、匹配规则和一次性报酬。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_first_batch --baseline $DataLayer --stock "$Core/data/campaign/rules.csv" --output $OptionsOut
@@ -197,6 +199,13 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_transaction --baseline $RelationshipOut --stock "$Core/data/campaign/rules.csv" --output $TransactionOut
+```
+
+贵族联系人旧货船可直接接学院输出。先执行规则写入，定向夹具读取同一输入层及实际输出的标签：
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_transaction --baseline $AcademyOut --stock "$Core/data/campaign/rules.csv" --output $FreighterOut --freighter-only --merge-layer
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_transaction_freighter_replay --game $Rc9Game --baseline $AcademyOut
 ```
 
 ### 选项悬停提示

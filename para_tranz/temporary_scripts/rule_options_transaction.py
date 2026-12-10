@@ -1,4 +1,4 @@
-"""Replay ten RC9 transaction labels over a caller-supplied rules.csv or overlay.
+"""Replay ten RC9 transaction option cells, or only the Aristo freighter cell.
 
 Run from the repo root with python -B -X utf8 -m
 para_tranz.temporary_scripts.rule_options_transaction --baseline ... --stock ...
@@ -10,8 +10,10 @@ import argparse
 import csv
 import json
 import re
+import shutil
 from dataclasses import dataclass
 from pathlib import Path
+from typing import cast
 
 from para_tranz.temporary_scripts.migrate_data_batch import RULES, ReviewRequired
 from para_tranz.temporary_scripts.rule_data_guards import (
@@ -28,6 +30,10 @@ from para_tranz.temporary_scripts.rule_options_first_batch import (
 )
 
 MANIFEST = Path(__file__).with_name('rule_options_transaction_rc9.tsv')
+FREIGHTER_MANIFEST = Path(__file__).with_name(
+    'rule_options_transaction_freighter_rc9.tsv'
+)
+FREIGHTER_ID = 'hmdfLookAtFreighterAristo'
 WITNESSES = Path(__file__).with_name('rule_options_transaction_rc9.json')
 TARGETS = frozenset(
     {
@@ -43,7 +49,7 @@ TARGETS = frozenset(
         'fwtOpenCommGenericAggroNoPay',
     }
 )
-HOLDS = frozenset({'hmdfLookAtFreighterAristo', 'lptOfferTextBarRich'})
+HOLDS = frozenset({'lptOfferTextBarRich'})
 DIRECT_OPTION = re.compile(r'^\s*\$option\s*==\s*([A-Za-z0-9_]+)(?:\s|$)')
 
 
@@ -73,7 +79,10 @@ def read_proof(path: Path = WITNESSES) -> Proof:
         for ids in data[bucket].values()
         for rid in ids
     }
-    if held.keys() != HOLDS or (TARGETS | HOLDS | routed) - controls.keys():
+    if (
+        held.keys() != HOLDS
+        or (TARGETS | HOLDS | routed | {FREIGHTER_ID}) - controls.keys()
+    ):
         raise ReviewRequired('交易选项证据缺少目标、暂挂项或关键规则')
     return Proof(data['direct'], data['hooks'], controls, held)
 
@@ -119,8 +128,62 @@ def read_transaction_manifest(path: Path = MANIFEST, *, proof: Proof) -> list[Ap
     return approvals
 
 
-def verify_transaction_routes(stock: str, baseline: str, proof: Proof) -> None:
-    for name, raw in (('RC9 原版', stock), ('输入合并层', baseline)):
+def read_freighter_approval(path: Path = FREIGHTER_MANIFEST) -> Approval:
+    approvals = read_option_manifest(path)
+    if len(approvals) != 1 or approvals[0].rule_id != FREIGHTER_ID:
+        raise ReviewRequired('货船增量须恰含已核准的 #63 选项')
+    approval = approvals[0]
+    if (
+        check_options(approval.source, approval.translation)
+        or option_selectors(approval.source) != ['contact_accept', 'contact_decline']
+        or any(
+            cell.splitlines() != cell.split('\n')
+            for cell in (approval.source, approval.translation)
+        )
+        or any(
+            old == new
+            for old, new in zip(
+                approval.source.split('\n'),
+                approval.translation.split('\n'),
+                strict=True,
+            )
+        )
+    ):
+        raise ReviewRequired(f'{approval.key}：批准的动作、换行或占位符结构不符')
+    return approval
+
+
+def freighter_proof(proof: Proof) -> Proof:
+    direct = {
+        action: proof.direct[action]
+        for action in ('hmdf_start', 'hmdf_look', 'contact_accept', 'contact_decline')
+    }
+    hooks = {
+        trigger: proof.hooks[trigger]
+        for trigger in (
+            'ContactPrintAcceptText',
+            'ContactPrintDeclineText',
+            'ContactPostAccept',
+        )
+    }
+    ids = {
+        rid for routes in (direct, hooks) for group in routes.values() for rid in group
+    }
+    return Proof(
+        direct,
+        hooks,
+        {rid: proof.controls[rid] for rid in ids | HOLDS},
+        proof.held_options,
+    )
+
+
+def verify_transaction_routes(
+    stock: str, baseline: str, proof: Proof, *, freighter: Approval
+) -> None:
+    for name, raw, allowed_freighter in (
+        ('RC9 原版', stock, {freighter.source}),
+        ('输入合并层', baseline, {freighter.source, freighter.translation}),
+    ):
         rows = rule_rows(raw)
         direct: dict[str, list[str]] = {action: [] for action in proof.direct}
         hooks: dict[str, list[str]] = {trigger: [] for trigger in proof.hooks}
@@ -152,16 +215,89 @@ def verify_transaction_routes(stock: str, baseline: str, proof: Proof) -> None:
         for rid, expected in proof.held_options.items():
             if rows[rid]['options'] != expected:
                 raise ReviewRequired(f'{name} {rid}：暂挂选项已变化，需先复核')
+        if rows[freighter.rule_id]['options'] not in allowed_freighter:
+            raise ReviewRequired(f'{name} {freighter.key}：不符原版或精确批准译文')
+
+
+def freighter_ledger(
+    baseline: Path, approval: Approval, *, already: bool
+) -> list[list[str]]:
+    raw: object = json.loads(
+        (baseline / 'verified-mapped.json').read_text(encoding='utf-8')
+    )
+    if not isinstance(raw, list):
+        raise ReviewRequired('合并层台账不是清单')
+    seen = set()
+    receipt = ['csv', RULES, approval.key, 'verified_write']
+    for item in raw:
+        if (
+            not isinstance(item, list)
+            or len(item) != 4
+            or not all(isinstance(value, str) for value in item)
+        ):
+            raise ReviewRequired('合并层台账行格式不符')
+        key = (item[1], item[2])
+        if key in seen:
+            raise ReviewRequired(f'合并层台账键重复：{key}')
+        seen.add(key)
+        if key == (RULES, approval.key) and item != receipt:
+            raise ReviewRequired(f'{approval.key}：台账状态不是 verified_write')
+    if ((RULES, approval.key) in seen) != already:
+        raise ReviewRequired(f'{approval.key}：输入台账与实际选项不符')
+    ledger = cast('list[list[str]]', raw)
+    return ledger if already else [*ledger, receipt]
 
 
 def write_transaction_batch(
-    baseline: Path, stock: Path, output: Path
+    baseline: Path,
+    stock: Path,
+    output: Path,
+    *,
+    freighter_only: bool = False,
+    merge_layer: bool = False,
 ) -> tuple[int, int]:
     proof = read_proof()
-    approvals = read_transaction_manifest(proof=proof)
+    freighter = read_freighter_approval()
+    if freighter_only:
+        proof = freighter_proof(proof)
+        approvals = [freighter]
+    else:
+        approvals = read_transaction_manifest(proof=proof)
     base_file = rules_file(baseline).resolve()
-    verify_transaction_routes(read_rules_file(stock), read_rules_file(base_file), proof)
-    return write_batch(base_file, stock, output, approvals=approvals)
+    base_raw = read_rules_file(base_file)
+    verify_transaction_routes(
+        read_rules_file(stock), base_raw, proof, freighter=freighter
+    )
+    if not merge_layer:
+        return write_batch(base_file, stock, output, approvals=approvals)
+
+    baseline, output = baseline.resolve(), output.resolve()
+    if not freighter_only or not baseline.is_dir() or output.is_relative_to(baseline):
+        raise ReviewRequired('完整层仅支持 #63；须指定已核对的输入层和独立输出目录')
+    ledger = freighter_ledger(
+        baseline,
+        freighter,
+        already=rule_rows(base_raw)[FREIGHTER_ID]['options'] == freighter.translation,
+    )
+    counts = write_batch(base_file, stock, output, approvals=approvals)
+
+    def ignore_patched(directory: str, _names: list[str]) -> list[str]:
+        return (
+            ['rules.csv']
+            if Path(directory) == baseline / 'overlay' / Path(RULES).parent
+            else []
+        )
+
+    shutil.copytree(
+        baseline / 'overlay',
+        output / 'overlay',
+        dirs_exist_ok=True,
+        ignore=ignore_patched,
+    )
+    (output / 'verified-mapped.json').write_text(
+        json.dumps(ledger, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'
+    )
+    return counts
 
 
 def main() -> None:
@@ -169,10 +305,22 @@ def main() -> None:
     cli.add_argument('--baseline', required=True, type=Path, help='输入层或 rules.csv')
     cli.add_argument('--stock', required=True, type=Path, help='RC9 原版 rules.csv')
     cli.add_argument('--output', required=True, type=Path, help='新的 TEMP 输出目录')
+    cli.add_argument(
+        '--freighter-only', action='store_true', help='只写 #63 的两个标签'
+    )
+    cli.add_argument(
+        '--merge-layer',
+        action='store_true',
+        help='复制输入 overlay 并追加累计台账；仅用于 --freighter-only',
+    )
     args = cli.parse_args()
     try:
         written, already = write_transaction_batch(
-            args.baseline, args.stock, args.output
+            args.baseline,
+            args.stock,
+            args.output,
+            freighter_only=args.freighter_only,
+            merge_layer=args.merge_layer,
         )
     except (OSError, ValueError, csv.Error) as exc:
         cli.error(str(exc))

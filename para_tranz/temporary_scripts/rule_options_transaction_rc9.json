@@ -8,6 +8,7 @@
     "ttwi_accept": ["ttwi_accept"],
     "ttwi_decline": ["ttwi_decline", "ttwi_declineGABA"],
     "gaRR_accept": ["gaRRMissionAccept"],
+    "hmdf_start": ["hmdfOfferTextContactAristo", "hmdfOfferTextContact"],
     "hmdf_look": ["hmdfLookAtFreighterAristo", "hmdfLookAtFreighter"],
     "contact_decline": ["contactMissionDeclineGeneric"],
     "contact_accept": ["contactMissionAcceptGeneric"],
@@ -78,6 +79,7 @@
     "contactPrintDeclineTextGeneric": ["ContactPrintDeclineText", "", "", []],
     "cheapComPostAccept": ["ContactPostAccept", "$missionId == cheapCom\n$cheapCom_variation == LOCAL", "RemoveCommodity credits $cheapCom_totalPrice\nAddCommodity $cheapCom_commodityId $cheapCom_quantity\nCall $cheapCom_ref2 repSuccess\nCall $cheapCom_ref2 addContacts", []],
     "hmdfOfferTextContactAristo": ["DialogOptionSelected", "$option == hmdf_start\n$voice == aristo", "$missionId = hmdf\nSetTextHighlights $hmdf_price", ["hmdf_look", "contact_decline"]],
+    "hmdfOfferTextContact": ["DialogOptionSelected", "$option == hmdf_start", "$missionId = hmdf\nSetTextHighlights $hmdf_price", ["hmdf_look", "contact_decline"]],
     "hmdfLookAtFreighterAristo": ["DialogOptionSelected", "$option == hmdf_look\n$voice == aristo", "Call $hmdf_ref showShip\nDoCanAffordCheck $hmdf_price contact_accept false", ["contact_accept", "contact_decline"]],
     "hmdfLookAtFreighter": ["DialogOptionSelected", "$option == hmdf_look", "Call $hmdf_ref showShip\nDoCanAffordCheck $hmdf_price contact_accept false", ["contact_accept", "contact_decline"]],
     "hmdfPostAccept": ["ContactPostAccept", "$missionId == hmdf", "ShowPersonVisual\nRemoveCommodity credits $hmdf_price\nAddShip $hmdf_member\nCall $hmdf_ref2 repSuccess\nCall $hmdf_ref2 addContacts", []],
@@ -112,11 +114,6 @@
     "FWTDefaultFailTrigger": ["FWTDefaultFailTrigger", "", "Call $entity.fwt_ref endFailure", []]
   },
   "holds": {
-    "hmdfLookAtFreighterAristo": {
-      "source_options": "contact_accept:Buy the freighter for $hmdf_price credits\ncontact_decline:Decline",
-      "evidence": "RC9 HandMeDownFreighter.<clinit>/create: BASE_PRICE_MULT 0.33→0.4；Extended 另乘 ext_shipBuyPriceMult 与 ext_worseHandMeDownFreighterPriceMult，并调整 D-mod。DoCanAffordCheck 与 hmdfPostAccept 仍共用 $hmdf_price。",
-      "review": "普通、Extended 各验标价、恰低于/等于标价时按钮状态、实际扣费、预览/交付 $hmdf_member 相同且只加一次；取消无扣费、加船或声望变化。"
-    },
     "lptOfferTextBarRich": {
       "source_options": "contact_acceptBar:Accept\ncontact_declineBarNoContinue:Decline",
       "evidence": "RC9 LuddicPilgrimTransport.create 新增 Tartessus；LPTcheckNonMarketContRichOneOff 新条件 $lpt_targetEntityName != Tartessus 门控一次性线索。未确认该变量在完成现场的实际值；不能用 $lpt_visitTargetName 推定。",
