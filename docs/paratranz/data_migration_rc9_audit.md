@@ -9,13 +9,13 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,656 | 5,185 条旧选项、3,291 条正文、180 条脚本的显示参数；实际写入 5,186 个选项字段 |
-| 规则同源候选待核对 | 3,642 | 高亮、递归派发、反射和复杂分支继续单审 |
-| 规则原文变化或旧锚点未命中 | 456 | 单独判断用途、改词与 ID 变化 |
+| 已隔离试写规则译文 | 8,660 | 5,189 条旧选项、3,291 条正文、180 条脚本的显示参数；实际写入 5,190 个选项字段 |
+| 规则同源候选待核对 | 3,640 | 高亮、递归派发、反射和复杂分支继续单审 |
+| 规则原文变化或旧锚点未命中 | 454 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,744 条旧译已试写，5 条已核销，4,098 条待核对** |
+| **合计** | **17,847** | **13,748 条旧译已试写，5 条已核销，4,094 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,745 个写入回执对应 13,744 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,037、同源但需核对动作或标记 605、改词 342、缺旧锚 114。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,749 个写入回执对应 13,748 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,037、同源但需核对动作或标记 603、改词 340、缺旧锚 114。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -473,6 +473,9 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 涉及市场快捷键、Daud 的后续信任分流、拾荒者买通或舰队状态、行星芯片、奖品获取的邻近选项仍分别待查。缺失显式优先级或改变动作集合的旧译不直接复制。
 
+另有 [4 个单标签发布点](../../para_tranz/temporary_scripts/rule_options_single_display_rc9.tsv)：BFFI 的前往大教堂选项、Rao 的追问及两个开发测试菜单。核对准确的接收者、重复发布者与有序菜单，保留动作 ID、原优先级、动态人名、引号和开发前缀。全层只改 4 个 `options` 字段，复跑零写入。带 `#66` 的报价字段保持原样，待受理入口和报价逻辑独立核对。未执行剧情或开发菜单脚本。
+
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_display_rc9 --baseline $PopulateOptionsOut --stock "$Core/data/campaign/rules.csv" --output $DisplayOptionsOut
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_single_display_rc9 --baseline $CustomBountyOut --stock "$Core/data/campaign/rules.csv" --output $SingleDisplayOut
 ```
