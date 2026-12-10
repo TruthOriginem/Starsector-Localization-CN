@@ -1,5 +1,4 @@
 key	owner	method	descriptor	ordinal	expected_original_json
-starfarer.api.jar#000084	shadow/starfarer_api/class_000014	method_000028	()V	unique_text_only	1
 starfarer.api.jar#000085	shadow/starfarer_api/class_000014	method_000028	()V	repeated_text_only	3
 starfarer.api.jar#000086	shadow/starfarer_api/class_000014	method_000028	()V	unique_text_only	1
 starfarer.api.jar#000087	shadow/starfarer_api/class_000014	method_000028	()V	repeated_text_only	3
@@ -284,8 +283,6 @@ starfarer.api.jar#003080	shadow/starfarer_api/class_000272	method_000754	(Lcom/f
 starfarer.api.jar#003081	shadow/starfarer_api/class_000272	method_000754	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	unique_text_only	1
 starfarer.api.jar#003082	shadow/starfarer_api/class_000272	method_000754	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	unique_text_only	1
 starfarer.api.jar#003083	shadow/starfarer_api/class_000272	method_000754	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	unique_text_only	1
-starfarer.api.jar#003124	shadow/starfarer_api/class_000278	method_000767	()V	unique_text_only	1
-starfarer.api.jar#003125	shadow/starfarer_api/class_000278	method_000767	()V	unique_text_only	1
 starfarer.api.jar#003803	shadow/starfarer_api/class_000392	method_000983	(Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;)V	unique_text_only	1
 starfarer.api.jar#004421	shadow/starfarer_api/class_000444	method_001143	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z	unique_text_only	1
 starfarer.api.jar#004422	shadow/starfarer_api/class_000444	method_001143	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z	unique_text_only	1
@@ -323,7 +320,6 @@ starfarer.api.jar#005132	shadow/starfarer_api/class_000493	method_001322	(Lcom/f
 starfarer.api.jar#005133	shadow/starfarer_api/class_000493	method_001322	(Lcom/fs/starfarer/api/campaign/rules/MemoryAPI;)V	unique_text_only	1
 starfarer.api.jar#005214	shadow/starfarer_api/class_000498	method_001334	(Ljava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/List;Ljava/util/Map;)Z	unique_text_only	1
 starfarer.api.jar#005326	shadow/starfarer_api/class_000525	method_001385	(Lcom/fs/starfarer/api/impl/campaign/rulecmd/salvage/SalvageGenFromSeed$SDMParams;Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;Ljava/util/Random;Z)V	unique_text_only	1
-starfarer.api.jar#005379	shadow/starfarer_api/class_000535	method_001422	(Ljava/lang/String;Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/List;Ljava/util/Map;)Z	unique_text_only	1
 starfarer.api.jar#005380	shadow/starfarer_api/class_000535	method_001422	(Ljava/lang/String;Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/List;Ljava/util/Map;)Z	unique_text_only	1
 starfarer.api.jar#005391	shadow/starfarer_api/class_000539	method_001426	(Lcom/fs/starfarer/api/impl/campaign/rulecmd/DwellerCMD$DwellerStrength;Ljava/util/Random;)Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;	unique_text_only	1
 starfarer.api.jar#005392	shadow/starfarer_api/class_000539	method_001427	(Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/Map;Lcom/fs/starfarer/api/campaign/rules/MemoryAPI;Lcom/fs/starfarer/api/impl/campaign/rulecmd/DwellerCMD$DwellerStrength;Ljava/util/Random;)Z	unique_text_only	1
@@ -335,7 +331,6 @@ starfarer.api.jar#005605	shadow/starfarer_api/class_000568	method_001492	(Z)V	un
 starfarer.api.jar#005606	shadow/starfarer_api/class_000568	method_001492	(Z)V	unique_text_only	1
 starfarer.api.jar#005607	shadow/starfarer_api/class_000568	method_001492	(Z)V	unique_text_only	1
 starfarer.api.jar#005751	shadow/starfarer_api/class_000575	method_001514	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/CargoAPI;Lcom/fs/starfarer/api/campaign/CargoStackAPI;ZLcom/fs/starfarer/api/campaign/CargoAPI;)V	unique_text_only	1
-starfarer.api.jar#005778	shadow/starfarer_api/class_000579	method_001520	()V	unique_text_only	1
 starfarer.api.jar#005780	shadow/starfarer_api/class_000579	method_001520	()V	unique_text_only	1
 starfarer.api.jar#005781	shadow/starfarer_api/class_000579	method_001520	()V	unique_text_only	1
 starfarer.api.jar#005809	shadow/starfarer_api/class_000581	method_001526	()V	unique_text_only	1
@@ -399,12 +394,6 @@ starfarer.api.jar#006432	shadow/starfarer_api/class_000780	method_001787	()Ljava
 starfarer.api.jar#006536	shadow/starfarer_api/class_000853	method_001869	(F)Ljava/lang/String;	unique_text_only	1
 starfarer.api.jar#006537	shadow/starfarer_api/class_000853	method_001869	(F)Ljava/lang/String;	unique_text_only	1
 starfarer.api.jar#006539	shadow/starfarer_api/class_000853	method_001869	(F)Ljava/lang/String;	unique_text_only	1
-starfarer.api.jar#006547	shadow/starfarer_api/class_000855	method_001874	(Lcom/fs/starfarer/api/campaign/CoreUIAPI;)Ljava/lang/String;	unique_text_only	1
-starfarer.api.jar#006548	shadow/starfarer_api/class_000855	method_001874	(Lcom/fs/starfarer/api/campaign/CoreUIAPI;)Ljava/lang/String;	unique_text_only	1
-starfarer.api.jar#006549	shadow/starfarer_api/class_000855	method_001874	(Lcom/fs/starfarer/api/campaign/CoreUIAPI;)Ljava/lang/String;	unique_text_only	1
-starfarer.api.jar#006550	shadow/starfarer_api/class_000855	method_001874	(Lcom/fs/starfarer/api/campaign/CoreUIAPI;)Ljava/lang/String;	unique_text_only	1
-starfarer.api.jar#006551	shadow/starfarer_api/class_000855	method_001874	(Lcom/fs/starfarer/api/campaign/CoreUIAPI;)Ljava/lang/String;	unique_text_only	1
-starfarer.api.jar#006552	shadow/starfarer_api/class_000855	method_001874	(Lcom/fs/starfarer/api/campaign/CoreUIAPI;)Ljava/lang/String;	unique_text_only	1
 starfarer.api.jar#006616	shadow/starfarer_api/class_000862	<init>	(Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;Z)V	unique_text_only	1
 starfarer.api.jar#006617	shadow/starfarer_api/class_000862	<init>	(Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;Z)V	unique_text_only	1
 starfarer.api.jar#006650	shadow/starfarer_api/class_000868	method_001915	(Lcom/fs/starfarer/api/impl/campaign/terrain/HyperspaceTerrainPlugin$CellStateTracker;Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;F)V	unique_text_only	1
@@ -441,11 +430,8 @@ starfarer.api.jar#007227	shadow/starfarer_api/class_000965	method_002102	(Lcom/f
 starfarer.api.jar#007347	shadow/starfarer_api/class_000986	method_002134	(ILcom/fs/starfarer/api/combat/ShipAPI$HullSize;)Ljava/lang/String;	unique_text_only	1
 starfarer.api.jar#007348	shadow/starfarer_api/class_000986	method_002134	(ILcom/fs/starfarer/api/combat/ShipAPI$HullSize;)Ljava/lang/String;	repeated_text_only	3
 starfarer.api.jar#007349	shadow/starfarer_api/class_000986	method_002134	(ILcom/fs/starfarer/api/combat/ShipAPI$HullSize;)Ljava/lang/String;	repeated_text_only	3
-starfarer.api.jar#007356	shadow/starfarer_api/class_000988	method_002138	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/combat/ShipAPI$HullSize;Lcom/fs/starfarer/api/combat/ShipAPI;FZ)V	unique_text_only	1
 starfarer.api.jar#007357	shadow/starfarer_api/class_000988	method_002138	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/combat/ShipAPI$HullSize;Lcom/fs/starfarer/api/combat/ShipAPI;FZ)V	unique_text_only	1
 starfarer.api.jar#007358	shadow/starfarer_api/class_000988	method_002138	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/combat/ShipAPI$HullSize;Lcom/fs/starfarer/api/combat/ShipAPI;FZ)V	unique_text_only	1
-starfarer.api.jar#007359	shadow/starfarer_api/class_000988	method_002138	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/combat/ShipAPI$HullSize;Lcom/fs/starfarer/api/combat/ShipAPI;FZ)V	unique_text_only	1
-starfarer.api.jar#007360	shadow/starfarer_api/class_000988	method_002138	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/combat/ShipAPI$HullSize;Lcom/fs/starfarer/api/combat/ShipAPI;FZ)V	unique_text_only	1
 starfarer.api.jar#007362	shadow/starfarer_api/class_000989	method_002140	(Lcom/fs/starfarer/api/combat/ShipAPI;)Ljava/lang/String;	unique_text_only	1
 starfarer.api.jar#007388	shadow/starfarer_api/class_000993	<clinit>	()V	unique_text_only	1
 starfarer.api.jar#007389	shadow/starfarer_api/class_000993	<clinit>	()V	unique_text_only	1

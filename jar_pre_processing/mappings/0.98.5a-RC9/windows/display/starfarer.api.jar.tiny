@@ -80,6 +80,7 @@ c	com/fs/starfarer/api/campaign/impl/items/ModSpecItemPlugin	shadow/starfarer_ap
 	m	()V	performRightClickAction	method_000026
 c	com/fs/starfarer/api/campaign/impl/items/MultiBlueprintItemPlugin	shadow/starfarer_api/class_000014
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLcom/fs/starfarer/api/campaign/CargoTransferHandlerAPI;Ljava/lang/Object;)V	createTooltip	method_000027
+	m	()V	performRightClickAction	method_000028
 c	com/fs/starfarer/api/campaign/impl/items/ShipBlueprintItemPlugin	shadow/starfarer_api/class_000015
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLcom/fs/starfarer/api/campaign/CargoTransferHandlerAPI;Ljava/lang/Object;)V	createTooltip	method_000029
 	m	()Ljava/lang/String;	getName	method_000030
@@ -1085,6 +1086,8 @@ c	com/fs/starfarer/api/impl/campaign/intel/events/DiktatFuelBonusScript	shadow/s
 	m	()V	grantBonus	method_000764
 	m	()V	sendGainedMessage	method_000765
 	m	()V	sendLostMessage	method_000766
+c	com/fs/starfarer/api/impl/campaign/intel/events/EstablishedPolityScript	shadow/starfarer_api/class_000278
+	m	()V	sendGainedMessage	method_000767
 c	com/fs/starfarer/api/impl/campaign/intel/events/HABlowbackFactor	shadow/starfarer_api/class_000279
 	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	method_000768
 c	com/fs/starfarer/api/impl/campaign/intel/events/HABlowbackFactor$1	shadow/starfarer_api/class_000280
@@ -2002,6 +2005,8 @@ c	com/fs/starfarer/api/impl/campaign/rulecmd/AddShip	shadow/starfarer_api/class_
 	m	(Lcom/fs/starfarer/api/fleet/FleetMemberAPI;Lcom/fs/starfarer/api/campaign/TextPanelAPI;)V	addShipGainText	method_001420
 c	com/fs/starfarer/api/impl/campaign/rulecmd/CargoScan	shadow/starfarer_api/class_000534
 	m	(Ljava/lang/String;Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/List;Ljava/util/Map;)Z	execute	method_001421
+c	com/fs/starfarer/api/impl/campaign/rulecmd/CargoScanApplyResult	shadow/starfarer_api/class_000535
+	m	(Ljava/lang/String;Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/List;Ljava/util/Map;)Z	execute	method_001422
 c	com/fs/starfarer/api/impl/campaign/rulecmd/CustomsInspectionGenerateResult	shadow/starfarer_api/class_000536
 	m	(Ljava/lang/String;Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/List;Ljava/util/Map;)Z	execute	method_001423
 c	com/fs/starfarer/api/impl/campaign/rulecmd/DoCanAffordCheck	shadow/starfarer_api/class_000537
@@ -2751,6 +2756,8 @@ c	com/fs/starfarer/api/impl/campaign/submarkets/BaseSubmarketPlugin	shadow/starf
 	m	(Lcom/fs/starfarer/api/campaign/CargoStackAPI;Lcom/fs/starfarer/api/campaign/SubmarketPlugin$TransferAction;)Ljava/lang/String;	getIllegalTransferText	method_001871
 	m	(Lcom/fs/starfarer/api/fleet/FleetMemberAPI;Lcom/fs/starfarer/api/campaign/SubmarketPlugin$TransferAction;)Ljava/lang/String;	getIllegalTransferText	method_001872
 	m	()Ljava/lang/String;	getSellVerb	method_001873
+c	com/fs/starfarer/api/impl/campaign/submarkets/BlackMarketPlugin	shadow/starfarer_api/class_000855
+	m	(Lcom/fs/starfarer/api/campaign/CoreUIAPI;)Ljava/lang/String;	getTooltipAppendix	method_001874
 c	com/fs/starfarer/api/impl/campaign/submarkets/LocalResourcesSubmarketPlugin	shadow/starfarer_api/class_000856
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	createTooltipAfterDescription	method_001875
 	m	(Lcom/fs/starfarer/api/campaign/econ/CommodityOnMarketAPI;FZ)Z	doShortageCountering	method_001876
