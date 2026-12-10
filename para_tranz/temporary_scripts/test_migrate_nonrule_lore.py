@@ -13,10 +13,12 @@ from para_tranz.temporary_scripts.migrate_nonrule_lore import (
     DESCRIPTIONS,
     LEDGER,
     LORE_NUMBERS,
+    PARAMETER_NUMBERS,
     REPO,
     SPECIAL_ITEMS,
     read_revisions,
     replay,
+    verify_weapon_params,
 )
 
 
@@ -46,6 +48,58 @@ class LoreRevisionsTest(unittest.TestCase):
                 token.write_text(invalid, encoding='utf-8')
                 with self.assertRaises(ReviewRequired):
                     read_revisions(token)
+
+    def test_combat_parameter_slots_and_weapon_highlights(self):
+        entries = read_revisions(parameter_notes=True)
+        self.assertEqual(set(entries), PARAMETER_NUMBERS)
+        self.assertEqual(
+            {i: e.translation.count(' %s ') for i, e in entries.items()},
+            {9: 2, 13: 2, 14: 3, 15: 4, 17: 1, 19: 3, 24: 2, 25: 4, 54: 0},
+        )
+        for e in entries.values():
+            with self.subTest(e=e.key):
+                verify_format(e)
+        base = 'id,customPrimaryHL\ndisintegrator,1000 | 10\n'
+        verify_weapon_params(base, base, base)
+        with self.assertRaisesRegex(ReviewRequired, '高亮参数发生变化'):
+            verify_weapon_params(base, base, base.replace('1000 | 10', '10 | 1000'))
+
+    @unittest.skipUnless(os.getenv('STARSECTOR_LORE_BASE'), '需要隔离 RC9 合并层')
+    def test_rc9_parameters_keep_rules_and_other_data(self):
+        base = Path(os.environ['STARSECTOR_LORE_BASE'])
+        core = Path(os.environ['STARSECTOR_LORE_CORE'])
+        rows, old_keys = read_base(base, expected_counts=None)
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / 'merged'
+            self.assertEqual(
+                replay(
+                    REPO / 'original',
+                    REPO / 'localization',
+                    core,
+                    base,
+                    output,
+                    parameter_notes=True,
+                ),
+                len(rows) + len(PARAMETER_NUMBERS),
+            )
+            before = base / 'overlay'
+            after = output / 'overlay'
+            files = {p.relative_to(before) for p in before.rglob('*') if p.is_file()}
+            self.assertEqual(
+                files, {p.relative_to(after) for p in after.rglob('*') if p.is_file()}
+            )
+            entries = read_revisions(parameter_notes=True)
+            self.assertEqual(
+                {
+                    p.as_posix()
+                    for p in files
+                    if (before / p).read_bytes() != (after / p).read_bytes()
+                },
+                {e.path for e in entries.values()},
+            )
+            final, keys = read_base(output, expected_counts=None)
+            self.assertEqual(final[: len(rows)], rows)
+            self.assertEqual(keys - old_keys, {e.identity for e in entries.values()})
 
     @unittest.skipUnless(os.getenv('STARSECTOR_LORE_BASE'), '需要隔离 RC9 合并层')
     def test_rc9_composition_changes_only_the_two_expected_files(self):
