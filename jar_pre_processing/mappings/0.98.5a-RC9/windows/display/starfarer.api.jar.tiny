@@ -206,17 +206,22 @@ c	com/fs/starfarer/api/impl/campaign/FleetEncounterContext	shadow/starfarer_api/
 	m	(Lcom/fs/starfarer/api/campaign/FleetEncounterContextPlugin$DataForEncounterSide;Lcom/fs/starfarer/api/campaign/FleetEncounterContextPlugin$DataForEncounterSide;)V	gainXP	method_000098
 c	com/fs/starfarer/api/impl/campaign/FleetInteractionDialogPluginImpl	shadow/starfarer_api/class_000058
 	m	()V	addEmergencyRepairsOption	method_000100
+	m	(Lcom/fs/starfarer/api/combat/EngagementResultAPI;)V	backFromEngagement	method_000101
 	m	(Ljava/util/List;)Ljava/lang/String;	createShipNameListString	method_000102
 	m	(F)Ljava/lang/String;	getApproximate	method_000103
 	m	(F)Ljava/lang/String;	getIntOrNo	method_000104
 	m	(Ljava/lang/String;)Ljava/lang/String;	getString	method_000105
 	m	(Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;)V	init	method_000106
+	m	()V	losingPath	method_000107
+	m	(Ljava/lang/String;Ljava/lang/Object;)V	optionSelected	method_000108
 	m	()V	pullInNearbyFleets	method_000109
 	m	(Z)V	reinit	method_000110
 	m	()V	reinitPostContinue	method_000111
 	m	(Lcom/fs/starfarer/api/campaign/events/CampaignEventPlugin;)V	setActiveMission	method_000112
 	m	()V	showFleetInfo	method_000113
 	m	()V	updateDialogState	method_000114
+	m	(Z)V	updateEngagementChoice	method_000115
+	m	(Z)V	updateMainState	method_000116
 	m	()V	updatePreCombat	method_000117
 	m	()V	winningPath	method_000118
 c	com/fs/starfarer/api/impl/campaign/FleetInteractionDialogPluginImpl$6	shadow/starfarer_api/class_000059
