@@ -21,6 +21,57 @@ starfarer_obf.jar#000382	retired_use	RC8 命令页在 Colonies 与 Income 之间
 starfarer_obf.jar#000617	overwritten_or_unused	OutpostListPanel.updateStats 在显示前覆盖构造初值；#000642–#000644 已写。
 starfarer_obf.jar#000764	overwritten_or_unused	双版通讯详情把星系后缀写入局部变量，方法内无对应 ALOAD；位置行由 getLocationString 独立生成。
 starfarer_obf.jar#000816	overwritten_or_unused	双版通讯详情把星系后缀写入局部变量，方法内无对应 ALOAD；位置行由 getLocationString 独立生成。
+starfarer_obf.jar#000896	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @186→@193，RC9 @186→@193，保存位置由原字符串构造器拼入，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000898	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @387→@388，RC9 @391→@392，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000899	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @414→@415，RC9 @418→@419，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000900	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @429→@430，RC9 @433→@434，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000901	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @434→@435，RC9 @438→@439，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000902	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @440→@441，RC9 @444→@445，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000903	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @460→@461，RC9 @464→@465，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000904	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @489→@490，RC9 @493→@494，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000905	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @494→@495，RC9 @498→@499，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000906	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @499→@500，RC9 @503→@504，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000907	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @502→@503，RC9 @506→@507，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000908	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @507→@508，RC9 @511→@512，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000909	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @517→@518，RC9 @521→@522，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000910	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @521→@522，RC9 @525→@526，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000911	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @531→@532，RC9 @535→@536，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000912	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @535→@536，RC9 @539→@540，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000913	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @540→@541，RC9 @544→@545，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000914	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @543→@544，RC9 @547→@548，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000915	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @564→@565，RC9 @568→@569，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000916	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @601→@602，RC9 @605→@606、@683→@684、@751→@752、@818→@819，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000917	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @604→@605，RC9 @608→@609、@686→@687、@754→@755、@821→@822，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000918	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @609→@610，RC9 @613→@614、@691→@692、@759→@760、@826→@827，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000919	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @619→@620，RC9 @623→@624、@701→@702、@769→@770、@836→@837，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000920	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @623→@624，RC9 @627→@628、@705→@706、@773→@774、@840→@841，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000921	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @633→@634，RC9 @637→@638、@715→@716、@783→@784、@850→@851，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000922	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @637→@638，RC9 @641→@642、@719→@720、@787→@788、@854→@855，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000923	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @642→@643，RC9 @646→@647、@724→@725、@792→@793、@859→@860，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000925	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @679→@680，RC9 @605→@606、@683→@684、@751→@752、@818→@819，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000926	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @682→@683，RC9 @608→@609、@686→@687、@754→@755、@821→@822，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000927	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @687→@688，RC9 @613→@614、@691→@692、@759→@760、@826→@827，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000928	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @697→@698，RC9 @623→@624、@701→@702、@769→@770、@836→@837，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000929	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @701→@702，RC9 @627→@628、@705→@706、@773→@774、@840→@841，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000930	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @711→@712，RC9 @637→@638、@715→@716、@783→@784、@850→@851，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000931	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @715→@716，RC9 @641→@642、@719→@720、@787→@788、@854→@855，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000932	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @720→@721，RC9 @646→@647、@724→@725、@792→@793、@859→@860，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000933	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @747→@748，RC9 @605→@606、@683→@684、@751→@752、@818→@819，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000934	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @750→@751，RC9 @608→@609、@686→@687、@754→@755、@821→@822，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000935	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @755→@756，RC9 @613→@614、@691→@692、@759→@760、@826→@827，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000936	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @765→@766，RC9 @623→@624、@701→@702、@769→@770、@836→@837，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000937	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @769→@770，RC9 @627→@628、@705→@706、@773→@774、@840→@841，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000938	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @779→@780，RC9 @637→@638、@715→@716、@783→@784、@850→@851，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000939	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @783→@784，RC9 @641→@642、@719→@720、@787→@788、@854→@855，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000940	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @788→@789，RC9 @646→@647、@724→@725、@792→@793、@859→@860，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000941	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @814→@815，RC9 @605→@606、@683→@684、@751→@752、@818→@819，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000942	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @817→@818，RC9 @608→@609、@686→@687、@754→@755、@821→@822，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000943	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @822→@823，RC9 @613→@614、@691→@692、@759→@760、@826→@827，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000944	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @832→@833，RC9 @623→@624、@701→@702、@769→@770、@836→@837，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000945	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @836→@837，RC9 @627→@628、@705→@706、@773→@774、@840→@841，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000946	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @846→@847，RC9 @637→@638、@715→@716、@783→@784、@850→@851，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000947	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @850→@851，RC9 @641→@642、@719→@720、@787→@788、@854→@855，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
+starfarer_obf.jar#000948	diagnostic_preserved	CampaignGameManager 保存方法；RC8 @855→@856，RC9 @646→@647、@724→@725、@792→@793、@859→@860，末端均为 Log4j Logger.info 的消息实参；RC9 原版与当前 v3 读回一致。保留英文诊断以便与原版日志对照，仍在使用。
 starfarer_obf.jar#001051	retired_save	现行界面的备用月份标签未挂载。
 starfarer_obf.jar#001065	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
 starfarer_obf.jar#001066	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
