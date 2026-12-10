@@ -1,0 +1,270 @@
+import base64
+import json
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+
+from para_tranz.jar_loader.v3_snapshot import export_snapshot, import_snapshot, main
+
+_JAR = 'starfarer_obf.jar'
+_KEY = f'{_JAR}#004967'
+_OTHER = f'{_JAR}#004968'
+_VERSION = '0.98.5a-RC9'
+_OWNER = 'shadow/starfarer_obf/class_000551'
+_DESCRIPTOR = '(Lshadow/starfarer_obf/class_000115;Ljava/util/List;)V'
+
+
+def _tsv(
+    original: str,
+    draft: str = '',
+    *,
+    key: str = _KEY,
+    ordinal: int = 122,
+    method: str = 'method_000914',
+) -> str:
+    return (
+        '\t'.join(
+            (
+                key,
+                _OWNER,
+                method,
+                _DESCRIPTOR,
+                str(ordinal),
+                base64.b64encode(original.encode('utf-8')).decode('ascii'),
+                base64.b64encode(draft.encode('utf-8')).decode('ascii'),
+            )
+        )
+        + '\n'
+    )
+
+
+def _row(
+    original: str, translation: str, stage: int = 1, *, key: str = _KEY
+) -> dict[str, object]:
+    return {
+        'key': key,
+        'original': original,
+        'translation': translation,
+        'stage': stage,
+        'context': '显示信息，不参与写入定位',
+    }
+
+
+class SnapshotTest(unittest.TestCase):
+    def setUp(self) -> None:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.manifest = self.root / 'manifest.tsv'
+        self.snapshot = self.root / 'snapshot.json'
+        self.writes = self.root / 'writes.tsv'
+
+    def put_manifest(self, text: str) -> None:
+        self.manifest.write_text(text, encoding='utf-8', newline='')
+
+    def put_snapshot(self, rows: object) -> None:
+        self.snapshot.write_text(json.dumps(rows, ensure_ascii=False), encoding='utf-8')
+
+    def test_export_uses_issue_context_and_drafts_never_approve_themselves(
+        self,
+    ) -> None:
+        original = ' Lasting damage:\n未知\t（样例） '
+        self.put_manifest(_tsv(original, '旧稿'))
+        expected = _row(original, '', 0)
+        expected['context'] = (
+            f'参考游戏版本：{_VERSION}\n词条格式：v3\n'
+            f'中间名：shadow.starfarer_obf.class_000551#method_000914{_DESCRIPTOR}'
+        )
+        self.assertEqual(
+            export_snapshot(self.manifest, self.snapshot, reference_version=_VERSION), 1
+        )
+        self.assertEqual(
+            json.loads(self.snapshot.read_text(encoding='utf-8')), [expected]
+        )
+        self.assertIn('未知'.encode(), self.snapshot.read_bytes())
+        export_snapshot(
+            self.manifest,
+            self.snapshot,
+            reference_version=_VERSION,
+            include_drafts=True,
+        )
+        expected['translation'] = '旧稿'
+        self.assertEqual(
+            json.loads(self.snapshot.read_text(encoding='utf-8')), [expected]
+        )
+        self.assertEqual(import_snapshot(self.manifest, self.snapshot, self.writes), 0)
+        self.assertEqual(self.writes.read_bytes(), b'')
+
+    def test_import_matches_buildshadow_columns_and_manifest_order(self) -> None:
+        original = ' %s has %d units at %f (100%%).\n'
+        translation = ' %s 有 %d 个单位，数值为 %f（100%%）。\n'
+        self.put_manifest(
+            (
+                _tsv(original, '过时草稿')
+                + _tsv('OK', key=_OTHER, ordinal=48, method='<init>')
+            ).replace('\n', '\r\n')
+        )
+        self.put_snapshot(
+            [_row('OK', '确定', 9, key=_OTHER), _row(original, translation, 5)]
+        )
+        self.assertEqual(import_snapshot(self.manifest, self.snapshot, self.writes), 2)
+        self.assertEqual(
+            self.writes.read_bytes(),
+            (
+                _tsv(original, translation)
+                + _tsv('OK', '确定', key=_OTHER, ordinal=48, method='<init>')
+            ).encode('utf-8'),
+        )
+
+    def test_stage_zero_hidden_and_no_op_are_omitted_but_empty_write_is_allowed(
+        self,
+    ) -> None:
+        for stage, translation, expected in (
+            (0, '{不受支持的草稿} %z', ''),
+            (-1, '{隐藏条目}', ''),
+            (3, 'Name', ''),
+            (1, '', _tsv('Name')),
+        ):
+            with self.subTest(stage=stage, translation=translation):
+                self.put_manifest(_tsv('Name', '有旧译'))
+                self.put_snapshot([_row('Name', translation, stage)])
+                count = import_snapshot(self.manifest, self.snapshot, self.writes)
+                self.assertEqual(count, int(bool(expected)))
+                self.assertEqual(self.writes.read_bytes(), expected.encode('utf-8'))
+
+    def test_invalid_snapshot_keys_or_original_do_not_replace_output(self) -> None:
+        self.put_manifest(_tsv(' Name\n') + _tsv('OK', key=_OTHER, ordinal=123))
+        first = _row(' Name\n', '名称\n')
+        other = _row('OK', '确定', 0, key=_OTHER)
+        for rows, error in (
+            ([first, other, other], 'duplicate key'),
+            (
+                [first, _row('OK', '确定', 0, key='starfarer.api.jar#004968')],
+                'unknown key',
+            ),
+            ([_row('Name\n', '名称', 0), other], 'original mismatch'),
+            ([first, _row('OK ', '确定', 0, key=_OTHER)], 'original mismatch'),
+            ([first], 'missing 1 manifest key'),
+        ):
+            with self.subTest(error=error):
+                self.writes.write_bytes(b'previous success')
+                self.put_snapshot(rows)
+                with self.assertRaisesRegex(ValueError, error):
+                    import_snapshot(self.manifest, self.snapshot, self.writes)
+                self.assertEqual(self.writes.read_bytes(), b'previous success')
+
+    def test_invalid_json_types_and_repeated_members_are_rejected(self) -> None:
+        self.put_manifest(_tsv('Name'))
+        row = _row('Name', '名称')
+        for value, error in (
+            ({'rows': [row]}, 'expected a ParaTranz JSON array'),
+            ([False], 'requires a string key'),
+            ([row | {'stage': '1'}], 'invalid stage'),
+            ([row | {'stage': True}], 'invalid stage'),
+            ([row | {'stage': 8}], 'invalid stage'),
+            ([row | {'translation': None}], 'translation must be a string'),
+            ([row | {'context': []}], 'context must be a string'),
+        ):
+            with self.subTest(value=value):
+                self.put_snapshot(value)
+                with self.assertRaisesRegex(ValueError, error):
+                    import_snapshot(self.manifest, self.snapshot, self.writes)
+        self.snapshot.write_text('[{"key":"x","key":"y"}]', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'duplicate JSON member'):
+            import_snapshot(self.manifest, self.snapshot, self.writes)
+        self.assertFalse(self.writes.exists())
+
+    def test_unsupported_placeholders_and_controls_fail_even_when_preserved(
+        self,
+    ) -> None:
+        for original, translation, error in (
+            ('%s %d', '%d %s', 'placeholders differ'),
+            ('%s %s', '%s', 'placeholders differ'),
+            ('%s', '%s %%', 'placeholders differ'),
+            ('%d', '', 'placeholders differ'),
+            ('%1$s Name', '%1$s 名称', 'unsupported percent sequence'),
+            ('100%', '全部，100%', 'unsupported percent sequence'),
+            ('Name', '%some 名称', 'unsupported percent sequence'),
+            ('%%s Name', '%%s 名称', 'unsupported percent sequence'),
+            ('{Name}', '{名称}', 'unsupported control marker in original'),
+            ('Name', '{名称}', 'unsupported control marker in translation'),
+            ('Name^n', '名称^n', 'unsupported control marker'),
+            (r'Name\n', r'名称\n', 'unsupported control marker'),
+            ('<b>Name</b>', '<b>名称</b>', 'unsupported control marker'),
+            ('$person Name', '$person 名称', 'unsupported control marker'),
+            ('Name [red]', '名称 [red]', 'unsupported control marker'),
+            ('Name\x01', '名称\x01', 'unsupported control marker'),
+        ):
+            with self.subTest(original=original, translation=translation):
+                self.put_manifest(_tsv(original))
+                self.put_snapshot([_row(original, translation)])
+                with self.assertRaisesRegex(ValueError, error):
+                    import_snapshot(self.manifest, self.snapshot, self.writes)
+                self.assertFalse(self.writes.exists())
+
+    def test_invalid_manifest_is_rejected_on_export(self) -> None:
+        row = _tsv('Name')
+        for text, error in (
+            ('key\towner\tmethod\n', 'expected seven TSV columns'),
+            (row + row, 'invalid or duplicate key'),
+            (row + _tsv('Other', key=_OTHER), 'duplicate use site'),
+            (row + _tsv('Name', key='starfarer.api.jar#004967'), 'expected one Jar'),
+            (_tsv('Name', key=f'game/{_KEY}'), 'invalid or duplicate key'),
+            (_tsv('Name', ordinal=-1), 'invalid stable use site'),
+            (_tsv('Name', ordinal=2_147_483_648), 'invalid stable use site'),
+            (row.replace(_DESCRIPTOR, '()'), 'invalid stable use site'),
+            (row.replace('TmFtZQ==', '*'), 'invalid base64 UTF-8'),
+            (row.replace('TmFtZQ==', '/w=='), 'invalid base64 UTF-8'),
+        ):
+            with self.subTest(error=error, text=text):
+                self.put_manifest(text)
+                with self.assertRaisesRegex(ValueError, error):
+                    export_snapshot(
+                        self.manifest, self.snapshot, reference_version=_VERSION
+                    )
+                self.assertFalse(self.snapshot.exists())
+
+    def test_cli_stays_within_explicit_file_paths(self) -> None:
+        self.put_manifest(_tsv('Name', '草稿'))
+        with redirect_stdout(StringIO()):
+            self.assertEqual(
+                main(
+                    [
+                        'export',
+                        str(self.manifest),
+                        str(self.snapshot),
+                        '--game-version',
+                        _VERSION,
+                        '--include-drafts',
+                    ]
+                ),
+                0,
+            )
+            self.assertEqual(
+                main(
+                    ['import', str(self.manifest), str(self.snapshot), str(self.writes)]
+                ),
+                0,
+            )
+        self.assertEqual(self.writes.read_bytes(), b'')
+        self.assertEqual(
+            {path.name for path in self.root.iterdir()},
+            {self.manifest.name, self.snapshot.name, self.writes.name},
+        )
+        with self.assertRaisesRegex(ValueError, 'output must be distinct'):
+            import_snapshot(self.manifest, self.snapshot, self.snapshot)
+        with self.assertRaisesRegex(
+            ValueError, 'reference_version must be a game version'
+        ):
+            export_snapshot(
+                self.manifest, self.snapshot, reference_version='RC9 Windows'
+            )
+        self.assertEqual(
+            self.manifest.read_bytes(), _tsv('Name', '草稿').encode('utf-8')
+        )
+
+
+if __name__ == '__main__':
+    unittest.main()

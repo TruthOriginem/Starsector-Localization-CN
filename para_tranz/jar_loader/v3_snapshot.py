@@ -1,0 +1,260 @@
+"""Isolated ParaTranz v3 pilot: one Jar, one shadow manifest, no platform I/O."""
+
+import argparse
+import base64
+import json
+import re
+import tempfile
+import unicodedata
+from dataclasses import dataclass
+from pathlib import Path
+
+_KEY = re.compile(r'([^/\\:#\s*?"<>|]+\.jar)#[0-9]{6}')
+_OWNER = r'[\w$]+(?:/[\w$]+)*'
+_METHOD = re.compile(r'[\w$]+|<init>|<clinit>')
+_FIELD_TYPE = rf'\[*(?:[BCDFIJSZ]|L{_OWNER};)'
+_DESCRIPTOR = re.compile(rf'\((?:{_FIELD_TYPE})*\)(?:{_FIELD_TYPE}|V)')
+_GAME_VERSION = re.compile(r'[0-9]+(?:\.[0-9]+)+[a-z]?(?:-RC[0-9]+)?')
+_STAGES = {-1, 0, 1, 2, 3, 5, 9}
+# Only the pilot's simple tokens; ambiguous literal percents need review.
+_PERCENT = re.compile(r'%[sdf%](?![a-zA-Z0-9_])')
+_MARKUP = re.compile(r'[{}\\^]|\$[\w$]|<[!?/a-zA-Z]|\[[/a-zA-Z][^\]\r\n]*\]')
+
+
+@dataclass(frozen=True)
+class _Site:
+    key: str
+    owner: str
+    method: str
+    descriptor: str
+    ordinal: int
+    original: str
+    draft: str
+
+    def render_write(self, translation: str) -> str:
+        return (
+            '\t'.join(
+                (
+                    self.key,
+                    self.owner,
+                    self.method,
+                    self.descriptor,
+                    str(self.ordinal),
+                    _encode(self.original),
+                    _encode(translation),
+                )
+            )
+            + '\n'
+        )
+
+
+def _encode(text: str) -> str:
+    return base64.b64encode(text.encode('utf-8')).decode('ascii')
+
+
+def _decode(value: str) -> str:
+    return base64.b64decode(value, validate=True).decode('utf-8')
+
+
+def _read_manifest(path: Path) -> dict[str, _Site]:
+    sites: dict[str, _Site] = {}
+    targets: set[tuple[str, str, str, int]] = set()
+    jar: str | None = None
+    with path.open(encoding='utf-8') as stream:
+        for number, line in enumerate(stream, 1):
+            label = f'{path}:{number}'
+            fields = line.removesuffix('\n').split('\t')
+            if len(fields) != 7:
+                raise ValueError(f'{label}: expected seven TSV columns without header')
+            key, owner, method, descriptor, ordinal, original, draft = fields
+            match = _KEY.fullmatch(key)
+            if match is None or key in sites:
+                raise ValueError(f'{label}: invalid or duplicate key {key!r}')
+            if jar is not None and jar != match[1]:
+                raise ValueError(f'{label}: expected one Jar ({jar}), got {match[1]}')
+            jar = match[1]
+            if not (
+                re.fullmatch(_OWNER, owner)
+                and _METHOD.fullmatch(method)
+                and _DESCRIPTOR.fullmatch(descriptor)
+                and re.fullmatch(r'[0-9]{1,10}', ordinal)
+                and int(ordinal) <= 2_147_483_647
+            ):
+                raise ValueError(f'{label}: invalid stable use site for {key}')
+            target = (owner, method, descriptor, int(ordinal))
+            if target in targets:
+                raise ValueError(f'{label}: duplicate use site for {key}')
+            targets.add(target)
+            try:
+                sites[key] = _Site(key, *target, _decode(original), _decode(draft))
+            except ValueError as exc:
+                raise ValueError(f'{label}: invalid base64 UTF-8 for {key}') from exc
+    return sites
+
+
+def _unique_members(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    result: dict[str, object] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f'duplicate JSON member {key!r}')
+        result[key] = value
+    return result
+
+
+def _read_snapshot(path: Path, sites: dict[str, _Site]) -> dict[str, str]:
+    rows = json.loads(
+        path.read_text(encoding='utf-8'), object_pairs_hook=_unique_members
+    )
+    if not isinstance(rows, list):
+        raise ValueError(f'{path}: expected a ParaTranz JSON array')
+    translations: dict[str, str] = {}
+    seen: set[str] = set()
+    for number, row in enumerate(rows, 1):
+        if not isinstance(row, dict) or not isinstance(key := row.get('key'), str):
+            raise ValueError(f'{path}: entry {number} requires a string key')
+        if key in seen:
+            raise ValueError(f'{path}: duplicate key {key!r}')
+        if key not in sites:
+            raise ValueError(f'{path}: unknown key {key!r}')
+        seen.add(key)
+        original = row.get('original')
+        translation = row.get('translation')
+        stage = row.get('stage')
+        if not isinstance(original, str) or original != sites[key].original:
+            raise ValueError(f'{path}: original mismatch for {key}')
+        if not isinstance(translation, str):
+            raise ValueError(f'{path}: translation must be a string for {key}')
+        if type(stage) is not int or stage not in _STAGES:
+            raise ValueError(f'{path}: invalid stage for {key}')
+        if 'context' in row and not isinstance(row['context'], str):
+            raise ValueError(f'{path}: context must be a string for {key}')
+        if stage > 0 and translation != original:
+            _validate_write(key, original, translation)
+            translations[key] = translation
+    missing = sites.keys() - seen
+    if missing:
+        example = ', '.join(sorted(missing)[:3])
+        raise ValueError(f'{path}: missing {len(missing)} manifest key(s): {example}')
+    return translations
+
+
+def _placeholders(key: str, text: str, field: str) -> list[str]:
+    tokens: list[str] = []
+    next_percent = text.find('%')
+    while next_percent != -1:
+        match = _PERCENT.match(text, next_percent)
+        if match is None:
+            raise ValueError(f'{key}: unsupported percent sequence in {field}')
+        tokens.append(match[0])
+        next_percent = text.find('%', match.end())
+    if _MARKUP.search(text) or any(
+        unicodedata.category(char) in {'Cc', 'Cf', 'Cs'} and char not in '\n\t'
+        for char in text
+    ):
+        raise ValueError(f'{key}: unsupported control marker in {field}')
+    return tokens
+
+
+def _validate_write(key: str, original: str, translation: str) -> None:
+    if _placeholders(key, original, 'original') != _placeholders(
+        key, translation, 'translation'
+    ):
+        raise ValueError(f'{key}: ordered percent placeholders differ')
+
+
+def _write_output(output: Path, text: str, *inputs: Path) -> None:
+    if any(output.resolve() == path.resolve() for path in inputs):
+        raise ValueError('output must be distinct from every input')
+    temporary: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode='w', encoding='utf-8', newline='\n', dir=output.parent, delete=False
+        ) as stream:
+            temporary = Path(stream.name)
+            stream.write(text)
+        temporary.replace(output)
+        temporary = None
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def export_snapshot(
+    manifest: Path,
+    output: Path,
+    *,
+    reference_version: str,
+    include_drafts: bool = False,
+) -> int:
+    """Export ParaTranz JSON. Optional manifest drafts always start at stage 0."""
+    if not _GAME_VERSION.fullmatch(reference_version):
+        raise ValueError('reference_version must be a game version such as 0.98a-RC8')
+    sites = _read_manifest(manifest)
+    rows = [
+        {
+            'key': site.key,
+            'original': site.original,
+            'translation': site.draft if include_drafts else '',
+            'stage': 0,
+            'context': (
+                f'参考游戏版本：{reference_version}\n词条格式：v3\n'
+                f'中间名：{site.owner.replace("/", ".")}#{site.method}{site.descriptor}'
+            ),
+        }
+        for site in sites.values()
+    ]
+    text = json.dumps(rows, ensure_ascii=False, indent=2) + '\n'
+    _write_output(output, text, manifest)
+    return len(rows)
+
+
+def import_snapshot(manifest: Path, snapshot: Path, output: Path) -> int:
+    """Emit BuildShadow TSV for active changes; check the whole snapshot first.
+
+    Stage 0 and hidden entries keep the original, even if they have draft text.
+    A positive stage uses its explicit text (which can be empty, as in Jar v2).
+    This pilot does not infer review status or support markup / advanced formatting.
+    The snapshot must cover exactly the keys of the single-Jar manifest.
+    """
+    sites = _read_manifest(manifest)
+    translations = _read_snapshot(snapshot, sites)
+    writes = ''.join(
+        site.render_write(translations[key])
+        for key, site in sites.items()
+        if key in translations
+    )
+    _write_output(output, writes, manifest, snapshot)
+    return len(translations)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest='command', required=True)
+    export = commands.add_parser('export', help='export a ParaTranz JSON snapshot')
+    export.add_argument('manifest', type=Path)
+    export.add_argument('output', type=Path)
+    export.add_argument('--game-version', required=True)
+    export.add_argument('--include-drafts', action='store_true')
+    load = commands.add_parser('import', help='validate a snapshot and emit writes TSV')
+    load.add_argument('manifest', type=Path)
+    load.add_argument('snapshot', type=Path)
+    load.add_argument('output', type=Path)
+    args = parser.parse_args(argv)
+    try:
+        if args.command == 'export':
+            count = export_snapshot(
+                args.manifest,
+                args.output,
+                reference_version=args.game_version,
+                include_drafts=args.include_drafts,
+            )
+        else:
+            count = import_snapshot(args.manifest, args.snapshot, args.output)
+    except (OSError, ValueError) as exc:
+        parser.exit(1, f'{parser.prog}: {exc}\n')
+    print(f'{args.command}: {count} entries')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

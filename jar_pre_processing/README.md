@@ -81,6 +81,15 @@ $arguments = '"{0}" "{1}" "{2}" "{3}"' -f $PatchedJar, $Tiny, $Writes, $OutputJa
 
 `$Tiny` 是同版同 Jar 的 `obf → intermediary` Tiny v2；`$Writes` 是无表头的 UTF-8 TSV，每行依次为词条 key、中间类名、中间方法名、中间描述符、同版可执行指令序号、Base64 原文和 Base64 译文。序号只在该版的补丁基底内有效。写入器拒绝符号歧义、原文不符及重复落点，回读确认只变更目标 `LDC`，并通过 ASM 校验后发布到隔离目录。不执行解耦，不写正式产物，也不替代显示用途审查。
 
+源清单与译文清单可在仓库根目录通过隔离 ParaTranz v3 快照往返。先导出草稿，审阅后的独立快照再导入；下面 `$Writes` 用作上方 ASM 写入器的输入：
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_snapshot export $Manifest $Draft --game-version 0.98.5a-RC9 --include-drafts
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_snapshot import $Manifest $Reviewed $Writes
+```
+
+每份试点快照只对应一个 Jar。key 是 `Jar 文件名#词条 ID`，context 只写参考版本、格式版本和中间方法。不以 context 或表内顺序定位；导入要求 key 集合与原文完整匹配，草稿和隐藏词条不生成写入。当前仅支持普通文本和已支持的简单占位符，其他控制标记需要单审。试点不访问 ParaTranz 平台，也不接入正式导入导出命令。
+
 ## RC9 专用显示补丁隔离构建
 
 使用 RC9 Windows 原版 core、同版已通过普通加载点写入校验的两份 Jar、各自 `obf → intermediary` Tiny 表。输出目录须尚不存在，
