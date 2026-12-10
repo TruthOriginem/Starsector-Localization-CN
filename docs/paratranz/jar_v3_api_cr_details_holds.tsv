@@ -1,0 +1,2 @@
+old_key	stable_owner	stable_method	descriptor	rc9_ordinal	original_json	rc8_translation_json	recommended_disposition	evidence
+starfarer.api.jar#007106	shadow/starfarer_api/class_000927	method_002053	(FLcom/fs/starfarer/api/fleet/FleetMemberAPI;)Ljava/util/List;	307	"Missile magazines"	"导弹备弹数"	stock_unreachable_mod_override_manual	两版基类 getMissileLoadedFraction @0–1 恒为 1.0；@303 IFGE 跳过 @307。公开虚调用 @280 可被第三方覆盖，未作全局退役。

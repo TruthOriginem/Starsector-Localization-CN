@@ -3011,6 +3011,7 @@ c	com/fs/starfarer/api/impl/combat/BattleCreationPluginImpl$2	shadow/starfarer_a
 c	com/fs/starfarer/api/impl/combat/CRPluginImpl	shadow/starfarer_api/class_000927
 	m	(Lcom/fs/starfarer/api/fleet/FleetMemberAPI;)V	applyMaxCRCrewModifiers	method_002051
 	m	(FLjava/lang/String;Lcom/fs/starfarer/api/fleet/FleetMemberAPI;)Lcom/fs/starfarer/api/combat/CombatReadinessPlugin$CREffectDescriptionForTooltip;	getCREffectDescription	method_002052
+	m	(FLcom/fs/starfarer/api/fleet/FleetMemberAPI;)Ljava/util/List;	getCREffectDetails	method_002053
 	m	(Lcom/fs/starfarer/api/combat/ShipAPI;)Ljava/util/List;	getCRStatusDataForShip	method_002054
 c	com/fs/starfarer/api/impl/combat/CommRelayEffect	shadow/starfarer_api/class_000928
 	m	()Ljava/lang/String;	getLongDescription	method_002056
