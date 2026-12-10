@@ -1,7 +1,7 @@
 # Jar v3 本地快照：审阅原子组
 
 组表用于必须一起写入的同 Jar 显示词条，例如正文与高亮，或动态拼接的前后半句。
-从仓库根目录运行；先用 API 稳定目录和对应版本绑定生成 `$ApiManifest`，确认其中已包含组表的全部 13 个 key：
+从仓库根目录运行；先用 API 稳定目录和对应版本绑定生成 `$ApiManifest`，确认其中已包含组表的全部 key：
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_snapshot import $ApiManifest $ApiReviewed $ApiWrites --review-groups para_tranz/jar_v3/review_groups/starfarer.api.jar.tsv
@@ -17,3 +17,6 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_
 若组内任一成员将产生写入，同一快照中所有组员都必须通过现有格式守卫，且 `stage > 0`、译文非空并不同于原文；
 否则整份 Jar 写入被拒绝，不生成或覆盖输出。全草稿仍写入 0 条；隐藏项和原样项不触发组检查。
 显式审核空串若会产生写入，也触发组检查，但不能满足组内非空条件。组外词条规则不变。
+
+卢德翻倍和 Coureuse 探针还依赖其他已审阅译文。两份快照仍各自回导；[四 Jar 构建入口](../../jar_pre_processing/README.md#rc9-v3-四-jar-构建入口)
+会同时核对两份实际写入清单，缺项、空格漂移或未写入所需空串时拒绝生成产物。
