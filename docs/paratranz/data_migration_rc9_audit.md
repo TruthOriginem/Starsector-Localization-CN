@@ -9,14 +9,14 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,834 | 5,199 条旧选项、3,449 条旧正文、186 条脚本的显示参数；实际写入 5,200 个选项字段、3,450 个正文字段 |
-| 规则同源候选待核对 | 3,480 | 高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,848 | 5,199 条旧选项、3,463 条旧正文、186 条脚本的显示参数；实际写入 5,200 个选项字段、3,464 个正文字段 |
+| 规则同源候选待核对 | 3,466 | 高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 433 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
 | 规则已核销，不重复写入 | 7 | 6 个旧 DevBar 字段不再加载；1 个佣兵离开选项已由通用同译文覆盖 |
-| **合计** | **17,847** | **13,922 条旧译已试写，12 条已核销，3,913 条待核对** |
+| **合计** | **17,847** | **13,936 条旧译已试写，12 条已核销，3,899 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,924 个写入回执对应 13,922 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,890、同源但需核对动作或标记 590、改词 334、缺旧锚 99。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,938 个写入回执对应 13,936 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,876、同源但需核对动作或标记 590、改词 334、缺旧锚 99。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -241,6 +241,14 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_tseen_ke_daud_rc9 --baseline $AiCoreOut --stock "$Core/data/campaign/rules.csv" --structured-jars $Structured --output $TseenKeOut
+```
+
+### Bornanew 冒充买家方案
+
+[14 段正文](../../para_tranz/temporary_scripts/rule_bornanew_buyer_witness_rc9.json)沿用同源旧译，覆盖首次讨论、余额回应、Arroyo 四条回应、分期与回到话题。只改 `text`，保留 500,000 星币门槛、分期资格、选项启用、提示高亮、品性计数与返回目标；联盟选项 `BFFImmBornBuyerOptHubD$options` 仍待核。随附 JRE 在原版、13,924 回执基底和新层各执行 11 个派发场景，均由实际发布的选项到达 14 段正文，控制轨迹相同。全表回读 10,627 个规则，其余 673 个数据文件逐字节不变；未执行购买或实机测试。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_bornanew_buyer_rc9 --baseline $TseenKeOut --stock "$Core/data/campaign/rules.csv" --structured-jars $Structured --output $BuyerOut
 ```
 
 ### Bornanew 逮捕对话
