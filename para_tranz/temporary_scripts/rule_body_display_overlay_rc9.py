@@ -25,15 +25,34 @@ def write_json(path: Path, value: object) -> None:
     )
 
 
-def verify_native(core: Path, before: Path, patched: str, ids: list[str]) -> str:
+def verify_readback(
+    core: Path,
+    before: Path,
+    after: Path,
+    manifest: Path,
+    structured_jars: Path | None = None,
+) -> str:
+    core, before, after, manifest = (
+        p.resolve() for p in (core, before, after, manifest)
+    )
     java = core.parent / 'jre/bin/java.exe'
     require(java.is_file(), 'RC9 随附 JRE 缺失')
+    jars = []
+    if structured_jars is not None:
+        jars = [
+            structured_jars.resolve() / name
+            for name in (
+                'starfarer_obf.jar',
+                'starfarer.api.jar',
+                'fs.common_obf.jar',
+                'fs.sound_obf.jar',
+            )
+        ]
+        require(all(p.is_file() for p in jars), '重建目录须包含四个 RC9 Jar')
     with TemporaryDirectory(prefix='starsector-rc9-display-native-') as directory:
         scratch = Path(directory)
-        after = scratch / 'rules.csv'
-        after.write_bytes(patched.encode('utf-8', 'surrogateescape'))
-        manifest = scratch / 'approved-rule-ids.txt'
-        manifest.write_text('\n'.join(ids) + '\n', encoding='utf-8', newline='\n')
+        logging = scratch / 'readback-log4j.properties'
+        logging.write_text('log4j.rootLogger=OFF\n', encoding='ascii')
         subprocess.run(
             [
                 'javac',
@@ -56,16 +75,18 @@ def verify_native(core: Path, before: Path, patched: str, ids: list[str]) -> str
             [
                 str(java),
                 '-Dfile.encoding=UTF-8',
+                f'-Dlog4j.configuration={logging.as_uri()}',
                 f'-Djava.library.path={core / "native/windows"}',
                 '--enable-preview',
                 '-noverify',
                 '-Xmx600m',
                 '-cp',
-                f'{scratch};{core / "*"}',
+                ';'.join(map(str, [scratch, *jars, core / '*'])),
                 'VerifyRc9DisplayBodyReadback',
                 str(before),
                 str(after),
                 str(manifest),
+                *([str(jars[0]), str(scratch)] if jars else []),
             ],
             cwd=scratch,
             check=True,
@@ -75,12 +96,30 @@ def verify_native(core: Path, before: Path, patched: str, ids: list[str]) -> str
     return result.stdout
 
 
+def verify_native(
+    core: Path,
+    before: Path,
+    patched: str,
+    ids: list[str],
+    structured_jars: Path | None = None,
+) -> str:
+    with TemporaryDirectory(prefix='starsector-rc9-display-input-') as directory:
+        scratch = Path(directory)
+        after = scratch / 'rules.csv'
+        after.write_bytes(patched.encode('utf-8', 'surrogateescape'))
+        manifest = scratch / 'approved-rule-ids.txt'
+        manifest.write_text('\n'.join(ids) + '\n', encoding='utf-8', newline='\n')
+        return verify_readback(core, before, after, manifest, structured_jars)
+
+
 def write_layer(
     baseline: Path,
     stock: Path,
     output: Path,
     approvals: list[Approval],
     guard: Callable[[str, str, set[str]], dict[str, object]],
+    *,
+    structured_jars: Path | None = None,
 ) -> tuple[int, int]:
     baseline, stock, output = (p.resolve() for p in (baseline, stock, output))
     temp = Path(gettempdir()).resolve()
@@ -106,7 +145,9 @@ def write_layer(
         raw_before, raw_stock, approvals, column='text'
     )
     require(not already and len(changes) == len(approvals), '并非全新的精确正文写入')
-    native_log = verify_native(core, before, patched, [a.rule_id for a in approvals])
+    native_log = verify_native(
+        core, before, patched, [a.rule_id for a in approvals], structured_jars
+    )
     target = output / 'overlay'
     output.mkdir(parents=True, exist_ok=False)
     shutil.copytree(tree, target)
@@ -153,3 +194,19 @@ def run_cli(
     args = parser.parse_args()
     count, total = writer(args.baseline, args.stock, args.output)
     print(f'PASS {total - count:,} + {count} = {total:,}; 673 identical data files')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(
+        description='逐字段验证 RC9 战役规则层与批准的正文差异。'
+    )
+    for name in ('core', 'before', 'after', 'manifest'):
+        parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--structured-jars', type=Path)
+    args = parser.parse_args()
+    print(
+        verify_readback(
+            args.core, args.before, args.after, args.manifest, args.structured_jars
+        ),
+        end='',
+    )

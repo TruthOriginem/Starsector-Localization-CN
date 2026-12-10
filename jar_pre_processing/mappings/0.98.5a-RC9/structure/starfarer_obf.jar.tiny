@@ -19,3 +19,6 @@ c	com/fs/starfarer/E/new/O0OO	patch/CombatDeployment
 c	com/fs/starfarer/campaign/ui/supersuper	patch/MarketShipInfo
 c	com/fs/starfarer/ui/newui/oO0o	patch/FleetShipInfo
 c	com/fs/starfarer/coreui/oOOO/B	patch/SystemMap
+c	com/fs/starfarer/loading/LoadingUtils	patch/CampaignRulesCsvLoader
+	m	(Ljava/util/List;Ljava/lang/String;ZZ)Lorg/json/JSONArray;	o00000	mergeCsv
+	m	(Ljava/io/InputStream;)Ljava/lang/String;	o00000	readText

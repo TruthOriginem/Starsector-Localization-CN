@@ -151,9 +151,11 @@ $arguments = '"{0}" "{1}" "{2}" "{3}" "{4}" "{5}"' -f $StockCore, $StructureMaps
 
 ## RC9 原版 Jar 与结构基底
 
-新流程从原版 RC9 Windows `starsector-core` 读取 API、混淆、公共与声音四个 Jar。先用下列入口执行 15 项结构补丁或守卫，
+新流程从原版 RC9 Windows `starsector-core` 读取 API、混淆、公共与声音四个 Jar。先用下列入口执行 16 项结构补丁或守卫，
 其中改名的混淆符号通过本版 Tiny 表绑定，已核对未改名的目标沿用稳定名称。全部归档通过 ASM 校验才生成隔离结构基底，
 不运行解耦，不写 `original/`、`localization/` 或游戏目录，声音 Jar 的归档内容保持原样。
+战役规则 UTF-8 补丁只在 CSV 合并器读取逻辑路径 `data/campaign/rules.csv` 时跨读块解码，涵盖该路径的原版和 Mod 来源，
+保持规则解析、来源优先级、行来源及覆盖行为；其他 CSV 路径和通用文本读取不变。
 
 在 `jar_pre_processing/` 内运行，`$Structured` 是 `%TEMP%` 独立子目录中尚不存在的目录：
 

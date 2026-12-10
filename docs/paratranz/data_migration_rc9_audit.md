@@ -432,7 +432,7 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 [27 段两阶段转接正文](../../para_tranz/temporary_scripts/rule_body_firebest_tail_menu_rc9.tsv)覆盖 Arroyo、Menes、Ulmus、Virens、Elek、学院、Daud、左径及 Rao。守卫核对原版挂载、转接条件、局部赋值、间接派发和末端菜单。随附 JRE 对照 1,916 条轨迹、4 组同分对照，以及 80 组末端选项（含原版条件抑制）；只有批准的正文变化。两批合计只写 30 个 `text` 字段，其他 673 个文件字节相同；双版内容与原版派发已核对，未实机。
 
-RC9 原版读取器按最多 1 MiB 分块独立解码 UTF-8。仅叠加 27 段时，字节偏移 3,145,728 切开了不在本批的 `ZGRacknowledgeChurchOpsG$options` 的「荒」，原版全表回读拒绝。下列顺序合入的 3 段 Kanta 正文均有独立迁位证据，未增加填充字节或跳过校验；合包回读显示 10,627 个 ID 不变、合计精确变更 30 个正文。后续改动仍需复核完整数据层的原版 UTF-8 回读，不能因为本次组合通过而推定以后无跨块问题。
+RC9 原版读取器按最多 1 MiB 分块独立解码 UTF-8。只叠加上述 27 段时，读块切开了不在本批的 `ZGRacknowledgeChurchOpsG$options` 的「荒」，原版回读拒绝。3 段 Kanta 正文与这批独立核准，合包恰好避开了该边界。现行结构补丁保持 `data/campaign/rules.csv` 每个来源流的 UTF-8 解码状态，不需填充、改词或调整写入顺序。随附 JRE 从重建 Jar 执行实际 CSV 合并器；历史失败样本保有 10,627 个 ID，逐字段与连续 UTF-8 对照，精确只变 27 个正文，当前合包也通过同一校验并精确只变 30 个正文。实际 `Rules` 加载确认该 ZGR 选项读回「荒」；原版与 Mod 双来源、完整覆盖与 `fs_rowSource` 对照通过，`askoniaCrisis2.csv` 和通用读取器继续走原路径。历史数据中已有的非法字节仍按原 Java UTF-8 替换规则交给原版规范化器，不重编码未改字段。旧脚本默认保留原版回读；使用修复链构建的新批次须用重建 Jar 对最终整表做同样的校验。
 
 ```powershell
 $Stock = "$Core/data/campaign/rules.csv"
@@ -440,6 +440,12 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_firebest_tail_menu_rc9 --baseline $KantaLayer --stock $Stock --output $NewLayer
 .\para_tranz\temporary_scripts\rule_body_kanta_audience_rc9_native.ps1 -Core $Core -Baseline $CheckedLayer -Layer $KantaLayer -Logs $KantaLogs
 .\para_tranz\temporary_scripts\rule_body_firebest_tail_menu_rc9_native.ps1 -Core $Core -Baseline $KantaLayer -Layer $NewLayer -Logs $HandoffLogs
+```
+
+要对只改正文的批次复跑重建 Jar 的实际合并器，`$BaselineRules` 与 `$LocalizedRules` 指向隔离数据层的整张表，`$ApprovedIds` 是 UTF-8 文件（每行一个批准的 RC9 规则 ID，不加字段后缀），`$RebuiltJars` 是同版结构或完整重建输出目录：
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_display_overlay_rc9 --core $Core --before $BaselineRules --after $LocalizedRules --manifest $ApprovedIds --structured-jars $RebuiltJars
 ```
 
 ### 选项悬停提示

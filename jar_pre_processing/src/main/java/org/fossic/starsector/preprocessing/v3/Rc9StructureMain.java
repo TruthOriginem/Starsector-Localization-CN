@@ -127,7 +127,13 @@ public final class Rc9StructureMain {
             require(replacement != null || hasStableTargets(patch.id()), "missing RC9 structural mapping for " + patch.id());
             patches.add(replacement == null ? patch : replacement);
         }
-        require(replacements.isEmpty() && patches.size() == 15, "unexpected RC9 structural patch set");
+        require(replacements.isEmpty() && patches.size() == 15, "unexpected inherited RC9 structural patch set");
+
+        var csvLoader = obf.owner("patch/CampaignRulesCsvLoader");
+        var csvNode = read(obfJar, csvLoader);
+        var merge = csvLoader.method(csvNode, "mergeCsv", Rc9RulesUtf8Patch.MERGE_DESC);
+        var readText = csvLoader.method(csvNode, "readText", Rc9RulesUtf8Patch.READER_DESC);
+        patches.add(new Rc9RulesUtf8Patch(csvLoader.source(), merge.name, readText.name));
         return List.copyOf(patches);
     }
 
