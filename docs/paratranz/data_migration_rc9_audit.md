@@ -29,7 +29,13 @@
 
 按 [24 条旧 key 和 RC9 锚点](data_migration_fixed_system_names.tsv)，隔离试写 Askonia 13 条、Galatia 7 条、TiaTaxet 4 条。RC9 的新生涯入口 `SectorGen` 仍调用三份 `generate(SectorAPI)`。用 Javac AST 核对旧原文、旧译与 RC9 顶层调用，按实体 ID、类型或地形创建与轨道参数定位；只替换显示名称。14 条实体 ID 不变；Salus 导航浮标与外部监听站的新版固定 ID 保留；8 条无固定 ID 的地形按类型和轨道区分。同名的随机命名池与其他任务文案不随此批更改。
 
-三份 RC9 原文和试写 Java 均用 RC9 依赖编译，逆替换 24 个字面量后逐字节复原原文。随附 JRE 的原版插件和任务选择器回归覆盖这 8 对地形及 4 个对照。Salus L4/L5 保留 ASCII 空格与原标签，证实相关任务仍选用通用地形类别。这 24 条是新增隔离试写，未进入下文的新生涯实机合包，未改旧存档对象。
+三份 RC9 原文和试写 Java 均用 RC9 依赖编译，逆替换 24 个字面量后逐字节复原原文。随附 JRE 的原版插件和任务选择器回归覆盖这 8 对地形及 4 个对照。Salus L4/L5 保留 ASCII 空格与原标签，证实相关任务仍选用通用地形类别。可用 `migrate_fixed_system_names` 从 RC9 原版复跑；脚本核对调用和后续轨道或注册上下文，只替换选定字面量。装入脚本的窗口包已用隔离存档冒烟；24 个名字须新建生涯才生效，未验证旧存档重命名。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.migrate_fixed_system_names $Core $FixedOut --v6-overlay $NonRuleOut/overlay
+```
+
+`$FixedOut` 在仓库和输入之外，且尚不存在。可传 `--verified-overlay` 与已验证输出逐字节比较。
 
 ### 设计类型颜色一并迁移
 
