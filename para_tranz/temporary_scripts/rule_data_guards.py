@@ -11,6 +11,85 @@ VARIABLE = re.compile(r'\$[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*')
 MARKUP = re.compile(r'[\[\]{}%\^\\$“”]')
 
 
+# 逐类核对 RC9 API 的 execute：显示面板、选项按 ID 操作、声望/资金、
+# 已有正文之外的小字。递归派发、反射、未知插件以及正文高亮仍需审查。
+TEXT_INDEPENDENT = frozenset(
+    {
+        'AddCredits',
+        'AddTextSmall',
+        'AdjustRep',
+        'AdjustRepActivePerson',
+        'AdjustRepPerson',
+        'HideSecondPerson',
+        'HideVisual',
+        'RemoveOption',
+        'SetEnabled',
+        'SetShortcut',
+        'ShowDefaultVisual',
+        'ShowImageVisual',
+        'ShowLargePlanet',
+        'ShowPersonVisual',
+        'ShowSecondPerson',
+    }
+)
+MEMORY = r'\$[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*'
+MEMORY_COMMAND = re.compile(
+    rf'(?:{MEMORY}(?:(?:\+\+|--)|\s+=\s+[^\s"#]+(?:\s+-?\d+(?:\.\d+)?)?)'
+    rf'|unset\s+{MEMORY})\Z'
+)
+ADD_TEXT_SMALL = re.compile(
+    r'(?P<prefix>\s*AddTextSmall[ \t]+")(?P<label>[^"\\\r\n]+)'
+    r'(?P<suffix>"(?:[ \t]+(?:highlight|positive|negative|good|bad))?[ \t]*)\Z'
+)
+
+
+def independent_command(line: str) -> bool:
+    command = line.strip()
+    return (
+        not command
+        or command.startswith('#')
+        or command.split()[0] in TEXT_INDEPENDENT
+        or MEMORY_COMMAND.fullmatch(command) is not None
+    )
+
+
+def check_script_display(before: str, after: str) -> str | None:
+    old, new = before.split('\n'), after.split('\n')
+    if len(old) != len(new):
+        return '脚本行数变化'
+    for src, dst in zip(old, new, strict=True):
+        if src == dst:
+            if not independent_command(src):
+                return '脚本含未确认命令或递归派发'
+            continue
+        original, localized = (
+            ADD_TEXT_SMALL.fullmatch(src),
+            ADD_TEXT_SMALL.fullmatch(dst),
+        )
+        if (
+            not original
+            or not localized
+            or original['prefix'] != localized['prefix']
+            or original['suffix'] != localized['suffix']
+        ):
+            return '脚本差异不限于 AddTextSmall 的首个显示参数'
+        if error := check_display_markup(original['label'], localized['label']):
+            return error
+    return None
+
+
+def script_witnesses(rule: str, before: str, after: str):
+    """Return the changed command and label after the guard has approved the script."""
+    if reason := check_script_display(before, after):
+        raise ValueError(f'{rule}: {reason}')
+    for old, new in zip(before.split('\n'), after.split('\n'), strict=True):
+        if old != new:
+            match = ADD_TEXT_SMALL.fullmatch(new)
+            if match is None:
+                raise ValueError(f'{rule}: 缺少 AddTextSmall 显示参数')
+            yield rule, old, new, match['label']
+
+
 def rule_rows(text: str) -> dict[str, dict[str, str]]:
     rows = csv.DictReader(io.StringIO(text, newline=None))
     result = {}
@@ -74,10 +153,14 @@ def guard_rule(
     if column == 'options':
         return check_options(source[column], localized[column])
     if column == 'text':
-        if target['script'].strip() or localized['script'].strip():
+        if source['script'] != localized['script'] or not all(
+            independent_command(line) for line in target['script'].split('\n')
+        ):
             return '正文关联脚本，需联合验证高亮和行为'
         original, translation = source[column], localized[column]
         if any(re.search(r'(?:^|\n)OR(?:\n|$)', v) for v in (original, translation)):
             return '正文含 OR 分支，需逐段核对'
         return check_display_markup(original, translation)
-    return '不通用写入规则脚本'
+    if column == 'script':
+        return check_script_display(source[column], localized[column])
+    return '不通用写入规则字段'

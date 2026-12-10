@@ -6,7 +6,12 @@ from para_tranz.temporary_scripts.migrate_data_batch import (
     ReviewRequired,
     materialize,
 )
-from para_tranz.temporary_scripts.rule_data_guards import check_options, guard_rule
+from para_tranz.temporary_scripts.rule_data_guards import (
+    check_options,
+    check_script_display,
+    guard_rule,
+    script_witnesses,
+)
 from para_tranz.utils.mapping import CsvMapItem, JavaMapItem, JsonMapItem, TxtMapItem
 
 
@@ -163,4 +168,41 @@ class DataBatchTest(unittest.TestCase):
         )
         self.assertIsNotNone(
             guard_rule(en, dict(zh, text='你好\nOR\n再见'), en, 'text')
+        )
+
+    def test_body_moves_only_with_independent_unchanged_commands(self):
+        en = {
+            'trigger': 'Open',
+            'conditions': '',
+            'script': 'ShowDefaultVisual\n'
+            '$entity.ignorePlayerCommRequests = true 1\nRemoveOption leave',
+            'text': 'Hello',
+            'options': '',
+        }
+        zh = dict(en, text='你好')
+        self.assertIsNone(guard_rule(en, zh, en, 'text'))
+        for line in ('Highlight "Hello"', 'FireAll Extra', 'Call $mission update'):
+            with self.subTest(line=line):
+                source = dict(en, script=en['script'] + '\n' + line)
+                self.assertIsNotNone(
+                    guard_rule(source, dict(source, text='你好'), source, 'text')
+                )
+
+    def test_script_copies_only_proven_display_argument(self):
+        before = 'ShowDefaultVisual\nAddTextSmall "Use the $name now" highlight'
+        after = 'ShowDefaultVisual\nAddTextSmall "请使用 $name" highlight'
+        self.assertIsNone(check_script_display(before, after))
+        self.assertEqual(
+            list(script_witnesses('r1', before, after)),
+            [('r1', before.splitlines()[1], after.splitlines()[1], '请使用 $name')],
+        )
+        for bad in (
+            after.replace('highlight', 'bad'),
+            after.replace('$name', '$faction'),
+            after.replace('请使用', '{请使用}'),
+            after + '\nFireAll Extra',
+        ):
+            self.assertIsNotNone(check_script_display(before, bad))
+        self.assertIsNotNone(
+            check_script_display(before + '\nFireAll Extra', after + '\nFireAll Extra')
         )

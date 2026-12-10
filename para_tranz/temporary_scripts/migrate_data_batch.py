@@ -1,6 +1,7 @@
-"""Materialize audited non-rule RC9 data candidates on an isolated upstream tree."""
+"""Materialize audited RC9 data candidates on an isolated upstream tree."""
 
 import argparse
+import base64
 import csv
 import io
 import json
@@ -23,7 +24,11 @@ from para_tranz.json_loader.json_file import (
     _parse_path_segments,
     _traverse_path,
 )
-from para_tranz.temporary_scripts.rule_data_guards import guard_rule, rule_rows
+from para_tranz.temporary_scripts.rule_data_guards import (
+    guard_rule,
+    rule_rows,
+    script_witnesses,
+)
 from para_tranz.utils.mapping import (
     PARA_TRANZ_MAP,
     CsvMapItem,
@@ -349,7 +354,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('old', 'translation', 'target', 'inventory', 'output'):
         parser.add_argument(name, type=Path)
-    parser.add_argument('--rules', action='store_true', help='只处理规则标签与纯正文')
+    parser.add_argument(
+        '--rules', action='store_true', help='只处理经规则结构检查的显示文本'
+    )
     args = parser.parse_args()
     output = args.output.resolve()
     if any(
@@ -369,7 +376,7 @@ def main() -> None:
         rule_candidate = (
             row.path == RULES
             and row.status in CANDIDATES | {'review_rule_action_or_markup'}
-            and row.key.endswith(('$options', '$text'))
+            and row.key.endswith(('$options', '$text', '$script'))
         )
         if (
             rule_candidate
@@ -415,6 +422,26 @@ def main() -> None:
             dest = output / 'overlay' / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(result.encode('utf-8', errors='surrogateescape'))
+        if path == RULES and written:
+            original = rule_rows(read(args.target))
+            patched = rule_rows(result)
+            with (output / 'add-text-small.tsv').open(
+                'w', encoding='utf-8', newline='\n'
+            ) as f:
+                for key in written:
+                    if not key.endswith('$script'):
+                        continue
+                    rule = key.removeprefix('rules.csv#').removesuffix('$script')
+                    for witness in script_witnesses(
+                        rule, original[rule]['script'], patched[rule]['script']
+                    ):
+                        f.write(
+                            '\t'.join(
+                                base64.b64encode(part.encode('utf-8')).decode('ascii')
+                                for part in witness
+                            )
+                            + '\n'
+                        )
     (output / 'result.json').write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'
     )
