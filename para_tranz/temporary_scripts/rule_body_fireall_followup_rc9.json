@@ -1,0 +1,764 @@
+{
+  "roots": {
+    "PKHackStoryStart2": {
+      "gate": "pk_hackStoryStart2",
+      "target": "PKHackStoryOptions"
+    },
+    "PKHackStoryDidYouHack": {
+      "gate": "pk_hackStoryDidYouHack",
+      "target": "PKHackStoryOptions"
+    },
+    "PKHackStoryCanYouRead": {
+      "gate": "pk_hackStoryCanYouReadMind",
+      "target": "PKHackStoryOptions"
+    },
+    "PKHackStoryHowName": {
+      "gate": "pk_hackStoryHowName",
+      "target": "PKHackStoryOptions"
+    },
+    "PKHackStorySorryLied": {
+      "gate": "pk_hackStorySorryLied",
+      "target": "PKHackStoryOptions"
+    },
+    "PKHackStoryAreYouNexus": {
+      "gate": "pk_hackStoryAreYouNexus",
+      "target": "PKHackStoryOptions"
+    },
+    "PKHackStoryWhoAreYou": {
+      "gate": "pk_hackStoryWhoAreYou",
+      "target": "PKHackStoryOptions"
+    },
+    "PKHackStoryAreYouOmega2a": {
+      "gate": "pk_hackStoryAreYouOmega2a",
+      "target": "PKHackStoryOptions"
+    },
+    "PKHackStoryAreYouOmega2b": {
+      "gate": "pk_hackStoryAreYouOmega2b",
+      "target": "PKHackStoryOptions"
+    },
+    "PKHackStoryAreYouOmega2c": {
+      "gate": "pk_hackStoryAreYouOmega2c",
+      "target": "PKHackStoryOptions"
+    },
+    "PKHackStoryYouAreOmega": {
+      "gate": "pk_hackStoryYouAreOmega",
+      "target": "PKHackStoryOptions"
+    },
+    "PKHackStoryYouAreAlpha": {
+      "gate": "pk_hackStoryYouAreAlpha",
+      "target": "PKHackStoryOptions"
+    },
+    "BFFImmBornDoSteal3": {
+      "gate": "bffi_mmBornDoSteal3",
+      "target": "BFFImmBornDoStealHubOpts"
+    },
+    "BFFImmBornDoSteal4": {
+      "gate": "bffi_mmBornDoSteal4",
+      "target": "BFFImmBornDoStealHubOpts"
+    },
+    "BFFImmBornDoSteal5": {
+      "gate": "bffi_mmBornDoSteal5",
+      "target": "BFFImmBornDoStealHubOpts"
+    },
+    "BFFImmBornDoStealSteal": {
+      "gate": "bffi_mmBornDoStealFaith",
+      "target": "BFFImmBornDoStealHubOpts"
+    },
+    "BFFImmBornDoStealTell": {
+      "gate": "bffi_mmBornDoStealTell",
+      "target": "BFFImmBornDoStealHubOpts"
+    },
+    "BFFImmBornDoStealLetGo": {
+      "gate": "bffi_mmBornDoStealLetGo",
+      "target": "BFFImmBornDoStealHubOpts"
+    },
+    "BFFIulmusPondNotHere4b": {
+      "gate": "bffi_ulmusPondNotHere4b",
+      "target": "BFFIulmusNotHereOpts"
+    },
+    "BFFIupNotHereWhatRole": {
+      "gate": "bffi_upNotHereAskRole",
+      "target": "BFFIulmusNotHereOpts"
+    },
+    "BFFIupNotHereSourcesA": {
+      "gate": "bffi_upNotHereSourcesA",
+      "target": "BFFIulmusNotHereOpts"
+    },
+    "BFFIupNotHereSourcesB": {
+      "gate": "bffi_upNotHereSourcesB",
+      "target": "BFFIulmusNotHereOpts"
+    },
+    "BFFIupNotHereIntentions": {
+      "gate": "bffi_upNotHereIntentions",
+      "target": "BFFIulmusNotHereOpts"
+    },
+    "gaPZIntro8": {
+      "gate": "gaPZ_introCont8",
+      "target": "PZIntroHub1"
+    },
+    "PZIntroHub1aSel": {
+      "gate": "gaPZ_introHub1a",
+      "target": "PZIntroHub1"
+    },
+    "PZIntroHub1bSel": {
+      "gate": "gaPZ_introHub1b",
+      "target": "PZIntroHub1"
+    },
+    "PZIntroHub1cSel": {
+      "gate": "gaPZ_introHub1c",
+      "target": "PZIntroHub1"
+    },
+    "gaKAGargoyle2Greeting2": {
+      "gate": "gaKA_gargoyle2Greeting2",
+      "target": "GAKAGargoyleHub"
+    },
+    "gaKAGargoyle2WhoIsAfterYouSel": {
+      "gate": "gaKA_gargoyleWhoIsAfterYou",
+      "target": "GAKAGargoyleHub"
+    },
+    "gaKAGargoyle2DoYouHaveArchiveSel": {
+      "gate": "gaKA_gargoyleDoYouHave",
+      "target": "GAKAGargoyleHub"
+    }
+  },
+  "buckets": {
+    "PKHackStoryOptions": [
+      "PKHackStoryOptA",
+      "PKHackStoryOptB",
+      "PKHackStoryOptB2",
+      "PKHackStoryOptG",
+      "PKHackStoryOptE",
+      "PKHackStoryOptF",
+      "PKHackStoryOptC",
+      "PKHackStoryOptOmega",
+      "PKHackStoryOptOmega2",
+      "PKHackStoryOptOmega2b",
+      "PKHackStoryOptD"
+    ],
+    "BFFImmBornDoStealHubOpts": [
+      "BFFImmBornDoStealHubA",
+      "BFFImmBornDoStealHubB",
+      "BFFImmBornDoStealHubC",
+      "BFFImmBornDoStealHubD",
+      "BFFImmBornDoStealHubE",
+      "BFFImmBornDoStealHubF"
+    ],
+    "BFFIulmusNotHereOpts": [
+      "BFFIupNotHereConvOptA",
+      "BFFIupNotHereConvOptB",
+      "BFFIupNotHereConvOptC",
+      "BFFIupNotHereConvOptD",
+      "BFFIupNotHereConvOptE"
+    ],
+    "PZIntroHub1": [
+      "PZIntroHub1a",
+      "PZIntroHub1b",
+      "PZIntroHub1c",
+      "PZIntroHub1d"
+    ],
+    "GAKAGargoyleHub": [
+      "gaKAGargoyle2WhoIsAfterYou",
+      "gaKAGargoyle2DoYouHaveArchive",
+      "gaKAGargoyle2WhatIfIJustLeaveYou",
+      "gaKAGargoyle2OrderAShuttle"
+    ]
+  },
+  "publishers": {
+    "bffi_mmBornDoSteal3": [
+      "BFFImmBornDoSteal2"
+    ],
+    "bffi_mmBornDoSteal4": [
+      "BFFImmBornDoStealHubA"
+    ],
+    "bffi_mmBornDoSteal5": [
+      "BFFImmBornDoStealHubB"
+    ],
+    "bffi_mmBornDoStealFaith": [
+      "BFFImmBornDoStealHubC"
+    ],
+    "bffi_mmBornDoStealLetGo": [
+      "BFFImmBornDoStealHubE"
+    ],
+    "bffi_mmBornDoStealTell": [
+      "BFFImmBornDoStealHubD"
+    ],
+    "bffi_ulmusPondNotHere4b": [
+      "BFFIulmusPondNotHere3"
+    ],
+    "bffi_upNotHereAskRole": [
+      "BFFIupNotHereConvOptB"
+    ],
+    "bffi_upNotHereIntentions": [
+      "BFFIupNotHereConvOptE"
+    ],
+    "bffi_upNotHereSourcesA": [
+      "BFFIupNotHereConvOptD"
+    ],
+    "bffi_upNotHereSourcesB": [
+      "BFFIupNotHereConvOptC"
+    ],
+    "gaKA_gargoyle2Greeting2": [
+      "gaKAGargoyle2Greeting"
+    ],
+    "gaKA_gargoyleDoYouHave": [
+      "gaKAGargoyle2DoYouHaveArchive"
+    ],
+    "gaKA_gargoyleWhoIsAfterYou": [
+      "gaKAGargoyle2WhoIsAfterYou"
+    ],
+    "gaPZ_introCont8": [
+      "gaPZIntro7"
+    ],
+    "gaPZ_introHub1a": [
+      "PZIntroHub1a"
+    ],
+    "gaPZ_introHub1b": [
+      "PZIntroHub1b"
+    ],
+    "gaPZ_introHub1c": [
+      "PZIntroHub1c"
+    ],
+    "pk_hackStoryAreYouNexus": [
+      "PKHackStoryOptC"
+    ],
+    "pk_hackStoryAreYouOmega2a": [
+      "PKHackStoryAreYouOmega"
+    ],
+    "pk_hackStoryAreYouOmega2b": [
+      "PKHackStoryAreYouOmega"
+    ],
+    "pk_hackStoryAreYouOmega2c": [
+      "PKHackStoryAreYouOmega"
+    ],
+    "pk_hackStoryCanYouReadMind": [
+      "PKHackStoryOptF"
+    ],
+    "pk_hackStoryDidYouHack": [
+      "PKHackStoryOptE"
+    ],
+    "pk_hackStoryHowName": [
+      "PKHackStoryOptA"
+    ],
+    "pk_hackStorySorryLied": [
+      "PKHackStoryOptB",
+      "PKHackStoryOptB2"
+    ],
+    "pk_hackStoryStart2": [
+      "PKHackStoryStartA",
+      "PKHackStoryStartB",
+      "PKHackStoryStartD"
+    ],
+    "pk_hackStoryWhoAreYou": [
+      "PKHackStoryOptG"
+    ],
+    "pk_hackStoryYouAreAlpha": [
+      "PKHackStoryOptOmega2b"
+    ],
+    "pk_hackStoryYouAreOmega": [
+      "PKHackStoryOptOmega2"
+    ]
+  },
+  "refs": {
+    "bffi_mmBornDoSteal3": [],
+    "bffi_mmBornDoSteal4": [],
+    "bffi_mmBornDoSteal5": [],
+    "bffi_mmBornDoStealFaith": [],
+    "bffi_mmBornDoStealLetGo": [],
+    "bffi_mmBornDoStealTell": [],
+    "bffi_ulmusPondNotHere4b": [
+      "BFFIulmusPondNotHere4a"
+    ],
+    "bffi_upNotHereAskRole": [],
+    "bffi_upNotHereIntentions": [],
+    "bffi_upNotHereSourcesA": [],
+    "bffi_upNotHereSourcesB": [],
+    "gaKA_gargoyle2Greeting2": [],
+    "gaKA_gargoyleDoYouHave": [],
+    "gaKA_gargoyleWhoIsAfterYou": [],
+    "gaPZ_introCont8": [],
+    "gaPZ_introHub1a": [
+      "PZIntroHub1aSel"
+    ],
+    "gaPZ_introHub1b": [
+      "PZIntroHub1bSel"
+    ],
+    "gaPZ_introHub1c": [
+      "PZIntroHub1cSel"
+    ],
+    "pk_hackStoryAreYouNexus": [],
+    "pk_hackStoryAreYouOmega2a": [],
+    "pk_hackStoryAreYouOmega2b": [],
+    "pk_hackStoryAreYouOmega2c": [],
+    "pk_hackStoryCanYouReadMind": [],
+    "pk_hackStoryDidYouHack": [],
+    "pk_hackStoryHowName": [],
+    "pk_hackStorySorryLied": [],
+    "pk_hackStoryStart2": [],
+    "pk_hackStoryWhoAreYou": [],
+    "pk_hackStoryYouAreAlpha": [],
+    "pk_hackStoryYouAreOmega": [],
+    "PKHackStoryOptions": [
+      "PKHackStoryStart2",
+      "PKHackStoryDidYouHack",
+      "PKHackStoryCanYouRead",
+      "PKHackStoryHowName",
+      "PKHackStorySorryLied",
+      "PKHackStoryAreYouNexus",
+      "PKHackStoryWhoAreYou",
+      "PKHackStoryAreYouOmega2a",
+      "PKHackStoryAreYouOmega2b",
+      "PKHackStoryAreYouOmega2c",
+      "PKHackStoryYouAreOmega",
+      "PKHackStoryYouAreAlpha"
+    ],
+    "BFFImmBornDoStealHubOpts": [
+      "BFFImmBornDoSteal3",
+      "BFFImmBornDoSteal4",
+      "BFFImmBornDoSteal5",
+      "BFFImmBornDoStealSteal",
+      "BFFImmBornDoStealTell",
+      "BFFImmBornDoStealLetGo"
+    ],
+    "BFFIulmusNotHereOpts": [
+      "BFFIulmusPondNotHere4b",
+      "BFFIupNotHereWhatRole",
+      "BFFIupNotHereSourcesA",
+      "BFFIupNotHereSourcesB",
+      "BFFIupNotHereIntentions"
+    ],
+    "PZIntroHub1": [
+      "gaPZIntro8",
+      "PZIntroHub1aSel",
+      "PZIntroHub1bSel",
+      "PZIntroHub1cSel"
+    ],
+    "GAKAGargoyleHub": [
+      "gaKAGargoyle2Greeting2",
+      "gaKAGargoyle2WhoIsAfterYouSel",
+      "gaKAGargoyle2DoYouHaveArchiveSel",
+      "gaKAGargoyle2WhatIfIJustLeaveYouSel"
+    ]
+  },
+  "fields": {
+    "BFFImmBornDoSteal2": [
+      "DialogOptionSelected",
+      "$option == bffi_mmBornDoSteal2",
+      "",
+      "bffi_mmBornDoSteal3:\"Yes? What is it?\""
+    ],
+    "BFFImmBornDoSteal3": [
+      "DialogOptionSelected",
+      "$option == bffi_mmBornDoSteal3",
+      "FireAll BFFImmBornDoStealHubOpts",
+      ""
+    ],
+    "BFFImmBornDoSteal4": [
+      "DialogOptionSelected",
+      "$option == bffi_mmBornDoSteal4",
+      "$saidDoStealHub4 = true 0\nFireAll BFFImmBornDoStealHubOpts",
+      ""
+    ],
+    "BFFImmBornDoSteal5": [
+      "DialogOptionSelected",
+      "$option == bffi_mmBornDoSteal5",
+      "$saidDoStealHub5 = true 0\nFireAll BFFImmBornDoStealHubOpts",
+      ""
+    ],
+    "BFFImmBornDoStealHubA": [
+      "BFFImmBornDoStealHubOpts",
+      "!$saidDoStealHub4",
+      "",
+      "bffi_mmBornDoSteal4:\"Aren't you opposed to theft? You swore an oath.\""
+    ],
+    "BFFImmBornDoStealHubB": [
+      "BFFImmBornDoStealHubOpts",
+      "!$saidDoStealHub5",
+      "",
+      "\nbffi_mmBornDoSteal5:\"It's a pretty good plan. And I have the tools.\""
+    ],
+    "BFFImmBornDoStealHubC": [
+      "BFFImmBornDoStealHubOpts",
+      "$saidDoStealHub4\n$player.luddicAttitudeFaithfulOrPather\n!$saidDoStealHubFaith",
+      "",
+      "bffi_mmBornDoStealFaith:\"I, too, have my faith. Is that nothing?\""
+    ],
+    "BFFImmBornDoStealHubD": [
+      "BFFImmBornDoStealHubOpts",
+      "!$saidDoStealHubTell",
+      "",
+      "bffi_mmBornDoStealTell:\"Tell me what your plan is.\""
+    ],
+    "BFFImmBornDoStealHubE": [
+      "BFFImmBornDoStealHubOpts",
+      "!$saidDoStealHubLetGo ",
+      "",
+      "bffi_mmBornDoStealLetGo:\"You're not going to let this go, are you.\""
+    ],
+    "BFFImmBornDoStealHubF": [
+      "BFFImmBornDoStealHubOpts",
+      "$saidDoStealHubLetGo ",
+      "",
+      "bffi_mmBornOutro:\"If you insist, then.\""
+    ],
+    "BFFImmBornDoStealLetGo": [
+      "DialogOptionSelected",
+      "$option == bffi_mmBornDoStealLetGo",
+      "$saidDoStealHubLetGo = true 0\nFireAll BFFImmBornDoStealHubOpts",
+      ""
+    ],
+    "BFFImmBornDoStealSteal": [
+      "DialogOptionSelected",
+      "$option == bffi_mmBornDoStealFaith",
+      "$saidDoStealHubFaith = true 0\nFireAll BFFImmBornDoStealHubOpts",
+      ""
+    ],
+    "BFFImmBornDoStealTell": [
+      "DialogOptionSelected",
+      "$option == bffi_mmBornDoStealTell",
+      "$saidDoStealHubTell = true 0\nFireAll BFFImmBornDoStealHubOpts",
+      ""
+    ],
+    "BFFIulmusPondNotHere3": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondNotHere3",
+      "",
+      "bffi_ulmusPondNotHere4a:\"Does an innocent man run?\"\nbffi_ulmusPondNotHere4b:\"Then we follow.\""
+    ],
+    "BFFIulmusPondNotHere4a": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondNotHere4a",
+      "$option = bffi_ulmusPondNotHere4b 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIulmusPondNotHere4b": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondNotHere4b",
+      "FireAll BFFIulmusNotHereOpts",
+      ""
+    ],
+    "BFFIupNotHereConvOptA": [
+      "BFFIulmusNotHereOpts",
+      "",
+      "",
+      "bffi_upNotHereSetCourse:\"Nav, set a course.\""
+    ],
+    "BFFIupNotHereConvOptB": [
+      "BFFIulmusNotHereOpts",
+      "!$saidAskRole",
+      "",
+      "bffi_upNotHereAskRole:\"What's Ulmus Pond's role? What does finding him do for us?\""
+    ],
+    "BFFIupNotHereConvOptC": [
+      "BFFIulmusNotHereOpts",
+      "!$saidSourcesB",
+      "",
+      "bffi_upNotHereSourcesB:\"What if these are pirates, or a major faction misleading us?\""
+    ],
+    "BFFIupNotHereConvOptD": [
+      "BFFIulmusNotHereOpts",
+      "!$saidSourcesA",
+      "",
+      "bffi_upNotHereSourcesA:\"Before we act, let us speak of your Knights' 'sources'.\""
+    ],
+    "BFFIupNotHereConvOptE": [
+      "BFFIulmusNotHereOpts",
+      "!$saidIntentions",
+      "",
+      "bffi_upNotHereIntentions:\"Could your queries have revealed our intentions?\""
+    ],
+    "BFFIupNotHereIntentions": [
+      "DialogOptionSelected",
+      "$option == bffi_upNotHereIntentions",
+      "$saidIntentions = true 0\nFireAll BFFIulmusNotHereOpts",
+      ""
+    ],
+    "BFFIupNotHereSourcesA": [
+      "DialogOptionSelected",
+      "$option == bffi_upNotHereSourcesA",
+      "$saidSourcesA = true 0\nFireAll BFFIulmusNotHereOpts",
+      ""
+    ],
+    "BFFIupNotHereSourcesB": [
+      "DialogOptionSelected",
+      "$option == bffi_upNotHereSourcesB",
+      "$saidSourcesB = true 0\nFireAll BFFIulmusNotHereOpts",
+      ""
+    ],
+    "BFFIupNotHereWhatRole": [
+      "DialogOptionSelected",
+      "$option == bffi_upNotHereAskRole",
+      "$saidAskRole = true 0\nFireAll BFFIulmusNotHereOpts",
+      ""
+    ],
+    "PKHackStoryAreYouNexus": [
+      "DialogOptionSelected",
+      "$option == pk_hackStoryAreYouNexus",
+      "$askedAreYouNexus = true 0\nFireAll PKHackStoryOptions",
+      ""
+    ],
+    "PKHackStoryAreYouOmega": [
+      "DialogOptionSelected",
+      "$option == pk_hackStoryAreYouOmega",
+      "$askedOmega = true 0",
+      "pk_hackStoryAreYouOmega2a:\"We're being honest, remember?\"\npk_hackStoryAreYouOmega2b:\"That's not an answer.\"\npk_hackStoryAreYouOmega2c:\"Answer me. Are you Omega?\""
+    ],
+    "PKHackStoryAreYouOmega2a": [
+      "DialogOptionSelected",
+      "$option == pk_hackStoryAreYouOmega2a",
+      "FireAll PKHackStoryOptions",
+      ""
+    ],
+    "PKHackStoryAreYouOmega2b": [
+      "DialogOptionSelected",
+      "$option == pk_hackStoryAreYouOmega2b",
+      "FireAll PKHackStoryOptions",
+      ""
+    ],
+    "PKHackStoryAreYouOmega2c": [
+      "DialogOptionSelected",
+      "$option == pk_hackStoryAreYouOmega2c",
+      "FireAll PKHackStoryOptions",
+      ""
+    ],
+    "PKHackStoryCanYouRead": [
+      "DialogOptionSelected",
+      "$option == pk_hackStoryCanYouReadMind",
+      "$askedReadMind = true 0\nFireAll PKHackStoryOptions",
+      ""
+    ],
+    "PKHackStoryDidYouHack": [
+      "DialogOptionSelected",
+      "$option == pk_hackStoryDidYouHack",
+      "$askedHacked = true 0\nFireAll PKHackStoryOptions",
+      ""
+    ],
+    "PKHackStoryHowName": [
+      "DialogOptionSelected",
+      "$option == pk_hackStoryHowName",
+      "$askedHowKnowName = true 0\nFireAll PKHackStoryOptions",
+      ""
+    ],
+    "PKHackStoryOptA": [
+      "PKHackStoryOptions",
+      "!$toldName\n!$askedHowKnowName",
+      "",
+      "pk_hackStoryHowName:\"How do you know my name?\""
+    ],
+    "PKHackStoryOptB": [
+      "PKHackStoryOptions",
+      "$wasCalledLiar\n!$promisedHonesty ",
+      "",
+      "pk_hackStorySorryLied:\"I apologize for lying to you. Let's be honest with one another from now on.\""
+    ],
+    "PKHackStoryOptB2": [
+      "PKHackStoryOptions",
+      "!$wasCalledLiar\n!$promisedHonesty",
+      "",
+      "pk_hackStorySorryLied:\"I want us to be completely honest with one another.\""
+    ],
+    "PKHackStoryOptC": [
+      "PKHackStoryOptions",
+      "!$askedAreYouNexus",
+      "",
+      "pk_hackStoryAreYouNexus:\"Are you the Remnant AI Nexus?\""
+    ],
+    "PKHackStoryOptD": [
+      "PKHackStoryOptions",
+      "$askedAreYouNexus",
+      "",
+      "pk_hackStoryDoYouKnowPK:\"Where is the planetkiller?\""
+    ],
+    "PKHackStoryOptE": [
+      "PKHackStoryOptions",
+      "!$askedHacked",
+      "",
+      "pk_hackStoryDidYouHack:\"Have you hacked my computer systems?\""
+    ],
+    "PKHackStoryOptF": [
+      "PKHackStoryOptions",
+      "!$askedReadMind",
+      "",
+      "pk_hackStoryCanYouReadMind:\"Can you read my mind?\""
+    ],
+    "PKHackStoryOptG": [
+      "PKHackStoryOptions",
+      "!$askedWhoAreYou",
+      "",
+      "pk_hackStoryWhoAreYou:\"Who are you?\""
+    ],
+    "PKHackStoryOptOmega": [
+      "PKHackStoryOptions",
+      "$promisedHonesty\n!$askedOmega",
+      "",
+      "pk_hackStoryAreYouOmega:\"Are you Omega?\""
+    ],
+    "PKHackStoryOptOmega2": [
+      "PKHackStoryOptions",
+      "$askedOmega\n!$youAreOmega ",
+      "",
+      "pk_hackStoryYouAreOmega:\"You are Omega.\""
+    ],
+    "PKHackStoryOptOmega2b": [
+      "PKHackStoryOptions",
+      "$askedOmega\n!$youAreOmega ",
+      "",
+      "pk_hackStoryYouAreAlpha:\"You're probably an Alpha Core having fun with me.\""
+    ],
+    "PKHackStorySorryLied": [
+      "DialogOptionSelected",
+      "$option == pk_hackStorySorryLied",
+      "$promisedHonesty = true 0\nFireAll PKHackStoryOptions",
+      ""
+    ],
+    "PKHackStoryStart2": [
+      "DialogOptionSelected",
+      "$option == pk_hackStoryStart2",
+      "FireAll PKHackStoryOptions",
+      ""
+    ],
+    "PKHackStoryStartA": [
+      "DialogOptionSelected",
+      "$option == pk_hackStoryStartA",
+      "",
+      "pk_hackStoryStart2:Continue"
+    ],
+    "PKHackStoryStartB": [
+      "DialogOptionSelected",
+      "$option == pk_hackStoryStartB",
+      "$toldName = true 0",
+      "pk_hackStoryStart2:Continue"
+    ],
+    "PKHackStoryStartD": [
+      "DialogOptionSelected",
+      "$option == pk_hackStoryStartD",
+      "$player.ethosLiar++\n$wasCalledLiar = true 0",
+      "pk_hackStoryStart2:Continue"
+    ],
+    "PKHackStoryWhoAreYou": [
+      "DialogOptionSelected",
+      "$option == pk_hackStoryWhoAreYou",
+      "$askedWhoAreYou = true 0\nFireAll PKHackStoryOptions",
+      ""
+    ],
+    "PKHackStoryYouAreAlpha": [
+      "DialogOptionSelected",
+      "$option == pk_hackStoryYouAreAlpha",
+      "$youAreOmega = true 0\nFireAll PKHackStoryOptions",
+      ""
+    ],
+    "PKHackStoryYouAreOmega": [
+      "DialogOptionSelected",
+      "$option == pk_hackStoryYouAreOmega",
+      "$youAreOmega = true 0\nFireAll PKHackStoryOptions",
+      ""
+    ],
+    "PZIntroHub1a": [
+      "PZIntroHub1",
+      "!$gaPZ_introHub1a",
+      "",
+      "gaPZ_introHub1a:\"Do you have any other leads?\""
+    ],
+    "PZIntroHub1aSel": [
+      "DialogOptionSelected",
+      "$option == gaPZ_introHub1a",
+      "$gaPZ_introHub1a = true 0\nFireAll PZIntroHub1",
+      ""
+    ],
+    "PZIntroHub1b": [
+      "PZIntroHub1",
+      "!$gaPZ_introHub1b",
+      "",
+      "gaPZ_introHub1b:\"Do you have any idea what this research was for?\""
+    ],
+    "PZIntroHub1bSel": [
+      "DialogOptionSelected",
+      "$option == gaPZ_introHub1b",
+      "$gaPZ_introHub1b = true 0\nFireAll PZIntroHub1",
+      ""
+    ],
+    "PZIntroHub1c": [
+      "PZIntroHub1",
+      "!$gaPZ_introHub1c",
+      "",
+      "gaPZ_introHub1c:\"Gargoyle, do you have more information?\""
+    ],
+    "PZIntroHub1cSel": [
+      "DialogOptionSelected",
+      "$option == gaPZ_introHub1c",
+      "$gaPZ_introHub1c = true 0\nFireAll PZIntroHub1",
+      ""
+    ],
+    "PZIntroHub1d": [
+      "PZIntroHub1",
+      "",
+      "",
+      "gaPZ_introCont9:\"I've got everything I need.\""
+    ],
+    "gaKAGargoyle2DoYouHaveArchive": [
+      "GAKAGargoyleHub",
+      "!$askedDoYouHave",
+      "",
+      "gaKA_gargoyleDoYouHave:\"Do you have the Kallichore Archive?\""
+    ],
+    "gaKAGargoyle2DoYouHaveArchiveSel": [
+      "DialogOptionSelected",
+      "$option == gaKA_gargoyleDoYouHave",
+      "$askedDoYouHave = true 0\nFireAll GAKAGargoyleHub",
+      ""
+    ],
+    "gaKAGargoyle2Greeting": [
+      "PickGreeting",
+      "$id == gargoyle\n$gaKA_contactRetrieve score:1000",
+      "ShowPersonVisual",
+      "gaKA_gargoyle2Greeting2:Continue"
+    ],
+    "gaKAGargoyle2Greeting2": [
+      "DialogOptionSelected",
+      "$option == gaKA_gargoyle2Greeting2",
+      "FireAll GAKAGargoyleHub",
+      ""
+    ],
+    "gaKAGargoyle2OrderAShuttle": [
+      "GAKAGargoyleHub",
+      "",
+      "",
+      "gaKA_gargoyleOrderShuttle:Order a shuttle to pick up Gargoyle"
+    ],
+    "gaKAGargoyle2WhatIfIJustLeaveYou": [
+      "GAKAGargoyleHub",
+      "!$askedWhatIf",
+      "",
+      "gaKA_gargoyleWhatIf:\"What if I just leave you here?\""
+    ],
+    "gaKAGargoyle2WhatIfIJustLeaveYouSel": [
+      "DialogOptionSelected",
+      "$option == gaKA_gargoyleWhatIf",
+      "$askedWhatIf = true 0\nFireAll GAKAGargoyleHub",
+      ""
+    ],
+    "gaKAGargoyle2WhoIsAfterYou": [
+      "GAKAGargoyleHub",
+      "!$askedWho",
+      "",
+      "gaKA_gargoyleWhoIsAfterYou:\"Wait, who is after you?\""
+    ],
+    "gaKAGargoyle2WhoIsAfterYouSel": [
+      "DialogOptionSelected",
+      "$option == gaKA_gargoyleWhoIsAfterYou",
+      "$askedWho = true 0\nFireAll GAKAGargoyleHub",
+      ""
+    ],
+    "gaPZIntro7": [
+      "DialogOptionSelected",
+      "$option == gaPZ_introCont7",
+      "Highlight \"Kelise Astraia\"",
+      "gaPZ_introCont8:Continue"
+    ],
+    "gaPZIntro8": [
+      "DialogOptionSelected",
+      "$option == gaPZ_introCont8",
+      "FireAll PZIntroHub1",
+      ""
+    ]
+  }
+}
