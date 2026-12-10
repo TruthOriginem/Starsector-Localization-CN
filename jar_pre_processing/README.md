@@ -80,8 +80,10 @@ $arguments = '"{0}" "{1}" "{2}" "{3}" "{4}"' -f $StockCore, $OrdinaryOverlay, $A
 .\mvnw.cmd compile exec:java '-Dexec.mainClass=org.fossic.starsector.preprocessing.v3.DisplayShadowMain' "-Dexec.args=$arguments"
 ```
 
-此步骤用 Tiny 定位技能面板、技能树和船体插件选择器，再核对原版方法结构、输入字面量及显示用途。两个 Jar 成功通过校验后
-才一并输出，只有三份目标类改变，全局 `Misc.STORY` 保持原值。当前特地放在普通写入之后验证，不重用结构变动后的普通位点序号，
+此步骤用 Tiny 定位技能面板、技能树、船体插件选择器及两个管理员提示，再核对原版方法结构、输入字面量及显示用途。
+普通输入须排除 `starfarer.api.jar#001369–001370`，保留原版统计的 `Administrator`。
+将[市场提示映射增量](../docs/paratranz/jar_v3_market_admin_mapping.tiny)与同版混淆 Jar Tiny 按类合并。
+两个 Jar 成功通过校验后才一并输出，只有五份目标类改变，`Misc.STORY` 和管理员统计的原值保持。当前特地放在普通写入之后验证，不重用结构变动后的普通位点序号，
 不执行字符串解耦，也不写入正式产物。后续合并到完整 v3 构建时须保留普通点与专用点的写入边界。
 
 若要复跑船体插件点数通知的无界面回归，在此目录执行 `mvnw.cmd test-compile dependency:build-classpath`，并用随附 JRE
@@ -89,6 +91,14 @@ $arguments = '"{0}" "{1}" "{2}" "{3}" "{4}"' -f $StockCore, $OrdinaryOverlay, $A
 Jar 和 RC9 其他游戏依赖，游戏原版的 API 和混淆 Jar 不重复加入。参数依次为普通写入后的 `starfarer_obf.jar`、专用补丁输出的
 `starfarer_obf.jar`。沿用游戏的 `-noverify --enable-preview` 启动参数。探针替身只提供故事点余额等输入、取色哨兵和消息捕获器，
 执行两份真实字节码中抽取的比较分支与正文拼接，未执行整个界面的扣点操作。
+
+管理员探针分两步：在同一项目类路径（`target/classes`、`target/test-classes` 和 Maven 依赖）中运行
+`org.fossic.starsector.preprocessing.v3.MarketAdminDisplayProbe`，依次传入普通混淆 Jar、专用补丁后的混淆 Jar、
+已合并的混淆 Jar Tiny 和一个尚不存在的隔离输出目录。然后把探针生成的 `before/` 以及 RC9 游戏依赖加入编译类路径，
+用 `javac -encoding UTF-8 --release 17` 编译 `src/test/resources/v3/MarketAdminRuntimeProbe.java` 到隔离目录；
+使用随附 JRE 的 `-Xverify:all --enable-preview` 分别运行 `MarketAdminRuntimeProbe before` 和 `MarketAdminRuntimeProbe after`。
+运行时类路径选对应的 `before/` 或 `after/`、探针编译目录、同阶段两份游戏 Jar 及 RC9 其他依赖，不重复加入原版 API／混淆 Jar。
+探针执行真实生产方法和从对应 Jar 抽取的提示分支，核对说明、行业后缀与数值；不渲染提示框或验证字体裁剪。
 
 ## 目录结构
 

@@ -46,11 +46,23 @@ public final class DisplayShadowMain {
         var api = apiMap.owner(SkillDisplayPatch.API_OWNER);
         var skill = obfMap.owner(SkillDisplayPatch.OBF_OWNER);
         var picker = obfMap.owner(ModPickerDisplayPatch.OWNER);
+        var adminProducer = apiMap.owner(MarketAdminDisplayPatch.PRODUCER_OWNER);
+        var adminCommodity = obfMap.owner(MarketAdminDisplayPatch.COMMODITY_OWNER);
+        var adminMarket = obfMap.owner(MarketAdminDisplayPatch.MARKET_OWNER);
+        MarketAdminDisplayPatch.checkProducers(adminProducer,
+                parse(new ClassReader(read(stock.resolve(API), adminProducer.entry()))),
+                parse(new ClassReader(read(input.resolve(API), adminProducer.entry()))));
+        var fuelEntry = MarketAdminDisplayPatch.FUEL + ".class";
+        MarketAdminDisplayPatch.checkFuel(
+                parse(new ClassReader(read(stock.resolve(API), fuelEntry))),
+                parse(new ClassReader(read(input.resolve(API), fuelEntry))));
         SkillDisplayPatch.checkStoryConstant(read(input.resolve(API), SkillDisplayPatch.MISC + ".class"));
         var apiEdits = Map.of(api.entry(), bake(stock.resolve(API), input.resolve(API), api, SkillDisplayPatch::aptitude));
         var obfEdits = Map.of(
                 skill.entry(), bake(stock.resolve(OBF), input.resolve(OBF), skill, SkillDisplayPatch::panel),
-                picker.entry(), bake(stock.resolve(OBF), input.resolve(OBF), picker, ModPickerDisplayPatch::apply));
+                picker.entry(), bake(stock.resolve(OBF), input.resolve(OBF), picker, ModPickerDisplayPatch::apply),
+                adminCommodity.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminCommodity, MarketAdminDisplayPatch::commodity),
+                adminMarket.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminMarket, MarketAdminDisplayPatch::market));
         var stage = Files.createTempDirectory(parent, "display-");
         try {
             rewrite(input.resolve(API), stage.resolve(API), apiEdits);
@@ -63,7 +75,8 @@ public final class DisplayShadowMain {
                 Files.deleteIfExists(stage);
             }
         }
-        System.out.println("Display ASM verified: " + api.entry() + ", " + skill.entry() + ", " + picker.entry());
+        System.out.println("Display ASM verified: " + api.entry() + ", " + skill.entry() + ", " + picker.entry()
+                + ", " + adminCommodity.entry() + ", " + adminMarket.entry());
     }
 
     @FunctionalInterface
