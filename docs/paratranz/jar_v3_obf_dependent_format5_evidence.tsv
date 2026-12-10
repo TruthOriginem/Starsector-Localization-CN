@@ -1,0 +1,12 @@
+group_held_key	key	ordinal	stock_json	post_json	formal_before_json	proposed_formal_json	action
+starfarer_obf.jar#000535	starfarer_obf.jar#000530	138	"reduces"	"reduces"	"降低"	"降低"	unchanged-control
+starfarer_obf.jar#000535	starfarer_obf.jar#000531	140	"points"	"points"	"的人口增长。"	"点，"	replace-existing-write
+starfarer_obf.jar#000535	starfarer_obf.jar#000532	146	"increases"	"increases"	"提高"	"提高"	unchanged-control
+starfarer_obf.jar#000535	starfarer_obf.jar#000533	151	"point"	"point"	"的人口增长。"	"点，"	replace-existing-write
+starfarer_obf.jar#000535	starfarer_obf.jar#000534	156	"The hazard rating results in a %s upkeep multiplier."	"The hazard rating results in a %s upkeep multiplier."	"危险等级使维护费用变为基准值的 %s。"	"危险等级使维护费用变为基准值的 %s。"	unchanged-control
+starfarer_obf.jar#000535	starfarer_obf.jar#000535	171	"The hazard rating results in a %s upkeep multiplier, and "	"The hazard rating results in a %s upkeep multiplier, and "	"The hazard rating results in a %s upkeep multiplier, and "	"危险等级使维护费用按 %s 计算，并使人口增长值"	add-write
+starfarer_obf.jar#000535	starfarer_obf.jar#000536	175	" the population growth rate by "	" the population growth rate by "	" "	" "	unchanged-control
+starfarer_obf.jar#000535	starfarer_obf.jar#000537	181	". The growth penalty increases with colony size."	". The growth penalty increases with colony size."	"且人口增长的惩罚将随着殖民地规模的扩大而提高。"	"且人口增长的惩罚将随着殖民地规模的扩大而提高。"	unchanged-control
+starfarer_obf.jar#000871	starfarer_obf.jar#000869	97	" capacity and is using an extra %s supplies per day"	" capacity and is using an extra %s supplies per day"	"超载，舰队每天额外消耗 %s 单位补给。"	"超载，舰队每天额外消耗 %s 单位补给。"	unchanged-control
+starfarer_obf.jar#000871	starfarer_obf.jar#000870	152	"Your fleet has more than "	"Your fleet has more than "	"舰船数量超额 "	"舰队的舰船数量已超过 "	replace-existing-write
+starfarer_obf.jar#000871	starfarer_obf.jar#000871	156	" ships and is using an extra %s supplies per day"	" ships and is using an extra %s supplies per day"	" ships and is using an extra %s supplies per day"	" 艘的上限，每天额外消耗 %s 单位补给。"	add-write
