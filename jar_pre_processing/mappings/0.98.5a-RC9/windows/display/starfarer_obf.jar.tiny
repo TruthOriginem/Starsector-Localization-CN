@@ -1572,3 +1572,6 @@ c	com/fs/starfarer/coreui/while	shadow/starfarer_obf/class_000306
 c	com/fs/starfarer/campaign/command/public	patch/MonthlyReportRow
 	f	Lcom/fs/starfarer/api/campaign/econ/MonthlyReport$FDNode;	ÓÔÔO00	patch_monthlyReportRowNode
 	m	(FF)V	sizeChanged	patch_monthlyReportRowSizeChanged
+c	com/fs/starfarer/campaign/command/N	shadow/starfarer_obf/class_000070
+	m	(Lcom/fs/starfarer/campaign/command/CustomProductionPanel;Lcom/fs/starfarer/campaign/ui/Y;Ljava/lang/String;Lcom/fs/starfarer/campaign/command/OO0O$o;)V	<init>	<init>
+	m	()V	createRow	method_000148
