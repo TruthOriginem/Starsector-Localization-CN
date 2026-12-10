@@ -17,6 +17,7 @@ starfarer.api.jar#004431	merged	朝圣时限合成完整模板，由 #004430 写
 starfarer.api.jar#004813	overwritten_or_unused	两版后半都再次比较同一个 currentStage == GO_TO_LOCATION；前半相同条件命中后 addPara 并 IRETURN（RC8 @76 判断/@85 返回；RC9 @94 判断/@103 返回）。复用同一 this.currentStage，期间无本字段写入。仅静态可达框架会报告后半 addPara；真实顺序不可能到其真分支。已单独定位首个活点 #004806。
 starfarer.api.jar#004815	overwritten_or_unused	RC8 与 RC9 的 addNextStepText 两次判断同一 RETURN_TO_ELEK 阶段。首个分支显示相同句并直接 IRETURN，后段比较不可到达；活跃版本 #004811/#004812 已独立迁移。
 starfarer.api.jar#004816	overwritten_or_unused	RC8 与 RC9 的 addNextStepText 两次判断同一 RETURN_TO_ELEK 阶段。首个分支显示相同句并直接 IRETURN，后段比较不可到达；活跃版本 #004811/#004812 已独立迁移。
+starfarer.api.jar#004976	asm	军事和地下悬赏只在地图标记标签显示「目标: 」，保留半角冒号供高亮。原英文标题仍进入 IntelMarkerIntel 和排序，原标签集合及第三方面板回退路径保持不变。两份 Jar 前向重建。
 starfarer.api.jar#005589	retired_use	RC8 MarketCMD.execute 的 assistVolturnInsurgents 动作为 Volturn 写 RecentUnrest.add(2, reason)；RC9 execute 无该动作分支，四个核心 Jar 字符串中旧理由不复存在。
 starfarer.api.jar#006139	retired_use	RC8 数值由 computeAndCacheThresholdBonus 使用 cg_top_speed 与 TOP_SPEED_PERCENT 计算，写入舰船最高速度提示。RC9 对应行由 getDamageReduction 和 DAMAGE_REDUCTION_PERCENT 生成战机承伤提示；新效果应另立词条。
 starfarer.api.jar#007363	retired_use	RecoveryShuttles.isApplicableToShip RC8 显式检查机库/converted_hangar，RC9 改调 BaseLogisticsHullMod，原机库条件及对应拒绝理由撤掉。DefensiveTargetingArray 同文仍在，属于另一船插。

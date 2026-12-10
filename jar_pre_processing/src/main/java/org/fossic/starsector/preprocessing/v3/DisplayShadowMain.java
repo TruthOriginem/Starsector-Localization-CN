@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -54,10 +55,17 @@ public final class DisplayShadowMain {
         var adminCommodity = obfMap.owner(MarketAdminDisplayPatch.COMMODITY_OWNER);
         var adminMarket = obfMap.owner(MarketAdminDisplayPatch.MARKET_OWNER);
         var codex = obfMap.owner(CodexTooltipDisplayPatch.OWNER);
+        var bountyProducer = apiMap.owner(BountyMapTargetDisplayPatch.PRODUCER);
+        var bountyPanel = obfMap.owner(BountyMapTargetDisplayPatch.PANEL);
+        var bountyMarker = obfMap.owner(BountyMapTargetDisplayPatch.MARKER);
+        var bountyLabel = obfMap.owner(BountyMapTargetDisplayPatch.LABEL);
         var codexHullmodCaller = obfMap.owner(CodexHullmodTableDisplayPatch.CALLER);
         var codexHullmodTable = obfMap.owner(CodexHullmodTableDisplayPatch.TABLE);
         var stockObf = stock.resolve(OBF);
         var inputObf = input.resolve(OBF);
+        BountyMapTargetDisplayPatch.checkPanel(bountyPanel,
+                parse(new ClassReader(read(stockObf, bountyPanel.entry()))),
+                parse(new ClassReader(read(inputObf, bountyPanel.entry()))), bountyMarker);
         var hullmodCommonRow = obfMap.owner(HullmodCommonDisplayPatch.OWNER);
         var hullmodCommonLoader = obfMap.owner(HullmodCommonDisplayPatch.LOADER);
         HullmodCommonDisplayPatch.checkPicker(hullmodCommonRow,
@@ -102,9 +110,14 @@ public final class DisplayShadowMain {
                 parse(new ClassReader(read(stock.resolve(API), fuelEntry))),
                 parse(new ClassReader(read(input.resolve(API), fuelEntry))));
         SkillDisplayPatch.checkStoryConstant(read(input.resolve(API), SkillDisplayPatch.MISC + ".class"));
-        var apiEdits = Map.of(api.entry(), bake(stock.resolve(API), input.resolve(API), api, sites,
-                beforeOrdinary ? SkillDisplayPatch::aptitudeBeforeOrdinary : SkillDisplayPatch::aptitude));
+        var apiEdits = Map.of(
+                api.entry(), bake(stock.resolve(API), input.resolve(API), api, sites,
+                        beforeOrdinary ? SkillDisplayPatch::aptitudeBeforeOrdinary : SkillDisplayPatch::aptitude),
+                bountyProducer.entry(), bake(stock.resolve(API), input.resolve(API), bountyProducer, sites,
+                        (map, before, after) -> BountyMapTargetDisplayPatch.producer(map, before, after, bountyPanel, bountyMarker)));
         var obfEdits = Map.ofEntries(
+                Map.entry(bountyMarker.entry(), bake(stockObf, inputObf, bountyMarker, sites,
+                        (map, before, after) -> BountyMapTargetDisplayPatch.marker(map, before, after, bountyPanel, bountyLabel))),
                 Map.entry(hullmodCommonRow.entry(), bake(stockObf, inputObf, hullmodCommonRow, sites,
                         HullmodCommonDisplayPatch::apply)),
                 Map.entry(codexHullmodCaller.entry(), bake(stockObf, inputObf, codexHullmodCaller, sites,
@@ -132,8 +145,9 @@ public final class DisplayShadowMain {
                         AutosaveTitleDisplayPatch::widget)));
         var stage = Files.createTempDirectory(parent, "display-");
         try {
-            rewrite(input.resolve(API), stage.resolve(API), apiEdits);
-            rewrite(input.resolve(OBF), stage.resolve(OBF), obfEdits);
+            rewrite(input.resolve(API), stage.resolve(API), apiEdits, Map.of());
+            rewrite(input.resolve(OBF), stage.resolve(OBF), obfEdits, Map.of(
+                    BountyMapTargetDisplayPatch.carrierEntry(bountyMarker), BountyMapTargetDisplayPatch.carrierBytes(bountyMarker)));
             if (sites != null) OrdinarySiteEvidence.write(stage.resolve("ordinary-site-delta.tsv"), sites);
             Files.move(stage, output); // No replacement; publish only after both staged archives are complete.
         } finally {
@@ -148,7 +162,8 @@ public final class DisplayShadowMain {
                 + ", " + adminCommodity.entry() + ", " + adminMarket.entry() + ", " + codex.entry() + ", " + planetTitle.entry()
                 + ", " + colony.entry() + ", " + personNone.entry() + ", " + crNoun.entry() + ", " + shipDetail.entry()
                 + ", " + fighterWing.entry() + ", " + saveManager.entry() + ", " + saveWidget.entry()
-                + ", " + codexHullmodCaller.entry() + ", " + codexHullmodTable.entry() + ", " + hullmodCommonRow.entry());
+                + ", " + codexHullmodCaller.entry() + ", " + codexHullmodTable.entry() + ", " + hullmodCommonRow.entry()
+                + ", " + bountyProducer.entry() + ", " + bountyMarker.entry() + ", " + BountyMapTargetDisplayPatch.carrierEntry(bountyMarker));
     }
 
     @FunctionalInterface
@@ -247,7 +262,8 @@ public final class DisplayShadowMain {
         }
     }
 
-    private static void rewrite(Path input, Path output, Map<String, byte[]> edits) throws IOException {
+    static void rewrite(Path input, Path output, Map<String, byte[]> edits,
+                        Map<String, byte[]> additions) throws IOException {
         try (var zip = new ZipFile(input.toFile()); var out = new ZipOutputStream(Files.newOutputStream(output))) {
             out.setComment(zip.getComment());
             var names = new HashSet<String>();
@@ -255,6 +271,7 @@ public final class DisplayShadowMain {
                 var old = it.nextElement();
                 var name = old.getName();
                 require(names.add(name), "duplicate archive entry: " + name);
+                require(!additions.containsKey(name), "new entry already exists: " + name);
                 var item = new ZipEntry(name);
                 if (old.getLastModifiedTime() != null) item.setLastModifiedTime(old.getLastModifiedTime());
                 item.setComment(old.getComment());
@@ -267,6 +284,13 @@ public final class DisplayShadowMain {
                 out.closeEntry();
             }
             require(names.containsAll(edits.keySet()), "edited entry missing: " + input);
+            for (var extra : additions.entrySet().stream().sorted(Map.Entry.comparingByKey()).toList()) {
+                var item = new ZipEntry(extra.getKey());
+                item.setTimeLocal(LocalDateTime.of(2000, 1, 1, 0, 0));
+                out.putNextEntry(item);
+                out.write(extra.getValue());
+                out.closeEntry();
+            }
         }
     }
 }

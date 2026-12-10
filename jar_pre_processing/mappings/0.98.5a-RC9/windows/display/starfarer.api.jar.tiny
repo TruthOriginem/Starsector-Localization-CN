@@ -1789,6 +1789,7 @@ c	com/fs/starfarer/api/impl/campaign/missions/askonia/TheUsurpers	shadow/starfar
 	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Z)Z	create	method_001264
 	m	()Ljava/lang/String;	getBaseName	method_001265
 c	com/fs/starfarer/api/impl/campaign/missions/cb/BaseCustomBounty	shadow/starfarer_api/class_000480
+	m	(Ljava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/List;Ljava/util/Map;)Z	callAction	method_001266
 	m	()Ljava/lang/String;	getBaseName	method_001267
 	m	()Ljava/lang/String;	getMissionTypeNoun	method_001268
 c	com/fs/starfarer/api/impl/campaign/missions/cb/BaseCustomBountyCreator	shadow/starfarer_api/class_000481
