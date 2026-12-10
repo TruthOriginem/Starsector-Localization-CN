@@ -81,11 +81,14 @@ starfarer_obf.jar#003104	retired_use	RC8 updateStatusString 在超额分支拼�
 starfarer_obf.jar#003225	overwritten_or_unused	双版 ModPicker 图例列标题均在显示前被覆盖。
 starfarer_obf.jar#003228	asm	船体插件选择器的故事点不足提示由专用 ASM 覆盖。
 starfarer_obf.jar#003229	asm	船体插件选择器的故事点不足提示由专用 ASM 覆盖。
+starfarer_obf.jar#003296	overwritten_or_unused	双版 class_000351/<init>(Lshadow/starfarer_obf/class_000011;Lcom/fs/starfarer/combat/entities/ship/o0OO;Lcom/fs/starfarer/coreui/refit/WeaponPickerDialog$o;FFFZZZ) 的 LDC @236（', '）：@236 的分隔符只用于拼接 getText2 与 DamageType.getDisplayName；@243 ASTORE 22，后续两支在首次 ALOAD 22 前均到 @262 无条件覆盖。实际显示读取的是后写入的角色／射程文本，旧拼接无消费者，字节码仍存在。
 starfarer_obf.jar#003471	retired_use	同一改装界面的相位斗篷分支仍 addPara 显示硬幅能说明，RC9 接下来直接跳过原来的第二段过载解除说明；不是迁到护盾分支。
 starfarer_obf.jar#003865	internal_control	未绑定键位的内部哨兵沿用原版。
 starfarer_obf.jar#003866	internal_control	未绑定键位的内部哨兵沿用原版。
 starfarer_obf.jar#004003	internal_control	未绑定键位的内部哨兵沿用原版。
 starfarer_obf.jar#004004	internal_control	未绑定键位的内部哨兵沿用原版。
+starfarer_obf.jar#004450	internal_control	双版 class_000495/method_000827(Z) 的 LDC @609（'(?is)Jump Point'）：@611 调 String.replaceAll(regex, 空串)；显示用另一条后缀 @627。保留原版英文。
+starfarer_obf.jar#004483	internal_control	双版 class_000497/method_000830(Z) 的 LDC @228（'unidentified vessel'）：@229 调 String.equals 作为小写比较；命中改读 Description.getText3 @232，显示另走 addPara @246。保留原版英文。
 starfarer_obf.jar#004633	asm	Codex 单／双键提示由专用 ASM 在显示边界处理。
 starfarer_obf.jar#004634	asm	Codex 单／双键提示由专用 ASM 在显示边界处理。
 starfarer_obf.jar#004635	internal_control	Codex 匹配或双键清理值保持原版。
@@ -95,3 +98,7 @@ starfarer_obf.jar#004672	asm	Codex 单／双键提示由专用 ASM 在显示边�
 starfarer_obf.jar#004913	retired_use	双版 CombatState.showDeployDialog 启用另一套部署窗口；四个核心 Jar 等 19 个原版归档和数据未找到旧窗口的外部创建路径。
 starfarer_obf.jar#004914	retired_use	双版 CombatState.showDeployDialog 启用另一套部署窗口；四个核心 Jar 等 19 个原版归档和数据未找到旧窗口的外部创建路径。
 starfarer_obf.jar#004915	retired_use	双版 CombatState.showDeployDialog 启用另一套部署窗口；四个核心 Jar 等 19 个原版归档和数据未找到旧窗口的外部创建路径。
+starfarer_obf.jar#005044	internal_control	双版 class_000578/method_000948(IILjava/lang/String;Lcom/fs/starfarer/api/combat/StatBonus;FZZZ) 的 LDC @86（'Shield arc'）：@87 调 String.toLowerCase，@88 调 equals，命中限制护盾弧不超过 360；此处不传给标签。保留原版英文。
+starfarer_obf.jar#005045	internal_control	双版 class_000578/method_000948(IILjava/lang/String;Lcom/fs/starfarer/api/combat/StatBonus;FZZZ) 的 LDC @110（'Shield arc'）：@111 调 String.toLowerCase，@112 调 equals，命中限制护盾弧不超过 360；此处不传给标签。保留原版英文。
+starfarer_obf.jar#005046	internal_control	双版 class_000578/method_000949(IILjava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/combat/MutableStat;ZZ) 的 LDC @8（'travel speed'）：@9 调 String.equals，命中把速度差乘 0.5；此处不传给标签。保留原版英文。
+starfarer_obf.jar#005047	internal_control	双版 class_000578/method_000949(IILjava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/combat/MutableStat;ZZ) 的 LDC @23（'maneuverability'）：@24 调 String.equals，命中后 @25 IFNE 跳到 @63，跳过 @26–62 的整数差值后缀生成；此处不传给标签。保留原版英文。
