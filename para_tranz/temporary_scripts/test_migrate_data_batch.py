@@ -1,10 +1,12 @@
 import unittest
 
 from para_tranz.temporary_scripts.migrate_data_batch import (
+    RULES,
     Candidate,
     ReviewRequired,
     materialize,
 )
+from para_tranz.temporary_scripts.rule_data_guards import check_options, guard_rule
 from para_tranz.utils.mapping import CsvMapItem, JavaMapItem, JsonMapItem, TxtMapItem
 
 
@@ -99,3 +101,66 @@ class DataBatchTest(unittest.TestCase):
         self.assertEqual(result, old)
         self.assertEqual(written, [])
         self.assertIn(path, held)
+
+    def test_rules_copy_labels_but_not_legacy_scripts(self):
+        item = CsvMapItem('csv', RULES, 'id', ['text', 'options', 'script'])
+        old = (
+            'id,trigger,conditions,script,text,options\r\n'
+            'r1,Open,isVisible,DoIt,,100:leave:Leave\r\n'
+        )
+        zh = old.replace('DoIt', 'OldAction').replace(
+            '100:leave:Leave', '100:leave:离开'
+        )
+        key = 'rules.csv#r1$options'
+        row = Candidate(
+            'csv',
+            RULES,
+            key,
+            'review_rule_action_or_markup',
+            '100:leave:Leave',
+            '100:leave:离开',
+            '100:leave:Leave',
+        )
+        result, written, held = materialize(old, zh, old, RULES, item, [row])
+        self.assertEqual(result, old.replace('100:leave:Leave', '100:leave:离开'))
+        self.assertEqual(written, [key])
+        self.assertFalse(held)
+        updated = old.replace('DoIt', 'NewAction')
+        self.assertEqual(
+            materialize(old, zh, updated, RULES, item, [row]),
+            (updated, [], {key: 'RC9 同规则的 script 变化'}),
+        )
+
+    def test_rules_rejects_edits_to_option_structure_and_control_syntax(self):
+        before = '1.5:leave:Talk to $person.name\n# keep\ncontinue:Continue'
+        after = '1.5:leave:与$person.name交谈\n# keep\ncontinue:继续'
+        self.assertIsNone(check_options(before, after))
+        for bad in (
+            after.replace('1.5', '1.6'),
+            after.replace('leave:', 'return:'),
+            after.replace('name', 'Name'),
+            after.replace('交谈', '交谈$person.name'),
+            after.replace('交谈', '交谈:返回'),
+            after.replace('交谈', '{交谈}'),
+            after.replace('# keep', '# change'),
+            after.replace('\ncontinue:继续', ''),
+        ):
+            with self.subTest(bad=bad):
+                self.assertIsNotNone(check_options(before, bad))
+
+    def test_rules_holds_script_coupled_text_and_or_branches(self):
+        en = {
+            'trigger': 'Open',
+            'conditions': '',
+            'script': '',
+            'text': 'Hello',
+            'options': '',
+        }
+        zh = dict(en, text='你好')
+        self.assertIsNone(guard_rule(en, zh, en, 'text'))
+        self.assertIsNotNone(
+            guard_rule(en, dict(zh, script='Highlight hello'), en, 'text')
+        )
+        self.assertIsNotNone(
+            guard_rule(en, dict(zh, text='你好\nOR\n再见'), en, 'text')
+        )

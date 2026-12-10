@@ -23,6 +23,7 @@ from para_tranz.json_loader.json_file import (
     _parse_path_segments,
     _traverse_path,
 )
+from para_tranz.temporary_scripts.rule_data_guards import guard_rule, rule_rows
 from para_tranz.utils.mapping import (
     PARA_TRANZ_MAP,
     CsvMapItem,
@@ -234,6 +235,11 @@ def audit_value(value: str, item: DataMap) -> str:
 def materialize(
     old: str, translated: str, new: str, path: str, item, rows: list[Candidate]
 ) -> tuple[str, list[str], dict[str, str]]:
+    rule_inputs = (
+        tuple(rule_rows(text) for text in (old, translated, new))
+        if path == RULES
+        else ()
+    )
     sites = index(new, path, item)
     old_sites = sites if old == new else index(old, path, item)
     if isinstance(item, JavaMapItem):
@@ -301,6 +307,12 @@ def materialize(
         ):
             held[row.key] = '复读原文或译文与台账不一致'
             continue
+        if rule_inputs:
+            rule, column = row.key.removeprefix('rules.csv#').rsplit('$', 1)
+            orig_rule, loc_rule, target_rule = (table[rule] for table in rule_inputs)
+            if error := guard_rule(orig_rule, loc_rule, target_rule, column):
+                held[row.key] = error
+                continue
         lexeme = translated[zh_site.start : zh_site.end]
         edits.append((site, lexeme))
         expected[row.key] = zh_site.value
@@ -337,6 +349,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('old', 'translation', 'target', 'inventory', 'output'):
         parser.add_argument(name, type=Path)
+    parser.add_argument('--rules', action='store_true', help='只处理规则标签与纯正文')
     args = parser.parse_args()
     output = args.output.resolve()
     if any(
@@ -353,7 +366,16 @@ def main() -> None:
     seen = set()
     for raw in json.loads(args.inventory.read_text(encoding='utf-8')):
         row = Candidate(*raw)
-        if row.status in CANDIDATES and row.path != RULES:
+        rule_candidate = (
+            row.path == RULES
+            and row.status in CANDIDATES | {'review_rule_action_or_markup'}
+            and row.key.endswith(('$options', '$text'))
+        )
+        if (
+            rule_candidate
+            if args.rules
+            else row.status in CANDIDATES and row.path != RULES
+        ):
             path = PurePosixPath(row.path)
             identity = (row.path, row.key)
             if (
