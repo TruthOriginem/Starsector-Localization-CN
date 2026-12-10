@@ -108,9 +108,9 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_catalog merge $Catalog $Bindings $Manifest
 ```
 
-当前分支已收录 10,802 个核对过的普通落点，其中 API 6,849 个，混淆 Jar 3,953 个，含两个 RC9 新点。位置和原文均在
+当前分支已收录 10,874 个核对过的普通落点，其中 API 6,849 个，混淆 Jar 4,025 个，含两个 RC9 新点。位置和原文均在
 RC9 Windows 补丁后基底确认。旧译只作为本地草稿，导出会标记为 stage 0；直接回导写入 0 条。新点和平台文件尚未冻结，不上传平台。
-本地检查这批旧译时，9,723 条通过快照模拟审阅，其中 130 条使用已核实的字面百分号绑定，另有 1,079 条需单审。
+本地检查这批旧译时，9,795 条通过快照模拟审阅，其中 130 条使用已核实的字面百分号绑定，另有 1,079 条需单审。
 能通过格式守卫不代表已审核；需单审的落点保留在映射，不通过导入绕过校验。
 
 - 可跨版本维护的词条目录：[para_tranz/jar_v3/stable/](../para_tranz/jar_v3/stable/)。
