@@ -10,6 +10,7 @@ from para_tranz.temporary_scripts.migrate_data_batch import (
 )
 from para_tranz.temporary_scripts.rule_data_guards import (
     RuleDispatchAudit,
+    body_command_family,
     check_options,
     check_rule_text,
     check_script_display,
@@ -410,6 +411,79 @@ class DataBatchTest(unittest.TestCase):
             guard_rule(before, dict(zh, text='你好'), before, 'text'),
             '变量拼写或次数不同',
         )
+
+    def test_rc9_body_families_require_literal_commands(self):
+        for line, family in (
+            ('MakeOtherFleetGoAway true', 'fleet'),
+            ('MakeOtherFleetNonHostile gaPZ true', 'fleet'),
+            ('MakeOtherFleetNoRepImpact sitm true', 'fleet'),
+            ('SetPersonHidden oak false', 'person'),
+            ('SetPersonPortrait cedra_keepfaith "cedra_keepfaith2"', 'person'),
+            ('ShowThirdPerson zal', 'person'),
+            ('HideThirdPerson', 'person'),
+            ('SetHistorianBlurbShownAfterDelay historyBlurb04', 'historian'),
+            ('$confrontsDone++ 0', 'memory_increment'),
+            ('ResumeNormalMusic', 'music'),
+        ):
+            with self.subTest(line=line):
+                self.assertEqual(body_command_family(f'\t{line} '), family)
+                self.assertIsNotNone(check_script_display(line, line))
+        for line in (
+            'MakeOtherFleetGoAway $flag',
+            'MakeOtherFleetImportant false',
+            'MakeOtherFleetImportant gaPZ false 22',
+            'MakeOtherFleetNonHostile gaPZ true # other',
+            'MakeOtherFleetNonHostile gaPZ true 30',
+            'MakeOtherFleetSomethingNew true',
+            'SetPersonHidden false',
+            'SetPersonHidden $person false',
+            'SetPersonPortrait oak $portrait',
+            'ShowThirdPerson $person',
+            'HideThirdPerson extra',
+            'SetHistorianBlurbShownAfterDelay $id',
+            '$confrontsDone+++ 0',
+            '$confrontsDone++ 1',
+            'ResumeNormalMusic extra',
+            'FireAll Leaf',
+            'Call $mission action',
+            'Highlight Source',
+            'SetTextHighlights Source',
+        ):
+            with self.subTest(line=line):
+                self.assertIsNone(body_command_family(line))
+                self.assertFalse(RuleDispatchAudit({}).script_is_independent(line))
+
+    def test_rc9_body_families_keep_existing_script_and_text_guards(self):
+        root = dict(
+            id='root',
+            trigger='Open',
+            conditions='',
+            script='FireBest Leaf',
+            text='Before $name',
+            options='',
+        )
+        leaf = dict(root, id='leaf', trigger='Leaf', script='MakeOtherFleetGoAway true')
+        audit = RuleDispatchAudit({'root': root, 'leaf': leaf})
+        zh = dict(root, text='正文 $name')
+        self.assertIsNone(guard_rule(root, zh, root, 'text', audit))
+        self.assertEqual(
+            list(audit.body_witnesses(root)), [('leaf', 'fleet', leaf['script'])]
+        )
+        self.assertIsNotNone(
+            guard_rule(root, dict(zh, text='正文'), root, 'text', audit)
+        )
+        extra = dict(leaf, id='blocked', script='Highlight Before')
+        blocked = RuleDispatchAudit({'root': root, 'leaf': leaf, 'blocked': extra})
+        self.assertIsNotNone(guard_rule(root, zh, root, 'text', blocked))
+        self.assertEqual(list(blocked.body_witnesses(root)), [])
+
+        direct = dict(root, script='ShowThirdPerson oak\nAddTextSmall "source"')
+        self.assertIsNone(
+            guard_rule(direct, dict(direct, text='正文 $name'), direct, 'text')
+        )
+        legacy = dict(direct, script=direct['script'].replace('source', '译文'))
+        self.assertIsNotNone(guard_rule(direct, legacy, direct, 'script', audit))
+        self.assertIsNotNone(guard_rule(direct, legacy, direct, 'text', audit))
 
     def test_end_conversation_requires_exact_no_dispatch_argument(self):
         for command in (

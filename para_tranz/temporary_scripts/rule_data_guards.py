@@ -4,6 +4,7 @@ import csv
 import io
 import re
 from collections import Counter, defaultdict
+from collections.abc import Iterator
 
 OPTION_ID = re.compile(r'[A-Za-z_][A-Za-z_0-9]*\Z')
 PRIORITY = re.compile(r'[+-]?(?:\d+(?:\.\d*)?|\.\d+)\Z')
@@ -64,6 +65,43 @@ ADD_TEXT_SMALL = re.compile(
 )
 
 
+# New RC9 proofs apply to unchanged scripts when migrating the rule body only.
+# Keep literal arguments and the verified arities; these are not command prefixes.
+_LITERAL_ID = r'[A-Za-z_][A-Za-z_0-9]*'
+_LITERAL_BOOL = r'(?:true|false)'
+BODY_COMMAND_FAMILIES = {
+    'fleet': re.compile(
+        rf'MakeOtherFleet(?:(?:GoAway|AvoidContact)[ \t]+{_LITERAL_BOOL}'
+        r'|(?:Important|PreventDisengage|NoRepImpact)[ \t]+'
+        rf'{_LITERAL_ID}[ \t]+{_LITERAL_BOOL}'
+        r'|(?:Aggressive|Hostile|NonHostile)[ \t]+'
+        rf'(?:{_LITERAL_ID}[ \t]+)?{_LITERAL_BOOL})\Z'
+    ),
+    'person': re.compile(
+        rf'(?:HideThirdPerson|ShowThirdPerson[ \t]+{_LITERAL_ID}'
+        rf'|SetPersonHidden[ \t]+{_LITERAL_ID}[ \t]+{_LITERAL_BOOL}'
+        rf'|SetPersonPortrait[ \t]+{_LITERAL_ID}[ \t]+"{_LITERAL_ID}")\Z'
+    ),
+    'historian': re.compile(
+        r'SetHistorianBlurbShownAfterDelay[ \t]+historyBlurb[0-9]{2}\Z'
+    ),
+    'memory_increment': re.compile(rf'{MEMORY}\+\+[ \t]+0\Z'),
+    'music': re.compile(r'ResumeNormalMusic\Z'),
+}
+
+
+def body_command_family(line: str) -> str | None:
+    command = line.strip(' \t')
+    return next(
+        (
+            family
+            for family, pattern in BODY_COMMAND_FAMILIES.items()
+            if pattern.fullmatch(command)
+        ),
+        None,
+    )
+
+
 def independent_command(line: str) -> bool:
     command = line.strip(' \t')
     return (
@@ -74,6 +112,10 @@ def independent_command(line: str) -> bool:
         or BEGIN_CONVERSATION_LITERAL.fullmatch(command) is not None
         or MEMORY_COMMAND.fullmatch(command) is not None
     )
+
+
+def _body_command_is_independent(line: str) -> bool:
+    return independent_command(line) or body_command_family(line) is not None
 
 
 class RuleDispatchAudit:
@@ -89,7 +131,7 @@ class RuleDispatchAudit:
         self, script: str, active: frozenset[str] = frozenset()
     ) -> bool:
         for line in script.split('\n'):
-            if independent_command(line):
+            if _body_command_is_independent(line):
                 continue
             match = STATIC_FIRE_BEST.fullmatch(line.strip(' \t'))
             # FireAll also dispatches FireAllIntercept; local/entity memory may
@@ -116,6 +158,23 @@ class RuleDispatchAudit:
                 return False
         self.proven.add(trigger)
         return True
+
+    def body_witnesses(self, row: dict[str, str]) -> Iterator[tuple[str, str, str]]:
+        """Yield newly proven leaves of an independent script, with their owning row."""
+        if not self.script_is_independent(row['script']):
+            return
+        pending = [row]
+        visited: set[str] = set()
+        while pending:
+            current = pending.pop()
+            if current['id'] in visited:
+                continue
+            visited.add(current['id'])
+            for line in current['script'].split('\n'):
+                if family := body_command_family(line):
+                    yield current['id'], family, line
+                elif match := STATIC_FIRE_BEST.fullmatch(line.strip(' \t')):
+                    pending.extend(self.by_trigger[match[1]])
 
 
 def check_script_display(before: str, after: str) -> str | None:
@@ -246,7 +305,9 @@ def guard_rule(
         elif dispatch is not None:
             independent = dispatch.script_is_independent(script)
         else:
-            independent = all(independent_command(line) for line in script.split('\n'))
+            independent = all(
+                _body_command_is_independent(line) for line in script.split('\n')
+            )
         if not independent:
             return '正文关联脚本，需联合验证高亮和行为'
         return check_rule_text(source[column], localized[column])

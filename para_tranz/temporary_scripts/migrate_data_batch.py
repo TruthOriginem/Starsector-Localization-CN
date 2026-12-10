@@ -438,6 +438,8 @@ def b64_tsv(parts: tuple[str, ...]) -> str:
 def write_rule_witnesses(output: Path, base: str, result: str, written: list[str]):
     original, patched = map(rule_rows, (base, result))
     conversations: set[str] = set()
+    body_audit = RuleDispatchAudit(original)
+    body_witnesses: set[tuple[str, ...]] = set()
     with (
         (output / 'add-text-small.tsv').open(
             'w', encoding='utf-8', newline='\n'
@@ -458,8 +460,18 @@ def write_rule_witnesses(output: Path, base: str, result: str, written: list[str
             if field == 'script':
                 for witness in script_witnesses(rule, before, after):
                     scripts.write(b64_tsv(witness))
-            elif field == 'text' and len(rule_text_alternatives(before)) > 1:
-                alternatives.write(b64_tsv((rule, before, after)))
+            elif field == 'text':
+                if len(rule_text_alternatives(before)) > 1:
+                    alternatives.write(b64_tsv((rule, before, after)))
+                body_witnesses.update(
+                    (rule, owner, family, line)
+                    for owner, family, line in body_audit.body_witnesses(original[rule])
+                )
+    (output / 'rule-body-command-families.tsv').write_text(
+        ''.join(b64_tsv(witness) for witness in sorted(body_witnesses)),
+        encoding='utf-8',
+        newline='\n',
+    )
     (output / 'begin-conversation.txt').write_text(
         ''.join(f'{command}\n' for command in sorted(conversations)),
         encoding='utf-8',

@@ -1,0 +1,103 @@
+key	family	scope	owner: command
+rules.csv#BFFIapHorus4$text	person	direct	BFFIapHorus4: ShowThirdPerson bornanew
+rules.csv#BFFIapHorus7$text	person	direct	BFFIapHorus7: HideThirdPerson | BFFIapHorus7: ShowThirdPerson ulmus_pond
+rules.csv#BFFIarrestOutro2$text	music	direct	BFFIarrestOutro2: ResumeNormalMusic
+rules.csv#BFFIarrestOutroPCshotA$text	music	direct	BFFIarrestOutroPCshotA: ResumeNormalMusic
+rules.csv#BFFIarrestOutroPCshotArroyoA$text	music	direct	BFFIarrestOutroPCshotArroyoA: ResumeNormalMusic
+rules.csv#BFFIarrestOutroPCshotArroyoAj$text	music	direct	BFFIarrestOutroPCshotArroyoAj: ResumeNormalMusic
+rules.csv#BFFIarrestOutroPCshotB$text	music	direct	BFFIarrestOutroPCshotB: ResumeNormalMusic
+rules.csv#BFFIarrestOutroPCshotC$text	music	direct	BFFIarrestOutroPCshotC: ResumeNormalMusic
+rules.csv#BFFIattendPartyHub1Intro2$text	person	direct	BFFIattendPartyHub1Intro2: ShowThirdPerson ulmus_pond
+rules.csv#BFFIattendPartyHub1Out2$text	person	direct	BFFIattendPartyHub1Out2: HideThirdPerson
+rules.csv#BFFIdeliverToOakKeepfaith2a$text	person	direct	BFFIdeliverToOakKeepfaith2a: HideThirdPerson
+rules.csv#BFFIdeliverToOakKeepfaithCheckA$text	person	direct	"BFFIdeliverToOakKeepfaithCheckA: SetPersonPortrait cedra_keepfaith ""cedra_keepfaith2"""
+rules.csv#BFFIdeliverToOakKeepfaithCheckA2$text	person	direct	"BFFIdeliverToOakKeepfaithCheckA2: SetPersonPortrait cedra_keepfaith ""cedra_keepfaith2"" | BFFIdeliverToOakKeepfaithCheckA2: ShowThirdPerson cedra_keepfaith"
+rules.csv#BFFIulmusSedge1$text	person	direct	BFFIulmusSedge1: ShowThirdPerson sedge
+rules.csv#BFFIulmusSedge1b$text	person	direct	BFFIulmusSedge1b: ShowThirdPerson sedge
+rules.csv#BFINnotNow$text	person	direct	BFINnotNow: SetPersonHidden bornanew false
+rules.csv#BFINnotNow2$text	person	direct	BFINnotNow2: SetPersonHidden bornanew false
+rules.csv#BFINnotNow2Gilead$text	person	direct	BFINnotNow2Gilead: SetPersonHidden bornanew false
+rules.csv#BFINnotNowGilead$text	person	direct	BFINnotNowGilead: SetPersonHidden bornanew false
+rules.csv#BFINstart2$text	person	direct	BFINstart2: SetPersonHidden bornanew false
+rules.csv#GAPZLCEndPart$text	fleet	direct	GAPZLCEndPart: MakeOtherFleetGoAway true | GAPZLCEndPart: MakeOtherFleetImportant gaPZ false | GAPZLCEndPart: MakeOtherFleetNonHostile gaPZ true
+rules.csv#GRBHoutro1$text	person	direct	GRBHoutro1: SetPersonHidden glamor_rotanev false
+rules.csv#HistorianBackstoryBlurb00$text	historian	direct	HistorianBackstoryBlurb00: SetHistorianBlurbShownAfterDelay historyBlurb00
+rules.csv#HistorianBackstoryBlurb01$text	historian	direct	HistorianBackstoryBlurb01: SetHistorianBlurbShownAfterDelay historyBlurb01
+rules.csv#HistorianBackstoryBlurb02$text	historian	direct	HistorianBackstoryBlurb02: SetHistorianBlurbShownAfterDelay historyBlurb02
+rules.csv#HistorianBackstoryBlurb04$text	historian	direct	HistorianBackstoryBlurb04: SetHistorianBlurbShownAfterDelay historyBlurb04
+rules.csv#HistorianBackstoryBlurb06$text	historian	direct	HistorianBackstoryBlurb06: SetHistorianBlurbShownAfterDelay historyBlurb06
+rules.csv#HistorianBackstoryBlurb08$text	historian	direct	HistorianBackstoryBlurb08: SetHistorianBlurbShownAfterDelay historyBlurb08
+rules.csv#HistorianBackstoryBlurb09$text	historian	direct	HistorianBackstoryBlurb09: SetHistorianBlurbShownAfterDelay historyBlurb09
+rules.csv#HistorianBackstoryBlurb10$text	historian	direct	HistorianBackstoryBlurb10: SetHistorianBlurbShownAfterDelay historyBlurb10
+rules.csv#HistorianBackstoryBlurb11$text	historian	direct	HistorianBackstoryBlurb11: SetHistorianBlurbShownAfterDelay historyBlurb11
+rules.csv#HistorianBackstoryBlurb15$text	historian	direct	HistorianBackstoryBlurb15: SetHistorianBlurbShownAfterDelay historyBlurb15
+rules.csv#HistorianBackstoryBlurb17$text	historian	direct	HistorianBackstoryBlurb17: SetHistorianBlurbShownAfterDelay historyBlurb17
+rules.csv#HistorianBackstoryBlurb20$text	historian	direct	HistorianBackstoryBlurb20: SetHistorianBlurbShownAfterDelay historyBlurb20
+rules.csv#HistorianBackstoryBlurb23$text	historian	direct	HistorianBackstoryBlurb23: SetHistorianBlurbShownAfterDelay historyBlurb23
+rules.csv#HistorianBackstoryBlurb24$text	historian	direct	HistorianBackstoryBlurb24: SetHistorianBlurbShownAfterDelay historyBlurb24
+rules.csv#HistorianBackstoryBlurb25$text	historian	direct	HistorianBackstoryBlurb25: SetHistorianBlurbShownAfterDelay historyBlurb25
+rules.csv#HistorianBackstoryBlurb28$text	historian	direct	HistorianBackstoryBlurb28: SetHistorianBlurbShownAfterDelay historyBlurb28
+rules.csv#KOLTHolyArmadaCommsBdeath$text	fleet	direct	KOLTHolyArmadaCommsBdeath: MakeOtherFleetHostile warnAttack true
+rules.csv#KantaFavorCourierHail$text	fleet	direct	KantaFavorCourierHail: MakeOtherFleetImportant kantaFavorCourier false
+rules.csv#KantaFavorCourierHailAlreadyDidFavor$text	fleet	direct	KantaFavorCourierHailAlreadyDidFavor: MakeOtherFleetImportant kantaFavorCourier false
+rules.csv#KantaFavorCourierHailButLost$text	fleet	direct	KantaFavorCourierHailButLost: MakeOtherFleetImportant kantaFavorCourier false
+rules.csv#LCP_butHaveCom2$text	fleet	direct	LCP_butHaveCom2: MakeOtherFleetPreventDisengage hassle false
+rules.csv#LCP_notEnoughSel$text	fleet	direct	LCP_notEnoughSel: MakeOtherFleetPreventDisengage hassle false
+rules.csv#LCP_notEnoughSelPods$text	fleet	direct	LCP_notEnoughSelPods: MakeOtherFleetPreventDisengage hassle false
+rules.csv#PSKMercOptionsThreatenSel$text	fleet	direct	PSKMercOptionsThreatenSel: MakeOtherFleetGoAway true | PSKMercOptionsThreatenSel: MakeOtherFleetNonHostile psk true
+rules.csv#SITMScavAttack$text	fleet	direct	SITMScavAttack: MakeOtherFleetNoRepImpact sitm true
+rules.csv#gaATGlastReturnIntroZal$text	person	direct	gaATGlastReturnIntroZal: ShowThirdPerson zal
+rules.csv#gaATGlastReturnOffice1$text	person	direct	gaATGlastReturnOffice1: HideThirdPerson
+rules.csv#gaATGreturnLokeZal2$text	person	direct	gaATGreturnLokeZal2: HideThirdPerson
+rules.csv#gaATGreturnLokeZalShows$text	person	direct	gaATGreturnLokeZalShows: ShowThirdPerson zal
+rules.csv#gaATGttScanFleet3attack$text	fleet	direct	gaATGttScanFleet3attack: MakeOtherFleetAggressive true | gaATGttScanFleet3attack: MakeOtherFleetHostile true
+rules.csv#gaDHOvisitElekStart2$text	person	direct	gaDHOvisitElekStart2: SetPersonHidden elek false
+rules.csv#gaDHOvisitElekStart2b$text	person	direct	gaDHOvisitElekStart2b: SetPersonHidden elek false
+rules.csv#gaDataGiveDataCopySel$text	fleet	direct	gaDataGiveDataCopySel: MakeOtherFleetGoAway true | gaDataGiveDataCopySel: MakeOtherFleetNonHostile gaData true
+rules.csv#gaFCArchonPLtellCavin$text	memory_increment	direct	gaFCArchonPLtellCavin: $confrontsDone++ 0
+rules.csv#gaFCArchonPLtellPathers$text	memory_increment	direct	gaFCArchonPLtellPathers: $confrontsDone++ 0
+rules.csv#gaFCArchonPLtellRelay$text	memory_increment	direct	gaFCArchonPLtellRelay: $confrontsDone++ 0
+rules.csv#gaFCArchonPLtellRelay2$text	memory_increment	direct	gaFCArchonPLtellRelay2: $confrontsDone++ 0
+rules.csv#gaFCPatherAmbushBluffEnd$text	fleet	direct	gaFCPatherAmbushBluffEnd: MakeOtherFleetAvoidContact true | gaFCPatherAmbushBluffEnd: MakeOtherFleetGoAway true | gaFCPatherAmbushBluffEnd: MakeOtherFleetNonHostile true
+rules.csv#gaFCReturnToAcademy$text	person	direct	gaFCReturnToAcademy: SetPersonHidden coureuse false
+rules.csv#gaFCReturnToAcademy5$text	person	direct	gaFCReturnToAcademy5: HideThirdPerson
+rules.csv#gaFCScavengerGreeting$text	fleet	direct	gaFCScavengerGreeting: MakeOtherFleetImportant gaFC false
+rules.csv#gaKAReturnToAcademy4$text	person	direct	gaKAReturnToAcademy4: ShowThirdPerson sebestyen
+rules.csv#gaKAReturnToAcademy5$text	person	direct	gaKAReturnToAcademy5: HideThirdPerson
+rules.csv#gaPZDiktatEncounterNoZig$text	fleet	direct	gaPZDiktatEncounterNoZig: MakeOtherFleetGoAway true | gaPZDiktatEncounterNoZig: MakeOtherFleetImportant gaPZ false | gaPZDiktatEncounterNoZig: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaPZDiktatEncounterOnlyZig$text	fleet	direct	gaPZDiktatEncounterOnlyZig: MakeOtherFleetGoAway true | gaPZDiktatEncounterOnlyZig: MakeOtherFleetImportant gaPZ false | gaPZDiktatEncounterOnlyZig: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaPZHegemonyEncounterInitialCont$text	fleet	direct	gaPZHegemonyEncounterInitialCont: MakeOtherFleetGoAway true | gaPZHegemonyEncounterInitialCont: MakeOtherFleetImportant gaPZ false | gaPZHegemonyEncounterInitialCont: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaPZHegemonyEncounterNoZig$text	fleet	static FireBest	gaPZHegemonyEncounterInitialCont: MakeOtherFleetGoAway true | gaPZHegemonyEncounterInitialCont: MakeOtherFleetImportant gaPZ false | gaPZHegemonyEncounterInitialCont: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaPZHegemonyEncounterOnlyZig$text	fleet	static FireBest	gaPZHegemonyEncounterInitialCont: MakeOtherFleetGoAway true | gaPZHegemonyEncounterInitialCont: MakeOtherFleetImportant gaPZ false | gaPZHegemonyEncounterInitialCont: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaPZLCEncounterComm$text	fleet	static FireBest	GAPZLCEndPart: MakeOtherFleetGoAway true | GAPZLCEndPart: MakeOtherFleetImportant gaPZ false | GAPZLCEndPart: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaPZLCEncounterHasZig$text	fleet	static FireBest	GAPZLCEndPart: MakeOtherFleetGoAway true | GAPZLCEndPart: MakeOtherFleetImportant gaPZ false | GAPZLCEndPart: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaPZLCEncounterNoZig$text	fleet	static FireBest	GAPZLCEndPart: MakeOtherFleetGoAway true | GAPZLCEndPart: MakeOtherFleetImportant gaPZ false | GAPZLCEndPart: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaPZTriTachEncounterInitialCont$text	fleet	direct	gaPZTriTachEncounterInitialCont: MakeOtherFleetGoAway true | gaPZTriTachEncounterInitialCont: MakeOtherFleetImportant gaPZ false | gaPZTriTachEncounterInitialCont: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaPZTriTachEncounterOnlyZig$text	fleet	static FireBest	gaPZTriTachEncounterInitialCont: MakeOtherFleetGoAway true | gaPZTriTachEncounterInitialCont: MakeOtherFleetImportant gaPZ false | gaPZTriTachEncounterInitialCont: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaPZ_diktatComRefuseAgain$text	fleet	direct	gaPZ_diktatComRefuseAgain: MakeOtherFleetImportant gaPZ false
+rules.csv#gaPZ_diktatDisobedience$text	fleet	direct	gaPZ_diktatDisobedience: MakeOtherFleetImportant gaPZ false
+rules.csv#gaPZ_diktatVanish3$text	fleet	direct	gaPZ_diktatVanish3: MakeOtherFleetGoAway true | gaPZ_diktatVanish3: MakeOtherFleetImportant gaPZ false | gaPZ_diktatVanish3: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaPZ_hegHub1b$text	fleet	direct	gaPZ_hegHub1b: MakeOtherFleetGoAway true | gaPZ_hegHub1b: MakeOtherFleetImportant gaPZ false | gaPZ_hegHub1b: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaPZ_hegHub2a$text	fleet	direct	gaPZ_hegHub2a: MakeOtherFleetGoAway true | gaPZ_hegHub2a: MakeOtherFleetImportant gaPZ false | gaPZ_hegHub2a: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaPZ_hegHubVanish3$text	fleet	direct	gaPZ_hegHubVanish3: MakeOtherFleetGoAway true | gaPZ_hegHubVanish3: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaPZ_siya5$text	fleet	direct	gaPZ_siya5: MakeOtherFleetGoAway true | gaPZ_siya5: MakeOtherFleetImportant gaPZ false | gaPZ_siya5: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaPZ_siyaExplain$text	fleet	direct	gaPZ_siyaExplain: MakeOtherFleetGoAway true | gaPZ_siyaExplain: MakeOtherFleetImportant gaPZ false | gaPZ_siyaExplain: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaPZ_siyaSpying$text	fleet	direct	gaPZ_siyaSpying: MakeOtherFleetGoAway true | gaPZ_siyaSpying: MakeOtherFleetImportant gaPZ false | gaPZ_siyaSpying: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaPZ_siyaThreat$text	fleet	direct	gaPZ_siyaThreat: MakeOtherFleetGoAway true | gaPZ_siyaThreat: MakeOtherFleetImportant gaPZ false | gaPZ_siyaThreat: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaPZ_ttHubPryWeaker$text	fleet	direct	gaPZ_ttHubPryWeaker: MakeOtherFleetGoAway true | gaPZ_ttHubPryWeaker: MakeOtherFleetImportant gaPZ false | gaPZ_ttHubPryWeaker: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaPZ_ttHubThreat1$text	fleet	direct	gaPZ_ttHubThreat1: MakeOtherFleetGoAway true | gaPZ_ttHubThreat1: MakeOtherFleetImportant gaPZ false | gaPZ_ttHubThreat1: MakeOtherFleetNonHostile gaPZ true
+rules.csv#gaVIPMercRefuse$text	fleet	direct	gaVIPMercRefuse: MakeOtherFleetGoAway true | gaVIPMercRefuse: MakeOtherFleetNonHostile gaVIP true
+rules.csv#hegInvestigatorPlayerStrongerSel$text	fleet	direct	hegInvestigatorPlayerStrongerSel: MakeOtherFleetPreventDisengage hassle false
+rules.csv#lkeSedgeShowPic3$text	person	direct	"lkeSedgeShowPic3: SetPersonPortrait bornanew ""jethro_bornanew"""
+rules.csv#lppHesperusShrineFirstTime3$text	person	direct	lppHesperusShrineFirstTime3: SetPersonHidden oak false
+rules.csv#lppJaspisHammerFallBook$text	memory_increment	direct	lppJaspisHammerFallBook: $askedJaspis++ 0
+rules.csv#pkHandInHesperus4$text	person	direct	pkHandInHesperus4: SetPersonHidden oak false
+rules.csv#plEnforcerJoinLeagueGoodSel$text	fleet	direct	plEnforcerJoinLeagueGoodSel: MakeOtherFleetPreventDisengage hassle false
+rules.csv#plEnforcerRefusePlayerStrongerSel$text	fleet	direct	plEnforcerRefusePlayerStrongerSel: MakeOtherFleetPreventDisengage hassle false
+rules.csv#pwi2Bluff1$text	fleet	direct	pwi2Bluff1: MakeOtherFleetGoAway true | pwi2Bluff1: MakeOtherFleetNonHostile true
+rules.csv#pwi2Bluff1gaBA$text	fleet	direct	pwi2Bluff1gaBA: MakeOtherFleetGoAway true | pwi2Bluff1gaBA: MakeOtherFleetImportant gaBA false | pwi2Bluff1gaBA: MakeOtherFleetNonHostile true
+rules.csv#pwiBluff1gaba$text	fleet	direct	pwiBluff1gaba: MakeOtherFleetImportant gaBA false
+rules.csv#sdtuMercReact1onMyWay$text	fleet	direct	sdtuMercReact1onMyWay: MakeOtherFleetNonHostile sdtu true
+rules.csv#sdtuMercReactWeaker$text	fleet	direct	sdtuMercReactWeaker: MakeOtherFleetGoAway true | sdtuMercReactWeaker: MakeOtherFleetNonHostile sdtu true
+rules.csv#soeDanceRound6$text	person	direct	soeDanceRound6: ShowThirdPerson magnus_cardona
+rules.csv#soeDuelPrepare$text	person	direct	soeDuelPrepare: HideThirdPerson
