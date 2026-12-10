@@ -9,13 +9,13 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,615 | 5,185 条旧选项、3,250 条正文、180 条脚本的显示参数；实际写入 5,186 个选项字段 |
-| 规则同源候选待核对 | 3,683 | 高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,646 | 5,185 条旧选项、3,281 条正文、180 条脚本的显示参数；实际写入 5,186 个选项字段 |
+| 规则同源候选待核对 | 3,652 | 高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 456 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,703 条旧译已试写，5 条已核销，4,139 条待核对** |
+| **合计** | **17,847** | **13,734 条旧译已试写，5 条已核销，4,108 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,704 个写入回执对应 13,703 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,078、同源但需核对动作或标记 605、改词 342、缺旧锚 114。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,735 个写入回执对应 13,734 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,047、同源但需核对动作或标记 605、改词 342、缺旧锚 114。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -101,6 +101,18 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 带脚本的正文要求命令不依赖当前正文。旧原译脚本可相同，也可只改 `AddTextSmall` 的首个带引号显示参数；后一种情况仍逐行核对其余命令。颜色参数、变量、控制标记和同行结构必须不变，遇到依赖正文的高亮、不明派发或未知命令时挂起。独立回读全部 12,083 条 CSV 记录，差异只出现在批准的字段。用 RC9 原始表达式解析器与 `AddTextSmall.execute` 回归了 74 个命令位置：实际传入文本面板的译文和行数符合预期，颜色及其他参数不变。测试用替身接收面板调用，未模拟整场任务。
 
 最近一次新生涯实机合包包含 7,738 条规则译文、4,973 条非规则译文、35 个未映射名称与 Jar 试写。Windows 兰亭黑体 `1280×720` 窗口成功进入中文主菜单、新建 RC9 战役、保存到隔离空槽。16,141 条规则加载日志与前一合包顺序完全一致，两项已知的 `flare` 和 `module_hightech_decor` 舰体规格告警仍在。未逐条触发新增规则，命令行为由下文的 RC9 JVM 夹具验证。
+
+### 独立高亮的对话正文
+
+[31 条正文](../../para_tranz/temporary_scripts/rule_body_highlights_rc9.tsv)在 RC8 与 RC9 的整条原版规则一致。只改 `text`；原条件、高亮命令及实参、选项 ID 和顺序保持，已有选项译文须有单独回执。正文变量、段落与显式高亮边界逐条核对。反向恢复批准字段后 `rules.csv` 逐字节等于合并前，其他文件不变，复跑零写入。`cpmOfferTextBarUW2` 的旧译会让两个金额高亮并成同一色区，暂挂。
+
+原版、合并前、合并后的 RC9 随附 JRE 各跑 62 个用例（每条两组变量），核对实际 CSV 解析、`FireBest` 正文回调、渲染器的高亮匹配和选项 ID 顺序。夹具指定选中的规则与变量值，未执行接受、拒绝、付款等后继动作；这些场景留待集中实机验收。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_highlights_rc9 --baseline $PreviousLayer --stock "$Core/data/campaign/rules.csv" --output $HighlightsOut
+javac '-J-Dfile.encoding=UTF-8' -encoding UTF-8 --release 17 -cp "$Core/*" -d $Classes para_tranz/temporary_scripts/VerifyAddTextSmall.java para_tranz/temporary_scripts/VerifyRuleHighlightsRc9.java
+& (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' "-Djava.library.path=$Core/native/windows" --enable-preview -noverify -cp "$Classes;$Core/*" VerifyRuleHighlightsRc9 "$HighlightsOut/overlay" "$HighlightsOut/highlight-fixture.json"
+```
 
 ### 静态 FireBest 调用链
 
