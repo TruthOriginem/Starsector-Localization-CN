@@ -260,6 +260,7 @@ c	com/fs/starfarer/api/impl/campaign/OrbitalStationInteractionDialogPluginImpl	s
 c	com/fs/starfarer/api/impl/campaign/PlanetInteractionDialogPluginImpl	shadow/starfarer_api/class_000070
 	m	()V	createInitialOptions	method_000145
 	m	(Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;)V	init	method_000146
+	m	(Ljava/lang/String;Ljava/lang/Object;)V	optionSelected	method_000147
 c	com/fs/starfarer/api/impl/campaign/RepairGantry	shadow/starfarer_api/class_000071
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/combat/ShipAPI$HullSize;Lcom/fs/starfarer/api/combat/ShipAPI;FZ)V	addPostDescriptionSection	method_000148
 c	com/fs/starfarer/api/impl/campaign/RuleBasedInteractionDialogPluginImpl	shadow/starfarer_api/class_000072
