@@ -9,14 +9,14 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,856 | 5,199 条旧选项、3,471 条旧正文、186 条脚本的显示参数；实际写入 5,200 个选项字段、3,472 个正文字段 |
-| 规则同源候选待核对 | 3,458 | 高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,884 | 5,199 条旧选项、3,499 条旧正文、186 条脚本的显示参数；实际写入 5,200 个选项字段、3,500 个正文字段 |
+| 规则同源候选待核对 | 3,430 | 高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 433 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
 | 规则已核销，不重复写入 | 7 | 6 个旧 DevBar 字段不再加载；1 个佣兵离开选项已由通用同译文覆盖 |
-| **合计** | **17,847** | **13,944 条旧译已试写，12 条已核销，3,891 条待核对** |
+| **合计** | **17,847** | **13,972 条旧译已试写，12 条已核销，3,863 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,946 个写入回执对应 13,944 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,868、同源但需核对动作或标记 590、改词 334、缺旧锚 99。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,974 个写入回执对应 13,972 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,840、同源但需核对动作或标记 590、改词 334、缺旧锚 99。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -257,6 +257,14 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_imoinu_kato_rc9 --baseline $BuyerOut --stock "$Core/data/campaign/rules.csv" --structured-jars $Structured --output $ImoinuOut
+```
+
+### Sentinel 上 Skiron 的问答与质询
+
+[28 条同源正文](../../para_tranz/temporary_scripts/rule_sentinel_skiron_rc9.tsv)只写规则的 `text`，保留条件、脚本、选项和派发顺序。原版、输入层、试写层各使用随附 JRE 派发 7 个场景，378 个控制事件一致。覆盖无信任、已有信任、霸主委任、模糊与具体危险提示，以及 199／200 船员门槛；全表回读 10,627 条规则，其他 673 个数据文件逐字节不变。[另有 14 项待查](../../para_tranz/temporary_scripts/rule_sentinel_skiron_rc9_holds.tsv)，包括船坞、首次交互的实体变量和高亮，以及接收物资与人事动作。既有 Imoinu 回执完整保留。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_sentinel_skiron_rc9 --baseline $ImoinuOut --stock "$Core/data/campaign/rules.csv" --structured-jars $Structured --output $SentinelOut
 ```
 
 ### Bornanew 逮捕对话
