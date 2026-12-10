@@ -119,6 +119,18 @@ public final class DisplayShadowMain {
                 parse(new ClassReader(read(inputObf, InstallRequirementDisplayPatch.UI_ELEMENT_PRODUCER + ".class"))),
                 parse(new ClassReader(read(inputObf, InstallRequirementDisplayPatch.CARGO_PRODUCER + ".class"))),
                 parse(new ClassReader(read(inputObf, InstallRequirementDisplayPatch.PLANET_SEARCH_PRODUCER + ".class"))));
+        var monthlyRow = obfMap.owner(MonthlyReportRowDisplayPatch.OWNER);
+        var monthlyPanel = obfMap.owner(MonthlyReportRowDisplayPatch.PANEL);
+        var monthlyLabel = obfMap.owner(MonthlyReportRowDisplayPatch.LABEL);
+        for (var layer : List.of(stock, input)) {
+            var monthlyObf = layer.resolve(OBF);
+            var monthlyApi = layer.resolve(API);
+            MonthlyReportRowDisplayPatch.preflight(monthlyRow,
+                    parse(new ClassReader(read(monthlyObf, monthlyPanel.entry()))),
+                    parse(new ClassReader(read(monthlyObf, monthlyLabel.entry()))),
+                    parse(new ClassReader(read(monthlyApi, MonthlyReportRowDisplayPatch.REPORT + ".class"))),
+                    parse(new ClassReader(read(monthlyApi, MonthlyReportRowDisplayPatch.NODE + ".class"))));
+        }
         var apiEdits = Map.of(
                 api.entry(), bake(stock.resolve(API), input.resolve(API), api, sites,
                         beforeOrdinary ? SkillDisplayPatch::aptitudeBeforeOrdinary : SkillDisplayPatch::aptitude),
@@ -127,6 +139,8 @@ public final class DisplayShadowMain {
                 installReq.entry(), bake(stock.resolve(API), input.resolve(API), installReq, sites,
                         (map, before, after) -> InstallRequirementDisplayPatch.apply(map, before, after, installReqUi)));
         var obfEdits = Map.ofEntries(
+                Map.entry(monthlyRow.entry(), bake(stockObf, inputObf, monthlyRow, sites,
+                        MonthlyReportRowDisplayPatch::apply)),
                 Map.entry(bountyMarker.entry(), bake(stockObf, inputObf, bountyMarker, sites,
                         (map, before, after) -> BountyMapTargetDisplayPatch.marker(map, before, after, bountyPanel, bountyLabel))),
                 Map.entry(hullmodCommonRow.entry(), bake(stockObf, inputObf, hullmodCommonRow, sites,
@@ -175,7 +189,7 @@ public final class DisplayShadowMain {
                 + ", " + fighterWing.entry() + ", " + saveManager.entry() + ", " + saveWidget.entry()
                 + ", " + codexHullmodCaller.entry() + ", " + codexHullmodTable.entry() + ", " + hullmodCommonRow.entry()
                 + ", " + bountyProducer.entry() + ", " + bountyMarker.entry() + ", " + BountyMapTargetDisplayPatch.carrierEntry(bountyMarker)
-                + ", " + installReq.entry());
+                + ", " + installReq.entry() + ", " + monthlyRow.entry());
     }
 
     @FunctionalInterface
