@@ -54,7 +54,7 @@ class LoreRevisionsTest(unittest.TestCase):
         self.assertEqual(set(entries), PARAMETER_NUMBERS)
         self.assertEqual(
             {i: e.translation.count(' %s ') for i, e in entries.items()},
-            {9: 2, 13: 2, 14: 3, 15: 4, 17: 1, 19: 3, 24: 2, 25: 4, 54: 0},
+            {9: 2, 13: 2, 14: 3, 15: 4, 17: 1, 19: 3, 21: 7, 24: 2, 25: 4, 54: 0},
         )
         for e in entries.values():
             with self.subTest(e=e.key):

@@ -26,7 +26,7 @@ LEDGER = Path(__file__).with_name('nonrule_lore_rc9.tsv')
 PARAMETER_LEDGER = Path(__file__).with_name('nonrule_parameter_notes_rc9.tsv')
 SPECIAL_ITEMS = 'data/campaign/special_items.csv'
 LORE_NUMBERS = {3, 27, 39, 42, 43, 44, 45}
-PARAMETER_NUMBERS = {9, 13, 14, 15, 17, 19, 24, 25, 54}
+PARAMETER_NUMBERS = {9, 13, 14, 15, 17, 19, 21, 24, 25, 54}
 MIN_BASE_COUNT = 13_244
 
 

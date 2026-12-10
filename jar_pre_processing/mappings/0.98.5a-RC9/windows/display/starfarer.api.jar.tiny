@@ -3077,6 +3077,8 @@ c	com/fs/starfarer/api/impl/hullmods/DefensiveTargetingArray	shadow/starfarer_ap
 	m	(Lcom/fs/starfarer/api/combat/ShipAPI;)Ljava/lang/String;	getUnapplicableReason	method_002109
 c	com/fs/starfarer/api/impl/hullmods/DegradedLifeSupport	shadow/starfarer_api/class_000970
 	m	(Lcom/fs/starfarer/api/combat/ShipAPI$HullSize;Lcom/fs/starfarer/api/combat/MutableShipStatsAPI;Ljava/lang/String;)V	applyEffectsBeforeShipCreation	method_002110
+c	com/fs/starfarer/api/impl/hullmods/DesignCompromises	shadow/starfarer_api/class_000971
+	m	(ILcom/fs/starfarer/api/combat/ShipAPI$HullSize;)Ljava/lang/String;	getDescriptionParam	method_002111
 c	com/fs/starfarer/api/impl/hullmods/EnergyBoltCoherer	shadow/starfarer_api/class_000972
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/combat/ShipAPI$HullSize;Lcom/fs/starfarer/api/combat/ShipAPI;FZ)V	addPostDescriptionSection	method_002112
 c	com/fs/starfarer/api/impl/hullmods/EscortPackage	shadow/starfarer_api/class_000973
