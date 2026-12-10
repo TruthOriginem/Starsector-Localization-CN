@@ -90,6 +90,22 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_
 
 每份试点快照只对应一个 Jar。key 是 `Jar 文件名#词条 ID`，context 只写参考版本、格式版本和中间方法。不以 context 或表内顺序定位；导入要求 key 集合与原文完整匹配，草稿和隐藏词条不生成写入。当前仅支持普通文本和已支持的简单占位符，其他控制标记需要单审。试点不访问 ParaTranz 平台，也不接入正式导入导出命令。
 
+## RC9 原版 Jar 与结构基底
+
+新流程从原版 RC9 Windows `starsector-core` 读取 API、混淆、公共与声音四个 Jar。先用下列入口执行 15 项结构补丁或守卫，
+其中改名的混淆符号通过本版 Tiny 表绑定，已核对未改名的目标沿用稳定名称。全部归档通过 ASM 校验才生成隔离结构基底，
+不运行解耦，不写 `original/`、`localization/` 或游戏目录，声音 Jar 的归档内容保持原样。
+
+在 `jar_pre_processing/` 内运行，`$Structured` 是 `%TEMP%` 独立子目录中尚不存在的目录：
+
+```powershell
+$StructureMaps = (Resolve-Path 'mappings/0.98.5a-RC9/structure').Path
+$arguments = '"{0}" "{1}" "{2}"' -f $StockCore, $StructureMaps, $Structured
+.\mvnw.cmd compile exec:java '-Dexec.mainClass=org.fossic.starsector.preprocessing.v3.Rc9StructureMain' "-Dexec.args=$arguments"
+```
+
+新流程继续以 `$Structured` 作为下节 `--before-ordinary` 的输入，再写入普通译文。旧版 Maven 默认命令保持原样。
+
 ## RC9 专用显示补丁隔离构建
 
 使用 RC9 Windows 原版 core、同版的两份输入 Jar 和各自 `obf → intermediary` Tiny 表。输出目录须尚不存在，

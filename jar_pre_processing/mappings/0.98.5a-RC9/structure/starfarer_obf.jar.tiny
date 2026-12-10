@@ -1,0 +1,21 @@
+tiny	2	0	obf	intermediary
+c	com/fs/starfarer/campaign/ui/whilesuper	patch/CampaignDate
+c	com/fs/starfarer/ui/M	patch/Position
+c	com/fs/starfarer/ui/newui/null	patch/TerrainBar
+	m	()V	recreate	refresh
+c	com/fs/starfarer/ui/oO0o	patch/Label
+c	com/fs/starfarer/campaign/comms/v2/EventsPanel	patch/IntelPanel
+	m	(Lcom/fs/starfarer/campaign/command/M;Z)V	o00000	buildTags
+c	com/fs/starfarer/campaign/command/M	patch/IntelCommand
+c	com/fs/starfarer/loading/ooOO	patch/IntelTag
+	m	()Ljava/lang/String;	Object	displayName
+	m	()Ljava/lang/String;	Õ00000	identifier
+c	com/fs/starfarer/campaign/ui/private$o	patch/TopMessage
+	m	()V	o00000	buildLabel
+	f	Ljava/lang/String;	Ò00000	highlightText
+c	com/fs/starfarer/ui/impl/return$2	patch/EntityTooltip
+	m	()V	ÕOO000	buildTooltip
+c	com/fs/starfarer/E/new/O0OO	patch/CombatDeployment
+c	com/fs/starfarer/campaign/ui/supersuper	patch/MarketShipInfo
+c	com/fs/starfarer/ui/newui/oO0o	patch/FleetShipInfo
+c	com/fs/starfarer/coreui/oOOO/B	patch/SystemMap
