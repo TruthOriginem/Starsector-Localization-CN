@@ -3144,12 +3144,15 @@ c	com/fs/starfarer/api/impl/hullmods/PDIntegration	shadow/starfarer_api/class_00
 	m	(Lcom/fs/starfarer/api/combat/ShipAPI;Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Lcom/fs/starfarer/api/campaign/CampaignUIAPI$CoreUITradeMode;)Ljava/lang/String;	getCanNotBeInstalledNowReason	method_002133
 c	com/fs/starfarer/api/impl/hullmods/PhaseAnchor	shadow/starfarer_api/class_000986
 	m	(Lcom/fs/starfarer/api/combat/ShipAPI;)Ljava/lang/String;	getUnapplicableReason	method_002135
+	m	(ILcom/fs/starfarer/api/combat/ShipAPI$HullSize;)Ljava/lang/String;	getDescriptionParam	method_002134
 c	com/fs/starfarer/api/impl/hullmods/PhaseAnchor$PhaseAnchorScript	shadow/starfarer_api/class_000987
 	m	(F)V	advance	method_002136
 	m	(Ljava/lang/Object;Lcom/fs/starfarer/api/combat/ShipAPI;Lorg/lwjgl/util/vector/Vector2f;F)Z	notifyAboutToTakeHullDamage	method_002137
 c	com/fs/starfarer/api/impl/hullmods/PhaseField	shadow/starfarer_api/class_000988
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/combat/ShipAPI$HullSize;Lcom/fs/starfarer/api/combat/ShipAPI;FZ)V	addPostDescriptionSection	method_002138
 	m	(Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;)V	onFleetSync	method_002139
+c	com/fs/starfarer/api/impl/hullmods/RecoveryShuttles	shadow/starfarer_api/class_000989
+	m	(Lcom/fs/starfarer/api/combat/ShipAPI;)Ljava/lang/String;	getUnapplicableReason	method_002140
 c	com/fs/starfarer/api/impl/hullmods/ShieldShunt	shadow/starfarer_api/class_000990
 	m	(Lcom/fs/starfarer/api/combat/ShipAPI;)Ljava/lang/String;	getUnapplicableReason	method_002141
 c	com/fs/starfarer/api/loading/WeaponGroupType	shadow/starfarer_api/class_000991
