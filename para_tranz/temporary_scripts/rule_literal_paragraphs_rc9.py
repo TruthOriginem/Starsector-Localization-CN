@@ -6,6 +6,7 @@ import csv
 import json
 import re
 import shutil
+from collections.abc import Callable, Iterable
 from pathlib import Path
 from tempfile import gettempdir
 
@@ -37,6 +38,11 @@ PASS_THROUGH = re.compile(
     r'[ \t]*(?:ShowDefaultVisual|PrintDescription[ \t]+\d+|FireAll[ \t]+\w+)[ \t]*'
 )
 ESCAPE = re.compile(r'\\["n]')
+type Row = dict[str, str]
+
+type CommandReview = Callable[[str, str], Iterable[tuple[str, ...]]]
+type SourceReview = Callable[[Row, Row, Row], bool]
+
 INDENT = re.compile(r'^[ \t]*(?:[-*] +)?')
 
 
@@ -77,19 +83,34 @@ def commands(before: str, after: str) -> list[tuple[str, str, str]]:
     return result
 
 
-def replay(old: Path, localized: Path, stock: Path, layer: Path, output: Path) -> int:
+def same_source(before: Row, after: Row, _: Row) -> bool:
+    return before == after
+
+
+def replay(
+    old: Path,
+    localized: Path,
+    stock: Path,
+    layer: Path,
+    output: Path,
+    *,
+    manifest_path: Path = MANIFEST,
+    review: CommandReview = commands,
+    review_source: SourceReview = same_source,
+) -> int:
     old, localized, stock, layer, output = (
         p.resolve() for p in (old, localized, stock, layer, output)
     )
     require(
         output.is_relative_to(Path(gettempdir()).resolve())
+        and output != Path(gettempdir()).resolve()
         and not output.exists()
         and not any(
             output.is_relative_to(p) for p in (layer, stock.parent, old, localized)
         ),
         '输出须是尚不存在的独立 TEMP 目录',
     )
-    with MANIFEST.open(encoding='utf-8', newline='') as file:
+    with manifest_path.open(encoding='utf-8', newline='') as file:
         manifest = list(csv.DictReader(file, delimiter='\t'))
     ids = {row['id'] for row in manifest}
     require(len(ids) == len(manifest) > 0, '批准清单为空或有重复 ID')
@@ -108,11 +129,12 @@ def replay(old: Path, localized: Path, stock: Path, layer: Path, output: Path) -
         rid = row['id']
         source, approval = stock_rows[rid], translated[rid]['script']
         require(
-            source == original[rid] and source['trigger'] == row['trigger'],
+            source['trigger'] == row['trigger']
+            and review_source(original[rid], source, row),
             f'{rid}：原始行或派发触发器变化',
         )
-        revisions = commands(source['script'], approval)
-        require(len(revisions) == int(row['paragraphs']), f'{rid}：段落数量变化')
+        revisions = list(review(source['script'], approval))
+        require(len(revisions) == int(row['paragraphs']), f'{rid}：显示命令数量变化')
         witness.extend((rid, *change) for change in revisions)
         key = rule_key(rid, 'script')
         field = base_rows[rid]['script']
@@ -159,14 +181,27 @@ def replay(old: Path, localized: Path, stock: Path, layer: Path, output: Path) -
     return len(new)
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(
+    *,
+    description: str | None = __doc__,
+    manifest_path: Path = MANIFEST,
+    review: CommandReview = commands,
+    review_source: SourceReview = same_source,
+) -> None:
+    parser = argparse.ArgumentParser(description=description)
     for name in ('original', 'localization', 'stock', 'baseline', 'output'):
         parser.add_argument(f'--{name}', required=True, type=Path)
     args = parser.parse_args()
     try:
         written = replay(
-            args.original, args.localization, args.stock, args.baseline, args.output
+            args.original,
+            args.localization,
+            args.stock,
+            args.baseline,
+            args.output,
+            manifest_path=manifest_path,
+            review=review,
+            review_source=review_source,
         )
         print(f'新增 {written} 个脚本字段。')
     except (OSError, ValueError, csv.Error, KeyError) as exc:

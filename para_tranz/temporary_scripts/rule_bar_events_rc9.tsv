@@ -1,0 +1,17 @@
+id	trigger	paragraphs	rc8_conditions_json	rc9_conditions_json
+LKEaskMazalotBarPrompt	AddBarEvents	1	-	-
+anhCantinaStartInBar	AddBarEvents	1	"""!$market.isHidden\n$market.id == asharu\n!$global.anh_missionCompleted\n!$global.anh_inProgress\n$player.fcm_faction != sindrian_diktat\nRollProbability 0.25\n$global.daysSinceStart > 30"""	"""$market.id == asharu\n!$market.isHidden\n!$global.anh_missionCompleted\n!$global.anh_inProgress\n!$global.sdse_missionCompleted\n!$global.sdse_inProgress\n$player.fcm_faction != sindrian_diktat\nRollProbability 0.25\n$global.daysSinceStart > 30"""
+gaATGAskEpiphanyBarPrompt	AddBarEvents	1	-	-
+gaATGmeetCottonAvoid	DialogOptionSelected	1	-	-
+gaFCAskAroundFikenhildBarStart	AddBarEvents	1	-	-
+gaFCAskAroundKapteynBarStart	AddBarEvents	1	-	-
+gaFCAskAroundLaicailleBarStart	AddBarEvents	1	-	-
+gaFCAskAroundLaicailleBarStartB	AddBarEvents	1	-	-
+gaMeetHegLieutenantOnCoatl	AddBarEvents	1	-	-
+gaMeetHegLieutenantOnCoatlB	AddBarEvents	1	-	-
+gaPZKeliseBarEventAdd	AddBarEvents	1	-	-
+goToTheGABarEventOption	AddBarEvents	1	"""!$market.isHidden\n$global.daysSinceStart > 180\n!$player.metBaird\n!$global.interactedWithGABarEvent\nRollProbability 0.2\n!$global.isInTutorial"""	"""!$market.isHidden\n!$global.isInTutorial\n!$player.metBaird\n!$global.interactedWithGABarEvent\n$global.daysSinceStart > 150\nRollProbability 0.2\n"""
+jabrBarEventAdd	AddBarEvents	1	-	-
+lkeAskChalcedonBarPrompt	AddBarEvents	1	-	-
+lppHesperusBarEventAddA	AddBarEvents	1	-	-
+lppHesperusBarEventAddB	AddBarEvents	1	-	-
