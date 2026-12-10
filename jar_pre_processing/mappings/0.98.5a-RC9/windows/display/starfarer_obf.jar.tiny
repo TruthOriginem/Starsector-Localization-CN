@@ -816,6 +816,7 @@ c	com/fs/starfarer/coreui/o	shadow/starfarer_obf/class_000322
 c	com/fs/starfarer/coreui/o00O	shadow/starfarer_obf/class_000314
 	m	(I)V	dismiss	method_000537
 	m	(Lcom/fs/starfarer/coreui/P;)V	notifySelected	method_000538
+	m	(FF)V	sizeChanged	method_000539
 c	com/fs/starfarer/coreui/o0OO	shadow/starfarer_obf/class_000299
 	m	(F)V	advanceImpl	method_000515
 	m	(Lcom/fs/starfarer/ui/public;I)V	dialogDismissed	method_000516
@@ -1024,6 +1025,7 @@ c	com/fs/starfarer/coreui/refit/wgd2/oOOO	shadow/starfarer_obf/class_000398
 c	com/fs/starfarer/coreui/t	shadow/starfarer_obf/class_000328
 	m	(Lcom/fs/starfarer/api/characters/PersonAPI;)V	showUnremovable	method_000562
 	m	()V	Ôo0000	method_000564
+	m	()V	recreate	method_000561
 c	com/fs/starfarer/coreui/t$1	shadow/starfarer_obf/class_000329
 	m	(Z)V	createImpl	method_000565
 c	com/fs/starfarer/coreui/t$10	shadow/starfarer_obf/class_000334
@@ -1513,3 +1515,7 @@ c	com/fs/starfarer/campaign/command/OutpostItemRow	shadow/starfarer_obf/class_00
 	m	()V	recreate	method_000130
 c	com/fs/starfarer/campaign/ui/marketinfo/ShippingPanel	shadow/starfarer_obf/class_000179
 	m	(FF)V	sizeChanged	method_000311
+c	com/fs/starfarer/coreui/refit/wgd2/WeaponGroupDialogV2	shadow/starfarer_obf/class_000393
+	m	(Lcom/fs/starfarer/coreui/refit/U;Lcom/fs/starfarer/loading/specs/HullVariantSpec;Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
+c	com/fs/starfarer/tutorial/oOoO	shadow/starfarer_obf/class_000478
+	m	()V	createScript	method_000802
