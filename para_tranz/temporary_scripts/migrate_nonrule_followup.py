@@ -121,7 +121,9 @@ def read_followup() -> dict[int, Entry]:
     return entries
 
 
-def read_base(base: Path) -> tuple[list[list[str]], set[tuple[str, str]]]:
+def read_base(
+    base: Path, expected_counts: dict[str, int] | None = BASE_COUNTS
+) -> tuple[list[list[str]], set[tuple[str, str]]]:
     rows = json.loads((base / 'verified-mapped.json').read_text(encoding='utf-8'))
     require(isinstance(rows, list), '基线台账必须是列表')
     keys = set()
@@ -149,7 +151,11 @@ def read_base(base: Path) -> tuple[list[list[str]], set[tuple[str, str]]]:
         )
         keys.add((path, key))
         kinds[kind] += 1
-    require(kinds == BASE_COUNTS, '不是预期的 13,017 条完整合并台账；不能回退到 v6')
+    if expected_counts is not None:
+        require(
+            kinds == expected_counts,
+            f'不是预期的 {sum(expected_counts.values()):,} 条完整合并台账',
+        )
     return rows, keys
 
 
