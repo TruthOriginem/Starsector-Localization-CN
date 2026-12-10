@@ -1,0 +1,374 @@
+{
+  "approved": {
+    "aiCores_turnInOptionSelGeneric": [
+      "\"A fascinating offer. Why, if one of the major factions caught you with these, they might just seize them outright. Tell you what - I'll do you a favor and give you a good price.\"",
+      "\"的确是个好主意。怎么说？如果其他主要势力的人查到你带着这些东西，他们可能会直接罚没它们。听我的，我会帮你处理这事，还能给你开个好价钱。\""
+    ],
+    "aiCores_turnInOptionSelLuddic": [
+      "\"You were right to bring these to me. I shall contact the Knight Commander to take possession of these abominations so that they may be properly cleansed.\"",
+      "\"你把这些东西带给我是个明智的决定。我会通知骑士长来接手这些可憎之物，以便让它们能被妥善地净化。\""
+    ],
+    "aiCores_turnInOptionSelHegemony": [
+      "\"We don't generally like the public to be aware that these exist, citizen, but the Hegemony is treaty-bound to take possession of any such objects and ensure they're destroyed.\"",
+      "\"我们通常不希望公众知道这些东西的存在，公民。根据条约的规定，任何此类物品都必须接受 霸主 当局的管控并确保它们被销毁。\""
+    ],
+    "aiCores_turnInOptionSelDiktat": [
+      "\"A dangerous catch you have there - there's no telling what could happen if one got into the hands of terrorists. I ... that is, we, are sure to be rewarded by the Lion for surrendering this to Diktat Intelligence straightaway.\"\nOR\n\"It's a good thing you came directly to me; a less understanding officer might have you arrested for transporting material deemed a threat to the interests of the Sindrian Cause. Your loyalty shall be rewarded.\"",
+      "\"你手里的这些战利品很危险，假如一个这种东西落入到恐怖分子的手中，没人知道会发生什么。如果立即把这交给辛达强权情报局的话，狮心统帅他肯定会奖励我的...哦不对，我们的。\"\nOR\n\"幸好你是直接来找我，其他不太会变通的官员可能会以运输危害辛达主义利益的物品罪而将你逮捕。你的忠诚应该获得嘉奖。\""
+    ],
+    "aiCores_turnInOptionSelTriTachyon": [
+      "\"You hold quite the object of fascination there, though you are surely aware that you lack the expertise and capital necessary to exploit its full potential. The Tri-Tachyon Corporation would be more than pleased to offer you a fair market price for your goods.\"",
+      "\"您所掌握的东西真令人着迷，不过您肯定意识到了自己缺乏必要的专业知识和资本来发掘它的全部潜力。三一速子科技公司 将非常乐意为您的货物开出合理的市价。\""
+    ],
+    "aiCores_turnInOptionSelPerseanNotKazeron": [
+      "\"An excellent find, citizen. We can't allow factions that would seek to impose their tyranny over our Sector to accumulate these dangerous objects.\"",
+      "\"真是个杰出的发现，公民。我们不能坐视不管，任由那些妄图将暴政强加于我们星域的势力获得更多这些危险物品。\""
+    ],
+    "aiCores_turnInResponseDefault": [
+      "$PersonRank $personLastName thanks you and the conversation moves on to other matters.",
+      "$PersonRank $personLastName 感谢了你，然后将谈话转向了其他事务。"
+    ],
+    "aiCores_turnInResponseHegemony": [
+      "$PersonRank $personLastName thanks you on behalf of the Hegemony Council and the conversation moves on to other matters.",
+      "$PersonRank $personLastName 代表 霸主 当局感谢了你，然后将谈话转向了其他事务。"
+    ],
+    "aiCores_turnInResponseLuddicChurch": [
+      "$PersonRank $personLastName says a quick prayer and thanks you on behalf of the Church.",
+      "$PersonRank $personLastName 简短地做了段祷告，并代表教会感谢了你。"
+    ],
+    "aiCores_turnInResponseDiktat": [
+      "$PersonRank $personLastName salutes in an energetic display of loyalty to the Sindrian Cause before allowing you to turn to other matters.",
+      "$PersonRank $personLastName 敬了个礼，积极地展示自己对辛达主义事业的无限忠诚，然后才让你讨论其他事务。"
+    ],
+    "aiCores_turnInResponseTriTachyon": [
+      "$personName smiles like a carnivorous animal you saw in a holodoc once.  \"It's a deal.\"",
+      "$personName 笑得像是你曾在全息影像中看到过的食肉动物一样，\"成交！\""
+    ],
+    "aiCores_turnInResponseLeagueKazeron": [
+      "$PersonRank $personLastName verifies the transfer before moving the conversation to other matters.",
+      "$PersonRank $personLastName 在确认了交接事项之后便将话题转向了其他事务。"
+    ],
+    "aiCores_turnInResponseLeagueOther": [
+      "$PersonRank $personLastName thanks you for your devotion to the cause of an independent Persean Sector.",
+      "$PersonRank $personLastName 感谢了你对维护英仙座星域的独立自由所作出的奉献。"
+    ]
+  },
+  "stock": {
+    "aiCores_turnInOption": {
+      "id": "aiCores_turnInOption",
+      "trigger": "PopulateOptions",
+      "conditions": "$isPerson\nAICores personCanAcceptCores\n!$tag:dont_take_ai_cores",
+      "script": "FireBest DisableTurnInCoresOptionIfNeeded",
+      "text": "",
+      "options": "10:aiCores_startTurnIn:\"I'd like to turn in these AI cores that I've acquired...\"",
+      "notes": ""
+    },
+    "aiCores_disableTurnInOption": {
+      "id": "aiCores_disableTurnInOption",
+      "trigger": "DisableTurnInCoresOptionIfNeeded",
+      "conditions": "!AICores playerHasCores",
+      "script": "SetTooltip aiCores_startTurnIn \"You do not have any AI cores in your possession.\"\nSetEnabled aiCores_startTurnIn false",
+      "text": "",
+      "options": "",
+      "notes": ""
+    },
+    "aiCores_turnInOptionSelGeneric": {
+      "id": "aiCores_turnInOptionSelGeneric",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == aiCores_startTurnIn",
+      "script": "FireAll PopulateCoresTurnInOptions",
+      "text": "\"A fascinating offer. Why, if one of the major factions caught you with these, they might just seize them outright. Tell you what - I'll do you a favor and give you a good price.\"",
+      "options": "",
+      "notes": ""
+    },
+    "aiCores_turnInOptionSelLuddic": {
+      "id": "aiCores_turnInOptionSelLuddic",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == aiCores_startTurnIn\n$faction.id == luddic_church",
+      "script": "FireAll PopulateCoresTurnInOptions",
+      "text": "\"You were right to bring these to me. I shall contact the Knight Commander to take possession of these abominations so that they may be properly cleansed.\"",
+      "options": "",
+      "notes": ""
+    },
+    "aiCores_turnInOptionSelPath": {
+      "id": "aiCores_turnInOptionSelPath",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == aiCores_startTurnIn\n$faction.id == luddic_path",
+      "script": "FireAll PopulateCoresTurnInOptions",
+      "text": "\"You bring demon cores, seeds of Moloch!\" $HisOrHer eyes go wide.\n\n\"Aye, these abominations must be destroyed before they may spread further corruption! The blessed Path led you here because we have the tools and the knowledge to do it properly. And of course,\" $heOrShe allows a slight smile, \"your righteous devotion will not go unrewarded.\"",
+      "options": "",
+      "notes": ""
+    },
+    "aiCores_turnInOptionSelHegemony": {
+      "id": "aiCores_turnInOptionSelHegemony",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == aiCores_startTurnIn\n$faction.id == hegemony",
+      "script": "FireAll PopulateCoresTurnInOptions",
+      "text": "\"We don't generally like the public to be aware that these exist, citizen, but the Hegemony is treaty-bound to take possession of any such objects and ensure they're destroyed.\"",
+      "options": "",
+      "notes": ""
+    },
+    "aiCores_turnInOptionSelDiktat": {
+      "id": "aiCores_turnInOptionSelDiktat",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == aiCores_startTurnIn\n$faction.id == sindrian_diktat",
+      "script": "FireAll PopulateCoresTurnInOptions",
+      "text": "\"A dangerous catch you have there - there's no telling what could happen if one got into the hands of terrorists. I ... that is, we, are sure to be rewarded by the Lion for surrendering this to Diktat Intelligence straightaway.\"\nOR\n\"It's a good thing you came directly to me; a less understanding officer might have you arrested for transporting material deemed a threat to the interests of the Sindrian Cause. Your loyalty shall be rewarded.\"",
+      "options": "",
+      "notes": ""
+    },
+    "aiCores_turnInOptionSelTriTachyon": {
+      "id": "aiCores_turnInOptionSelTriTachyon",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == aiCores_startTurnIn\n$faction.id == tritachyon",
+      "script": "FireAll PopulateCoresTurnInOptions",
+      "text": "\"You hold quite the object of fascination there, though you are surely aware that you lack the expertise and capital necessary to exploit its full potential. The Tri-Tachyon Corporation would be more than pleased to offer you a fair market price for your goods.\"",
+      "options": "",
+      "notes": ""
+    },
+    "aiCores_turnInOptionSelPerseanKazeron": {
+      "id": "aiCores_turnInOptionSelPerseanKazeron",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == aiCores_startTurnIn\n$faction.id == persean\n$market.id == kazeron",
+      "script": "FireAll PopulateCoresTurnInOptions",
+      "text": "\"An excellent find, citizen. The polity of Kazeron, and of course the Persean League as a whole, will recognize and reward your fulfillment of patriotic duty in assisting in finding these dangerous objects.\"",
+      "options": "",
+      "notes": ""
+    },
+    "aiCores_turnInOptionSelPerseanNotKazeron": {
+      "id": "aiCores_turnInOptionSelPerseanNotKazeron",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == aiCores_startTurnIn\n$faction.id == persean\n$market.id != kazeron",
+      "script": "FireAll PopulateCoresTurnInOptions",
+      "text": "\"An excellent find, citizen. We can't allow factions that would seek to impose their tyranny over our Sector to accumulate these dangerous objects.\"",
+      "options": "",
+      "notes": ""
+    },
+    "aiCores_playerHasOption": {
+      "id": "aiCores_playerHasOption",
+      "trigger": "PopulateCoresTurnInOptions",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "0:aiCores_selectCores:Select AI cores to turn in",
+      "notes": ""
+    },
+    "aiCores_neverMindOption": {
+      "id": "aiCores_neverMindOption",
+      "trigger": "PopulateCoresTurnInOptions",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "100:aiCores_neverMind:\"Never mind, I don't actually have any.\"",
+      "notes": ""
+    },
+    "aiCores_neverMindOptionSelected": {
+      "id": "aiCores_neverMindOptionSelected",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == aiCores_neverMind",
+      "script": "FireAll PopulateOptions",
+      "text": "",
+      "options": "",
+      "notes": ""
+    },
+    "aiCores_turnInOptionSelected": {
+      "id": "aiCores_turnInOptionSelected",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == aiCores_selectCores",
+      "script": "AICores selectCores",
+      "text": "",
+      "options": "",
+      "notes": ""
+    },
+    "aiCores_turnInResponseDefault": {
+      "id": "aiCores_turnInResponseDefault",
+      "trigger": "AICoresTurnedIn",
+      "conditions": "",
+      "script": "FireAll PopulateOptions",
+      "text": "$PersonRank $personLastName thanks you and the conversation moves on to other matters.",
+      "options": "",
+      "notes": ""
+    },
+    "aiCores_turnInResponseHegemony": {
+      "id": "aiCores_turnInResponseHegemony",
+      "trigger": "AICoresTurnedIn",
+      "conditions": "$faction.id == hegemony",
+      "script": "FireAll PopulateOptions",
+      "text": "$PersonRank $personLastName thanks you on behalf of the Hegemony Council and the conversation moves on to other matters.",
+      "options": "",
+      "notes": ""
+    },
+    "aiCores_turnInResponseLuddicChurch": {
+      "id": "aiCores_turnInResponseLuddicChurch",
+      "trigger": "AICoresTurnedIn",
+      "conditions": "$faction.id == luddic_church",
+      "script": "FireAll PopulateOptions",
+      "text": "$PersonRank $personLastName says a quick prayer and thanks you on behalf of the Church.",
+      "options": "",
+      "notes": ""
+    },
+    "aiCores_turnInResponsePath": {
+      "id": "aiCores_turnInResponsePath",
+      "trigger": "AICoresTurnedIn",
+      "conditions": "$faction.id == luddic_path",
+      "script": "FireAll PopulateOptions",
+      "text": "\"Unto holy fire we consign this evil.\"\n\n$PersonPost $personLastName says a prayer with you, and gives thanks on behalf of the local section of the Luddic Path.",
+      "options": "",
+      "notes": ""
+    },
+    "aiCores_turnInResponseDiktat": {
+      "id": "aiCores_turnInResponseDiktat",
+      "trigger": "AICoresTurnedIn",
+      "conditions": "$faction.id == sindrian_diktat",
+      "script": "FireAll PopulateOptions",
+      "text": "$PersonRank $personLastName salutes in an energetic display of loyalty to the Sindrian Cause before allowing you to turn to other matters.",
+      "options": "",
+      "notes": ""
+    },
+    "aiCores_turnInResponseTriTachyon": {
+      "id": "aiCores_turnInResponseTriTachyon",
+      "trigger": "AICoresTurnedIn",
+      "conditions": "$faction.id == tritachyon",
+      "script": "FireAll PopulateOptions",
+      "text": "$personName smiles like a carnivorous animal you saw in a holodoc once.  \"It's a deal.\"",
+      "options": "",
+      "notes": ""
+    },
+    "aiCores_turnInResponseLeagueKazeron": {
+      "id": "aiCores_turnInResponseLeagueKazeron",
+      "trigger": "AICoresTurnedIn",
+      "conditions": "$faction.id == persean\n$market.id == kazeron",
+      "script": "FireAll PopulateOptions",
+      "text": "$PersonRank $personLastName verifies the transfer before moving the conversation to other matters.",
+      "options": "",
+      "notes": ""
+    },
+    "aiCores_turnInResponseLeagueOther": {
+      "id": "aiCores_turnInResponseLeagueOther",
+      "trigger": "AICoresTurnedIn",
+      "conditions": "$faction.id == persean\n$market.id != kazeron",
+      "script": "FireAll PopulateOptions",
+      "text": "$PersonRank $personLastName thanks you for your devotion to the cause of an independent Persean Sector.",
+      "options": "",
+      "notes": ""
+    }
+  },
+  "preserved": {
+    "aiCores_disableTurnInOption": {
+      "id": "aiCores_disableTurnInOption",
+      "trigger": "DisableTurnInCoresOptionIfNeeded",
+      "conditions": "!AICores playerHasCores",
+      "script": "SetTooltip aiCores_startTurnIn \"你并未持有任何 AI 核心。\"\nSetEnabled aiCores_startTurnIn false",
+      "text": "",
+      "options": "",
+      "notes": ""
+    },
+    "aiCores_neverMindOption": {
+      "id": "aiCores_neverMindOption",
+      "trigger": "PopulateCoresTurnInOptions",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "100:aiCores_neverMind:\"抱歉，我其实并没有这种东西。\"",
+      "notes": ""
+    },
+    "aiCores_playerHasOption": {
+      "id": "aiCores_playerHasOption",
+      "trigger": "PopulateCoresTurnInOptions",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "0:aiCores_selectCores:选择上缴的 AI 核心",
+      "notes": ""
+    },
+    "aiCores_turnInOptionSelPerseanKazeron": {
+      "id": "aiCores_turnInOptionSelPerseanKazeron",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == aiCores_startTurnIn\n$faction.id == persean\n$market.id == kazeron",
+      "script": "FireAll PopulateCoresTurnInOptions",
+      "text": "\"真是个杰出的发现，公民。Kazeron 政权，当然还有 英仙座联盟 全体，都会表彰你在协助寻找这些危险物体时所履行爱国义务。\"",
+      "options": "",
+      "notes": ""
+    }
+  },
+  "routes": {
+    "publishers": {
+      "aiCores_selectCores": [
+        "aiCores_playerHasOption"
+      ],
+      "PopulateCoresTurnInOptions": [],
+      "aiCores_neverMind": [
+        "aiCores_neverMindOption"
+      ],
+      "AICoresTurnedIn": [],
+      "aiCores_startTurnIn": [
+        "aiCores_turnInOption"
+      ],
+      "DisableTurnInCoresOptionIfNeeded": []
+    },
+    "refs": {
+      "aiCores_selectCores": [],
+      "PopulateCoresTurnInOptions": [
+        "aiCores_turnInOptionSelGeneric",
+        "aiCores_turnInOptionSelLuddic",
+        "aiCores_turnInOptionSelPath",
+        "aiCores_turnInOptionSelHegemony",
+        "aiCores_turnInOptionSelDiktat",
+        "aiCores_turnInOptionSelTriTachyon",
+        "aiCores_turnInOptionSelPerseanKazeron",
+        "aiCores_turnInOptionSelPerseanNotKazeron"
+      ],
+      "aiCores_neverMind": [],
+      "AICoresTurnedIn": [],
+      "aiCores_startTurnIn": [
+        "aiCores_disableTurnInOption"
+      ],
+      "DisableTurnInCoresOptionIfNeeded": [
+        "aiCores_turnInOption"
+      ]
+    },
+    "conditions": {
+      "aiCores_startTurnIn": [
+        "aiCores_turnInOptionSelGeneric",
+        "aiCores_turnInOptionSelLuddic",
+        "aiCores_turnInOptionSelPath",
+        "aiCores_turnInOptionSelHegemony",
+        "aiCores_turnInOptionSelDiktat",
+        "aiCores_turnInOptionSelTriTachyon",
+        "aiCores_turnInOptionSelPerseanKazeron",
+        "aiCores_turnInOptionSelPerseanNotKazeron"
+      ],
+      "aiCores_selectCores": [
+        "aiCores_turnInOptionSelected"
+      ],
+      "aiCores_neverMind": [
+        "aiCores_neverMindOptionSelected"
+      ]
+    },
+    "buckets": {
+      "DisableTurnInCoresOptionIfNeeded": [
+        "aiCores_disableTurnInOption"
+      ],
+      "PopulateCoresTurnInOptions": [
+        "aiCores_playerHasOption",
+        "aiCores_neverMindOption"
+      ],
+      "AICoresTurnedIn": [
+        "aiCores_turnInResponseDefault",
+        "aiCores_turnInResponseHegemony",
+        "aiCores_turnInResponseLuddicChurch",
+        "aiCores_turnInResponsePath",
+        "aiCores_turnInResponseDiktat",
+        "aiCores_turnInResponseTriTachyon",
+        "aiCores_turnInResponseLeagueKazeron",
+        "aiCores_turnInResponseLeagueOther"
+      ]
+    },
+    "intercepts": [
+      [
+        "gaATGkantasDenHostileOverride1",
+        "$fireAllTrigger == PopulateOptions\n$menuState == main\n$market.id == kantas_den\nCall $global.gaATG_ref updateData\n$gaATG_stage == GO_TO_MAGEC_GATE score:1000"
+      ]
+    ]
+  }
+}

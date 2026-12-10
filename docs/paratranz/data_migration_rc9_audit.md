@@ -9,14 +9,14 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,809 | 5,198 条旧选项、3,425 条旧正文、186 条脚本的显示参数；实际写入 5,199 个选项字段、3,426 个正文字段 |
-| 规则同源候选待核对 | 3,505 | 高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,822 | 5,198 条旧选项、3,438 条旧正文、186 条脚本的显示参数；实际写入 5,199 个选项字段、3,439 个正文字段 |
+| 规则同源候选待核对 | 3,492 | 高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 433 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
 | 规则已核销，不重复写入 | 7 | 6 个旧 DevBar 字段不再加载；1 个佣兵离开选项已由通用同译文覆盖 |
-| **合计** | **17,847** | **13,897 条旧译已试写，12 条已核销，3,938 条待核对** |
+| **合计** | **17,847** | **13,910 条旧译已试写，12 条已核销，3,925 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,899 个写入回执对应 13,897 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,914、同源但需核对动作或标记 591、改词 334、缺旧锚 99。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,912 个写入回执对应 13,910 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,901、同源但需核对动作或标记 591、改词 334、缺旧锚 99。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -224,6 +224,16 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 RC9 原版按 18 个规则 ID 白名单放行正文：10 条固定货物或星币，3 条特殊物品，5 条固定 ID 搭配受控的作用域变量或数值。守卫绑定原版触发器、条件和完整脚本，核对选项布局；特殊物品另核对原版名称和插件，Kanta 穿梭机入口另核对其目标桶的两个原版叶节点。不把整个交易命令族加入通用正文白名单。相对 7,891 条的 v12 规则批次，只有指定 18 个 `text` 字段变化，规则 CSV 的其他字节完全一致。
 
 随附 JRE 走实际规则和命令派发，33 对英文／中文轨迹中的交易结果、内存、追加提示和高亮保持一致，覆盖余额下限。对照确认正文联动高亮会被检测；直接定位正文的 `SetTextHighlights`、动态货物 ID、插件或穿梭机派发结构漂移均不放行。上述为隔离运行，未做实机交易验收。
+
+#### AI 核心交付对话
+
+[13 条正文](../../para_tranz/temporary_scripts/rule_body_ai_core_witness_rc9.json)覆盖 6 个交付前答复和 7 个成交反馈。冻结 22 个原版规则、三类动作及后继；保留 `dont_take_ai_cores` 门槛、Kazeron 既有答复、旧标签和两条 RC9 新增的卢德左径原文。称谓变量逐槽核对，辛达强权的两个 `OR` 备选均能由原版规则显示。RC9 UTF-8 合并器逐字段回读全部 10,627 个规则 ID，仅改 13 个 `text`，另 673 个文件字节一致。随附 JRE 规则夹具覆盖 9 个势力／市场和 5 个入口门槛；未打开货舱或执行真实结算。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_ai_core_rc9 --baseline $CheckedLayer --stock "$Core/data/campaign/rules.csv" --structured-jars $Structured --output $AiCoreOut
+```
+
+可额外传 `--native-fixtures "$AiCoreOut/native-fixtures"`，为 [RC9 原生派发夹具](../../para_tranz/temporary_scripts/VerifyAiCoreBodiesRc9.java)导出原版、基底及试写三个规则子表。
 
 ### Bornanew 逮捕对话
 
