@@ -51,6 +51,7 @@ c	com/fs/starfarer/api/campaign/events/CampaignEventPlugin	com/fs/starfarer/api/
 c	com/fs/starfarer/api/campaign/impl/items/BaseSpecialItemPlugin	shadow/starfarer_api/class_000005
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/lang/String;Ljava/util/List;IFLcom/fs/starfarer/api/campaign/impl/items/BaseSpecialItemPlugin$BlueprintLister;)V	addBlueprintList	method_000008
 	m	(Lcom/fs/starfarer/api/campaign/CargoStackAPI;Lcom/fs/starfarer/api/campaign/CargoTransferHandlerAPI;Ljava/lang/Object;)Lcom/fs/starfarer/api/campaign/impl/items/BaseSpecialItemPlugin$ItemCostLabelData;	getCostLabelData	method_000010
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FLcom/fs/starfarer/api/campaign/CargoTransferHandlerAPI;Ljava/lang/Object;)V	addCostLabel	method_000009
 c	com/fs/starfarer/api/campaign/impl/items/BaseSpecialItemPlugin$1	shadow/starfarer_api/class_000006
 	m	(I)Ljava/lang/String;	getNoun	method_000011
 c	com/fs/starfarer/api/campaign/impl/items/BaseSpecialItemPlugin$2	shadow/starfarer_api/class_000007
@@ -403,6 +404,7 @@ c	com/fs/starfarer/api/impl/campaign/econ/Outpost	shadow/starfarer_api/class_000
 	m	(Ljava/lang/String;)V	apply	method_000236
 c	com/fs/starfarer/api/impl/campaign/econ/PiracyRespite	shadow/starfarer_api/class_000117
 	m	(Ljava/lang/String;)V	apply	method_000237
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	createTooltipAfterDescription	method_000238
 c	com/fs/starfarer/api/impl/campaign/econ/RecentUnrest	shadow/starfarer_api/class_000118
 	m	(Ljava/lang/String;)V	apply	method_000239
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	createTooltipAfterDescription	method_000240
@@ -757,6 +759,7 @@ c	com/fs/starfarer/api/impl/campaign/intel/FactionCommissionIntel	shadow/starfar
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FFZ)V	createSmallDescription	method_000498
 	m	()Ljava/lang/String;	getMissionTypeNoun	method_000499
 	m	(I)V	reportEconomyTick	method_000501
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/comm/IntelInfoPlugin$ListInfoMode;)V	addBulletPoints	method_000497
 c	com/fs/starfarer/api/impl/campaign/intel/FactionCommissionIntel$1	shadow/starfarer_api/class_000213
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	method_000502
 c	com/fs/starfarer/api/impl/campaign/intel/FactionHostilityIntel	shadow/starfarer_api/class_000214
@@ -1997,6 +2000,8 @@ c	com/fs/starfarer/api/impl/campaign/rulecmd/AddRemoveCommodity	shadow/starfarer
 	m	(Ljava/lang/String;ILcom/fs/starfarer/api/campaign/TextPanelAPI;)V	addWeaponLossText	method_001419
 c	com/fs/starfarer/api/impl/campaign/rulecmd/AddShip	shadow/starfarer_api/class_000533
 	m	(Lcom/fs/starfarer/api/fleet/FleetMemberAPI;Lcom/fs/starfarer/api/campaign/TextPanelAPI;)V	addShipGainText	method_001420
+c	com/fs/starfarer/api/impl/campaign/rulecmd/CargoScan	shadow/starfarer_api/class_000534
+	m	(Ljava/lang/String;Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/List;Ljava/util/Map;)Z	execute	method_001421
 c	com/fs/starfarer/api/impl/campaign/rulecmd/CustomsInspectionGenerateResult	shadow/starfarer_api/class_000536
 	m	(Ljava/lang/String;Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/List;Ljava/util/Map;)Z	execute	method_001423
 c	com/fs/starfarer/api/impl/campaign/rulecmd/DoCanAffordCheck	shadow/starfarer_api/class_000537
@@ -2951,6 +2956,8 @@ c	com/fs/starfarer/api/impl/codex/CodexDataV2$21	shadow/starfarer_api/class_0009
 	m	(Ljava/util/Set;)Z	matchesTags	method_002030
 c	com/fs/starfarer/api/impl/codex/CodexDataV2$23	shadow/starfarer_api/class_000911
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FLcom/fs/starfarer/api/impl/codex/CodexEntryPlugin$ListMode;)V	createTitleForList	method_002031
+c	com/fs/starfarer/api/impl/codex/CodexDataV2$24	shadow/starfarer_api/class_000912
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FLcom/fs/starfarer/api/impl/codex/CodexEntryPlugin$ListMode;)V	createTitleForList	method_002032
 c	com/fs/starfarer/api/impl/codex/CodexDataV2$25	shadow/starfarer_api/class_000913
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FLcom/fs/starfarer/api/impl/codex/CodexEntryPlugin$ListMode;)V	createTitleForList	method_002033
 c	com/fs/starfarer/api/impl/codex/CodexDataV2$26	shadow/starfarer_api/class_000914
