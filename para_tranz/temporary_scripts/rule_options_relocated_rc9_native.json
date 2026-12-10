@@ -1,0 +1,47 @@
+{
+  "rc8:gaFCsiyavongStonewallOpt": {
+    "rid": "GAFCSiyavongStonewallGreetOption1",
+    "trigger": "GAFCSiyavongStonewallGreetOptions",
+    "act": "gaFC_siyavongStonewallScylla",
+    "label": "\"I have questions about Scylla Coureuse.\"",
+    "priority": 0.0
+  },
+  "rc9:gaFCsiyavongStonewallOpt": {
+    "rid": "gaFCsiyavongStonewallOpt",
+    "trigger": "PopulateOptions",
+    "act": "gaFC_siyavongStonewallScylla",
+    "label": "\"I have questions about Scylla Coureuse.\"",
+    "priority": 0.0,
+    "translated": "\"我有几个关于 Scylla Coureuse 的问题。\""
+  },
+  "rc8:DEVttMenuOption": {
+    "rid": "ttDevMenuOption",
+    "trigger": "PopulateOptions",
+    "act": "ttDev_optionsMenu",
+    "label": ">> (dev) TT test options menu",
+    "priority": 200.0
+  },
+  "rc9:DEVttMenuOption": {
+    "rid": "DEVttMenuOption",
+    "trigger": "PopulateOptions",
+    "act": "DEV_ttOptions",
+    "label": ">> (dev) TT test options menu",
+    "priority": 200.0,
+    "translated": ">> (dev) TT 测试选项菜单"
+  },
+  "rc8:DEVttOptionsBack": {
+    "rid": "ttDevMenuOptionClose",
+    "trigger": "TTDEVTestMenuOptions",
+    "act": "ttDev_optionsMenuClose",
+    "label": "Return",
+    "priority": 200.0
+  },
+  "rc9:DEVttOptionsBack": {
+    "rid": "DEVttOptionsBack",
+    "trigger": "DEVttOptions",
+    "act": "defaultBack",
+    "label": "Back",
+    "priority": 200.0,
+    "translated": "返回"
+  }
+}

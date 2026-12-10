@@ -1,0 +1,465 @@
+{
+  "rc8": {
+    "routes": {
+      "routes": {
+        "gaFC_siyavongStonewallScylla": [
+          "GAFCSiyavongStoneWallScylla"
+        ],
+        "ttDev_optionsMenu": [
+          "ttDevMenuOptionOpen"
+        ],
+        "ttDev_optionsMenuClose": [
+          "ttDevMenuOptionClose2"
+        ],
+        "DEV_ttOptions": [],
+        "defaultBack": []
+      },
+      "prefix_routes": {
+        "gaFC_siyavongStonewallScylla": [
+          "GAFCSiyavongStoneWallScylla"
+        ],
+        "ttDev_optionsMenu": [
+          "ttDevMenuOptionOpen"
+        ],
+        "ttDev_optionsMenuClose": [
+          "ttDevMenuOptionClose2"
+        ],
+        "DEV_ttOptions": [],
+        "defaultBack": []
+      },
+      "publishers": {
+        "gaFC_siyavongStonewallScylla": [
+          "GAFCSiyavongStonewallGreetOption1"
+        ],
+        "ttDev_optionsMenu": [
+          "ttDevMenuOption"
+        ],
+        "ttDev_optionsMenuClose": [
+          "ttDevMenuOptionClose"
+        ],
+        "DEV_ttOptions": [],
+        "defaultBack": []
+      }
+    },
+    "buckets": {
+      "GAFCSiyavongStonewallGreetOptions": [
+        "GAFCSiyavongStonewallGreetOption1",
+        "GAFCSiyavongStonewallGreetOption2"
+      ],
+      "GAFCSiyavongStonewall": [
+        "GAFCSiyavongStonewallOption1",
+        "GAFCSiyavongStonewallOption2",
+        "GAFCSiyavongStonewallOption3",
+        "GAFCSiyavongStonewallOption4",
+        "GAFCSiyavongStonewallOption5",
+        "GAFCSiyavongStonewallOption6"
+      ],
+      "TTDEVTestMenuOptions": [
+        "ttDevMenuOptionClose",
+        "ttDevMakeZGRvisible",
+        "ttDevMakeArroyoContactOption",
+        "ttDevGiveDwellerLootOpt",
+        "ttDevGiveThreatLootOpt"
+      ],
+      "DEVttOptions": []
+    },
+    "script_refs": {
+      "gaFC_siyavongStonewallScylla": [],
+      "ttDev_optionsMenu": [
+        "ttDevMenuOption"
+      ],
+      "ttDev_optionsMenuClose": [],
+      "DEV_ttOptions": [],
+      "defaultBack": [],
+      "GAFCSiyavongStonewallGreetOptions": [
+        "GAFCSiyavongStonewallGreeting"
+      ],
+      "GAFCSiyavongStonewall": [
+        "GAFCSiyavongStoneWallScylla"
+      ],
+      "TTDEVTestMenuOptions": [
+        "ttDevMenuOptionOpen",
+        "ttDevMakeZGRvisible2",
+        "ttDevMakeArroyoContactOption2",
+        "ttDevGiveDwellerLootSel",
+        "ttDevGiveThreatLootSel"
+      ],
+      "DEVttOptions": []
+    },
+    "fields": {
+      "GAFCSiyavongStoneWallScylla": [
+        "DialogOptionSelected",
+        "$option == gaFC_siyavongStonewallScylla",
+        "FireAll GAFCSiyavongStonewall"
+      ],
+      "GAFCSiyavongStonewallGreetOption1": [
+        "GAFCSiyavongStonewallGreetOptions",
+        "$global.gaFC_inProgress",
+        ""
+      ],
+      "GAFCSiyavongStonewallGreetOption2": [
+        "GAFCSiyavongStonewallGreetOptions",
+        "",
+        ""
+      ],
+      "GAFCSiyavongStonewallGreeting": [
+        "PickGreeting",
+        "$id == siyavong score:1000\n#!$global.gaFC_triedToSeeCavin score:100",
+        "ShowPersonVisual\n$metAlready = true\n#FireBest FCFikenhildSiyavongGreeting\nFireAll GAFCSiyavongStonewallGreetOptions"
+      ],
+      "GAFCSiyavongStonewallOption1": [
+        "GAFCSiyavongStonewall",
+        "$spokeOpenly",
+        "$siyavongStonewall = true 0"
+      ],
+      "GAFCSiyavongStonewallOption2": [
+        "GAFCSiyavongStonewall",
+        "",
+        "$siyavongStonewall = true 0"
+      ],
+      "GAFCSiyavongStonewallOption3": [
+        "GAFCSiyavongStonewall",
+        "$global.gaFC_gotIsirahLeadFromSiyavong",
+        "$siyavongStonewall = true 0"
+      ],
+      "GAFCSiyavongStonewallOption4": [
+        "GAFCSiyavongStonewall",
+        "",
+        "$siyavongStonewall = true 0"
+      ],
+      "GAFCSiyavongStonewallOption5": [
+        "GAFCSiyavongStonewall",
+        "$player.isLeagueMember",
+        "$siyavongStonewall = true 0"
+      ],
+      "GAFCSiyavongStonewallOption6": [
+        "GAFCSiyavongStonewall",
+        "",
+        ""
+      ],
+      "ttDevGiveDwellerLootOpt": [
+        "TTDEVTestMenuOptions",
+        "!$player.encounteredDweller",
+        ""
+      ],
+      "ttDevGiveDwellerLootSel": [
+        "DialogOptionSelected",
+        "$option == ttDev_giveDwellerStuff",
+        "AddRemoveAnyItem SPECIAL shrouded_substrate 10\nAddRemoveAnyItem SPECIAL shrouded_thunderhead 1\nAddRemoveAnyItem SPECIAL shrouded_lens 1\nAddRemoveAnyItem SPECIAL shrouded_mantle 1\n$player.encounteredWeird = true\n$player.encounteredDweller = true\nFireAll TTDEVTestMenuOptions"
+      ],
+      "ttDevGiveThreatLootOpt": [
+        "TTDEVTestMenuOptions",
+        "!$player.encounteredThreat",
+        ""
+      ],
+      "ttDevGiveThreatLootSel": [
+        "DialogOptionSelected",
+        "$option == ttDev_giveThreatStuff",
+        "AddRemoveAnyItem SPECIAL threat_processing_unit 1\nAddRemoveAnyItem SPECIAL fragment_fabricator 1\n$player.encounteredWeird = true\n$player.encounteredThreat = true\nFireAll TTDEVTestMenuOptions"
+      ],
+      "ttDevMakeArroyoContactOption": [
+        "TTDEVTestMenuOptions",
+        "",
+        ""
+      ],
+      "ttDevMakeArroyoContactOption2": [
+        "DialogOptionSelected",
+        "$option == ttDev_makeRayanContactOption",
+        "$global.metArroyo = true\nSetPersonHidden arroyo false\nAddPotentialContact arroyo\nFireAll TTDEVTestMenuOptions"
+      ],
+      "ttDevMakeZGRvisible": [
+        "TTDEVTestMenuOptions",
+        "!$player.receivedGlamorRotanevInvite",
+        ""
+      ],
+      "ttDevMakeZGRvisible2": [
+        "DialogOptionSelected",
+        "$option == ttDev_makeZGRvisible",
+        "$player.receivedGlamorRotanevInvite = true\nSetPersonHidden glamor_rotanev false\nFireAll TTDEVTestMenuOptions"
+      ],
+      "ttDevMenuOption": [
+        "PopulateOptions",
+        "$global.isDevMode\n$faction.id == tritachyon\n$menuState == main\n$hasMarket",
+        "SetOptionColor ttDev_optionsMenu gray"
+      ],
+      "ttDevMenuOptionClose": [
+        "TTDEVTestMenuOptions",
+        "",
+        ""
+      ],
+      "ttDevMenuOptionClose2": [
+        "DialogOptionSelected",
+        "$option == ttDev_optionsMenuClose",
+        "FireAll PopulateOptions"
+      ],
+      "ttDevMenuOptionOpen": [
+        "DialogOptionSelected",
+        "$option == ttDev_optionsMenu",
+        "FireAll TTDEVTestMenuOptions"
+      ]
+    }
+  },
+  "rc9": {
+    "routes": {
+      "routes": {
+        "gaFC_siyavongStonewallScylla": [
+          "GAFCSiyavongStoneWallScylla"
+        ],
+        "ttDev_optionsMenu": [],
+        "ttDev_optionsMenuClose": [],
+        "DEV_ttOptions": [
+          "DEVttOptionsOpen"
+        ],
+        "defaultBack": [
+          "defaultBack"
+        ]
+      },
+      "prefix_routes": {
+        "gaFC_siyavongStonewallScylla": [
+          "GAFCSiyavongStoneWallScylla"
+        ],
+        "ttDev_optionsMenu": [],
+        "ttDev_optionsMenuClose": [],
+        "DEV_ttOptions": [
+          "DEVttOptionsOpen"
+        ],
+        "defaultBack": [
+          "defaultBack"
+        ]
+      },
+      "publishers": {
+        "gaFC_siyavongStonewallScylla": [
+          "gaFCsiyavongStonewallOpt"
+        ],
+        "ttDev_optionsMenu": [],
+        "ttDev_optionsMenuClose": [],
+        "DEV_ttOptions": [
+          "DEVttMenuOption"
+        ],
+        "defaultBack": [
+          "devChicoDevOptionSel",
+          "DEVkantasDenOptsBack",
+          "DEVYaribayBackOpt",
+          "DEVkazeronOptsBack",
+          "DevKazeronOptsHubB-A",
+          "devVolturnOptBack",
+          "LeavePLcheckSDSEb2yes",
+          "LeavePLcheckSDSEb2no",
+          "DEVttOptionsBack",
+          "DEVplayerColonyMenuBack",
+          "DEVqarasOptSel"
+        ]
+      }
+    },
+    "buckets": {
+      "GAFCSiyavongStonewallGreetOptions": [],
+      "GAFCSiyavongStonewall": [
+        "GAFCSiyavongStonewallOption1",
+        "GAFCSiyavongStonewallOption2",
+        "GAFCSiyavongStonewallOption3",
+        "GAFCSiyavongStonewallOption4",
+        "GAFCSiyavongStonewallOption5",
+        "GAFCSiyavongStonewallOption6"
+      ],
+      "TTDEVTestMenuOptions": [],
+      "DEVttOptions": [
+        "DEVttOptionsArroyoContactTest",
+        "DEVttOptionsBack",
+        "DEVtibicenaResetLeo",
+        "DEVttMakeZGRvisible",
+        "DEVttMakeArroyoContactOption",
+        "DEVttMakeInesisContactOption",
+        "DEVttMakeInesisDecryptOpt",
+        "DEVttGiveDwellerLootOpt",
+        "DEVttGiveThreatLootOpt",
+        "DevSetInesisHelpHectorOpt"
+      ]
+    },
+    "script_refs": {
+      "gaFC_siyavongStonewallScylla": [],
+      "ttDev_optionsMenu": [],
+      "ttDev_optionsMenuClose": [],
+      "DEV_ttOptions": [
+        "DEVttMenuOption"
+      ],
+      "defaultBack": [],
+      "GAFCSiyavongStonewallGreetOptions": [],
+      "GAFCSiyavongStonewall": [
+        "GAFCSiyavongStoneWallScylla"
+      ],
+      "TTDEVTestMenuOptions": [
+        "DEVttMakeZGRvisible2"
+      ],
+      "DEVttOptions": [
+        "DEVttOptionsOpen"
+      ]
+    },
+    "fields": {
+      "DEVYaribayBackOpt": [
+        "DEVYaribayOptions",
+        "",
+        ""
+      ],
+      "DEVkantasDenOptsBack": [
+        "DEVkantasDenOpts",
+        "",
+        ""
+      ],
+      "DEVkazeronOptsBack": [
+        "DevKazeronOptsHub",
+        "",
+        ""
+      ],
+      "DEVplayerColonyMenuBack": [
+        "DEVplayerColonyOptions",
+        "",
+        ""
+      ],
+      "DEVqarasOptSel": [
+        "DialogOptionSelected",
+        "$option == dev_qarasOptions",
+        ""
+      ],
+      "DEVtibicenaResetLeo": [
+        "DEVttOptions",
+        "\n$market.id == tibicena",
+        ""
+      ],
+      "DEVttGiveDwellerLootOpt": [
+        "DEVttOptions",
+        "!$player.encounteredDweller",
+        ""
+      ],
+      "DEVttGiveThreatLootOpt": [
+        "DEVttOptions",
+        "!$player.encounteredThreat",
+        ""
+      ],
+      "DEVttMakeArroyoContactOption": [
+        "DEVttOptions",
+        "",
+        ""
+      ],
+      "DEVttMakeInesisContactOption": [
+        "DEVttOptions",
+        "",
+        ""
+      ],
+      "DEVttMakeInesisDecryptOpt": [
+        "DEVttOptions",
+        "",
+        ""
+      ],
+      "DEVttMakeZGRvisible": [
+        "DEVttOptions",
+        "!$player.receivedGlamorRotanevInvite",
+        ""
+      ],
+      "DEVttMakeZGRvisible2": [
+        "DialogOptionSelected",
+        "$option == DEV_ttMakeZGRvisible",
+        "$player.receivedGlamorRotanevInvite = true\nSetPersonHidden glamor_rotanev false\nFireAll TTDEVTestMenuOptions"
+      ],
+      "DEVttMenuOption": [
+        "PopulateOptions",
+        "$global.isDevMode\n$faction.id == tritachyon\n$menuState == main\n$hasMarket",
+        "SetOptionColor DEV_ttOptions gray"
+      ],
+      "DEVttOptionsArroyoContactTest": [
+        "DEVttOptions",
+        "PersonCMD isContact arroyo",
+        ""
+      ],
+      "DEVttOptionsBack": [
+        "DEVttOptions",
+        "",
+        ""
+      ],
+      "DEVttOptionsOpen": [
+        "DialogOptionSelected",
+        "$option == DEV_ttOptions",
+        "FireAll DEVttOptions"
+      ],
+      "DevKazeronOptsHubB-A": [
+        "DevKazeronOptsHubB",
+        "",
+        ""
+      ],
+      "DevSetInesisHelpHectorOpt": [
+        "DEVttOptions",
+        "",
+        ""
+      ],
+      "GAFCSiyavongStoneWallScylla": [
+        "DialogOptionSelected",
+        "$option == gaFC_siyavongStonewallScylla",
+        "FireAll GAFCSiyavongStonewall"
+      ],
+      "GAFCSiyavongStonewallOption1": [
+        "GAFCSiyavongStonewall",
+        "$spokeOpenly",
+        "$siyavongStonewall = true 0"
+      ],
+      "GAFCSiyavongStonewallOption2": [
+        "GAFCSiyavongStonewall",
+        "",
+        "$siyavongStonewall = true 0"
+      ],
+      "GAFCSiyavongStonewallOption3": [
+        "GAFCSiyavongStonewall",
+        "$global.gaFC_gotIsirahLeadFromSiyavong",
+        "$siyavongStonewall = true 0"
+      ],
+      "GAFCSiyavongStonewallOption4": [
+        "GAFCSiyavongStonewall",
+        "",
+        "$siyavongStonewall = true 0"
+      ],
+      "GAFCSiyavongStonewallOption5": [
+        "GAFCSiyavongStonewall",
+        "$player.isLeagueMember",
+        "$siyavongStonewall = true 0"
+      ],
+      "GAFCSiyavongStonewallOption6": [
+        "GAFCSiyavongStonewall",
+        "",
+        ""
+      ],
+      "LeavePLcheckSDSEb2no": [
+        "DialogOptionSelected",
+        "$option == LeavePL_checkSDSEb2no",
+        "unset $global.sdse_talkToContact\n$global.sdse_waitForOpening = true\nCall $global.sdse_ref updateStage"
+      ],
+      "LeavePLcheckSDSEb2yes": [
+        "DialogOptionSelected",
+        "$option == LeavePL_checkSDSEb2yes",
+        ""
+      ],
+      "defaultBack": [
+        "DialogOptionSelected",
+        "$option == defaultBack",
+        "FireAll PopulateOptions"
+      ],
+      "devChicoDevOptionSel": [
+        "DialogOptionSelected",
+        "$option == dev_chicoDevOptionSel",
+        ""
+      ],
+      "devVolturnOptBack": [
+        "devVolturnOpts",
+        "",
+        ""
+      ],
+      "gaFCsiyavongGreeting": [
+        "PickGreeting",
+        "$id == siyavong score:1000\nCall $global.gaFC_ref updateData\n$gaFC_stage == INVESTIGATE_FIKENHILD\n#$global.gaFC_inProgress",
+        "BeginConversation siyavong\nShowPersonVisual\nFireBest SetPLtitle\n$metBefore = $player.metSiyavong 0\n$player.metSiyavong = true\nFireAll PopulateOptions\n#FireAll GAFCSiyavongStonewallGreetOptions"
+      ],
+      "gaFCsiyavongStonewallOpt": [
+        "PopulateOptions",
+        "$id == siyavong\n$global.gaFC_inProgress",
+        ""
+      ]
+    }
+  }
+}

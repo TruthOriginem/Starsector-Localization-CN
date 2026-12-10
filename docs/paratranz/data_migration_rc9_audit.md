@@ -9,13 +9,14 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,759 | 5,195 条旧选项、3,378 条正文、186 条脚本的显示参数；实际写入 5,196 个选项字段 |
+| 已隔离试写规则译文 | 8,762 | 5,198 条旧选项、3,378 条正文、186 条脚本的显示参数；实际写入 5,199 个选项字段 |
 | 规则同源候选待核对 | 3,546 | 高亮、递归派发、反射和复杂分支继续单审 |
-| 规则原文变化或旧锚点未命中 | 449 | 单独判断用途、改词与 ID 变化 |
+| 规则原文变化或旧锚点未命中 | 439 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,847 条旧译已试写，5 条已核销，3,995 条待核对** |
+| 规则已核销，不重复写入 | 7 | 6 个旧 DevBar 字段不再加载；1 个佣兵离开选项已由通用同译文覆盖 |
+| **合计** | **17,847** | **13,850 条旧译已试写，12 条已核销，3,985 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,848 个写入回执对应 13,847 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,955、同源但需核对动作或标记 591、改词 335、缺旧锚 114。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,851 个写入回执对应 13,850 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,955、同源但需核对动作或标记 591、改词 335、缺旧锚 104。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -497,6 +498,24 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_populate_rc9 --baseline $FiveHubsOut --stock "$Core/data/campaign/rules.csv" --output $PopulateOptionsOut
+```
+
+### 失锚选项与 DevBar 核销
+
+| RC8 旧锚 | RC9 处置 | 证据 |
+| --- | --- | --- |
+| `GAFCSiyavongStonewallGreetOption1$options` | 写入 `gaFCsiyavongStonewallOpt$options` | 发布者移到 `PopulateOptions`；保留新版人物与任务门槛、动作 `gaFC_siyavongStonewallScylla` 和同一接收者 |
+| `ttDevMenuOption$options` | 写入 `DEVttMenuOption$options` | 保留新版测试菜单动作、置灰脚本、资格和优先级 200 |
+| `ttDevMenuOptionClose$options` | 写入 `DEVttOptionsBack$options` | 只写 TT 返回标签，保留共享 `defaultBack`、其他发布者及返回通用菜单的脚本 |
+| `DevBarOOCtest`、`DevBarHREtest`、`DevBarLREtest`、`DevBarSetMetEveryone`、`DevBarReturn` 的选项及 `DevBarSetMetEveryone2$text` | `not_loaded` | RC8 这些行仍加载；RC9 原版和试写层均未加载旧链，活跃规则和补扫的 19 个 Jar、127 个文本资源均未找到旧路由标识。正常酒吧事件不在核销范围内 |
+| `ome_wontHireMerc$options` | `covered_alias`，沿用 `ome_wontHire$options` 的写入回执 | 原选项 ID `ome_convEnd`、优先级 2、ESC 和译文「结束谈话」相同；原版谓词对佣兵和非佣兵只按可聘状态决定 |
+
+[回放脚本](../../para_tranz/temporary_scripts/rule_options_relocated_rc9.py)只写 3 个 `options` 字段，反向恢复后整表字节一致，其他 673 个文件不变；重复回放零写入。两版原版加载器检查了 DevBar 加载状态、3 个选项的标签、ID、优先级和实际接收规则；RC9 另对佣兵身份与可聘状态作四组谓词对照。未执行派发后脚本或启动游戏。
+
+```powershell
+$Stock = "$Core/data/campaign/rules.csv"
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_relocated_rc9 --baseline $CheckedLayer --stock $Stock --rc8 original/data/campaign/rules.csv --donor localization/data/campaign/rules.csv --output $NewLayer
+.\para_tranz\temporary_scripts\rule_options_relocated_rc9_native.ps1 -Rc8Core 'game data' -Rc9Core $Core -Layer $NewLayer
 ```
 
 ### 继续、离开与剧情回答的显示选项

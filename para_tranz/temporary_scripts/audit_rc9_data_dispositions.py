@@ -29,6 +29,16 @@ from para_tranz.temporary_scripts.rule_options_first_batch import read_rules_fil
 from para_tranz.temporary_scripts.rule_options_pitch_gargoyle import (
     MOVED as PITCH_MOVED,
 )
+from para_tranz.temporary_scripts.rule_options_relocated_rc9 import (
+    ALIAS_CURRENT,
+    ALIAS_OLD,
+)
+from para_tranz.temporary_scripts.rule_options_relocated_rc9 import (
+    MOVED as RELOCATED_OPTIONS,
+)
+from para_tranz.temporary_scripts.rule_options_relocated_rc9 import (
+    NOT_LOADED as UNLOADED_RULES,
+)
 
 Key = tuple[str, str, str]  # loader, relative path, key
 RULE_FIELDS = frozenset({'options', 'script', 'text'})
@@ -48,6 +58,10 @@ RELOCATED = {
     **{
         rule_key(old, 'options'): tuple(rule_key(new, 'options') for new in targets)
         for old, targets in PITCH_MOVED.items()
+    },
+    **{
+        rule_key(old, 'options'): (rule_key(new, 'options'),)
+        for old, new in RELOCATED_OPTIONS.items()
     },
 }
 
@@ -82,6 +96,11 @@ def known_closures() -> dict[Key, Closure]:
         closures[key(n)] = Closure(
             'covered_alias', 'missing_file', ('json', path, f'{path}$.displayName')
         )
+    for rid, field in UNLOADED_RULES.items():
+        closures[rule_key(rid, field)] = Closure('not_loaded', 'missing_key')
+    closures[rule_key(ALIAS_OLD, 'options')] = Closure(
+        'covered_alias', 'missing_key', rule_key(ALIAS_CURRENT, 'options')
+    )
     return closures
 
 
@@ -150,7 +169,7 @@ def reconcile(
                 alias_write == Resolution('verified_write', closure.alias)
                 and inventory[closure.alias].translation
                 == inventory[source].translation,
-                f'非规则别名缺少同译文回执：{source} -> {closure.alias}',
+                f'合流别名缺少同译文回执：{source} -> {closure.alias}',
             )
         resolved[source] = Resolution(closure.status, closure.alias)
     return {key: resolved.get(key, Resolution('pending')) for key in inventory}
