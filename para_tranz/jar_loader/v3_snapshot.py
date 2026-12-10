@@ -9,6 +9,8 @@ import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
+from .v3_catalog import _BINDINGS_HEADER, _location, _parse_text, _rows
+
 _KEY = re.compile(r'([^/\\:#\s*?"<>|]+\.jar)#[0-9]{6}')
 _OWNER = r'[\w$]+(?:/[\w$]+)*'
 _METHOD = re.compile(r'[\w$]+|<init>|<clinit>')
@@ -16,8 +18,12 @@ _FIELD_TYPE = rf'\[*(?:[BCDFIJSZ]|L{_OWNER};)'
 _DESCRIPTOR = re.compile(rf'\((?:{_FIELD_TYPE})*\)(?:{_FIELD_TYPE}|V)')
 _GAME_VERSION = re.compile(r'[0-9]+(?:\.[0-9]+)+[a-z]?(?:-RC[0-9]+)?')
 _STAGES = {-1, 0, 1, 2, 3, 5, 9}
-# Only the pilot's simple tokens; ambiguous literal percents need review.
+# Default guard supports simple placeholders only.
 _PERCENT = re.compile(r'%[sdf%](?![a-zA-Z0-9_])')
+# Reviewed display sites: a signed number or a suffix of a runtime number.
+_DISPLAY_PERCENT = re.compile(
+    r'(?:(?<![A-Za-z0-9_.+-])([+-]?[0-9]+(?:\.[0-9]+)?)|^)%(?![A-Za-z0-9_%+#-]|\.[0-9])'
+)
 _MARKUP = re.compile(r'[{}\\^]|\$[\w$]|<[!?/a-zA-Z]|\[[/a-zA-Z][^\]\r\n]*\]')
 
 
@@ -101,7 +107,30 @@ def _unique_members(pairs: list[tuple[str, object]]) -> dict[str, object]:
     return result
 
 
-def _read_snapshot(path: Path, sites: dict[str, _Site]) -> dict[str, str]:
+def _read_display_percent_sites(path: Path, sites: dict[str, _Site]) -> set[str]:
+    approved: set[str] = set()
+    used: set[tuple[tuple[str, str, str], int]] = set()
+    for label, key, method, data in _rows(path, _BINDINGS_HEADER):
+        if (site := sites.get(key)) is None:
+            raise ValueError(f'{label}: unknown literal percent site {key}')
+        raw_ordinal, expected = data
+        ordinal = _location(label, key, method, raw_ordinal, used)
+        original = _parse_text(label, 'expected_original_json', expected)
+        if (method, ordinal, original) != (
+            (site.owner, site.method, site.descriptor),
+            site.ordinal,
+            site.original,
+        ):
+            raise ValueError(f'{label}: literal percent binding mismatch for {key}')
+        if not _display_percents(key, original, 'original'):
+            raise ValueError(f'{label}: expected a literal percent in {key}')
+        approved.add(key)
+    return approved
+
+
+def _read_snapshot(
+    path: Path, sites: dict[str, _Site], display_percent_sites: set[str]
+) -> dict[str, str]:
     rows = json.loads(
         path.read_text(encoding='utf-8'), object_pairs_hook=_unique_members
     )
@@ -129,7 +158,15 @@ def _read_snapshot(path: Path, sites: dict[str, _Site]) -> dict[str, str]:
         if 'context' in row and not isinstance(row['context'], str):
             raise ValueError(f'{path}: context must be a string for {key}')
         if stage > 0 and translation != original:
-            _validate_write(key, original, translation)
+            if key in display_percent_sites:
+                if _display_percents(key, original, 'original') != _display_percents(
+                    key, translation, 'translation'
+                ):
+                    raise ValueError(f'{key}: ordered literal percentages differ')
+                if original.count('*') != translation.count('*'):
+                    raise ValueError(f'{key}: display footnote markers differ')
+            else:
+                _validate_write(key, original, translation)
             translations[key] = translation
     missing = sites.keys() - seen
     if missing:
@@ -147,11 +184,23 @@ def _placeholders(key: str, text: str, field: str) -> list[str]:
             raise ValueError(f'{key}: unsupported percent sequence in {field}')
         tokens.append(match[0])
         next_percent = text.find('%', match.end())
+    _validate_controls(key, text, field)
+    return tokens
+
+
+def _validate_controls(key: str, text: str, field: str) -> None:
     if _MARKUP.search(text) or any(
         unicodedata.category(char) in {'Cc', 'Cf', 'Cs'} and char not in '\n\t'
         for char in text
     ):
         raise ValueError(f'{key}: unsupported control marker in {field}')
+
+
+def _display_percents(key: str, text: str, field: str) -> list[str | None]:
+    _validate_controls(key, text, field)
+    tokens = [match[1] for match in _DISPLAY_PERCENT.finditer(text)]
+    if len(tokens) != text.count('%') or '％' in text:
+        raise ValueError(f'{key}: unsupported literal percent in {field}')
     return tokens
 
 
@@ -208,22 +257,37 @@ def export_snapshot(
     return len(rows)
 
 
-def import_snapshot(manifest: Path, snapshot: Path, output: Path) -> int:
+def import_snapshot(
+    manifest: Path,
+    snapshot: Path,
+    output: Path,
+    *,
+    literal_percent_sites: Path | None = None,
+) -> int:
     """Emit BuildShadow TSV for active changes; check the whole snapshot first.
 
     Stage 0 and hidden entries keep the original, even if they have draft text.
     A positive stage uses its explicit text (which can be empty, as in Jar v2).
-    This pilot does not infer review status or support markup / advanced formatting.
+    An optional reviewed binding subset permits literal percentages at those sites.
+    The pilot does not infer review status or support markup / advanced formatting.
     The snapshot must cover exactly the keys of the single-Jar manifest.
     """
     sites = _read_manifest(manifest)
-    translations = _read_snapshot(snapshot, sites)
+    approved = (
+        _read_display_percent_sites(literal_percent_sites, sites)
+        if literal_percent_sites is not None
+        else set()
+    )
+    translations = _read_snapshot(snapshot, sites, approved)
     writes = ''.join(
         site.render_write(translations[key])
         for key, site in sites.items()
         if key in translations
     )
-    _write_output(output, writes, manifest, snapshot)
+    inputs = (manifest, snapshot)
+    if literal_percent_sites is not None:
+        inputs += (literal_percent_sites,)
+    _write_output(output, writes, *inputs)
     return len(translations)
 
 
@@ -239,6 +303,7 @@ def main(argv: list[str] | None = None) -> int:
     load.add_argument('manifest', type=Path)
     load.add_argument('snapshot', type=Path)
     load.add_argument('output', type=Path)
+    load.add_argument('--literal-percent-sites', type=Path)
     args = parser.parse_args(argv)
     try:
         if args.command == 'export':
@@ -249,7 +314,12 @@ def main(argv: list[str] | None = None) -> int:
                 include_drafts=args.include_drafts,
             )
         else:
-            count = import_snapshot(args.manifest, args.snapshot, args.output)
+            count = import_snapshot(
+                args.manifest,
+                args.snapshot,
+                args.output,
+                literal_percent_sites=args.literal_percent_sites,
+            )
     except (OSError, ValueError) as exc:
         parser.exit(1, f'{parser.prog}: {exc}\n')
     print(f'{args.command}: {count} entries')

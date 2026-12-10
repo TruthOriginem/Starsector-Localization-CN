@@ -40,6 +40,15 @@ def _tsv(
     )
 
 
+def _binding(original: str, *, key: str = _KEY, ordinal: int = 122) -> str:
+    return (
+        'key\towner\tmethod\tdescriptor\tordinal\texpected_original_json\n'
+        f'{key}\t{_OWNER}\tmethod_000914\t{_DESCRIPTOR}\t{ordinal}\t'
+        + json.dumps(original, ensure_ascii=False)
+        + '\n'
+    )
+
+
 def _row(
     original: str, translation: str, stage: int = 1, *, key: str = _KEY
 ) -> dict[str, object]:
@@ -203,6 +212,122 @@ class SnapshotTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, error):
                     import_snapshot(self.manifest, self.snapshot, self.writes)
                 self.assertFalse(self.writes.exists())
+
+    def test_literal_percent_policy_only_applies_to_exact_approved_sites(self) -> None:
+        original = 'Damage +20% and -5.5%'
+        percent = self.root / 'literal-percent.tsv'
+        percent.write_text(_binding(original), encoding='utf-8')
+        self.put_manifest(_tsv(original) + _tsv(original, key=_OTHER, ordinal=123))
+        self.put_snapshot(
+            [
+                _row(original, '伤害 +20% 和 -5.5%'),
+                _row(original, '另一词条 +20% 和 -5.5%', 0, key=_OTHER),
+            ]
+        )
+        with self.assertRaisesRegex(ValueError, 'unsupported percent sequence'):
+            import_snapshot(self.manifest, self.snapshot, self.writes)
+        self.assertEqual(
+            import_snapshot(
+                self.manifest, self.snapshot, self.writes, literal_percent_sites=percent
+            ),
+            1,
+        )
+        self.assertEqual(
+            self.writes.read_bytes(), _tsv(original, '伤害 +20% 和 -5.5%').encode()
+        )
+        self.put_snapshot(
+            [
+                _row(original, '伤害 +20% 和 -5.5%'),
+                _row(original, '另一词条 +20% 和 -5.5%', key=_OTHER),
+            ]
+        )
+        with self.assertRaisesRegex(ValueError, f'{_OTHER}: unsupported percent'):
+            import_snapshot(
+                self.manifest, self.snapshot, self.writes, literal_percent_sites=percent
+            )
+        self.assertEqual(
+            self.writes.read_bytes(), _tsv(original, '伤害 +20% 和 -5.5%').encode()
+        )
+
+    def test_literal_percent_preserves_values_order_and_a_leading_suffix(self) -> None:
+        percent = self.root / 'literal-percent.tsv'
+        for original, translation, error in (
+            ('% bonus', '% 增益', None),
+            ('% bonus', '增益 %', 'unsupported literal percent'),
+            ('% bonus', '25% 增益', 'ordered literal percentages differ'),
+            ('25% bonus', '% 增益', 'ordered literal percentages differ'),
+            (
+                '+25% bonus then -10%',
+                '-10% 后 +25% 增益',
+                'ordered literal percentages differ',
+            ),
+            ('+25% bonus', '-25% 增益', 'ordered literal percentages differ'),
+            ('+25% bonus', '+25％ 增益', 'unsupported literal percent'),
+            ('25% bonus', '25%% 增益', 'unsupported literal percent'),
+            ('25% bonus', '25%s 增益', 'unsupported literal percent'),
+            ('25% bonus', '{25%} 增益', 'unsupported control marker'),
+            ('25% bonus', '25% $bonus', 'unsupported control marker'),
+            ('25% bonus*', '25% 增益', 'display footnote markers differ'),
+            ('% bonus', '%+4d 增益', 'unsupported literal percent'),
+        ):
+            with self.subTest(original=original, translation=translation):
+                self.put_manifest(_tsv(original))
+                self.put_snapshot([_row(original, translation)])
+                percent.write_text(_binding(original), encoding='utf-8')
+                self.writes.write_bytes(b'previous success')
+                if error is None:
+                    self.assertEqual(
+                        import_snapshot(
+                            self.manifest,
+                            self.snapshot,
+                            self.writes,
+                            literal_percent_sites=percent,
+                        ),
+                        1,
+                    )
+                else:
+                    with self.assertRaisesRegex(ValueError, error):
+                        import_snapshot(
+                            self.manifest,
+                            self.snapshot,
+                            self.writes,
+                            literal_percent_sites=percent,
+                        )
+                    self.assertEqual(self.writes.read_bytes(), b'previous success')
+
+    def test_invalid_literal_percent_policy_fails_even_for_drafts(self) -> None:
+        original = '25% bonus'
+        percent = self.root / 'literal-percent.tsv'
+        self.put_manifest(_tsv(original))
+        self.put_snapshot([_row(original, '25% 增益', 0)])
+        binding = _binding(original)
+        for text, error in (
+            (_binding(original, key=_OTHER), 'unknown literal percent site'),
+            (_binding(original, ordinal=123), 'literal percent binding mismatch'),
+            (_binding('26% bonus'), 'literal percent binding mismatch'),
+            (
+                binding.replace('method_000914', 'method_000915'),
+                'literal percent binding mismatch',
+            ),
+            (binding + binding.splitlines()[1] + '\n', 'duplicate key'),
+            ('key\tordinal\n', 'expected TSV header'),
+        ):
+            with self.subTest(text=text):
+                percent.write_text(text, encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, error):
+                    import_snapshot(
+                        self.manifest,
+                        self.snapshot,
+                        self.writes,
+                        literal_percent_sites=percent,
+                    )
+                self.assertFalse(self.writes.exists())
+        percent.write_text(binding, encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'output must be distinct'):
+            import_snapshot(
+                self.manifest, self.snapshot, percent, literal_percent_sites=percent
+            )
+        self.assertEqual(percent.read_text(encoding='utf-8'), binding)
 
     def test_invalid_manifest_is_rejected_on_export(self) -> None:
         row = _tsv('Name')
