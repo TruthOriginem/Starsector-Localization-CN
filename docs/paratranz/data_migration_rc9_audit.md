@@ -8,12 +8,12 @@
 
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
-| 已隔离试写非规则译文 | 4,997 | CSV 3,245、JSON 1,467、Java 266、TXT 19，共 665 个文件 |
+| 已隔离试写非规则译文 | 5,029 | CSV 3,262、JSON 1,467、Java 281、TXT 19，共 671 个文件 |
 | 已隔离试写规则译文 | 7,988 | 5,000 条选项、2,861 条正文、127 条脚本的显示参数 |
 | 规则同源候选待核对 | 4,265 | 其中 3,048 条正文关联待核实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 501 | 单独判断用途、改词与 ID 变化 |
-| 非规则待核对 | 96 | 原文变化 76、缺文件 2、缺 key 2、位置锚点待确认 16 |
-| **合计** | **17,847** | **12,985 处已试写，4,862 处待核对** |
+| 非规则待核对 | 64 | 原文变化 59、缺文件 2、缺 key 2、位置锚点待确认 1 |
+| **合计** | **17,847** | **13,017 处已试写，4,830 处待核对** |
 
 ## 非规则文件隔离重建
 
@@ -42,6 +42,8 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 `settings.json` 的 `designTypeColors` 由 RC9 游戏按显示用的设计类型名称查色。根据旧原文、保持中英文双键的旧译和 RC9 原版，同步迁移 24 个中文色键；中文与英文共用 RC9 色值，原版英文键、外部 Mod 查色及其他设置均保留。旧原文的重复键只在所有副本的色值相同才接受；新版存在重复、条目增减或译名冲突时整组暂缓。中文别名排在英文之前，保留现有 ParaTranz `#key` 回读的对应关系。
 
 已用旧 JSON loader 回读 24 个中文键，并验证已试写的 239 个 `tech/manufacturer` 单元格（舰船 178、武器 38、特殊物品 23）都能命中相应别名。RC9 原版运行时查色方法在隔离 JRE 测试中返回预期的 48 个中英文 RGBA 值。`cjkMode` 与制作组署名另属[手动设置项](../settings_json_manual_processing.md)，不计入本表。
+
+**v6 的补充叠加层。** 新增 12 个 `descriptions.csv` 正文、5 个 `skill_data.csv` 描述、6 份 Java 的 15 个玩家显示字面量。CSV 以稳定 ID 锁定显示字段，核对 RC8 与 RC9 仅排版变化，保留 v6 已写字段和非目标字节。Java 以语法树核对状态、拒绝原因和任务简报的实际显示实参，保留 RC9 条件、舰队归属和败北条件。仅输出 8 个文件，其他继续使用 v6。全量回读通过，6 个 RC9 原版和 6 个试写 Java 均可编译；未逐项游玩。
 
 ## 规则数据隔离重建与实机抽查
 
@@ -122,14 +124,15 @@ RC9 随附 JRE 使用完整 6,546 条原版规则桶，分别在原版、v13、v
 
 ## 复现
 
-从仓库根目录运行，`<RC9原版目录>` 指向 Windows 版 `starsector-core`，三个输出目录必须尚不存在，且位于输入树之外：
+从仓库根目录运行，`<RC9原版目录>` 指向 Windows 版 `starsector-core`，输出目录必须尚不存在，且位于输入树之外（提示批次放在系统临时目录）：
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.inventory_data_migration original localization <RC9原版目录> <台账目录>
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.migrate_data_batch original localization <RC9原版目录> <台账目录>/data-audit.json <非规则输出目录>
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.migrate_nonrule_display original localization <RC9原版目录> <非规则 v6 批次目录> <非规则补充输出目录> --compile
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.migrate_data_batch --rules original localization <RC9原版目录> <台账目录>/data-audit.json <规则输出目录>
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_tooltip_batch original localization <RC9原版目录> <7,923 条 v14 规则输出目录> <临时提示批次目录>
-uv run --project para_tranz --locked python -X utf8 -m unittest para_tranz.temporary_scripts.test_migrate_data_batch para_tranz.temporary_scripts.test_rule_tooltip_batch
+uv run --project para_tranz --locked python -X utf8 -m unittest para_tranz.temporary_scripts.test_migrate_data_batch para_tranz.temporary_scripts.test_migrate_nonrule_display para_tranz.temporary_scripts.test_rule_tooltip_batch
 ```
 
 规则批次另输出 `add-text-small.tsv`、`text-alternatives.tsv`、`begin-conversation.txt` 和 `person-token-case.tsv`。在合格的 RC9 原版上还输出 `fire-all-routes.json`。若保留上批 7,873 条规则的输出目录，在 `--rules` 后加 `--fire-all-baseline <上批规则输出目录>`；写出前要求台账及规则 CSV 仅变化上述 18 条正文。交易批次改用 `--rules --cargo-baseline <7,891 条 v12 规则输出目录>`，另输出 `cargo-bodies.tsv` 供交易回归。逮捕对话批次用 `--rules --bornanew-baseline <7,909 条 v13 规则输出目录>`，另输出 `bornanew-bodies.json`。将下列 `$Core`、`$RulesOut` 设为 RC9 原版 `starsector-core` 与规则批次输出的绝对路径，用该版随附 JRE 运行命令级回归：
@@ -151,4 +154,4 @@ javac '-J-Dfile.encoding=UTF-8' -encoding UTF-8 --release 17 -cp $ClassPath -d $
 & (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' "-Djava.library.path=$Core/native/windows" --enable-preview -noverify -cp $ClassPath VerifyRulePersonTokenCase "$Core/data/campaign/rules.csv" "$RulesV10Out/overlay/data/campaign/rules.csv" "$RulesOut/overlay/data/campaign/rules.csv" "$RulesOut/person-token-case.tsv"
 ```
 
-`$PreviousRulesOverlay` 指向 7,738 条规则的 overlay。`$RulesV10Out` 指向 7,840 条规则的批次目录（含 `overlay/` 和见证 TSV），用于分别验证 102 条命令批次和 33 条称谓批次。`$CargoRulesOut` 指向启用 `--cargo-baseline` 后生成的批次目录。`$BornanewOut` 指向启用 `--bornanew-baseline` 后生成的批次目录。 `$TooltipOut` 指向 `rule_tooltip_batch` 生成的批次目录。
+`$PreviousRulesOverlay` 指向 7,738 条规则的 overlay。`$RulesV10Out` 指向 7,840 条规则的批次目录（含 `overlay/` 和见证 TSV），用于分别验证 102 条命令批次和 33 条称谓批次。`$CargoRulesOut` 指向启用 `--cargo-baseline` 后生成的批次目录。`$BornanewOut` 指向启用 `--bornanew-baseline` 后生成的批次目录。`$TooltipOut` 指向 `rule_tooltip_batch` 生成的批次目录。
