@@ -26,6 +26,7 @@ import org.objectweb.asm.commons.SimpleRemapper;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
 import org.objectweb.asm.tree.LabelNode;
+import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.VarInsnNode;
 import org.objectweb.asm.tree.analysis.Analyzer;
@@ -39,7 +40,7 @@ class MonthlyReportRowDisplayPatchTest {
     private static final String STR = "Ljava/lang/String;";
     private static final String LABEL_DESC = "(" + STR + STR + ")L" + LABEL_SRC + ";";
     private static final String CTOR = "(" + NODE_DESC + "ZLcom/fs/starfarer/campaign/ui/Y;Lcom/fs/starfarer/campaign/Faction;)V";
-    private static final int HELPERS = 4;
+    private static final int HELPERS = 5;
     @TempDir Path temp;
 
     @Test
@@ -130,8 +131,32 @@ class MonthlyReportRowDisplayPatchTest {
         assertCaption(rowType, hazard, "危险津贴");
         assertCaption(rowType, market.add("other-id", "Hazard pay", ReportFixture.INCENTIVES), "Hazard pay");
         assertCaption(rowType, root.add("mod-fleet", "Fleet", ReportFixture.FLEET), "Fleet");
-        assertCaption(rowType, fleet.add("crew", "Active-duty crew payroll", "crew"), "Active-duty crew payroll");
-        assertCaption(rowType, fleet.add("historic-crew", "在役船员工资", "crew"), "在役船员工资");
+        var crew = fleet.add(ReportFixture.CREW, "Active-duty crew payroll", ReportFixture.CREW);
+        var reserve = fleet.add("node_id_reserve_crew", "Reserve crew payroll", "node_id_reserve_crew");
+        assertCaption(rowType, crew, "在役船员工资");
+        assertCaption(rowType, reserve, "Reserve crew payroll");
+        assertCaption(rowType, fleet.add("mod-crew", "Active-duty crew payroll", ReportFixture.CREW), "Active-duty crew payroll");
+        reserve.name = "Crew payroll";
+        reserve.custom = ReportFixture.CREW;
+        assertCaption(rowType, reserve, "Crew payroll");  // matching text and marker, wrong edge
+        assertCaption(rowType, colonies.add(ReportFixture.CREW, "Crew payroll", ReportFixture.CREW), "Crew payroll");
+        fleet.name = "舰队"; // old localizations may already have changed the parent caption
+        crew.name = "Crew payroll";
+        assertCaption(rowType, crew, "船员工资");
+        crew.name = "船员工资";
+        assertCaption(rowType, crew, "船员工资");
+        crew.name = "在役船员工资";
+        assertCaption(rowType, crew, "在役船员工资");
+        crew.name = "Crew payroll";
+        crew.custom2 = new Object();
+        assertCaption(rowType, crew, "Crew payroll");
+        crew.custom2 = null;
+        crew.tooltipCreator = new TooltipFixture() {};
+        assertCaption(rowType, crew, "Crew payroll");
+        crew.tooltipCreator = new StockTooltip();
+        fleet.children.remove(ReportFixture.CREW);
+        assertCaption(rowType, crew, "Crew payroll"); // stale parent does not establish identity
+        fleet.name = "Fleet";
         assertCaption(rowType, root.add("admin", "Alex (unassigned)", new Object()), "Alex (unassigned)");
         assertCaption(rowType, root.add("storage", "Market (ships & cargo)", new Object()), "Market (ships & cargo)");
         fleet.custom2 = new Object();
@@ -206,6 +231,7 @@ class MonthlyReportRowDisplayPatchTest {
     public static final class ReportFixture {
         public static final String OUTPOSTS = "node_id_outposts";
         public static final String FLEET = "node_id_fleet";
+        public static final String CREW = "node_id_crew";
         public static final String INCENTIVES = "node_id_incentives";
     }
 
@@ -224,6 +250,25 @@ class MonthlyReportRowDisplayPatchTest {
         }
     }
 
+    @Test
+    void rejectsOldOrdinaryKeyAndAliasToItsPhysicalSite() throws Exception {
+        var tiny = temp.resolve("crew-api.tiny");
+        Files.writeString(tiny, "tiny\t2\t0\tobf\tintermediary\nc\t" + CORE_SCRIPT + "\tfixture/Core\n"
+                + "\tm\t(I)V\treportEconomyTick\tfixtureTick\n", StandardCharsets.UTF_8);
+        var manifest = temp.resolve("crew.writes.tsv");
+        var original = "QWN0aXZlLWR1dHkgY3JldyBwYXlyb2xs";
+        var translated = "5Zyo5b256Ii55ZGY5bel6LWE";
+        for (var denied : List.of("000520\tfixture/Core\tfixtureTick\t(I)V\t181", "999999\tfixture/Core\tfixtureTick\t(I)V\t66")) {
+            Files.writeString(manifest, "starfarer.api.jar#" + denied + "\t" + original + "\t" + translated + "\n", StandardCharsets.UTF_8);
+            var error = assertThrows(IllegalArgumentException.class,
+                    () -> OrdinaryShadowMain.readManifest(tiny, manifest, "starfarer.api.jar"));
+            assertTrue(error.getMessage().contains("display-only crew payroll"));
+        }
+        Files.writeString(manifest, "starfarer.api.jar#999999\tfixture/Core\tfixtureTick\t(I)V\t181\t"
+                + "UmVzZXJ2ZSBjcmV3IHBheXJvbGw=\t" + translated + "\n", StandardCharsets.UTF_8);
+        assertDoesNotThrow(() -> OrdinaryShadowMain.readManifest(tiny, manifest, "starfarer.api.jar"));
+    }
+
     // Opt in with directories containing the unmodified and currently replayed RC9 jars.
     @Test
     void windowsRc9StockAndFormalReplay() throws Exception {
@@ -239,6 +284,14 @@ class MonthlyReportRowDisplayPatchTest {
             var report = parse(new ClassReader(read(api, REPORT)));
             var node = parse(new ClassReader(read(api, NODE)));
             preflight(map, panel, label, report, node);
+            var stockApi = Path.of(stockDir, "starfarer.api.jar");
+            var core = parse(new ClassReader(read(stockApi, CORE_SCRIPT)));
+            checkCrewProducer(core);
+            var tick = core.methods.stream().filter(m -> m.name.equals("reportEconomyTick") && m.desc.equals("(I)V"))
+                    .findFirst().orElseThrow();
+            ((LdcInsnNode) ops(tick).get(66)).cst = "moved or already modified";
+            assertTrue(assertThrows(IllegalArgumentException.class, () -> checkCrewProducer(core))
+                    .getMessage().contains("CREW production anchor"));
             var unmodified = parse(new ClassReader(read(Path.of(stockDir, "starfarer_obf.jar"), ROW)));
             var originalBytes = read(jar, ROW);
             var reader = new ClassReader(originalBytes);

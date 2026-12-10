@@ -15,6 +15,7 @@ import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
 import org.objectweb.asm.tree.InsnList;
 import org.objectweb.asm.tree.JumpInsnNode;
+import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.TypeInsnNode;
@@ -30,6 +31,12 @@ final class MonthlyReportRowDisplayPatch {
     static final String PANEL = "shadow/starfarer_obf/class_000045";
     static final String DESC = "(FF)V";
     static final String HELPER = "cn$monthlyReportRowLabel";
+    static final String CORE_SCRIPT = "com/fs/starfarer/api/impl/campaign/CoreScript";
+    private static final String ECONOMY_TICK = "reportEconomyTick";
+    private static final String TICK_DESC = "(I)V";
+    private static final int CREW_LDC = 66;
+    private static final String CREW_KEY = "starfarer.api.jar#000520";
+    private static final String ACTIVE_PAYROLL = "Active-duty crew payroll";
     static final String REPORT = "com/fs/starfarer/api/campaign/econ/MonthlyReport";
     static final String NODE = REPORT + "$FDNode";
     static final String NODE_DESC = "L" + NODE + ";";
@@ -45,6 +52,7 @@ final class MonthlyReportRowDisplayPatch {
     private static final String STOCK_NODE = "cn$monthlyReportStockNode";
     private static final String ROOT = "cn$monthlyReportRoot";
     private static final String HAZARD = "cn$monthlyReportHazard";
+    private static final String PAYROLL = "cn$monthlyReportCrewPayroll";
     static final String HELPER_DESC = "(" + STR + NODE_DESC + ")" + STR;
     private static final String NODE_KEY_TEST = "(" + NODE_DESC + STR + ")Z";
     private static final String NODE_TEST = "(" + NODE_DESC + ")Z";
@@ -52,7 +60,7 @@ final class MonthlyReportRowDisplayPatch {
     private static final int TEXT_LOAD = 43;
     private static final int FONT_LOAD = 44;
     private static final int LABEL_CALL = 45;
-    private static final List<String> HELPERS = List.of(HELPER, STOCK_NODE, ROOT, HAZARD);
+    private static final List<String> HELPERS = List.of(HELPER, STOCK_NODE, ROOT, HAZARD, PAYROLL);
 
     private MonthlyReportRowDisplayPatch() {}
 
@@ -93,7 +101,7 @@ final class MonthlyReportRowDisplayPatch {
                 && m.desc.equals(refs.createDesc()) && (m.access & (ACC_PUBLIC | ACC_STATIC)) == (ACC_PUBLIC | ACC_STATIC)).count() == 1,
                 "Label.create is not a public static method");
         check(REPORT.equals(report.name) && NODE.equals(node.name), "wrong MonthlyReport API dependencies");
-        for (var key : List.of("OUTPOSTS", "FLEET", "INCENTIVES")) requireField(report, key, STR, ACC_PUBLIC | ACC_STATIC, 0);
+        for (var key : List.of("OUTPOSTS", "FLEET", "INCENTIVES", "CREW")) requireField(report, key, STR, ACC_PUBLIC | ACC_STATIC, 0);
         requireField(node, "name", STR, ACC_PUBLIC, ACC_STATIC | ACC_TRANSIENT);
         requireField(node, "parent", NODE_DESC, ACC_PUBLIC, ACC_STATIC);
         requireField(node, "custom", OBJ, ACC_PUBLIC, ACC_STATIC);
@@ -116,6 +124,39 @@ final class MonthlyReportRowDisplayPatch {
                 && call(childOps.get(5), INVOKESPECIAL, MAP, "<init>", "()V") && childOps.get(6).getOpcode() == ARETURN
                 && variable(childOps.get(7), ALOAD, 0) && field(childOps.get(8), NODE, "children", childrenDesc)
                 && childOps.get(9).getOpcode() == ARETURN, "FDNode.getChildren no longer matches the read-only RC9 getter");
+    }
+
+    /** The active payroll producer stays stock. No translation may write its persisted name site. */
+    static void checkCrewProducer(ClassNode core) {
+        check(CORE_SCRIPT.equals(core.name), "wrong crew payroll producer class");
+        var methods = core.methods.stream().filter(m -> m.name.equals(ECONOMY_TICK) && m.desc.equals(TICK_DESC)).toList();
+        check(methods.size() == 1, "missing or ambiguous crew payroll producer");
+        var insns = ops(methods.get(0));
+        check(insns.size() > 74 && variable(insns.get(55), ALOAD, 6) && variable(insns.get(56), ALOAD, 7)
+                && crewMarker(insns.get(61)) && call(insns.get(63), INVOKEVIRTUAL, REPORT, "getNode",
+                    "(" + NODE_DESC + "[Ljava/lang/String;)" + NODE_DESC)
+                && variable(insns.get(64), ASTORE, 8) && variable(insns.get(65), ALOAD, 8)
+                && insns.get(CREW_LDC) instanceof LdcInsnNode literal && ACTIVE_PAYROLL.equals(literal.cst)
+                && apiNodeWrite(insns.get(67), "name", STR)
+                && variable(insns.get(68), ALOAD, 8) && crewMarker(insns.get(69)) && apiNodeWrite(insns.get(70), "custom", OBJ)
+                && variable(insns.get(71), ALOAD, 8) && variable(insns.get(72), ALOAD, 6)
+                && call(insns.get(73), INVOKEVIRTUAL, REPORT, "getMonthlyReportTooltip", "()L" + TOOLTIP + ";")
+                && apiNodeWrite(insns.get(74), "tooltipCreator", TOOLTIP_DESC), "stock CREW production anchor @55..74 drift");
+    }
+
+    static void checkOrdinaryBinding(String key, String sourceOwner, String sourceMethod, String sourceDesc, int ordinal) {
+        check(!CREW_KEY.equals(key) && !(CORE_SCRIPT.equals(sourceOwner) && ECONOMY_TICK.equals(sourceMethod)
+                && TICK_DESC.equals(sourceDesc) && ordinal == CREW_LDC), "display-only crew payroll: " + key);
+    }
+
+    private static boolean crewMarker(AbstractInsnNode insn) {
+        return insn instanceof FieldInsnNode f && f.getOpcode() == GETSTATIC && f.owner.equals(REPORT)
+                && f.name.equals("CREW") && f.desc.equals(STR);
+    }
+
+    private static boolean apiNodeWrite(AbstractInsnNode insn, String name, String desc) {
+        return insn instanceof FieldInsnNode f && f.getOpcode() == PUTFIELD && f.owner.equals(NODE)
+                && f.name.equals(name) && f.desc.equals(desc);
     }
 
     private static AbstractInsnNode nextInstruction(AbstractInsnNode node) {
@@ -209,6 +250,7 @@ final class MonthlyReportRowDisplayPatch {
         stockNode(writer);
         root(writer, owner);
         hazard(writer, owner);
+        payroll(writer, owner);
         writer.visitEnd();
         return DisplayShadowMain.parse(new ClassReader(writer.toByteArray())).methods;
     }
@@ -227,18 +269,23 @@ final class MonthlyReportRowDisplayPatch {
     private static void projection(ClassWriter writer, String owner) {
         var m = method(writer, HELPER, HELPER_DESC);
         for (var caption : List.of(new String[]{"Colonies", "OUTPOSTS", "殖民地"},
-                new String[]{"Fleet", "FLEET", "舰队"}, new String[]{"Hazard pay", "", "危险津贴"})) {
+                new String[]{"Fleet", "FLEET", "舰队"}, new String[]{"Hazard pay", "INCENTIVES", "危险津贴"},
+                new String[]{ACTIVE_PAYROLL, "CREW", "在役船员工资"},
+                // RC8's undivided payroll cannot be called active-duty in a historical report.
+                new String[]{"Crew payroll", "CREW", "船员工资"})) {
             var next = new Label();
             m.visitLdcInsn(caption[0]);
             m.visitVarInsn(ALOAD, 0);
             m.visitMethodInsn(INVOKEVIRTUAL, "java/lang/String", "equals", "(" + OBJ + ")Z", false);
             m.visitJumpInsn(IFEQ, next);
             m.visitVarInsn(ALOAD, 1);
-            if (caption[1].isEmpty()) {
-                m.visitMethodInsn(INVOKESTATIC, owner, HAZARD, NODE_TEST, false);
-            } else {
-                m.visitFieldInsn(GETSTATIC, REPORT, caption[1], STR);
-                m.visitMethodInsn(INVOKESTATIC, owner, ROOT, NODE_KEY_TEST, false);
+            switch (caption[1]) {
+                case "INCENTIVES" -> m.visitMethodInsn(INVOKESTATIC, owner, HAZARD, NODE_TEST, false);
+                case "CREW" -> m.visitMethodInsn(INVOKESTATIC, owner, PAYROLL, NODE_TEST, false);
+                default -> {
+                    m.visitFieldInsn(GETSTATIC, REPORT, caption[1], STR);
+                    m.visitMethodInsn(INVOKESTATIC, owner, ROOT, NODE_KEY_TEST, false);
+                }
             }
             m.visitJumpInsn(IFEQ, next);
             m.visitLdcInsn(caption[2]);
@@ -326,6 +373,26 @@ final class MonthlyReportRowDisplayPatch {
         m.visitMethodInsn(INVOKEINTERFACE, "java/util/Iterator", "next", "()" + OBJ, true);
         m.visitVarInsn(ALOAD, 1);
         m.visitJumpInsn(IF_ACMPNE, loop);
+        testReturn(m, no);
+    }
+
+    private static void payroll(ClassWriter writer, String owner) {
+        var m = method(writer, PAYROLL, NODE_TEST);
+        var no = new Label();
+        m.visitVarInsn(ALOAD, 0);
+        m.visitFieldInsn(GETSTATIC, REPORT, "CREW", STR);
+        m.visitMethodInsn(INVOKESTATIC, owner, STOCK_NODE, NODE_KEY_TEST, false);
+        m.visitJumpInsn(IFEQ, no);
+        nodeField(m, 0, "parent", NODE_DESC);
+        m.visitVarInsn(ASTORE, 1);
+        // The fleet caption may already be localized in an older save. Its identity is structural.
+        m.visitVarInsn(ALOAD, 1);
+        m.visitFieldInsn(GETSTATIC, REPORT, "FLEET", STR);
+        m.visitMethodInsn(INVOKESTATIC, owner, ROOT, NODE_KEY_TEST, false);
+        m.visitJumpInsn(IFEQ, no);
+        children(m, 1, no);
+        m.visitFieldInsn(GETSTATIC, REPORT, "CREW", STR);
+        matchChild(m, 0, 2, 3, 4, no);
         testReturn(m, no);
     }
 

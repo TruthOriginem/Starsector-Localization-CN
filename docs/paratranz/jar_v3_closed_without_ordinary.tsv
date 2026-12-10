@@ -14,6 +14,7 @@ starfarer.api.jar#000396	diagnostic_preserved	双版 report @7 → @38 report �
 starfarer.api.jar#000511	asm	月报 OUTPOSTS：保留定制生产初始化时写入的英文节点名；原生「殖民地」根行与 #000523 由同一个 Label 显示专补覆盖。
 starfarer.api.jar#000516	asm	月报 OUTPOSTS/市场 ID/incentives：保留历史节点及排序原值；仅在经父子身份核验的原生行显示「危险津贴」，不依赖现时市场。
 starfarer.api.jar#000519	asm	月报 FLEET：保留英文节点名；仅在经原生报表根节点身份核验的 Label 文本实参投影为「舰队」。
+starfarer.api.jar#000520	asm	月报 FLEET/CREW：原版 RC9 在役英文名称只在最终 Label 文本实参投影；RC8 精确 Crew payroll 按旧语义显示船员工资；历史中文及不明节点原样，存档与原生排序不回写。
 starfarer.api.jar#000523	asm	月报 OUTPOSTS：保留经济 tick 写入的英文节点名；原生「殖民地」根行与 #000511 由同一个 Label 显示专补覆盖。
 starfarer.api.jar#000780	overwritten_or_unused	两版 LDC 后只 ASTORE 8，后续没有读取 local 8；显示句的 jump-point 是 @140 整段内的另一个原文，不是此加载点。
 starfarer.api.jar#000781	overwritten_or_unused	两版 LDC 后只 ASTORE 8，无后续读取；开头 isWormhole 成立直接返回，且即便第二次为 true，此值也不会流向输出。

@@ -130,6 +130,8 @@ public final class DisplayShadowMain {
                     parse(new ClassReader(read(monthlyObf, monthlyLabel.entry()))),
                     parse(new ClassReader(read(monthlyApi, MonthlyReportRowDisplayPatch.REPORT + ".class"))),
                     parse(new ClassReader(read(monthlyApi, MonthlyReportRowDisplayPatch.NODE + ".class"))));
+            MonthlyReportRowDisplayPatch.checkCrewProducer(
+                    parse(new ClassReader(read(monthlyApi, MonthlyReportRowDisplayPatch.CORE_SCRIPT + ".class"))));
         }
         var apiEdits = Map.of(
                 api.entry(), bake(stock.resolve(API), input.resolve(API), api, sites,

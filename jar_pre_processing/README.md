@@ -181,7 +181,7 @@ $arguments = '"{0}" "{1}" "{2}" "{3}" "{4}"' -f $StockCore, $OrdinaryOverlay, $A
 普通输入须排除下列加载点：
 
 - `starfarer.api.jar#004976`：原版 `Target: ` 仍供情报名称和排序；仅在原版悬赏地图的标签使用中文。补丁在混淆 Jar 额外生成一个本次调用的内部载体类，原 Set 进入标记后原样取回。
-- `starfarer.api.jar#000511`、`#000516`、`#000519`、`#000523`：只在月报原生行 `Label.create` 投影「殖民地」「危险津贴」「舰队」。保留 `FDNode.name`、父子关系及排序；识别不了的节点原样显示。实物测试使用 `-DmonthlyRow.stock`（RC9 原版 core 目录）和 `-DmonthlyRow.formal`（接入此专补前的审阅层目录）。
+- `starfarer.api.jar#000511`、`#000516`、`#000519`、`#000520`、`#000523`：只在月报原生行 `Label.create` 投影「殖民地」「危险津贴」「舰队」及船员工资。保留 `FDNode.name`、父子关系及排序；历史 RC8 原版工资名称使用旧语义，已有中文或识别不了的节点原样显示。禁止普通写入 `#000520` 和同一存档槽位的别名。实物测试使用 `-DmonthlyRow.stock`（RC9 原版 core 目录）和 `-DmonthlyRow.formal`（接入此专补前的审阅层目录）。
 - `starfarer.api.jar#001430–001442`：`ItemEffectsRepo` 的原版控制值不改。只在 `GenericSpecialItemPlugin.addReqsSection` 的已验证原生提示中投影正文与着色区间；第三方 tooltip 保持原正文及公共高亮。动态星冕分流器条件按完整 live 键匹配，保留数字；`#000061` 仍由普通目录在专补后的同版位置写入。若运行真实 RC9 定向测试，向 `InstallRequirementDisplayPatchTest` 提供 `-DinstallReq.stock`（原版 API）以及接入本专补前的审阅层 `-DinstallReq.overlay`、`-DinstallReq.obf`、`-DinstallReq.common`（API、混淆、common Jar）。
 - `starfarer.api.jar#001369–001370`：管理员统计沿用原版 `Administrator`。
 - `starfarer_obf.jar#001461–001462`、`#004633–004636`、`#004671–004672`：保留商品图例／默认／Codex 模板存储与英文谓词、清理值，只在显示边界应用专用处理。
