@@ -4381,6 +4381,7 @@ starfarer.api.jar#004808	shadow/starfarer_api/class_000466	method_001217	(Lcom/f
 starfarer.api.jar#004814	shadow/starfarer_api/class_000466	method_001217	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z	189	"Investigate the strange ship orbiting Nameless Rock."
 starfarer.api.jar#004817	shadow/starfarer_api/class_000466	method_001218	()Ljava/lang/String;	0	"Abyssal Space Oddity"
 starfarer.api.jar#004818	shadow/starfarer_api/class_000467	method_001219	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	11	"You've found Academician Scylla Coureuse and brought her out of hiding to return her to work on Baird's secret project at the Galatia Academy."
+starfarer.api.jar#004819	shadow/starfarer_api/class_000467	method_001219	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	17	"Find Scylla Coureuse, a former academician of the Galatia Academy who went into hiding after the Hegemony crackdown on hyperspace experimentation."
 starfarer.api.jar#004820	shadow/starfarer_api/class_000467	method_001219	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	34	"Talk to contacts on Fikenhild associated with Scylla Coureuse to find a lead to her current location - or attract the attention of someone who knows where she is."
 starfarer.api.jar#004822	shadow/starfarer_api/class_000467	method_001219	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	74	"Search the Isirah system for Scylla Coureuse. Talk to people who might be involved in hiding her and search for signs of her research."
 starfarer.api.jar#004823	shadow/starfarer_api/class_000467	method_001219	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	84	"Confront the archon of Laicaille Habitat about hiding Scylla Coureuse on the station."
@@ -6848,3 +6849,4 @@ starfarer.api.jar#007466	shadow/starfarer_api/class_000993	method_002163	(Lcom/f
 starfarer.api.jar#007467	shadow/starfarer_api/class_000993	method_002163	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Lcom/fs/starfarer/api/campaign/TextPanelAPI;Z)V	31	"New planet data: "
 starfarer.api.jar#007468	shadow/starfarer_api/class_000993	method_002164	(Lcom/fs/starfarer/api/campaign/TextPanelAPI;Ljava/awt/Color;Ljava/awt/Color;[Ljava/lang/String;[I)V	1	"Resources: consumed (available)"
 starfarer.api.jar#900001	shadow/starfarer_api/class_000988	method_002138	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/combat/ShipAPI$HullSize;Lcom/fs/starfarer/api/combat/ShipAPI;FZ)V	38	"Phase Field"
+starfarer.api.jar#900002	shadow/starfarer_api/class_000467	method_001219	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	25	"Hegemony"
