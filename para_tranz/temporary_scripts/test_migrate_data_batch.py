@@ -2,6 +2,7 @@ import unittest
 
 from para_tranz.temporary_scripts.design_type_aliases import SETTINGS
 from para_tranz.temporary_scripts.migrate_data_batch import (
+    MANTICORE,
     RULES,
     Candidate,
     ReviewRequired,
@@ -87,6 +88,64 @@ class DataBatchTest(unittest.TestCase):
             materialize(
                 old, zh.replace('String label', 'String other'), old, path, item, [row]
             )
+
+    def test_java_ignores_only_horizontal_whitespace_at_line_edges(self):
+        path = 'Example.java'
+        item = JavaMapItem('java', path, ['UI'])
+        old = 'class Example {\n    String label = "UI" + "?";\n}\n'
+        zh = 'class Example {\n\tString label = "界面" + "?"; \t\n}\n'
+        key = 'Example.java#"UI"'
+        row = Candidate(
+            'java', path, key, 'unchanged_file_candidate', 'UI', '界面', 'UI'
+        )
+        self.assertEqual(
+            materialize(old, zh, old, path, item, [row]),
+            (old.replace('"UI"', '"界面"'), [key], {}),
+        )
+        for edited in (zh.replace(' + ', '  + '), zh.replace('}', '\n}')):
+            with self.assertRaisesRegex(ReviewRequired, '源码不一致'):
+                materialize(old, edited, old, path, item, [row])
+        for lexical_trap in (
+            'String extra = "\\u0041";',
+            'String extra = """\nA\n""";',
+        ):
+            with (
+                self.subTest(lexical_trap=lexical_trap),
+                self.assertRaisesRegex(ReviewRequired, '源码不一致'),
+            ):
+                base, localized = (
+                    text.replace('}', f'{lexical_trap}\n}}') for text in (old, zh)
+                )
+                materialize(base, localized, base, path, item, [row])
+
+    def test_manticore_repairs_only_the_known_old_source_tail(self):
+        item = JsonMapItem('json', MANTICORE, ['$.hullName'])
+        base = (
+            '{baseHullId:"manticore", skinHullId:"manticore_luddic_path", '
+            'hullName:"Name",},\r\n'
+        )
+        old = base + '}\r\n'
+        zh = base.replace('"Name"', '"名称"')
+        new = base.replace('hullName:', 'parts:{"dmod":6}, hullName:')
+        key = f'{MANTICORE}$.hullName'
+        row = Candidate(
+            'json', MANTICORE, key, 'review_parse_warning', 'Name', '名称', 'Name'
+        )
+        self.assertEqual(
+            materialize(old, zh, new, MANTICORE, item, [row]),
+            (new.replace('"Name"', '"名称"'), [key], {}),
+        )
+        with self.assertRaisesRegex(ReviewRequired, '皮肤 ID 不一致'):
+            materialize(
+                old,
+                zh,
+                new.replace('manticore_luddic_path', 'different_skin'),
+                MANTICORE,
+                item,
+                [row],
+            )
+        with self.assertRaisesRegex(ReviewRequired, '末尾不符合'):
+            materialize(old + '}\r\n', zh, new, MANTICORE, item, [row])
 
     def test_txt_preserves_literal_escapes_and_validates_audit_values(self):
         path = 'text.txt'

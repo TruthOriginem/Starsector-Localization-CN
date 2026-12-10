@@ -44,6 +44,7 @@ from para_tranz.utils.mapping import (
 from para_tranz.utils.util import replace_weird_chars
 
 RULES = 'data/campaign/rules.csv'
+MANTICORE = 'data/hulls/skins/manticore_pather.skin'
 CANDIDATES = {'unchanged_file_candidate', 'same_key_same_source_candidate'}
 CSV_FIELD = re.compile(r'"(?:[^"]|"")*"|[^,\r\n]*')
 NEWLINE = re.compile(r'\r\n?|\n')
@@ -242,9 +243,46 @@ def audit_value(value: str, item: DataMap) -> str:
     return value.replace('\\n', '\n')
 
 
+def java_layout_equivalent(before: str, after: str, *, allow_edge_space: bool) -> bool:
+    if normalize(before) == normalize(after):
+        return True
+    if not allow_edge_space:
+        return False
+    return [line.strip(' \t') for line in normalize(before).split('\n')] == [
+        line.strip(' \t') for line in normalize(after).split('\n')
+    ]
+
+
+def check_manticore_history(old: str, translated: str, target: str) -> str:
+    # RC8 ends with a valid `},` followed by one stray line containing `}`.
+    # Strip that line only for old-source inspection, never write the edit to RC8.
+    fixed, count = re.subn(r'(?<=\n)[ \t]*}[ \t]*(?:\r?\n)?\Z', '', old)
+    if count != 1 or not re.search(r'},\s*\Z', fixed):
+        raise ReviewRequired('旧战舰皮肤文件末尾不符合已核对的形态')
+    with warnings.catch_warnings():
+        warnings.simplefilter('error')
+        for doc in (fixed, translated, target):
+            obj = (
+                AlexsonParser(normalize(doc), _ALEXSON_CONFIG).parse().get_primary_obj()
+            )
+            if not isinstance(obj, Object) or any(
+                name not in obj.dict
+                or not isinstance(node := obj[name], AlexString)
+                or node.value != value
+                for name, value in (
+                    ('baseHullId', 'manticore'),
+                    ('skinHullId', 'manticore_luddic_path'),
+                )
+            ):
+                raise ReviewRequired('战舰皮肤的基础型号或皮肤 ID 不一致')
+    return fixed
+
+
 def materialize(
     old: str, translated: str, new: str, path: str, item, rows: list[Candidate]
 ) -> tuple[str, list[str], dict[str, str]]:
+    if path == MANTICORE and any(row.status == 'review_parse_warning' for row in rows):
+        old = check_manticore_history(old, translated, new)
     rule_inputs = (
         tuple(rule_rows(text) for text in (old, translated, new))
         if path == RULES
@@ -257,10 +295,19 @@ def materialize(
             raise ReviewRequired('Java 原文文件发生变化')
         en = JavaSourceFile._parse_string_literals(old)
         zh = JavaSourceFile._parse_string_literals(translated)
-        if len(en) != len(zh) or normalize(
-            splice(old, [(Site(v.start, v.end, v.value), '') for v in en])
-        ) != normalize(
-            splice(translated, [(Site(v.start, v.end, v.value), '') for v in zh])
+
+        def mask(text, literals):
+            # Keep a marker to prevent accidental merging with neighboring tokens.
+            return splice(
+                text, [(Site(v.start, v.end, v.value), '""') for v in literals]
+            )
+
+        # Inspect original bytes before masking, including inside ordinary literals.
+        has_special_lexing = any(
+            mark in text for text in (old, translated) for mark in ('"""', '\\u')
+        )
+        if len(en) != len(zh) or not java_layout_equivalent(
+            mask(old, en), mask(translated, zh), allow_edge_space=not has_special_lexing
         ):
             raise ReviewRequired('RC8 原译 Java 字符串外的源码不一致')
         translated_sites = {
@@ -403,11 +450,10 @@ def main() -> None:
             and row.status in CANDIDATES | {'review_rule_action_or_markup'}
             and row.key.endswith(('$options', '$text', '$script'))
         )
-        if (
-            rule_candidate
-            if args.rules
-            else row.status in CANDIDATES and row.path != RULES
-        ):
+        plain_candidate = (row.status in CANDIDATES and row.path != RULES) or (
+            row.path == MANTICORE and row.status == 'review_parse_warning'
+        )
+        if rule_candidate if args.rules else plain_candidate:
             path = PurePosixPath(row.path)
             identity = (row.path, row.key)
             if (
