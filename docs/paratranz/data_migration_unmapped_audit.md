@@ -13,7 +13,7 @@
 
 - **两个本地化开关已隔离试写。** 从已含中英文设计色的 RC9 数据层读取 `data/config/settings.json`，只将顶层 `cjkMode`、`showCNTranslationCredits` 的 `false` 改为 `true`。两版原文值和旧译逐项对证；保留注释、行尾、原英文配置与已写的 48 个配色键。另核对了 `designTypeColors` 的 24 组中英文键及色值，RC9 的 24 个英文键和色值均与 RC8 一致；键翻译已在基准台账中，不重复计数。完整旧原译行差异可查到分隔符等语法改动；解析后，配色表以外的顶层值变化只有这两个开关。
 - **未映射的 35 项名称已隔离试写。** `data/campaign/procgen/name_gen_data.csv` 的 RC8、RC9 原文逐字节相同，按完整六列记录定位，只替换 35 个唯一命中的 `name` 单元格。34 项原样继承；`Asteroid Field` 改用 RC8 `NameAssigner` 已有译法「小行星群」，与可复用的 `Asteroid Belt`「小行星带」区分。RC9 `SpecStore` 按名称和标签装载，`ProcgenUsedNames` 却按裸名称记录占用；若沿用这两处相同的旧译，会改变跨标签的占用行为。命名表字段不计入 17,847 条映射译文。
-- **仅有旧汉化 29 个文件。** 22 个字体文件（11 份 `.fnt` 和 11 张图集）、5 张 UI 图片、2 个汉化包元数据文件。RC9 有 26 个同路径文件；另 3 个路径缺失，其中 `localization_license.txt`、`localization_version.json` 已完成[合包预览核对](#合包元数据)。`orbitron12condensed.fnt` 两版同路径，但旧汉化引用 `orbitron12condensed_0.png`，RC9 原版引用 `orbitron12_0.png`，两张图都在各自的输入树中。字体待按 `.fnt` 和图集成对验收；5 张 UI 图中，启动器背景、常态／悬停按钮和载入进度纹理共 4 张已隔离试写；双语主标题另待验收。不能单凭文件存在性决定覆盖或删除。
+- **仅有旧汉化 29 个文件。** 22 个字体文件（11 份 `.fnt` 和 11 张图集）、5 张 UI 图片、2 个汉化包元数据文件。RC9 有 26 个同路径文件；另 3 个路径缺失，其中 `localization_license.txt`、`localization_version.json` 已完成[合包预览核对](#合包元数据)。字体按 `.fnt` 和图集成对验收，Windows 三种静态字体各有 10 套已生成[隔离层](#windows-静态字体)，每种的 `victor10` 继续待核；5 张 UI 图中，启动器背景、常态／悬停按钮和载入进度纹理共 4 张已隔离试写；双语主标题另待验收。不能单凭文件存在性决定覆盖或删除。
 - **实存空译 0 项。** 在 687 个旧原译有差异、适用文本定位的文件中，没有发现 RC8 非空原文对应旧译侧真实存在的空单元格、空字符串字面量或零字节 TXT。`settings.json` 的映射只翻译键，单独检查；`manticore_pather.skin` 复用既有的结尾语法和皮肤 ID 检查，仅在内存处理后盘点。缺文件、缺列、缺键、`null`、空白字符以及 loader 导出时用空值表示“未翻译”的情况不算实存空译。该数字不含 Jar、未列入映射的内部字段或平台状态，也不推断作者是否有意留空。
 
 **确认停用 0 项。** `missing_at_path` 只描述同路径缺失。已映射的 `data/variants/kite/kite_Stock.variant` 和 `data/variants/ziggurat_HF.variant` 在 RC9 都有同 `hullId`、同 `variantId` 的平铺路径（`data/variants/kite_original_Stock.variant`、`data/variants/ziggurat_Experimental.variant`）；这些路径在 RC8 也存在，且显示名和译文分别是 `Stock / 货运`、`Experimental / 实验性`。保留为同 ID 证据，合并台账时按现行路径核对一份，不能据此推断旧路径的加载顺序或恢复旧文件。唯一仅有旧原文的 `data/missions/mission_list.csv` 在 RC9 同路径原样存在，旧端没有译文可继承。
@@ -48,6 +48,24 @@ java '-Dfile.encoding=UTF-8' '-Djava.awt.headless=true' -cp "$Run/classes" Migra
 ## 命名表运行时回归
 
 在 RC9 随附 JRE 内调用实际 `SpecStore` 和 `NameGenData` 装载两份表，确认 1,212 条规格的键集合只发生预期的 35 处改名，副名、标签、父对象、权重和复用属性相同。逐条给 `ProcgenUsedNames.pickName` 提供单一合法候选，35 条都能命中并按预期替换 `$parent`、`$L`。另验证 `Diyu` 优先选到「奈何桥」、其他父对象不会选到它，以及两种小行星名称占用互不遮蔽。逐条选择测试使用隔离候选池和存档内存代理，不保证同 seed 跨语言生成完全相同的星域。另在 Windows 兰亭黑体 `1280×720` 窗口用含名称的隔离合包新建战役并保存，存档中的地形名称已看到「磁场」「Guayota 吸积盘」等；实机只覆盖本次实际生成的样本。
+
+## Windows 静态字体
+
+兰亭黑体、宋体、综艺体各生成 10 套 `.fnt` 与图集的独立隔离层（每层 20 个文件）。各层从已审的 RC8 Git 供体读入，其中 7 套相同，三套 `insignia` 必须按体例拆分。验证 RC9 字体路径、描述符页引用、图集尺寸、字形边界和透明度。`orbitron12condensed.fnt` 使用汉化私有页 `orbitron12condensed_0.png`，原版 `orbitron12.fnt` 和它的 `orbitron12_0.png` 原样保留。按套覆盖，三种隔离层不可互相叠加。
+
+`victor10` 暂不覆盖：RC9 原版 `victor10-1.fnt` 也引用 `victor10_0.png`。直接替换共享页会影响另一套字体，236 个裁框中有 18 个会从可见变空。候选方案是保留 `victor10.fnt` 路径、改用私有页并保留原版共享页；RC9 的 `¢` 原版纵偏移也发生变化，仍需验证汉化行高下的正确基线。隔离校验含 17 项正反例；未验证游戏内字距、裁切或其他平台。
+
+```powershell
+$Sources = 'para_tranz/temporary_scripts'
+javac '-J-Dfile.encoding=UTF-8' -encoding UTF-8 --release 17 -d "$Run/classes" "$Sources/MigrateStaticFontsRc9.java" "$Sources/MigrateStaticFontsRc9Test.java"
+java '-Dfile.encoding=UTF-8' '-Djava.awt.headless=true' -cp "$Run/classes" MigrateStaticFontsRc9Test
+foreach ($font in 'lanting','simsong','zongyi') {
+    java '-Dfile.encoding=UTF-8' '-Djava.awt.headless=true' -cp "$Run/classes" MigrateStaticFontsRc9 (Get-Location).Path $Rc9WindowsZip "$Run/$font"
+    if ($LASTEXITCODE -ne 0) { throw "静态字体试写失败：$font" }
+}
+```
+
+`$Rc9WindowsZip` 使用未修改的 Windows RC9 原版 ZIP；`$Run` 是仓库外已建立的 TEMP 目录，三种字体输出子目录必须不存在。`static-fonts.tsv` 记录来源、单套页名、边界与透明度统计。
 
 ## 合包元数据
 
