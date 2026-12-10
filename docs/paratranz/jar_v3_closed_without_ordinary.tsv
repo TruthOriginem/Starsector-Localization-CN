@@ -1,4 +1,16 @@
 old_key	disposition	evidence
+starfarer.api.jar#000385	diagnostic_preserved	双版 computeOutcomeForFleetMember @640 → @667 report → System.out.println；只进入标准输出的自动结算诊断正文，按原版保留。
+starfarer.api.jar#000386	diagnostic_preserved	双版 computeOutcomeForFleetMember @676 → @703 report → System.out.println；只进入标准输出的自动结算诊断正文，按原版保留。
+starfarer.api.jar#000387	diagnostic_preserved	双版 computeOutcomeForFleetMember @722 → @749 report → System.out.println；只进入标准输出的自动结算诊断正文，按原版保留。
+starfarer.api.jar#000388	diagnostic_preserved	双版 computeOutcomeForFleetMember @768 → @795 report → System.out.println；只进入标准输出的自动结算诊断正文，按原版保留。
+starfarer.api.jar#000389	diagnostic_preserved	双版 computeOutcomeForFleetMember @814 → @841 report → System.out.println；只进入标准输出的自动结算诊断正文，按原版保留。
+starfarer.api.jar#000390	diagnostic_preserved	双版 resolve @179 → @200 report → System.out.println；只进入标准输出的自动结算诊断正文，按原版保留。
+starfarer.api.jar#000391	diagnostic_preserved	双版 resolve @228 → @249 report → System.out.println；只进入标准输出的自动结算诊断正文，按原版保留。
+starfarer.api.jar#000392	diagnostic_preserved	双版 resolve @282 → @303 report → System.out.println；只进入标准输出的自动结算诊断正文，按原版保留。
+starfarer.api.jar#000393	diagnostic_preserved	双版 resolve @332 → @353 report → System.out.println；只进入标准输出的自动结算诊断正文，按原版保留。
+starfarer.api.jar#000394	diagnostic_preserved	双版 resolveEngagement @142 → @163 report → System.out.println；只进入标准输出的自动结算诊断正文，按原版保留。
+starfarer.api.jar#000395	diagnostic_preserved	双版 resolveEngagement @184 → @205 report → System.out.println；只进入标准输出的自动结算诊断正文，按原版保留。
+starfarer.api.jar#000396	diagnostic_preserved	双版 report @7 → @38 report → System.out.println；只进入标准输出的自动结算诊断正文，按原版保留。
 starfarer.api.jar#000780	overwritten_or_unused	两版 LDC 后只 ASTORE 8，后续没有读取 local 8；显示句的 jump-point 是 @140 整段内的另一个原文，不是此加载点。
 starfarer.api.jar#000781	overwritten_or_unused	两版 LDC 后只 ASTORE 8，无后续读取；开头 isWormhole 成立直接返回，且即便第二次为 true，此值也不会流向输出。
 starfarer.api.jar#000848	overwritten_or_unused	两版 optionSelected 的 @97 LDC → @98 ASTORE 4。到 @109 覆盖或方法退出均不读取槽 4；createInitialOptions 的同文显示 #000837 独立、继续写入。

@@ -1,0 +1,13 @@
+old_key	physical_owner	physical_method	postdisplay_ordinal	rc8_and_rc9_ldc_pc	rc8_and_rc9_report_pc	original_json	rc8_draft_json	diagnostic_use
+starfarer.api.jar#000385	com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl	computeOutcomeForFleetMember	284	640	667	"""%40s: disabled"""	"""{%40s}：停用"""	只进入标准输出的自动结算诊断正文
+starfarer.api.jar#000386	com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl	computeOutcomeForFleetMember	299	676	703	"""%40s: heavy damage"""	"""{%40s}：严重损坏"""	只进入标准输出的自动结算诊断正文
+starfarer.api.jar#000387	com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl	computeOutcomeForFleetMember	319	722	749	"""%40s: medium damage"""	"""{%40s}：中等损坏"""	只进入标准输出的自动结算诊断正文
+starfarer.api.jar#000388	com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl	computeOutcomeForFleetMember	339	768	795	"""%40s: light damage"""	"""{%40s}：轻微损坏"""	只进入标准输出的自动结算诊断正文
+starfarer.api.jar#000389	com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl	computeOutcomeForFleetMember	359	814	841	"""%40s: unscathed"""	"""{%40s}：毫发无损"""	只进入标准输出的自动结算诊断正文
+starfarer.api.jar#000390	com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl	resolve	80	179	200	"""%s wants to disengage"""	"""{%s} 想要逃脱"""	只进入标准输出的自动结算诊断正文
+starfarer.api.jar#000391	com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl	resolve	103	228	249	"""%s can outrun other fleet"""	"""{%s} 能逃过其他舰队"""	只进入标准输出的自动结算诊断正文
+starfarer.api.jar#000392	com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl	resolve	127	282	303	"""%s wants to disengage"""	"""{%s} 想要逃脱"""	只进入标准输出的自动结算诊断正文
+starfarer.api.jar#000393	com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl	resolve	150	332	353	"""%s can outrun other fleet"""	"""{%s} 能逃过其他舰队"""	只进入标准输出的自动结算诊断正文
+starfarer.api.jar#000394	com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl	resolveEngagement	65	142	163	"""%s won engagement"""	"""{%s} 赢得交战"""	只进入标准输出的自动结算诊断正文
+starfarer.api.jar#000395	com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl	resolveEngagement	85	184	205	"""%s won engagement"""	"""{%s} 赢得交战"""	只进入标准输出的自动结算诊断正文
+starfarer.api.jar#000396	com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl$FleetAutoresolveData	report	3	7	38	"""Fighting srength of %s: %f"""	"""战斗强度 {%s}：{%f}"""	只进入标准输出的自动结算诊断正文
