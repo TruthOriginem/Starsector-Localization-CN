@@ -108,6 +108,15 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_catalog merge $Catalog $Bindings $Manifest
 ```
 
+当前分支已收录 10,732 个核对过的普通落点，其中 API 6,808 个，混淆 Jar 3,924 个，含两个 RC9 新点。位置和原文均在
+RC9 Windows 补丁后基底确认。旧译只作为本地草稿，导出会标记为 stage 0；直接回导写入 0 条。新点和平台文件尚未冻结，不上传平台。
+
+- 可跨版本维护的词条目录：[para_tranz/jar_v3/stable/](../para_tranz/jar_v3/stable/)。
+- RC9 Windows 补丁后的绑定：[para_tranz/jar_v3/bindings/0.98.5a-RC9/windows/post-display/](../para_tranz/jar_v3/bindings/0.98.5a-RC9/windows/post-display/)。
+- 对应两个核心 Jar 的完整 Tiny：[mappings/0.98.5a-RC9/windows/display/](mappings/0.98.5a-RC9/windows/display/)。
+
+变更专用补丁后，按 `ordinary-site-delta.tsv` 的同一指令节点和原文重绑；同时复跑两个稳定目录，不把旧序号沿用到新基底。
+
 ## RC9 v3 四 Jar 构建入口
 
 先对 API 和混淆 Jar 分别合并目录与绑定，再从审阅过的本地快照导入普通写入。将结果分别保存为

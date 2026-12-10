@@ -209,7 +209,7 @@ def split_manifest(manifest: Path, catalog: Path, bindings: Path) -> int:
                 key,
                 *method,
                 original,
-                json.dumps(draft, ensure_ascii=False) if draft else '',
+                json.dumps(draft, ensure_ascii=False),
             )
         )
         binding_rows.append(_line(key, *method, str(ordinal), original))

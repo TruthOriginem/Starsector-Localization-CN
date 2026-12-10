@@ -1,0 +1,1498 @@
+tiny	2	0	obf	intermediary
+c	com/fs/starfarer/E/C	shadow/starfarer_obf/class_000218
+	m	(Lcom/fs/starfarer/campaign/fleet/FleetMember;)V	fleetMemberCaptured	method_000379
+	m	(Lcom/fs/starfarer/combat/CombatFleetManager$O0;)V	fleetMemberRetreated	method_000380
+	m	(ILcom/fs/starfarer/api/combat/BattleObjectiveAPI;)V	objectiveChangedOwner	method_000381
+	m	(Lcom/fs/starfarer/combat/entities/Ship;)V	shipDestroyed	method_000382
+	m	(Lcom/fs/starfarer/combat/entities/Ship;)V	shipDisabled	method_000383
+	m	()V	øÔO000	method_000384
+c	com/fs/starfarer/E/new/B	shadow/starfarer_obf/class_000219
+	m	(Lcom/fs/starfarer/combat/entities/Ship;Lcom/fs/starfarer/combat/systems/F;)V	update	method_000386
+c	com/fs/starfarer/E/new/E	shadow/starfarer_obf/class_000221
+	m	(F)V	advanceImpl	method_000389
+c	com/fs/starfarer/E/new/ooOO	shadow/starfarer_obf/class_000220
+	m	(F)V	advanceImpl	method_000387
+	m	()V	ÒÖO000	method_000388
+c	com/fs/starfarer/E/oooO	com/fs/starfarer/class/I
+c	com/fs/starfarer/StarfarerLauncher	shadow/starfarer_obf/class_000001
+	m	(Z)V	<init>	<init>
+c	com/fs/starfarer/api/campaign/CampaignFleetAPI	com/fs/starfarer/api/campaign/CampaignFleetAPI
+c	com/fs/starfarer/api/campaign/CargoAPI	com/fs/starfarer/api/campaign/CargoAPI
+c	com/fs/starfarer/api/campaign/CoreUIAPI	com/fs/starfarer/api/campaign/CoreUIAPI
+c	com/fs/starfarer/api/campaign/CustomDialogDelegate	com/fs/starfarer/api/campaign/CustomDialogDelegate
+c	com/fs/starfarer/api/campaign/FactionAPI	com/fs/starfarer/api/campaign/FactionAPI
+c	com/fs/starfarer/api/campaign/FactionProductionAPI$ProductionItemType	com/fs/starfarer/api/campaign/FactionProductionAPI$ProductionItemType
+c	com/fs/starfarer/api/campaign/FleetEncounterContextPlugin	com/fs/starfarer/api/campaign/FleetEncounterContextPlugin
+c	com/fs/starfarer/api/campaign/InteractionDialogPlugin	com/fs/starfarer/api/campaign/InteractionDialogPlugin
+c	com/fs/starfarer/api/campaign/PersonImportance	com/fs/starfarer/api/campaign/PersonImportance
+c	com/fs/starfarer/api/campaign/PlanetAPI	com/fs/starfarer/api/campaign/PlanetAPI
+c	com/fs/starfarer/api/campaign/SectorEntityToken	com/fs/starfarer/api/campaign/SectorEntityToken
+c	com/fs/starfarer/api/campaign/SectorEntityToken$VisibilityLevel	com/fs/starfarer/api/campaign/SectorEntityToken$VisibilityLevel
+c	com/fs/starfarer/api/campaign/TextPanelAPI	com/fs/starfarer/api/campaign/TextPanelAPI
+c	com/fs/starfarer/api/campaign/comm/IntelInfoPlugin$ListInfoMode	com/fs/starfarer/api/campaign/comm/IntelInfoPlugin$ListInfoMode
+c	com/fs/starfarer/api/campaign/econ/CommoditySpecAPI	com/fs/starfarer/api/campaign/econ/CommoditySpecAPI
+c	com/fs/starfarer/api/campaign/econ/Industry	com/fs/starfarer/api/campaign/econ/Industry
+c	com/fs/starfarer/api/campaign/econ/MarketAPI	com/fs/starfarer/api/campaign/econ/MarketAPI
+c	com/fs/starfarer/api/characters/AdminData	com/fs/starfarer/api/characters/AdminData
+c	com/fs/starfarer/api/characters/LevelBasedEffect$ScopeDescription	com/fs/starfarer/api/characters/LevelBasedEffect$ScopeDescription
+c	com/fs/starfarer/api/characters/PersonAPI	com/fs/starfarer/api/characters/PersonAPI
+c	com/fs/starfarer/api/combat/BattleObjectiveAPI	com/fs/starfarer/api/combat/BattleObjectiveAPI
+c	com/fs/starfarer/api/combat/MutableShipStatsAPI	com/fs/starfarer/api/combat/MutableShipStatsAPI
+c	com/fs/starfarer/api/combat/MutableStat	com/fs/starfarer/api/combat/MutableStat
+c	com/fs/starfarer/api/combat/ShipVariantAPI	com/fs/starfarer/api/combat/ShipVariantAPI
+c	com/fs/starfarer/api/combat/StatBonus	com/fs/starfarer/api/combat/StatBonus
+c	com/fs/starfarer/api/impl/PlanetSearchData$ResourceDepositsData	com/fs/starfarer/api/impl/PlanetSearchData$ResourceDepositsData
+c	com/fs/starfarer/api/impl/campaign/intel/misc/MapMarkerIntel	com/fs/starfarer/api/impl/campaign/intel/misc/MapMarkerIntel
+c	com/fs/starfarer/api/impl/codex/CodexEntryPlugin	com/fs/starfarer/api/impl/codex/CodexEntryPlugin
+c	com/fs/starfarer/api/loading/IndustrySpecAPI	com/fs/starfarer/api/loading/IndustrySpecAPI
+c	com/fs/starfarer/api/loading/WeaponGroupSpec	com/fs/starfarer/api/loading/WeaponGroupSpec
+c	com/fs/starfarer/api/loading/WeaponSlotAPI	com/fs/starfarer/api/loading/WeaponSlotAPI
+c	com/fs/starfarer/api/mission/FleetSide	com/fs/starfarer/api/mission/FleetSide
+c	com/fs/starfarer/api/plugins/SimulatorPlugin$SimCategoryData	com/fs/starfarer/api/plugins/SimulatorPlugin$SimCategoryData
+c	com/fs/starfarer/api/ui/MapFilterData	com/fs/starfarer/api/ui/MapFilterData
+c	com/fs/starfarer/api/ui/TooltipMakerAPI	com/fs/starfarer/api/ui/TooltipMakerAPI
+c	com/fs/starfarer/api/ui/TooltipMakerAPI$FleetMemberValueGetter	com/fs/starfarer/api/ui/TooltipMakerAPI$FleetMemberValueGetter
+c	com/fs/starfarer/api/ui/TooltipMakerAPI$PlanetInfoParams	com/fs/starfarer/api/ui/TooltipMakerAPI$PlanetInfoParams
+c	com/fs/starfarer/api/ui/TooltipMakerAPI$StatModValueGetter	com/fs/starfarer/api/ui/TooltipMakerAPI$StatModValueGetter
+c	com/fs/starfarer/api/util/Highlights	com/fs/starfarer/api/util/Highlights
+c	com/fs/starfarer/campaign/BaseCampaignEntity	shadow/starfarer_obf/class_000002
+	m	()Ljava/lang/String;	getFullName	method_000002
+c	com/fs/starfarer/campaign/BaseLocation	shadow/starfarer_obf/class_000003
+	m	()Ljava/lang/String;	getNameWithLowercaseType	method_000003
+	m	()Ljava/lang/String;	getNameWithLowercaseTypeShort	method_000004
+	m	()Ljava/lang/String;	getNameWithNoType	method_000005
+	m	()Ljava/lang/String;	getNameWithTypeIfNebula	method_000006
+	m	()Ljava/lang/String;	getNameWithTypeShort	method_000007
+c	com/fs/starfarer/campaign/BaseLocation$LocationToken	shadow/starfarer_obf/class_000004
+	m	()Ljava/lang/String;	getFullName	method_000008
+	m	()Ljava/lang/String;	getName	method_000009
+c	com/fs/starfarer/campaign/CampaignAsteroid	shadow/starfarer_obf/class_000005
+	m	(FFFLcom/fs/starfarer/campaign/CampaignEntity;)V	<init>	<init>
+c	com/fs/starfarer/campaign/CampaignClock	shadow/starfarer_obf/class_000006
+	m	()Ljava/lang/String;	getMonthString	method_000011
+	m	()Ljava/lang/String;	getShortMonthString	method_000012
+c	com/fs/starfarer/campaign/CampaignEngine$2	shadow/starfarer_obf/class_000008
+	m	(F)V	advance	method_000014
+c	com/fs/starfarer/campaign/CampaignEngine$o	com/fs/starfarer/campaign/CampaignEngine$o
+c	com/fs/starfarer/campaign/CampaignEntity	com/fs/starfarer/campaign/CampaignEntity
+c	com/fs/starfarer/campaign/CampaignPlanet	shadow/starfarer_obf/class_000009
+	m	()Ljava/lang/String;	getTypeNameWithLowerCaseWorld	method_000015
+	m	()Ljava/lang/String;	getTypeNameWithWorld	method_000016
+	m	()Ljava/lang/String;	getTypeNameWithWorldLowerCase	method_000017
+c	com/fs/starfarer/campaign/CampaignState	shadow/starfarer_obf/class_000010
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000018
+	m	(F)V	addMessages	method_000019
+	m	()V	autosave	method_000021
+	m	(Lcom/fs/starfarer/api/campaign/SectorEntityToken;Z)V	followEntity	method_000022
+	m	(Ljava/lang/String;)V	showMessageDialog	method_000024
+	m	()V	updateTrackedByPatrolMessage	method_000027
+c	com/fs/starfarer/campaign/CharacterStats	shadow/starfarer_obf/class_000011
+	m	(JZLcom/fs/starfarer/api/campaign/TextPanelAPI;Z)V	addBonusXP	method_000028
+	m	(ILcom/fs/starfarer/api/campaign/TextPanelAPI;Z)V	addStoryPoints	method_000029
+	m	(JLcom/fs/starfarer/api/campaign/TextPanelAPI;ZZZ)V	addXP	method_000030
+	m	(Lcom/fs/starfarer/api/campaign/TextPanelAPI;)V	levelUpIfNeeded	method_000031
+	m	(IZLcom/fs/starfarer/api/campaign/TextPanelAPI;ZFLjava/lang/String;)V	spendStoryPoints	method_000032
+c	com/fs/starfarer/campaign/F	shadow/starfarer_obf/class_000013
+	m	(FLcom/fs/starfarer/util/oOOO/new;)V	o00000	method_000038
+	m	(Lcom/fs/starfarer/api/campaign/FactionAPI;)Ljava/lang/String;	o00000	method_000039
+c	com/fs/starfarer/campaign/F$1	shadow/starfarer_obf/class_000014
+	m	(Z)V	createImpl	method_000040
+c	com/fs/starfarer/campaign/Faction	shadow/starfarer_obf/class_000012
+	m	()Ljava/lang/String;	getDisplayNameHasOrHave	method_000033
+	m	()Ljava/lang/String;	getDisplayNameWithArticleWithoutArticle	method_000034
+	m	()Ljava/lang/String;	pickRandomShipName	method_000035
+	m	(Ljava/lang/String;)Ljava/lang/String;	pickRandomShipName	method_000036
+	m	(Ljava/util/Random;)Ljava/lang/String;	pickRandomShipName	method_000037
+c	com/fs/starfarer/campaign/H	shadow/starfarer_obf/class_000015
+	m	(Lcom/fs/starfarer/ui/U;)V	<init>	<init>
+c	com/fs/starfarer/campaign/StarSystem	shadow/starfarer_obf/class_000016
+	m	(Ljava/lang/String;)V	<init>	<init>
+	m	(Ljava/lang/String;Ljava/lang/String;FFFFF)Lcom/fs/starfarer/api/campaign/PlanetAPI;	initStar	method_000044
+	m	(Ljava/lang/String;)V	setBaseName	method_000045
+c	com/fs/starfarer/campaign/String	shadow/starfarer_obf/class_000017
+	m	()V	Ò00000	method_000047
+c	com/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext	com/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext
+c	com/fs/starfarer/campaign/accidents/AccidentRisk$o	com/fs/starfarer/campaign/accidents/AccidentRisk$o
+c	com/fs/starfarer/campaign/accidents/C	shadow/starfarer_obf/class_000019
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext;)Ljava/lang/String;	new	method_000052
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$o;)Ljava/lang/String;	o00000	method_000051
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext;)Ljava/lang/String;	Ô00000	method_000053
+c	com/fs/starfarer/campaign/accidents/D	shadow/starfarer_obf/class_000028
+	m	(Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;Lcom/fs/starfarer/campaign/accidents/N;)V	<init>	<init>
+c	com/fs/starfarer/campaign/accidents/J	shadow/starfarer_obf/class_000022
+	m	(Lcom/fs/starfarer/campaign/accidents/N;I)V	new	method_000062
+	m	(Lcom/fs/starfarer/campaign/accidents/N;F)V	o00000	method_000060
+	m	(Lcom/fs/starfarer/campaign/accidents/N;I)V	o00000	method_000061
+c	com/fs/starfarer/campaign/accidents/M	shadow/starfarer_obf/class_000029
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$o;)Ljava/lang/String;	class	method_000079
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext;)Ljava/lang/String;	new	method_000077
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext;)Ljava/lang/String;	Ô00000	method_000078
+c	com/fs/starfarer/campaign/accidents/N	shadow/starfarer_obf/class_000025
+	m	()Ljava/lang/String;	Õ00000	method_000069
+	m	()Ljava/lang/String;	Ø00000	method_000070
+c	com/fs/starfarer/campaign/accidents/OO0O	shadow/starfarer_obf/class_000023
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext;)Ljava/lang/String;	new	method_000063
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext;)Ljava/lang/String;	Ô00000	method_000064
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$o;)Ljava/lang/String;	Ô00000	method_000065
+c	com/fs/starfarer/campaign/accidents/OOoO	shadow/starfarer_obf/class_000024
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext;)Ljava/lang/String;	new	method_000066
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$o;)Ljava/lang/String;	new	method_000067
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext;)Ljava/lang/String;	Ô00000	method_000068
+c	com/fs/starfarer/campaign/accidents/OooO	shadow/starfarer_obf/class_000026
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext;)Ljava/lang/String;	new	method_000072
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext;Lcom/fs/starfarer/campaign/accidents/AccidentRisk$o;)Ljava/lang/String;	o00000	method_000071
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext;)Ljava/lang/String;	Ô00000	method_000073
+c	com/fs/starfarer/campaign/accidents/ShipLoss	shadow/starfarer_obf/class_000027
+	m	(Lcom/fs/starfarer/campaign/accidents/ShipLoss$ShipLossType;Lcom/fs/starfarer/campaign/fleet/FleetMember;)V	<init>	<init>
+	m	(F)V	o00000	method_000075
+c	com/fs/starfarer/campaign/accidents/ShipLoss$ShipLossType	com/fs/starfarer/campaign/accidents/ShipLoss$ShipLossType
+c	com/fs/starfarer/campaign/accidents/class	shadow/starfarer_obf/class_000020
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$o;Z)Ljava/lang/String;	o00000	method_000054
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext;)Ljava/lang/String;	Ô00000	method_000055
+c	com/fs/starfarer/campaign/accidents/new	shadow/starfarer_obf/class_000018
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext;)Ljava/lang/String;	new	method_000048
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext;Lcom/fs/starfarer/campaign/accidents/AccidentRisk$o;)Ljava/lang/String;	new	method_000049
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext;)Ljava/lang/String;	Ô00000	method_000050
+c	com/fs/starfarer/campaign/accidents/o0oOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO	shadow/starfarer_obf/class_000021
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext;)Ljava/lang/String;	new	method_000058
+	m	()Ljava/lang/String;	Ó00000	method_000056
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$o;)Ljava/lang/String;	Ó00000	method_000057
+	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext;)Ljava/lang/String;	Ô00000	method_000059
+c	com/fs/starfarer/campaign/ai/CampaignFleetAI	shadow/starfarer_obf/class_000030
+	m	(F)V	advance	method_000080
+	m	()V	resupplyAndRestoreFightingStrength	method_000081
+c	com/fs/starfarer/campaign/command/AdminPickerDialog	shadow/starfarer_obf/class_000032
+	m	(F)V	advance	method_000083
+	m	(Lcom/fs/starfarer/api/characters/AdminData;)V	assignAdminOrCore	method_000084
+	m	()V	for.new	method_000088
+	m	(F)V	renderImpl	method_000086
+	m	(FF)V	sizeChanged	method_000087
+	m	(Z)V	Ò00000	method_000085
+c	com/fs/starfarer/campaign/command/CustomProductionPanel	shadow/starfarer_obf/class_000033
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000089
+	m	()V	addInfoMessageIfNeeded	method_000090
+	m	()V	createIfNeeded	method_000091
+	m	()V	createPlanTable	method_000092
+	m	(Lcom/fs/starfarer/api/campaign/FactionProductionAPI$ProductionItemType;Ljava/lang/String;)V	ensureDidNotGoOver	method_000093
+c	com/fs/starfarer/campaign/command/CustomProductionPanel$1	shadow/starfarer_obf/class_000034
+	m	(Z)V	createImpl	method_000094
+c	com/fs/starfarer/campaign/command/CustomProductionPanel$2	shadow/starfarer_obf/class_000035
+	m	(Z)V	createImpl	method_000095
+c	com/fs/starfarer/campaign/command/CustomProductionPanel$3	shadow/starfarer_obf/class_000036
+	m	(Z)V	createImpl	method_000096
+c	com/fs/starfarer/campaign/command/CustomProductionPanel$4	shadow/starfarer_obf/class_000037
+	m	(Z)V	createImpl	method_000097
+c	com/fs/starfarer/campaign/command/CustomProductionPanel$5	shadow/starfarer_obf/class_000038
+	m	(Z)V	createImpl	method_000098
+c	com/fs/starfarer/campaign/command/CustomProductionPanel$6	shadow/starfarer_obf/class_000039
+	m	(Z)V	createImpl	method_000099
+c	com/fs/starfarer/campaign/command/CustomProductionPanel$7	shadow/starfarer_obf/class_000040
+	m	(Z)V	createImpl	method_000100
+c	com/fs/starfarer/campaign/command/D	shadow/starfarer_obf/class_000069
+	m	()V	createRow	method_000146
+c	com/fs/starfarer/campaign/command/FighterBlueprintBrowser	shadow/starfarer_obf/class_000042
+	m	()V	<clinit>	<clinit>
+	m	()Lcom/fs/starfarer/campaign/ui/UITable;	createTable	method_000103
+c	com/fs/starfarer/campaign/command/FighterBlueprintBrowser$1	shadow/starfarer_obf/class_000043
+	m	(Z)V	createImpl	method_000104
+c	com/fs/starfarer/campaign/command/H	shadow/starfarer_obf/class_000058
+	m	()V	for.super	method_000129
+	m	()V	recreate	method_000128
+c	com/fs/starfarer/campaign/command/HullmodBlueprintBrowser	shadow/starfarer_obf/class_000044
+	m	()V	<clinit>	<clinit>
+	m	()Lcom/fs/starfarer/campaign/ui/UITable;	createTable	method_000106
+c	com/fs/starfarer/campaign/command/I	shadow/starfarer_obf/class_000067
+	m	()V	recreate	method_000144
+c	com/fs/starfarer/campaign/command/IntelIncomePanel	shadow/starfarer_obf/class_000045
+	m	(Lcom/fs/starfarer/api/campaign/SectorEntityToken;)V	showMap	method_000108
+	m	(FF)V	sizeChanged	method_000109
+	m	()V	öÔ0000	method_000107
+c	com/fs/starfarer/campaign/command/MarketTooltipFactory	shadow/starfarer_obf/class_000050
+	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Ljava/util/List;ILcom/fs/starfarer/ui/impl/StandardTooltipV2Expandable;FF)V	o00000	method_000119
+c	com/fs/starfarer/campaign/command/MarketTooltipFactory$2	shadow/starfarer_obf/class_000052
+	m	(Z)V	createImpl	method_000121
+c	com/fs/starfarer/campaign/command/MarketTooltipFactory$3	shadow/starfarer_obf/class_000053
+	m	(Z)V	createImpl	method_000122
+c	com/fs/starfarer/campaign/command/MarketTooltipFactory$5	shadow/starfarer_obf/class_000054
+	m	(Z)V	createImpl	method_000123
+c	com/fs/starfarer/campaign/command/MarketTooltipFactory$6	shadow/starfarer_obf/class_000055
+	m	(Z)V	createImpl	method_000124
+c	com/fs/starfarer/campaign/command/MarketTooltipFactory$7	shadow/starfarer_obf/class_000056
+	m	(Z)V	createImpl	method_000125
+c	com/fs/starfarer/campaign/command/O0oO	shadow/starfarer_obf/class_000046
+	m	()V	addInfoMessageIfNeeded	method_000110
+	m	()V	createIfNeeded	method_000111
+	m	(Lcom/fs/starfarer/campaign/command/o00O;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;I)V	createTooltip	method_000112
+c	com/fs/starfarer/campaign/command/OO0O	shadow/starfarer_obf/class_000047
+	m	()V	<clinit>	<clinit>
+	m	(F)V	advanceImpl	method_000114
+	m	()V	createUI	method_000115
+	m	()Ljava/lang/String;	getAutoEnableText	method_000116
+c	com/fs/starfarer/campaign/command/OO0O$1	shadow/starfarer_obf/class_000048
+	m	(Z)V	createImpl	method_000117
+c	com/fs/starfarer/campaign/command/OO0O$2	shadow/starfarer_obf/class_000049
+	m	(Z)V	createImpl	method_000118
+c	com/fs/starfarer/campaign/command/OO0O$o	com/fs/starfarer/campaign/command/L$o
+c	com/fs/starfarer/campaign/command/OoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO	shadow/starfarer_obf/class_000068
+	m	(Lcom/fs/starfarer/campaign/command/CustomProductionPanel;Lcom/fs/starfarer/campaign/ui/Y;Lcom/fs/starfarer/campaign/command/OoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO$o;Ljava/lang/String;Lcom/fs/starfarer/campaign/command/OO0O$o;)V	<init>	<init>
+c	com/fs/starfarer/campaign/command/OoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO$o	com/fs/starfarer/campaign/command/oOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO$o
+c	com/fs/starfarer/campaign/command/OutpostListPanel	shadow/starfarer_obf/class_000060
+	m	(FF)V	sizeChanged	method_000132
+	m	()V	updateStats	method_000133
+	m	()V	ØÔ0000	method_000131
+c	com/fs/starfarer/campaign/command/OutpostListPanel$1	shadow/starfarer_obf/class_000061
+	m	(Z)V	createImpl	method_000134
+c	com/fs/starfarer/campaign/command/OutpostListPanel$2	shadow/starfarer_obf/class_000062
+	m	(Z)V	createImpl	method_000135
+c	com/fs/starfarer/campaign/command/ShipBlueprintBrowser	shadow/starfarer_obf/class_000063
+	m	()V	<clinit>	<clinit>
+	m	()Lcom/fs/starfarer/campaign/ui/UITable;	createTable	method_000137
+	m	()Ljava/lang/String;	getAutoEnableSubject	method_000138
+c	com/fs/starfarer/campaign/command/ShipBlueprintBrowser$1	shadow/starfarer_obf/class_000064
+	m	(Z)V	createImpl	method_000139
+c	com/fs/starfarer/campaign/command/WeaponBlueprintBrowser	shadow/starfarer_obf/class_000065
+	m	()V	<clinit>	<clinit>
+	m	()Lcom/fs/starfarer/campaign/ui/UITable;	createTable	method_000141
+	m	()Ljava/lang/String;	getAutoEnableSubject	method_000142
+c	com/fs/starfarer/campaign/command/WeaponBlueprintBrowser$1	shadow/starfarer_obf/class_000066
+	m	(Z)V	createImpl	method_000143
+c	com/fs/starfarer/campaign/command/o00O	com/fs/starfarer/campaign/command/o00O
+c	com/fs/starfarer/campaign/comms/CommMessage	shadow/starfarer_obf/class_000071
+	m	()Lcom/fs/starfarer/campaign/comms/CommMessage;	createTestMessage	method_000149
+c	com/fs/starfarer/campaign/comms/D	shadow/starfarer_obf/class_000072
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000150
+	m	()V	Òö0000	method_000151
+c	com/fs/starfarer/campaign/comms/E	shadow/starfarer_obf/class_000073
+	m	()V	int.void	method_000152
+c	com/fs/starfarer/campaign/comms/N	shadow/starfarer_obf/class_000083
+	m	()V	Õö0000	method_000163
+c	com/fs/starfarer/campaign/comms/OOoO	shadow/starfarer_obf/class_000074
+	m	()V	for.class	method_000153
+c	com/fs/starfarer/campaign/comms/for	shadow/starfarer_obf/class_000075
+	m	(J)Ljava/lang/String;	getStringForTimestamp	method_000154
+c	com/fs/starfarer/campaign/comms/if	shadow/starfarer_obf/class_000076
+	m	(FF)V	sizeChanged	method_000155
+c	com/fs/starfarer/campaign/comms/oo0O	shadow/starfarer_obf/class_000077
+	m	()V	for.void	method_000156
+c	com/fs/starfarer/campaign/comms/v2/EventsPanel	shadow/starfarer_obf/class_000079
+	m	()V	Object.new	method_000159
+c	com/fs/starfarer/campaign/comms/v2/O0OO	shadow/starfarer_obf/class_000078
+	m	(Ljava/lang/Object;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;)V	createConfirmationPrompt	method_000157
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/comm/IntelInfoPlugin$ListInfoMode;)V	createIntelInfo	method_000158
+c	com/fs/starfarer/campaign/comms/v2/OOoO	shadow/starfarer_obf/class_000080
+	m	(Lcom/fs/starfarer/api/campaign/SectorEntityToken;Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;Lcom/fs/starfarer/api/impl/campaign/intel/misc/MapMarkerIntel;)V	<init>	<init>
+c	com/fs/starfarer/campaign/comms/v2/super	shadow/starfarer_obf/class_000081
+	m	()V	recreate	method_000161
+c	com/fs/starfarer/campaign/econ/CommodityOnMarket	shadow/starfarer_obf/class_000084
+	m	()V	reapplyEventMod	method_000164
+	m	()Ljava/lang/String;	toString	method_000165
+c	com/fs/starfarer/campaign/econ/Economy	com/fs/starfarer/campaign/econ/Economy
+c	com/fs/starfarer/campaign/econ/Market	shadow/starfarer_obf/class_000085
+	m	(Ljava/lang/String;Ljava/lang/String;ILcom/fs/starfarer/campaign/econ/Economy;)V	<init>	<init>
+	m	()Ljava/lang/String;	getOnOrAt	method_000167
+	m	()Ljava/lang/Object;	readResolve	method_000168
+	m	()Ljava/lang/String;	toString	method_000169
+c	com/fs/starfarer/campaign/econ/Submarket	com/fs/starfarer/campaign/econ/Submarket
+c	com/fs/starfarer/campaign/econ/reach/CommodityMarketData	shadow/starfarer_obf/class_000086
+	m	(Ljava/util/List;)V	adjustMarketShare	method_000171
+	m	(F)Ljava/lang/String;	getDescForAccessibility	method_000172
+	m	()Ljava/lang/String;	getFactionHostilityDesc	method_000173
+c	com/fs/starfarer/campaign/fleet/Battle	shadow/starfarer_obf/class_000087
+	m	(Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;)V	applyVisibilityMod	method_000174
+	m	(Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;Z)V	leave	method_000175
+c	com/fs/starfarer/campaign/fleet/CampaignFleet	shadow/starfarer_obf/class_000088
+	m	(Lcom/fs/starfarer/campaign/Faction;)V	<init>	<init>
+	m	(F)V	advance	method_000177
+	m	()Ljava/lang/String;	getNameWithFaction	method_000178
+	m	()V	updateSpeedBonus	method_000179
+c	com/fs/starfarer/campaign/fleet/CargoData	com/fs/starfarer/campaign/fleet/CargoData
+c	com/fs/starfarer/campaign/fleet/FleetData	shadow/starfarer_obf/class_000089
+	m	()V	syncIfNeeded	method_000180
+c	com/fs/starfarer/campaign/fleet/FleetMember	com/fs/starfarer/campaign/fleet/FleetMember
+c	com/fs/starfarer/campaign/fleet/NoFuelDriftScript	shadow/starfarer_obf/class_000090
+	m	(F)V	advance	method_000181
+	m	(F)V	printOverCapacityWarning	method_000182
+c	com/fs/starfarer/campaign/fleet/RepairTracker	shadow/starfarer_obf/class_000091
+	m	(FZ)V	advanceCRAndRepairs	method_000183
+	m	()V	showRepairsCompleteMessage	method_000184
+c	com/fs/starfarer/campaign/oOoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO	com/fs/starfarer/campaign/void
+c	com/fs/starfarer/campaign/ooOO	shadow/starfarer_obf/class_000093
+	m	(Lcom/fs/starfarer/campaign/CampaignState;Z)V	o00000	method_000186
+c	com/fs/starfarer/campaign/save/B	shadow/starfarer_obf/class_000094
+	m	(Ljava/lang/String;)V	<init>	<init>
+c	com/fs/starfarer/campaign/save/CampaignGameManager	shadow/starfarer_obf/class_000095
+	m	(Ljava/io/File;)V	super	method_000190
+	m	(Ljava/io/File;Ljava/io/File;)V	super	method_000191
+	m	(Ljava/lang/String;Lcom/fs/starfarer/campaign/oOoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO;Lcom/fs/starfarer/campaign/CampaignEngine$o;ZZ)Ljava/lang/String;	super	method_000192
+	m	(Ljava/io/File;)V	Ó00000	method_000193
+c	com/fs/starfarer/campaign/save/CampaignGameManager$2	shadow/starfarer_obf/class_000096
+	m	(II)V	o00000	method_000194
+c	com/fs/starfarer/campaign/save/D	shadow/starfarer_obf/class_000103
+	m	(Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;Lcom/fs/starfarer/campaign/save/D$Oo;)V	<init>	<init>
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000205
+	m	(Ljava/lang/String;Lcom/fs/starfarer/campaign/save/D$o;)V	Ò00000	method_000206
+c	com/fs/starfarer/campaign/save/D$Oo	com/fs/starfarer/campaign/save/O0OO$o
+c	com/fs/starfarer/campaign/save/D$o	com/fs/starfarer/campaign/save/O0OO$Oo
+c	com/fs/starfarer/campaign/save/F	com/fs/starfarer/campaign/save/return
+c	com/fs/starfarer/campaign/save/K	shadow/starfarer_obf/class_000104
+	m	(Lcom/fs/starfarer/campaign/save/SaveGameData;Lcom/fs/starfarer/campaign/save/SaveGameData;Lcom/fs/starfarer/campaign/ui/Y;FF)V	init	method_000207
+c	com/fs/starfarer/campaign/save/LoadGameDialog	shadow/starfarer_obf/class_000097
+	m	(Lcom/fs/starfarer/campaign/save/LoadGameDialog$Oo;Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
+	m	(F)V	advanceImpl	method_000196
+c	com/fs/starfarer/campaign/save/LoadGameDialog$3	shadow/starfarer_obf/class_000098
+	m	(Z)V	createImpl	method_000197
+c	com/fs/starfarer/campaign/save/LoadGameDialog$Oo	com/fs/starfarer/campaign/save/LoadGameDialog$Oo
+c	com/fs/starfarer/campaign/save/LoadGameDialog$o	shadow/starfarer_obf/class_000099
+	m	()V	createRow	method_000198
+c	com/fs/starfarer/campaign/save/SaveGameData	shadow/starfarer_obf/class_000105
+	m	()Ljava/lang/String;	getLocDesc	method_000208
+c	com/fs/starfarer/campaign/save/oooO	shadow/starfarer_obf/class_000106
+	m	(F)V	advanceImpl	method_000210
+	m	(Ljava/lang/String;)V	ô00000	method_000211
+	m	(Lcom/fs/starfarer/campaign/save/F;Lcom/fs/starfarer/ui/z;)V	<init>	<init>
+c	com/fs/starfarer/campaign/ui/D$o	com/fs/starfarer/campaign/ui/D$o
+c	com/fs/starfarer/campaign/ui/G	shadow/starfarer_obf/class_000107
+	m	(Lcom/fs/starfarer/campaign/ui/G$o;IILjava/awt/Color;Ljava/awt/Color;Ljava/awt/Color;)V	recreate	method_000212
+c	com/fs/starfarer/campaign/ui/G$o	com/fs/starfarer/campaign/ui/G$o
+c	com/fs/starfarer/campaign/ui/J	shadow/starfarer_obf/class_000108
+	m	(Lcom/fs/starfarer/campaign/econ/Submarket;Z)V	recreate	method_000213
+c	com/fs/starfarer/campaign/ui/J$o	shadow/starfarer_obf/class_000109
+	m	(Lcom/fs/starfarer/campaign/ui/J;Ljava/lang/String;)V	<init>	<init>
+c	com/fs/starfarer/campaign/ui/J$o$1	shadow/starfarer_obf/class_000110
+	m	(Z)V	createImpl	method_000215
+c	com/fs/starfarer/campaign/ui/K	shadow/starfarer_obf/class_000124
+	m	(FF)V	sizeChanged	method_000235
+c	com/fs/starfarer/campaign/ui/MarketConditionsWidget	shadow/starfarer_obf/class_000111
+	m	()V	create	method_000216
+c	com/fs/starfarer/campaign/ui/OOOo	shadow/starfarer_obf/class_000113
+	m	()V	Ò0O000	method_000218
+c	com/fs/starfarer/campaign/ui/UITable	com/fs/starfarer/campaign/ui/UITable
+c	com/fs/starfarer/campaign/ui/UITable$Oo	com/fs/starfarer/campaign/ui/UITable$Oo
+c	com/fs/starfarer/campaign/ui/Y	com/fs/starfarer/campaign/ui/oOooOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+c	com/fs/starfarer/campaign/ui/a	shadow/starfarer_obf/class_000118
+	m	(Lcom/fs/starfarer/campaign/econ/Submarket;)V	showSubmarketTextDialog	method_000225
+c	com/fs/starfarer/campaign/ui/d	shadow/starfarer_obf/class_000120
+	m	()V	Ø0O000	method_000231
+c	com/fs/starfarer/campaign/ui/fleet/B	shadow/starfarer_obf/class_000123
+	m	(F)V	advanceImpl	method_000234
+c	com/fs/starfarer/campaign/ui/intel/B	shadow/starfarer_obf/class_000139
+	m	()V	create	method_000250
+c	com/fs/starfarer/campaign/ui/intel/OooO	shadow/starfarer_obf/class_000126
+	m	(FFLcom/fs/starfarer/campaign/ui/intel/PlanetListV2;)V	<init>	<init>
+c	com/fs/starfarer/campaign/ui/intel/OooO$1	shadow/starfarer_obf/class_000127
+	m	(Z)V	createImpl	method_000238
+c	com/fs/starfarer/campaign/ui/intel/OooO$2	shadow/starfarer_obf/class_000128
+	m	(Z)V	createImpl	method_000239
+c	com/fs/starfarer/campaign/ui/intel/OooO$3	shadow/starfarer_obf/class_000129
+	m	(Z)V	createImpl	method_000240
+c	com/fs/starfarer/campaign/ui/intel/OooO$4	shadow/starfarer_obf/class_000130
+	m	(Z)V	createImpl	method_000241
+c	com/fs/starfarer/campaign/ui/intel/OooO$OOo	shadow/starfarer_obf/class_000131
+	m	(Lcom/fs/starfarer/campaign/ui/intel/OooO;Lcom/fs/starfarer/api/impl/PlanetSearchData$ResourceDepositsData;F)V	<init>	<init>
+c	com/fs/starfarer/campaign/ui/intel/PLPanel	shadow/starfarer_obf/class_000134
+	m	(FFZ)V	<init>	review_site_001286
+c	com/fs/starfarer/campaign/ui/intel/PlanetListV2	shadow/starfarer_obf/class_000135
+	m	(Lcom/fs/starfarer/campaign/ui/intel/ooOO;FFF)V	<init>	<init>
+c	com/fs/starfarer/campaign/ui/intel/PlanetListV2$o	shadow/starfarer_obf/class_000136
+	m	(Lcom/fs/starfarer/campaign/ui/intel/PlanetListV2;Lcom/fs/starfarer/campaign/ui/Y;Lcom/fs/starfarer/api/campaign/SectorEntityToken;)V	<init>	<init>
+c	com/fs/starfarer/campaign/ui/intel/StarSystemDisplay	shadow/starfarer_obf/class_000138
+	m	(FF)V	afterSizeFirstChanged	method_000249
+c	com/fs/starfarer/campaign/ui/intel/String	shadow/starfarer_obf/class_000133
+	m	(F)V	for	method_000244
+c	com/fs/starfarer/campaign/ui/intel/class	shadow/starfarer_obf/class_000125
+	m	()V	create	method_000236
+c	com/fs/starfarer/campaign/ui/intel/ooOO	com/fs/starfarer/campaign/ui/intel/new
+c	com/fs/starfarer/campaign/ui/m	shadow/starfarer_obf/class_000117
+	m	(Lcom/fs/starfarer/campaign/fleet/CampaignFleet;Lcom/fs/starfarer/campaign/fleet/CargoData;Ljava/lang/String;ZFFLcom/fs/starfarer/ui/U;)V	<init>	<init>
+	m	(F)V	advanceImpl	method_000223
+	m	()V	confirmTransaction	method_000224
+c	com/fs/starfarer/campaign/ui/marketinfo/CommodityDetailDialog	shadow/starfarer_obf/class_000141
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000252
+	m	(Lcom/fs/starfarer/campaign/ui/Y;Z)V	addCSRTooltips	method_000253
+	m	(Lcom/fs/starfarer/campaign/ui/Y;)V	addPIRTooltips	method_000254
+	m	(F)V	advanceImpl	method_000255
+	m	(Z)V	createUI	method_000256
+	m	(Lcom/fs/starfarer/campaign/ui/UITable;Lcom/fs/starfarer/campaign/ui/new;Ljava/lang/Object;)V	tableRowSelected	method_000257
+	m	(Lcom/fs/starfarer/ui/classnew;Lcom/fs/starfarer/campaign/ui/marketinfo/CommodityDetailDialog$o;)V	updateTextDescription	method_000258
+c	com/fs/starfarer/campaign/ui/marketinfo/CommodityDetailDialog$1	shadow/starfarer_obf/class_000142
+	m	(Z)V	createImpl	method_000259
+c	com/fs/starfarer/campaign/ui/marketinfo/CommodityDetailDialog$2	shadow/starfarer_obf/class_000143
+	m	(Z)V	createImpl	method_000260
+c	com/fs/starfarer/campaign/ui/marketinfo/CommodityDetailDialog$3	shadow/starfarer_obf/class_000144
+	m	(Z)V	createImpl	method_000261
+c	com/fs/starfarer/campaign/ui/marketinfo/CommodityDetailDialog$4	shadow/starfarer_obf/class_000145
+	m	(Z)V	createImpl	method_000262
+c	com/fs/starfarer/campaign/ui/marketinfo/CommodityDetailDialog$o	com/fs/starfarer/campaign/ui/marketinfo/CommodityDetailDialog$o
+c	com/fs/starfarer/campaign/ui/marketinfo/CommodityOverviewPanel	shadow/starfarer_obf/class_000146
+	m	(FF)V	sizeChanged	method_000263
+	m	(Lcom/fs/starfarer/campaign/ui/marketinfo/ooOO;)V	updateGroupTooltip	method_000264
+c	com/fs/starfarer/campaign/ui/marketinfo/CommodityPanel	shadow/starfarer_obf/class_000147
+	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Lcom/fs/starfarer/ui/newui/S;)V	<init>	<init>
+c	com/fs/starfarer/campaign/ui/marketinfo/CommodityRowV2	shadow/starfarer_obf/class_000148
+	m	(FF)V	sizeChanged	method_000266
+c	com/fs/starfarer/campaign/ui/marketinfo/CommodityTooltipFactory$1	shadow/starfarer_obf/class_000149
+	m	(Z)V	createImpl	method_000267
+c	com/fs/starfarer/campaign/ui/marketinfo/CommodityTooltipFactory$2	shadow/starfarer_obf/class_000150
+	m	(Z)V	createImpl	method_000268
+c	com/fs/starfarer/campaign/ui/marketinfo/CommodityTooltipFactory$o	shadow/starfarer_obf/class_000151
+	m	()Ljava/lang/String;	o00000	method_000269
+	m	()Ljava/lang/String;	Ò00000	method_000270
+c	com/fs/starfarer/campaign/ui/marketinfo/E	shadow/starfarer_obf/class_000200
+	m	(FF)V	sizeChanged	method_000348
+c	com/fs/starfarer/campaign/ui/marketinfo/EconomyOverviewPanel	shadow/starfarer_obf/class_000152
+	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Lcom/fs/starfarer/campaign/econ/CommodityOnMarket;Lcom/fs/starfarer/campaign/ui/marketinfo/EconomyOverviewPanel$o;I)Ljava/lang/String;	getTextForMouseover	method_000271
+	m	(FF)V	sizeChanged	method_000272
+	m	(Lcom/fs/starfarer/campaign/ui/marketinfo/ooOO;)V	updateGroupTooltip	method_000273
+c	com/fs/starfarer/campaign/ui/marketinfo/EconomyOverviewPanel$o	com/fs/starfarer/campaign/ui/marketinfo/EconomyOverviewPanel$o
+c	com/fs/starfarer/campaign/ui/marketinfo/ExistingIndustryPickerDialog	shadow/starfarer_obf/class_000153
+	m	()V	createUI	method_000274
+c	com/fs/starfarer/campaign/ui/marketinfo/GroundRaidTargetPickerDialog	shadow/starfarer_obf/class_000154
+	m	()V	addTooltips	method_000275
+	m	()V	createUI	method_000276
+c	com/fs/starfarer/campaign/ui/marketinfo/GroundRaidTargetPickerDialog$1	shadow/starfarer_obf/class_000155
+	m	(Z)V	createImpl	method_000277
+c	com/fs/starfarer/campaign/ui/marketinfo/GroundRaidTargetPickerDialog$2	shadow/starfarer_obf/class_000156
+	m	(Z)V	createImpl	method_000278
+c	com/fs/starfarer/campaign/ui/marketinfo/GroundRaidTargetPickerDialog$3	shadow/starfarer_obf/class_000157
+	m	(Z)V	createImpl	method_000279
+c	com/fs/starfarer/campaign/ui/marketinfo/GroundRaidTargetPickerDialog$4	shadow/starfarer_obf/class_000158
+	m	(Z)V	createImpl	method_000280
+c	com/fs/starfarer/campaign/ui/marketinfo/GroundRaidTargetPickerDialog$5	shadow/starfarer_obf/class_000159
+	m	(Z)V	createImpl	method_000281
+c	com/fs/starfarer/campaign/ui/marketinfo/H	shadow/starfarer_obf/class_000160
+	m	(FF)V	sizeChanged	method_000282
+c	com/fs/starfarer/campaign/ui/marketinfo/IndustryListPanel	shadow/starfarer_obf/class_000162
+	m	(Lcom/fs/starfarer/ui/public;I)V	dialogDismissed	method_000284
+	m	(FF)V	sizeChanged	method_000285
+c	com/fs/starfarer/campaign/ui/marketinfo/IndustryListPanel$2	shadow/starfarer_obf/class_000163
+	m	(Z)V	createImpl	method_000286
+c	com/fs/starfarer/campaign/ui/marketinfo/IndustryListPanel$3	shadow/starfarer_obf/class_000164
+	m	(Z)V	createImpl	method_000287
+c	com/fs/starfarer/campaign/ui/marketinfo/IndustryListPanel$4	shadow/starfarer_obf/class_000165
+	m	(Z)V	createImpl	method_000288
+c	com/fs/starfarer/campaign/ui/marketinfo/IndustryPickerDialog	shadow/starfarer_obf/class_000166
+	m	()V	createUI	method_000289
+	m	(Lcom/fs/starfarer/api/loading/IndustrySpecAPI;)V	updateTable	method_000290
+c	com/fs/starfarer/campaign/ui/marketinfo/MarketInfoPanel	shadow/starfarer_obf/class_000168
+	m	(FF)V	sizeChanged	method_000292
+c	com/fs/starfarer/campaign/ui/marketinfo/NearbyMarketDialog	shadow/starfarer_obf/class_000169
+	m	()V	createUI	method_000293
+	m	(Lcom/fs/starfarer/campaign/ui/UITable;Lcom/fs/starfarer/campaign/ui/new;Ljava/lang/Object;)V	tableRowSelected	method_000294
+c	com/fs/starfarer/campaign/ui/marketinfo/NearbyMarketDialog$1	shadow/starfarer_obf/class_000170
+	m	(Z)V	createImpl	method_000295
+c	com/fs/starfarer/campaign/ui/marketinfo/O	shadow/starfarer_obf/class_000167
+	m	(Lcom/fs/starfarer/campaign/econ/CommodityOnMarket;ZF)V	<init>	<init>
+c	com/fs/starfarer/campaign/ui/marketinfo/O0O0	shadow/starfarer_obf/class_000171
+	m	()V	createUI	method_000296
+	m	()V	updateTable	method_000297
+c	com/fs/starfarer/campaign/ui/marketinfo/O0O0$oo	shadow/starfarer_obf/class_000172
+	m	(FF)V	sizeChanged	method_000298
+c	com/fs/starfarer/campaign/ui/marketinfo/OO0o	shadow/starfarer_obf/class_000189
+	m	(F)V	advanceImpl	method_000323
+	m	(FF)V	sizeChanged	method_000324
+c	com/fs/starfarer/campaign/ui/marketinfo/OOooOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO	shadow/starfarer_obf/class_000174
+	m	()V	createUI	method_000301
+	m	()V	updateTable	method_000302
+c	com/fs/starfarer/campaign/ui/marketinfo/PlanetSurveyPanel	shadow/starfarer_obf/class_000176
+	m	()V	applySurveyResults	method_000304
+	m	(Lcom/fs/starfarer/campaign/ui/marketinfo/PlanetSurveyPanel$o;)V	showColonizeScreen	method_000305
+	m	()V	showOtherFactors	method_000306
+	m	()V	showSurveyResults	method_000307
+	m	(FF)V	sizeChanged	method_000308
+c	com/fs/starfarer/campaign/ui/marketinfo/PlanetSurveyPanel$5	shadow/starfarer_obf/class_000177
+	m	(Z)V	createImpl	method_000309
+c	com/fs/starfarer/campaign/ui/marketinfo/PlanetSurveyPanel$9	shadow/starfarer_obf/class_000178
+	m	(Z)V	createImpl	method_000310
+c	com/fs/starfarer/campaign/ui/marketinfo/PlanetSurveyPanel$o	com/fs/starfarer/campaign/ui/marketinfo/PlanetSurveyPanel$o
+c	com/fs/starfarer/campaign/ui/marketinfo/ShippingPanel$1	shadow/starfarer_obf/class_000180
+	m	(Z)V	createImpl	method_000312
+c	com/fs/starfarer/campaign/ui/marketinfo/V	shadow/starfarer_obf/class_000173
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000299
+	m	()V	createUI	method_000300
+c	com/fs/starfarer/campaign/ui/marketinfo/b	shadow/starfarer_obf/class_000182
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000315
+	m	(Lcom/fs/starfarer/ui/public;I)V	dialogDismissed	method_000316
+c	com/fs/starfarer/campaign/ui/marketinfo/b$2	shadow/starfarer_obf/class_000183
+	m	(Z)V	createImpl	method_000317
+c	com/fs/starfarer/campaign/ui/marketinfo/b$3	shadow/starfarer_obf/class_000184
+	m	(Z)V	createImpl	method_000318
+c	com/fs/starfarer/campaign/ui/marketinfo/b$5	shadow/starfarer_obf/class_000185
+	m	(Z)V	createImpl	method_000319
+c	com/fs/starfarer/campaign/ui/marketinfo/b$6	shadow/starfarer_obf/class_000186
+	m	(Z)V	createImpl	method_000320
+c	com/fs/starfarer/campaign/ui/marketinfo/b$8	shadow/starfarer_obf/class_000187
+	m	(Z)V	createImpl	method_000321
+c	com/fs/starfarer/campaign/ui/marketinfo/b$9	shadow/starfarer_obf/class_000188
+	m	()Ljava/lang/String;	getLogText	method_000322
+c	com/fs/starfarer/campaign/ui/marketinfo/cdd/A$o	com/fs/starfarer/campaign/ui/marketinfo/cdd/A$o
+c	com/fs/starfarer/campaign/ui/marketinfo/cdd/CommodityDetailDialogV2	shadow/starfarer_obf/class_000190
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000325
+	m	(Lcom/fs/starfarer/campaign/ui/Y;Lcom/fs/starfarer/campaign/ui/marketinfo/cdd/A$o;)V	addCSRTooltips	method_000326
+	m	(Z)V	createUI	method_000327
+	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;)V	updateFactionBasedValues	method_000328
+	m	()V	updateTables	method_000329
+c	com/fs/starfarer/campaign/ui/marketinfo/cdd/CommodityDetailDialogV2$1	shadow/starfarer_obf/class_000191
+	m	(Z)V	createImpl	method_000330
+c	com/fs/starfarer/campaign/ui/marketinfo/cdd/CommodityDetailDialogV2$3	shadow/starfarer_obf/class_000192
+	m	(Z)V	createImpl	method_000331
+c	com/fs/starfarer/campaign/ui/marketinfo/cdd/CommodityDetailDialogV2$4	shadow/starfarer_obf/class_000193
+	m	(Z)V	createImpl	method_000332
+c	com/fs/starfarer/campaign/ui/marketinfo/d	shadow/starfarer_obf/class_000202
+	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Lcom/fs/starfarer/api/campaign/econ/Industry;Lcom/fs/starfarer/campaign/ui/Y;)V	<init>	<init>
+	m	(FF)V	sizeChanged	method_000357
+c	com/fs/starfarer/campaign/ui/marketinfo/e	shadow/starfarer_obf/class_000208
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000364
+	m	()V	createUI	method_000365
+c	com/fs/starfarer/campaign/ui/marketinfo/e$1	shadow/starfarer_obf/class_000209
+	m	(Z)V	createImpl	method_000366
+c	com/fs/starfarer/campaign/ui/marketinfo/float	shadow/starfarer_obf/class_000194
+	m	(F)V	advanceImpl	method_000333
+	m	(Z)V	finishFast	method_000334
+	m	(FF)V	sizeChanged	method_000335
+c	com/fs/starfarer/campaign/ui/marketinfo/int	shadow/starfarer_obf/class_000161
+	m	(Lcom/fs/starfarer/campaign/econ/CommodityOnMarket;F)V	<init>	<init>
+c	com/fs/starfarer/campaign/ui/marketinfo/intnew	shadow/starfarer_obf/class_000196
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000339
+	m	()V	addCostTimeLabels	method_000340
+	m	()V	setNormalMode	method_000341
+	m	()V	setRemoveMode	method_000342
+	m	()V	setSwapMode	method_000343
+	m	(FF)V	sizeChanged	method_000344
+c	com/fs/starfarer/campaign/ui/marketinfo/newnew	shadow/starfarer_obf/class_000175
+	m	()V	ôOO000	method_000303
+c	com/fs/starfarer/campaign/ui/marketinfo/nullsuper	shadow/starfarer_obf/class_000181
+	m	(FF)V	sizeChanged	method_000313
+c	com/fs/starfarer/campaign/ui/marketinfo/o	shadow/starfarer_obf/class_000199
+	m	(FF)V	sizeChanged	method_000347
+c	com/fs/starfarer/campaign/ui/marketinfo/o0O0OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO	shadow/starfarer_obf/class_000198
+	m	(Lcom/fs/starfarer/campaign/econ/Market;Lcom/fs/starfarer/campaign/ui/marketinfo/newnew;Lcom/fs/starfarer/campaign/econ/CommodityOnMarket;F)V	<init>	<init>
+c	com/fs/starfarer/campaign/ui/marketinfo/o0Oo	shadow/starfarer_obf/class_000201
+	m	(F)V	advanceImpl	method_000350
+	m	()V	createUI	method_000351
+	m	()V	createUIFirstTime	method_000352
+	m	()V	int.new	method_000354
+	m	()V	return.new	method_000355
+	m	()Ljava/lang/String;	ØÒ0000	method_000353
+	m	()Ljava/lang/String;	ôÒ0000	method_000349
+c	com/fs/starfarer/campaign/ui/marketinfo/o0o0	shadow/starfarer_obf/class_000207
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000362
+	m	(FF)V	sizeChanged	method_000363
+c	com/fs/starfarer/campaign/ui/marketinfo/oOO0	shadow/starfarer_obf/class_000197
+	m	()V	createRow	method_000345
+c	com/fs/starfarer/campaign/ui/marketinfo/oOoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO	shadow/starfarer_obf/class_000203
+	m	(FF)V	sizeChanged	method_000358
+c	com/fs/starfarer/campaign/ui/marketinfo/oOoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO$1	shadow/starfarer_obf/class_000204
+	m	(Z)V	createImpl	method_000359
+c	com/fs/starfarer/campaign/ui/marketinfo/oOoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO$2	shadow/starfarer_obf/class_000205
+	m	(Z)V	createImpl	method_000360
+c	com/fs/starfarer/campaign/ui/marketinfo/ooOO	com/fs/starfarer/campaign/ui/marketinfo/C
+c	com/fs/starfarer/campaign/ui/marketinfo/privatesuper	shadow/starfarer_obf/class_000195
+	m	()V	createUI	method_000336
+	m	(I)V	dismiss	method_000337
+	m	()Ljava/lang/String;	ÔÓ0000	method_000338
+c	com/fs/starfarer/campaign/ui/marketinfo/voidnew	shadow/starfarer_obf/class_000206
+	m	(Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
+c	com/fs/starfarer/campaign/ui/new	com/fs/starfarer/campaign/ui/B
+c	com/fs/starfarer/campaign/ui/o00O	shadow/starfarer_obf/class_000140
+	m	()V	for.null	method_000251
+c	com/fs/starfarer/campaign/ui/o0OO	shadow/starfarer_obf/class_000119
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000226
+	m	(F)V	advanceImpl	method_000227
+	m	(FF)V	sizeChanged	method_000228
+	m	()V	twConfirm	method_000229
+	m	()Z	updateFlavorText	method_000230
+c	com/fs/starfarer/campaign/ui/oOOO	shadow/starfarer_obf/class_000210
+	m	(F)V	advanceImpl	method_000367
+	m	()V	confirmTransaction	method_000368
+	m	(FF)V	sizeChanged	method_000369
+c	com/fs/starfarer/campaign/ui/oOOO/C	shadow/starfarer_obf/class_000212
+	m	(Lcom/fs/starfarer/campaign/ui/oOOO/F;)V	<init>	<init>
+c	com/fs/starfarer/campaign/ui/oOOO/F	com/fs/starfarer/campaign/ui/oOOO/E
+c	com/fs/starfarer/campaign/ui/oOOO/o0OO	shadow/starfarer_obf/class_000211
+	m	(FF)V	sizeChanged	method_000370
+c	com/fs/starfarer/campaign/ui/private	shadow/starfarer_obf/class_000112
+	m	(F)V	advanceImpl	method_000217
+c	com/fs/starfarer/campaign/ui/supersuper	shadow/starfarer_obf/class_000115
+	m	(Lcom/fs/starfarer/ui/classnew;Lcom/fs/starfarer/campaign/fleet/FleetMember;)V	o00000	method_000220
+c	com/fs/starfarer/campaign/ui/supersuper$1	shadow/starfarer_obf/class_000116
+	m	(Z)V	createImpl	method_000221
+c	com/fs/starfarer/campaign/ui/trade/B	shadow/starfarer_obf/class_000216
+	m	()V	Object.if	method_000377
+c	com/fs/starfarer/campaign/ui/trade/CargoDataGridView$o	com/fs/starfarer/campaign/ui/trade/CargoDataGridView$o
+c	com/fs/starfarer/campaign/ui/trade/CargoItemStack	shadow/starfarer_obf/class_000213
+	m	()Ljava/lang/String;	getDisplayName	method_000372
+c	com/fs/starfarer/campaign/ui/trade/o0OO	shadow/starfarer_obf/class_000215
+	m	(Lcom/fs/starfarer/util/oOOO/C;Lcom/fs/starfarer/campaign/ui/trade/CargoDataGridView$o;I)V	cargoCellRightClicked	method_000374
+	m	(Lcom/fs/starfarer/campaign/ui/J;)V	updateTransactionWidgetItems	method_000375
+c	com/fs/starfarer/campaign/ui/trade/return	shadow/starfarer_obf/class_000217
+	m	(Lcom/fs/starfarer/campaign/ui/trade/return$o;IILjava/lang/String;)V	<init>	<init>
+c	com/fs/starfarer/campaign/ui/trade/return$o	com/fs/starfarer/campaign/ui/trade/o0OO$o
+c	com/fs/starfarer/codex/CodexData	shadow/starfarer_obf/class_000224
+	m	()V	<init>	<init>
+	m	()V	float	method_000394
+	m	()V	o00000	method_000395
+	m	()V	oO0000	method_000396
+	m	()V	while	method_000397
+	m	()V	Ô00000	method_000398
+	m	()V	ö00000	method_000399
+c	com/fs/starfarer/codex/OoOO	shadow/starfarer_obf/class_000225
+	m	()Ljava/lang/String;	super	method_000400
+c	com/fs/starfarer/codex/ui/D	shadow/starfarer_obf/class_000226
+	m	(Lcom/fs/starfarer/codex/OoOO;)V	setCategory	method_000401
+c	com/fs/starfarer/codex/ui/I	shadow/starfarer_obf/class_000229
+	m	(Lcom/fs/starfarer/loading/specs/BaseWeaponSpec;Lcom/fs/starfarer/campaign/CharacterStats;Lcom/fs/starfarer/combat/entities/ship/E;FFZZ)V	<init>	<init>
+c	com/fs/starfarer/codex/ui/I$O0	shadow/starfarer_obf/class_000230
+	m	(Lcom/fs/starfarer/codex/ui/I;)V	<init>	<init>
+c	com/fs/starfarer/codex/ui/VariantStatsPanel	shadow/starfarer_obf/class_000227
+	m	(Lcom/fs/starfarer/loading/specs/HullVariantSpec;)V	<init>	<init>
+c	com/fs/starfarer/codex/ui/return	shadow/starfarer_obf/class_000228
+	m	(FF)V	<init>	<init>
+c	com/fs/starfarer/codex2/A	shadow/starfarer_obf/class_000240
+	m	(Lcom/fs/starfarer/loading/specs/do;Lcom/fs/starfarer/combat/entities/ship/E;)Lcom/fs/starfarer/ui/impl/StandardTooltipV2Expandable;	o00000	method_000420
+c	com/fs/starfarer/codex2/B	shadow/starfarer_obf/class_000232
+	m	()V	createRow	method_000407
+c	com/fs/starfarer/codex2/CodexDetailPanel	shadow/starfarer_obf/class_000233
+	m	(FF)V	<init>	<init>
+	m	(Lcom/fs/starfarer/api/impl/codex/CodexEntryPlugin;Lcom/fs/starfarer/codex2/CodexDialog;)Lcom/fs/starfarer/ui/z;	createRelatedEntriesPanel	method_000409
+	m	(Ljava/lang/String;Ljava/util/Set;ZLcom/fs/starfarer/campaign/ui/UITable$Oo;)Lcom/fs/starfarer/ui/z;	createRelatedEntriesPanel	method_000410
+c	com/fs/starfarer/codex2/CodexDetailPanel$2	shadow/starfarer_obf/class_000234
+	m	(Z)V	createImpl	method_000412
+c	com/fs/starfarer/codex2/CodexDialog	shadow/starfarer_obf/class_000235
+	m	()V	öÒ0000	method_000414
+	m	()V	øÒ0000	method_000415
+c	com/fs/starfarer/codex2/CodexDialog$2	shadow/starfarer_obf/class_000236
+	m	(Z)V	createImpl	method_000416
+c	com/fs/starfarer/codex2/CodexDialog$3	shadow/starfarer_obf/class_000237
+	m	(Z)V	createImpl	method_000417
+c	com/fs/starfarer/codex2/CodexDialog$4	shadow/starfarer_obf/class_000238
+	m	(Z)V	createImpl	method_000418
+c	com/fs/starfarer/codex2/CodexDialog$5	shadow/starfarer_obf/class_000239
+	m	(Z)V	createImpl	method_000419
+c	com/fs/starfarer/combat/B/D	shadow/starfarer_obf/class_000245
+	m	(I)V	o00000	method_000435
+c	com/fs/starfarer/combat/B/oOOO	shadow/starfarer_obf/class_000246
+	m	(Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;Lcom/fs/starfarer/combat/B/D;Ljava/util/Map;)V	<init>	<init>
+c	com/fs/starfarer/combat/CombatFleetManager	shadow/starfarer_obf/class_000242
+	m	()V	<clinit>	<clinit>
+	m	(Lcom/fs/starfarer/combat/CombatFleetManager$DeploymentSpec;)V	deploy	method_000424
+c	com/fs/starfarer/combat/CombatFleetManager$DeploymentSpec	com/fs/starfarer/combat/CombatFleetManager$DeploymentSpec
+c	com/fs/starfarer/combat/CombatFleetManager$O0	com/fs/starfarer/combat/CombatFleetManager$O0
+c	com/fs/starfarer/combat/CombatState	shadow/starfarer_obf/class_000243
+	m	(Lcom/fs/starfarer/combat/entities/Ship$Oo;)V	giveCommand	method_000425
+	m	()V	showFullRetreatDialog	method_000427
+	m	(Ljava/lang/String;)V	showInfoDialog	method_000428
+	m	()V	showRetreatDialog	method_000429
+	m	()V	showSNDDialog	method_000430
+	m	()V	sleepTest	method_000431
+c	com/fs/starfarer/combat/E	shadow/starfarer_obf/class_000244
+	m	(Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;Lcom/fs/starfarer/combat/E$Oo;Lcom/fs/starfarer/combat/E$o;)V	<init>	<init>
+	m	(Ljava/lang/String;Lcom/fs/starfarer/combat/E$oo;)V	o00000	method_000434
+c	com/fs/starfarer/combat/E$Oo	com/fs/starfarer/combat/E$Oo
+c	com/fs/starfarer/combat/E$o	com/fs/starfarer/combat/E$o
+c	com/fs/starfarer/combat/E$oo	com/fs/starfarer/combat/E$oo
+c	com/fs/starfarer/combat/OoOO	shadow/starfarer_obf/class_000241
+	m	(Lcom/fs/starfarer/combat/entities/Ship;Lcom/fs/starfarer/combat/entities/Ship;Lorg/lwjgl/util/vector/Vector2f;)V	o00000	method_000422
+	m	()Lcom/fs/starfarer/loading/specs/HullVariantSpec;	ÒÔO000	method_000421
+c	com/fs/starfarer/combat/entities/BattlefieldWaypoint	shadow/starfarer_obf/class_000247
+	m	(ILorg/lwjgl/util/vector/Vector2f;Z)V	<init>	<init>
+c	com/fs/starfarer/combat/entities/Ship	shadow/starfarer_obf/class_000248
+	m	(Lorg/lwjgl/util/vector/Vector2f;Lcom/fs/starfarer/combat/o0OO/return;ZZFLjava/lang/Object;)Lcom/fs/starfarer/combat/entities/ship/void;	applyDamageInner	method_000439
+	m	()Ljava/lang/String;	getDisplayNameForTask	method_000440
+	m	()V	reportHeavyDamage	method_000441
+	m	(Ljava/lang/Object;)V	sendShipDestroyedMessage	method_000442
+c	com/fs/starfarer/combat/entities/Ship$Oo	com/fs/starfarer/combat/entities/Ship$Oo
+c	com/fs/starfarer/combat/entities/ship/A/String	shadow/starfarer_obf/class_000249
+	m	(FF)V	super	method_000443
+c	com/fs/starfarer/combat/entities/ship/C	com/fs/starfarer/combat/entities/ship/C
+c	com/fs/starfarer/combat/entities/ship/D	shadow/starfarer_obf/class_000250
+	m	(Lcom/fs/starfarer/combat/entities/Ship;Lcom/fs/starfarer/combat/entities/ship/C;Lcom/fs/starfarer/combat/entities/ship/D$o;)V	<init>	<init>
+c	com/fs/starfarer/combat/entities/ship/D$o	com/fs/starfarer/combat/entities/ship/D$o
+c	com/fs/starfarer/combat/entities/ship/E	com/fs/starfarer/combat/entities/ship/o0OO
+c	com/fs/starfarer/combat/entities/ship/null	shadow/starfarer_obf/class_000251
+	m	(Z)V	computeEffectiveStats	method_000445
+c	com/fs/starfarer/combat/entities/ship/oOOO	shadow/starfarer_obf/class_000252
+	m	(Z)V	Ò00000	method_000446
+c	com/fs/starfarer/combat/entities/ship/void	com/fs/starfarer/combat/entities/ship/G
+c	com/fs/starfarer/combat/o0OO/return	com/fs/starfarer/combat/E/F
+c	com/fs/starfarer/combat/ooOO/O0oO	shadow/starfarer_obf/class_000255
+	m	(Lcom/fs/starfarer/ui/_;Lcom/fs/starfarer/combat/ooOO/O0oO$o;)Lcom/fs/starfarer/combat/ooOO/T;	o00000	method_000450
+	m	()V	ÒÕ0000	method_000452
+	m	()V	øÔ0000	method_000451
+	m	(Ljava/lang/Object;ZLcom/fs/starfarer/combat/ooOO/o0oo;Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;Z)V	<init>	<init>
+c	com/fs/starfarer/combat/ooOO/O0oO$o	com/fs/starfarer/combat/new/J$o
+c	com/fs/starfarer/combat/ooOO/T	com/fs/starfarer/combat/new/oOOo
+c	com/fs/starfarer/combat/ooOO/V	shadow/starfarer_obf/class_000260
+	m	(Lcom/fs/starfarer/combat/entities/BattlefieldWaypoint;)V	syncWith	method_000459
+c	com/fs/starfarer/combat/ooOO/null	shadow/starfarer_obf/class_000253
+	m	(Lcom/fs/starfarer/combat/CombatFleetManager$O0;)V	<init>	<init>
+c	com/fs/starfarer/combat/ooOO/null$o	shadow/starfarer_obf/class_000254
+	m	(Lcom/fs/starfarer/combat/ooOO/null;Lcom/fs/starfarer/combat/entities/Ship;Z)V	<init>	<init>
+c	com/fs/starfarer/combat/ooOO/o0oo	com/fs/starfarer/combat/new/b
+c	com/fs/starfarer/combat/ooOO/oooo	shadow/starfarer_obf/class_000258
+	m	(Ljava/lang/Object;ZLcom/fs/starfarer/combat/ooOO/o0oo;)V	syncWith	method_000457
+c	com/fs/starfarer/combat/ooOO/super	shadow/starfarer_obf/class_000257
+	m	(Lcom/fs/starfarer/combat/CombatFleetManager$O0;)V	waitForTaskTargetSelection	method_000456
+c	com/fs/starfarer/combat/public	shadow/starfarer_obf/class_000261
+	m	()Ljava/lang/String;	Ô00000	method_000460
+c	com/fs/starfarer/combat/systems/D	shadow/starfarer_obf/class_000262
+	m	(F)V	advanceImpl	method_000461
+c	com/fs/starfarer/combat/systems/F	shadow/starfarer_obf/class_000263
+	m	(F)V	advance	method_000462
+c	com/fs/starfarer/combat/systems/M	shadow/starfarer_obf/class_000266
+	m	(F)V	advanceImpl	method_000465
+c	com/fs/starfarer/combat/systems/P	shadow/starfarer_obf/class_000264
+	m	(FZ)Z	raiseFlux	method_000463
+c	com/fs/starfarer/combat/systems/WeaponGroup	com/fs/starfarer/combat/systems/WeaponGroup
+c	com/fs/starfarer/combat/systems/int	shadow/starfarer_obf/class_000265
+	m	(F)V	advanceImpl	method_000464
+c	com/fs/starfarer/combat/systems/o00O	com/fs/starfarer/combat/systems/o00O
+c	com/fs/starfarer/combat/tasks/CombatTaskManager	shadow/starfarer_obf/class_000267
+	m	()V	orderFullRetreat	method_000466
+c	com/fs/starfarer/coreui/B	shadow/starfarer_obf/class_000290
+	m	(I)V	dismiss	method_000500
+c	com/fs/starfarer/coreui/CaptainPickerDialog	shadow/starfarer_obf/class_000292
+	m	()V	recreate	review_site_002844
+	m	(F)V	advance	method_000504
+	m	(F)V	renderImpl	method_000505
+c	com/fs/starfarer/coreui/D	shadow/starfarer_obf/class_000308
+	m	(Lcom/fs/starfarer/campaign/fleet/CargoData;Lcom/fs/starfarer/campaign/fleet/FleetData;)V	<init>	<init>
+	m	(F)V	advanceImpl	method_000531
+c	com/fs/starfarer/coreui/D$Oo	shadow/starfarer_obf/class_000310
+	m	(Lcom/fs/starfarer/campaign/fleet/CargoData;)V	<init>	<init>
+c	com/fs/starfarer/coreui/D$o	shadow/starfarer_obf/class_000311
+	m	(Lcom/fs/starfarer/campaign/fleet/CargoData;)V	<init>	<init>
+c	com/fs/starfarer/coreui/D$o0	shadow/starfarer_obf/class_000312
+	m	(Lcom/fs/starfarer/campaign/fleet/CargoData;)V	<init>	<init>
+c	com/fs/starfarer/coreui/D$oo	shadow/starfarer_obf/class_000309
+	m	(Lcom/fs/starfarer/campaign/fleet/CargoData;)V	<init>	<init>
+c	com/fs/starfarer/coreui/K	shadow/starfarer_obf/class_000325
+	m	(Lcom/fs/starfarer/api/campaign/PersonImportance;F)V	<init>	<init>
+c	com/fs/starfarer/coreui/OOooOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO	shadow/starfarer_obf/class_000323
+	m	(F)Lcom/fs/starfarer/ui/oO0o;	createSkillPointsLabel	method_000553
+	m	(FF)V	sizeChanged	method_000554
+	m	()V	updateSkillsLabel	method_000555
+c	com/fs/starfarer/coreui/OOooOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO$2	shadow/starfarer_obf/class_000324
+	m	(Z)V	createImpl	method_000556
+c	com/fs/starfarer/coreui/Oo0o	shadow/starfarer_obf/class_000326
+	m	(Lcom/fs/starfarer/campaign/CharacterStats;F)V	<init>	<init>
+c	com/fs/starfarer/coreui/P	shadow/starfarer_obf/class_000307
+	m	()V	recreate	method_000529
+c	com/fs/starfarer/coreui/Stringnew$12	shadow/starfarer_obf/class_000304
+	m	()Ljava/lang/String;	new	method_000526
+	m	()Ljava/lang/String;	o00000	method_000525
+c	com/fs/starfarer/coreui/Stringnew$5	shadow/starfarer_obf/class_000305
+	m	()Ljava/lang/String;	new	method_000527
+c	com/fs/starfarer/coreui/Y	shadow/starfarer_obf/class_000303
+	m	()V	int.null	method_000524
+c	com/fs/starfarer/coreui/dosuper	com/fs/starfarer/coreui/OO0o
+c	com/fs/starfarer/coreui/floatsuper$1	shadow/starfarer_obf/class_000296
+	m	()Ljava/lang/String;	Õ00000	method_000510
+c	com/fs/starfarer/coreui/floatsuper$2	shadow/starfarer_obf/class_000297
+	m	()Ljava/lang/String;	Õ00000	method_000511
+c	com/fs/starfarer/coreui/floatsuper$o	shadow/starfarer_obf/class_000298
+	m	(Lcom/fs/starfarer/coreui/floatsuper$oo;FFF)V	<init>	<init>
+	m	(F)V	advanceImpl	method_000513
+c	com/fs/starfarer/coreui/floatsuper$oo	com/fs/starfarer/coreui/O0oo$oo
+c	com/fs/starfarer/coreui/h	shadow/starfarer_obf/class_000336
+	m	(Lcom/fs/starfarer/campaign/fleet/CargoData;Lcom/fs/starfarer/campaign/fleet/FleetData;Lcom/fs/starfarer/campaign/fleet/CampaignFleet;)V	<init>	<init>
+	m	(F)V	advanceImpl	method_000577
+	m	()V	Òõ0000	method_000578
+c	com/fs/starfarer/coreui/h$o	shadow/starfarer_obf/class_000337
+	m	(Ljava/lang/String;Ljava/awt/Color;Ljava/lang/String;)V	<init>	<init>
+c	com/fs/starfarer/coreui/i	shadow/starfarer_obf/class_000315
+	m	(Lcom/fs/starfarer/campaign/fleet/FleetMember;Lcom/fs/starfarer/coreui/i$o;Z)V	<init>	<init>
+c	com/fs/starfarer/coreui/i$o	com/fs/starfarer/coreui/interfacesuper$o
+c	com/fs/starfarer/coreui/o	shadow/starfarer_obf/class_000322
+	m	(Lcom/fs/starfarer/campaign/fleet/FleetMember;Lcom/fs/starfarer/ui/z;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
+c	com/fs/starfarer/coreui/o00O	shadow/starfarer_obf/class_000314
+	m	(I)V	dismiss	method_000537
+	m	(Lcom/fs/starfarer/coreui/P;)V	notifySelected	method_000538
+c	com/fs/starfarer/coreui/o0OO	shadow/starfarer_obf/class_000299
+	m	(F)V	advanceImpl	method_000515
+	m	(Lcom/fs/starfarer/ui/public;I)V	dialogDismissed	method_000516
+	m	(Lcom/fs/starfarer/ui/classnew;)V	Ø00000	method_000519
+c	com/fs/starfarer/coreui/o0OO$1	shadow/starfarer_obf/class_000300
+	m	(Z)V	createImpl	method_000520
+c	com/fs/starfarer/coreui/o0OO$2	shadow/starfarer_obf/class_000301
+	m	(Z)V	createImpl	method_000521
+c	com/fs/starfarer/coreui/oOOO/E	shadow/starfarer_obf/class_000288
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	o00000	method_000497
+c	com/fs/starfarer/coreui/oOOO/J	shadow/starfarer_obf/class_000271
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	o00000	method_000474
+c	com/fs/starfarer/coreui/oOOO/L	shadow/starfarer_obf/class_000285
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	o00000	method_000494
+c	com/fs/starfarer/coreui/oOOO/OoOo	shadow/starfarer_obf/class_000274
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	o00000	method_000482
+c	com/fs/starfarer/coreui/oOOO/OoooOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO$1	shadow/starfarer_obf/class_000283
+	m	(Z)V	createImpl	method_000492
+c	com/fs/starfarer/coreui/oOOO/R	shadow/starfarer_obf/class_000275
+	m	(Lcom/fs/starfarer/api/ui/MapFilterData;FZ)V	<init>	<init>
+c	com/fs/starfarer/coreui/oOOO/R$1	shadow/starfarer_obf/class_000276
+	m	(Z)V	createImpl	method_000484
+c	com/fs/starfarer/coreui/oOOO/R$2	shadow/starfarer_obf/class_000277
+	m	(Z)V	createImpl	method_000485
+c	com/fs/starfarer/coreui/oOOO/R$3	shadow/starfarer_obf/class_000278
+	m	(Z)V	createImpl	method_000486
+c	com/fs/starfarer/coreui/oOOO/R$4	shadow/starfarer_obf/class_000279
+	m	(Z)V	createImpl	method_000487
+c	com/fs/starfarer/coreui/oOOO/R$5	shadow/starfarer_obf/class_000280
+	m	(Z)V	createImpl	method_000488
+c	com/fs/starfarer/coreui/oOOO/R$6	shadow/starfarer_obf/class_000281
+	m	(Z)V	createImpl	method_000489
+c	com/fs/starfarer/coreui/oOOO/V	shadow/starfarer_obf/class_000272
+	m	(Lcom/fs/starfarer/api/campaign/SectorEntityToken;Z)Ljava/lang/String;	getNameForSource	method_000476
+	m	(Lcom/fs/starfarer/api/campaign/SectorEntityToken;)V	layInCourseForNextStep	method_000477
+	m	(FF)V	sizeChanged	method_000478
+	m	()V	update	method_000479
+c	com/fs/starfarer/coreui/oOOO/Y	shadow/starfarer_obf/class_000282
+	m	(Lcom/fs/starfarer/api/campaign/SectorEntityToken;Ljava/lang/String;Ljava/awt/Color;ZLjava/lang/String;Ljava/lang/String;Ljava/util/Set;FFLcom/fs/starfarer/ui/newui/Oo0O;)V	<init>	<init>
+	m	(FF)V	createMap	method_000491
+c	com/fs/starfarer/coreui/oOOO/_	shadow/starfarer_obf/class_000284
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	o00000	method_000493
+c	com/fs/starfarer/coreui/oOOO/float	shadow/starfarer_obf/class_000286
+	m	(F)V	advanceImpl	method_000495
+c	com/fs/starfarer/coreui/oOOO/ifsuper	shadow/starfarer_obf/class_000287
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	o00000	method_000496
+c	com/fs/starfarer/coreui/oOOO/oooOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO	shadow/starfarer_obf/class_000270
+	m	(Lcom/fs/starfarer/coreui/oOOO/void;)V	<init>	<init>
+	m	()V	this.return	method_000473
+c	com/fs/starfarer/coreui/oOOO/void	shadow/starfarer_obf/class_000269
+	m	(Lcom/fs/starfarer/coreui/oOOO/void$o;FFLcom/fs/starfarer/ui/newui/S;)V	<init>	<init>
+c	com/fs/starfarer/coreui/oOOO/void$o	com/fs/starfarer/coreui/A/G$o
+c	com/fs/starfarer/coreui/oOoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO	shadow/starfarer_obf/class_000294
+	m	(Ljava/lang/String;Lcom/fs/starfarer/api/util/Highlights;Lcom/fs/starfarer/campaign/CharacterStats;Lcom/fs/starfarer/campaign/CharacterStats;Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
+c	com/fs/starfarer/coreui/oo0O	shadow/starfarer_obf/class_000295
+	m	()V	createUI	method_000509
+c	com/fs/starfarer/coreui/ooO0	shadow/starfarer_obf/class_000316
+	m	()V	doConfirmActions	method_000541
+	m	(Ljava/lang/String;)Lcom/fs/starfarer/coreui/ooO0$oo;	getRequirementsText	method_000542
+	m	()V	int.class	method_000544
+	m	(Ljava/util/List;Z)V	o00000	method_000543
+	m	()V	ÕØ0000	method_000545
+c	com/fs/starfarer/coreui/ooO0$2	shadow/starfarer_obf/class_000317
+	m	(Z)V	createImpl	method_000546
+c	com/fs/starfarer/coreui/ooO0$4	shadow/starfarer_obf/class_000318
+	m	(Z)V	createImpl	method_000547
+c	com/fs/starfarer/coreui/ooO0$5	shadow/starfarer_obf/class_000319
+	m	(Z)V	createImpl	method_000548
+c	com/fs/starfarer/coreui/ooO0$6	shadow/starfarer_obf/class_000320
+	m	(Z)V	createImpl	method_000549
+c	com/fs/starfarer/coreui/ooO0$oo	com/fs/starfarer/coreui/k$oo
+c	com/fs/starfarer/coreui/ooOO	shadow/starfarer_obf/class_000291
+	m	()Ljava/lang/String;	getFuelUseStr	method_000502
+c	com/fs/starfarer/coreui/refit/C	shadow/starfarer_obf/class_000375
+	m	(Lcom/fs/starfarer/coreui/refit/U;)V	<init>	<init>
+c	com/fs/starfarer/coreui/refit/C$1	shadow/starfarer_obf/class_000376
+	m	(Z)V	createImpl	method_000642
+c	com/fs/starfarer/coreui/refit/C$10	shadow/starfarer_obf/class_000377
+	m	(Z)V	createImpl	method_000643
+c	com/fs/starfarer/coreui/refit/C$12	shadow/starfarer_obf/class_000379
+	m	(Z)V	createImpl	method_000645
+c	com/fs/starfarer/coreui/refit/C$13	shadow/starfarer_obf/class_000380
+	m	(Z)V	createImpl	method_000646
+c	com/fs/starfarer/coreui/refit/C$2	shadow/starfarer_obf/class_000381
+	m	(Z)V	createImpl	method_000647
+c	com/fs/starfarer/coreui/refit/C$3	shadow/starfarer_obf/class_000382
+	m	(Z)V	createImpl	method_000648
+c	com/fs/starfarer/coreui/refit/C$4	shadow/starfarer_obf/class_000383
+	m	(Z)V	createImpl	method_000649
+c	com/fs/starfarer/coreui/refit/C$5	shadow/starfarer_obf/class_000384
+	m	(Z)V	createImpl	method_000650
+c	com/fs/starfarer/coreui/refit/C$6	shadow/starfarer_obf/class_000385
+	m	(Z)V	createImpl	method_000651
+c	com/fs/starfarer/coreui/refit/C$7	shadow/starfarer_obf/class_000386
+	m	(Z)V	createImpl	method_000652
+c	com/fs/starfarer/coreui/refit/C$8	shadow/starfarer_obf/class_000387
+	m	(Z)V	createImpl	method_000653
+c	com/fs/starfarer/coreui/refit/C$9	shadow/starfarer_obf/class_000388
+	m	(Z)V	createImpl	method_000654
+c	com/fs/starfarer/coreui/refit/D	shadow/starfarer_obf/class_000338
+	m	(F)V	advanceImpl	method_000580
+c	com/fs/starfarer/coreui/refit/FighterPickerDialog	shadow/starfarer_obf/class_000339
+	m	(Lcom/fs/starfarer/api/campaign/CargoAPI;Lcom/fs/starfarer/api/campaign/CoreUIAPI;Lcom/fs/starfarer/api/campaign/SectorEntityToken;)Ljava/util/List;	getCombinedAvailable	method_000581
+	m	(F)V	renderImpl	method_000582
+	m	()V	updateUI	method_000583
+c	com/fs/starfarer/coreui/refit/FighterPickerDialog$o	com/fs/starfarer/coreui/refit/FighterPickerDialog$o
+c	com/fs/starfarer/coreui/refit/ManageVariantsDialog	shadow/starfarer_obf/class_000341
+	m	(Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;Lcom/fs/starfarer/coreui/refit/U;Lcom/fs/starfarer/loading/specs/HullVariantSpec;)V	<init>	<init>
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000587
+c	com/fs/starfarer/coreui/refit/ManageVariantsDialog$Oo	shadow/starfarer_obf/class_000342
+	m	(Lcom/fs/starfarer/coreui/refit/ManageVariantsDialog;Lcom/fs/starfarer/loading/specs/HullVariantSpec;)V	<init>	<init>
+c	com/fs/starfarer/coreui/refit/ModPickerDialogV3	shadow/starfarer_obf/class_000343
+	m	()V	<clinit>	<clinit>
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000590
+	m	()V	createUI	method_000591
+	m	(Lcom/fs/starfarer/campaign/ui/UITable;Lcom/fs/starfarer/campaign/ui/new;Ljava/lang/Object;)V	tableRowSelected	method_000592
+c	com/fs/starfarer/coreui/refit/ModPickerDialogV3$1	shadow/starfarer_obf/class_000344
+	m	(Z)V	createImpl	method_000593
+c	com/fs/starfarer/coreui/refit/ModPickerDialogV3$PermaModInfoWidget$8	shadow/starfarer_obf/class_000346
+	m	(Z)V	createImpl	review_site_003246
+c	com/fs/starfarer/coreui/refit/ModPickerDialogV3$PermaModInfoWidget$9	shadow/starfarer_obf/class_000347
+	m	(Z)V	createImpl	method_000596
+c	com/fs/starfarer/coreui/refit/ModWidget	shadow/starfarer_obf/class_000348
+	m	(Lcom/fs/starfarer/coreui/refit/U;Lcom/fs/starfarer/coreui/refit/C;)V	<init>	<init>
+c	com/fs/starfarer/coreui/refit/ModWidget$1	shadow/starfarer_obf/class_000349
+	m	(Z)V	createImpl	method_000598
+c	com/fs/starfarer/coreui/refit/O0oO	shadow/starfarer_obf/class_000371
+	m	(Lcom/fs/starfarer/loading/specs/HullVariantSpec;)V	syncWithVariant	method_000631
+c	com/fs/starfarer/coreui/refit/OOoO	shadow/starfarer_obf/class_000390
+	m	(Lcom/fs/starfarer/ui/public$o;)V	showUnsavedChangesDialog	method_000656
+c	com/fs/starfarer/coreui/refit/T	shadow/starfarer_obf/class_000351
+	m	(Lcom/fs/starfarer/campaign/CharacterStats;Lcom/fs/starfarer/combat/entities/ship/E;Lcom/fs/starfarer/coreui/refit/WeaponPickerDialog$o;FFFZZZ)V	<init>	<init>
+c	com/fs/starfarer/coreui/refit/U	shadow/starfarer_obf/class_000356
+	m	(Z)V	saveCurrentVariant	method_000606
+c	com/fs/starfarer/coreui/refit/WeaponGroupDialog	shadow/starfarer_obf/class_000357
+c	com/fs/starfarer/coreui/refit/WeaponGroupDialog$Oo	shadow/starfarer_obf/class_000358
+	m	(Lcom/fs/starfarer/coreui/refit/WeaponGroupDialog;)V	<init>	<init>
+c	com/fs/starfarer/coreui/refit/WeaponGroupDialog$o	shadow/starfarer_obf/class_000359
+	m	(Lcom/fs/starfarer/coreui/refit/WeaponGroupDialog;Lcom/fs/starfarer/loading/specs/BaseWeaponSpec;Lcom/fs/starfarer/loading/specs/Z;)V	<init>	<init>
+c	com/fs/starfarer/coreui/refit/WeaponGroupDialog$oo	shadow/starfarer_obf/class_000360
+	m	(Lcom/fs/starfarer/coreui/refit/WeaponGroupDialog;ILcom/fs/starfarer/api/loading/WeaponGroupSpec;)V	<init>	<init>
+c	com/fs/starfarer/coreui/refit/WeaponPickerDialog	shadow/starfarer_obf/class_000361
+	m	(Lcom/fs/starfarer/api/campaign/CargoAPI;Lcom/fs/starfarer/api/campaign/CoreUIAPI;Lcom/fs/starfarer/api/campaign/SectorEntityToken;)Ljava/util/List;	getCombinedAvailable	method_000611
+	m	(F)V	renderImpl	method_000612
+	m	()V	ÕO0000	method_000613
+c	com/fs/starfarer/coreui/refit/WeaponPickerDialog$o	com/fs/starfarer/coreui/refit/WeaponPickerDialog$o
+c	com/fs/starfarer/coreui/refit/auto/E	shadow/starfarer_obf/class_000363
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000615
+	m	()V	public	method_000619
+	m	(Lcom/fs/starfarer/loading/specs/HullVariantSpec;I)V	setPreview	method_000617
+	m	()Ljava/lang/String;	ÒO0000	method_000618
+c	com/fs/starfarer/coreui/refit/auto/F	shadow/starfarer_obf/class_000365
+	m	()V	<init>	<init>
+c	com/fs/starfarer/coreui/refit/auto/FleetActionMenu	shadow/starfarer_obf/class_000368
+	m	(F)V	Ò00000	method_000628
+c	com/fs/starfarer/coreui/refit/auto/FleetActionMenu$1	shadow/starfarer_obf/class_000369
+	m	(Z)V	createImpl	method_000629
+c	com/fs/starfarer/coreui/refit/auto/FleetActionMenu$2	shadow/starfarer_obf/class_000370
+	m	(Z)V	createImpl	method_000630
+c	com/fs/starfarer/coreui/refit/auto/I	shadow/starfarer_obf/class_000364
+	m	(Lcom/fs/starfarer/coreui/refit/auto/E;Lcom/fs/starfarer/coreui/refit/auto/oOOO;Lcom/fs/starfarer/ui/z;)V	<init>	<init>
+c	com/fs/starfarer/coreui/refit/auto/O0oOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO	shadow/starfarer_obf/class_000367
+	m	(ILcom/fs/starfarer/api/combat/ShipVariantAPI;)V	clearFighterSlot	method_000624
+	m	(Lcom/fs/starfarer/api/loading/WeaponSlotAPI;Lcom/fs/starfarer/api/combat/ShipVariantAPI;)V	clearWeaponSlot	method_000625
+c	com/fs/starfarer/coreui/refit/auto/new	shadow/starfarer_obf/class_000366
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000622
+	m	()V	createUI	method_000623
+c	com/fs/starfarer/coreui/refit/auto/oOOO	com/fs/starfarer/coreui/refit/auto/A
+c	com/fs/starfarer/coreui/refit/auto/oOOO$1	shadow/starfarer_obf/class_000362
+	m	(Z)V	createImpl	method_000614
+c	com/fs/starfarer/coreui/refit/interface$3	shadow/starfarer_obf/class_000354
+	m	(Z)V	createImpl	method_000604
+c	com/fs/starfarer/coreui/refit/interface$6	shadow/starfarer_obf/class_000355
+	m	(Z)V	createImpl	method_000605
+c	com/fs/starfarer/coreui/refit/new	shadow/starfarer_obf/class_000350
+	m	(Lcom/fs/starfarer/campaign/CharacterStats;Lcom/fs/starfarer/coreui/refit/U;Lcom/fs/starfarer/coreui/refit/FighterPickerDialog$o;FFFZZZ)V	<init>	<init>
+c	com/fs/starfarer/coreui/refit/o0OO	shadow/starfarer_obf/class_000372
+	m	(F)V	advanceImpl	method_000632
+c	com/fs/starfarer/coreui/refit/super	shadow/starfarer_obf/class_000373
+	m	(ILcom/fs/starfarer/loading/specs/HullVariantSpec;)V	clearFighterSlot	method_000633
+	m	(Lcom/fs/starfarer/loading/specs/Z;Lcom/fs/starfarer/loading/specs/HullVariantSpec;)V	clearSlot	method_000634
+	m	(ILcom/fs/starfarer/coreui/refit/FighterPickerDialog$o;ZLcom/fs/starfarer/loading/specs/HullVariantSpec;)V	insertInFighterSlot	method_000635
+	m	(Lcom/fs/starfarer/loading/specs/Z;Lcom/fs/starfarer/coreui/refit/WeaponPickerDialog$o;ZLcom/fs/starfarer/loading/specs/HullVariantSpec;)V	insertInSlot	method_000636
+c	com/fs/starfarer/coreui/refit/supersuper	shadow/starfarer_obf/class_000374
+	m	()V	showPersonalityDialog	method_000638
+	m	(Lcom/fs/starfarer/loading/specs/HullVariantSpec;)V	syncWithVariant	method_000639
+	m	(Lcom/fs/starfarer/campaign/fleet/FleetMember;)V	setFleetMember	method_000637
+c	com/fs/starfarer/coreui/refit/wgd2/B	shadow/starfarer_obf/class_000391
+	m	(F)V	advanceImpl	method_000657
+	m	()V	createRow	method_000658
+c	com/fs/starfarer/coreui/refit/wgd2/C	shadow/starfarer_obf/class_000397
+	m	()V	createRow	method_000665
+c	com/fs/starfarer/coreui/refit/wgd2/D	shadow/starfarer_obf/class_000392
+	m	(Lcom/fs/starfarer/loading/specs/HullVariantSpec;ILcom/fs/starfarer/api/loading/WeaponGroupSpec;)V	<init>	<init>
+	m	(F)V	advanceImpl	method_000660
+c	com/fs/starfarer/coreui/refit/wgd2/WeaponGroupDialogV2$2	shadow/starfarer_obf/class_000394
+	m	(Z)V	createImpl	method_000662
+c	com/fs/starfarer/coreui/refit/wgd2/WeaponGroupDialogV2$3	shadow/starfarer_obf/class_000395
+	m	(Z)V	createImpl	method_000663
+c	com/fs/starfarer/coreui/refit/wgd2/WeaponGroupDialogV2$4	shadow/starfarer_obf/class_000396
+	m	(Z)V	createImpl	method_000664
+c	com/fs/starfarer/coreui/refit/wgd2/oOOO	shadow/starfarer_obf/class_000398
+	m	()V	createRow	method_000666
+c	com/fs/starfarer/coreui/t	shadow/starfarer_obf/class_000328
+	m	(Lcom/fs/starfarer/api/characters/PersonAPI;)V	showUnremovable	method_000562
+	m	()V	Ôo0000	method_000564
+c	com/fs/starfarer/coreui/t$1	shadow/starfarer_obf/class_000329
+	m	(Z)V	createImpl	method_000565
+c	com/fs/starfarer/coreui/t$10	shadow/starfarer_obf/class_000334
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;)V	createDescription	method_000570
+	m	()Ljava/lang/String;	getLogText	method_000571
+	m	()Ljava/lang/String;	getTitle	method_000572
+c	com/fs/starfarer/coreui/t$11	shadow/starfarer_obf/class_000335
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;)V	createDescription	method_000573
+	m	()Ljava/lang/String;	getLogText	method_000574
+	m	()Ljava/lang/String;	getTitle	method_000575
+c	com/fs/starfarer/coreui/t$2	shadow/starfarer_obf/class_000330
+	m	(Z)V	createImpl	method_000566
+c	com/fs/starfarer/coreui/t$4	shadow/starfarer_obf/class_000332
+	m	(Z)V	createImpl	method_000568
+c	com/fs/starfarer/coreui/t$7	shadow/starfarer_obf/class_000333
+	m	(Z)V	createImpl	method_000569
+c	com/fs/starfarer/coreui/voidnew	shadow/starfarer_obf/class_000399
+	m	(ZLcom/fs/starfarer/api/campaign/SectorEntityToken;Z)V	<init>	<init>
+	m	(Lcom/fs/starfarer/util/oOOO/new;)V	processInputImpl	method_000668
+c	com/fs/starfarer/launcher/ModManager	shadow/starfarer_obf/class_000402
+	m	()V	saveEnabledModList	method_000671
+	m	()V	updateList	method_000672
+c	com/fs/starfarer/launcher/ModManager$1	shadow/starfarer_obf/class_000403
+	m	(Ljava/io/File;)Z	accept	method_000673
+c	com/fs/starfarer/launcher/ModManager$ModSpec	shadow/starfarer_obf/class_000404
+	m	()Ljava/lang/String;	toString	method_000674
+c	com/fs/starfarer/launcher/StarfarerLauncherUI$o0	shadow/starfarer_obf/class_000405
+	m	()V	<init>	<init>
+c	com/fs/starfarer/launcher/StarfarerLauncherUI$o0$2	shadow/starfarer_obf/class_000406
+	m	(Ljava/awt/event/ActionEvent;)V	actionPerformed	method_000676
+c	com/fs/starfarer/launcher/new	shadow/starfarer_obf/class_000401
+	m	(Ljava/awt/Frame;)V	<init>	<init>
+c	com/fs/starfarer/launcher/opengl/C	shadow/starfarer_obf/class_000411
+	m	(Lcom/fs/starfarer/launcher/opengl/GLLauncher;Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000686
+	m	(F)V	advanceImpl	method_000687
+	m	()I	getSelectedSamples	method_000688
+	m	()V	ÕÖ0000	method_000689
+c	com/fs/starfarer/launcher/opengl/C$1	shadow/starfarer_obf/class_000412
+	m	(Z)V	createImpl	method_000690
+c	com/fs/starfarer/launcher/opengl/GLLauncher	shadow/starfarer_obf/class_000407
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000677
+	m	(FLcom/fs/starfarer/util/oOOO/new;)V	advance	method_000678
+	m	()V	createActivationCodeUI	method_000679
+	m	()V	createLaunchUI	method_000680
+c	com/fs/starfarer/launcher/opengl/GLModPickerV2	shadow/starfarer_obf/class_000408
+	m	(Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
+	m	(Lcom/fs/starfarer/launcher/ModManager$ModSpec;)V	setSelected	method_000682
+c	com/fs/starfarer/launcher/opengl/class	shadow/starfarer_obf/class_000409
+	m	(Ljava/lang/String;Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
+c	com/fs/starfarer/launcher/opengl/oOOO	shadow/starfarer_obf/class_000410
+	m	(Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
+c	com/fs/starfarer/loading/ResourceLoaderState	com/fs/starfarer/loading/ResourceLoaderState
+c	com/fs/starfarer/loading/ShipHullSpecLoader	shadow/starfarer_obf/class_000413
+	m	(Lcom/fs/starfarer/loading/specs/O00o;)V	super	method_000691
+c	com/fs/starfarer/loading/ShipNameStore	shadow/starfarer_obf/class_000415
+	m	(Lcom/fs/starfarer/campaign/fleet/FleetMember;Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;	o00000	method_000694
+c	com/fs/starfarer/loading/SpecStore	shadow/starfarer_obf/class_000416
+	m	()V	do	method_000696
+	m	(Lcom/fs/starfarer/loading/ResourceLoaderState;)V	ô00000	method_000695
+c	com/fs/starfarer/loading/WeaponSpreadsheetLoader	shadow/starfarer_obf/class_000417
+	m	()V	Ò00000	method_000697
+c	com/fs/starfarer/loading/specs/BaseWeaponSpec	shadow/starfarer_obf/class_000418
+	m	()Ljava/lang/String;	getTurnRateDisplayName	method_000698
+c	com/fs/starfarer/loading/specs/FighterWingSpec	shadow/starfarer_obf/class_000419
+	m	()Ljava/lang/String;	getWingName	method_000699
+c	com/fs/starfarer/loading/specs/HullVariantSpec	shadow/starfarer_obf/class_000420
+	m	()Ljava/lang/String;	getFullDesignationForFighter	method_000700
+	m	()Ljava/lang/String;	getFullDesignationWithHullNameForShip	method_000701
+	m	()Ljava/lang/String;	getWingTypeDesignationForFighter	method_000702
+c	com/fs/starfarer/loading/specs/I	shadow/starfarer_obf/class_000425
+	m	(Ljava/lang/String;Lorg/json/JSONObject;)V	<init>	<init>
+c	com/fs/starfarer/loading/specs/O00o	shadow/starfarer_obf/class_000424
+	m	()Ljava/lang/String;	getHullNameWithDashClass	method_000706
+	m	()Ljava/lang/String;	getNameWithDesignationWithDashClass	method_000707
+c	com/fs/starfarer/loading/specs/Oo0O	shadow/starfarer_obf/class_000421
+	m	()Ljava/lang/String;	getAccuracyDisplayName	method_000703
+c	com/fs/starfarer/loading/specs/PlanetSpec	shadow/starfarer_obf/class_000422
+	m	(Ljava/lang/String;Lorg/json/JSONObject;)V	<init>	<init>
+c	com/fs/starfarer/loading/specs/Y	shadow/starfarer_obf/class_000423
+	m	(Lcom/fs/starfarer/api/combat/MutableShipStatsAPI;)Ljava/lang/String;	getManeuverabilityDisplayName	method_000705
+c	com/fs/starfarer/loading/specs/Z	com/fs/starfarer/loading/specs/nullsuper
+c	com/fs/starfarer/loading/specs/Z$o	shadow/starfarer_obf/class_000426
+	m	()V	<clinit>	<clinit>
+c	com/fs/starfarer/loading/specs/do	com/fs/starfarer/loading/specs/do
+c	com/fs/starfarer/loading/specs/h	shadow/starfarer_obf/class_000427
+	m	()Ljava/lang/String;	getManeuverabilityDisplayName	method_000710
+	m	()Ljava/lang/String;	getSpeedDisplayName	method_000711
+c	com/fs/starfarer/prototype/Utils	shadow/starfarer_obf/class_000514
+	m	(Lcom/fs/starfarer/api/fleet/FleetMemberAPI;)Lcom/fs/starfarer/ui/oO0o;	o00000	review_site_004592
+c	com/fs/starfarer/renderers/A/I	shadow/starfarer_obf/class_000433
+	m	(Lcom/fs/starfarer/combat/entities/Ship;ZF)V	<init>	<init>
+	m	(Lcom/fs/starfarer/ui/z;)V	new	method_000720
+	m	(Lcom/fs/starfarer/ui/z;)V	o00000	method_000719
+	m	()V	while	method_000721
+	m	(Lcom/fs/starfarer/ui/z;)V	Ó00000	method_000718
+	m	()V	Ô00000	method_000722
+c	com/fs/starfarer/renderers/A/OOoO	shadow/starfarer_obf/class_000429
+	m	(Lcom/fs/starfarer/combat/entities/Ship;)V	setSourceShip	method_000713
+c	com/fs/starfarer/renderers/A/Object	shadow/starfarer_obf/class_000431
+	m	(Ljava/lang/String;ILcom/fs/starfarer/combat/systems/WeaponGroup;Ljava/awt/Color;)V	<init>	<init>
+c	com/fs/starfarer/renderers/A/Object$o	shadow/starfarer_obf/class_000432
+	m	(Lcom/fs/starfarer/renderers/A/Object;Ljava/lang/String;Lcom/fs/starfarer/combat/systems/o00O;F)V	<init>	<init>
+c	com/fs/starfarer/rpg/OfficerData	shadow/starfarer_obf/class_000434
+	m	(JLcom/fs/starfarer/api/campaign/TextPanelAPI;Z)V	addXP	method_000723
+c	com/fs/starfarer/rpg/Person	shadow/starfarer_obf/class_000435
+	m	()Ljava/lang/String;	getHeOrShe	method_000724
+	m	()Ljava/lang/String;	getHimOrHer	method_000725
+	m	()Ljava/lang/String;	getHisOrHer	method_000726
+	m	()Ljava/lang/String;	getManOrWoman	method_000727
+	m	()Ljava/lang/String;	getPostArticle	method_000728
+	m	()Ljava/lang/String;	getRankArticle	method_000729
+	m	()Ljava/lang/String;	getRank	patch_personRank
+	m	()Ljava/lang/String;	getPost	patch_personPost
+c	com/fs/starfarer/title/A/super	shadow/starfarer_obf/class_000436
+	m	(Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
+c	com/fs/starfarer/title/B	shadow/starfarer_obf/class_000446
+	m	(Lcom/fs/starfarer/title/C$o;)V	<init>	<init>
+c	com/fs/starfarer/title/C	shadow/starfarer_obf/class_000437
+	m	()V	öÖO000	method_000732
+	m	()V	øÖO000	method_000731
+c	com/fs/starfarer/title/C$o	com/fs/starfarer/title/C$o
+c	com/fs/starfarer/title/O0OO	shadow/starfarer_obf/class_000455
+	m	(Lcom/fs/starfarer/E/oooO;)V	<init>	<init>
+	m	()Ljava/lang/String;	pickTipText	method_000763
+c	com/fs/starfarer/title/Object/A	shadow/starfarer_obf/class_000444
+	m	(Lcom/fs/starfarer/campaign/fleet/FleetMember;Ljava/awt/Color;)V	<init>	<init>
+c	com/fs/starfarer/title/Object/C	shadow/starfarer_obf/class_000445
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000743
+c	com/fs/starfarer/title/Object/D	shadow/starfarer_obf/class_000442
+	m	(FFLcom/fs/starfarer/ui/U;)V	<init>	<init>
+	m	(Lcom/fs/starfarer/title/Object/for;)V	update	method_000740
+c	com/fs/starfarer/title/Object/E	shadow/starfarer_obf/class_000438
+	m	(Lcom/fs/starfarer/title/Object/E$o;)V	<init>	<init>
+c	com/fs/starfarer/title/Object/E$o	com/fs/starfarer/title/Object/E$o
+c	com/fs/starfarer/title/Object/I	shadow/starfarer_obf/class_000440
+	m	(FFLcom/fs/starfarer/title/Object/N;)V	<init>	<init>
+	m	(I)V	updateScore	method_000737
+c	com/fs/starfarer/title/Object/N	com/fs/starfarer/title/Object/Oo0O
+c	com/fs/starfarer/title/Object/OOoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO	shadow/starfarer_obf/class_000439
+	m	(I)V	<init>	<init>
+	m	(Lcom/fs/starfarer/title/Object/for;Lcom/fs/starfarer/api/mission/FleetSide;)V	update	method_000735
+c	com/fs/starfarer/title/Object/for	com/fs/starfarer/title/Object/L
+c	com/fs/starfarer/title/Object/oo0O	shadow/starfarer_obf/class_000441
+	m	()V	<init>	<init>
+c	com/fs/starfarer/title/Object/private	shadow/starfarer_obf/class_000443
+	m	(Lcom/fs/starfarer/title/Object/C;)V	<init>	<init>
+c	com/fs/starfarer/title/TitleScreenState	shadow/starfarer_obf/class_000456
+	m	()V	showControlsVersionDialog	method_000764
+	m	(IILjava/lang/String;)V	showHSDialog	method_000765
+	m	(Ljava/lang/String;)V	showMessageDialog	method_000766
+	m	()V	showQuitDialog	method_000767
+c	com/fs/starfarer/title/new/D	shadow/starfarer_obf/class_000448
+	m	(Lcom/fs/starfarer/title/new/super$oo;)V	o00000	method_000748
+c	com/fs/starfarer/title/new/G	shadow/starfarer_obf/class_000449
+	m	()V	<init>	<init>
+	m	()V	addCampaignSettings	method_000750
+c	com/fs/starfarer/title/new/OOoO	shadow/starfarer_obf/class_000450
+	m	(Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
+	m	()V	oÖ0000	method_000752
+	m	()V	public.String	method_000755
+	m	()V	ÒÖ0000	method_000754
+	m	()V	ÔÖ0000	method_000753
+c	com/fs/starfarer/title/new/new	shadow/starfarer_obf/class_000454
+	m	()V	o00000	method_000760
+c	com/fs/starfarer/title/new/ooOO	shadow/starfarer_obf/class_000447
+	m	(Lcom/fs/starfarer/title/new/super$Oo;)Ljava/lang/String;	getName	method_000746
+	m	(Lcom/fs/starfarer/title/new/super$Oo;)V	startFlashing	method_000747
+c	com/fs/starfarer/title/new/super$O0	shadow/starfarer_obf/class_000452
+	m	()V	<clinit>	<clinit>
+c	com/fs/starfarer/title/new/super$Oo	com/fs/starfarer/title/OoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO/OoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO$Oo
+c	com/fs/starfarer/title/new/super$oo	shadow/starfarer_obf/class_000453
+	m	()V	<clinit>	<clinit>
+c	com/fs/starfarer/tutorial/A/C	shadow/starfarer_obf/class_000468
+	m	()Ljava/lang/String;	new	method_000789
+c	com/fs/starfarer/tutorial/A/F	shadow/starfarer_obf/class_000469
+	m	()Ljava/lang/String;	new	method_000791
+c	com/fs/starfarer/tutorial/A/G	shadow/starfarer_obf/class_000470
+	m	()Ljava/lang/String;	new	method_000792
+c	com/fs/starfarer/tutorial/A/OoOO	shadow/starfarer_obf/class_000467
+	m	()Ljava/lang/String;	new	method_000787
+c	com/fs/starfarer/tutorial/A/super	shadow/starfarer_obf/class_000473
+	m	()Ljava/lang/String;	new	method_000797
+c	com/fs/starfarer/tutorial/C	shadow/starfarer_obf/class_000457
+	m	([Ljava/lang/Object;)V	<init>	<init>
+c	com/fs/starfarer/tutorial/OoOO	shadow/starfarer_obf/class_000458
+	m	()V	createScript	method_000769
+c	com/fs/starfarer/tutorial/combat/A	shadow/starfarer_obf/class_000459
+	m	()Ljava/lang/String;	class	method_000772
+	m	()Ljava/lang/String;	new	method_000771
+	m	()V	Ô00000	method_000770
+c	com/fs/starfarer/tutorial/combat/B	shadow/starfarer_obf/class_000465
+	m	(F)V	o00000	method_000783
+	m	()V	Ô00000	method_000782
+c	com/fs/starfarer/tutorial/combat/D	shadow/starfarer_obf/class_000460
+	m	()Ljava/lang/String;	class	method_000774
+	m	()V	Ô00000	method_000773
+c	com/fs/starfarer/tutorial/combat/OOoO	shadow/starfarer_obf/class_000463
+	m	()Ljava/lang/String;	class	method_000780
+	m	()V	Ô00000	method_000779
+c	com/fs/starfarer/tutorial/combat/Object	shadow/starfarer_obf/class_000466
+	m	()Ljava/lang/String;	class	method_000785
+	m	()Ljava/lang/String;	new	method_000784
+c	com/fs/starfarer/tutorial/combat/class	shadow/starfarer_obf/class_000464
+	m	()V	Ô00000	method_000781
+c	com/fs/starfarer/tutorial/combat/null	shadow/starfarer_obf/class_000461
+	m	()Ljava/lang/String;	class	method_000776
+	m	()V	Ô00000	method_000775
+c	com/fs/starfarer/tutorial/combat/oooO	shadow/starfarer_obf/class_000462
+	m	()Ljava/lang/String;	new	method_000778
+	m	()V	Ô00000	method_000777
+c	com/fs/starfarer/tutorial/oOoO$1	shadow/starfarer_obf/class_000479
+	m	()V	super	method_000803
+c	com/fs/starfarer/tutorial/super	shadow/starfarer_obf/class_000474
+	m	()V	createScript	method_000798
+c	com/fs/starfarer/tutorial/super$35	shadow/starfarer_obf/class_000475
+	m	()V	super	method_000799
+c	com/fs/starfarer/tutorial/super$6	shadow/starfarer_obf/class_000476
+	m	()V	super	method_000800
+c	com/fs/starfarer/tutorial/super$8	shadow/starfarer_obf/class_000477
+	m	()V	super	method_000801
+c	com/fs/starfarer/ui/I$Oo	com/fs/starfarer/ui/int$Oo
+c	com/fs/starfarer/ui/M	com/fs/starfarer/ui/OO0O
+c	com/fs/starfarer/ui/OoOO/OoOO	shadow/starfarer_obf/class_000480
+	m	(Lcom/fs/starfarer/campaign/fleet/FleetMember;)V	<init>	<init>
+	m	(Lcom/fs/starfarer/combat/entities/Ship;)V	<init>	<init>
+	m	(I)V	Ó00000	method_000806
+c	com/fs/starfarer/ui/U	com/fs/starfarer/ui/U
+c	com/fs/starfarer/ui/_	com/fs/starfarer/ui/nullsuper
+c	com/fs/starfarer/ui/c	com/fs/starfarer/ui/c
+c	com/fs/starfarer/ui/classnew	com/fs/starfarer/ui/n
+c	com/fs/starfarer/ui/impl/C	shadow/starfarer_obf/class_000544
+	m	()V	ÔÓO000	method_000903
+c	com/fs/starfarer/ui/impl/CargoTooltipFactory	shadow/starfarer_obf/class_000483
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FLcom/fs/starfarer/api/campaign/econ/CommoditySpecAPI;IZZZ)V	super	method_000812
+c	com/fs/starfarer/ui/impl/CargoTooltipFactory$2	shadow/starfarer_obf/class_000484
+	m	(Z)V	createImpl	method_000814
+c	com/fs/starfarer/ui/impl/CargoTooltipFactory$2$1	shadow/starfarer_obf/class_000485
+	m	()V	run	method_000815
+c	com/fs/starfarer/ui/impl/CargoTooltipFactory$4	shadow/starfarer_obf/class_000487
+	m	(Z)V	createImpl	method_000817
+c	com/fs/starfarer/ui/impl/FleetMemberOrdnancePanel	shadow/starfarer_obf/class_000491
+	m	(Lcom/fs/starfarer/campaign/fleet/FleetMember;FZZZZZZLcom/fs/starfarer/ui/c;)V	<init>	<init>
+c	com/fs/starfarer/ui/impl/FleetMemberOrdnancePanel$2	shadow/starfarer_obf/class_000492
+	m	(Ljava/lang/String;Ljava/lang/String;)I	o00000	method_000824
+c	com/fs/starfarer/ui/impl/G$1	shadow/starfarer_obf/class_000493
+	m	(Z)V	createImpl	method_000825
+c	com/fs/starfarer/ui/impl/G$2	shadow/starfarer_obf/class_000494
+	m	(Z)V	createImpl	method_000826
+c	com/fs/starfarer/ui/impl/H	shadow/starfarer_obf/class_000539
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000894
+	m	(Lcom/fs/starfarer/api/plugins/SimulatorPlugin$SimCategoryData;)V	updateForCategory	method_000895
+c	com/fs/starfarer/ui/impl/JumpPointTooltipFactory$1	shadow/starfarer_obf/class_000495
+	m	(Z)V	createImpl	method_000827
+c	com/fs/starfarer/ui/impl/K	shadow/starfarer_obf/class_000496
+	m	(FFLcom/fs/starfarer/ui/impl/oO0O;)V	<init>	<init>
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000829
+c	com/fs/starfarer/ui/impl/L$1	shadow/starfarer_obf/class_000497
+	m	(Z)V	createImpl	method_000830
+c	com/fs/starfarer/ui/impl/LogisticsTooltipFactory$1	shadow/starfarer_obf/class_000498
+	m	(Z)V	createImpl	method_000831
+c	com/fs/starfarer/ui/impl/LogisticsTooltipFactory$2	shadow/starfarer_obf/class_000499
+	m	(Z)V	createImpl	method_000832
+c	com/fs/starfarer/ui/impl/LogisticsTooltipFactory$3	shadow/starfarer_obf/class_000500
+	m	(Z)V	createImpl	method_000833
+c	com/fs/starfarer/ui/impl/LogisticsTooltipFactory$4	shadow/starfarer_obf/class_000501
+	m	(Z)V	createImpl	method_000834
+c	com/fs/starfarer/ui/impl/LogisticsTooltipFactory$5	shadow/starfarer_obf/class_000502
+	m	(Z)V	createImpl	method_000835
+c	com/fs/starfarer/ui/impl/LogisticsTooltipFactory$6	shadow/starfarer_obf/class_000503
+	m	(Z)V	int	method_000836
+c	com/fs/starfarer/ui/impl/LogisticsTooltipFactory$6$2	shadow/starfarer_obf/class_000504
+	m	(Lcom/fs/starfarer/campaign/fleet/FleetMember;)Ljava/lang/String;	o00000	method_000837
+c	com/fs/starfarer/ui/impl/LogisticsTooltipFactory$7	shadow/starfarer_obf/class_000505
+	m	(Z)V	ô00000	method_000838
+c	com/fs/starfarer/ui/impl/LogisticsTooltipFactory$7$2	shadow/starfarer_obf/class_000506
+	m	(Lcom/fs/starfarer/campaign/fleet/FleetMember;)Ljava/lang/String;	o00000	method_000839
+c	com/fs/starfarer/ui/impl/LogisticsTooltipFactory$7$4	shadow/starfarer_obf/class_000507
+	m	(Lcom/fs/starfarer/campaign/fleet/FleetMember;)Ljava/lang/String;	o00000	method_000840
+c	com/fs/starfarer/ui/impl/LogisticsTooltipFactory$8	shadow/starfarer_obf/class_000508
+	m	(Z)V	Ø00000	method_000841
+c	com/fs/starfarer/ui/impl/LogisticsTooltipFactory$8$2	shadow/starfarer_obf/class_000509
+	m	(Lcom/fs/starfarer/campaign/fleet/FleetMember;)Ljava/lang/String;	o00000	method_000842
+c	com/fs/starfarer/ui/impl/O$1	shadow/starfarer_obf/class_000512
+	m	(Z)V	createImpl	method_000845
+c	com/fs/starfarer/ui/impl/O$2	shadow/starfarer_obf/class_000513
+	m	(Z)V	createImpl	method_000846
+c	com/fs/starfarer/ui/impl/Objectsuper$1	shadow/starfarer_obf/class_000515
+	m	(Z)V	createImpl	method_000848
+c	com/fs/starfarer/ui/impl/Objectsuper$2	shadow/starfarer_obf/class_000516
+	m	(Z)V	createImpl	method_000849
+c	com/fs/starfarer/ui/impl/Objectsuper$3	shadow/starfarer_obf/class_000517
+	m	(Z)V	createImpl	method_000850
+c	com/fs/starfarer/ui/impl/Oo0O$1	shadow/starfarer_obf/class_000510
+	m	(Z)V	ö00000	method_000843
+c	com/fs/starfarer/ui/impl/StandardTooltipV2	shadow/starfarer_obf/class_000520
+	m	()V	makeExpandable	patch_makeExpandable
+	m	()V	addCodexExpandability	patch_addCodexExpandability
+	m	(Lcom/fs/starfarer/campaign/save/SaveGameData;)Lcom/fs/starfarer/ui/impl/StandardTooltipV2;	createSaveGameTooltip	method_000856
+	m	(Lcom/fs/starfarer/api/characters/LevelBasedEffect$ScopeDescription;)Ljava/lang/String;	o00000	method_000857
+	m	()V	toggleExpandedLabelAndBoolean	method_000858
+c	com/fs/starfarer/ui/impl/StandardTooltipV2$15	shadow/starfarer_obf/class_000523
+	m	(F)V	advance	method_000861
+c	com/fs/starfarer/ui/impl/StandardTooltipV2$16	shadow/starfarer_obf/class_000524
+	m	(F)V	advance	method_000862
+c	com/fs/starfarer/ui/impl/StandardTooltipV2$4	shadow/starfarer_obf/class_000526
+	m	()V	beforeShown	method_000864
+	m	()V	updateData	method_000865
+c	com/fs/starfarer/ui/impl/StandardTooltipV2$5	shadow/starfarer_obf/class_000527
+	m	()V	beforeShown	method_000866
+	m	()V	updateData	method_000867
+c	com/fs/starfarer/ui/impl/StandardTooltipV2$6	shadow/starfarer_obf/class_000528
+	m	()V	beforeShown	method_000868
+	m	()V	updateData	method_000869
+c	com/fs/starfarer/ui/impl/StandardTooltipV2$7	shadow/starfarer_obf/class_000529
+	m	()V	beforeShown	method_000870
+	m	()V	updateData	method_000871
+c	com/fs/starfarer/ui/impl/StandardTooltipV2$8	shadow/starfarer_obf/class_000530
+	m	()V	beforeShown	method_000872
+	m	()V	updateData	method_000873
+c	com/fs/starfarer/ui/impl/StandardTooltipV2$9	shadow/starfarer_obf/class_000531
+	m	(Lcom/fs/starfarer/api/campaign/SectorEntityToken$VisibilityLevel;)Ljava/lang/String;	Object	method_000875
+	m	(F)V	advanceImpl	method_000874
+	m	()V	for.int	method_000877
+	m	(Lcom/fs/starfarer/api/campaign/SectorEntityToken$VisibilityLevel;)Ljava/lang/String;	Ô00000	method_000876
+c	com/fs/starfarer/ui/impl/StandardTooltipV2Expandable	shadow/starfarer_obf/class_000532
+	m	(FFFFLcom/fs/starfarer/api/campaign/CampaignFleetAPI;IIZLcom/fs/starfarer/api/ui/TooltipMakerAPI$FleetMemberValueGetter;)V	addStatGridForShips	method_000878
+	m	(FFFFLcom/fs/starfarer/api/combat/MutableStat;ZLcom/fs/starfarer/api/ui/TooltipMakerAPI$StatModValueGetter;)V	addStatModGrid	method_000879
+	m	(FFFFLcom/fs/starfarer/api/combat/StatBonus;ZLcom/fs/starfarer/api/ui/TooltipMakerAPI$StatModValueGetter;)V	addStatModGrid	method_000880
+	m	(FIFZ)V	addStoryPointUseInfo	method_000881
+	m	(Ljava/lang/String;IF)V	addTable	method_000882
+	m	(Ljava/awt/Color;Ljava/awt/Color;F[Ljava/lang/String;[I)V	showCost	method_000884
+	m	(Lcom/fs/starfarer/api/campaign/PlanetAPI;ZF)V	showFullSurveyReqs	method_000885
+	m	(Ljava/util/List;IZZF)V	showShips	method_000886
+	m	(Ljava/lang/String;FLjava/awt/Color;[Ljava/lang/String;)Lcom/fs/starfarer/ui/oO0o;	addPara	patch_colonyAddPara
+	m	(F)Lcom/fs/starfarer/ui/impl/StandardTooltipV2Expandable;	createAsUIElement	patch_colonyCreateTooltip
+	m	()V	setParaInsigniaLarge	patch_colonyParaFont
+c	com/fs/starfarer/ui/impl/String$1	shadow/starfarer_obf/class_000534
+	m	(Z)V	return	method_000888
+c	com/fs/starfarer/ui/impl/Y	shadow/starfarer_obf/class_000547
+	m	(FFLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;FFLcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
+c	com/fs/starfarer/ui/impl/classsuper	shadow/starfarer_obf/class_000535
+	m	(Lcom/fs/starfarer/rpg/Person;Ljava/lang/String;FZ)Lcom/fs/starfarer/ui/z;	o00000	method_000889
+c	com/fs/starfarer/ui/impl/classsuper$1	shadow/starfarer_obf/class_000536
+	m	(Lcom/fs/starfarer/rpg/Person;Ljava/lang/String;)Lcom/fs/starfarer/ui/z;	o00000	method_000891
+c	com/fs/starfarer/ui/impl/classsuper$Oo	shadow/starfarer_obf/class_000537
+	m	(Lcom/fs/starfarer/api/characters/PersonAPI;ZFZZ)V	<init>	<init>
+c	com/fs/starfarer/ui/impl/int	shadow/starfarer_obf/class_000545
+	m	(Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
+c	com/fs/starfarer/ui/impl/nullsuper	shadow/starfarer_obf/class_000518
+	m	(J)Ljava/lang/String;	o00000	method_000851
+c	com/fs/starfarer/ui/impl/nullsuper$2	shadow/starfarer_obf/class_000519
+	m	(Z)V	createImpl	method_000852
+c	com/fs/starfarer/ui/impl/oO0O	shadow/starfarer_obf/class_000540
+	m	(Z)V	Object	method_000898
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000896
+c	com/fs/starfarer/ui/impl/oO0O$1	shadow/starfarer_obf/class_000541
+	m	(Z)V	createImpl	method_000899
+c	com/fs/starfarer/ui/impl/oO0O$2	shadow/starfarer_obf/class_000542
+	m	(Z)V	createImpl	method_000900
+c	com/fs/starfarer/ui/impl/oOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO	shadow/starfarer_obf/class_000543
+	m	(Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;)V	<init>	<init>
+c	com/fs/starfarer/ui/impl/private$1	shadow/starfarer_obf/class_000546
+	m	(Z)V	ø00000	method_000905
+c	com/fs/starfarer/ui/impl/return$1	shadow/starfarer_obf/class_000489
+	m	(Z)V	createImpl	method_000819
+c	com/fs/starfarer/ui/impl/return$2	shadow/starfarer_obf/class_000490
+	m	(Lcom/fs/starfarer/api/campaign/SectorEntityToken$VisibilityLevel;)Ljava/lang/String;	o00000	method_000821
+	m	(Lcom/fs/starfarer/api/campaign/SectorEntityToken$VisibilityLevel;)Ljava/lang/String;	Ò00000	method_000820
+	m	()V	ÕOO000	method_000822
+c	com/fs/starfarer/ui/newui/A	shadow/starfarer_obf/class_000566
+	m	(Ljava/lang/String;Lcom/fs/starfarer/campaign/fleet/CampaignFleet;Ljava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/campaign/FleetEncounterContextPlugin;)V	<init>	<init>
+c	com/fs/starfarer/ui/newui/AbilityPickerDialog	shadow/starfarer_obf/class_000549
+	m	(Lcom/fs/starfarer/campaign/fleet/CampaignFleet;Lcom/fs/starfarer/ui/newui/W;Lcom/fs/starfarer/ui/z;)V	<init>	<init>
+	m	()V	createSelectionPanel	method_000910
+c	com/fs/starfarer/ui/newui/B	shadow/starfarer_obf/class_000565
+	m	(FF)V	sizeChanged	method_000935
+c	com/fs/starfarer/ui/newui/CampaignEntityPickerDialog	shadow/starfarer_obf/class_000550
+	m	()V	createUI	method_000911
+c	com/fs/starfarer/ui/newui/FleetMemberRecoveryDialog	shadow/starfarer_obf/class_000551
+	m	(Lcom/fs/starfarer/campaign/ui/supersuper;Ljava/util/List;)V	addToList	method_000914
+	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000913
+	m	(F)V	advance	method_000915
+	m	()V	showOverMaxWarning	method_000917
+c	com/fs/starfarer/ui/newui/FleetMemberRecoveryDialog$1	shadow/starfarer_obf/class_000552
+	m	(Z)V	createImpl	method_000918
+c	com/fs/starfarer/ui/newui/FleetMemberRecoveryDialog$2	shadow/starfarer_obf/class_000553
+	m	(Z)V	createImpl	method_000919
+c	com/fs/starfarer/ui/newui/FleetMemberRecoveryDialog$3	shadow/starfarer_obf/class_000554
+	m	(Z)V	createImpl	method_000920
+c	com/fs/starfarer/ui/newui/FleetMemberRecoveryDialog$4	shadow/starfarer_obf/class_000555
+	m	(Z)V	createImpl	method_000921
+c	com/fs/starfarer/ui/newui/FleetMemberRecoveryDialog$5	shadow/starfarer_obf/class_000556
+	m	(Z)V	createImpl	method_000922
+c	com/fs/starfarer/ui/newui/FleetMemberRecoveryDialog$6	shadow/starfarer_obf/class_000557
+	m	(Z)V	createImpl	method_000923
+c	com/fs/starfarer/ui/newui/O0OO	shadow/starfarer_obf/class_000567
+	m	()V	ØÓ0000	method_000937
+c	com/fs/starfarer/ui/newui/O0oOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO	shadow/starfarer_obf/class_000574
+	m	(Ljava/lang/String;Lcom/fs/starfarer/campaign/fleet/CampaignFleet;Ljava/lang/String;Lcom/fs/starfarer/campaign/fleet/CampaignFleet;Lcom/fs/starfarer/api/campaign/FleetEncounterContextPlugin;Z)V	<init>	<init>
+c	com/fs/starfarer/ui/newui/O0oo	shadow/starfarer_obf/class_000576
+	m	(FFLcom/fs/starfarer/api/campaign/CustomDialogDelegate;Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
+c	com/fs/starfarer/ui/newui/Oo0O	shadow/starfarer_obf/class_000573
+	m	(Lcom/fs/starfarer/api/campaign/SectorEntityToken;FFFFLcom/fs/starfarer/api/campaign/InteractionDialogPlugin;Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
+c	com/fs/starfarer/ui/newui/Oo0o	shadow/starfarer_obf/class_000575
+	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;)V	<init>	<init>
+c	com/fs/starfarer/ui/newui/S	shadow/starfarer_obf/class_000562
+	m	(Lcom/fs/starfarer/coreui/dosuper;Lcom/fs/starfarer/api/campaign/SectorEntityToken;ZLcom/fs/starfarer/ui/z;)V	<init>	<init>
+	m	(Lcom/fs/starfarer/util/oOOO/new;)V	processInputImpl	method_000929
+c	com/fs/starfarer/ui/newui/V	shadow/starfarer_obf/class_000564
+	m	()V	for.Object	method_000934
+	m	()V	ÕÔ0000	method_000933
+c	com/fs/starfarer/ui/newui/W	shadow/starfarer_obf/class_000560
+	m	(F)V	advanceImpl	method_000926
+c	com/fs/starfarer/ui/newui/W$3	shadow/starfarer_obf/class_000561
+	m	(Z)V	createImpl	method_000927
+c	com/fs/starfarer/ui/newui/interface	shadow/starfarer_obf/class_000563
+	m	(Ljava/lang/String;Lcom/fs/starfarer/campaign/fleet/CampaignFleet;Lcom/fs/starfarer/api/campaign/FleetEncounterContextPlugin;FLjava/awt/Color;Lcom/fs/starfarer/campaign/ui/D$o;Ljava/lang/String;FZ)V	<init>	<init>
+	m	(Ljava/lang/String;Lcom/fs/starfarer/campaign/fleet/CampaignFleet;Lcom/fs/starfarer/api/campaign/FleetEncounterContextPlugin;FLjava/awt/Color;Lcom/fs/starfarer/campaign/ui/D$o;Z)V	<init>	<init>
+	m	(Ljava/lang/String;Ljava/util/List;Z)V	o00000	method_000932
+c	com/fs/starfarer/ui/newui/o0oO	shadow/starfarer_obf/class_000569
+	m	(Lcom/fs/starfarer/campaign/fleet/CampaignFleet;)V	<init>	<init>
+c	com/fs/starfarer/ui/newui/oO0o	shadow/starfarer_obf/class_000559
+	m	(Lcom/fs/starfarer/campaign/fleet/FleetMember;Z)V	<init>	<init>
+c	com/fs/starfarer/ui/newui/ooOo	shadow/starfarer_obf/class_000568
+	m	(Lcom/fs/starfarer/campaign/CampaignPlanet;FFLcom/fs/starfarer/api/ui/TooltipMakerAPI$PlanetInfoParams;)V	o00000	method_000938
+c	com/fs/starfarer/ui/newui/ooooOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO	shadow/starfarer_obf/class_000572
+	m	(FF)V	sizeChanged	method_000942
+c	com/fs/starfarer/ui/newui/returnsuper	shadow/starfarer_obf/class_000577
+	m	(F)V	advanceImpl	method_000947
+c	com/fs/starfarer/ui/oO0o	shadow/starfarer_obf/class_000481
+	m	(Ljava/lang/String;F)Lcom/fs/starfarer/ui/oO0o;	createCreditsLabel	method_000807
+	m	(Ljava/lang/String;FLcom/fs/starfarer/api/campaign/econ/MarketAPI;)Lcom/fs/starfarer/ui/oO0o;	createMaxIndustriesLabel	method_000808
+	m	(Ljava/lang/String;FLcom/fs/starfarer/ui/oO0o$o;)Lcom/fs/starfarer/ui/z;	createRemainingStoryPointsLabel	method_000809
+	m	(Ljava/lang/String;F)Lcom/fs/starfarer/ui/oO0o;	createStoryPointsLabel	method_000810
+	m	([Ljava/lang/String;)V	setHighlight	patch_colonyLabelSearch
+	m	([Ljava/awt/Color;)V	setHighlightColors	patch_colonyLabelPalette
+	m	(II)V	setHighlight	patch_colonyLabelClear
+	m	()Lcom/fs/graphics/oOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO/C;	getRenderer	patch_colonyLabelRenderer
+	m	(Ljava/lang/String;Ljava/lang/String;Ljava/awt/Color;ZLcom/fs/starfarer/api/ui/Alignment;)V	<init>	<init>
+	m	(F)V	setOpacity	patch_personLabelOpacity
+c	com/fs/starfarer/ui/oO0o$1	shadow/starfarer_obf/class_000482
+	m	(F)V	advanceImpl	method_000811
+c	com/fs/starfarer/ui/oO0o$o	com/fs/starfarer/ui/d$o
+c	com/fs/starfarer/ui/ooo0	shadow/starfarer_obf/class_000548
+	m	(Lcom/fs/starfarer/ui/M;FFZZLcom/fs/starfarer/ui/I$Oo;)V	o00000	method_000908
+c	com/fs/starfarer/ui/public	com/fs/starfarer/ui/oo0O
+c	com/fs/starfarer/ui/public$o	com/fs/starfarer/ui/oo0O$o
+c	com/fs/starfarer/ui/z	com/fs/starfarer/ui/interfacenew
+c	com/fs/starfarer/util/OOoO	shadow/starfarer_obf/class_000581
+	m	()V	super	method_000952
+c	com/fs/starfarer/util/do	shadow/starfarer_obf/class_000579
+	m	(Z)V	o00000	method_000950
+c	com/fs/starfarer/util/oOOO/C	com/fs/starfarer/util/A/C
+c	com/fs/starfarer/util/oOOO/new	com/fs/starfarer/util/A/new
+c	com/fs/starfarer/util/void	shadow/starfarer_obf/class_000580
+	m	(Z)V	o00000	method_000951
+c	java/awt/Color	java/awt/Color
+c	java/awt/Frame	java/awt/Frame
+c	java/awt/event/ActionEvent	java/awt/event/ActionEvent
+c	java/io/File	java/io/File
+c	java/lang/Object	java/lang/Object
+c	java/lang/String	java/lang/String
+c	java/util/List	java/util/List
+c	java/util/Map	java/util/Map
+c	java/util/Random	java/util/Random
+c	java/util/Set	java/util/Set
+c	org/json/JSONObject	org/json/JSONObject
+c	org/lwjgl/util/vector/Vector2f	org/lwjgl/util/vector/Vector2f
+c	com/fs/starfarer/campaign/command/MarketTooltipFactory$8	shadow/starfarer_obf/class_000057
+	m	(Z)V	createImpl	method_000126
+c	com/fs/starfarer/coreui/refit/interface$2	shadow/starfarer_obf/class_000353
+	m	(Z)V	createImpl	method_000603
+c	com/fs/starfarer/campaign/ui/fleet/FleetMemberView	shadow/starfarer_obf/class_000122
+	m	()V	updateRankIcon	method_000233
+c	com/fs/starfarer/E/new/F	shadow/starfarer_obf/class_000222
+	m	(Ljava/lang/String;Ljava/awt/Color;F)V	<init>	<init>
+c	com/fs/starfarer/ui/impl/CargoTooltipFactory$4$1	shadow/starfarer_obf/class_000488
+	m	(F)V	advance	method_000818
+c	com/fs/graphics/oOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO/C	shadow/fs_common/colonyWarningRenderer
+	m	()Ljava/lang/String;	int	patch_colonyLayout
+	m	([Z)V	o00000	patch_colonyMask
+	m	([I)V	o00000	patch_colonyPaletteIndices

@@ -64,7 +64,7 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(
             [json.loads(cell) for cell in catalog[1].split('\t')[4:]], [original, draft]
         )
-        self.assertEqual(catalog[2].split('\t')[-1], '')
+        self.assertEqual(catalog[2].split('\t')[-1], '""')
         self.assertEqual(bindings[1].split('\t')[4], '7')
         self.assertEqual(json.loads(bindings[1].split('\t')[5]), original)
         self.assertEqual(merge_manifest(self.catalog, self.bindings, self.output), 2)
