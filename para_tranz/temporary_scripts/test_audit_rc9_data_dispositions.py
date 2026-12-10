@@ -1,0 +1,86 @@
+"""Old-key reconciliation rejects invented, duplicated, or stale write receipts."""
+
+import unittest
+
+from para_tranz.temporary_scripts.audit_rc9_data_dispositions import (
+    Closure,
+    Resolution,
+    reconcile,
+    rule_key,
+    verify_rule_receipts,
+)
+from para_tranz.temporary_scripts.migrate_data_batch import Candidate
+
+OLD = rule_key('old_rule', 'options')
+NEW = rule_key('new_rule', 'options')
+PLAIN = rule_key('next_rule', 'text')
+HELD = rule_key('pending_rule', 'text')
+RETIRED = ('csv', 'data/sample.csv', 'sample.csv#removed$text')
+ALIAS = ('json', 'data/old.variant', 'data/old.variant$.displayName')
+CANONICAL = ('json', 'data/new.variant', 'data/new.variant$.displayName')
+
+
+class DispositionTest(unittest.TestCase):
+    def setUp(self) -> None:
+        stock = {
+            OLD: ('missing_key', None),
+            PLAIN: ('same_key_same_source_candidate', 'Leave'),
+            HELD: ('changed_source', 'Dismiss'),
+            RETIRED: ('missing_key', None),
+            ALIAS: ('missing_file', None),
+            CANONICAL: ('same_key_same_source_candidate', 'Leave'),
+        }
+        self.inventory = {
+            key: Candidate(*key, status, 'Leave', '离开', target)
+            for key, (status, target) in stock.items()
+        }
+        self.closures = {
+            ALIAS: Closure('covered_alias', 'missing_file', CANONICAL),
+            RETIRED: Closure('not_loaded', 'missing_key'),
+        }
+
+    def test_relocation_resolves_old_key_once(self) -> None:
+        receipts = {NEW, PLAIN, CANONICAL}
+        reconciled = reconcile(self.inventory, receipts, {OLD: NEW}, self.closures)
+        self.assertEqual(set(self.inventory), set(reconciled))
+        self.assertNotIn(NEW, reconciled)
+        self.assertEqual(reconciled[OLD], Resolution('verified_write', NEW))
+        self.assertEqual(reconciled[ALIAS], Resolution('covered_alias', CANONICAL))
+        self.assertEqual(reconciled[HELD], Resolution('pending'))
+        self.assertEqual(reconciled[RETIRED], Resolution('not_loaded'))
+
+    def test_due_relocation_is_pending_without_new_receipt(self) -> None:
+        reconciled = reconcile(self.inventory, {CANONICAL}, {OLD: NEW}, self.closures)
+        self.assertEqual(reconciled[OLD], Resolution('pending'))
+
+    def test_reject_old_anchor_receipt_for_relocated_key(self) -> None:
+        with self.assertRaisesRegex(ValueError, '重复写入'):
+            reconcile(self.inventory, {OLD, NEW, CANONICAL}, {OLD: NEW}, self.closures)
+
+    def test_reject_unattributed_receipt(self) -> None:
+        with self.assertRaisesRegex(ValueError, '无法对应旧译文'):
+            reconcile(self.inventory, {NEW, CANONICAL}, {}, self.closures)
+
+    def test_reject_relocation_into_already_owned_slot(self) -> None:
+        with self.assertRaisesRegex(ValueError, '撞到另一旧键'):
+            reconcile(self.inventory, {PLAIN, CANONICAL}, {OLD: PLAIN}, self.closures)
+
+    def test_reject_alias_without_underlying_write(self) -> None:
+        with self.assertRaisesRegex(ValueError, '别名缺少同译文回执'):
+            reconcile(self.inventory, {NEW}, {OLD: NEW}, self.closures)
+
+    def test_reject_retired_entry_written_again(self) -> None:
+        with self.assertRaisesRegex(ValueError, '已核销'):
+            reconcile(self.inventory, {RETIRED, CANONICAL}, {OLD: NEW}, self.closures)
+
+    def test_rule_diff_must_match_receipts(self) -> None:
+        stock = {'new_rule': {'trigger': 'Options', 'options': 'leave:Leave'}}
+        actual = {'new_rule': {'trigger': 'Options', 'options': 'leave:离开'}}
+        verify_rule_receipts(stock, actual, {NEW, CANONICAL})
+        with self.assertRaisesRegex(ValueError, '缺回执'):
+            verify_rule_receipts(stock, actual, set())
+        with self.assertRaisesRegex(ValueError, '缺写入'):
+            verify_rule_receipts(stock, stock, {NEW})
+        actual['new_rule']['trigger'] = 'Other'
+        with self.assertRaisesRegex(ValueError, '非显示字段'):
+            verify_rule_receipts(stock, actual, {NEW})

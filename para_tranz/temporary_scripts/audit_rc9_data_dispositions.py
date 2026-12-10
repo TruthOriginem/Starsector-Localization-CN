@@ -1,0 +1,220 @@
+"""Join the RC8 mapped-data inventory to RC9 shadow-write receipts by old key."""
+
+import argparse
+import csv
+import json
+from collections import Counter
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from tempfile import gettempdir
+
+from para_tranz.temporary_scripts.migrate_data_batch import (
+    RULES,
+    Candidate,
+)
+from para_tranz.temporary_scripts.migrate_nonrule_followup import (
+    ALIASES,
+    read_base,
+    read_followup,
+    require,
+)
+from para_tranz.temporary_scripts.rule_data_guards import rule_rows
+from para_tranz.temporary_scripts.rule_options_changed_source import MOVED
+from para_tranz.temporary_scripts.rule_options_first_batch import read_rules_file
+
+Key = tuple[str, str, str]  # loader, relative path, key
+RULE_FIELDS = frozenset({'options', 'script', 'text'})
+
+
+def rule_key(rule: str, field: str) -> Key:
+    return 'csv', RULES, f'rules.csv#{rule}${field}'
+
+
+RELOCATED = {
+    rule_key(old, 'options'): rule_key(new, 'options')
+    for old, (new, _, _) in MOVED.items()
+}
+
+
+@dataclass(frozen=True)
+class Closure:
+    status: str
+    expected_inventory_status: str
+    # Only a coalesced alias reuses another old entry's verified receipt.
+    alias: Key | None = None
+
+
+@dataclass(frozen=True)
+class Resolution:
+    status: str
+    target: Key | None = None
+
+
+def known_closures() -> dict[Key, Closure]:
+    entries = read_followup()
+
+    def key(number: int) -> Key:
+        entry = entries[number]
+        return entry.kind, entry.path, entry.key
+
+    closures = {key(n): Closure('not_loaded', 'missing_key') for n in (50, 51)}
+    [parameter] = [n for n, entry in entries.items() if entry.status == '保留原版参数']
+    closures[key(parameter)] = Closure('retain_rc9', 'changed_source')
+    for n, (variant, _) in ALIASES.items():
+        path = f'data/variants/{variant}.variant'
+        closures[key(n)] = Closure(
+            'covered_alias', 'missing_file', ('json', path, f'{path}$.displayName')
+        )
+    return closures
+
+
+def read_inventory(path: Path) -> dict[Key, Candidate]:
+    entries = json.loads(path.read_text(encoding='utf-8'))
+    require(isinstance(entries, list), '旧版盘点须为列表')
+    inventory = {}
+    for row in entries:
+        require(
+            isinstance(row, list)
+            and len(row) == 7
+            and all(isinstance(v, str) for v in row[:6])
+            and (row[6] is None or isinstance(row[6], str))
+            and all(row[:6])
+            and row[4] != row[5],
+            f'无效盘点行：{row!r}',
+        )
+        key = (row[0], row[1], row[2])
+        require(key not in inventory, f'旧版盘点重复：{key}')
+        inventory[key] = Candidate(*row)
+    require(bool(inventory), '旧版盘点为空')
+    return inventory
+
+
+def reconcile(
+    inventory: dict[Key, Candidate],
+    receipts: set[Key],
+    relocated: dict[Key, Key],
+    closures: dict[Key, Closure],
+) -> dict[Key, Resolution]:
+    inverse = {target: source for source, target in relocated.items()}
+    require(
+        len(inverse) == len(relocated)
+        and not (inverse.keys() & inventory.keys())
+        and relocated.keys() <= inventory.keys()
+        and closures.keys() <= inventory.keys()
+        and not (closures.keys() & relocated.keys()),
+        '迁位或核销登记必须指向有效旧键，新目标不得撞到另一旧键',
+    )
+    resolved: dict[Key, Resolution] = {}
+    for target in sorted(receipts):
+        source = inverse.get(target, target)
+        require(source in inventory, f'回执无法对应旧译文：{target}')
+        require(
+            source not in resolved
+            and source not in closures
+            and target not in relocated,
+            f'旧译文被重复写入或已核销：{source}',
+        )
+        resolved[source] = Resolution('verified_write', target)
+    for source, closure in closures.items():
+        require(
+            inventory[source].status == closure.expected_inventory_status,
+            f'核销的盘点依据已变化：{source}',
+        )
+        if closure.alias is not None:
+            alias_write = resolved.get(closure.alias)
+            require(
+                alias_write == Resolution('verified_write', closure.alias)
+                and inventory[closure.alias].translation
+                == inventory[source].translation,
+                f'非规则别名缺少同译文回执：{source} -> {closure.alias}',
+            )
+        resolved[source] = Resolution(closure.status, closure.alias)
+    return {key: resolved.get(key, Resolution('pending')) for key in inventory}
+
+
+def verify_rule_receipts(
+    stock: dict[str, dict[str, str]],
+    overlay: dict[str, dict[str, str]],
+    receipts: set[Key],
+) -> None:
+    require(list(stock) == list(overlay), '规则 ID、数量或顺序有变化')
+    changed = set()
+    for rule, before in stock.items():
+        after = overlay[rule]
+        require(before.keys() == after.keys(), f'{rule} 列集合变化')
+        for field, text in before.items():
+            if text == after[field]:
+                continue
+            require(field in RULE_FIELDS, f'{rule} 改到非显示字段：{field}')
+            changed.add(rule_key(rule, field))
+    expected = {key for key in receipts if key[1] == RULES}
+    require(
+        changed == expected,
+        f'规则字段与回执不符，缺回执 {sorted(changed - expected)[:3]}，'
+        f'缺写入 {sorted(expected - changed)[:3]}',
+    )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        '--inventory', required=True, type=Path, help='RC8 盘点 data-audit.json'
+    )
+    parser.add_argument(
+        '--layer', required=True, type=Path, help='已验证的完整隔离写入层'
+    )
+    parser.add_argument('--stock', required=True, type=Path, help='RC9 原版 rules.csv')
+    parser.add_argument(
+        '--output', required=True, type=Path, help='新的 TEMP 对账报告目录'
+    )
+    args = parser.parse_args()
+    output = args.output.resolve()
+    try:
+        require(
+            output.is_relative_to(Path(gettempdir()).resolve()) and not output.exists(),
+            '请选择尚不存在的 TEMP 对账报告目录',
+        )
+        inventory = read_inventory(args.inventory)
+        ledger, _ = read_base(args.layer, expected_counts=None)
+        receipts = {(kind, path, key) for kind, path, key, _ in ledger}
+        resolutions = reconcile(inventory, receipts, RELOCATED, known_closures())
+        verify_rule_receipts(
+            rule_rows(read_rules_file(args.stock)),
+            rule_rows(read_rules_file(args.layer / 'overlay' / RULES)),
+            receipts,
+        )
+    except (OSError, ValueError, csv.Error, KeyError) as exc:
+        parser.error(str(exc))
+    pending = Counter()
+    totals = Counter(r.status for r in resolutions.values())
+    for key, result in resolutions.items():
+        if result.status == 'pending':
+            pending[inventory[key].status] += 1
+    output.mkdir()
+    for name, data in (
+        (
+            'summary.json',
+            dict(
+                total=len(inventory),
+                dispositions=totals,
+                pending_inventory_status=pending,
+            ),
+        ),
+        (
+            'mapped-dispositions.json',
+            [
+                asdict(inventory[key]) | {'resolution': asdict(result)}
+                for key, result in resolutions.items()
+            ],
+        ),
+    ):
+        (output / name).write_text(
+            json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'
+        )
+    print(output)
+    print(dict(totals))
+    print(dict(pending))
+
+
+if __name__ == '__main__':
+    main()
