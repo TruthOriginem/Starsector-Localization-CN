@@ -11,6 +11,8 @@ starfarer.api.jar#007363	retired_use	RecoveryShuttles.isApplicableToShip RC8 显
 starfarer_obf.jar#000079	retired_use	RC8 processInput 整个调试按键分支 @1356..1393 直接加 25000.0 并用 addMessage 显示；RC9 没有该分支。showShuttleDialog 的 Gained %s credits 属另一玩法入口。
 starfarer_obf.jar#000382	retired_use	RC8 命令页在 Colonies 与 Income 之间为 Orders 另建标签（@36→@41→@42），RC9 同页直接从 Colonies 到 Income，无该页签实例。
 starfarer_obf.jar#000617	overwritten_or_unused	OutpostListPanel.updateStats 在显示前覆盖构造初值；#000642–#000644 已写。
+starfarer_obf.jar#000764	overwritten_or_unused	双版通讯详情把星系后缀写入局部变量，方法内无对应 ALOAD；位置行由 getLocationString 独立生成。
+starfarer_obf.jar#000816	overwritten_or_unused	双版通讯详情把星系后缀写入局部变量，方法内无对应 ALOAD；位置行由 getLocationString 独立生成。
 starfarer_obf.jar#001051	retired_save	现行界面的备用月份标签未挂载。
 starfarer_obf.jar#001065	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
 starfarer_obf.jar#001066	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
