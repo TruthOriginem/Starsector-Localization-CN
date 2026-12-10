@@ -1,0 +1,5 @@
+old_key	rc8_ordinal	rc9_method	rc9_ordinal	rc8_original_json	rc9_original_json	old_draft_json	draft_json	rc8_consumer	rc9_consumer
+starfarer_obf.jar#002209	733	com/fs/starfarer/campaign/ui/trade/B#Object.if()V	741	"""Fuel / light year, jump cost"""	"""Fuel / light year, jump cost"""	"""燃料消耗 (光年) """	"""每光年燃料消耗、跳跃消耗"""	宽版/窄版标签局部最终到 @1370；独立 getFuelUseMod	宽版/窄版分支同一 @1458，仍明确含 jump cost
+starfarer_obf.jar#002215	747	com/fs/starfarer/campaign/ui/trade/B#Object.if()V	755	"""Fuel / ly, jump cost"""	"""Fuel / ly, jump cost"""	"""燃料消耗 (光年)"""	"""每光年／跳跃耗油"""	宽版/窄版标签局部最终到 @1370；独立 getFuelUseMod	宽版/窄版分支同一 @1458，仍明确含 jump cost
+starfarer_obf.jar#002231	1193	com/fs/starfarer/campaign/ui/trade/B#Object.if()V	1281	"""full"""	"""full"""	"""无"""	"""满额"""	@1194 是有效舰体、AI 分支的 full 右值	@1282 同分支；none 是不同分支 @1140
+starfarer_obf.jar#002257	1596	com/fs/starfarer/campaign/ui/trade/B#Object.if()V	1707	"""Shield upkeep/sec"""	"""Shield upkeep / sec"""	"""护盾维持 (幅能/秒) """	"""护盾维持 (幅能/秒) """	完整战斗属性块 @1596 → getShieldUpkeepMult / getUpkeepCost → @1604	正确完整块 @1707 → 两 getter → @1715。唯一同文 @455 → @463 在紧凑块，已属于 #002193
