@@ -6,13 +6,16 @@ import json
 import re
 import tempfile
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from para_tranz.temporary_scripts.migrate_data_batch import (
+    NEWLINE,
     RULES,
     ReviewRequired,
     csv_sites,
+    normalize,
     splice,
 )
 from para_tranz.temporary_scripts.rule_data_guards import (
@@ -49,14 +52,13 @@ class Change:
     after: str
 
 
-def read_manifest(path: Path = MANIFEST) -> list[Approval]:
+def read_option_manifest(path: Path) -> list[Approval]:
     with path.open(encoding='utf-8', newline='') as stream:
         rows = csv.DictReader(stream, delimiter='\t', strict=True)
         if rows.fieldnames != COLUMNS:
-            raise ReviewRequired('首批清单列名不符')
+            raise ReviewRequired('选项清单列名不符')
         approvals = []
         seen = set()
-        labels: Counter[str] = Counter()
         for row in rows:
             key = row['old_key']
             match = KEY.fullmatch(key)
@@ -66,26 +68,47 @@ def read_manifest(path: Path = MANIFEST) -> list[Approval]:
                 raise ReviewRequired(f'{key}：缺少批准值')
             source = json.loads(row['expected_options_json'])
             translation = json.loads(row['approved_options_json'])
-            if not all(
-                isinstance(s, str) and len(s.splitlines()) == 1
-                for s in (source, translation)
-            ):
-                raise ReviewRequired(f'{key}：首批仅支持单行选项')
-            action, _, label = source.partition(':')
-            neutral = NEUTRAL.get(label)
-            if (
-                not OPTION_ID.fullmatch(action)
-                or neutral is None
-                or translation != f'{action}:{neutral[0]}'
-                or check_options(source, translation)
-            ):
-                raise ReviewRequired(f'{key}：不是已批准的中性选项结构')
+            if not isinstance(source, str) or not isinstance(translation, str):
+                raise ReviewRequired(f'{key}：批准值必须为 JSON 字符串')
             approvals.append(Approval(key, match[1], source, translation))
-            labels[label] += 1
             seen.add(key)
+    return approvals
+
+
+def read_manifest(path: Path = MANIFEST) -> list[Approval]:
+    approvals = read_option_manifest(path)
+    labels: Counter[str] = Counter()
+    for approval in approvals:
+        key, source, translation = approval.key, approval.source, approval.translation
+        if not all(len(s.splitlines()) == 1 for s in (source, translation)):
+            raise ReviewRequired(f'{key}：首批仅支持单行选项')
+        action, _, label = source.partition(':')
+        neutral = NEUTRAL.get(label)
+        if (
+            not OPTION_ID.fullmatch(action)
+            or neutral is None
+            or translation != f'{action}:{neutral[0]}'
+            or check_options(source, translation)
+        ):
+            raise ReviewRequired(f'{key}：不是已批准的中性选项结构')
+        labels[label] += 1
     if labels != {label: count for label, (_, count) in NEUTRAL.items()}:
         raise ReviewRequired(f'首批清单应恰含 63 条，分类数量不符：{labels}')
     return approvals
+
+
+def option_csv_token(token: str, current: str, translation: str) -> str:
+    # rule_rows normalizes CRLF; csv_sites retains each physical separator.
+    separators = NEWLINE.findall(current)
+    lines = translation.split('\n')
+    if len(lines) != len(separators) + 1:
+        raise ReviewRequired('写入将改变选项单元格的实际行数')
+    value = lines[0] + ''.join(
+        ending + line for ending, line in zip(separators, lines[1:], strict=True)
+    )
+    if token.startswith('"') or any(c in value for c in ',"\r\n'):
+        return '"' + value.replace('"', '""') + '"'
+    return value
 
 
 def apply_batch(
@@ -108,17 +131,16 @@ def apply_batch(
             raise ReviewRequired(f'{key}：RC9 原版选项与批准原文不符')
         if any(base[f] != original[f] for f in ('trigger', 'conditions')):
             raise ReviewRequired(f'{key}：基底触发或条件与 RC9 原版不符')
-        if site.value != base['options']:
+        current = normalize(site.value)
+        if current != base['options']:
             raise ReviewRequired(f'{key}：CSV 字段定位结果不一致')
-        if site.value == approval.translation:
+        if current == approval.translation:
             already_applied.append(key)
             continue
-        if site.value != approval.source:
+        if current != approval.source:
             raise ReviewRequired(f'{key}：基底已有其他内容，拒绝覆盖')
         token = baseline[site.start : site.end]
-        value = approval.translation
-        if token.startswith('"'):
-            value = '"' + value.replace('"', '""') + '"'
+        value = option_csv_token(token, site.value, approval.translation)
         edits.append((site, value))
         changes.append(Change(key, token, value))
         changed_values[rid] = approval.translation
@@ -148,13 +170,20 @@ def read_rules_file(path: Path) -> str:
     return path.read_bytes().decode('utf-8', errors='surrogateescape')
 
 
-def write_batch(baseline: Path, stock: Path, output: Path) -> tuple[int, int]:
+def write_batch(
+    baseline: Path,
+    stock: Path,
+    output: Path,
+    *,
+    approvals: list[Approval] | None = None,
+) -> tuple[int, int]:
     output = output.resolve()
     temp = Path(tempfile.gettempdir()).resolve()
     if output == temp or not output.is_relative_to(temp) or output.exists():
         raise ReviewRequired('输出须指向 TEMP 下尚不存在的隔离目录')
     base_file, stock_file = rules_file(baseline).resolve(), stock.resolve()
-    approvals = read_manifest()
+    if approvals is None:
+        approvals = read_manifest()
     patched, changes, already_applied = apply_batch(
         read_rules_file(base_file), read_rules_file(stock_file), approvals
     )
@@ -179,8 +208,10 @@ def write_batch(baseline: Path, stock: Path, output: Path) -> tuple[int, int]:
     return len(changes), len(already_applied)
 
 
-def main() -> None:
-    cli = argparse.ArgumentParser(description=__doc__)
+def run_cli(
+    description: str | None, load_approvals: Callable[[], list[Approval]]
+) -> None:
+    cli = argparse.ArgumentParser(description=description)
     cli.add_argument(
         '--baseline', required=True, type=Path, help='基底层根目录或基底 rules.csv'
     )
@@ -188,11 +219,17 @@ def main() -> None:
     cli.add_argument('--output', required=True, type=Path, help='新的 TEMP 输出目录')
     args = cli.parse_args()
     try:
-        written, already = write_batch(args.baseline, args.stock, args.output)
+        written, already = write_batch(
+            args.baseline, args.stock, args.output, approvals=load_approvals()
+        )
     except (OSError, ValueError, csv.Error) as exc:
         cli.error(str(exc))
     print(f'仅写入 rules.csv $options：{written} 条；已应用：{already} 条')
     print(args.output.resolve() / 'overlay' / RULES)
+
+
+def main() -> None:
+    run_cli(__doc__, read_manifest)
 
 
 if __name__ == '__main__':

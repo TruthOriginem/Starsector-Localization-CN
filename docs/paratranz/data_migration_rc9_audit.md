@@ -9,12 +9,12 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,071 | CSV 3,298、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,051 | 5,063 条选项、2,861 条正文、127 条脚本的显示参数 |
-| 规则同源候选待核对 | 4,202 | 其中 3,048 条正文关联待核实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,082 | 5,094 条选项、2,861 条正文、127 条脚本的显示参数 |
+| 规则同源候选待核对 | 4,171 | 其中 3,048 条正文关联待核实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 501 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 3 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值 |
 | 非规则待核对 | 19 | 已记录调用语义、目标字段或旧内容未找到的具体证据，不计作退役 |
-| **合计** | **17,847** | **13,122 处已试写，3 处已核销，4,722 处待核对** |
+| **合计** | **17,847** | **13,153 处已试写，3 处已核销，4,691 处待核对** |
 
 ## 非规则文件隔离重建
 
@@ -127,15 +127,16 @@ RC9 原版按 18 个规则 ID 白名单放行正文：10 条固定货物或星�
 
 RC9 随附 JRE 使用完整 6,546 条原版规则桶，分别在原版、v13、v14 重放 84 组正常场景及 3 组分流压力场景。对照覆盖受伤分流、同分双赢家、贷款 `CallEvent` 在选项条件前求值、无 `$option` 的 `GAFCSiyavongStonewall1*` 抢占，以及 `$entity.option` 作用域反例。选项 ID、赢家和事件轨迹不变；待集中游玩验收逮捕对话。
 
-### 正文变化后的中性选项
+### 正文变化后的中性与剧情选项
 
-119 条候选的触发、条件、脚本和英文选项结构在两版保持一致，仅正文改动。首批按 [63 条白名单](../../para_tranz/temporary_scripts/rule_options_first_batch_rc9.tsv)试写 55 条继续、7 条离开、1 条切断通讯；逐行核对 10,627 条规则，只改批准的 `options` 字段，保留动作 ID、顺序和 14 条另有旧译的脚本。两个基底生成的规则文件逐字节相同，对产物复跑时写入 0 条。余 52 条有剧情或交易语境的选项另行处理；`sdtuUmbraTrickVIPending1`、`gaATGcontactYaribay1`、`ZGRpostGADHOconfrontStart` 和 `sdtuPatrolAgainDidWarrantOpen` 暂挂，分别涉及答复语义、外交凭证归属、发现行为归属和转敌对时序。
+119 条候选的触发、条件、脚本和英文选项结构在两版保持一致，仅正文改动。首批按 [63 条白名单](../../para_tranz/temporary_scripts/rule_options_first_batch_rc9.tsv)试写 55 条继续、7 条离开、1 条切断通讯；逐行核对 10,627 条规则，只改批准的 `options` 字段，保留动作 ID、顺序和 14 条另有旧译的脚本。两个基底生成的规则文件逐字节相同，对产物复跑时写入 0 条。再按 [31 条剧情白名单](../../para_tranz/temporary_scripts/rule_options_context31_rc9.tsv)写入 54 个标签（51 个动作 ID）。逐项核对两版接收规则和新版上下文，保持深渊学院三路回答、见过与未见 Caspian 的分流，以及选项原有括注和行尾空白。用实际 RC9 CSV 读取和 `OptionAdder` 核对全部 54 个 ID、顺序及接收标签；整张 CSV 只变 31 个批准字段，复跑时写入 0 条。余 21 条状态或交易语境的选项单独核对；`sdtuUmbraTrickVIPending1`、`gaATGcontactYaribay1`、`ZGRpostGADHOconfrontStart` 和 `sdtuPatrolAgainDidWarrantOpen` 暂挂，分别涉及答复语义、外交凭证归属、发现行为归属和转敌对时序。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_first_batch --baseline $DataLayer --stock "$Core/data/campaign/rules.csv" --output $OptionsOut
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_context31 --baseline $OptionsOut --stock "$Core/data/campaign/rules.csv" --output $ContextOut
 ```
 
-`$DataLayer` 可指定包含 `overlay/` 的合并层或具体 `rules.csv`，`$OptionsOut` 为尚不存在的 TEMP 目录。未逐条实机触发，仍纳入集中验收。
+`$DataLayer` 可指定包含 `overlay/` 的合并层或具体 `rules.csv`，`$OptionsOut`、`$ContextOut` 为尚不存在的 TEMP 目录。未逐条实机触发，仍纳入集中验收。
 
 ### 选项悬停提示
 
