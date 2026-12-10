@@ -9,11 +9,11 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,333 | 5,144 条选项、3,062 条正文、127 条脚本的显示参数 |
+| 已隔离试写规则译文 | 8,343 | 5,154 条选项、3,062 条正文、127 条脚本的显示参数 |
 | 规则同源候选待核对 | 3,920 | 高亮、递归派发、反射和复杂分支继续单审 |
-| 规则原文变化或旧锚点未命中 | 501 | 单独判断用途、改词与 ID 变化 |
+| 规则原文变化或旧锚点未命中 | 491 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,421 处已试写，5 处已核销，4,421 处待核对** |
+| **合计** | **17,847** | **13,431 处已试写，5 处已核销，4,411 处待核对** |
 
 ## 非规则文件隔离重建
 
@@ -261,6 +261,16 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_transaction --baseline $AcademyOut --stock "$Core/data/campaign/rules.csv" --output $FreighterOut --freighter-only --merge-layer
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_transaction_freighter_replay --game $Rc9Game --baseline $AcademyOut
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_same_source --baseline $FreighterOut --stock "$Core/data/campaign/rules.csv" --output $SameSourceOut
+```
+
+### 选项改词与发布规则迁位
+
+[10 个选项字段](../../para_tranz/temporary_scripts/rule_options_changed_source_rc9.tsv)按 RC9 原文与[派发证据](../../para_tranz/temporary_scripts/rule_options_changed_source_rc9.json)重译，共 11 个按钮标签。星际反射镜和遮阳板的「离开」分别从旧规则 `stellarMirrorOpenDialog`、`stellarShadeDialog` 移到 `stellarMirrorLeaveOpt`、`stellarShadeLeaveOpt`，只为新版发布规则写入回执，旧词条各记一次迁移。Rao 的优先级 `5`、动作 ID 及 ZGR 两个按钮的顺序均保持原样。
+
+完整 674 文件层只变 `rules.csv` 的 10 个 `options` 字段，复跑增量为 0。用 RC9 随附 JRE 核对 11 个标签和接收规则、ZGR 讽刺计数与单项移除、反射镜和遮阳板的独占发布与 ESC 关闭。实机抽查集中进行。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_changed_source --baseline $MarketBodyOut --stock "$Core/data/campaign/rules.csv" --output $ChangedOptionsOut
 ```
 
 ### 选项悬停提示
