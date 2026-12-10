@@ -9,13 +9,13 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,476 | 5,169 条旧选项、3,127 条正文、180 条脚本的显示参数；实际写入 5,170 个选项字段 |
-| 规则同源候选待核对 | 3,798 | 高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,484 | 5,169 条旧选项、3,135 条正文、180 条脚本的显示参数；实际写入 5,170 个选项字段 |
+| 规则同源候选待核对 | 3,790 | 高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 480 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,564 条旧译已试写，5 条已核销，4,278 条待核对** |
+| **合计** | **17,847** | **13,572 条旧译已试写，5 条已核销，4,270 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,565 个写入回执对应 13,564 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,177、同源但需核对动作或标记 621、改词 366、缺旧锚 114。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,573 个写入回执对应 13,572 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,169、同源但需核对动作或标记 621、改词 366、缺旧锚 114。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -390,3 +390,11 @@ javac '-J-Dfile.encoding=UTF-8' -encoding UTF-8 --release 17 -cp $ClassPath -d $
 ```
 
 `$PreviousRulesOverlay` 指向 7,738 条规则的 overlay。`$RulesV10Out` 指向 7,840 条规则的批次目录（含 `overlay/` 和见证 TSV），用于分别验证 102 条命令批次和 33 条称谓批次。`$CargoRulesOut` 指向启用 `--cargo-baseline` 后生成的批次目录。`$BornanewOut` 指向启用 `--bornanew-baseline` 后生成的批次目录。`$TooltipOut` 指向 `rule_tooltip_batch` 生成的批次目录。
+
+### 嵌套选项转接正文
+
+[8 个正文](../../para_tranz/temporary_scripts/rule_body_nested_option_rc9.tsv)经两次选项派发进入 Rao、Menes 和 Elek 的对话，守卫完整核对七个外层入口、五个内层入口及 31 个只发布选项的后继。只改 `text`；同一输入两次重建文件一致，对已应用层再写会被拒绝。随附 JRE 覆盖 472 条派发轨迹：468 条完全相同，另四个 Rao 并列用例的选项和内存写入保持一致。未实机。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_nested_option_rc9 --baseline $PitchGargoyleOut --stock "$Core/data/campaign/rules.csv" --output $NestedOptionOut
+```
