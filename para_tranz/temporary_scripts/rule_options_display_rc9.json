@@ -1,0 +1,647 @@
+{
+  "rows": {
+    "BFFIapRaidOutro9": [
+      "DialogOptionSelected",
+      "$option == bffi_mpRaidOutro9",
+      "$player.bffi_postMenesParty = true\n$player.bffi_raidedForRelic = true\nIncreaseSmugglingSuspicion 1",
+      [
+        "defaultLeave"
+      ]
+    ],
+    "BFFIulmusSedge6": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusSedge6",
+      "$player.bffi_playerKilledSedgeAfterPond = true\n$player.killedSedge = true\n$global.bornanewWasShotBySedge = true\nSetPersonHidden sedge true\nMiscCMD loseContact sedge true",
+      [
+        "bffi_ulmusSedge7"
+      ]
+    ],
+    "BFFIulmusSedge7": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusSedge7",
+      "ShowLargePlanet",
+      [
+        "bffi_ulmusSedge8"
+      ]
+    ],
+    "BFFIulmusTalkPcGood1a": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusTalkGood1a",
+      "",
+      [
+        "bffi_ulmusTalkGood2"
+      ]
+    ],
+    "BFFIulmusTalkPcGood1b": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusTalkGood1b",
+      "$messedUpOnce = true 0",
+      [
+        "bffi_ulmusTalkGood1a",
+        "bffi_ulmusTalkSwitch1",
+        "#\"Pathetic. How about I just shoot him?\" (reach for your sidearm)"
+      ]
+    ],
+    "BFFIulmusTalkSwitch1": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusTalkSwitch1",
+      "",
+      [
+        "bffi_ulmusTalkGood1a",
+        "bffi_ulmusTalkPcWrong1"
+      ]
+    ],
+    "PKHackStoryEnd": [
+      "DialogOptionSelected",
+      "$option == pk_hackStoryEnd",
+      "$global.pk_nexusDataGained = true\n$global.pk_gotDataFromMysteryAI = true\nCall $global.pk_ref updateStage",
+      [
+        "defaultLeave"
+      ]
+    ],
+    "PKHackStoryWhatDoBlackHole0": [
+      "PKHackStoryWhatDo",
+      "",
+      "",
+      [
+        "pk_hackStoryWhatDoBlackHole"
+      ]
+    ],
+    "PKHackStoryWhatDoDestEnemies0": [
+      "PKHackStoryWhatDo",
+      "",
+      "",
+      [
+        "pk_hackStoryWhatDoDestEnemies"
+      ]
+    ],
+    "PKHackStoryWhatDoDontKnow0": [
+      "PKHackStoryWhatDo",
+      "",
+      "",
+      [
+        "pk_hackStoryWhatDoDontKnow"
+      ]
+    ],
+    "PKHackStoryWhatDoGiveDiktat": [
+      "DialogOptionSelected",
+      "$option == pk_hackStoryWhatDoGiveDiktat",
+      "",
+      [
+        "pk_hackStoryGetData"
+      ]
+    ],
+    "PKHackStoryWhatDoGiveDiktat0": [
+      "PKHackStoryWhatDo",
+      "$player.fcm_faction == sindrian_diktat\n!$global.sd7s_missionCompleted",
+      "",
+      [
+        "pk_hackStoryWhatDoGiveDiktat"
+      ]
+    ],
+    "PKHackStoryWhatDoGiveHeg0": [
+      "PKHackStoryWhatDo",
+      "$player.fcm_faction == hegemony",
+      "",
+      [
+        "pk_hackStoryWhatDoGiveHeg"
+      ]
+    ],
+    "PKHackStoryWhatDoGivePath0": [
+      "PKHackStoryWhatDo",
+      "$global.toldPathWillGiveThemPK ",
+      "",
+      [
+        "pk_hackStoryWhatDoGivePath"
+      ]
+    ],
+    "PKHackStoryWhatDoProtectColony0": [
+      "PKHackStoryWhatDo",
+      "$player.numColonies > 0",
+      "",
+      [
+        "pk_hackStoryWhatDoProtec"
+      ]
+    ],
+    "PKHackStoryWhatDoScare0": [
+      "PKHackStoryWhatDo",
+      "",
+      "",
+      [
+        "pk_hackStoryWhatDoScare"
+      ]
+    ],
+    "PKHackStoryWhatDoSellArroyo0": [
+      "PKHackStoryWhatDo",
+      "$global.metArroyo",
+      "",
+      [
+        "pk_hackStoryWhatDoSellArroyo"
+      ]
+    ],
+    "ZGRstartPitch7": [
+      "DialogOptionSelected",
+      "$option == zgr_makePitch7",
+      "$global.gaDHO_zgrHintedButDidNotNameThreat = true",
+      [
+        "zgr_makePitch8"
+      ]
+    ],
+    "ZGRstartPitch8": [
+      "DialogOptionSelected",
+      "$option == zgr_makePitch8",
+      "FireAll ZGRstartPitch8opts",
+      []
+    ],
+    "ZGRstartPitch8OMKIbuy": [
+      "ZGRstartPitch8opts",
+      "$global.foundOneslaught",
+      "",
+      [
+        "zgr_makePitch9OMKIbuy"
+      ]
+    ],
+    "ZGRstartPitch8OMKIknow": [
+      "ZGRstartPitch8opts",
+      "$global.foundOneslaught\n!$saidPitchKnow",
+      "",
+      [
+        "zgr_makePitch9know"
+      ]
+    ],
+    "ZGRstartPitch8elek": [
+      "ZGRstartPitch8opts",
+      "$global.gaDHO_missionCompleted\n!$saidPitchElek",
+      "",
+      [
+        "zgr_makePitch9elek"
+      ]
+    ],
+    "ZGRstartPitch8respA": [
+      "ZGRstartPitch8opts",
+      "!$player.encounteredWeird\n!$global.foundOneslaught",
+      "",
+      [
+        "zgr_makePitch9a"
+      ]
+    ],
+    "ZGRstartPitch8respB": [
+      "ZGRstartPitch8opts",
+      "!$player.encounteredWeird\n!$global.foundOneslaught",
+      "",
+      [
+        "zgr_makePitch9b"
+      ]
+    ],
+    "ZGRstartPitch8respC": [
+      "ZGRstartPitch8opts",
+      "$player.encounteredThreat\n!$player.encounteredDweller\n!$global.foundOneslaught ",
+      "",
+      [
+        "zgr_makePitch9threat"
+      ]
+    ],
+    "ZGRstartPitch8respD": [
+      "ZGRstartPitch8opts",
+      "$player.encounteredDweller\n!$player.encounteredThreat\n!$global.foundOneslaught ",
+      "",
+      [
+        "zgr_makePitch9dweller"
+      ]
+    ],
+    "ZGRstartPitch8respE": [
+      "ZGRstartPitch8opts",
+      "$player.encounteredDweller\n$player.encounteredThreat\n!$global.foundOneslaught ",
+      "",
+      [
+        "zgr_makePitch9both"
+      ]
+    ],
+    "ZGRstartPitch8respF": [
+      "ZGRstartPitch8opts",
+      "$player.encounteredWeird\n!$global.foundOneslaught",
+      "",
+      [
+        "zgr_makePitch9lie"
+      ]
+    ],
+    "defaultLeave": [
+      "DialogOptionSelected",
+      "$option == defaultLeave",
+      "DismissDialog",
+      []
+    ],
+    "gaATGdaudMeeting10a": [
+      "DialogOptionSelected",
+      "$option == gaATG_daudMeeting10a",
+      "$player.ethosHumanitarian++",
+      [
+        "gaATG_daudMeeting11"
+      ]
+    ],
+    "gaATGdaudMeeting11": [
+      "DialogOptionSelected",
+      "$option == gaATG_daudMeeting11",
+      "",
+      [
+        "gaATG_daudMeeting12"
+      ]
+    ],
+    "gaDHOabyssEndElekStart": [
+      "PopulateOptions",
+      "$id == station_galatia_academy\n$global.gaDHO_inProgress\nCall $global.gaDHO_ref updateData\n$gaDHO_stage == RETURN_TO_ELEK\n!$global.gaDHO_rejectedOffer\n$global.gaDHO_arrayFirstThenAbyss\n!$global.gaDHO_declinedTwice2",
+      "",
+      [
+        "3:gaDHO_visitElekStart2"
+      ]
+    ],
+    "gaDHOvisitElekStart2": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekStart2",
+      "SetPersonHidden elek false",
+      [
+        "gaDHO_visitElekStart3"
+      ]
+    ],
+    "gaDHOvisitElekStart2b": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekStart2\n$global.gaDHO_foundArrayFirst",
+      "SetPersonHidden elek false",
+      [
+        "gaDHO_visitElekStart3"
+      ]
+    ],
+    "gaFCFikenhildBioneB2": [
+      "DialogOptionSelected",
+      "$option == gaFC_fikenhildBioneB2",
+      "$global.gaFC_knowSiyavongContact = true\nAddTextSmall \"Received comms ID for Finlay Siyavong\" highlight\nMovePersonToMarket siyavong fikenhild true\nSetPersonHidden siyavong false",
+      [
+        "gaFC_fikenhildBioneLeave"
+      ]
+    ],
+    "gaFCFikenhildBioneLeave": [
+      "DialogOptionSelected",
+      "$option == gaFC_fikenhildBioneLeave",
+      "ShowDefaultVisual",
+      [
+        "gaFC_visitFikenhild"
+      ]
+    ],
+    "gaFCProbeEmpty1": [
+      "DialogOptionSelected",
+      "!$global.gaFC_scavengerDroppedProbe\n$option == gaFC_probeEmpty1",
+      "$global.gaFC_foundEmptyProbe = true\nCall $global.gaFC_ref foundEmptyProbe\nDespawnEntity",
+      [
+        "defaultLeave"
+      ]
+    ],
+    "gaFCProbeEmpty1Dropped": [
+      "DialogOptionSelected",
+      "$global.gaFC_scavengerDroppedProbe\n$option == gaFC_probeEmpty1",
+      "$global.gaFC_foundEmptyProbe = true\nCall $global.gaFC_ref foundEmptyProbe\nDespawnEntity",
+      [
+        "defaultLeave"
+      ]
+    ],
+    "gaFCProbeInvestigaitonWrapUp3": [
+      "DialogOptionSelected",
+      "$option == gaFC_probeInvestigaitonWrapUp3",
+      "Call $global.gaFC_ref updateStage\nunset $global.gaFC_foundEmptyProbe\nDespawnEntity\nunset $global.gaFC_probesDone\nunset $global.gaFC_discoveredFirstProbe",
+      [
+        "defaultLeave"
+      ]
+    ],
+    "gaFC_relayInstallHack0": [
+      "DialogOptionSelected",
+      "$option == gaFC_installHack",
+      "",
+      [
+        "gaFC_installHack1"
+      ]
+    ],
+    "gaFC_relayObjectInteraction": [
+      "COB_AddOptions",
+      "$player.locationId == isirah\n$global.gaFC_searchIsirah\n$tag:comm_relay\n!$cob_hacked\n!$objectiveNonFunctional\n!$global.gaFC_hackedIsirahRelay",
+      "",
+      [
+        "1:gaFC_installHack"
+      ]
+    ],
+    "gaTJMissionText4": [
+      "DialogOptionSelected",
+      "$option == gaTJ_accept",
+      "Highlight $gaTJ_dist\nCall $global.gaTJ_ref showMap \"Target: $gaTJ_planetName\"",
+      [
+        "gaTJ_briefing5"
+      ]
+    ],
+    "gaTJMissionText5": [
+      "DialogOptionSelected",
+      "$option == gaTJ_briefing5",
+      "SetTextHighlights \"Scylla Coureuse\"\nSetTextHighlights \"Transverse Jump\"\nFireBest gaTJ_briefing5response",
+      []
+    ],
+    "gaTJMissionText5reponse1": [
+      "gaTJ_briefing5response",
+      "$player.ability:fracture_jump",
+      "",
+      [
+        "gaTJ_briefingHaveTJ"
+      ]
+    ],
+    "gaTJMissionText5reponse2": [
+      "gaTJ_briefing5response",
+      "",
+      "",
+      [
+        "gaTJ_briefing6"
+      ]
+    ],
+    "mk1_explore0": [
+      "DialogOptionSelected",
+      "$option == mk1_continue0",
+      "ShowImageVisual cache_large",
+      [
+        "mk1_continue1"
+      ]
+    ],
+    "mk1_exploreFirstTime": [
+      "CheckSalvageSpecial",
+      "$salvageSpecialData != null\n$customType == wreck\n$onslaughtMkI score:1000\n!$explored",
+      "$explored = true\n$global.foundOneslaught = true\n$player.encounteredWeird = true\n",
+      [
+        "mk1_continue0"
+      ]
+    ],
+    "raoFastOneA": [
+      "DialogOptionSelected",
+      "$option == rao_fastOneA",
+      "",
+      [
+        "rao_fastOneCa",
+        "rao_fastOneCb"
+      ]
+    ],
+    "raoFastOneB": [
+      "DialogOptionSelected",
+      "$option == rao_fastOneB",
+      "",
+      [
+        "rao_fastOneB2a",
+        "rao_fastOneB2b"
+      ]
+    ],
+    "raoGreetingFastOne": [
+      "PickGreeting",
+      "$id == rao score:1000\n$player.gaKAbluffedViaOrcusRao\n!$didFastOneGreeting\n!$ignorePlayerCommRequests\nFireBest SetHegTitle\n!$global.sdse_inProgress\n!$global.sd7s_inProgress\n!$global.askoniaStandoff\n!$global.askoniaStandoffCompleted",
+      "ShowPersonVisual\n$global.metOrcusRao = true",
+      [
+        "rao_fastOneA",
+        "rao_fastOneB"
+      ]
+    ],
+    "salRuins_leaveToMenu": [
+      "DialogOptionSelected",
+      "$option == defaultLeave score:1000\n$leaveGoesToMenu",
+      "unset $leaveGoesToMenu\nFireAll PopulateOptions",
+      []
+    ]
+  },
+  "layer_scripts": {},
+  "routes": {
+    "bffi_mpRaidOutro9": [
+      "BFFIapRaidOutro9"
+    ],
+    "bffi_ulmusSedge6": [
+      "BFFIulmusSedge6"
+    ],
+    "bffi_ulmusSedge7": [
+      "BFFIulmusSedge7"
+    ],
+    "bffi_ulmusTalkGood1a": [
+      "BFFIulmusTalkPcGood1a"
+    ],
+    "bffi_ulmusTalkGood1b": [
+      "BFFIulmusTalkPcGood1b"
+    ],
+    "bffi_ulmusTalkSwitch1": [
+      "BFFIulmusTalkSwitch1"
+    ],
+    "defaultLeave": [
+      "defaultLeave",
+      "salRuins_leaveToMenu"
+    ],
+    "gaATG_daudMeeting10a": [
+      "gaATGdaudMeeting10a"
+    ],
+    "gaATG_daudMeeting11": [
+      "gaATGdaudMeeting11"
+    ],
+    "gaDHO_visitElekStart2": [
+      "gaDHOvisitElekStart2",
+      "gaDHOvisitElekStart2b"
+    ],
+    "gaFC_fikenhildBioneB2": [
+      "gaFCFikenhildBioneB2"
+    ],
+    "gaFC_fikenhildBioneLeave": [
+      "gaFCFikenhildBioneLeave"
+    ],
+    "gaFC_installHack": [
+      "gaFC_relayInstallHack0"
+    ],
+    "gaFC_probeEmpty1": [
+      "gaFCProbeEmpty1",
+      "gaFCProbeEmpty1Dropped"
+    ],
+    "gaFC_probeInvestigaitonWrapUp3": [
+      "gaFCProbeInvestigaitonWrapUp3"
+    ],
+    "gaTJ_accept": [
+      "gaTJMissionText4"
+    ],
+    "gaTJ_briefing5": [
+      "gaTJMissionText5"
+    ],
+    "mk1_continue0": [
+      "mk1_explore0"
+    ],
+    "pk_hackStoryEnd": [
+      "PKHackStoryEnd"
+    ],
+    "pk_hackStoryWhatDoGiveDiktat": [
+      "PKHackStoryWhatDoGiveDiktat"
+    ],
+    "rao_fastOneA": [
+      "raoFastOneA"
+    ],
+    "rao_fastOneB": [
+      "raoFastOneB"
+    ],
+    "zgr_makePitch7": [
+      "ZGRstartPitch7"
+    ],
+    "zgr_makePitch8": [
+      "ZGRstartPitch8"
+    ]
+  },
+  "buckets": {
+    "ZGRstartPitch8opts": [
+      "ZGRstartPitch8OMKIknow",
+      "ZGRstartPitch8elek",
+      "ZGRstartPitch8OMKIbuy",
+      "ZGRstartPitch8respA",
+      "ZGRstartPitch8respB",
+      "ZGRstartPitch8respC",
+      "ZGRstartPitch8respD",
+      "ZGRstartPitch8respE",
+      "ZGRstartPitch8respF"
+    ],
+    "gaTJ_briefing5response": [
+      "gaTJMissionText5reponse1",
+      "gaTJMissionText5reponse2"
+    ],
+    "PKHackStoryWhatDo": [
+      "PKHackStoryWhatDoGivePath0",
+      "PKHackStoryWhatDoScare0",
+      "PKHackStoryWhatDoProtectColony0",
+      "PKHackStoryWhatDoGiveHeg0",
+      "PKHackStoryWhatDoDestEnemies0",
+      "PKHackStoryWhatDoDontKnow0",
+      "PKHackStoryWhatDoSellArroyo0",
+      "PKHackStoryWhatDoGiveDiktat0",
+      "PKHackStoryWhatDoBlackHole0"
+    ]
+  },
+  "publishers": {
+    "bffi_ulmusSedge7": [
+      "BFFIulmusSedge6"
+    ],
+    "bffi_ulmusTalkGood1a": [
+      "BFFIulmusTalkPcGood0",
+      "BFFIulmusTalkPcGood1b",
+      "BFFIulmusTalkSwitch1"
+    ],
+    "bffi_ulmusTalkSwitch1": [
+      "BFFIulmusTalkPcGood1b"
+    ],
+    "gaATG_daudMeeting11": [
+      "gaATGdaudMeeting10a",
+      "gaATGdaudMeeting10b",
+      "gaATGdaudMeeting10c",
+      "gaATGdaudMeeting10d"
+    ],
+    "gaDHO_visitElekStart2": [
+      "gaDHOvisitElekStart",
+      "gaDHOabyssEndElekStart",
+      "gaDHOvisitElekStartB"
+    ],
+    "gaFC_fikenhildBioneLeave": [
+      "gaFCQuestionBioneAend",
+      "gaFCFikenhildBioneB2",
+      "gaFCFikenhildBioneC",
+      "gaFCFikenhildBioneD2"
+    ],
+    "gaFC_installHack": [
+      "gaFC_relayObjectInteraction"
+    ],
+    "gaTJ_briefing5": [
+      "gaTJMissionText4"
+    ],
+    "mk1_continue0": [
+      "mk1_exploreFirstTime"
+    ],
+    "pk_hackStoryWhatDoGiveDiktat": [
+      "PKHackStoryWhatDoGiveDiktat0"
+    ],
+    "rao_fastOneA": [
+      "raoGreetingFastOne"
+    ],
+    "rao_fastOneB": [
+      "raoGreetingFastOne"
+    ],
+    "zgr_makePitch8": [
+      "ZGRstartPitch7"
+    ]
+  },
+  "held": {
+    "lptOfferTextBarRich": "contact_acceptBar:Accept\ncontact_declineBarNoContinue:Decline"
+  },
+  "prefix_routes": {
+    "bffi_mpRaidOutro9": [
+      "BFFIapRaidOutro9"
+    ],
+    "bffi_ulmusSedge6": [
+      "BFFIulmusSedge6"
+    ],
+    "bffi_ulmusSedge7": [
+      "BFFIulmusSedge7"
+    ],
+    "bffi_ulmusTalkGood1a": [
+      "BFFIulmusTalkPcGood1a"
+    ],
+    "bffi_ulmusTalkGood1b": [
+      "BFFIulmusTalkPcGood1b"
+    ],
+    "bffi_ulmusTalkSwitch1": [
+      "BFFIulmusTalkSwitch1"
+    ],
+    "defaultLeave": [
+      "defaultLeave",
+      "salRuins_leaveToMenu"
+    ],
+    "gaATG_daudMeeting10a": [
+      "gaATGdaudMeeting10a"
+    ],
+    "gaATG_daudMeeting11": [
+      "gaATGdaudMeeting11"
+    ],
+    "gaDHO_visitElekStart2": [
+      "gaDHOvisitElekStart2",
+      "gaDHOvisitElekStart2b"
+    ],
+    "gaFC_fikenhildBioneB2": [
+      "gaFCFikenhildBioneB2"
+    ],
+    "gaFC_fikenhildBioneLeave": [
+      "gaFCFikenhildBioneLeave"
+    ],
+    "gaFC_installHack": [
+      "gaFC_relayInstallHack0"
+    ],
+    "gaFC_probeEmpty1": [
+      "gaFCProbeEmpty1",
+      "gaFCProbeEmpty1Dropped"
+    ],
+    "gaFC_probeInvestigaitonWrapUp3": [
+      "gaFCProbeInvestigaitonWrapUp3"
+    ],
+    "gaTJ_accept": [
+      "gaTJMissionText4"
+    ],
+    "gaTJ_briefing5": [
+      "gaTJMissionText5"
+    ],
+    "mk1_continue0": [
+      "mk1_explore0"
+    ],
+    "pk_hackStoryEnd": [
+      "PKHackStoryEnd"
+    ],
+    "pk_hackStoryWhatDoGiveDiktat": [
+      "PKHackStoryWhatDoGiveDiktat"
+    ],
+    "rao_fastOneA": [
+      "raoFastOneA"
+    ],
+    "rao_fastOneB": [
+      "raoFastOneB"
+    ],
+    "zgr_makePitch7": [
+      "ZGRstartPitch7"
+    ],
+    "zgr_makePitch8": [
+      "ZGRstartPitch8"
+    ]
+  }
+}
