@@ -1,0 +1,418 @@
+{
+  "entry_buckets": {
+    "ShroudedHMM_talk1": [
+      "ShroudedHullmodItemRCMantle1a",
+      "ShroudedHullmodItemRCMantle1b"
+    ],
+    "ShroudedHMTH_talk1": [
+      "ShroudedHullmodItemRCTH1a",
+      "ShroudedHullmodItemRCTH1b"
+    ],
+    "ShroudedHML_talk1": [
+      "ShroudedHullmodItemRCL1a",
+      "ShroudedHullmodItemRCL1b"
+    ],
+    "lke_virensRaidJethro3": [
+      "LKEvirensRaidJethro3a",
+      "LKEvirensRaidJethro3b",
+      "LKEvirensRaidJethro3c"
+    ],
+    "bffi_ulmusPondLoadout2": [
+      "BFFIulmusPrestartLoadout2a",
+      "BFFIulmusPrestartLoadout2b",
+      "BFFIulmusPrestartLoadout2c",
+      "BFFIulmusPrestartLoadout2d",
+      "BFFIulmusPrestartLoadout2e",
+      "BFFIulmusPrestartLoadout2f",
+      "BFFIulmusPrestartLoadout2g"
+    ],
+    "bffi_arrestOppo3b": [
+      "BFFIarrestOppo3bBB",
+      "BFFIarrestOppo3b"
+    ],
+    "soe_danceRound1": [
+      "soeDanceRound1a",
+      "soeDanceRound1b"
+    ],
+    "sdtu_startInfo2": [
+      "sdtuStartInfo2a",
+      "sdtuStartInfo2b",
+      "sdtuStartInfo2c"
+    ]
+  },
+  "leaves": {
+    "ShroudedHMM_talk2": [
+      "ShroudedHullmodItemRCMantle2"
+    ],
+    "ShroudedHMTH_talk2": [
+      "ShroudedHullmodItemRCTH2"
+    ],
+    "ShroudedHML_talk2": [
+      "ShroudedHullmodItemRCL2"
+    ],
+    "lke_virensRaidJethro4": [
+      "LKEvirensRaidJethro4"
+    ],
+    "bffi_ulmusPondLoadout2done": [
+      "BFFIulmusPrestartLoadout2done"
+    ],
+    "bffi_arrestEnter": [
+      "BFFIarrestEnter"
+    ],
+    "soe_danceRound2": [
+      "soeDanceRound2"
+    ],
+    "sdtu_startInfo3": [
+      "sdtuStartInfo3"
+    ]
+  },
+  "gates_to_destinations": {
+    "ShroudedHMM_talk1": "ShroudedHMM_talk2",
+    "ShroudedHMTH_talk1": "ShroudedHMTH_talk2",
+    "ShroudedHML_talk1": "ShroudedHML_talk2",
+    "lke_virensRaidJethro3": "lke_virensRaidJethro4",
+    "bffi_ulmusPondLoadout2": "bffi_ulmusPondLoadout2done",
+    "bffi_arrestOppo3b": "bffi_arrestEnter",
+    "soe_danceRound1": "soe_danceRound2",
+    "sdtu_startInfo2": "sdtu_startInfo3"
+  },
+  "entries": {
+    "ShroudedHullmodItemRCMantle1a": [
+      "DialogOptionSelected",
+      "$option == ShroudedHMM_talk1",
+      "$option = ShroudedHMM_talk2 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "ShroudedHullmodItemRCMantle1b": [
+      "DialogOptionSelected",
+      "$option == ShroudedHMM_talk1\n$player.didAShroudedHullmodUnlock",
+      "$option = ShroudedHMM_talk2 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "ShroudedHullmodItemRCTH1a": [
+      "DialogOptionSelected",
+      "$option == ShroudedHMTH_talk1",
+      "$option = ShroudedHMTH_talk2 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "ShroudedHullmodItemRCTH1b": [
+      "DialogOptionSelected",
+      "$option == ShroudedHMTH_talk1\n$player.didAShroudedHullmodUnlock",
+      "$option = ShroudedHMTH_talk2 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "ShroudedHullmodItemRCL1a": [
+      "DialogOptionSelected",
+      "$option == ShroudedHML_talk1",
+      "$option = ShroudedHML_talk2 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "ShroudedHullmodItemRCL1b": [
+      "DialogOptionSelected",
+      "$option == ShroudedHML_talk1\n$player.didAShroudedHullmodUnlock",
+      "$option = ShroudedHML_talk2 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensRaidJethro3a": [
+      "DialogOptionSelected",
+      "$option == lke_virensRaidJethro3",
+      "$option = lke_virensRaidJethro4\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensRaidJethro3b": [
+      "DialogOptionSelected",
+      "$option == lke_virensRaidJethro3\n$gotTea",
+      "$option = lke_virensRaidJethro4\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensRaidJethro3c": [
+      "DialogOptionSelected",
+      "$option == lke_virensRaidJethro3\n$gotTea\n$youPoured",
+      "$option = lke_virensRaidJethro4\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIulmusPrestartLoadout2a": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondLoadout2\n#$player.sdtu_weaponPistol",
+      "$option = bffi_ulmusPondLoadout2done\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIulmusPrestartLoadout2b": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondLoadout2\n$player.sdtu_weaponGrenade",
+      "$option = bffi_ulmusPondLoadout2done\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIulmusPrestartLoadout2c": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondLoadout2\n$player.sdtu_weaponKnife",
+      "$option = bffi_ulmusPondLoadout2done\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIulmusPrestartLoadout2d": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondLoadout2\n$player.sdtu_weaponSpray",
+      "$option = bffi_ulmusPondLoadout2done\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIulmusPrestartLoadout2e": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondLoadout2\n$player.sdtu_weaponWire",
+      "$option = bffi_ulmusPondLoadout2done\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIulmusPrestartLoadout2f": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondLoadout2\n$player.sdtu_weaponNone",
+      "$option = bffi_ulmusPondLoadout2done\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIulmusPrestartLoadout2g": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondLoadout2\n$player.sdtu_weaponSword",
+      "$option = bffi_ulmusPondLoadout2done\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIarrestOppo3bBB": [
+      "DialogOptionSelected",
+      "$option == bffi_arrestOppo3b\n$global.bornanewBadBoy > 2",
+      "$option = bffi_arrestEnter 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIarrestOppo3b": [
+      "DialogOptionSelected",
+      "$option == bffi_arrestOppo3b",
+      "$option = bffi_arrestEnter 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "soeDanceRound1a": [
+      "DialogOptionSelected",
+      "$option == soe_danceRound1\n$player.nerieneStartedDance",
+      "$option = soe_danceRound2 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "soeDanceRound1b": [
+      "DialogOptionSelected",
+      "$option == soe_danceRound1\n$player.playerStartedDance",
+      "$option = soe_danceRound2 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "sdtuStartInfo2a": [
+      "DialogOptionSelected",
+      "$option == sdtu_startInfo2\n$player.sworeRevengeOnRam",
+      "$option = sdtu_startInfo3 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "sdtuStartInfo2b": [
+      "DialogOptionSelected",
+      "$option == sdtu_startInfo2\n$player.acceptedRamBeating",
+      "$option = sdtu_startInfo3 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "sdtuStartInfo2c": [
+      "DialogOptionSelected",
+      "$option == sdtu_startInfo2",
+      "$option = sdtu_startInfo3 0\nFireBest DialogOptionSelected",
+      ""
+    ]
+  },
+  "leaf_rows": {
+    "ShroudedHullmodItemRCMantle2": [
+      "DialogOptionSelected",
+      "$option == ShroudedHMM_talk2",
+      "",
+      "ShroudedHMM_talk3:Continue"
+    ],
+    "ShroudedHullmodItemRCTH2": [
+      "DialogOptionSelected",
+      "$option == ShroudedHMTH_talk2",
+      "",
+      "ShroudedHMTH_talk3:Continue"
+    ],
+    "ShroudedHullmodItemRCL2": [
+      "DialogOptionSelected",
+      "$option == ShroudedHML_talk2",
+      "",
+      "ShroudedHML_talk3:Continue"
+    ],
+    "LKEvirensRaidJethro4": [
+      "DialogOptionSelected",
+      "$option == lke_virensRaidJethro4",
+      "",
+      "lke_virensRaidJethro5:Continue"
+    ],
+    "BFFIulmusPrestartLoadout2done": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondLoadout2done",
+      "",
+      "bffi_ulmusStart:Continue"
+    ],
+    "BFFIarrestEnter": [
+      "DialogOptionSelected",
+      "$option == bffi_arrestEnter",
+      "",
+      "bffi_arrest1:Enter the Cathedral of Holy Exodus"
+    ],
+    "soeDanceRound2": [
+      "DialogOptionSelected",
+      "$option == soe_danceRound2",
+      "",
+      "soe_danceRound3:Continue"
+    ],
+    "sdtuStartInfo3": [
+      "DialogOptionSelected",
+      "$option == sdtu_startInfo3",
+      "",
+      "sdtu_ramProposal1:Continue"
+    ]
+  },
+  "publishers": {
+    "ShroudedHMM_talk1": [],
+    "ShroudedHMTH_talk1": [],
+    "ShroudedHML_talk1": [],
+    "lke_virensRaidJethro3": [
+      "LKEvirensRaidJethro2"
+    ],
+    "bffi_ulmusPondLoadout2": [],
+    "bffi_arrestOppo3b": [
+      "BFFIarrestOppo2",
+      "BFFIarrestOppo2bb"
+    ],
+    "soe_danceRound1": [
+      "soeDanceStarting2a",
+      "soeDanceStarting2b",
+      "soeDanceStarting2cYes"
+    ],
+    "sdtu_startInfo2": []
+  },
+  "script_refs": {
+    "ShroudedHMM_talk1": [
+      "ShroudedHullmodItemRCMantle"
+    ],
+    "ShroudedHMTH_talk1": [
+      "ShroudedHullmodItemRCThunderH"
+    ],
+    "ShroudedHML_talk1": [
+      "ShroudedHullmodItemRCLens"
+    ],
+    "lke_virensRaidJethro3": [
+      "LKEvirensRaidJethro2a",
+      "LKEvirensRaidJethro2b",
+      "LKEvirensRaidJethro2c"
+    ],
+    "bffi_ulmusPondLoadout2": [
+      "BFFIulmusPrestartLoadout1"
+    ],
+    "bffi_arrestOppo3b": [],
+    "soe_danceRound1": [],
+    "sdtu_startInfo2": [
+      "sdtuStartInfo1b"
+    ]
+  },
+  "upstream": {
+    "ShroudedHullmodItemRCMantle": [
+      "ShroudedHullmodItemRC",
+      "$player.shroudedHullmodId == shrouded_mantle",
+      "ShowImageVisual shrouded_weapon_assembly\nFireAll MostLuddicEthosRefresh\n$option = ShroudedHMM_talk1 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "ShroudedHullmodItemRCThunderH": [
+      "ShroudedHullmodItemRC",
+      "$player.shroudedHullmodId == shrouded_thunderhead",
+      "ShowImageVisual shrouded_weapon_assembly\nFireAll MostLuddicEthosRefresh\n$option = ShroudedHMTH_talk1 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "ShroudedHullmodItemRCLens": [
+      "ShroudedHullmodItemRC",
+      "$player.shroudedHullmodId == shrouded_lens",
+      "ShowImageVisual shrouded_weapon_assembly\nFireAll MostLuddicEthosRefresh\n$option = ShroudedHML_talk1 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensRaidJethro2": [
+      "DialogOptionSelected",
+      "$option == lke_virensRaidJethro2",
+      "",
+      "lke_virensRaidJethro2a:\"He met with Sedge.\"\nlke_virensRaidJethro3:Let him tell it"
+    ],
+    "LKEvirensRaidJethro2a": [
+      "DialogOptionSelected",
+      "$option == lke_virensRaidJethro2a",
+      "$option = lke_virensRaidJethro3 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensRaidJethro2b": [
+      "DialogOptionSelected",
+      "$option == lke_virensRaidJethro2a\n$player.shotSedge",
+      "$option = lke_virensRaidJethro3 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensRaidJethro2c": [
+      "DialogOptionSelected",
+      "$option == lke_virensRaidJethro2a\n$player.shotSedge\n$player.shotSedgeOutside",
+      "$option = lke_virensRaidJethro3 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIulmusPrestartLoadout1": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondLoadout1",
+      "$option = bffi_ulmusPondLoadout2\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIarrestOppo2": [
+      "DialogOptionSelected",
+      "$option == bffi_arrestOppo2",
+      "",
+      "bffi_arrestOppo3a:\"I'll, um, follow your lead.\"\nbffi_arrestOppo3d:\"Must it? You're putting a lot of faith in others choosing to cooperate.\"\nbffi_arrestOppo3b:\"I'll protect the two of us, then. If it comes to it.\"\nbffi_arrestOppo3c:\"I mean no offense, but you're a bit crazy, you know that?\""
+    ],
+    "BFFIarrestOppo2bb": [
+      "DialogOptionSelected",
+      "$option == bffi_arrestOppo2",
+      "",
+      "bffi_arrestOppo3a:\"I'll follow your lead.\"\nbffi_arrestOppo3b:\"I'll protect the two of us, then.\"\nbffi_arrestOppo3c:\"I mean no offense, but you're a bit crazy, you know that?\""
+    ],
+    "soeDanceStarting2a": [
+      "DialogOptionSelected",
+      "$option == soe_danceStarting2a",
+      "$player.playerStartedDance = true 0",
+      "soe_danceRound1:Continue"
+    ],
+    "soeDanceStarting2b": [
+      "DialogOptionSelected",
+      "$option == soe_danceStarting2b",
+      "$player.nerieneStartedDance = true 0",
+      "soe_danceRound1:Continue"
+    ],
+    "soeDanceStarting2cYes": [
+      "DialogOptionSelected",
+      "$option == soe_danceStarting2cYes",
+      "$player.nerieneStartedDance = true 0",
+      "soe_danceRound1:Continue"
+    ],
+    "sdtuStartInfo1b": [
+      "DialogOptionSelected",
+      "$option == sdtu_startInfo1\n$player.wasBeatenBySD",
+      "$option = sdtu_startInfo2 0\nFireBest DialogOptionSelected",
+      ""
+    ]
+  },
+  "ambient": {
+    "GAFCSiyavongStonewall1": [
+      "DialogOptionSelected",
+      "$siyavongStonewall",
+      "unset $siyavongStonewall",
+      "cutCommLinkNoText:Cut the comm link"
+    ],
+    "GAFCSiyavongStonewall1mem": [
+      "DialogOptionSelected",
+      "$siyavongStonewall\n$player.isLeagueMember",
+      "unset $siyavongStonewall",
+      "cutCommLinkNoText:Cut the comm link"
+    ],
+    "ttli_noRepaymentMessageMajor": [
+      "DialogOptionSelected",
+      "CallEvent $global.ttli_unpaidEventRef isMajorLoan\n$option == ttli_continue2",
+      "CallEvent $global.ttli_unpaidEventRef noPaymentMessage\nAddText \"You recall the name immediately, as well as the ageless face of the Tri-Tachyon investor that appears on your screen. \\\"I'm disappointed\\\" is all $heOrShe says before the recording ends.\"",
+      "0:ttli_continue3:Continue"
+    ]
+  }
+}
