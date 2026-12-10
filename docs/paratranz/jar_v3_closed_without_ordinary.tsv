@@ -1,0 +1,91 @@
+old_key	disposition	evidence
+starfarer.api.jar#001369	asm	管理员加成由商品和市场提示的专用显示补丁覆盖。
+starfarer.api.jar#001370	internal_control	需求减免说明在 RC9 仅供数值统计，原版英文控制值保留。
+starfarer.api.jar#001617	retired_use	RC8 只用 Alpha core 为需求减免 MutableStat.modifyFlat 标注。RC9 Waystation 该 override 只有 RETURN，效果与说明同时消失。其他行业的 Alpha core 同文不对应。
+starfarer.api.jar#002451	retired_use	RC8 join_id 已达人数上限时 setEnabled(false) 并 setTooltip；RC9 同一 join_id 仍 addOption，但已无该上限禁用分支与提示。
+starfarer.api.jar#002776	merged	历史学家句段在 RC9 与 #002777 合流。
+starfarer.api.jar#004431	merged	朝圣时限合成完整模板，由 #004430 写入。
+starfarer.api.jar#005589	retired_use	RC8 MarketCMD.execute 的 assistVolturnInsurgents 动作为 Volturn 写 RecentUnrest.add(2, reason)；RC9 execute 无该动作分支，四个核心 Jar 字符串中旧理由不复存在。
+starfarer.api.jar#006139	retired_use	RC8 数值由 computeAndCacheThresholdBonus 使用 cg_top_speed 与 TOP_SPEED_PERCENT 计算，写入舰船最高速度提示。RC9 对应行由 getDamageReduction 和 DAMAGE_REDUCTION_PERCENT 生成战机承伤提示；新效果应另立词条。
+starfarer.api.jar#007363	retired_use	RecoveryShuttles.isApplicableToShip RC8 显式检查机库/converted_hangar，RC9 改调 BaseLogisticsHullMod，原机库条件及对应拒绝理由撤掉。DefensiveTargetingArray 同文仍在，属于另一船插。
+starfarer_obf.jar#000079	retired_use	RC8 processInput 整个调试按键分支 @1356..1393 直接加 25000.0 并用 addMessage 显示；RC9 没有该分支。showShuttleDialog 的 Gained %s credits 属另一玩法入口。
+starfarer_obf.jar#000382	retired_use	RC8 命令页在 Colonies 与 Income 之间为 Orders 另建标签（@36→@41→@42），RC9 同页直接从 Colonies 到 Income，无该页签实例。
+starfarer_obf.jar#000617	overwritten_or_unused	OutpostListPanel.updateStats 在显示前覆盖构造初值；#000642–#000644 已写。
+starfarer_obf.jar#001051	retired_save	现行界面的备用月份标签未挂载。
+starfarer_obf.jar#001065	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001066	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001067	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001068	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001069	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001070	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001071	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001072	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001073	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001074	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001075	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001076	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001077	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001078	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001079	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001080	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001081	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001082	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001083	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001084	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001085	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001086	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001087	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001088	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001089	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001090	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001091	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001092	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001093	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001094	retired_save	Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。
+starfarer_obf.jar#001225	overwritten_or_unused	市场标题初始化在显示前被覆盖。
+starfarer_obf.jar#001227	internal_control	"PlanetSpec 名称的 endsWith(""giant"") 控制值保持原版。"
+starfarer_obf.jar#001228	overwritten_or_unused	市场页构造后续不读取该地点局部变量。
+starfarer_obf.jar#001229	overwritten_or_unused	市场页构造后续不读取该地点局部变量。
+starfarer_obf.jar#001230	overwritten_or_unused	市场页构造后续不读取该地点局部变量。
+starfarer_obf.jar#001461	asm	Codex 单／双键提示由专用 ASM 在显示边界处理。
+starfarer_obf.jar#001462	asm	Codex 单／双键提示由专用 ASM 在显示边界处理。
+starfarer_obf.jar#001474	internal_control	商品数量提示用的 Administrator 判断保持原版。
+starfarer_obf.jar#001475	asm	商品提示中的管理员加成由专用 ASM 在显示边界处理。
+starfarer_obf.jar#002752	overwritten_or_unused	@118 保证 local5（下一站）== local2（目的地），@120 isInHyperspace=true：LDC@122→local9→renderer.setText arg1@136；同一相等条件使 @139 必跳 @143，目的地名称 local8 在 @160 覆盖同一标签/renderer（旧 õÔø000，新 ØØø000）。中间未读出或绘制该文本；@160 后才有外部回调 @187。仅退休显示写入，不删指令。
+starfarer_obf.jar#002753	overwritten_or_unused	@118 保证 local5==local2，@120 isInHyperspace=false：LDC@125→local9→renderer.setText arg1@136；@139 必跳 @143，@160 用 local8 覆盖 @136 的同一标签（旧 õÔø000，新 ØØø000）；中间未读出或绘制，故该文字留不到渲染。
+starfarer_obf.jar#002841	merged	军官选取器与 #002850 同目标，由其写入。
+starfarer_obf.jar#002852	retired_use	CaptainPickerDialog$1 的原提示分支和原文不再使用。
+starfarer_obf.jar#002853	retired_use	CaptainPickerDialog$1 的原提示分支和原文不再使用。
+starfarer_obf.jar#002963	overwritten_or_unused	两版补丁基底 @112 ACONST_NULL / @113 ASTORE 8 无条件盖掉先前 same-tier 技能；@114 ALOAD 8 / @115 IFNULL 必跳 @146，无外部跳入 @116..145（也无异常处理入口）。故 @121 的 SkillSpec.getName 拼接→字段@127、高亮@143 均不可达。
+starfarer_obf.jar#002967	asm	技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。
+starfarer_obf.jar#002968	asm	技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。
+starfarer_obf.jar#002969	asm	技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。
+starfarer_obf.jar#002970	asm	技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。
+starfarer_obf.jar#002971	asm	技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。
+starfarer_obf.jar#002977	asm	技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。
+starfarer_obf.jar#002978	asm	技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。
+starfarer_obf.jar#002984	asm	技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。
+starfarer_obf.jar#002995	overwritten_or_unused	两版 @29→ASTORE local8@30；@32 布尔查询后 @33 POP（无条件分支），@34 空串→ASTORE local8@35，直至 @66 ALOAD 8 只会取空串。无外部跳入绕过覆盖；永久技能提示正文在该补丁基底不显示。
+starfarer_obf.jar#002996	asm	技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。
+starfarer_obf.jar#002997	asm	技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。
+starfarer_obf.jar#002998	asm	技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。
+starfarer_obf.jar#002999	asm	技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。
+starfarer_obf.jar#003003	asm	技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。
+starfarer_obf.jar#003004	asm	技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。
+starfarer_obf.jar#003005	overwritten_or_unused	@122→array[2]@123→setHighlight@124，色为负色@139；renderer 以 indexOf 查找（新 @61、失败 @65 跳过）。唯一含 permanent 的正文 #002995 在 @35 已被盖成空串；活动正文与已验证 STORY 均无 permanent，第三项无可命中对象，保留槽位但不写译文。
+starfarer_obf.jar#003103	retired_use	RC8 updateStatusString 在超额分支拼接提示（@122）并用同文 highlightLast（@142）；RC9 采用在役/非在役状态与薪资文字，旧超额追加句和对应高亮调用均消失。
+starfarer_obf.jar#003104	retired_use	RC8 updateStatusString 在超额分支拼接提示（@122）并用同文 highlightLast（@142）；RC9 采用在役/非在役状态与薪资文字，旧超额追加句和对应高亮调用均消失。
+starfarer_obf.jar#003225	overwritten_or_unused	双版 ModPicker 图例列标题均在显示前被覆盖。
+starfarer_obf.jar#003228	asm	船体插件选择器的故事点不足提示由专用 ASM 覆盖。
+starfarer_obf.jar#003229	asm	船体插件选择器的故事点不足提示由专用 ASM 覆盖。
+starfarer_obf.jar#003471	retired_use	同一改装界面的相位斗篷分支仍 addPara 显示硬幅能说明，RC9 接下来直接跳过原来的第二段过载解除说明；不是迁到护盾分支。
+starfarer_obf.jar#003865	internal_control	未绑定键位的内部哨兵沿用原版。
+starfarer_obf.jar#003866	internal_control	未绑定键位的内部哨兵沿用原版。
+starfarer_obf.jar#004003	internal_control	未绑定键位的内部哨兵沿用原版。
+starfarer_obf.jar#004004	internal_control	未绑定键位的内部哨兵沿用原版。
+starfarer_obf.jar#004633	asm	Codex 单／双键提示由专用 ASM 在显示边界处理。
+starfarer_obf.jar#004634	asm	Codex 单／双键提示由专用 ASM 在显示边界处理。
+starfarer_obf.jar#004635	internal_control	Codex 匹配或双键清理值保持原版。
+starfarer_obf.jar#004636	asm	Codex 单／双键提示由专用 ASM 在显示边界处理。
+starfarer_obf.jar#004671	internal_control	Codex 匹配或双键清理值保持原版。
+starfarer_obf.jar#004672	asm	Codex 单／双键提示由专用 ASM 在显示边界处理。
