@@ -9,13 +9,13 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,375 | 5,163 条选项、3,062 条正文、150 条脚本的显示参数 |
-| 规则同源候选待核对 | 3,893 | 高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,389 | 5,163 条选项、3,062 条正文、164 条脚本的显示参数 |
+| 规则同源候选待核对 | 3,879 | 高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 486 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,463 处已试写，5 处已核销，4,379 处待核对** |
+| **合计** | **17,847** | **13,477 处已试写，5 处已核销，4,365 处待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,242、同源但需核对动作或标记 651、改词 367、缺旧锚 119。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,242、同源但需核对动作或标记 637、改词 367、缺旧锚 119。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -295,6 +295,16 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_shrine_dialogue --baseline $MarketFlavorOut --stock "$Core/data/campaign/rules.csv" --output $ShrineDialogueOut
+```
+
+### Hesperus 接待与学院任务的脚本正文
+
+[14 个脚本字段](../../para_tranz/temporary_scripts/rule_literal_paragraphs_rc9.tsv)只替换 `AddText` 或 `AddTextSmall` 的字面段落：Hesperus 等候、取消穿梭机和两种进入提示 7 段，深渊光点四行指引、改装传感器阵列、Yaribay 通讯码、全息武器目录和三档奖学金确认共 7 段。各行与 RC8 原文等同才进入试写，保持转义引号、段落缩进与配色；分支条件、同一脚本内的原派发命令和其他字段不变。涉及扣物资、调整声望或任务状态的邻近脚本不在本批范围。
+
+完整隔离层只改 `rules.csv` 的 14 个批准字段，再跑写入 0。使用复用的随附 JRE 探针核对 14 段的解析结果、配色和传入文本面板的实际字串；没有执行后继规则或实机游玩。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_literal_paragraphs_rc9 --original original --localization localization --stock "$Core/data/campaign/rules.csv" --baseline $ShrineDialogueOut --output $LiteralParagraphsOut
 ```
 
 ### 选项悬停提示

@@ -4,7 +4,9 @@ import com.fs.starfarer.api.campaign.InteractionDialogAPI;
 import com.fs.starfarer.api.campaign.SectorAPI;
 import com.fs.starfarer.api.campaign.TextPanelAPI;
 import com.fs.starfarer.api.campaign.rules.RulesAPI;
+import com.fs.starfarer.api.impl.campaign.rulecmd.AddText;
 import com.fs.starfarer.api.impl.campaign.rulecmd.AddTextSmall;
+import com.fs.starfarer.api.impl.campaign.rulecmd.BaseCommandPlugin;
 import com.fs.starfarer.api.util.Misc.Token;
 import java.awt.Color;
 import java.lang.reflect.InvocationHandler;
@@ -85,7 +87,7 @@ public final class VerifyAddTextSmall {
         });
     }
 
-    private static Paragraph render(AddTextSmall plugin, List<Token> params, String id,
+    private static Paragraph render(BaseCommandPlugin plugin, List<Token> params, String id,
                                     InteractionDialogAPI dialog, List<Paragraph> output) {
         output.clear();
         check(plugin.execute(id, dialog, params, Map.of()), id + ": return value");
@@ -102,7 +104,8 @@ public final class VerifyAddTextSmall {
         var command = expression.getMethod("getCommandClass");
         var output = new ArrayList<Paragraph>();
         var dialog = isolatedDialog(output);
-        var plugin = new AddTextSmall();
+        var small = new AddTextSmall();
+        var normal = new AddText();
         int count = 0;
         for (String line : Files.readAllLines(Path.of(args[0]), StandardCharsets.UTF_8)) {
             var fields = Arrays.stream(line.split("\t", -1))
@@ -112,6 +115,11 @@ public final class VerifyAddTextSmall {
             String id = fields[0];
             var old = ctor.newInstance(fields[1].trim());
             var patched = ctor.newInstance(fields[2].trim());
+            BaseCommandPlugin plugin = switch (fields[1].trim().split("\\s+", 2)[0]) {
+                case "AddText" -> normal;
+                case "AddTextSmall" -> small;
+                default -> throw new AssertionError("Unsupported display command: " + fields[1]);
+            };
             var name = plugin.getClass().getName();
             check(name.equals(command.invoke(old)) && name.equals(command.invoke(patched)),
                     id + ": command name");
@@ -130,6 +138,6 @@ public final class VerifyAddTextSmall {
             count++;
         }
         check(count > 0, "empty witness file");
-        System.out.println("Verified actual RC9 parser + AddTextSmall: " + count + " commands");
+        System.out.println("Verified actual RC9 parser + literal display commands: " + count + " commands");
     }
 }
