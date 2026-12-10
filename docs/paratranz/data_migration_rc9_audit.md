@@ -9,16 +9,16 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 4,973 | CSV 3,245、JSON 1,467、Java 242、TXT 19，共 662 个文件 |
-| 已隔离试写规则译文 | 7,683 | 5,000 条选项、2,623 条正文、60 条脚本的显示参数 |
-| 规则正文、选项或脚本待核对 | 4,570 | 同源候选中仍有 3,281 条正文涉及未证实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 7,738 | 5,000 条选项、2,676 条正文、62 条脚本的显示参数 |
+| 规则正文、选项或脚本待核对 | 4,515 | 同源候选中仍有 3,228 条正文涉及未证实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
 | 原文变化 | 458 | 核对新版用途；需重译时不继承旧审核状态 |
 | 文件或 key 未命中 | 123 | 搜索移动、改名或替代用途；不自动判为停用 |
 | 位置锚点待确认 | 40 | Java 重复字面量、JSON 数组等须核对调用或父节点语义 |
-| **合计** | **17,847** | **12,656 处已试写，5,191 处待核对** |
+| **合计** | **17,847** | **12,711 处已试写，5,136 处待核对** |
 
 ## 非规则文件隔离重建
 
-批次工具 `para_tranz.temporary_scripts.migrate_data_batch` 从 RC9 原版文件开始，逐项与 RC8 原文、旧译、盘点台账交叉核对，只替换已定位字段的原始字符区间。CSV 用稳定 ID 和字段名定位，独立回读全部记录确认行列和实际变化数；Alexson 保留注释、分隔符和未选中节点，数组项要求原文文件完全相同且旧译不改变数组及其非译文结构；Java 要求原文文件完全相同、旧原译字面量之外的源码一致（仅允许行首和行尾的空格或 Tab 差异；含文本块或 Unicode 转义时不忽略空白），回读全部字符串字面量；TXT 只处理整文件原文相同的项。补丁保留新版文件的其他字节，不复制旧文件的人工改动。含规则和配色夹具的 19 项批次测试通过。输出为隔离 `overlay/` 与逐条 `result.json`，没有写入正式 `localization/`；尚未实机遍历这一批。
+批次工具 `para_tranz.temporary_scripts.migrate_data_batch` 从 RC9 原版文件开始，逐项与 RC8 原文、旧译、盘点台账交叉核对，只替换已定位字段的原始字符区间。CSV 用稳定 ID 和字段名定位，独立回读全部记录确认行列和实际变化数；Alexson 保留注释、分隔符和未选中节点，数组项要求原文文件完全相同且旧译不改变数组及其非译文结构；Java 要求原文文件完全相同、旧原译字面量之外的源码一致（仅允许行首和行尾的空格或 Tab 差异；含文本块或 Unicode 转义时不忽略空白），回读全部字符串字面量；TXT 只处理整文件原文相同的项。补丁保留新版文件的其他字节，不复制旧文件的人工改动。含规则和配色夹具的 21 项批次测试通过。输出为隔离 `overlay/` 与逐条 `result.json`，没有写入正式 `localization/`；尚未实机遍历这一批。
 
 ### Java 排版与旧皮肤语法
 
@@ -36,7 +36,7 @@
 
 选项、正文和脚本均要求同规则 ID、触发、条件、原文脚本、原文正文与原文选项一致。参照 RC9 `Rules` 的读取路径，选项逐行对比标签以外的字段，保留浮点优先级、动作 ID、行序、空行及注释。显示变量逐个核对拼写与次数，正文遇到复杂标记或变量差异时保留原文；用 `OR` 定义的随机备选按段比较。
 
-带脚本的正文要求命令不依赖当前正文。旧原译脚本可相同，也可只改 `AddTextSmall` 的首个带引号显示参数；后一种情况仍逐行核对其余命令。颜色参数、变量、控制标记和同行结构必须不变，遇到依赖正文的高亮、不明派发或未知命令时挂起。独立回读全部 12,083 条 CSV 记录，差异只出现在 7,683 个批准字段。用 RC9 原始表达式解析器与 `AddTextSmall.execute` 回归了 72 个命令位置：实际传入文本面板的译文和行数符合预期，颜色及其他参数不变。测试用替身接收面板调用，未模拟整场任务。
+带脚本的正文要求命令不依赖当前正文。旧原译脚本可相同，也可只改 `AddTextSmall` 的首个带引号显示参数；后一种情况仍逐行核对其余命令。颜色参数、变量、控制标记和同行结构必须不变，遇到依赖正文的高亮、不明派发或未知命令时挂起。独立回读全部 12,083 条 CSV 记录，差异只出现在 7,738 个批准字段。用 RC9 原始表达式解析器与 `AddTextSmall.execute` 回归了 74 个命令位置：实际传入文本面板的译文和行数符合预期，颜色及其他参数不变。测试用替身接收面板调用，未模拟整场任务。
 
 将 7,683 条规则译文、4,973 条非规则译文和 10,498 处 Jar 试写合包，用 Windows 兰亭黑体 `1280×720` 窗口启动，进入中文主菜单并成功载入隔离的 RC9 测试战役。与初版合包相比，16,141 条规则加载日志的顺序完全一致，两项已知的 `flare` 和 `module_hightech_decor` 舰体规格告警仍在。此次还打开了技能界面；冒烟不替代逐条规则交互验收。
 
@@ -49,6 +49,10 @@
 ### 结束对话与小段附加文字
 
 新增 94 条正文和其中 7 条的脚本显示字段。43 条正文的旧译脚本只改 `AddTextSmall` 的首个显示参数，44 条正文的原译脚本一致且使用 `EndConversation DO_NOT_FIRE`，另外 7 条同时满足两项。对 `EndConversation` 只放行字面量参数 `DO_NOT_FIRE`。RC9 随附 JRE 回归确认该分支正常结束对话并保留已添加的正文，但不执行 `reinit`、`FireBest` 或 `FireAll`；三个对照用例分别确认相关派发路径确实可运行。无参数、`NO_CONTINUE` 和变量参数仍挂起。这批没有修改任何选项优先级或 ID。
+
+### 切换对话对象
+
+53 条规则的 53 个正文和 2 个 `AddTextSmall` 显示参数已试写。`BeginConversation` 只放行字面量人物 ID 和至多两个布尔参数；变量人物、`POST:` 查找和其他参数继续挂起。RC9 原版 `FireBest`、命令解析器、对话插件和舰队委托的隔离回归覆盖本批实际出现的 21 个命令形式及 5 个对照用例。人物查找、内存更新、肖像参数和派发轨迹在两种正文下均相同。与已实机冒烟的规则批次逐字段对比，仅增加这 55 个改动字段，其他字节相同；这次未做实机对话遍历。
 
 ### 随机正文备选
 
@@ -76,13 +80,14 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 uv run --project para_tranz --locked python -X utf8 -m unittest para_tranz.temporary_scripts.test_migrate_data_batch
 ```
 
-规则批次另输出 `add-text-small.tsv` 和 `text-alternatives.tsv`。将下列 `$Core`、`$RulesOut` 设为 RC9 原版 `starsector-core` 与规则批次输出的绝对路径，用该版随附 JRE 运行命令级回归：
+规则批次另输出 `add-text-small.tsv`、`text-alternatives.tsv` 和 `begin-conversation.txt`。将下列 `$Core`、`$RulesOut` 设为 RC9 原版 `starsector-core` 与规则批次输出的绝对路径，用该版随附 JRE 运行命令级回归：
 
 ```powershell
 $ClassPath = "$RulesOut;" + ((Get-ChildItem -LiteralPath $Core -Filter *.jar -File).FullName -join ';')
-javac '-J-Dfile.encoding=UTF-8' -encoding UTF-8 --release 17 -cp $ClassPath -d $RulesOut para_tranz/temporary_scripts/VerifyAddTextSmall.java para_tranz/temporary_scripts/VerifyRuleDispatch.java para_tranz/temporary_scripts/VerifyEndConversation.java
+javac '-J-Dfile.encoding=UTF-8' -encoding UTF-8 --release 17 -cp $ClassPath -d $RulesOut para_tranz/temporary_scripts/VerifyAddTextSmall.java para_tranz/temporary_scripts/VerifyRuleDispatch.java para_tranz/temporary_scripts/VerifyEndConversation.java para_tranz/temporary_scripts/VerifyBeginConversation.java
 & (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' --enable-preview -noverify -cp $ClassPath VerifyAddTextSmall "$RulesOut/add-text-small.tsv"
 & (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' --enable-preview -noverify -cp $ClassPath VerifyEndConversation
+& (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' --enable-preview -noverify -cp $ClassPath VerifyBeginConversation "$RulesOut/begin-conversation.txt"
 & (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' --enable-preview -noverify -cp $ClassPath VerifyRuleDispatch
 & (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' --enable-preview -noverify -cp $ClassPath VerifyRuleDispatch "$Core/data/campaign/rules.csv" "$RulesOut/overlay/data/campaign/rules.csv" "$RulesOut/text-alternatives.tsv"
 ```

@@ -50,6 +50,14 @@ STATIC_FIRE_BEST = re.compile(
 )
 # RC9 的字面量 DO_NOT_FIRE 跳过 reinit、FireBest 和 FireAll；其余参数不推断。
 END_CONVERSATION_NO_DISPATCH = re.compile(r'EndConversation[ \t]+DO_NOT_FIRE\Z')
+# RC9 的字面量人物 ID 路径只查找人物、切换人物内存并展示肖像。
+# notifyActivePersonChanged 仅更新内存（舰队对话委托给同一实现）。
+# 不推断变量、POST: 查找和其他参数形式。
+BEGIN_CONVERSATION_LITERAL = re.compile(
+    r'BeginConversation[ \t]+[A-Za-z_][A-Za-z_0-9]*'
+    r'(?:[ \t]+(?i:true|false)){0,2}\Z',
+    re.ASCII,
+)
 ADD_TEXT_SMALL = re.compile(
     r'(?P<prefix>\s*AddTextSmall[ \t]+")(?P<label>[^"\\\r\n]+)'
     r'(?P<suffix>"(?:[ \t]+(?:highlight|positive|negative|good|bad))?[ \t]*)\Z'
@@ -63,6 +71,7 @@ def independent_command(line: str) -> bool:
         or command.startswith('#')
         or command.split()[0] in TEXT_INDEPENDENT
         or END_CONVERSATION_NO_DISPATCH.fullmatch(command) is not None
+        or BEGIN_CONVERSATION_LITERAL.fullmatch(command) is not None
         or MEMORY_COMMAND.fullmatch(command) is not None
     )
 

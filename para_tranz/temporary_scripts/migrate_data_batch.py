@@ -30,6 +30,7 @@ from para_tranz.temporary_scripts.design_type_aliases import (
     add_design_type_aliases,
 )
 from para_tranz.temporary_scripts.rule_data_guards import (
+    BEGIN_CONVERSATION_LITERAL,
     RuleDispatchAudit,
     guard_rule,
     rule_rows,
@@ -436,6 +437,7 @@ def b64_tsv(parts: tuple[str, ...]) -> str:
 
 def write_rule_witnesses(output: Path, base: str, result: str, written: list[str]):
     original, patched = map(rule_rows, (base, result))
+    conversations: set[str] = set()
     with (
         (output / 'add-text-small.tsv').open(
             'w', encoding='utf-8', newline='\n'
@@ -447,11 +449,22 @@ def write_rule_witnesses(output: Path, base: str, result: str, written: list[str
         for key in written:
             rule, field = key.removeprefix('rules.csv#').rsplit('$', 1)
             before, after = original[rule][field], patched[rule][field]
+            if field in ('script', 'text'):
+                conversations.update(
+                    command
+                    for line in original[rule]['script'].splitlines()
+                    if BEGIN_CONVERSATION_LITERAL.fullmatch(command := line.strip())
+                )
             if field == 'script':
                 for witness in script_witnesses(rule, before, after):
                     scripts.write(b64_tsv(witness))
             elif field == 'text' and len(rule_text_alternatives(before)) > 1:
                 alternatives.write(b64_tsv((rule, before, after)))
+    (output / 'begin-conversation.txt').write_text(
+        ''.join(f'{command}\n' for command in sorted(conversations)),
+        encoding='utf-8',
+        newline='\n',
+    )
 
 
 def main() -> None:

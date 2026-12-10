@@ -435,6 +435,72 @@ class DataBatchTest(unittest.TestCase):
         )
         self.assertTrue(audit.script_is_independent('FireBest Leaf'))
 
+    def test_begin_conversation_only_accepts_literal_person_and_portrait_flags(self):
+        for command in (
+            'BeginConversation baird',
+            'BeginConversation baird true',
+            '  BeginConversation\tstandfast False False  ',
+            'BeginConversation baird false TRUE',
+        ):
+            with self.subTest(command=command):
+                audit = RuleDispatchAudit(
+                    {'r1': {'trigger': 'Leaf', 'conditions': '', 'script': command}}
+                )
+                self.assertTrue(audit.script_is_independent('FireBest Leaf'))
+        for command in (
+            'BeginConversation',
+            'BeginConversation $npc false true',
+            'BeginConversation POST:administrator false true',
+            'BeginConversation "baird" false true',
+            'BeginConversation baird $showName',
+            'BeginConversation baird 0 true',
+            'BeginConversation baird false true false',
+            'BeginConversation baird false true # trailing',
+            'FireAll Leaf',
+            'Call $mission update',
+            'Highlight "Hello"',
+            'SetTextHighlights "Hello"',
+        ):
+            with self.subTest(command=command):
+                safe = 'BeginConversation baird false true'
+                audit = RuleDispatchAudit(
+                    {
+                        'r1': {'trigger': 'Leaf', 'conditions': '', 'script': safe},
+                        'r2': {
+                            'trigger': 'Leaf',
+                            'conditions': '$other',
+                            'script': command,
+                        },
+                    }
+                )
+                self.assertFalse(audit.script_is_independent('FireBest Leaf'))
+
+    def test_begin_conversation_is_preserved_when_writing_body_and_small_text(self):
+        command = 'BeginConversation baird false true'
+        before = {
+            'trigger': 'Open',
+            'conditions': '',
+            'script': f'{command}\nAddTextSmall "Gained cargo" good',
+            'text': 'Hello',
+            'options': '',
+        }
+        after = dict(
+            before,
+            text='你好',
+            script=before['script'].replace('Gained cargo', '已收到货物'),
+        )
+        for column in ('text', 'script'):
+            self.assertIsNone(guard_rule(before, after, before, column))
+            for changed in (
+                after['script'].replace('baird', 'standfast'),
+                after['script'].replace('false true', 'true true'),
+                after['script'] + '\nFireAll Leaf',
+            ):
+                with self.subTest(column=column, script=changed):
+                    self.assertIsNotNone(
+                        guard_rule(before, dict(after, script=changed), before, column)
+                    )
+
     def test_script_copies_only_proven_display_argument(self):
         before = 'ShowDefaultVisual\nAddTextSmall "Use the $name now" highlight'
         after = 'ShowDefaultVisual\nAddTextSmall "请使用 $name" highlight'
