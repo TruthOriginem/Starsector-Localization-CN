@@ -175,12 +175,18 @@ final class SkillDisplayPatch {
     }
 
     static void aptitude(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) {
-        patchAptitudeMethod(map, stock, overlay, "method_001563", "()[Ljava/lang/String;", "点", false);
-        patchAptitudeMethod(map, stock, overlay, "method_001564", "()Ljava/lang/String;", "点\n", true);
+        patchAptitudeMethod(map, stock, overlay, "method_001563", "()[Ljava/lang/String;", "点", false, false);
+        patchAptitudeMethod(map, stock, overlay, "method_001564", "()Ljava/lang/String;", "点\n", true, false);
+    }
+
+    static void aptitudeBeforeOrdinary(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode patched) {
+        patchAptitudeMethod(map, stock, patched, "method_001563", "()[Ljava/lang/String;", " point", false, true);
+        patchAptitudeMethod(map, stock, patched, "method_001564", "()Ljava/lang/String;", " point\n", true, true);
     }
 
     private static void patchAptitudeMethod(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay,
-                                            String name, String desc, String suffix, boolean body) {
+                                            String name, String desc, String suffix, boolean body,
+                                            boolean beforeOrdinary) {
         var original = map.method(stock, name, desc);
         var method = map.method(overlay, name, desc);
         requireStockShape(original, method, ops(original).size());
@@ -196,13 +202,20 @@ final class SkillDisplayPatch {
                         && !branchTargets(method).containsKey(read),
                 "aptitude local construction drift: " + name);
         if (body) {
-            require(code.get(at - 2) instanceof LdcInsnNode literal && literal.cst instanceof String text
-                    && text.endsWith(LEGACY) && text.indexOf(LEGACY) == text.lastIndexOf(LEGACY)
+            var prefixNode = code.get(at - 2);
+            require(prefixNode instanceof LdcInsnNode literal && literal.cst instanceof String
                     && call(code.get(at - 1), INVOKESPECIAL, BUILDER, "<init>", "(" + STRING + ")V"),
-                    "aptitude prefix drift");
-            var prefix = (LdcInsnNode) code.get(at - 2);
+                    "aptitude prefix structure drift");
+            var prefix = (LdcInsnNode) prefixNode;
             var text = (String) prefix.cst;
-            prefix.cst = text.substring(0, text.length() - LEGACY.length()) + CORRECT;
+            if (beforeOrdinary) {
+                require(ops(original).get(at - 2) instanceof LdcInsnNode raw && text.equals(raw.cst),
+                        "expected stock aptitude prefix; write its reviewed translation after this patch");
+            } else {
+                require(text.endsWith(LEGACY) && text.indexOf(LEGACY) == text.lastIndexOf(LEGACY),
+                        "aptitude translated prefix drift");
+                prefix.cst = text.substring(0, text.length() - LEGACY.length()) + CORRECT;
+            }
         }
         method.instructions.set(read, new LdcInsnNode(STORY_CN));
     }

@@ -92,7 +92,7 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_
 
 ## RC9 专用显示补丁隔离构建
 
-使用 RC9 Windows 原版 core、同版已通过普通加载点写入校验的两份 Jar、各自 `obf → intermediary` Tiny 表。输出目录须尚不存在，
+使用 RC9 Windows 原版 core、同版的两份输入 Jar 和各自 `obf → intermediary` Tiny 表。输出目录须尚不存在，
 且父目录已在 `%TEMP%` 的独立子目录下。以下命令从 `jar_pre_processing/` 运行：
 
 ```powershell
@@ -100,15 +100,17 @@ $arguments = '"{0}" "{1}" "{2}" "{3}" "{4}"' -f $StockCore, $OrdinaryOverlay, $A
 .\mvnw.cmd compile exec:java '-Dexec.mainClass=org.fossic.starsector.preprocessing.v3.DisplayShadowMain' "-Dexec.args=$arguments"
 ```
 
-此步骤用 Tiny 定位技能面板、技能树、船体插件选择器、两个管理员提示及 Codex 快捷键提示，再核对原版方法结构、输入字面量及显示用途。
+此步骤用 Tiny 定位技能面板、技能树、船体插件选择器、两个管理员提示、Codex 快捷键及市场行星标题，再核对原版方法结构、输入字面量及显示用途。
 普通输入须排除下列加载点：
 
 - `starfarer.api.jar#001369–001370`：管理员统计沿用原版 `Administrator`。
 - `starfarer_obf.jar#001461–001462`、`#004633–004636`、`#004671–004672`：保留商品图例／默认／Codex 模板存储与英文谓词、清理值，只在显示边界应用专用处理。
 
 将[市场提示映射增量](../docs/paratranz/jar_v3_market_admin_mapping.tiny)和 [Codex 方法映射增量](src/test/resources/v3/CodexTooltipDisplayPatch.tiny)与同版混淆 Jar Tiny 按类合并。
-两个 Jar 成功通过校验后才一并输出，只有六份目标类改变，`Misc.STORY`、管理员统计和 Codex 判断使用的原值保持。当前特地放在普通写入之后验证，不重用结构变动后的普通位点序号，
-不执行字符串解耦，也不写入正式产物。后续合并到完整 v3 构建时须保留普通点与专用点的写入边界。
+两个 Jar 通过校验后才一并输出；七份目标类之外的归档条目保持不变。默认命令以上批已验证的普通写入包为输入，供对照复跑。
+**先补丁后写入的隔离流程**以仅完成结构补丁的两份原文字串 Jar 为输入，将 `$OrdinaryOverlay` 换为该目录，并在 exec 参数末尾加 `--before-ordinary`。将输出目录命名为 `patched`，再基于此目录生成普通词条的新版同版定位表，最后通过普通写入器构建译文。
+
+该模式同时输出 `ordinary-site-delta.tsv`：记录七个目标类中补丁前的字符串加载点、原文和补丁后的可执行指令序号。只追踪仍在原方法中的同一个 ASM 指令节点，且其字符串操作数未变；`-1` 表示补丁改写或移除，不可自动转交普通写入。表只用于同一版本的补丁前后核对，不作为跨版本匹配依据。`starfarer.api.jar#006030` 的精英化句式与标点从审阅后的普通译文写入，专用补丁只改局部的故事点构造，不再读取旧译前缀。两种隔离顺序都不解耦、不分发正式产物。
 
 若要复跑船体插件点数通知的无界面回归，在此目录执行 `mvnw.cmd test-compile dependency:build-classpath`，并用随附 JRE
 运行 `org.fossic.starsector.preprocessing.v3.ModPickerStoryProbe`。类路径包含 `target/test-classes`、Maven 依赖、输出的两份

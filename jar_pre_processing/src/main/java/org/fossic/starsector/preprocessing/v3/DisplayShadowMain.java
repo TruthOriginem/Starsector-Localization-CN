@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
@@ -22,7 +23,7 @@ import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 
-/** RC9-only display ASM on an already verified ordinary-write overlay. Never distributes to the game. */
+/** RC9-only display ASM for an isolated build. Never distributes to the game. */
 public final class DisplayShadowMain {
     private static final String API = "starfarer.api.jar";
     private static final String OBF = "starfarer_obf.jar";
@@ -30,7 +31,10 @@ public final class DisplayShadowMain {
     private DisplayShadowMain() {}
 
     public static void main(String[] args) throws Exception {
-        require(args.length == 5, "usage: stock-dir ordinary-overlay-dir api.tiny obf.tiny new-temp-output-dir");
+        boolean beforeOrdinary = args.length == 6 && "--before-ordinary".equals(args[5]);
+        require(args.length == 5 || beforeOrdinary,
+                "usage: stock-dir input-dir api.tiny obf.tiny new-temp-output-dir [--before-ordinary]");
+        var sites = beforeOrdinary ? new ArrayList<OrdinarySiteEvidence.Row>() : null;
         var stock = Path.of(args[0]).toRealPath();
         var input = Path.of(args[1]).toRealPath();
         var destination = Path.of(args[4]).toAbsolutePath().normalize();
@@ -39,7 +43,7 @@ public final class DisplayShadowMain {
         var output = parent.resolve(destination.getFileName());
         require(parent.startsWith(temp) && !parent.equals(temp), "output parent must be in an isolated TEMP directory");
         require(!Files.exists(output, LinkOption.NOFOLLOW_LINKS), "output already exists: " + output);
-        require(!stock.equals(input), "stock and ordinary overlay must be distinct");
+        require(!stock.equals(input), "stock and input overlay must be distinct");
 
         var apiMap = Symbols.load(Path.of(args[2]));
         var obfMap = Symbols.load(Path.of(args[3]));
@@ -63,23 +67,26 @@ public final class DisplayShadowMain {
                 parse(new ClassReader(read(stock.resolve(API), fuelEntry))),
                 parse(new ClassReader(read(input.resolve(API), fuelEntry))));
         SkillDisplayPatch.checkStoryConstant(read(input.resolve(API), SkillDisplayPatch.MISC + ".class"));
-        var apiEdits = Map.of(api.entry(), bake(stock.resolve(API), input.resolve(API), api, SkillDisplayPatch::aptitude));
+        var apiEdits = Map.of(api.entry(), bake(stock.resolve(API), input.resolve(API), api, sites,
+                beforeOrdinary ? SkillDisplayPatch::aptitudeBeforeOrdinary : SkillDisplayPatch::aptitude));
         var obfEdits = Map.of(
-                skill.entry(), bake(stock.resolve(OBF), input.resolve(OBF), skill, SkillDisplayPatch::panel),
-                picker.entry(), bake(stock.resolve(OBF), input.resolve(OBF), picker, ModPickerDisplayPatch::apply),
-                adminCommodity.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminCommodity, MarketAdminDisplayPatch::commodity),
-                adminMarket.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminMarket, MarketAdminDisplayPatch::market),
-                codex.entry(), bake(stock.resolve(OBF), input.resolve(OBF), codex, CodexTooltipDisplayPatch::apply),
-                planetTitle.entry(), bake(stock.resolve(OBF), input.resolve(OBF), planetTitle, MarketPlanetTitleDisplayPatch::apply));
+                skill.entry(), bake(stock.resolve(OBF), input.resolve(OBF), skill, sites, SkillDisplayPatch::panel),
+                picker.entry(), bake(stock.resolve(OBF), input.resolve(OBF), picker, sites, ModPickerDisplayPatch::apply),
+                adminCommodity.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminCommodity, sites, MarketAdminDisplayPatch::commodity),
+                adminMarket.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminMarket, sites, MarketAdminDisplayPatch::market),
+                codex.entry(), bake(stock.resolve(OBF), input.resolve(OBF), codex, sites, CodexTooltipDisplayPatch::apply),
+                planetTitle.entry(), bake(stock.resolve(OBF), input.resolve(OBF), planetTitle, sites, MarketPlanetTitleDisplayPatch::apply));
         var stage = Files.createTempDirectory(parent, "display-");
         try {
             rewrite(input.resolve(API), stage.resolve(API), apiEdits);
             rewrite(input.resolve(OBF), stage.resolve(OBF), obfEdits);
+            if (sites != null) OrdinarySiteEvidence.write(stage.resolve("ordinary-site-delta.tsv"), sites);
             Files.move(stage, output); // No replacement; publish only after both staged archives are complete.
         } finally {
             if (Files.exists(stage)) {
                 Files.deleteIfExists(stage.resolve(API));
                 Files.deleteIfExists(stage.resolve(OBF));
+                Files.deleteIfExists(stage.resolve("ordinary-site-delta.tsv"));
                 Files.deleteIfExists(stage);
             }
         }
@@ -123,12 +130,17 @@ public final class DisplayShadowMain {
         }
     }
 
-    private static byte[] bake(Path stock, Path overlay, ResolvedClass map, Edit edit) throws Exception {
+    private static byte[] bake(Path stock, Path overlay, ResolvedClass map,
+                               List<OrdinarySiteEvidence.Row> sites, Edit edit) throws Exception {
         var base = parse(new ClassReader(read(stock, map.entry())));
         var reader = new ClassReader(read(overlay, map.entry()));
         var node = parse(reader);
         require(base.name.equals(map.source()) && node.name.equals(map.source()), "jar class identity mismatch");
+        var snapshot = sites == null ? null : OrdinarySiteEvidence.capture(node);
         edit.apply(map, base, node);
+        if (sites != null) {
+            sites.addAll(OrdinarySiteEvidence.rebind(overlay.getFileName().toString(), map.intermediary(), node, snapshot));
+        }
         var writer = new ClassWriter(reader, 0);
         node.accept(writer);
         var bytes = writer.toByteArray();
