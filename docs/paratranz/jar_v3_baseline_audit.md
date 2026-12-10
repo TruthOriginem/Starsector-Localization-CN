@@ -305,6 +305,8 @@ mvn -q -f jar_pre_processing/pom.xml '-Dfile.encoding=UTF-8' compile exec:java `
 数值、原始说明、来源及原版分支调用不变。同槽同值的第三方统计仍可能局部显示为中文。两个提示类去掉专用调用和私有辅助方法后
 与原指令、跳转及帧一致；通过项目 ASM 和随附 JRE 类加载。尚未实机检查市场字体裁剪。
 
+含管理员补丁、朝圣时限、相位场及 7,873 条规则译文的合包，在 Windows 兰亭黑体 `1280×720` 窗口中启动并读入隔离战役存档。16,141 条规则的加载顺序与上一包一致，日志无新增错误。此项只覆盖启动和读档，没有触发各新增译文。
+
 RC8 的 `campaign/A/E` 协议族和 RC9 的 `campaign/super/o0OO` 协议族分别只有族内引用；按上面的 Windows
 运行范围检查类名、常量池描述符及资源，族外只有归档条目摘要，没有找到注册或配置入口。窗口下主动接触霸主巡逻队，
 打开通讯再点击 `Cut the comm link`，回到原舰队交互菜单；JRE 跟踪加载 `FleetInteractionDialogPluginImpl`，未加载
