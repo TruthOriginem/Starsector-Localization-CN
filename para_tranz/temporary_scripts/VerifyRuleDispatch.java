@@ -10,11 +10,17 @@ import com.fs.starfarer.api.impl.campaign.rulecmd.FireAll;
 import com.fs.starfarer.api.impl.campaign.rulecmd.FireBest;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Base64;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.json.JSONArray;
 
 /** Runs the RC9 dispatcher, matchers and expression parser with isolated in-memory rules. */
 public final class VerifyRuleDispatch {
@@ -120,7 +126,63 @@ public final class VerifyRuleDispatch {
         System.out.println("Verified actual RC9 FireBest branches and FireAll interceptor memory scopes");
     }
 
+    private static Map<String, String> loadText(Path file) throws Exception {
+        // Same stream decoding, normalization and CSV parser as the RC9 Rules merge path.
+        var reading = Class.forName("com.fs.starfarer.loading.LoadingUtils")
+                .getMethod("o00000", java.io.InputStream.class);
+        var preprocess = Class.forName("com.fs.starfarer.loading.SpecStore")
+                .getMethod("Ó00000", String.class);
+        var parse = Class.forName("com.fs.starfarer.loading.G").getMethod("super", String.class);
+        JSONArray rows;
+        try (var stream = Files.newInputStream(file)) {
+            rows = (JSONArray) parse.invoke(null, preprocess.invoke(null, reading.invoke(null, stream)));
+        }
+        var result = new HashMap<String, String>();
+        for (int i = 0; i < rows.length(); i++) {
+            var row = rows.getJSONObject(i);
+            var id = row.getString("id");
+            if (!id.isEmpty() && !id.startsWith("#")) {
+                VerifyAddTextSmall.check(result.put(id, row.getString("text")) == null, id);
+            }
+        }
+        return result;
+    }
+
+    private static String[] alternatives(String text) {
+        // Rules removes trailing whitespace before splitting its random text pool.
+        return text.replaceAll("\\s+$", "").split("\nOR\n");
+    }
+
+    private static void verifyAlternatives(Path base, Path patched, Path witnesses) throws Exception {
+        var en = loadText(base);
+        var zh = loadText(patched);
+        var total = 0;
+        var checks = Files.readAllLines(witnesses, StandardCharsets.UTF_8);
+        VerifyAddTextSmall.check(!checks.isEmpty(), "empty alternative witness file");
+        for (var line : checks) {
+            var parts = Arrays.stream(line.split("\t", -1))
+                    .map(value -> new String(Base64.getDecoder().decode(value), StandardCharsets.UTF_8))
+                    .toArray(String[]::new);
+            VerifyAddTextSmall.check(parts.length == 3, line);
+            var id = parts[0];
+            var a = alternatives(en.get(id));
+            var b = alternatives(zh.get(id));
+            VerifyAddTextSmall.check(a.length > 1 && a.length == b.length, id + ": alternative count");
+            VerifyAddTextSmall.check(Arrays.equals(a, alternatives(parts[1]))
+                    && Arrays.equals(b, alternatives(parts[2])), id + ": alternative content/order");
+            total += a.length;
+        }
+        System.out.println("Verified RC9 CSV loading: " + checks.size() + " rules, " + total + " text alternatives");
+    }
+
     public static void main(String[] args) throws Exception {
-        new VerifyRuleDispatch().run();
+        if (args.length == 0) {
+            new VerifyRuleDispatch().run();
+        } else if (args.length == 3) {
+            VerifyAddTextSmall.bootParser();
+            verifyAlternatives(Path.of(args[0]), Path.of(args[1]), Path.of(args[2]));
+        } else {
+            throw new IllegalArgumentException("usage: VerifyRuleDispatch [base.csv patched.csv alternatives.tsv]");
+        }
     }
 }

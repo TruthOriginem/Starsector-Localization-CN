@@ -191,6 +191,25 @@ def check_options(before: str, after: str) -> str | None:
     return None
 
 
+def rule_text_alternatives(text: str) -> list[str]:
+    # RC9 Rules trims trailing ASCII whitespace, then splits on the literal LF/OR/LF.
+    # Use the same split after line-ending normalization by the CSV parser.
+    return text.rstrip(' \t\n\r\v\f').split('\nOR\n')
+
+
+def check_rule_text(before: str, after: str) -> str | None:
+    original, localized = map(rule_text_alternatives, (before, after))
+    if len(original) != len(localized) or any(
+        not branch.strip() or 'OR' in branch.split('\n')
+        for branch in (*original, *localized)
+    ):
+        return '正文的 OR 备选数量或边界变化'
+    for slot, (old, new) in enumerate(zip(original, localized, strict=True), start=1):
+        if error := check_display_markup(old, new):
+            return f'备选 {slot}: {error}' if len(original) > 1 else error
+    return None
+
+
 def guard_rule(
     source: dict[str, str],
     localized: dict[str, str],
@@ -215,10 +234,7 @@ def guard_rule(
         )
         if source['script'] != localized['script'] or not independent:
             return '正文关联脚本，需联合验证高亮和行为'
-        original, translation = source[column], localized[column]
-        if any(re.search(r'(?:^|\n)OR(?:\n|$)', v) for v in (original, translation)):
-            return '正文含 OR 分支，需逐段核对'
-        return check_display_markup(original, translation)
+        return check_rule_text(source[column], localized[column])
     if column == 'script':
         return check_script_display(source[column], localized[column])
     return '不通用写入规则字段'

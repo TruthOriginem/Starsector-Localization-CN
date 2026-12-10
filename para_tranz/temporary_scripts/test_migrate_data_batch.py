@@ -11,6 +11,7 @@ from para_tranz.temporary_scripts.migrate_data_batch import (
 from para_tranz.temporary_scripts.rule_data_guards import (
     RuleDispatchAudit,
     check_options,
+    check_rule_text,
     check_script_display,
     guard_rule,
     script_witnesses,
@@ -167,6 +168,19 @@ class DataBatchTest(unittest.TestCase):
         self.assertEqual(result, old)
         self.assertEqual(written, [])
         self.assertIn(path, held)
+
+    def test_rule_text_keeps_each_random_alternative_and_its_own_variables(self):
+        before = 'One $first.\nOR\nTwo $second.\n'
+        after = '一 $first。\nOR\n二 $second。'
+        self.assertIsNone(check_rule_text(before, after))
+        self.assertIn(
+            '备选 1:', check_rule_text(before, '二 $second。\nOR\n一 $first。') or ''
+        )
+        for bad in (after.replace('\nOR\n', '\n'), f'OR\n{after}', after + '\nOR\n   '):
+            with self.subTest(bad=bad):
+                self.assertEqual(
+                    check_rule_text(before, bad), '正文的 OR 备选数量或边界变化'
+                )
 
     def test_rules_follow_every_static_fire_best_alternative(self):
         header = 'id,trigger,conditions,script,text,options\n'

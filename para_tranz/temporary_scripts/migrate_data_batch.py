@@ -33,6 +33,7 @@ from para_tranz.temporary_scripts.rule_data_guards import (
     RuleDispatchAudit,
     guard_rule,
     rule_rows,
+    rule_text_alternatives,
     script_witnesses,
 )
 from para_tranz.utils.mapping import (
@@ -424,6 +425,35 @@ def materialize(
     return result, written, held
 
 
+def b64_tsv(parts: tuple[str, ...]) -> str:
+    return (
+        '\t'.join(
+            base64.b64encode(part.encode('utf-8')).decode('ascii') for part in parts
+        )
+        + '\n'
+    )
+
+
+def write_rule_witnesses(output: Path, base: str, result: str, written: list[str]):
+    original, patched = map(rule_rows, (base, result))
+    with (
+        (output / 'add-text-small.tsv').open(
+            'w', encoding='utf-8', newline='\n'
+        ) as scripts,
+        (output / 'text-alternatives.tsv').open(
+            'w', encoding='utf-8', newline='\n'
+        ) as alternatives,
+    ):
+        for key in written:
+            rule, field = key.removeprefix('rules.csv#').rsplit('$', 1)
+            before, after = original[rule][field], patched[rule][field]
+            if field == 'script':
+                for witness in script_witnesses(rule, before, after):
+                    scripts.write(b64_tsv(witness))
+            elif field == 'text' and len(rule_text_alternatives(before)) > 1:
+                alternatives.write(b64_tsv((rule, before, after)))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('old', 'translation', 'target', 'inventory', 'output'):
@@ -496,25 +526,7 @@ def main() -> None:
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(result.encode('utf-8', errors='surrogateescape'))
         if path == RULES and written:
-            original = rule_rows(read(args.target))
-            patched = rule_rows(result)
-            with (output / 'add-text-small.tsv').open(
-                'w', encoding='utf-8', newline='\n'
-            ) as f:
-                for key in written:
-                    if not key.endswith('$script'):
-                        continue
-                    rule = key.removeprefix('rules.csv#').removesuffix('$script')
-                    for witness in script_witnesses(
-                        rule, original[rule]['script'], patched[rule]['script']
-                    ):
-                        f.write(
-                            '\t'.join(
-                                base64.b64encode(part.encode('utf-8')).decode('ascii')
-                                for part in witness
-                            )
-                            + '\n'
-                        )
+            write_rule_witnesses(output, read(args.target), result, written)
     (output / 'result.json').write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'
     )
