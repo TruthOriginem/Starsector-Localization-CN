@@ -1,0 +1,9 @@
+key	inventory_status	reason
+rules.csv#ImoinuKatoUmbraDardanOptAsel$text	same_key_same_source_candidate	Dardan 支线会写声望 AdjustRepActivePerson；此轮不走
+rules.csv#ImoinuUmbraGoVolturn$text	changed_source	RC9 改写卢德派态度及 ARC cell network；原生命中但不套用旧译
+rules.csv#imoinuUmbraGoGargoyle3a$text	same_key_same_source_candidate	全表无发布 imoinuUmbra_goGargoyle 的 RC9 选项；不以直塞动作 ID 充作路径
+rules.csv#imoinuUmbraGoGargoyle3b$text	same_key_same_source_candidate	同上：前置动作没有发布者
+rules.csv#imoinuUmbraGoGargoyle3c$text	same_key_same_source_candidate	同上：前置动作没有发布者
+rules.csv#imoinuUmbraGoBack$text	same_key_same_source_candidate	转入通用 PopulateOptions；不纳入本轮局部验证
+rules.csv#imoinuUmbraGoBackB$text	same_key_same_source_candidate	转入通用 PopulateOptions，另受 offeredHelpUmbraARC 分支控制
+rules.csv#imoinuUmbraGoStay$text	same_key_same_source_candidate	改声望、拒接、结束对话并调用视觉命令；不执行
