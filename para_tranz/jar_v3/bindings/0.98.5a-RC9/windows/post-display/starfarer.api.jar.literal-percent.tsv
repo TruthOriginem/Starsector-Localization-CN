@@ -1,4 +1,8 @@
 key	owner	method	descriptor	ordinal	expected_original_json
+starfarer.api.jar#000164	shadow/starfarer_api/class_000028	<clinit>	()V	8	"200% vs shields, 50% vs armor"
+starfarer.api.jar#000166	shadow/starfarer_api/class_000028	<clinit>	()V	19	"200% vs armor, 50% vs shields"
+starfarer.api.jar#000168	shadow/starfarer_api/class_000028	<clinit>	()V	30	"25% vs shields and armor, 100% vs hull"
+starfarer.api.jar#000170	shadow/starfarer_api/class_000028	<clinit>	()V	41	"100% vs shields, armor, and hull"
 starfarer.api.jar#006025	shadow/starfarer_api/class_000594	method_001559	(F)Ljava/lang/String;	0	"-50% kinetic damage taken by armor"
 starfarer.api.jar#006026	shadow/starfarer_api/class_000595	method_001560	(F)Ljava/lang/String;	0	"-25% high-explosive damage taken by shields"
 starfarer.api.jar#006027	shadow/starfarer_api/class_000596	method_001561	(F)Ljava/lang/String;	0	"+50% damage to fighters"
