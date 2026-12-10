@@ -1411,6 +1411,7 @@ c	com/fs/starfarer/ui/newui/B	shadow/starfarer_obf/class_000565
 c	com/fs/starfarer/ui/newui/CampaignEntityPickerDialog	shadow/starfarer_obf/class_000550
 	m	()V	createUI	method_000911
 c	com/fs/starfarer/ui/newui/FleetMemberRecoveryDialog	shadow/starfarer_obf/class_000551
+	m	(Ljava/lang/String;Lcom/fs/starfarer/api/campaign/TextPanelAPI;Ljava/util/List;Ljava/util/List;Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;Lcom/fs/starfarer/api/campaign/FleetMemberPickerListener;)V	<init>	<init>
 	m	(Lcom/fs/starfarer/campaign/ui/supersuper;Ljava/util/List;)V	addToList	method_000914
 	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000913
 	m	(F)V	advance	method_000915
@@ -1532,3 +1533,5 @@ c	com/fs/starfarer/coreui/oOOO/B	com/fs/starfarer/coreui/A/ooOO
 c	com/fs/starfarer/coreui/oOOO/ooOO	shadow/starfarer_obf/class_000273
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	o00000	method_000481
 c	com/fs/starfarer/coreui/oOOO/returnsuper	com/fs/starfarer/coreui/A/X
+c	com/fs/starfarer/coreui/oOOO/S	shadow/starfarer_obf/class_000289
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/LocationAPI;F)V	o00000	method_000498

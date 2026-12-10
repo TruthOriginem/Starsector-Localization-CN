@@ -99,8 +99,10 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_
 | 稳定目录 | `key`, `owner`, `method`, `descriptor`, `original_json`, `draft_json` |
 | 版本绑定 | `key`, `owner`, `method`, `descriptor`, `ordinal`, `expected_original_json` |
 
-`owner`、`method`、`descriptor` 使用稳定中间名。`draft_json` 可留空；`ordinal` 只存于对应版本的补丁后绑定，
-从 0 开始数方法内带操作码的 ASM 指令。两表必须覆盖完全相同的 key、方法和原文。快照显示的 context 不参与定位。
+`key` 是翻译身份。两表必须覆盖完全相同的 key、方法和原文；`owner`、`method`、`descriptor` 均使用中间命名空间。
+若双版证据确认实现连续而签名改变，保留 key 和中间类／方法名，当前目录和新版绑定同步演进描述符。旧目录与旧绑定须配对使用；不要为了匹配旧签名全局合并两个不同的类型。
+例如[地图提示](../docs/paratranz/jar_v3_obf_map_signature_evidence.tsv)只将新版 `LocationAPI` 实现映射为 `method_000498`，保留 `CampaignPlanet` 转发重载。快照 context 不参与定位。
+`draft_json` 可留空；`ordinal` 只存于该版的补丁后绑定，从 0 开始数方法内带操作码的 ASM 指令。
 从仓库根目录运行，`split` 仅用于从已校验的同版清单建立首份目录和绑定：
 
 ```powershell
@@ -108,10 +110,8 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_catalog merge $Catalog $Bindings $Manifest
 ```
 
-当前分支已收录 10,878 个核对过的普通落点，其中 API 6,849 个，混淆 Jar 4,029 个，含两个 RC9 新点。位置和原文均在
-RC9 Windows 补丁后基底确认。旧译只作为本地草稿，导出会标记为 stage 0；直接回导写入 0 条。新点和平台文件尚未冻结，不上传平台。
-本地检查这批旧译时，9,799 条通过快照模拟审阅，其中 130 条使用已核实的字面百分号绑定，另有 1,079 条需单审。
-能通过格式守卫不代表已审核；需单审的落点保留在映射，不通过导入绕过校验。
+普通落点覆盖与验证进度见[基线审计](../docs/paratranz/jar_v3_baseline_audit.md#完整基底上的译文重绑定与隔离试写)。
+本地草稿导出为 stage 0，直接回导写入 0 条。模拟审阅只验证导入和重建，不等同平台审核；格式待审词条保留在映射，不绕过守卫。平台文件尚未冻结，不上传平台。
 
 - 可跨版本维护的词条目录：[para_tranz/jar_v3/stable/](../para_tranz/jar_v3/stable/)。
 - RC9 Windows 补丁后的绑定：[para_tranz/jar_v3/bindings/0.98.5a-RC9/windows/post-display/](../para_tranz/jar_v3/bindings/0.98.5a-RC9/windows/post-display/)。

@@ -91,6 +91,51 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(self.output.read_bytes(), manifest.encode('utf-8'))
         self.assertEqual(self.catalog.read_bytes(), self.catalog_text.encode('utf-8'))
 
+    def test_signature_evolution_preserves_key_but_requires_same_version_pair(
+        self,
+    ) -> None:
+        _write(self.catalog, self.catalog_text)
+        _write(self.bindings, self.bindings_text)
+        merge_manifest(self.catalog, self.bindings, self.output)
+        rc8_manifest = self.output.read_bytes()
+        snapshot = self.root / 'rc8.json'
+        writes = self.root / 'writes.tsv'
+        export_snapshot(
+            self.output, snapshot, reference_version='0.98a-RC8', include_drafts=True
+        )
+        old_rows = json.loads(snapshot.read_text(encoding='utf-8'))
+        before = old_rows[0]
+        self.assertEqual(before['key'], _KEY)
+
+        new_descriptor = '([Ljava/lang/String;F)Ljava/lang/String;'
+        _write(
+            self.bindings,
+            self.bindings_text.replace(_DESC, new_descriptor).replace('\t7\t', '\t3\t'),
+        )
+        with self.assertRaisesRegex(ValueError, 'stable method mismatch'):
+            merge_manifest(self.catalog, self.bindings, self.output)
+        self.assertEqual(self.output.read_bytes(), rc8_manifest)
+        _write(self.catalog, self.catalog_text.replace(_DESC, new_descriptor))
+        merge_manifest(self.catalog, self.bindings, self.output)
+
+        rc9_snapshot = self.root / 'rc9.json'
+        export_snapshot(
+            self.output,
+            rc9_snapshot,
+            reference_version='0.98.5a-RC9',
+            include_drafts=True,
+        )
+        new_rows = json.loads(rc9_snapshot.read_text(encoding='utf-8'))
+        for old, new in zip(old_rows, new_rows, strict=True):
+            self.assertNotEqual(old['context'], new['context'])
+            self.assertEqual(old | {'context': new['context']}, new)
+        self.assertEqual(import_snapshot(self.output, snapshot, writes), 0)
+        before['stage'] = 3
+        _write(snapshot, json.dumps(old_rows, ensure_ascii=False))
+        self.assertEqual(import_snapshot(self.output, snapshot, writes), 1)
+        expected = _manifest_row(_KEY, 3, 'Text', '旧译').replace(_DESC, new_descriptor)
+        self.assertEqual(writes.read_text(encoding='utf-8'), expected)
+
     def test_snapshot_uses_merged_manifest_and_drafts_stay_inactive(self) -> None:
         _write(self.catalog, self.catalog_text)
         _write(self.bindings, self.bindings_text)
