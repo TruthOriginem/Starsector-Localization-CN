@@ -56,6 +56,7 @@ public final class DisplayShadowMain {
         var codex = obfMap.owner(CodexTooltipDisplayPatch.OWNER);
         var planetTitle = obfMap.owner(MarketPlanetTitleDisplayPatch.OWNER);
         var codexProducer = obfMap.owner(CodexTooltipDisplayPatch.PRODUCER_OWNER);
+        var personNone = obfMap.owner(PersonNoneDisplayPatch.OWNER);
         var colony = obfMap.owner(ColonyWarningDisplayPatch.OWNER);
         var colonyTooltip = obfMap.owner(ColonyWarningDisplayPatch.TOOLTIP);
         var colonyLabel = obfMap.owner(ColonyWarningDisplayPatch.LABEL);
@@ -84,7 +85,8 @@ public final class DisplayShadowMain {
                 adminMarket.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminMarket, sites, MarketAdminDisplayPatch::market),
                 codex.entry(), bake(stock.resolve(OBF), input.resolve(OBF), codex, sites, CodexTooltipDisplayPatch::apply),
                 planetTitle.entry(), bake(stock.resolve(OBF), input.resolve(OBF), planetTitle, sites, MarketPlanetTitleDisplayPatch::apply),
-                colony.entry(), bake(stock.resolve(OBF), input.resolve(OBF), colony, sites, ColonyWarningDisplayPatch::apply));
+                colony.entry(), bake(stock.resolve(OBF), input.resolve(OBF), colony, sites, ColonyWarningDisplayPatch::apply),
+                personNone.entry(), bake(stock.resolve(OBF), input.resolve(OBF), personNone, sites, PersonNoneDisplayPatch::apply));
         var stage = Files.createTempDirectory(parent, "display-");
         try {
             rewrite(input.resolve(API), stage.resolve(API), apiEdits);
@@ -101,7 +103,7 @@ public final class DisplayShadowMain {
         }
         System.out.println("Display ASM verified: " + api.entry() + ", " + skill.entry() + ", " + picker.entry()
                 + ", " + adminCommodity.entry() + ", " + adminMarket.entry() + ", " + codex.entry() + ", " + planetTitle.entry()
-                + ", " + colony.entry());
+                + ", " + colony.entry() + ", " + personNone.entry());
     }
 
     @FunctionalInterface

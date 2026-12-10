@@ -105,6 +105,8 @@ starfarer_obf.jar#004672	asm	Codex 单／双键提示由专用 ASM 在显示边�
 starfarer_obf.jar#004913	retired_use	双版 CombatState.showDeployDialog 启用另一套部署窗口；四个核心 Jar 等 19 个原版归档和数据未找到旧窗口的外部创建路径。
 starfarer_obf.jar#004914	retired_use	双版 CombatState.showDeployDialog 启用另一套部署窗口；四个核心 Jar 等 19 个原版归档和数据未找到旧窗口的外部创建路径。
 starfarer_obf.jar#004915	retired_use	双版 CombatState.showDeployDialog 启用另一套部署窗口；四个核心 Jar 等 19 个原版归档和数据未找到旧窗口的外部创建路径。
+starfarer_obf.jar#005032	asm	军衔和职位缺省值在两个标签创建处显示「无」。动态值原样传递；原版 `None` 仍参与相等判断，结果沿用原不透明度和颜色。
+starfarer_obf.jar#005033	asm	军衔和职位缺省值在两个标签创建处显示「无」。动态值原样传递；原版 `None` 仍参与相等判断，结果沿用原不透明度和颜色。
 starfarer_obf.jar#005044	internal_control	双版 class_000578/method_000948(IILjava/lang/String;Lcom/fs/starfarer/api/combat/StatBonus;FZZZ) 的 LDC @86（'Shield arc'）：@87 调 String.toLowerCase，@88 调 equals，命中限制护盾弧不超过 360；此处不传给标签。保留原版英文。
 starfarer_obf.jar#005045	internal_control	双版 class_000578/method_000948(IILjava/lang/String;Lcom/fs/starfarer/api/combat/StatBonus;FZZZ) 的 LDC @110（'Shield arc'）：@111 调 String.toLowerCase，@112 调 equals，命中限制护盾弧不超过 360；此处不传给标签。保留原版英文。
 starfarer_obf.jar#005046	internal_control	双版 class_000578/method_000949(IILjava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/combat/MutableStat;ZZ) 的 LDC @8（'travel speed'）：@9 调 String.equals，命中把速度差乘 0.5；此处不传给标签。保留原版英文。
