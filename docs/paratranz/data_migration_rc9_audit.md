@@ -9,13 +9,13 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,660 | 5,189 条旧选项、3,291 条正文、180 条脚本的显示参数；实际写入 5,190 个选项字段 |
-| 规则同源候选待核对 | 3,640 | 高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,667 | 5,189 条旧选项、3,298 条正文、180 条脚本的显示参数；实际写入 5,190 个选项字段 |
+| 规则同源候选待核对 | 3,633 | 高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 454 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,748 条旧译已试写，5 条已核销，4,094 条待核对** |
+| **合计** | **17,847** | **13,755 条旧译已试写，5 条已核销，4,087 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,749 个写入回执对应 13,748 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,037、同源但需核对动作或标记 603、改词 340、缺旧锚 114。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,756 个写入回执对应 13,755 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,030、同源但需核对动作或标记 603、改词 340、缺旧锚 114。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -101,6 +101,14 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 带脚本的正文要求命令不依赖当前正文。旧原译脚本可相同，也可只改 `AddTextSmall` 的首个带引号显示参数；后一种情况仍逐行核对其余命令。颜色参数、变量、控制标记和同行结构必须不变，遇到依赖正文的高亮、不明派发或未知命令时挂起。独立回读全部 12,083 条 CSV 记录，差异只出现在批准的字段。用 RC9 原始表达式解析器与 `AddTextSmall.execute` 回归了 74 个命令位置：实际传入文本面板的译文和行数符合预期，颜色及其他参数不变。测试用替身接收面板调用，未模拟整场任务。
 
 最近一次新生涯实机合包包含 7,738 条规则译文、4,973 条非规则译文、35 个未映射名称与 Jar 试写。Windows 兰亭黑体 `1280×720` 窗口成功进入中文主菜单、新建 RC9 战役、保存到隔离空槽。16,141 条规则加载日志与前一合包顺序完全一致，两项已知的 `flare` 和 `module_hightech_decor` 舰体规格告警仍在。未逐条触发新增规则，命令行为由下文的 RC9 JVM 夹具验证。
+
+### 幽灵残骸首次接近正文
+
+[7 段正文](../../para_tranz/temporary_scripts/rule_body_wreck_open_rc9.tsv)只在匹配 `gsType`、残骸可打捞且尚未探索时显示。RC8、RC9 原版及合并前的相关选择用随附 JRE 各核对 7 个命中、21 个回退用例。保留探索／离开选项、优先级、`Explore` 接收者与 `sal_default` 回退；未执行探索后的状态和打捞脚本。合并至 674 文件数据层后只有这 7 个 `text` 字段变化，复跑零写入，未实机。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_wreck_open_rc9 --baseline $PreviousLayer --stock "$Core/data/campaign/rules.csv" --output $WreckOpenOut
+```
 
 ### 独立高亮的对话正文
 
