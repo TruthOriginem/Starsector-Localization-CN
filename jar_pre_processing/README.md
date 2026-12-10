@@ -70,6 +70,17 @@ Patch 通过系统属性按组选择。当前主分支只有始终默认启用�
 - `target/preprocess-work/preprocess-report.json`（处理报告）
 - `target/preprocess-work/reports/*.decoupler.json`（解耦报告）
 
+## RC9 普通词条隔离构建
+
+在 `jar_pre_processing/` 下运行。输入是已完成同版结构补丁的基底，位于 `patched` 目录；试写目标放在已存在的独立 TEMP 子目录内，文件名须与基底一致，且不能覆盖现有文件：
+
+```powershell
+$arguments = '"{0}" "{1}" "{2}" "{3}"' -f $PatchedJar, $Tiny, $Writes, $OutputJar
+.\mvnw.cmd compile exec:java '-Dexec.mainClass=org.fossic.starsector.preprocessing.v3.OrdinaryShadowMain' "-Dexec.args=$arguments"
+```
+
+`$Tiny` 是同版同 Jar 的 `obf → intermediary` Tiny v2；`$Writes` 是无表头的 UTF-8 TSV，每行依次为词条 key、中间类名、中间方法名、中间描述符、同版可执行指令序号、Base64 原文和 Base64 译文。序号只在该版的补丁基底内有效。写入器拒绝符号歧义、原文不符及重复落点，回读确认只变更目标 `LDC`，并通过 ASM 校验后发布到隔离目录。不执行解耦，不写正式产物，也不替代显示用途审查。
+
 ## RC9 专用显示补丁隔离构建
 
 使用 RC9 Windows 原版 core、同版已通过普通加载点写入校验的两份 Jar、各自 `obf → intermediary` Tiny 表。输出目录须尚不存在，
