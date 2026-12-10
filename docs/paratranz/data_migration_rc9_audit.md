@@ -9,13 +9,13 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,646 | 5,185 条旧选项、3,281 条正文、180 条脚本的显示参数；实际写入 5,186 个选项字段 |
-| 规则同源候选待核对 | 3,652 | 高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,656 | 5,185 条旧选项、3,291 条正文、180 条脚本的显示参数；实际写入 5,186 个选项字段 |
+| 规则同源候选待核对 | 3,642 | 高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 456 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,734 条旧译已试写，5 条已核销，4,108 条待核对** |
+| **合计** | **17,847** | **13,744 条旧译已试写，5 条已核销，4,098 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,735 个写入回执对应 13,734 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,047、同源但需核对动作或标记 605、改词 342、缺旧锚 114。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,745 个写入回执对应 13,744 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 3,037、同源但需核对动作或标记 605、改词 342、缺旧锚 114。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -112,6 +112,18 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_highlights_rc9 --baseline $PreviousLayer --stock "$Core/data/campaign/rules.csv" --output $HighlightsOut
 javac '-J-Dfile.encoding=UTF-8' -encoding UTF-8 --release 17 -cp "$Core/*" -d $Classes para_tranz/temporary_scripts/VerifyAddTextSmall.java para_tranz/temporary_scripts/VerifyRuleHighlightsRc9.java
 & (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' "-Djava.library.path=$Core/native/windows" --enable-preview -noverify -cp "$Classes;$Core/*" VerifyRuleHighlightsRc9 "$HighlightsOut/overlay" "$HighlightsOut/highlight-fixture.json"
+```
+
+### 个人悬赏的距离、时限与报酬
+
+[10 条正文](../../para_tranz/temporary_scripts/rule_body_custom_bounty_rc9.tsv)分别来自军方和地下渠道个人悬赏。守卫核对双版整行原文、四条详情入口、七个完整有序触发桶及原有选项；只改 `text`，不动条件、悬赏产生器、金额／天数实参或奖励逻辑。两条贵族口吻分支仅作同触发器对照，没有移植文本。规则文件反向差分只涉及批准字段；其余 673 个文件逐字节一致，复跑零写入。
+
+原版和合并前后各通过 36 条随附 JRE 轨迹：12 个分支各取三个距离与报酬样例（含距离、时限同值），通过实际候选选择、`FireBest` 和渲染器确认正文与高亮一致。此回归未玩完任务、验收奖励或测试外部 Mod。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_body_custom_bounty_rc9 --baseline $HighlightsOut --stock "$Core/data/campaign/rules.csv" --output $CustomBountyOut
+javac '-J-Dfile.encoding=UTF-8' -encoding UTF-8 --release 17 -cp "$Core/*" -d $Classes para_tranz/temporary_scripts/VerifyAddTextSmall.java para_tranz/temporary_scripts/VerifyRuleHighlightsRc9.java para_tranz/temporary_scripts/VerifyCbBounty.java
+& (Join-Path (Split-Path $Core) 'jre/bin/java.exe') '-Dfile.encoding=UTF-8' "-Djava.library.path=$Core/native/windows" --enable-preview -noverify -cp "$Classes;$Core/*" VerifyCbBounty "$CustomBountyOut/overlay" "$(Resolve-Path 'para_tranz/temporary_scripts/rule_body_custom_bounty_rc9.json')"
 ```
 
 ### 静态 FireBest 调用链
