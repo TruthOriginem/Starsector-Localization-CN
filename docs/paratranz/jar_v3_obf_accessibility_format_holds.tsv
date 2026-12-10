@@ -1,0 +1,3 @@
+key	stock_ldc	post_ldc	formal_ldc	stock_call	post_call	formal_call	template_slots	passed_arguments	index0	index1	original_json	old_draft_json	decision
+starfarer_obf.jar#001497	927	930	930	945	948	948	%s	2	integer decrease → String	Misc.getDGSCredits → String	"Exports are reduced by %s due to insufficient accessibility."	"由于流通性不足，导致出口量降低 {%s}。"	hold: original body/highlight arity differs; do not add a credits slot or change call without separate intent evidence
+starfarer_obf.jar#001509	214	214	214	232	232	232	%s	2	integer decrease → String	Misc.getDGSCredits → String	"Exports are reduced by %s due to insufficient accessibility."	"由于流通性不足，导致出口量降低 {%s}。"	hold: original body/highlight arity differs; do not add a credits slot or change call without separate intent evidence
