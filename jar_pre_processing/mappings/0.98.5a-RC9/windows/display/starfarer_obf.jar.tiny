@@ -695,6 +695,8 @@ c	com/fs/starfarer/combat/CombatState	shadow/starfarer_obf/class_000243
 	m	()V	showRetreatDialog	method_000429
 	m	()V	showSNDDialog	method_000430
 	m	()V	sleepTest	method_000431
+	m	()Ljava/lang/String;	traverse	method_000432
+	m	(Z)V	setAutopilot	method_000426
 c	com/fs/starfarer/combat/E	shadow/starfarer_obf/class_000244
 	m	(Lcom/fs/starfarer/ui/z;Lcom/fs/starfarer/ui/public$o;Lcom/fs/starfarer/combat/E$Oo;Lcom/fs/starfarer/combat/E$o;)V	<init>	<init>
 	m	(Ljava/lang/String;Lcom/fs/starfarer/combat/E$oo;)V	o00000	method_000434
@@ -711,6 +713,7 @@ c	com/fs/starfarer/combat/entities/Ship	shadow/starfarer_obf/class_000248
 	m	()Ljava/lang/String;	getDisplayNameForTask	method_000440
 	m	()V	reportHeavyDamage	method_000441
 	m	(Ljava/lang/Object;)V	sendShipDestroyedMessage	method_000442
+	m	(F)V	advance	method_000438
 c	com/fs/starfarer/combat/entities/Ship$Oo	com/fs/starfarer/combat/entities/Ship$Oo
 c	com/fs/starfarer/combat/entities/ship/A/String	shadow/starfarer_obf/class_000249
 	m	(FF)V	super	method_000443
@@ -743,6 +746,8 @@ c	com/fs/starfarer/combat/ooOO/oooo	shadow/starfarer_obf/class_000258
 	m	(Ljava/lang/Object;ZLcom/fs/starfarer/combat/ooOO/o0oo;)V	syncWith	method_000457
 c	com/fs/starfarer/combat/ooOO/super	shadow/starfarer_obf/class_000257
 	m	(Lcom/fs/starfarer/combat/CombatFleetManager$O0;)V	waitForTaskTargetSelection	method_000456
+	m	()V	show	method_000455
+	m	(Lcom/fs/starfarer/util/oOOO/new;)V	processInputImpl	method_000454
 c	com/fs/starfarer/combat/public	shadow/starfarer_obf/class_000261
 	m	()Ljava/lang/String;	Ô00000	method_000460
 c	com/fs/starfarer/combat/systems/D	shadow/starfarer_obf/class_000262
