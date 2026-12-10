@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 from collections import Counter
+from collections.abc import Mapping
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from tempfile import gettempdir
@@ -25,6 +26,9 @@ from para_tranz.temporary_scripts.rule_options_cavin_jangala import (
 )
 from para_tranz.temporary_scripts.rule_options_changed_source import MOVED
 from para_tranz.temporary_scripts.rule_options_first_batch import read_rules_file
+from para_tranz.temporary_scripts.rule_options_pitch_gargoyle import (
+    MOVED as PITCH_MOVED,
+)
 
 Key = tuple[str, str, str]  # loader, relative path, key
 RULE_FIELDS = frozenset({'options', 'script', 'text'})
@@ -36,11 +40,15 @@ def rule_key(rule: str, field: str) -> Key:
 
 RELOCATED = {
     **{
-        rule_key(old, 'options'): rule_key(new, 'options')
+        rule_key(old, 'options'): (rule_key(new, 'options'),)
         for old, (new, _, _) in MOVED.items()
     },
     # RC9 splits first identification from a separate line for the known agent.
-    rule_key(OLD_CAVIN, 'options'): rule_key(CAVIN_FIRST, 'options'),
+    rule_key(OLD_CAVIN, 'options'): (rule_key(CAVIN_FIRST, 'options'),),
+    **{
+        rule_key(old, 'options'): tuple(rule_key(new, 'options') for new in targets)
+        for old, targets in PITCH_MOVED.items()
+    },
 }
 
 
@@ -56,6 +64,7 @@ class Closure:
 class Resolution:
     status: str
     target: Key | None = None
+    additional_targets: tuple[Key, ...] = ()
 
 
 def known_closures() -> dict[Key, Closure]:
@@ -100,12 +109,15 @@ def read_inventory(path: Path) -> dict[Key, Candidate]:
 def reconcile(
     inventory: dict[Key, Candidate],
     receipts: set[Key],
-    relocated: dict[Key, Key],
+    relocated: Mapping[Key, tuple[Key, ...]],
     closures: dict[Key, Closure],
 ) -> dict[Key, Resolution]:
-    inverse = {target: source for source, target in relocated.items()}
+    inverse = {
+        target: source for source, targets in relocated.items() for target in targets
+    }
     require(
-        len(inverse) == len(relocated)
+        len(inverse) == sum(map(len, relocated.values()))
+        and all(relocated.values())
         and not (inverse.keys() & inventory.keys())
         and relocated.keys() <= inventory.keys()
         and closures.keys() <= inventory.keys()
@@ -117,12 +129,16 @@ def reconcile(
         source = inverse.get(target, target)
         require(source in inventory, f'回执无法对应旧译文：{target}')
         require(
-            source not in resolved
-            and source not in closures
-            and target not in relocated,
+            source not in closures and target not in relocated,
             f'旧译文被重复写入或已核销：{source}',
         )
-        resolved[source] = Resolution('verified_write', target)
+        if source not in relocated:
+            resolved[source] = Resolution('verified_write', target)
+    for source, targets in relocated.items():
+        present = receipts.intersection(targets)
+        if present:
+            require(len(present) == len(targets), f'迁位拆分目标回执不完整：{source}')
+            resolved[source] = Resolution('verified_write', targets[0], targets[1:])
     for source, closure in closures.items():
         require(
             inventory[source].status == closure.expected_inventory_status,
@@ -204,6 +220,7 @@ def main() -> None:
             'summary.json',
             dict(
                 total=len(inventory),
+                write_receipts=len(receipts),
                 dispositions=totals,
                 pending_inventory_status=pending,
             ),

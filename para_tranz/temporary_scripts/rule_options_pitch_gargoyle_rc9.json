@@ -1,0 +1,129 @@
+{
+  "controls": {
+    "convEndNoText": [
+      "DialogOptionSelected",
+      "$option == cutCommLinkNoText",
+      "ShowDefaultVisual\nEndConversation NO_CONTINUE",
+      []
+    ],
+    "GAKAarroyoGetHackHardware": [
+      "PopulateOptions",
+      "$id == arroyo\n!$gaKA_saidExpenses\nCall $global.gaKA_ref updateData\n$gaKA_stage == GET_HACK_HARDWARE score:1000",
+      "",
+      [
+        "10:gaKA_arroyoExpenses"
+      ]
+    ],
+    "GAKAarroyoInstallHack": [
+      "PopulateOptions",
+      "$id == arroyo\n!$gaKA_saidExpenses\nCall $global.gaKA_ref updateData\n$gaKA_stage == INSTALL_HACK score:1000",
+      "",
+      [
+        "10:gaKA_arroyoExpenses"
+      ]
+    ],
+    "GAKAarroyoGargoyleExpensesSel": [
+      "DialogOptionSelected",
+      "$option == gaKA_arroyoExpenses",
+      "$gaKA_saidExpenses = true",
+      [
+        "cutCommLinkNoText"
+      ]
+    ],
+    "ZGRstartPitch9a": [
+      "DialogOptionSelected",
+      "$option == zgr_makePitch9a",
+      "$option = zgr_makePitch10 0\nFireBest DialogOptionSelected",
+      []
+    ],
+    "ZGRstartPitch9aNoThreat": [
+      "DialogOptionSelected",
+      "$option == zgr_makePitch9a\n!$global.foundOneslaught",
+      "$option = zgr_makePitch10 0\nFireBest DialogOptionSelected",
+      []
+    ],
+    "ZGRstartPitch9b": [
+      "DialogOptionSelected",
+      "$option == zgr_makePitch9b",
+      "$option = zgr_makePitch10 0\nFireBest DialogOptionSelected",
+      []
+    ],
+    "ZGRstartPitch10": [
+      "DialogOptionSelected",
+      "$option == zgr_makePitch10",
+      "",
+      [
+        "zgr_makePitch11"
+      ]
+    ],
+    "ZGRstartPitch10another": [
+      "DialogOptionSelected",
+      "$option == zgr_makePitch10\n$global.foundOneslaught",
+      "",
+      [
+        "zgr_makePitch11"
+      ]
+    ],
+    "ZGRstartPitch10mercsAnother": [
+      "DialogOptionSelected",
+      "$option == zgr_makePitch10\n$global.foundZGRabyssMercs\n$global.foundOneslaught",
+      "",
+      [
+        "zgr_makePitch11"
+      ]
+    ],
+    "ZGRstartPitch10mercs": [
+      "DialogOptionSelected",
+      "$option == zgr_makePitch10\n$global.foundZGRabyssMercs",
+      "",
+      [
+        "zgr_makePitch11"
+      ]
+    ],
+    "ZGRstartPitch11": [
+      "DialogOptionSelected",
+      "$option == zgr_makePitch11",
+      "",
+      [
+        "zgr_makePitch12"
+      ]
+    ]
+  },
+  "routes": {
+    "zgr_makePitch9a": [
+      "ZGRstartPitch9a",
+      "ZGRstartPitch9aNoThreat"
+    ],
+    "zgr_makePitch9b": [
+      "ZGRstartPitch9b"
+    ],
+    "zgr_makePitch10": [
+      "ZGRstartPitch10",
+      "ZGRstartPitch10another",
+      "ZGRstartPitch10mercsAnother",
+      "ZGRstartPitch10mercs"
+    ],
+    "zgr_makePitch11": [
+      "ZGRstartPitch11"
+    ],
+    "gaKA_arroyoExpenses": [
+      "GAKAarroyoGargoyleExpensesSel"
+    ],
+    "cutCommLinkNoText": [
+      "convEndNoText"
+    ]
+  },
+  "held": {
+    "lptOfferTextBarRich": "contact_acceptBar:Accept\ncontact_declineBarNoContinue:Decline",
+    "ArroyoAskAboutZGR4noOMKI": "arroyo_askAboutZGR5a:\"We'll just have to find out.\"\narroyo_askAboutZGR5b:\"Thank you for your warning.\"\narroyo_askAboutZGR5c:\"She wants me to find something called the 'Threat'.\"",
+    "ArroyoAskAboutZGR4found": "arroyo_askAboutZGR5a:\"We'll just have to find out.\"\narroyo_askAboutZGR5b:\"Thank you for your warning.\"\narroyo_askAboutZGR5c:\"She wants me to find something called the 'Threat'.\""
+  },
+  "stock_nonmerc": {
+    "ZGRstartPitch10": "zgr_makePitch11:\"Like the who? Was there another expedition before me?\"",
+    "ZGRstartPitch10another": "zgr_makePitch11:\"Like the who? Was there another expedition before me?\""
+  },
+  "layer_nonmerc": {
+    "ZGRstartPitch10": "zgr_makePitch11:\"像哪些人？难道在我之前还有另一支科考队吗？\"",
+    "ZGRstartPitch10another": "zgr_makePitch11:\"Like the who? Was there another expedition before me?\""
+  }
+}
