@@ -108,6 +108,22 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_catalog merge $Catalog $Bindings $Manifest
 ```
 
+## RC9 v3 四 Jar 构建入口
+
+先对 API 和混淆 Jar 分别合并目录与绑定，再从审阅过的本地快照导入普通写入。将结果分别保存为
+`$WritesDir/starfarer.api.jar.writes.tsv` 和 `$WritesDir/starfarer_obf.jar.writes.tsv`；没有获准译文时也保留空文件。
+然后在 `jar_pre_processing/` 内运行：
+
+```powershell
+$StructureMaps = (Resolve-Path 'mappings/0.98.5a-RC9/structure').Path
+$arguments = '"{0}" "{1}" "{2}" "{3}" "{4}" "{5}"' -f $StockCore, $StructureMaps, $ApiTiny, $ObfTiny, $WritesDir, $NewTempOutput
+.\mvnw.cmd compile exec:java '-Dexec.mainClass=org.fossic.starsector.preprocessing.v3.Rc9BuildMain' "-Dexec.args=$arguments"
+```
+
+入口从原版 RC9 依次执行结构补丁、专用显示补丁、普通写入。只有两个普通写入和四个归档均通过校验才发布到
+`$NewTempOutput`，同时附结构补丁、普通落点变化和写入计数报告。输出目录必须是独立 TEMP 子目录下尚不存在的路径；不调用旧版
+解耦器、ParaTranz API 或打包脚本，不覆盖现有汉化或安装目录。下面两个分阶段入口用于定位失败或独立复跑。
+
 ## RC9 原版 Jar 与结构基底
 
 新流程从原版 RC9 Windows `starsector-core` 读取 API、混淆、公共与声音四个 Jar。先用下列入口执行 15 项结构补丁或守卫，
