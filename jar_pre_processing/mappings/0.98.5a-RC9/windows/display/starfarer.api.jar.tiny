@@ -385,6 +385,7 @@ c	com/fs/starfarer/api/impl/campaign/econ/LowGravity	shadow/starfarer_api/class_
 	m	(Ljava/lang/String;)V	apply	method_000228
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	createTooltipAfterDescription	method_000229
 c	com/fs/starfarer/api/impl/campaign/econ/LuddicMajority	shadow/starfarer_api/class_000113
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/econ/MarketAPI;F)V	addConditions	method_000230
 	m	(Ljava/lang/String;)V	apply	method_000231
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	createTooltipAfterDescription	method_000232
 	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Lcom/fs/starfarer/api/impl/campaign/population/PopulationComposition;)V	modifyIncoming	method_000233
@@ -1716,6 +1717,7 @@ c	com/fs/starfarer/api/impl/campaign/missions/academy/GADetectHyperspaceOddity	s
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z	addNextStepText	method_001217
 	m	()Ljava/lang/String;	getBaseName	method_001218
 c	com/fs/starfarer/api/impl/campaign/missions/academy/GAFindingCoureuse	shadow/starfarer_api/class_000467
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	addDescriptionForNonEndStage	method_001219
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z	addNextStepText	method_001220
 	m	()V	addPatherAmbushFleet	method_001221
 	m	()V	addProbeScavengerFleet	method_001222
@@ -1850,6 +1852,7 @@ c	com/fs/starfarer/api/impl/campaign/missions/hub/TriggerFleetAssignmentAI	shado
 	m	()V	pickNext	method_001325
 c	com/fs/starfarer/api/impl/campaign/missions/luddic/BornanewFilesFalseIdols	shadow/starfarer_api/class_000496
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	addDescriptionForNonEndStage	method_001326
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z	addNextStepText	method_001327
 	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Z)Z	create	method_001328
 c	com/fs/starfarer/api/impl/campaign/missions/luddic/LostOutpostCrewReturnLuddicFind	shadow/starfarer_api/class_000497
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	addDescriptionForNonEndStage	method_001329
