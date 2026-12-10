@@ -54,6 +54,16 @@ public final class DisplayShadowMain {
         var adminCommodity = obfMap.owner(MarketAdminDisplayPatch.COMMODITY_OWNER);
         var adminMarket = obfMap.owner(MarketAdminDisplayPatch.MARKET_OWNER);
         var codex = obfMap.owner(CodexTooltipDisplayPatch.OWNER);
+        var codexHullmodCaller = obfMap.owner(CodexHullmodTableDisplayPatch.CALLER);
+        var codexHullmodTable = obfMap.owner(CodexHullmodTableDisplayPatch.TABLE);
+        var stockObf = stock.resolve(OBF);
+        var inputObf = input.resolve(OBF);
+        var hullmodReceiver = CodexHullmodTableDisplayPatch.receiverEntry(codexHullmodTable,
+                parse(new ClassReader(read(stockObf, codexHullmodTable.entry()))),
+                parse(new ClassReader(read(inputObf, codexHullmodTable.entry()))));
+        CodexHullmodTableDisplayPatch.checkReceiver(codexHullmodTable, hullmodReceiver,
+                parse(new ClassReader(read(stockObf, hullmodReceiver))),
+                parse(new ClassReader(read(inputObf, hullmodReceiver))));
         var planetTitle = obfMap.owner(MarketPlanetTitleDisplayPatch.OWNER);
         var codexProducer = obfMap.owner(CodexTooltipDisplayPatch.PRODUCER_OWNER);
         var personNone = obfMap.owner(PersonNoneDisplayPatch.OWNER);
@@ -84,6 +94,10 @@ public final class DisplayShadowMain {
         var apiEdits = Map.of(api.entry(), bake(stock.resolve(API), input.resolve(API), api, sites,
                 beforeOrdinary ? SkillDisplayPatch::aptitudeBeforeOrdinary : SkillDisplayPatch::aptitude));
         var obfEdits = Map.ofEntries(
+                Map.entry(codexHullmodCaller.entry(), bake(stockObf, inputObf, codexHullmodCaller, sites,
+                        CodexHullmodTableDisplayPatch::caller)),
+                Map.entry(codexHullmodTable.entry(), bake(stockObf, inputObf, codexHullmodTable, sites,
+                        CodexHullmodTableDisplayPatch::table)),
                 Map.entry(skill.entry(), bake(stock.resolve(OBF), input.resolve(OBF), skill, sites, SkillDisplayPatch::panel)),
                 Map.entry(picker.entry(), bake(stock.resolve(OBF), input.resolve(OBF), picker, sites, ModPickerDisplayPatch::apply)),
                 Map.entry(adminCommodity.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminCommodity, sites, MarketAdminDisplayPatch::commodity)),
@@ -120,7 +134,8 @@ public final class DisplayShadowMain {
         System.out.println("Display ASM verified: " + api.entry() + ", " + skill.entry() + ", " + picker.entry()
                 + ", " + adminCommodity.entry() + ", " + adminMarket.entry() + ", " + codex.entry() + ", " + planetTitle.entry()
                 + ", " + colony.entry() + ", " + personNone.entry() + ", " + crNoun.entry() + ", " + shipDetail.entry()
-                + ", " + fighterWing.entry() + ", " + saveManager.entry() + ", " + saveWidget.entry());
+                + ", " + fighterWing.entry() + ", " + saveManager.entry() + ", " + saveWidget.entry()
+                + ", " + codexHullmodCaller.entry() + ", " + codexHullmodTable.entry());
     }
 
     @FunctionalInterface

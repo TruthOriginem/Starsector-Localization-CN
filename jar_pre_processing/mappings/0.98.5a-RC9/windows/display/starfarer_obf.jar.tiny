@@ -1376,6 +1376,8 @@ c	com/fs/starfarer/ui/impl/StandardTooltipV2$9	shadow/starfarer_obf/class_000531
 	m	()V	for.int	method_000877
 	m	(Lcom/fs/starfarer/api/campaign/SectorEntityToken$VisibilityLevel;)Ljava/lang/String;	Ô00000	method_000876
 c	com/fs/starfarer/ui/impl/StandardTooltipV2Expandable	shadow/starfarer_obf/class_000532
+	m	(Ljava/awt/Color;Ljava/awt/Color;Ljava/awt/Color;FZZ[Ljava/lang/Object;)Lcom/fs/starfarer/api/ui/UIPanelAPI;	beginTable	patch_codexBeginHullmodTable
+	m	(Ljava/lang/String;I)Ljava/lang/String;	cn$codexHullmodTitle	patch_codexHullmodTitle
 	m	(FFFFLcom/fs/starfarer/api/campaign/CampaignFleetAPI;IIZLcom/fs/starfarer/api/ui/TooltipMakerAPI$FleetMemberValueGetter;)V	addStatGridForShips	method_000878
 	m	(FFFFLcom/fs/starfarer/api/combat/MutableStat;ZLcom/fs/starfarer/api/ui/TooltipMakerAPI$StatModValueGetter;)V	addStatModGrid	method_000879
 	m	(FFFFLcom/fs/starfarer/api/combat/StatBonus;ZLcom/fs/starfarer/api/ui/TooltipMakerAPI$StatModValueGetter;)V	addStatModGrid	method_000880
