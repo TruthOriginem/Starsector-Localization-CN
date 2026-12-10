@@ -90,6 +90,24 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_
 
 每份试点快照只对应一个 Jar。key 是 `Jar 文件名#词条 ID`，context 只写参考版本、格式版本和中间方法。不以 context 或表内顺序定位；导入要求 key 集合与原文完整匹配，草稿和隐藏词条不生成写入。当前仅支持普通文本和已支持的简单占位符，其他控制标记需要单审。试点不访问 ParaTranz 平台，也不接入正式导入导出命令。
 
+### v3 稳定目录和补丁后绑定
+
+每个 Jar 单独管理两份有表头的 UTF-8 TSV，文本列使用 JSON 字符串，保留首尾空白并转义换行和制表符。
+
+| 表 | 列 |
+| --- | --- |
+| 稳定目录 | `key`, `owner`, `method`, `descriptor`, `original_json`, `draft_json` |
+| 版本绑定 | `key`, `owner`, `method`, `descriptor`, `ordinal`, `expected_original_json` |
+
+`owner`、`method`、`descriptor` 使用稳定中间名。`draft_json` 可留空；`ordinal` 只存于对应版本的补丁后绑定，
+从 0 开始数方法内带操作码的 ASM 指令。两表必须覆盖完全相同的 key、方法和原文。快照显示的 context 不参与定位。
+从仓库根目录运行，`split` 仅用于从已校验的同版清单建立首份目录和绑定：
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_catalog split $VerifiedManifest $Catalog $Bindings
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_catalog merge $Catalog $Bindings $Manifest
+```
+
 ## RC9 原版 Jar 与结构基底
 
 新流程从原版 RC9 Windows `starsector-core` 读取 API、混淆、公共与声音四个 Jar。先用下列入口执行 15 项结构补丁或守卫，
