@@ -9,11 +9,11 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,207 | 5,112 条选项、2,968 条正文、127 条脚本的显示参数 |
-| 规则同源候选待核对 | 4,046 | 其中 2,941 条正文关联待核实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,227 | 5,132 条选项、2,968 条正文、127 条脚本的显示参数 |
+| 规则同源候选待核对 | 4,026 | 其中 2,941 条正文关联待核实的脚本；高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 501 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| **合计** | **17,847** | **13,295 处已试写，5 处已核销，4,547 处待核对** |
+| **合计** | **17,847** | **13,315 处已试写，5 处已核销，4,527 处待核对** |
 
 ## 非规则文件隔离重建
 
@@ -187,6 +187,8 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 贵族联系人旧货船另写 [1 个选项字段](../../para_tranz/temporary_scripts/rule_options_transaction_freighter_rc9.tsv)，仅购买与婉拒两个标签。用实际 RC9 定价、条件匹配、扣款和加船命令在两种语言 × 普通与 Extended 模式下做了 20 个[JRE 场景对照](../../para_tranz/temporary_scripts/rule_options_transaction_freighter_runtime/evidence.md)；样本金额 12,000／77,000，余额不足禁购，等额可买，成交只扣一次并交付同一预览船，拒绝不扣费不交船。合入完整学院层仅变该 `options` 字段。`lptOfferTextBarRich` 的 Tartessus 线索仍保留英文：在未领线索的复制存档上分别接受／拒绝，待到港记录目标变量原值、匹配规则和一次性报酬。
 
+剩余 199 条同源选项中，再放行 [20 个单标签](../../para_tranz/temporary_scripts/rule_options_same_source_rc9.tsv)：8 个结束或断联、11 个单步对话、1 个演出后继续。按[派发证据](../../para_tranz/temporary_scripts/rule_options_same_source_rc9.json)固定 20 个发布规则、20 个接收规则和 17 个动作的候选顺序；逐条核对原文，保留动作 ID、优先级、变量和外层引号。完整层 674 个文件中仅 `rules.csv` 变化，10,627 条规则仅批准的 20 个 `options` 字段变化；对产物复跑写入 0 条。其余 179 个同源选项尚待核对，不按退役处理。该批合并层通过静态自动校验，实机抽查集中进行。
+
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_first_batch --baseline $DataLayer --stock "$Core/data/campaign/rules.csv" --output $OptionsOut
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_context31 --baseline $OptionsOut --stock "$Core/data/campaign/rules.csv" --output $ContextOut
@@ -206,6 +208,7 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_transaction --baseline $AcademyOut --stock "$Core/data/campaign/rules.csv" --output $FreighterOut --freighter-only --merge-layer
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_transaction_freighter_replay --game $Rc9Game --baseline $AcademyOut
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_same_source --baseline $FreighterOut --stock "$Core/data/campaign/rules.csv" --output $SameSourceOut
 ```
 
 ### 选项悬停提示
