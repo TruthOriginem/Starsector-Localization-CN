@@ -1,0 +1,14 @@
+old_key	control_field	original_json	rc8_translation_json	status	evidence
+starfarer.api.jar#001430	NOT_A_GAS_GIANT	"not a gas giant"	"非气态巨行星"	pending_cjk_highlight_layout	英文规则值保留；候选正文和高亮数组同期转换后，安装条件 tooltip 的 CJK 换行仍可能漏着色。 220px CJK 混合条件夹具中，「气态巨行星」的青色错误落在负项后缀，真正正项漏色。
+starfarer.api.jar#001431	NOT_HABITABLE	"not habitable"	"不宜居住"	pending_cjk_highlight_layout	英文规则值保留；候选正文和高亮数组同期转换后，安装条件 tooltip 的 CJK 换行仍可能漏着色。
+starfarer.api.jar#001432	HABITABLE	"habitable"	"宜居"	pending_cjk_highlight_layout	英文规则值保留；候选正文和高亮数组同期转换后，安装条件 tooltip 的 CJK 换行仍可能漏着色。
+starfarer.api.jar#001433	GAS_GIANT	"gas giant"	"气态巨行星"	pending_cjk_highlight_layout	英文规则值保留；候选正文和高亮数组同期转换后，安装条件 tooltip 的 CJK 换行仍可能漏着色。 220px CJK 混合条件夹具中，「气态巨行星」的青色错误落在负项后缀，真正正项漏色。
+starfarer.api.jar#001434	NO_ATMOSPHERE	"no atmosphere"	"没有大气层"	pending_cjk_highlight_layout	英文规则值保留；候选正文和高亮数组同期转换后，安装条件 tooltip 的 CJK 换行仍可能漏着色。
+starfarer.api.jar#001435	NOT_EXTREME_WEATHER	"no extreme weather"	"没有极端气候"	pending_cjk_highlight_layout	英文规则值保留；候选正文和高亮数组同期转换后，安装条件 tooltip 的 CJK 换行仍可能漏着色。
+starfarer.api.jar#001436	NOT_EXTREME_TECTONIC_ACTIVITY	"no extreme tectonic activity"	"没有极端构造活动性"	pending_cjk_highlight_layout	英文规则值保留；候选正文和高亮数组同期转换后，安装条件 tooltip 的 CJK 换行仍可能漏着色。
+starfarer.api.jar#001437	NO_TRANSPLUTONIC_ORE_DEPOSITS	"no transplutonic ore deposits"	"无稀有矿石矿床"	pending_cjk_highlight_layout	英文规则值保留；候选正文和高亮数组同期转换后，安装条件 tooltip 的 CJK 换行仍可能漏着色。
+starfarer.api.jar#001438	NO_VOLATILES_DEPOSITS	"no volatiles deposits"	"无挥发物储量"	pending_cjk_highlight_layout	英文规则值保留；候选正文和高亮数组同期转换后，安装条件 tooltip 的 CJK 换行仍可能漏着色。
+starfarer.api.jar#001439	HOT_OR_EXTREME_HEAT	"hot or extreme heat"	"炎热或极端炎热"	pending_cjk_highlight_layout	英文规则值保留；候选正文和高亮数组同期转换后，安装条件 tooltip 的 CJK 换行仍可能漏着色。
+starfarer.api.jar#001440	COLD_OR_EXTREME_COLD	"cold or extreme cold"	"寒冷或极端寒冷"	pending_cjk_highlight_layout	英文规则值保留；候选正文和高亮数组同期转换后，安装条件 tooltip 的 CJK 换行仍可能漏着色。
+starfarer.api.jar#001441	CORONAL_TAP_RANGE 前缀	"coronal hypershunt within "	"星冕分流器在 "	pending_cjk_highlight_layout	英文规则值保留；候选正文和高亮数组同期转换后，安装条件 tooltip 的 CJK 换行仍可能漏着色。 260px CJK 范围夹具保留数字 10，但整段丢失高亮；两片段必须与同一动态数字一起处理。
+starfarer.api.jar#001442	CORONAL_TAP_RANGE 后缀	" light-years"	" 光年以内"	pending_cjk_highlight_layout	英文规则值保留；候选正文和高亮数组同期转换后，安装条件 tooltip 的 CJK 换行仍可能漏着色。 260px CJK 范围夹具保留数字 10，但整段丢失高亮；两片段必须与同一动态数字一起处理。
