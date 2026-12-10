@@ -119,6 +119,7 @@ public final class OrdinaryShadowMain {
             int ordinal = Integer.parseInt(col[4]);
             AutosaveTitleDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
             CodexHullmodTableDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
+            HullmodCommonDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
             var site = new Site(owner.getSrcName(), member.getSrcName(), member.getSrcDesc(), ordinal);
             require(sites.add(site), "duplicate resolved write site: " + col[0]);
             var expected = decode(col[5]);

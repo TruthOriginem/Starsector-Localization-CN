@@ -135,6 +135,7 @@ starfarer_obf.jar#002242	retired_use	RC8 @1387 的正常后勤分支舰级 switc
 starfarer_obf.jar#002246	asm	两个布局以 spec ID phasecloak 辨别内置相位线圈；缺省或内置的原版名称显示为「相位线圈」，原防御分类、getter 次数、第三方同名与异名保留。
 starfarer_obf.jar#002248	internal_control	RC9 @1630 只作为 @1631 String.equals 参数，完整布局后续标题选择依赖结果。保留英文比较，显示 fallback 另见 #002246。
 starfarer_obf.jar#002256	asm	不改传入格式化的 Shield arc；仅末端六种行调用换标题，护盾角度上限、数值、颜色与高亮不动。
+starfarer_obf.jar#002419	internal_control	RC9 CodexDetailPanel.showDetail @1432 比较制造商的小写值 common；缺省及大小写变体仍隐藏设计类型行，显式第三方「普通」仍显示。改装设计列汉化与此条件隔离。
 starfarer_obf.jar#002752	overwritten_or_unused	@118 保证 local5（下一站）== local2（目的地），@120 isInHyperspace=true：LDC@122→local9→renderer.setText arg1@136；同一相等条件使 @139 必跳 @143，目的地名称 local8 在 @160 覆盖同一标签/renderer（旧 õÔø000，新 ØØø000）。中间未读出或绘制该文本；@160 后才有外部回调 @187。仅退休显示写入，不删指令。
 starfarer_obf.jar#002753	overwritten_or_unused	@118 保证 local5==local2，@120 isInHyperspace=false：LDC@125→local9→renderer.setText arg1@136；@139 必跳 @143，@160 用 local8 覆盖 @136 的同一标签（旧 õÔø000，新 ØØø000）；中间未读出或绘制，故该文字留不到渲染。
 starfarer_obf.jar#002841	merged	军官选取器与 #002850 同目标，由其写入。
@@ -164,6 +165,8 @@ starfarer_obf.jar#003228	asm	船体插件选择器的故事点不足提示由专
 starfarer_obf.jar#003229	asm	船体插件选择器的故事点不足提示由专用 ASM 覆盖。
 starfarer_obf.jar#003296	overwritten_or_unused	双版 class_000351/<init>(Lshadow/starfarer_obf/class_000011;Lcom/fs/starfarer/combat/entities/ship/o0OO;Lcom/fs/starfarer/coreui/refit/WeaponPickerDialog$o;FFFZZZ) 的 LDC @236（', '）：@236 的分隔符只用于拼接 getText2 与 DamageType.getDisplayName；@243 ASTORE 22，后续两支在首次 ALOAD 22 前均到 @262 无条件覆盖。实际显示读取的是后写入的角色／射程文本，旧拼接无消费者，字节码仍存在。
 starfarer_obf.jar#003471	retired_use	同一改装界面的相位斗篷分支仍 addPara 显示硬幅能说明，RC9 接下来直接跳过原来的第二段过载解除说明；不是迁到护盾分支。
+starfarer_obf.jar#003677	internal_control	RC9 SpecStore 加载船体插件时 @208 将缺字段设为 Common。原值供颜色、排序和筛选 ID 使用，改装列表设计类型列单独由 HullmodCommonDisplayPatch 显示「普通」。
+starfarer_obf.jar#003678	internal_control	RC9 SpecStore 加载船体插件时 @214 将空字段设为 Common。原值供颜色、排序和筛选 ID 使用，与 #003677 共用同一个改装设计类型列显示补丁。
 starfarer_obf.jar#003865	internal_control	未绑定键位的内部哨兵沿用原版。
 starfarer_obf.jar#003866	internal_control	未绑定键位的内部哨兵沿用原版。
 starfarer_obf.jar#004003	internal_control	未绑定键位的内部哨兵沿用原版。

@@ -58,6 +58,17 @@ public final class DisplayShadowMain {
         var codexHullmodTable = obfMap.owner(CodexHullmodTableDisplayPatch.TABLE);
         var stockObf = stock.resolve(OBF);
         var inputObf = input.resolve(OBF);
+        var hullmodCommonRow = obfMap.owner(HullmodCommonDisplayPatch.OWNER);
+        var hullmodCommonLoader = obfMap.owner(HullmodCommonDisplayPatch.LOADER);
+        HullmodCommonDisplayPatch.checkPicker(hullmodCommonRow,
+                parse(new ClassReader(read(stockObf, picker.entry()))),
+                parse(new ClassReader(read(inputObf, picker.entry()))));
+        HullmodCommonDisplayPatch.checkDefaults(hullmodCommonLoader,
+                parse(new ClassReader(read(stockObf, hullmodCommonLoader.entry()))),
+                parse(new ClassReader(read(inputObf, hullmodCommonLoader.entry()))));
+        HullmodCommonDisplayPatch.checkCodexPredicate(codexHullmodCaller,
+                parse(new ClassReader(read(stockObf, codexHullmodCaller.entry()))),
+                parse(new ClassReader(read(inputObf, codexHullmodCaller.entry()))));
         var hullmodReceiver = CodexHullmodTableDisplayPatch.receiverEntry(codexHullmodTable,
                 parse(new ClassReader(read(stockObf, codexHullmodTable.entry()))),
                 parse(new ClassReader(read(inputObf, codexHullmodTable.entry()))));
@@ -94,6 +105,8 @@ public final class DisplayShadowMain {
         var apiEdits = Map.of(api.entry(), bake(stock.resolve(API), input.resolve(API), api, sites,
                 beforeOrdinary ? SkillDisplayPatch::aptitudeBeforeOrdinary : SkillDisplayPatch::aptitude));
         var obfEdits = Map.ofEntries(
+                Map.entry(hullmodCommonRow.entry(), bake(stockObf, inputObf, hullmodCommonRow, sites,
+                        HullmodCommonDisplayPatch::apply)),
                 Map.entry(codexHullmodCaller.entry(), bake(stockObf, inputObf, codexHullmodCaller, sites,
                         CodexHullmodTableDisplayPatch::caller)),
                 Map.entry(codexHullmodTable.entry(), bake(stockObf, inputObf, codexHullmodTable, sites,
@@ -135,7 +148,7 @@ public final class DisplayShadowMain {
                 + ", " + adminCommodity.entry() + ", " + adminMarket.entry() + ", " + codex.entry() + ", " + planetTitle.entry()
                 + ", " + colony.entry() + ", " + personNone.entry() + ", " + crNoun.entry() + ", " + shipDetail.entry()
                 + ", " + fighterWing.entry() + ", " + saveManager.entry() + ", " + saveWidget.entry()
-                + ", " + codexHullmodCaller.entry() + ", " + codexHullmodTable.entry());
+                + ", " + codexHullmodCaller.entry() + ", " + codexHullmodTable.entry() + ", " + hullmodCommonRow.entry());
     }
 
     @FunctionalInterface
