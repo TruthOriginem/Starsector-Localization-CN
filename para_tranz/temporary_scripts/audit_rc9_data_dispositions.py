@@ -26,6 +26,9 @@ from para_tranz.temporary_scripts.rule_body_kanta_audience_rc9 import (
     RELOCATED as KANTA_BODIES,
 )
 from para_tranz.temporary_scripts.rule_data_guards import rule_rows
+from para_tranz.temporary_scripts.rule_kantas_den_dev_rc9 import (
+    MOVED as KANTA_DEV_DISPLAY,
+)
 from para_tranz.temporary_scripts.rule_options_cavin_jangala import (
     CAVIN_FIRST,
     OLD_CAVIN,
@@ -55,6 +58,7 @@ def rule_key(rule: str, field: str) -> Key:
 
 
 RELOCATED = {
+    **{rule_key(*old): (rule_key(*new),) for old, new in KANTA_DEV_DISPLAY.items()},
     **{
         rule_key(old, 'options'): (rule_key(new, 'options'),)
         for old, (new, _, _) in MOVED.items()

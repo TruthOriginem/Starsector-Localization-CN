@@ -14,6 +14,9 @@ import org.json.JSONObject;
 
 /** Compare each RC9 rule's fields against contiguous UTF-8 and the approved diff. */
 public final class VerifyRc9DisplayBodyReadback {
+    private static final Set<String> DISPLAY_FIELDS = Set.of("text", "options", "script");
+    private record Site(String id, String field) {}
+
     private static final String RULES = "data/campaign/rules.csv";
 
     private static void check(boolean ok, String reason) {
@@ -78,7 +81,7 @@ public final class VerifyRc9DisplayBodyReadback {
 
     public static void main(String[] args) throws Exception {
         check(args.length == 3 || args.length == 5,
-                "baseline.csv localized.csv expected-rule-ids.txt [rebuilt-obf.jar scratch-dir]");
+                "baseline.csv localized.csv expected-sites.tsv [rebuilt-obf.jar scratch-dir]");
         VerifyAddTextSmall.bootParser();
         Path scratch = null;
         if (args.length == 5) {
@@ -91,13 +94,19 @@ public final class VerifyRc9DisplayBodyReadback {
             // The resolver stores source roots; register exactly one and replace only its fixture file.
             C.Object().Õ00000(scratch.toString());
         }
-        var expected = Files.readAllLines(Path.of(args[2]));
-        var ids = new HashSet<>(expected);
-        check(!ids.isEmpty() && ids.size() == expected.size(), "invalid target inventory");
+        var expected = new HashSet<Site>();
+        for (String line : Files.readAllLines(Path.of(args[2]))) {
+            var cols = line.split("\t", -1);
+            // Legacy body manifests provide IDs only, and can still change only text.
+            String field = cols.length == 1 ? "text" : cols[1];
+            check(cols.length <= 2 && !cols[0].isBlank() && DISPLAY_FIELDS.contains(field)
+                    && expected.add(new Site(cols[0], field)), "invalid target site: " + line);
+        }
+        check(!expected.isEmpty(), "empty target inventory");
         var before = parse(Path.of(args[0]), scratch);
         var after = parse(Path.of(args[1]), scratch);
         check(before.size() == 10627 && before.keySet().equals(after.keySet()), "native RC9 rule IDs changed");
-        var changed = new HashSet<String>();
+        var changed = new HashSet<Site>();
         for (var entry : before.entrySet()) {
             var id = entry.getKey();
             var a = entry.getValue();
@@ -105,13 +114,15 @@ public final class VerifyRc9DisplayBodyReadback {
             check(keys(a).equals(keys(b)), id + ": fields changed");
             for (var field : keys(a)) {
                 if (!a.getString(field).equals(b.getString(field))) {
-                    check(field.equals("text") && ids.contains(id), id + ": unexpected " + field);
-                    changed.add(id);
+                    var site = new Site(id, field);
+                    check(expected.contains(site), id + ": unexpected " + field);
+                    changed.add(site);
                 }
             }
         }
-        check(changed.equals(ids), "approved rule missing from native diff");
-        System.out.printf("PASS RC9 %s readback: %d rule IDs; exactly %d text changes.%n",
-                scratch == null ? "native" : "patched merger", before.size(), changed.size());
+        check(changed.equals(expected), "approved field missing from native diff");
+        String kind = expected.stream().allMatch(site -> site.field().equals("text")) ? "text" : "display field";
+        System.out.printf("PASS RC9 %s readback: %d rule IDs; exactly %d %s changes.%n",
+                scratch == null ? "native" : "patched merger", before.size(), changed.size(), kind);
     }
 }

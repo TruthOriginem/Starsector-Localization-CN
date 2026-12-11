@@ -1,0 +1,274 @@
+{
+  "moves": [
+    {
+      "old": "kdDevSetKilledLoke1",
+      "new": "DEVkantasDenOptsD",
+      "field": "options",
+      "rc8_translation": "210:kdDev_setKilledLoke:DEV 设定玩家已杀死 Loke",
+      "target_translation": "DEV_kantasDenSelD:设定玩家已杀死 Loke（放逐克隆体时没给他头盔）"
+    },
+    {
+      "old": "kdDevSetBluffedKanta1",
+      "new": "DEVkantasDenOptsE",
+      "field": "options",
+      "rc8_translation": "220:kdDev_setBluffedKanta:DEV 设定玩家已唬住 Kanta",
+      "target_translation": "DEV_kantasDenSelE:将玩家唬骗 Kanta 的次数加 1"
+    },
+    {
+      "old": "kdDevSetHadKantaProtection",
+      "new": "DEVkantasDenOptsF",
+      "field": "options",
+      "rc8_translation": "230:kdDev_setHadKantaProtection:DEV 设定玩家 曾 得到过 Kanta 的保护。",
+      "target_translation": "DEV_kantasDenSelF:设定玩家曾得到过 Kanta 的保护"
+    },
+    {
+      "old": "kdDevToggleKantaProtection",
+      "new": "DEVkantasDenOptsG",
+      "field": "options",
+      "rc8_translation": "240:kdDev_toggleKantaProtection:DEV 开关 Kanta 的保护",
+      "target_translation": "DEV_kantasDenSelG:切换 Kanta 的保护"
+    },
+    {
+      "old": "kdDevToggleKantaProtectionOn",
+      "new": "DEVkantasDenSelGb",
+      "field": "script",
+      "rc8_translation": "unset $player.kantaProtection\nAddTextSmall \"失去了 Kanta 的保护\" bad\nFireAll PopulateOptions",
+      "target_translation": "unset $player.kantaProtection\nAddTextSmall \"失去了 Kanta 的保护\" bad"
+    },
+    {
+      "old": "kdDevToggleKantaProtectionOff",
+      "new": "DEVkantasDenSelG",
+      "field": "script",
+      "rc8_translation": "$player.kantaProtection = true\nAddTextSmall \"获得了 Kanta 的保护\" good\nFireAll PopulateOptions",
+      "target_translation": "$player.kantaProtection = true\nAddTextSmall \"获得了 Kanta 的保护\" good"
+    }
+  ],
+  "rc8_routes": {
+    "kdDevSetKilledLoke1": {
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == kantas_den\n$global.isDevMode\n$menuState == main\n!$global.murderedCloneLoke",
+      "script": "SetOptionColor kdDev_setKilledLoke gray",
+      "text": "",
+      "options": "210:kdDev_setKilledLoke:DEV set player killed Loke true",
+      "notes": ""
+    },
+    "kdDevSetBluffedKanta1": {
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == kantas_den\n$global.isDevMode\n$menuState == main\n$player.kantaBluffs < 1",
+      "script": "SetOptionColor kdDev_setBluffedKanta gray",
+      "text": "",
+      "options": "220:kdDev_setBluffedKanta:DEV set player bluffed Kanta",
+      "notes": ""
+    },
+    "kdDevSetHadKantaProtection": {
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == kantas_den\n$global.isDevMode\n$menuState == main\n!$player.everHadKantaProtection",
+      "script": "SetOptionColor kdDev_setHadKantaProtection gray",
+      "text": "",
+      "options": "230:kdDev_setHadKantaProtection:DEV set player HAD Kanta protection",
+      "notes": ""
+    },
+    "kdDevSetHadKantaProtection2": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == kdDev_setHadKantaProtection",
+      "script": "$player.everHadKantaProtection = true",
+      "text": "",
+      "options": "",
+      "notes": ""
+    },
+    "kdDevToggleKantaProtection": {
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == kantas_den\n$global.isDevMode\n$menuState == main",
+      "script": "SetOptionColor kdDev_toggleKantaProtection gray",
+      "text": "",
+      "options": "240:kdDev_toggleKantaProtection:DEV toggle Kanta's Protection",
+      "notes": ""
+    },
+    "kdDevToggleKantaProtectionOn": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == kdDev_toggleKantaProtection\n$player.kantaProtection",
+      "script": "unset $player.kantaProtection\nAddTextSmall \"Kanta's Protection lost\" bad\nFireAll PopulateOptions",
+      "text": "",
+      "options": "",
+      "notes": ""
+    },
+    "kdDevToggleKantaProtectionOff": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == kdDev_toggleKantaProtection",
+      "script": "$player.kantaProtection = true\nAddTextSmall \"Kanta's Protection gained\" good\nFireAll PopulateOptions",
+      "text": "",
+      "options": "",
+      "notes": ""
+    },
+    "kdDevSetKilledLoke2": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == kdDev_setKilledLoke",
+      "script": "$global.murderedCloneLoke = true\nFireAll PopulateOptions",
+      "text": "",
+      "options": "",
+      "notes": ""
+    },
+    "kdDevSetBluffedKanta2": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == kdDev_setBluffedKanta",
+      "script": "$player.kantaBluffs++\nFireAll PopulateOptions",
+      "text": "",
+      "options": "",
+      "notes": ""
+    }
+  },
+  "rc9_routes": {
+    "DEVkantasDenOption": {
+      "trigger": "PopulateOptions",
+      "conditions": "$id == kantas_den\n$global.isDevMode\n$menuState == main",
+      "script": "SetOptionColor DEV_kantasDenOptions gray",
+      "text": "",
+      "options": "101:DEV_kantasDenOptions:DEV options for Kanta's Den",
+      "notes": ""
+    },
+    "DEVkantasDenOptions": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == DEV_kantasDenOptions",
+      "script": "FireAll DEVkantasDenOpts",
+      "text": "",
+      "options": "\n\n",
+      "notes": ""
+    },
+    "DEVkantasDenOptsA": {
+      "trigger": "DEVkantasDenOpts",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "DEV_kantasDenSelA:Set player.metCydonia (and got comms ID) true and unhide him",
+      "notes": ""
+    },
+    "DEVkantasDenOptsB": {
+      "trigger": "DEVkantasDenOpts",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "DEV_kantasDenSelB:Set player.metCydonia (and got comms ID) false and hide him",
+      "notes": ""
+    },
+    "DEVkantasDenOptsC": {
+      "trigger": "DEVkantasDenOpts",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "DEV_kantasDenSelC:Set gaATG_missionCompleted (aka spaced Clone Loke with a helmet)",
+      "notes": ""
+    },
+    "DEVkantasDenOptsD": {
+      "trigger": "DEVkantasDenOpts",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "DEV_kantasDenSelD:Set player killed Loke true (spaced w/o helmet)",
+      "notes": ""
+    },
+    "DEVkantasDenOptsE": {
+      "trigger": "DEVkantasDenOpts",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "DEV_kantasDenSelE:add 1 to player bluffed Kanta count",
+      "notes": ""
+    },
+    "DEVkantasDenOptsF": {
+      "trigger": "DEVkantasDenOpts",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "DEV_kantasDenSelF:set player HAD Kanta protection",
+      "notes": ""
+    },
+    "DEVkantasDenOptsG": {
+      "trigger": "DEVkantasDenOpts",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "DEV_kantasDenSelG:toggle Kanta's Protection",
+      "notes": ""
+    },
+    "DEVkantasDenOptsBack": {
+      "trigger": "DEVkantasDenOpts",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "defaultBack:Back",
+      "notes": ""
+    },
+    "DEVkantasDenSelA": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == DEV_kantasDenSelA",
+      "script": "$player.metCydonia = true\n$player.gotCydoniaCommsID = true\nSetPersonHidden cydonia false",
+      "text": "Done",
+      "options": "",
+      "notes": ""
+    },
+    "DEVkantasDenSelB": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == DEV_kantasDenSelB",
+      "script": "unset $player.metCydonia\nunset $player.gotCydoniaCommsID\nSetPersonHidden cydonia true",
+      "text": "Done",
+      "options": "",
+      "notes": ""
+    },
+    "DEVkantasDenSelC": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == DEV_kantasDenSelC",
+      "script": "$global.gaATG_missionCompleted = true 3",
+      "text": "set global.gaATG_missionCompleted true for 3 days\n\nyou've implicitly spaced Clone Loke - but you let him have a helmet.\n\nMake sure you've set metCydonia = true if testing SD7S otherwise you won't get the scene where Cydonia recognizes you",
+      "options": "",
+      "notes": ""
+    },
+    "DEVkantasDenSelD": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == DEV_kantasDenSelD",
+      "script": "$global.murderedCloneLoke = true",
+      "text": "global.murderedCloneLoke = true",
+      "options": "",
+      "notes": ""
+    },
+    "DEVkantasDenSelE": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == DEV_kantasDenSelE",
+      "script": "$player.kantaBluffs++\n$option = DEV_kantasDenSelEb 0\nFireBest DialogOptionSelected",
+      "text": "",
+      "options": "",
+      "notes": ""
+    },
+    "DEVkantasDenSelEb": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == DEV_kantasDenSelEb",
+      "script": "",
+      "text": "added 1 to player.kantaBluffs count, it is now $player.kantaBluffs",
+      "options": "",
+      "notes": ""
+    },
+    "DEVkantasDenSelF": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == DEV_kantasDenSelF",
+      "script": "$player.everHadKantaProtection = true",
+      "text": "player.everHadKantaProtection = true done",
+      "options": "",
+      "notes": ""
+    },
+    "DEVkantasDenSelG": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == DEV_kantasDenSelG",
+      "script": "$player.kantaProtection = true\nAddTextSmall \"Kanta's Protection gained\" good",
+      "text": "",
+      "options": "",
+      "notes": ""
+    },
+    "DEVkantasDenSelGb": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == DEV_kantasDenSelG\n$player.kantaProtection",
+      "script": "unset $player.kantaProtection\nAddTextSmall \"Kanta's Protection lost\" bad",
+      "text": "",
+      "options": "",
+      "notes": ""
+    }
+  }
+}
