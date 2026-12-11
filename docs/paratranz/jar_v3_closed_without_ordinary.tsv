@@ -228,6 +228,11 @@ starfarer_obf.jar#004635	internal_control	Codex 匹配或双键清理值保持�
 starfarer_obf.jar#004636	asm	Codex 单／双键提示由专用 ASM 在显示边界处理。
 starfarer_obf.jar#004671	internal_control	Codex 匹配或双键清理值保持原版。
 starfarer_obf.jar#004672	asm	Codex 单／双键提示由专用 ASM 在显示边界处理。
+starfarer_obf.jar#004715	asm	StandardTooltipV2$3#createImpl @550 的 Level 前缀同时参与 @599 equals 判定与默认显示；专用 ASM 在显示支路 @655 与 Codex @669 投影「等级 」，保留原值与定制分支。
+starfarer_obf.jar#004716	internal_control	StandardTooltipV2$3#createImpl @561 的 Mastery 只作 @562 String.equals 谓词控制值，从不流向标签显示；保留原版英文。
+starfarer_obf.jar#004717	asm	StandardTooltipV2$3#createImpl @564 的 Mastery 在 @562 命中后存入 local 31 并参与 @599 equals 判定；专用 ASM 在显示支路 @655 与 Codex @669 投影「精通」，保留原值与定制分支。
+starfarer_obf.jar#004726	internal_control	StandardTooltipV2$3#createImpl @1394（post-display @1396）的句点只作 @1395 String.endsWith('.') 裁剪 HULLMOD_UNLOCK shortDesc 末尾句点的控制谓词；保留英文句点。
+starfarer_obf.jar#004729	internal_control	StandardTooltipV2$3#createImpl @1559（post-display @1561）的句点只作 @1560 String.endsWith('.') 裁剪 ABILITY_UNLOCK shortDesc 末尾句点的控制谓词；保留英文句点。
 starfarer_obf.jar#004913	retired_use	双版 CombatState.showDeployDialog 启用另一套部署窗口；四个核心 Jar 等 19 个原版归档和数据未找到旧窗口的外部创建路径。
 starfarer_obf.jar#004914	retired_use	双版 CombatState.showDeployDialog 启用另一套部署窗口；四个核心 Jar 等 19 个原版归档和数据未找到旧窗口的外部创建路径。
 starfarer_obf.jar#004915	retired_use	双版 CombatState.showDeployDialog 启用另一套部署窗口；四个核心 Jar 等 19 个原版归档和数据未找到旧窗口的外部创建路径。

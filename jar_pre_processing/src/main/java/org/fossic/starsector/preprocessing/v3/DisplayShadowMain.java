@@ -50,6 +50,7 @@ public final class DisplayShadowMain {
         var obfMap = Symbols.load(Path.of(args[3]));
         var api = apiMap.owner(SkillDisplayPatch.API_OWNER);
         var skill = obfMap.owner(SkillDisplayPatch.OBF_OWNER);
+        var skillHeader = obfMap.owner(SkillTooltipHeaderDisplayPatch.OWNER);
         var picker = obfMap.owner(ModPickerDisplayPatch.OWNER);
         var adminProducer = apiMap.owner(MarketAdminDisplayPatch.PRODUCER_OWNER);
         var adminCommodity = obfMap.owner(MarketAdminDisplayPatch.COMMODITY_OWNER);
@@ -155,6 +156,8 @@ public final class DisplayShadowMain {
                 Map.entry(codexHullmodTable.entry(), bake(stockObf, inputObf, codexHullmodTable, sites,
                         CodexHullmodTableDisplayPatch::table)),
                 Map.entry(skill.entry(), bake(stock.resolve(OBF), input.resolve(OBF), skill, sites, SkillDisplayPatch::panel)),
+                Map.entry(skillHeader.entry(), bake(stockObf, inputObf, skillHeader, sites,
+                        SkillTooltipHeaderDisplayPatch::apply)),
                 Map.entry(picker.entry(), bake(stock.resolve(OBF), input.resolve(OBF), picker, sites, ModPickerDisplayPatch::apply)),
                 Map.entry(adminCommodity.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminCommodity, sites, MarketAdminDisplayPatch::commodity)),
                 Map.entry(adminMarket.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminMarket, sites, MarketAdminDisplayPatch::market)),
@@ -195,7 +198,7 @@ public final class DisplayShadowMain {
                 + ", " + fighterWing.entry() + ", " + saveManager.entry() + ", " + saveWidget.entry()
                 + ", " + codexHullmodCaller.entry() + ", " + codexHullmodTable.entry() + ", " + hullmodCommonRow.entry()
                 + ", " + bountyProducer.entry() + ", " + bountyMarker.entry() + ", " + BountyMapTargetDisplayPatch.carrierEntry(bountyMarker)
-                + ", " + installReq.entry() + ", " + monthlyRow.entry());
+                + ", " + installReq.entry() + ", " + monthlyRow.entry() + ", " + skillHeader.entry());
     }
 
     @FunctionalInterface

@@ -190,6 +190,7 @@ $arguments = '"{0}" "{1}" "{2}" "{3}" "{4}"' -f $StockCore, $OrdinaryOverlay, $A
 - `starfarer_obf.jar#002419`、`#003677–003678`：保留 Codex 设计类型谓词与两个加载默认值；只在改装列表设计类型单元格将精确的 `Common` 显示为「普通」。筛选 ID、颜色、排序及显式第三方值不改。可用 `-Drc9.hullmod.stock=<RC9 原版 starfarer_obf.jar>` 启用 `HullmodCommonDisplayPatchTest` 的原版字节码测试。
 - `starfarer_obf.jar#002159`、`#002161`：联队相位系统只在最终显示行局部汉化，首个旧点由专用 ASM 覆盖，第二个保留原比较。
 - `starfarer_obf.jar#002182`、`#002192`、`#002200`、`#002246`、`#002256`：舰船详情按显示边界分别写相位线圈、护盾角度和机动性，保留分类及数值格式化的英文比较。
+- `starfarer_obf.jar#004715–#004717`、`#004726`、`#004729`：`StandardTooltipV2$3#createImpl(Z)V` 保留原版 `Level ` / `Mastery` / `.` 比较与裁剪谓词，仅在相等默认显示分支（标准与 Codex）投影「等级 <整数>」「精通」；同方法 8 处下游普通位点随 `+2` 偏移重绑。可用 `src/test/resources/v3/VerifyRelease525.java`（静态 `BytecodeVerifier` 及逐键 LDC 检查）与 `src/test/resources/v3/SkillTooltip5KeysReplayProbe.java`（标准／Codex 离屏 OpenGL 对照）复核重建产物。
 
 两个 Jar 通过校验后才一并输出；补丁目标类之外的归档条目保持不变。默认命令以上批已验证的普通写入包为输入，供对照复跑。
 **先补丁后写入的隔离流程**以仅完成结构补丁的两份原文字串 Jar 为输入，将 `$OrdinaryOverlay` 换为该目录，并在 exec 参数末尾加 `--before-ordinary`。将输出目录命名为 `patched`，再基于此目录生成普通词条的新版同版定位表，最后通过普通写入器构建译文。
@@ -214,6 +215,8 @@ Jar 和 RC9 其他游戏依赖，游戏原版的 API 和混淆 Jar 不重复加�
 和 `colony.common` 三个 `-D` 路径，分别指向原版混淆 Jar、尚未应用殖民专用补丁的同版混淆 Jar 和原版 `fs.common_obf.jar`。
 
 殖民警告的离屏探针为 `src/test/resources/v3/ColonyWarningRuntimeProbe.java`。用 `javac -encoding UTF-8 --release 17`
+
+技能组标题（`StandardTooltipV2$3`）复跑方式：先用 `Rc9BuildMain` 重建四 Jar；用 `test-compile dependency:build-classpath` 取得 ASM 类路径并编译 `src/test/resources/v3/VerifyRelease525.java` 与 `SkillTooltip5KeysReplayProbe.java`，先以随附 JRE 执行 `VerifyRelease525 <stockObf> <baseObf> <releaseObf> <outTsv>`（`BytecodeVerifier` 静态校验 + 5 键／16 暂挂／10 普通写对比），再在含兰亭字库和空 Mods 的隔离场景目录以 `-Xverify:none --enable-preview` 分别运行 `SkillTooltip5KeysReplayProbe base` 与 `SkillTooltip5KeysReplayProbe release`。
 
 ```
 jar_pre_processing/
