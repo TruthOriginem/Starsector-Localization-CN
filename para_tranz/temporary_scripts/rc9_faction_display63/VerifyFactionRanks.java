@@ -55,8 +55,19 @@ public class VerifyFactionRanks {
         for (int i = 0; i < entries.length(); i++) {
             JSONObject row = entries.getJSONObject(i);
             Faction f = new Faction(row.getString("faction"));
-            String actual = row.getString("group").equals("posts")
-                    ? f.getPost(row.getString("id")) : f.getRank(row.getString("id"));
+            String id = row.getString("id");
+            String actual = switch (row.getString("group")) {
+                case "posts" -> f.getPost(id);
+                case "ranks" -> f.getRank(id);
+                case "display" -> switch (id) {
+                    case "entityNamePrefix" -> f.getEntityNamePrefix();
+                    case "personNamePrefix" -> f.getPersonNamePrefix();
+                    case "displayName" -> f.getDisplayName();
+                    case "displayNameWithArticle" -> f.getDisplayNameWithArticle();
+                    default -> throw new IllegalArgumentException(id);
+                };
+                default -> throw new IllegalArgumentException(row.getString("group"));
+            };
             String expected = row.getString(args[3]);
             if (!expected.equals(actual)) throw new AssertionError(row.getString("key")
                     + ": expected " + expected + ", got " + actual);

@@ -48,6 +48,33 @@ class RankPatchTest(unittest.TestCase):
         result = patch(BASE, BASE, OLD, BASE, REL, ROWS[:1])
         self.assertIn('"stationCommander":{"name":"Shepherd-militant"}', result)
 
+    def test_cross_faction_reuses_only_same_path_and_same_source(self):
+        target = 'data/world/factions/new_faction.faction'
+        target_rows = [dict(row, key=target + row['key'][len(REL) :]) for row in ROWS]
+        stock = BASE.replace('unchanged', 'target-only')
+        translated = patch(stock, BASE, OLD, stock, target, target_rows, source_rel=REL)
+        self.assertEqual(translated, OLD.replace('unchanged', 'target-only'))
+        with self.assertRaisesRegex(ValueError, '原文或基线发生变化'):
+            patch(
+                stock,
+                BASE.replace('Shepherd-militant', 'other'),
+                OLD,
+                stock,
+                target,
+                target_rows,
+                source_rel=REL,
+            )
+        with self.assertRaisesRegex(ValueError, '旧译为空或发生变化'):
+            patch(
+                stock,
+                BASE,
+                OLD.replace('牧羊人-斗士', ''),
+                stock,
+                target,
+                target_rows,
+                source_rel=REL,
+            )
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -23,11 +23,20 @@ from para_tranz.temporary_scripts.rc9_unmapped_skill_skin19.replay import (
     _files_in,
     _validate_output_dir,
 )
-from para_tranz.utils.mapping import JsonMapItem
+from para_tranz.utils.mapping import PARA_TRANZ_MAP, JsonMapItem
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 RECONCILIATION = ROOT / 'docs/paratranz/data_migration_unmapped_reconciliation.tsv'
+REFORMER = 'data/world/factions/diktat_achilles.faction'
+DIKTAT = 'data/world/factions/sindrian_diktat.faction'
+STAGE0 = HERE.parent / 'rc9_faction_new_fields/entries.json'
+REFORMER_TITLES = (
+    ('ranks.ranks.factionLeader.name', 'Supreme Executor', '最高元首'),
+    ('ranks.posts.factionLeader.name', 'Supreme Executor', '最高元首'),
+    ('ranks.posts.guardLeader.name', 'Leader of Executive Guard', '执行护卫队队长'),
+    ('ranks.posts.militaryAdministrator.name', 'Controller-General', '总审计长'),
+)
 HELPER = (
     ROOT
     / 'para_tranz/temporary_scripts/rc9_unmapped_skill_skin19'
@@ -39,14 +48,32 @@ def sites(text: str, rel: str, paths: list[str]):
     return json_sites(text, rel, JsonMapItem('json', rel, paths))
 
 
-def patch(base: str, source: str, old: str, stock: str, rel: str, rows: list[dict]):
-    paths = [r['key'].split('$', 1)[1] for r in rows]
-    paths = ['$' + p for p in paths]
-    maps = [sites(text, rel, paths) for text in (base, source, old, stock)]
+def patch(
+    base: str,
+    source: str,
+    old: str,
+    stock: str,
+    rel: str,
+    rows: list[dict],
+    *,
+    source_rel: str | None = None,
+):
+    source_rel = source_rel or rel
+    paths = ['$' + row['key'].split('$', 1)[1] for row in rows]
+    base_sites, stock_sites = (sites(text, rel, paths) for text in (base, stock))
+    source_sites, old_sites = (sites(text, source_rel, paths) for text in (source, old))
     edits = []
     for row in rows:
         key = row['key']
-        b, s, o, t = (m[key] for m in maps)
+        old_key = source_rel + '$' + key.split('$', 1)[1]
+        if old_key not in old_sites:
+            raise ValueError(f'{key}: 旧译为空或发生变化')
+        b, s, o, t = (
+            base_sites[key],
+            source_sites[old_key],
+            old_sites[old_key],
+            stock_sites[key],
+        )
         if (b.value, s.value, t.value) != (row['source'],) * 3:
             raise ValueError(f'{key}: 原文或基线发生变化')
         if not row['rc8_translation'] or o.value != row['rc8_translation']:
@@ -63,7 +90,10 @@ def patch(base: str, source: str, old: str, stock: str, rel: str, rows: list[dic
     restored = splice(
         result,
         [
-            (reverse[r['key']], base[maps[0][r['key']].start : maps[0][r['key']].end])
+            (
+                reverse[r['key']],
+                base[base_sites[r['key']].start : base_sites[r['key']].end],
+            )
             for r in rows
         ],
     )
@@ -130,7 +160,63 @@ def verify_reconciliation(rows: list[dict], ledger: Path) -> None:
         raise ValueError('盘点键集或 RC8 文本与映射外台账不一致')
 
 
-def run(output: Path, pilot: bool):
+def reformer_rows(base: Path, stock_core: Path) -> tuple[list[dict], list[dict]]:
+    if any(
+        (root / REFORMER).exists()
+        for root in (base, ROOT / 'original', ROOT / 'localization')
+    ):
+        raise ValueError('改革派不再是仅 RC9 原版提供的文件，需重新核对')
+    registry = stock_core / 'data/world/factions/factions.csv'
+    with registry.open(encoding='utf-8-sig', newline='') as stream:
+        if sum(row['faction'] == REFORMER for row in csv.DictReader(stream)) != 1:
+            raise ValueError('改革派应在 RC9 势力清单注册一次')
+    rows = [
+        dict(key=f'{REFORMER}$.{leaf}', source=source, rc8_translation=translation)
+        for leaf, source, translation in REFORMER_TITLES
+    ]
+    stock = (stock_core / REFORMER).read_text(encoding='utf-8')
+    keys = {row['key'] for row in rows}
+    for item in PARA_TRANZ_MAP:
+        if isinstance(item, JsonMapItem) and item.path == REFORMER:
+            if keys.intersection(json_sites(stock, REFORMER, item)):
+                raise ValueError('称谓目标与既有翻译映射重叠')
+    with RECONCILIATION.open(encoding='utf-8-sig', newline='') as stream:
+        if keys.intersection(
+            row['stable_key_or_path'] for row in csv.DictReader(stream, delimiter='\t')
+        ):
+            raise ValueError('称谓目标与 354 项映射外旧键台账重叠')
+    controls = []
+    for entry in json.loads(STAGE0.read_text(encoding='utf-8')):
+        key = entry['key']
+        rel, leaf = key.split('$.', 1)
+        if (
+            rel != REFORMER
+            or key in keys
+            or entry['stage'] != 0
+            or entry['translation'] != ''
+        ):
+            raise ValueError('改革派待译词条边界变化')
+        controls.append(
+            dict(
+                key=key,
+                faction='diktat_achilles',
+                group='display',
+                id=leaf,
+                baseline=entry['original'],
+                candidate=entry['original'],
+            )
+        )
+    if {r['id'] for r in controls} != {
+        'entityNamePrefix',
+        'personNamePrefix',
+        'displayName',
+        'displayNameWithArticle',
+    } or len(controls) != 4:
+        raise ValueError('改革派待译对照数量或键集变化')
+    return rows, controls
+
+
+def run(output: Path, pilot: bool, reformer: bool = False):
     out = _validate_output_dir(output)
     live = resolve_live_anchors()
     base = live.data_dir / 'overlay'
@@ -144,7 +230,11 @@ def run(output: Path, pilot: bool):
         raise ValueError('盘点清单数量异常')
     verify_reconciliation(all_rows, RECONCILIATION)
     all_keys = {r['key'] for r in all_rows}
-    if pilot:
+    display_controls = []
+    if reformer:
+        rows, display_controls = reformer_rows(base, live.stock_core)
+        all_keys = {r['key'] for r in rows}
+    elif pilot:
         rows = [r for r in rows if '/luddic_path.faction$' in r['key']]
         if len(rows) != 8:
             raise ValueError('先行组数量异常')
@@ -168,34 +258,38 @@ def run(output: Path, pilot: bool):
     out.mkdir(parents=True)
     candidate = out / 'overlay'
     shutil.copytree(base, candidate)
+    baseline_text = {}
     for rel, group in grouped.items():
-        texts = [
-            (root / rel).read_bytes().decode('utf-8')
-            for root in (
-                base,
-                ROOT / 'original',
-                ROOT / 'localization',
-                live.stock_core,
-            )
-        ]
-        result = patch(texts[0], texts[1], texts[2], texts[3], rel, group)
+        source_rel = DIKTAT if reformer else rel
+        stock = (live.stock_core / rel).read_bytes().decode('utf-8')
+        baseline = stock if reformer else (base / rel).read_bytes().decode('utf-8')
+        baseline_text[rel] = baseline
+        result = patch(
+            baseline,
+            (ROOT / 'original' / source_rel).read_bytes().decode('utf-8'),
+            (ROOT / 'localization' / source_rel).read_bytes().decode('utf-8'),
+            stock,
+            rel,
+            group,
+            source_rel=source_rel,
+        )
         (candidate / rel).write_bytes(result.encode('utf-8'))
     before, after = _files_in(base), _files_in(candidate)
-    if before.keys() != after.keys():
-        raise ValueError('覆盖层文件集合变化')
+    added = {REFORMER} if reformer else set()
+    if after.keys() != before.keys() | added:
+        raise ValueError('覆盖层文件集合异常')
     altered = {p for p in before if before[p].read_bytes() != after[p].read_bytes()}
-    if altered != set(grouped):
-        raise ValueError(f'非目标文件变化: {altered ^ set(grouped)}')
-    manifest = []
+    if altered != set(grouped) - added:
+        raise ValueError(f'非目标文件变化: {altered ^ (set(grouped) - added)}')
+    manifest = list(display_controls)
     for row in rows:
         rel, jsonpath = row['key'].split('$.', 1)
         _, group, key, _ = jsonpath.split('.')
-        faction_id = parse_alexson_strict(
-            (base / rel).read_text(encoding='utf-8'), rel
-        )['id']
+        faction_id = parse_alexson_strict(baseline_text[rel], rel)['id']
         manifest.append(
             dict(
                 key=row['key'],
+                source_key=(DIKTAT if reformer else rel) + '$.' + jsonpath,
                 faction=faction_id,
                 group=group,
                 id=key,
@@ -212,7 +306,7 @@ def run(output: Path, pilot: bool):
         default_path.read_text(encoding='utf-8'), default_rel
     )
     for rel in grouped:
-        obj = parse_alexson_strict((base / rel).read_text(encoding='utf-8'), rel)
+        obj = parse_alexson_strict(baseline_text[rel], rel)
         for group in ('posts', 'ranks'):
             own = obj.get('ranks', {}).get(group, {})
             for ident, val in own.items():
@@ -322,6 +416,8 @@ def run(output: Path, pilot: bool):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--pilot', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--pilot', action='store_true')
+    mode.add_argument('--reformer', action='store_true')
     args = parser.parse_args()
-    run(args.output, args.pilot)
+    run(args.output, args.pilot, args.reformer)
