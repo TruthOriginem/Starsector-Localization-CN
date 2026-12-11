@@ -172,6 +172,12 @@ def rule_key(rule: str, field: str) -> Key:
 
 
 RELOCATED = {
+    rule_key('ImoinuUmbraGreeting2', 'text'): (
+        rule_key('ImoinuGreetDefaultAgain', 'text'),
+    ),
+    rule_key('ImoinuUmbraGreetingSupplied2', 'text'): (
+        rule_key('ImoinuGreetDefaultAgainNice', 'text'),
+    ),
     rule_key(ARROYO_ZGR_OPTIONS_SOURCE, 'options'): tuple(
         rule_key(r, 'options') for r in ARROYO_ZGR_OPTIONS_TARGETS
     ),

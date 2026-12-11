@@ -9,14 +9,14 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 9,147 | 5,218 条旧选项、3,726 条旧正文、203 条脚本的显示参数；实际写入 5,221 个选项字段、3,727 个正文字段 |
+| 已隔离试写规则译文 | 9,149 | 5,218 条旧选项、3,728 条旧正文、203 条脚本的显示参数；实际写入 5,221 个选项字段、3,729 个正文字段 |
 | 规则同源候选待核对 | 3,194 | 高亮、递归派发、反射和复杂分支继续单审 |
-| 规则原文变化或旧锚点未命中 | 384 | 单独判断用途、改词与 ID 变化 |
+| 规则原文变化或旧锚点未命中 | 382 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
 | 规则已核销，不重复写入 | 29 | 6 个旧 DevBar 字段、1 个 Siyavong 开场断通讯字段、1 个旧军官满编拒绝招募字段、8 个旧 Standfast 捐赠字段和 6 个旧 Caden 字段不再加载；1 个佣兵离开选项已由通用同译文覆盖；6 个 Umbra 字段随同译旧键合流 |
-| **合计** | **17,847** | **14,235 条旧译已试写，34 条已核销，3,578 条待核对** |
+| **合计** | **17,847** | **14,237 条旧译已试写，34 条已核销，3,576 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 14,239 个写入回执对应 14,235 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,620、同源但需核对动作或标记 574、改词 327、缺旧锚 57。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 14,241 个写入回执对应 14,237 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,620、同源但需核对动作或标记 574、改词 327、缺旧锚 55。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -254,6 +254,15 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 ### Imoinu Kato 在 Umbra 的对话
 
 [8 条同源正文](../../para_tranz/temporary_scripts/rule_imoinu_kato_rc9.tsv)只写 `text`。原版、输入层及试写层各用随附 JRE 派发 5 个场景，160 个控制事件一致，覆盖 Cavin 两种追问、Volturn 两种乘客分支、通行提议后选项撤回及 `$notHelpful` 达阈值后的转接和清零。全表回读 10,627 个规则，其余 673 个数据文件逐字节不变。[另 8 条暂挂](data_migration_rc9_imoinu_holds.tsv)，包括原文已改的 Volturn 入口及未证实前置动作可达的 Gargoyle 后继。
+
+
+[两条再次问候](../../para_tranz/temporary_scripts/rule_imoinu_greetings_rc9.tsv)从 RC8 旧规则迁入 RC9 同源正文。原版、基线和候选分别从 `OpenCDE` 实际派发，`PopulateOptions` 返回并执行真实匹配结果；覆盖普通与支援后的首次和再次问候、竞争分支及退出对照。三端各 9 组控制轨迹一致，原版与基线显示一致，候选仅两条正文变化；10,627 条规则原生回读通过。装载期 502 条既有变量提示在三端多重集一致，执行期警告和异常均拒绝。另九个缺锚旧键保留原处置，含三项旧捐赠或退出字段，未在此核销。
+
+以当前完整数据层为 `$GreetingBase`，正式四 Jar 目录为 `$Structured`，输出 `$GreetingOut` 为全新 TEMP 目录：
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_imoinu_greetings_rc9 --baseline $GreetingBase --stock "$Core/data/campaign/rules.csv" --structured-jars $Structured --output $GreetingOut
+```
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_imoinu_kato_rc9 --baseline $BuyerOut --stock "$Core/data/campaign/rules.csv" --structured-jars $Structured --output $ImoinuOut
