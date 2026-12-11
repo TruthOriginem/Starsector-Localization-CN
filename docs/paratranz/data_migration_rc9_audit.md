@@ -9,14 +9,14 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 9,077 | 5,217 条旧选项、3,661 条旧正文、199 条脚本的显示参数；实际写入 5,220 个选项字段、3,662 个正文字段 |
-| 规则同源候选待核对 | 3,261 | 高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 9,108 | 5,217 条旧选项、3,690 条旧正文、201 条脚本的显示参数；实际写入 5,220 个选项字段、3,691 个正文字段 |
+| 规则同源候选待核对 | 3,230 | 高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 401 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
 | 规则已核销，不重复写入 | 15 | 6 个旧 DevBar 字段、1 个 Siyavong 开场断通讯字段与 1 个旧军官满编拒绝招募字段不再加载；1 个佣兵离开选项已由通用同译文覆盖；6 个 Umbra 字段随同译旧键合流 |
-| **合计** | **17,847** | **14,165 条旧译已试写，20 条已核销，3,662 条待核对** |
+| **合计** | **17,847** | **14,196 条旧译已试写，20 条已核销，3,631 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 14,169 个写入回执对应 14,165 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,683、同源但需核对动作或标记 578、改词 328、缺旧锚 73。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 14,200 个写入回执对应 14,196 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,654、同源但需核对动作或标记 576、改词 328、缺旧锚 73。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -712,6 +712,14 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_sdtu_ram_safehouse_rc9 --baseline $CheckedLayer --stock "$Core/data/campaign/rules.csv" --structured-jars $ReviewedJars --output $SdtuSafehouseOut
+```
+
+### 深渊异象 Elek 初访与任务承接对话（`gaDHOvisitElek*`）
+
+[Elek 初访对话 31 条写入](../../para_tranz/temporary_scripts/rule_gadho_visit_elek_rc9.tsv)（29 条正文与 `gaDHOvisitElekAccept$script`、`gaDHOvisitElekAgainAccept$script` 两处 `AddTextSmall` 显示参数）在 `14,169` 基底与正式四 Jar 上隔离试写，保持相邻 `gaDHOending*` 零改。守卫冻结 9 个完整有序触发器桶（含 `gaDHOvisitElekHub` 7 条、`gaDHOvisitElekAltAskHub` 3 条与 `gaDHOvisitElekAltAboutPayCheck` 1 条）、143 条 `gaDHOvisitElek*` 见证行、`$shipOrFleet` 变量与 `AddTextSmall` 非显示控制命令（`$global.gaDHO_gotScanPackage = true`、`Call $global.gaDHO_ref updateStage`），并通过 [16 项逐键暂挂台账](../../para_tranz/temporary_scripts/rule_gadho_visit_elek_rc9_holds.tsv)冻结 `gaDHOvisitElekIntroz$options` 拆分、6 条改词（`HubSelA$text`、`HubSelA2$options`、`AgainDecline$text/$options`、`AltIntroA2b$text`、`AltNoPayment$text`、`AltNoPaymentLie$text`）、4 条多余右花括号（`AskPatron3$text`、`AltPayment100k$text`、`AltIntroBusiness$options`、`AltIntroBusiness100k$options`）、3 条仅作用正文的 `Highlight` 脚本（`AltIntroBusiness$script`、`AltIntroBusiness100k$script`、`AltAboutThatPayment$script`）以及目标被 `gaDHOabyssEndElekAltIntro3` 遮蔽不可达的 `gaDHOvisitElekAltIntroPiracyOutB$text`。随附 JRE 经正式四 Jar 原生全表回读 10,627 条规则仅这 31 格变化，并通过[原生派发探针](../../para_tranz/temporary_scripts/VerifyGaDhoVisitElek.java)在原版、基底与试写层对照 233 次派发、214 条渲染正文、2,202 个控制事件、6 条 `AddTextSmall` 与 26 项高亮一致，其余 673 个数据文件逐字节不变，重复回放零写入，尚未实机。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_gadho_visit_elek_rc9 --baseline $CheckedLayer --stock "$Core/data/campaign/rules.csv" --structured-jars $ReviewedJars --output $GaDhoVisitElekOut
 ```
 
 ### 深渊异象任务结案与 Elek 汇报对话（`gaDHOending`）
