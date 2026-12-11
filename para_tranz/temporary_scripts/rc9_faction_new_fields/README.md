@@ -1,0 +1,26 @@
+# RC9 势力新增显示字段
+
+范围是 e85e0aec 所列七个路径，不处理旧 63 项或 fleetTypeNames。`entries.json` 是独立待译导出，不是正式映射或平台数据。两条键相同原文但分别属于不同字段，不能合并。
+
+| 路径末尾 | RC9 原文 | 判定 |
+| --- | --- | --- |
+| `diktat_achilles.faction$.entityNamePrefix` | Sindrian Reformer | 新增显示字段，空译导出 |
+| `diktat_achilles.faction$.personNamePrefix` | Sindrian Reformer | 新增显示字段，空译导出 |
+| `diktat_achilles.faction$.ranks.ranks.factionLeader.name` | Supreme Executor | RC8 `sindrian_diktat` 同字段同原文，旧译「最高元首」 |
+| `diktat_achilles.faction$.ranks.posts.factionLeader.name` | Supreme Executor | 同源旧译「最高元首」 |
+| `diktat_achilles.faction$.ranks.posts.guardLeader.name` | Leader of Executive Guard | 同源旧译「执行护卫队队长」 |
+| `diktat_achilles.faction$.ranks.posts.militaryAdministrator.name` | Controller-General | 同源旧译「总审计长」 |
+| `player.faction$.fleetCompositions.ext_respawn.displayName` | Fleet | RC8 `player.faction` 的 `start1`、`start2`、`shuttle`、`shuttle_easy` 同原文均译为「舰队」，不作为无旧译新增词条；具体显示条件未核实 |
+
+RC8 没有 `diktat_achilles.faction`，扫描 RC8 全部 `.faction` 的两个前缀字段未发现 `Sindrian Reformer`。RC9 此文件显式给出两个非空前缀和四个称谓。`Faction.getEntityNamePrefix` 与 `getPersonNamePrefix` 在无运行时名称覆盖时读取各自规格字段；`getRank`、`getPost` 先查本势力，缺失才回退默认职级。因此四个显式称谓不会自动从辛达强权继承中文，上述旧译是同源可复用证据，未在此写入。
+
+RC9 `FleetInteractionDialogPluginImpl.getString` 从对方舰队势力读取 entity 前缀并用于对话字符串；同类战斗描述将前缀与 ` forces` 拼接。`FactionCommissionIntel.getName` 将 person 前缀用于委任情报名称；其 tooltip 路径也将该前缀传给 `addPara`。这些是可显示文本消费证据，是否在特定改革派战役状态出现仍取决于游戏流程和运行时覆盖；没有实机验证。翻译时还须留意英文拼接空格及上下文。
+
+从仓库根目录执行，输出必须是仓库外尚不存在的 JSON 文件：
+
+```powershell
+$env:PYTHONDONTWRITEBYTECODE = '1'
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc9_faction_new_fields.export --core <RC9的starsector-core> --output <新JSON文件>
+```
+
+脚本校验 RC9 的 ID 和精确原文、RC8 同源前缀、仓库 `docs/paratranz/*.tsv` 台账及 `para_tranz/output` 词条键，再以 v2 结构生成两个 `stage:0` 空译项。入库复跑确认输出与仓库 JSON 一致，两键与现行 DATA 回执、AUDIT 处置、USE 盘点、FORMAL 台账及 21 条新增规则词条无重叠。未核对平台或其他候选隔离层，上传前仍须查重。不会自动应用四项旧译，也不修改共享映射或游戏数据。
