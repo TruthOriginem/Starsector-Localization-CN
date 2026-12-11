@@ -4,14 +4,20 @@ import unittest
 
 from para_tranz.temporary_scripts.audit_rc9_data_dispositions import (
     RELOCATED,
+    VOLTURN_SHRINE_CONTROLS,
+    VOLTURN_SHRINE_POST_LPP_RULE,
+    VOLTURN_SHRINE_STOCK_OPTION,
+    VOLTURN_SHRINE_ZH_OPTION,
     Closure,
     Resolution,
+    known_closures,
     reconcile,
     rule_key,
     verify_caden_retirement,
     verify_officer_retired_publishers,
     verify_rule_receipts,
     verify_stonewall_retirement,
+    verify_volturn_shrine_options,
 )
 from para_tranz.temporary_scripts.migrate_data_batch import Candidate
 
@@ -328,3 +334,122 @@ class DispositionTest(unittest.TestCase):
         actual['new_rule']['trigger'] = 'Other'
         with self.assertRaisesRegex(ValueError, '非显示字段'):
             verify_rule_receipts(stock, actual, {NEW})
+
+
+class VolturnShrineOptionsGuardTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.stock = {
+            rid: dict(controls) | {'options': VOLTURN_SHRINE_STOCK_OPTION}
+            for rid, controls in VOLTURN_SHRINE_CONTROLS.items()
+        }
+        self.translated = {
+            rid: dict(controls) | {'options': VOLTURN_SHRINE_ZH_OPTION}
+            for rid, controls in VOLTURN_SHRINE_CONTROLS.items()
+        }
+        self.keys = {rule_key(rid, 'options') for rid in VOLTURN_SHRINE_CONTROLS}
+        self.post_key = rule_key(VOLTURN_SHRINE_POST_LPP_RULE, 'options')
+
+    def test_existing_unreceipted_and_receipted_layers_pass(self) -> None:
+        verify_rule_receipts(self.stock, self.stock, set())
+        verify_volturn_shrine_options(
+            self.stock, self.stock, set(), closures=known_closures()
+        )
+        verify_rule_receipts(self.stock, self.translated, self.keys)
+        verify_volturn_shrine_options(
+            self.stock, self.translated, self.keys, closures=known_closures()
+        )
+        self.assertNotIn(self.post_key, RELOCATED)
+        self.assertNotIn(self.post_key, known_closures())
+
+    def test_rejects_removed_receipt_with_kept_translation(self) -> None:
+        with self.assertRaisesRegex(ValueError, '试写结果与回执状态不符'):
+            verify_volturn_shrine_options(self.stock, self.translated, set())
+        with self.assertRaisesRegex(ValueError, '缺回执'):
+            verify_rule_receipts(self.stock, self.translated, set())
+        one_key = {rule_key('lppVolturnShrineOption', 'options')}
+        with self.assertRaisesRegex(ValueError, '回执须成对存在或同时留空'):
+            verify_volturn_shrine_options(self.stock, self.translated, one_key)
+
+    def test_rejects_wrong_control_fields_and_wrong_labels(self) -> None:
+        for field, bad_value in (
+            ('trigger', 'OpenCommLink'),
+            ('conditions', '$market.id == gilead'),
+            ('script', 'FireAll Other'),
+            ('text', 'unexpected body'),
+            ('notes', '# altered'),
+        ):
+            with self.subTest(field=field):
+                bad_overlay = {k: dict(v) for k, v in self.translated.items()}
+                bad_overlay['lppVolturnShrineOption'][field] = bad_value
+                with self.assertRaisesRegex(ValueError, '控制字段与 RC9 原版见证不符'):
+                    verify_volturn_shrine_options(self.stock, bad_overlay, self.keys)
+
+        for bad_option in (
+            '3:lpp_volturnVisitStart:乘坐穿梭机前去拜访卢德圣地',
+            '21:otherAction:乘坐穿梭机前去拜访卢德圣地',
+            '21:lpp_volturnVisitStart:错误标签',
+            VOLTURN_SHRINE_STOCK_OPTION,
+        ):
+            with self.subTest(bad_option=bad_option):
+                bad_overlay = {k: dict(v) for k, v in self.translated.items()}
+                bad_overlay['lppVolturnShrineOptionAgain']['options'] = bad_option
+                with self.assertRaisesRegex(ValueError, '试写结果与回执状态不符'):
+                    verify_volturn_shrine_options(self.stock, bad_overlay, self.keys)
+
+    def test_rejects_post_lpp_1738_presence_receipt_or_registration(self) -> None:
+        extra_row = {
+            'id': VOLTURN_SHRINE_POST_LPP_RULE,
+            'trigger': 'PopulateOptions',
+            'conditions': '',
+            'script': '',
+            'text': '',
+            'options': VOLTURN_SHRINE_ZH_OPTION,
+            'notes': '',
+        }
+        with self.assertRaisesRegex(ValueError, 'PostLPP 旧键必须保持未登记、未写入'):
+            verify_volturn_shrine_options(
+                self.stock,
+                self.translated | {VOLTURN_SHRINE_POST_LPP_RULE: extra_row},
+                self.keys,
+            )
+        with self.assertRaisesRegex(ValueError, 'PostLPP 旧键必须保持未登记、未写入'):
+            verify_volturn_shrine_options(
+                self.stock, self.translated, self.keys | {self.post_key}
+            )
+        with self.assertRaisesRegex(ValueError, 'PostLPP 旧键必须保持未登记、未写入'):
+            verify_volturn_shrine_options(
+                self.stock,
+                self.translated,
+                self.keys,
+                closures={self.post_key: Closure('not_loaded', 'missing_key')},
+            )
+        inventory = {
+            key: Candidate(
+                *key,
+                'changed_source',
+                '3:lpp_volturnVisitStart:Take a shuttle to visit the Luddic shrine',
+                '3:lpp_volturnVisitStart:乘坐穿梭机前去拜访卢德圣地',
+                VOLTURN_SHRINE_STOCK_OPTION,
+            )
+            for key in self.keys
+        } | {
+            self.post_key: Candidate(
+                *self.post_key,
+                'missing_key',
+                '3:lpp_volturnVisitStart:Take a shuttle to visit the Luddic shrine',
+                '3:lpp_volturnVisitStart:乘坐穿梭机前去拜访卢德圣地',
+                None,
+            )
+        }
+        reconciled = reconcile(inventory, self.keys, {}, {})
+        self.assertEqual(
+            reconciled[rule_key('lppVolturnShrineOption', 'options')],
+            Resolution('verified_write', rule_key('lppVolturnShrineOption', 'options')),
+        )
+        self.assertEqual(
+            reconciled[rule_key('lppVolturnShrineOptionAgain', 'options')],
+            Resolution(
+                'verified_write', rule_key('lppVolturnShrineOptionAgain', 'options')
+            ),
+        )
+        self.assertEqual(reconciled[self.post_key], Resolution('pending'))

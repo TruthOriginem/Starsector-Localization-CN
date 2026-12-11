@@ -165,6 +165,41 @@ STANDFAST_VSDC_RULES = (
 STANDFAST_RELOCATED = {
     'greetingStandfastDiktat': 'greetingStandfastSDcom',
 }
+VOLTURN_SHRINE_STOCK_OPTION = (
+    '21:lpp_volturnVisitStart:Take a shuttle to visit the Luddic shrine'
+)
+VOLTURN_SHRINE_ZH_OPTION = '21:lpp_volturnVisitStart:乘坐穿梭机前去拜访卢德圣地'
+VOLTURN_SHRINE_POST_LPP_RULE = 'lppVolturnShrineOptionPostLPP'
+VOLTURN_SHRINE_CONTROLS = {
+    'lppVolturnShrineOption': {
+        'id': 'lppVolturnShrineOption',
+        'trigger': 'PopulateOptions',
+        'conditions': (
+            '$market.id == volturn\n'
+            '$market.tag:luddic_shrine\n'
+            '$menuState == main\n'
+            '$global.lpp_inProgress\n'
+            '!$justVisitedShrine'
+        ),
+        'script': '',
+        'text': '',
+        'notes': '# first visit',
+    },
+    'lppVolturnShrineOptionAgain': {
+        'id': 'lppVolturnShrineOptionAgain',
+        'trigger': 'PopulateOptions',
+        'conditions': (
+            '$market.id == volturn\n'
+            '$market.tag:luddic_shrine\n'
+            '$menuState == main\n'
+            '$global.lpp_missionCompleted\n'
+            '!$justVisitedShrine'
+        ),
+        'script': '',
+        'text': '',
+        'notes': '# visit again',
+    },
+}
 
 
 def rule_key(rule: str, field: str) -> Key:
@@ -681,6 +716,53 @@ def verify_caden_retirement(
     )
 
 
+def verify_volturn_shrine_options(
+    stock: Mapping[str, Mapping[str, str]],
+    overlay: Mapping[str, Mapping[str, str]],
+    receipts: set[Key],
+    *,
+    closures: Mapping[Key, Closure] | None = None,
+) -> None:
+    """Guard Volturn #1736/#1737 options against missing receipts, drift, or #1738."""
+    post_key = rule_key(VOLTURN_SHRINE_POST_LPP_RULE, 'options')
+    require(
+        VOLTURN_SHRINE_POST_LPP_RULE not in stock
+        and VOLTURN_SHRINE_POST_LPP_RULE not in overlay
+        and post_key not in receipts
+        and post_key not in RELOCATED
+        and (closures is None or post_key not in closures),
+        f'Volturn PostLPP 旧键必须保持未登记、未写入：{VOLTURN_SHRINE_POST_LPP_RULE}',
+    )
+    target_keys = {rule_key(rid, 'options') for rid in VOLTURN_SHRINE_CONTROLS}
+    present = target_keys & receipts
+    require(
+        len(present) in (0, len(target_keys)),
+        'Volturn 圣地两键回执须成对存在或同时留空',
+    )
+    for rid, expected_controls in VOLTURN_SHRINE_CONTROLS.items():
+        require(rid in stock and rid in overlay, f'缺少 Volturn 圣地入口规则：{rid}')
+        s_row, o_row = stock[rid], overlay[rid]
+        require(s_row.keys() == o_row.keys(), f'{rid} 列集合与原版不一致')
+        for field, expected_value in expected_controls.items():
+            require(
+                s_row.get(field) == expected_value
+                and o_row.get(field) == expected_value,
+                f'{rid}.{field} 控制字段与 RC9 原版见证不符',
+            )
+        require(
+            s_row.get('options') == VOLTURN_SHRINE_STOCK_OPTION,
+            f'{rid}.options RC9 原版选项与见证不符',
+        )
+        key = rule_key(rid, 'options')
+        expected_overlay = (
+            VOLTURN_SHRINE_ZH_OPTION if key in receipts else VOLTURN_SHRINE_STOCK_OPTION
+        )
+        require(
+            o_row.get('options') == expected_overlay,
+            f'{rid}.options 试写结果与回执状态不符',
+        )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -703,7 +785,8 @@ def main() -> None:
         inventory = read_inventory(args.inventory)
         ledger, _ = read_base(args.layer, expected_counts=None)
         receipts = {(kind, path, key) for kind, path, key, _ in ledger}
-        resolutions = reconcile(inventory, receipts, RELOCATED, known_closures())
+        closures = known_closures()
+        resolutions = reconcile(inventory, receipts, RELOCATED, closures)
         stock = rule_rows(read_rules_file(args.stock))
         overlay = rule_rows(read_rules_file(args.layer / 'overlay' / RULES))
         for rules in (stock, overlay):
@@ -720,6 +803,7 @@ def main() -> None:
             stock, overlay, core_dir=core_dir, receipts=receipts
         )
         verify_caden_retirement(stock, overlay, read_rules_file(args.stock))
+        verify_volturn_shrine_options(stock, overlay, receipts, closures=closures)
     except (OSError, ValueError, csv.Error, KeyError) as exc:
         parser.error(str(exc))
     pending = Counter()
