@@ -9,14 +9,14 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,900 | 5,203 条旧选项、3,509 条旧正文、188 条脚本的显示参数；实际写入 5,204 个选项字段、3,510 个正文字段 |
-| 规则同源候选待核对 | 3,420 | 高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,910 | 5,203 条旧选项、3,519 条旧正文、188 条脚本的显示参数；实际写入 5,204 个选项字段、3,520 个正文字段 |
+| 规则同源候选待核对 | 3,410 | 高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 427 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
 | 规则已核销，不重复写入 | 7 | 6 个旧 DevBar 字段不再加载；1 个佣兵离开选项已由通用同译文覆盖 |
-| **合计** | **17,847** | **13,988 条旧译已试写，12 条已核销，3,847 条待核对** |
+| **合计** | **17,847** | **13,998 条旧译已试写，12 条已核销，3,837 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 13,990 个写入回执对应 13,988 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,830、同源但需核对动作或标记 590、改词 334、缺旧锚 93。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 14,000 个写入回执对应 13,998 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,820、同源但需核对动作或标记 590、改词 334、缺旧锚 93。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -283,6 +283,14 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_kantas_den_dev_rc9 --baseline $AdonyaOut --stock "$Core/data/campaign/rules.csv" --structured-jars $Structured --output $KantaDevOut
+```
+
+### Hesperus 神殿的年轻骑士对话
+
+[10 条同源正文](../../para_tranz/temporary_scripts/rule_hesperus_initiate_rc9.tsv)覆盖接管对话、信仰回应、Cotton 的线索和结束交谈，只写 `text`。随附 JRE 在原版、Kanta DEV 输出层和试写层各重放 10 个场景，每层 291 个控制事件一致，覆盖互斥分支、态度分数、激进化、人物交还和菜单恢复。原生整表回读 10,627 条规则，其他 673 个数据文件及既有回执不变。[神殿收束正文](../../para_tranz/temporary_scripts/rule_hesperus_initiate_rc9_holds.tsv)涉及真实访问状态和经验结算，本批只验证其入口发布，仍待核对。未启动战役；图鉴持久化与 UI 为夹具接点。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_hesperus_initiate_rc9 --baseline $KantaDevOut --stock "$Core/data/campaign/rules.csv" --structured-jars $Structured --output $HesperusOut
 ```
 
 ### Bornanew 逮捕对话
