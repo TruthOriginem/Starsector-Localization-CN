@@ -38,30 +38,30 @@ OVERLAY_FILE_COUNT = 674
 EXPECTED_RULE_COUNT = 10627
 
 
-def _read_json(path: Path) -> object:
+def read_json(path: Path) -> object:
     return json.loads(path.read_text(encoding='utf-8-sig'))
 
 
-def _write_json(path: Path, value: object) -> None:
+def write_json(path: Path, value: object) -> None:
     path.write_text(
         json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'
     )
 
 
-def _files_in(path: Path) -> dict[str, Path]:
+def files_in(path: Path) -> dict[str, Path]:
     return {p.relative_to(path).as_posix(): p for p in path.rglob('*') if p.is_file()}
 
 
-def _git_head() -> str:
+def git_head() -> str:
     return subprocess.check_output(
         ['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True
     ).strip()
 
 
-def _snapshot_anchors(ptr: Path, use_ptr: Path) -> dict[str, str]:
+def snapshot_anchors(ptr: Path, use_ptr: Path) -> dict[str, str]:
     layer, audit, use, jars = anchors(ptr, use_ptr)
     return {
-        'head': _git_head(),
+        'head': git_head(),
         'data': str(layer),
         'audit': str(audit),
         'use': str(use),
@@ -69,8 +69,13 @@ def _snapshot_anchors(ptr: Path, use_ptr: Path) -> dict[str, str]:
     }
 
 
-def _run_logged(
-    command: list[object], cwd: Path, log_path: Path, env: dict[str, str] | None = None
+def run_logged(
+    command: list[object],
+    cwd: Path,
+    log_path: Path,
+    env: dict[str, str] | None = None,
+    *,
+    check: bool = True,
 ) -> str:
     with log_path.open('w', encoding='utf-8') as log:
         subprocess.run(
@@ -79,12 +84,12 @@ def _run_logged(
             env=env,
             stdout=log,
             stderr=subprocess.STDOUT,
-            check=True,
+            check=check,
         )
     return log_path.read_text(encoding='utf-8')
 
 
-def _diff_sites(
+def diff_sites(
     before_rows: dict[str, dict[str, str]], after_rows: dict[str, dict[str, str]]
 ) -> list[tuple[str, str]]:
     require(list(before_rows) == list(after_rows), '规则 ID 或顺序不一致')
@@ -102,7 +107,7 @@ def _diff_sites(
     return sites
 
 
-def _write_sites_tsv(
+def write_sites_tsv(
     path: Path, sites: list[tuple[str, str]] | tuple[tuple[str, str], ...]
 ) -> None:
     path.write_text(
@@ -110,7 +115,7 @@ def _write_sites_tsv(
     )
 
 
-def _verify_firstpass_writes(
+def verify_firstpass_writes(
     changes: dict,
     base_table: dict[str, dict[str, str]],
     patched_table: dict[str, dict[str, str]],
@@ -133,6 +138,56 @@ def _verify_firstpass_writes(
                 f'首遍写入未保留：{witness["key"]}',
             )
     return len(writes)
+
+
+def invoke_readback(
+    *,
+    out: Path,
+    java: Path,
+    full_cp: str,
+    jars: Path,
+    before_csv: Path,
+    after_csv: Path,
+    sites_tsv: Path,
+    scratch_name: str,
+    log_name: str,
+    expected_line: str,
+) -> str:
+    log_text = run_logged(
+        [
+            java,
+            '-noverify',
+            '-Dfile.encoding=UTF-8',
+            '-Dlog4j.configuration=' + (out / 'log4j.properties').as_uri(),
+            '-cp',
+            full_cp,
+            'VerifyRc9DisplayBodyReadback',
+            before_csv,
+            after_csv,
+            sites_tsv,
+            jars / 'starfarer_obf.jar',
+            out / scratch_name,
+        ],
+        out,
+        out / log_name,
+    )
+    require(
+        not re.search(r'(?i)\bWARN\b|exception|\bERROR\b', log_text)
+        and expected_line in log_text,
+        f'{log_name} 原生 Jar 合并回读异常：{log_text.strip()}',
+    )
+    return log_text.strip()
+
+
+_read_json = read_json
+_write_json = write_json
+_files_in = files_in
+_git_head = git_head
+_snapshot_anchors = snapshot_anchors
+_run_logged = run_logged
+_diff_sites = diff_sites
+_write_sites_tsv = write_sites_tsv
+_verify_firstpass_writes = verify_firstpass_writes
 
 
 def _verify_native_and_probe(

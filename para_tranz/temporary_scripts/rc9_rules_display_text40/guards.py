@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 
 from para_tranz.temporary_scripts.migrate_data_batch import Candidate, normalize
 from para_tranz.temporary_scripts.rc9_rules_display_batch.guards import CONTROL_FIELDS
@@ -14,6 +14,7 @@ from para_tranz.temporary_scripts.rule_data_guards import (
 
 from .manifest import (
     EXACT_APPROVED,
+    ApprovedTextItem,
     Text40Manifest,
     load_text40_manifest,
     require,
@@ -22,24 +23,24 @@ from .manifest import (
 Key = tuple[str, str, str]
 
 
-def verify_text40_overlay(
+def verify_approved_text_overlay(
     inventory: Mapping[Key, Candidate],
     stock: Mapping[str, Mapping[str, str]],
     overlay: Mapping[str, Mapping[str, str]],
     receipts: set[Key],
     *,
-    manifest: Text40Manifest | None = None,
-) -> None:
-    """Audit hook: verify all 9 safe $text writes if any key appears in receipts."""
-    loaded = manifest if manifest is not None else load_text40_manifest()
-    by_key = {item.canonical_key: item for item in loaded.approved}
+    approved: Sequence[ApprovedTextItem],
+    batch_label: str,
+) -> bool:
+    """Shared audit hook for approved same-source $text subsets; True if active."""
+    by_key = {item.canonical_key: item for item in approved}
     present = by_key.keys() & receipts
     if not present:
-        return
+        return False
     missing = by_key.keys() - present
     require(
         not missing,
-        f'40 项同源正文批次回执不完整（缺失 {len(missing)} 条）：{sorted(missing)[:3]}',
+        f'{batch_label}回执不完整（缺失 {len(missing)} 条）：{sorted(missing)[:3]}',
     )
     for key, item in by_key.items():
         entry = inventory.get(key)
@@ -93,3 +94,24 @@ def verify_text40_overlay(
                 repaired is not None and actual_text == normalize(repaired),
                 f'{key}: 称谓大小写修复值与唯一规则不符',
             )
+    return True
+
+
+def verify_text40_overlay(
+    inventory: Mapping[Key, Candidate],
+    stock: Mapping[str, Mapping[str, str]],
+    overlay: Mapping[str, Mapping[str, str]],
+    receipts: set[Key],
+    *,
+    manifest: Text40Manifest | None = None,
+) -> None:
+    """Audit hook: verify all 9 safe $text writes if any key appears in receipts."""
+    loaded = manifest if manifest is not None else load_text40_manifest()
+    verify_approved_text_overlay(
+        inventory,
+        stock,
+        overlay,
+        receipts,
+        approved=loaded.approved,
+        batch_label='40 项同源正文批次',
+    )
