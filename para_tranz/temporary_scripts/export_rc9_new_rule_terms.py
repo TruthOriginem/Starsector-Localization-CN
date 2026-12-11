@@ -86,6 +86,47 @@ FLEET_DISPATCH = {
     ),
 }
 
+RETIRE_DESTINATIONS = {
+    'Own': 'Colony',
+    'OwnPlural': 'Colony',
+    'LuddicA': 'Gilead',
+    'LuddicB': 'Tartessus',
+    'Qaras': 'Qaras',
+    'Chalcedon': 'Chalcedon',
+    'TT': 'EochuBres',
+    'Galatia': 'Galatia',
+    'HegemonyCom': 'Coatl',
+    'LeagueFikenhild': 'Fikenhild',
+    'LeagueKazeronHannan': 'KazeronHannan',
+    'LeagueKazeronKato': 'KazeronKato',
+    'LeagueKazeronYaribay': 'KazeronYaribay',
+    'LeagueOwn': 'Demarchon',
+    'LeagueOwnPlural': 'Demarchon',
+    'IndieAsharu': 'Asharu',
+    'IndieNovaMaxios': 'NovaMaxios',
+    'Neutral': 'Neutral',
+}
+RETIRE_FIELDS: dict[str, tuple[str, ...]] = {
+    f'retire_option{suffix}': ('options', 'script') for suffix in RETIRE_DESTINATIONS
+}
+RETIRE_FIELDS.update(
+    {
+        f'Retire{destination}Sel': ('text',)
+        for destination in RETIRE_DESTINATIONS.values()
+    }
+)
+RETIRE_FIELDS.update(
+    {
+        'BeginRetirement': ('text', 'options', 'script'),
+        'BeginRetirementOptional': ('text',),
+        'retire_gracefullySel': ('text',),
+        'retire_NOSel': ('text', 'options', 'script'),
+        'retire_optionNoCydonia': ('options',),
+        'retire_optionNo': ('options',),
+        'retire_optionNoHistorian': ('options',),
+    }
+)
+
 FIELDS: dict[str, tuple[str, ...]] = {
     rid: ('text',) for rid in (*RELATIONSHIP, *SUPPORT, *TURN_IN, SURVEY)
 }
@@ -93,6 +134,7 @@ FIELDS.update(dict.fromkeys(OPENINGS, ('script', 'options')))
 FIELDS.update(
     {rid: tuple(columns.split()) for rid, (_, columns) in FLEET_ENTRIES.items()}
 )
+FIELDS.update(RETIRE_FIELDS)
 OPTION_LINE = re.compile(r'^((?:[0-9]+:)?[A-Za-z0-9_]+):([^\r\n]+)$', re.M)
 TOOLTIP_LINE = re.compile(r'^SetTooltip [A-Za-z0-9_]+ "([^"\r\n]+)"$', re.M)
 
@@ -200,6 +242,91 @@ def _check_fleet_routes(
             )
 
 
+def _check_retirement_routes(
+    stock: dict[str, dict[str, str]], current: dict[str, dict[str, str]]
+) -> None:
+    def check(
+        rid: str,
+        trigger: str,
+        script_pattern: str,
+        options: tuple[str, ...] = (),
+        conditions: str | None = None,
+    ) -> None:
+        row = stock[rid]
+        labels = OPTION_LINE.findall(row['options'])
+        _require(
+            row['trigger'] == trigger
+            and (conditions is None or row['conditions'] == conditions)
+            and all(row[c] == current[rid][c] for c in ('script', 'options'))
+            and re.fullmatch(script_pattern, row['script']) is not None
+            and len(labels) == len(row['options'].splitlines())
+            and tuple(opt for opt, _ in labels) == options,
+            f'{rid}: 退役对话显示入口或选项路由不匹配',
+        )
+
+    quoted = r'"[^"\r\n]+"'
+    check(
+        'BeginRetirement',
+        'BeginRetirement',
+        rf'FireAll MostLuddicEthosRefresh\nSetTooltip retire_gracefully {quoted}\n'
+        rf'SetTooltip retire_NO:{quoted}',
+        ('retire_gracefully', 'retire_NO'),
+        'FireAll BeginRetirementCheck',
+    )
+    check(
+        'BeginRetirementOptional',
+        'BeginRetirementOptional',
+        r'\$fromHistorian = true\nHideVisual\nFireAll RetireOptions',
+        conditions='',
+    )
+    check(
+        'retire_gracefullySel',
+        'DialogOptionSelected',
+        r'FireAll RetireOptions',
+        conditions='$option == retire_gracefully',
+    )
+    check(
+        'retire_NOSel',
+        'DialogOptionSelected',
+        rf'SetTooltip retire_NOConfirm {quoted}',
+        ('retire_NOConfirm', 'retire_gracefully'),
+        '$option == retire_NO',
+    )
+    for suffix, destination in RETIRE_DESTINATIONS.items():
+        option = f'retire_opt{destination}'
+        check(
+            f'retire_option{suffix}',
+            'RetireOptions',
+            rf'SetTooltip {option} {quoted}',
+            (option,),
+        )
+        check(
+            f'Retire{destination}Sel',
+            'DialogOptionSelected',
+            '',
+            () if destination == 'Coatl' else ('retire_gracefullyConfirm',),
+            f'$option == {option}',
+        )
+    for suffix, menu_conditions in (
+        ('NoCydonia', '!$fromHistorian\n$player.metCydonia'),
+        ('No', '!$fromHistorian\n!$player.metCydonia'),
+    ):
+        check(
+            f'retire_option{suffix}',
+            'RetireOptions',
+            rf'SetTooltip retire_NO:{quoted}',
+            ('retire_NO',),
+            menu_conditions,
+        )
+    check(
+        'retire_optionNoHistorian',
+        'RetireOptions',
+        '',
+        ('retire_neverMind',),
+        '$fromHistorian',
+    )
+
+
 def _check_new_display_source(
     old: dict[str, dict[str, str]], stock: dict[str, dict[str, str]]
 ) -> None:
@@ -209,7 +336,7 @@ def _check_new_display_source(
         for column in ('text', 'options', 'script')
         for value in _display_parts(column, row[column])
     }
-    for rid in (*FLEET_ENTRIES, SURVEY):
+    for rid in (*FLEET_ENTRIES, SURVEY, *RETIRE_FIELDS):
         for column in FIELDS[rid]:
             parts = _display_parts(column, stock[rid][column])
             _require(
@@ -242,6 +369,7 @@ def verify_keys(
             _require(key not in existing, f'{key}: 已在项目词条中')
             keys.add(key)
     _check_fleet_routes(stock, current)
+    _check_retirement_routes(stock, current)
     _check_new_display_source(old, stock)
     entry = stock.get('surveyAddOptionPerformedAlready', {})
     live_entry = current.get('surveyAddOptionPerformedAlready', {})

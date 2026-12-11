@@ -6,6 +6,7 @@ from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
     FLEET_ENTRIES,
     OPENINGS,
     RELATIONSHIP,
+    RETIRE_DESTINATIONS,
     SUPPORT,
     SUPPORT_FLEET_OPTIONS,
     SUPPORT_FLEET_TOOLTIPS,
@@ -70,18 +71,105 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
             conditions='$market.isSurveyed',
             script='FireBest CheckNoColonization',
         )
+
+        def retire(
+            rid: str,
+            trigger: str,
+            script: str = '',
+            options: str = '',
+            conditions: str = '',
+            text: str = '',
+        ) -> None:
+            self.stock[rid] = dict(
+                trigger=trigger,
+                conditions=conditions,
+                script=script,
+                options=options,
+                text=text,
+            )
+
+        retire(
+            'BeginRetirement',
+            'BeginRetirement',
+            'FireAll MostLuddicEthosRefresh\nSetTooltip retire_gracefully "Rest."\n'
+            'SetTooltip retire_NO:"Not yet."',
+            'retire_gracefully:Retire gracefully\nretire_NO:Postpone',
+            'FireAll BeginRetirementCheck',
+            'Retirement begins.',
+        )
+        retire(
+            'BeginRetirementOptional',
+            'BeginRetirementOptional',
+            '$fromHistorian = true\nHideVisual\nFireAll RetireOptions',
+            text='Optional retirement begins.',
+        )
+        retire(
+            'retire_gracefullySel',
+            'DialogOptionSelected',
+            'FireAll RetireOptions',
+            conditions='$option == retire_gracefully',
+            text='Choose a retirement destination.',
+        )
+        retire(
+            'retire_NOSel',
+            'DialogOptionSelected',
+            'SetTooltip retire_NOConfirm "Think again."',
+            'retire_NOConfirm:Postpone after all\nretire_gracefully:Reconsider',
+            '$option == retire_NO',
+            'There is still time.',
+        )
+        for suffix, destination in RETIRE_DESTINATIONS.items():
+            option = f'retire_opt{destination}'
+            retire(
+                f'retire_option{suffix}',
+                'RetireOptions',
+                f'SetTooltip {option} "Destination details."',
+                f'{option}:Choose destination',
+            )
+            retire(
+                f'Retire{destination}Sel',
+                'DialogOptionSelected',
+                options=''
+                if destination == 'Coatl'
+                else 'retire_gracefullyConfirm:Continue',
+                conditions=f'$option == {option}',
+                text='Destination selected.',
+            )
+        for suffix, conditions in (
+            ('NoCydonia', '!$fromHistorian\n$player.metCydonia'),
+            ('No', '!$fromHistorian\n!$player.metCydonia'),
+        ):
+            retire(
+                f'retire_option{suffix}',
+                'RetireOptions',
+                'SetTooltip retire_NO:"Not yet."',
+                'retire_NO:Postpone',
+                conditions,
+            )
+        retire(
+            'retire_optionNoHistorian',
+            'RetireOptions',
+            options='retire_neverMind:Return',
+            conditions='$fromHistorian',
+        )
         self.current = deepcopy(self.stock)
 
     def test_only_approved_fields(self) -> None:
         keys = verify_keys({}, self.stock, self.current, set())
-        self.assertEqual(40, len(keys))
-        self.assertEqual(22, sum(k.endswith('$text') for k in keys))
-        self.assertEqual(8, sum(k.endswith('$script') for k in keys))
-        self.assertEqual(10, sum(k.endswith('$options') for k in keys))
+        self.assertEqual(103, len(keys))
+        self.assertEqual(42, sum(k.endswith('$text') for k in keys))
+        self.assertEqual(28, sum(k.endswith('$script') for k in keys))
+        self.assertEqual(33, sum(k.endswith('$options') for k in keys))
         self.assertNotIn(f'rules.csv#{RELATIONSHIP[0]}$script', keys)
         self.assertNotIn('rules.csv#CallSupportFleetPickSize1$script', keys)
         self.assertNotIn('rules.csv#csf_supplyFleetSel$script', keys)
         self.assertIn('rules.csv#cob_disableSupport$script', keys)
+        self.assertIn('rules.csv#retire_optionOwn$script', keys)
+        self.assertIn('rules.csv#RetireCoatlSel$text', keys)
+        self.assertNotIn('rules.csv#RetireGileadSel$options', keys)
+        self.assertNotIn('rules.csv#retire_optionNo$script', keys)
+        self.assertNotIn('rules.csv#retire_optionNoCydonia$script', keys)
+        self.assertNotIn('rules.csv#BeginRetirementOptional$script', keys)
 
     def test_refuses_legacy_or_existing_key(self) -> None:
         rid = RELATIONSHIP[0]
@@ -133,6 +221,24 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
                 row[field] = value
                 with self.assertRaisesRegex(ExportRejected, 'RC8 同源文本'):
                     verify_keys({'oldRule': row}, self.stock, self.current, set())
+
+    def test_retirement_source_and_routes(self) -> None:
+        old = {'legacy': dict(text='', script='', options='old:Continue')}
+        verify_keys(old, self.stock, self.current, set())
+        old['legacy']['script'] = 'SetTooltip old "Destination details."'
+        with self.assertRaisesRegex(ExportRejected, 'RC8 同源文本'):
+            verify_keys(old, self.stock, self.current, set())
+        for rid, field, changed in (
+            ('BeginRetirementOptional', 'script', '$fromHistorian = true'),
+            ('retire_optionOwn', 'options', 'other:Choose destination'),
+            ('retire_optionOwn', 'script', 'SetTooltip other "Destination details."'),
+            ('RetireColonySel', 'conditions', '$option == different'),
+        ):
+            with self.subTest(rule=rid, field=field):
+                stock = deepcopy(self.stock)
+                stock[rid][field] = changed
+                with self.assertRaisesRegex(ExportRejected, '退役对话显示入口'):
+                    verify_keys({}, stock, deepcopy(stock), set())
 
 
 if __name__ == '__main__':
