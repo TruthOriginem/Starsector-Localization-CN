@@ -737,6 +737,7 @@ c	com/fs/starfarer/api/impl/campaign/graid/SpecialItemRaidObjectivePluginImpl	sh
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	createTooltip	method_000476
 c	com/fs/starfarer/api/impl/campaign/intel/AnalyzeEntityMissionIntel	shadow/starfarer_api/class_000209
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/comm/IntelInfoPlugin$ListInfoMode;)V	addBulletPoints	method_000477
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	createSmallDescription	method_000478
 	m	()Ljava/lang/String;	getName	method_000479
 c	com/fs/starfarer/api/impl/campaign/intel/BaseIntelPlugin	shadow/starfarer_api/class_000210
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;F)V	addDeleteButton	method_000481
