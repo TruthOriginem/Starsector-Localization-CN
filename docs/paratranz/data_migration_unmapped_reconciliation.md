@@ -18,9 +18,9 @@
 | `ui_artwork_5` | 5 | 0 | 4 | 1 | 0 | `launcher_bg.jpg`、`loading_widget_glow.png`、`play_button0/1.png` 通过同尺寸与逐像素 alpha 校验；`starsector_title_alpha.png` 暂挂留审 |
 | `packaging_metadata_2` | 2 | 0 | 2 | 0 | 0 | `localization_license.txt` 与 `localization_version.json` 通过隔离独立包冒烟 ZIP 回读与 15 项打包单测；正式版本号、URL 与 RC9 原版基准待定 |
 | `unmapped_no_delta_21` | 21 | 0 | 0 | 0 | 21 | 20 个 `byte_identical`（`channels.json`、`game_mechanics.txt`、`m2/m3` Java 及 16 张任务图标）与 1 个 `original_only`（`mission_list.csv`） |
-| `scope_omission_mapped_file` | 266 | 0 | 134 | 128 | 4 | 全量扫描 687 个已变更映射文件发现的映射外差异（含 `tag_data.json` 18 项仅旧译标签、`venture_p.skin` 误删数组与 `settings.json` 16 行分号改逗号） |
+| `scope_omission_mapped_file` | 266 | 0 | 139 | 123 | 4 | 全量扫描 687 个已变更映射文件发现的映射外差异（含 `tag_data.json` 18 项仅旧译标签、`venture_p.skin` 误删数组与 `settings.json` 16 行分号改逗号） |
 | `extraction_anomaly` | 1 | 0 | 0 | 0 | 1 | `data/codex/spacers_manual_campaign.txt`（0 字节，官方 RC9 Windows ZIP 存在而隔离解包目录缺席） |
-| **合计** | **354** | **0** | **197** | **131** | **26** | 明细见 [data_migration_unmapped_reconciliation.tsv](data_migration_unmapped_reconciliation.tsv) |
+| **合计** | **354** | **0** | **202** | **126** | **26** | 明细见 [data_migration_unmapped_reconciliation.tsv](data_migration_unmapped_reconciliation.tsv) |
 
 ## 三字体变体配对与验证边界
 
@@ -50,7 +50,7 @@ Windows 静态字体共 22 个路径（11 份 `.fnt` 与 11 张图集），跨�
 | **P1** | `data/world/factions/*.faction` 名称与前缀（`fleetTypeNames` 87、`ranks.posts` 37、`ranks.ranks` 14、`entityNamePrefix` 3、`personNamePrefix` 5、`fleetCompositions.*.displayName` 4） | 150 | `SpecStore` 与 `Faction` 直接读取 | 51 项军衔、职位及 46 项舰队名隔离已验证，53 项留审 | [军衔与职位原生读回](data_migration_faction_display63_inventory.md)、[舰队名称拼接复核](../../para_tranz/temporary_scripts/rc9_unmapped_fleet_names/README.md)；前缀和编制名称继续留审 |
 | **P2** | `data/world/factions/*.faction` 英文冠词/系动词清空（`displayNameIsOrAre` 21、`personNamePrefixAOrAn` 21） | 42 | `SpecStore` 使用 `optString(..., "is"/"a")` 传入 `Faction`；`DESIGN.md` 已注明不翻译且旧译置空 | `人工留审` | 核查 RC9 拼接模板置空后是否产生多余空格或默认值回退 |
 | **P2** | `data/missions/*/descriptor.json` 的 `$.difficulty`（14 任务） | 14 | `SpecStore` 读取，任务卡片直接拼接难度标签 | `隔离已验证` | 14 条旧译原样保留；[原生回读和独立导出](../../para_tranz/temporary_scripts/rc9_mission_difficulty/README.md)，未实机 |
-| **P2** | `data/config/planets.json` 的 `$.*.aOrAn`（5 条目 `an`→`一颗`） | 5 | `PlanetSpec` 以 `optString("aOrAn", "a")` 读取并提供 `getAOrAn()` | `人工留审` | 检查 RC9 文本与 Jar 调用点是否仍直接拼接 `$aOrAn` |
+| **P2** | `data/config/planets.json` 的 5 个显式 `aOrAn` 字段 | 5 | `PlanetSpec.getAOrAn()` 进入任务目的地及遗迹描述；FORMAL 已把其他类型的缺省冠词改为「一颗」 | `隔离已验证` | 原样沿用 RC8「一颗」，精确加入 5 条映射；未合入 live DATA 或实机验收 |
 | **P2** | `data/config/tag_data.json` 18 个仅旧译新增标签对象（`.name` 18、`.width` 4）与 `Fleet log.sort`（`45→35`） | 23 | `SpecStore` 装载 `tag_data.json` 到 `ooOO`（读取 `name/width/putFirst/sort`），但 RC8 与 RC9 原版均仅 9 个键 | `人工留审` | 实机或字节码核查 RC9 情报标签栏是否仍读这些扩展键与宽/序配置 |
 | **P3** | `data/missions/forlornhope/MissionDefinition.java` 玩家舰队标语（`"The TTS Invincible"`→`"TTS Invincible"`） | 1 | 第 23 行 `setFleetTagline`；同文件第 31/35 行 `TTS Invincible` 为船舶内部名 | `人工留审` | 确认维持原文或单翻标语，切勿改动第 31/35 行船舶 ID |
 | **P3** | 非语义格式、误删与解包镜像差异（`skill_data.csv` 第 87 空行换行、16 行 `settings.json` `;`→`,`、`venture_p.skin` 误删 `removeWeaponSlots/removeEngineSlots`、`spacers_manual_campaign.txt` 0 字节文件在隔离解包目录缺席） | 5 | `RC9` 与 `DATA` 均已保留原版配置；官方 RC9 ZIP 实存 0 字节 `spacers_manual_campaign.txt` | `无旧译或确认不再用` | 保持 RC9 原版，不回迁误删或格式改写；重建干净 RC9 解包目录时从官方 ZIP 完整提取 |
@@ -58,6 +58,8 @@ Windows 静态字体共 22 个路径（11 份 `.fnt` 与 11 张图集），跨�
 技能与舰壳候选的[精确范围和复跑入口](../../para_tranz/temporary_scripts/rc9_unmapped_skill_skin19/README.md)独立于现行 DATA。18 项试写不改历史主台账或共享映射。
 
 ## 可复现验证记录
+
+行星量词使用 [独立五键重放](../../para_tranz/temporary_scripts/migrate_rc9_planet_articles.py)：`--core` 为完整 RC9 核心目录，`--layer`、`--audit`、`--formal` 分别传入现行 DATA、AUDIT 和 FORMAL，`--output` 必须是 TEMP 下尚不存在的目录。候选只替换 `planets.json` 的 5 个值，逆向切片可逐字节恢复现行文件。随附 JRE、`LoadingUtils` 及 `PlanetSpec` 回读 45 个规格，覆盖 5 个显式值和 40 个缺省值；用代理行星和星系调用真实 `BaseHubMission.getGoToPlanetTextPre`、`BreadcrumbSpecial.getNameWithAOrAn`，负控可检出未写入的 `an`。未启动游戏或修改 live 指针。
 
 在全新隔离 TEMP 目录执行以下只读/隔离重放，全部通过（未写入仓库 `localization/`、旧 TEMP、live 指针或游戏目录）：
 
