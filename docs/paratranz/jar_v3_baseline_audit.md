@@ -146,8 +146,8 @@ ParaTranz 导入。复核通过也不代表每条译文已经确认了显示用�
 在完成结构补丁或守卫的 Windows RC9 Jar 上，对 RC8 的全部 12,518 个普通加载点重新绑定。
 现行基底含第 16 项战役规则 UTF-8 修复。该结构修复仅改变 `LoadingUtils.class`；反向还原合并器的两条调用相关指令并移除新增辅助方法后，类的规范化字节码与原结构基底一致。
 两版都由同一结构补丁改动的方法，须对照补丁记录和原版方法，且补丁后整方法经符号重映射一致，才可直接沿用。
-最新隔离包从同一结构基底重新生成，**11,569 个旧加载点**已有普通绑定（含自动存档和 Codex 船体插件表头专补提供的独立显示槽），另有 4 个 RC9 目录新增点（相位场高亮、D-插件修复停靠提示、Coureuse 阵营高亮和 Codex 的 D-插件高亮）。未以跨版本指令序号、同文唯一性或整方法等价
-单独作为变化方法词条的写入依据。最新 `formal` 完整快照含 11,591 个普通目录项（`jar-all-dispositions.tsv` 12,518 条 = 普通 11,587 + `pending_locations` 684 + `closed_without_ordinary` 247，另加 4 条 RC9 新增位点；由仓库当前 `para_tranz/jar_v3/stable/` 与 `post-display/` 组件表经 `v3_catalog.merge_manifest` 合成的 API 7,086 / 混淆 4,505 清单与 `formal` 清单逐字节一致）；模拟审阅及四 Jar 重建写入 11,000 条（API 6,637、混淆 4,363），另有 591 条待格式单审（API 449、混淆 142，其中战果评分与任务高分弹窗 3 项见[逐键暂挂台账](jar_v3_obf_score_dialog_holds.tsv)）。草稿快照回导写入 0，各批文内所述写入计数均指对应历史批次范围。
+最新隔离包从同一结构基底重新生成，**11,574 个旧加载点**已有普通绑定（含自动存档和 Codex 船体插件表头专补提供的独立显示槽），另有 5 个 RC9 目录新增点（相位场高亮、D-插件修复停靠提示、Coureuse 阵营高亮、Codex 的 D-插件高亮和 `FactionCommissionIntel.getName` 的 RC9 废除通知后缀）。未以跨版本指令序号、同文唯一性或整方法等价
+单独作为变化方法词条的写入依据。最新 `formal` 完整快照含 11,597 个普通目录项（`jar-all-dispositions.tsv` 12,518 条 = 普通 11,592 + `pending_locations` 679 + `closed_without_ordinary` 247，另加 5 条 RC9 新增位点；由仓库当前 `para_tranz/jar_v3/stable/` 与 `post-display/` 组件表经 `v3_catalog.merge_manifest` 合成的 API 7,092 / 混淆 4,505 清单与 `formal` 清单逐字节一致）；模拟审阅及四 Jar 重建写入 11,006 条（API 6,643、混淆 4,363），另有 591 条待格式单审（API 449、混淆 142，其中战果评分与任务高分弹窗 3 项见[逐键暂挂台账](jar_v3_obf_score_dialog_holds.tsv)）。草稿快照回导写入 0，各批文内所述写入计数均指对应历史批次范围。
 
 | 对账结果 | API Jar | 混淆 Jar | 合计 |
 | --- | ---: | ---: | ---: |
@@ -256,7 +256,8 @@ ParaTranz 导入。复核通过也不代表每条译文已经确认了显示用�
 | 设施提示的标题后缀、建造工期与费用拼接 | 16 | 0 | 16 |
 | 设施短缺图标谓词投影（`BaseIndustry.createTooltip` `#001342`） | 1 | 0 | 1 |
 | 月报月末收支消息（`CoreScript.reportEconomyMonthEnd` `#000517–#000518`） | 2 | 0 | 2 |
-| 仍待定位、确认用途或构建专用显示槽 | 330 | 354 | 684 |
+| 势力委任标题五旧点（`FactionCommissionIntel.getName` `#001996–#002000`） | 5 | 0 | 5 |
+| 仍待定位、确认用途或构建专用显示槽 | 325 | 354 | 679 |
 | 非玩家殖民条件的备用高亮原文不匹配，保留 | 1 | 0 | 1 |
 | 旧用途已移除、停用或被不同用途替代 | 5 | 10 | 15 |
 | 原版存读档不再使用的旧界面或未挂载标签 | 0 | 31 | 31 |
@@ -266,7 +267,9 @@ ParaTranz 导入。复核通过也不代表每条译文已经确认了显示用�
 | **旧加载点合计** | **7,468** | **5,050** | **12,518** |
 
 用旧加载点清单与最新普通写入按唯一 key 对账。未进入普通写入但已有处置的 [247 个旧点](jar_v3_closed_without_ordinary.tsv)另外列出，
-其中 68 个已由专用 ASM 覆盖，其余按控制值、原版隐藏列头或诊断保留、旧用途停用、显示前覆盖或合流分类。剩余 **684 个旧点待查**：[候选方法](jar_v3_pending_locations.tsv)含 498 处同方法唯一同文和 186 处多同文。同文计数不作为写入依据。
+其中 68 个已由专用 ASM 覆盖，其余按控制值、原版隐藏列头或诊断保留、旧用途停用、显示前覆盖或合流分类。剩余 **679 个旧点待查**：[候选方法](jar_v3_pending_locations.tsv)含 495 处同方法唯一同文和 184 处多同文。同文计数不作为写入依据。
+
+- **势力委任标题（`FactionCommissionIntel.getName`）。** [五旧点与一新点](jar_v3_api_faction_commission_name_evidence.tsv)接入 API 普通目录与 `starfarer.api.jar.tiny`（补齐 `method_000500` `getName()Ljava/lang/String;`）并从待定位清单移除：`#001996`（ord 8 `' Commission'` → `' 雇佣协议'`）、`#001997`（ord 30 `' - Annulled'` → `' - 已废除'`）、`#001998`（ord 39 同）、`#001999`（ord 48 `' - Resigned'` → `' - 已解除'`）、`#002000`（ord 64 `' - Accepted'` → `' - 已接受'`）及 RC9 新增分支 `starfarer.api.jar#900003`（ord 80 `@192` `' - Annulled'` → `' - 已废除'`；经当前正式层与仓库 API 命名空间核查未冲突，独立于 OBF 同号条目）。三处同文 `' - Annulled'` 按指令序号独立写槽（非按常量池批量替换），保留月报 `#002002`（`reportEconomyTick`）、`getSortString()`（`"Commission"`）、`UPDATE_PARAM_ACCEPTED` / `UPDATE_PARAM_ANNULLED`、`node_id_fleet` / `node_id_stipend_` 及既有 591 条待审 payload（API 449 / OBF 142）；审阅原子组 `faction-commission-name` 与 `Rc9WriteDependencies` 同步阻止少分支及缺失前导 ASCII 空格（含缺失或 NBSP）的写入，并覆盖 `CP 错锚` / 重复序号反例。由 `Rc9BuildMain` 从同一 Windows RC9 原版前向重建四包，仅 `FactionCommissionIntel.class` 的 6 条目标 `LDC` 变化，规范化逆向比对与其余三包逐字节一致（API 清单 7,092 / 写入 6,643、OBF 4,505 / 4,363、草稿回导 0、12,518 台账仅目标 5 条由 `pending_locations` 转为 `ordinary` 成为 11,592 / 679 / 247、RC9 新增键表仅增 `API#900003` 总 5 条）；直接以候选输出四包（非 classpath 覆盖）通过真实 `StarfarerSettings`、LWJGL 离屏 9 组阵营 HUD/列表/详情/星图提示与窄宽布局及 `SDResolution` 崩溃通知接续 `@48` 收尾态校验（未实机游玩）。
 
 - **舰队和任务对话、技能说明。** [22 个 API 显示点](jar_v3_api_dialog_skill22_evidence.tsv)包括两句失败提示、八段虫洞对话、四处 Bornanew 任务提示、七条技能及一条教程。任务提示按阶段分支区分重复正文；联队伤害的槽位跟随实际伤害系数，未写入 RC9 新增的导弹耐久槽。仅补三个技能类及各自的说明方法映射。[另外七处](jar_v3_api_dialog_skill22_holds.tsv)因第三方替换插件会接收整段英文或新版高亮需配套定位，继续待查。
 - **指挥和战地维修的技能说明。** [5 个 API 普通点](jar_v3_api_skill_percent5_evidence.tsv)已从格式待审转为写入。原版技能定义加载对应效果类，说明方法直接返回字面正文，`StandardTooltipV2` 将它交给描述标签和高亮。保留 50%、5% 及 30-40% 的两个端点，并补足 RC9 原版的战备上限说明。只对精确登记的显示位点支持无符号百分比范围，不放行普通格式串。两版随附 JRE 分别在原版、基底和新层调用五个内置效果各四次；四 Jar 前向重建只改五个类的 5 个 LDC，逆向校验指令和帧相同。未检查实机换行。

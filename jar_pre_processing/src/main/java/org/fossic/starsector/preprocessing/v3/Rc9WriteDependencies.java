@@ -50,6 +50,7 @@ final class Rc9WriteDependencies {
         validatePlanetHazard(obf);
         validateBaseIndustryShortage(api);
         validateCommodityShowTotal(api);
+        validateFactionCommissionName(api);
         for (var group : GROUPS) {
             if (!group.selected(api)) continue;
             for (var key : group.members()) {
@@ -74,8 +75,35 @@ final class Rc9WriteDependencies {
         validatePlanetHazard(plan);
         validateBaseIndustryShortage(plan);
         validateCommodityShowTotal(plan);
+        validateFactionCommissionName(plan);
         for (var group : GROUPS) {
             require(!group.selected(plan), "write dependency " + group.name() + " requires Rc9BuildMain");
+        }
+    }
+
+    private record CommissionBranch(String id, String expected, String requiredPrefix) {}
+
+    private static final List<CommissionBranch> COMMISSION_BRANCHES = List.of(
+            new CommissionBranch("001996", " Commission", " "),
+            new CommissionBranch("001997", " - Annulled", " - "),
+            new CommissionBranch("001998", " - Annulled", " - "),
+            new CommissionBranch("001999", " - Resigned", " - "),
+            new CommissionBranch("002000", " - Accepted", " - "),
+            new CommissionBranch("900003", " - Annulled", " - "));
+
+    private static void validateFactionCommissionName(WritePlan plan) {
+        boolean anySelected = COMMISSION_BRANCHES.stream().anyMatch(branch -> plan.change(api(branch.id())) != null);
+        if (!anySelected) return;
+        for (var branch : COMMISSION_BRANCHES) {
+            var key = api(branch.id());
+            var change = plan.change(key);
+            require(change != null && !change.translated().isBlank(),
+                    "write dependency faction-commission-name: missing or blank member " + key);
+            require(branch.expected().equals(change.expected()),
+                    "write dependency faction-commission-name: expected source drift for " + key);
+            require(change.translated().startsWith(branch.requiredPrefix())
+                            && !change.translated().substring(branch.requiredPrefix().length()).isBlank(),
+                    "write dependency faction-commission-name: leading ASCII space prefix required for " + key);
         }
     }
 

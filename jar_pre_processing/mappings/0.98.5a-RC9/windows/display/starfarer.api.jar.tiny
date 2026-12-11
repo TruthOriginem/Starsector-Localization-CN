@@ -761,6 +761,7 @@ c	com/fs/starfarer/api/impl/campaign/intel/BaseMissionIntel	shadow/starfarer_api
 c	com/fs/starfarer/api/impl/campaign/intel/FactionCommissionIntel	shadow/starfarer_api/class_000212
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FFZ)V	createSmallDescription	method_000498
 	m	()Ljava/lang/String;	getMissionTypeNoun	method_000499
+	m	()Ljava/lang/String;	getName	method_000500
 	m	(I)V	reportEconomyTick	method_000501
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/comm/IntelInfoPlugin$ListInfoMode;)V	addBulletPoints	method_000497
 c	com/fs/starfarer/api/impl/campaign/intel/FactionCommissionIntel$1	shadow/starfarer_api/class_000213
