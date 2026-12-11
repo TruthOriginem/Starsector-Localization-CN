@@ -214,6 +214,14 @@ class DispositionTest(unittest.TestCase):
             RELOCATED[rule_key('ZGRstartPitch10z', 'text')],
             (rule_key('ZGRstartPitch10mercs', 'text'),),
         )
+        self.assertEqual(
+            RELOCATED[rule_key('greetingStandfastDiktat', 'text')],
+            (rule_key('greetingStandfastSDcom', 'text'),),
+        )
+        self.assertEqual(
+            RELOCATED[rule_key('greetingStandfastDiktat', 'options')],
+            (rule_key('greetingStandfastSDcom', 'options'),),
+        )
 
     def test_due_relocation_is_pending_without_new_receipt(self) -> None:
         reconciled = reconcile(

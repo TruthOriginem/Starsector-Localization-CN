@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import re
+import zipfile
 from collections import Counter
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass
@@ -89,6 +90,81 @@ OFFICER_ACTIVE_HIRE_BUCKET = (
     'ome_cantHireAdmin',
     'ome_wontHire',
 )
+STANDFAST_RETIRED_RULES = (
+    'standfastResponseOfferArms',
+    'standfastOfferingOptionCheck',
+    'standfastOfferingAlreadyMade',
+    'standfastOfferingEnough',
+    'standfastGiveOffering',
+    'standfastCancelOffering',
+)
+STANDFAST_RETIRED_SIGNATURES = (
+    'standfastMakeOffering',
+    'StandfastOfferingOptionCheck',
+    'standfastGiveOffering',
+    'standfastCancelOffering',
+    'assistVolturnInsurgents',
+)
+STANDFAST_RETIRED_FIELDS = (
+    ('standfastResponseOfferArms', 'script'),
+    ('standfastResponseOfferArms', 'options'),
+    ('standfastOfferingOptionCheck', 'script'),
+    ('standfastOfferingAlreadyMade', 'text'),
+    ('standfastOfferingEnough', 'script'),
+    ('standfastOfferingEnough', 'text'),
+    ('standfastOfferingEnough', 'options'),
+    ('standfastGiveOffering', 'script'),
+)
+STANDFAST_VSDC_RULES = (
+    'DEVstandfastVSDCoffersReset',
+    'DEVstandfastVSDCoffersReset2',
+    'DEVstandfastVSDCoffers',
+    'DEVstandfastVSDCCoffers2',
+    'standfastOfferSupport',
+    'standfastShrineLeave',
+    'standfastShrineLeave2',
+    'standfastOfferDoneCheck',
+    'standfastOfferRecentCheck',
+    'standfastOfferRecentCheckDuring',
+    'standfastOfferCheckSDcom',
+    'standfastVSDCofferTooSoonA',
+    'standfastVSDCofferTooSoonB',
+    'standfastVSDCofferHelpFirst',
+    'standfastVSDCofferHelpFirstShrine',
+    'standfastVSDCofferHelp',
+    'standfastVSDCacknowledgeWeapons',
+    'standfastVSDCacknowledgeCredits',
+    'standfastVSDCacknowledgeSupplies',
+    'standfastVSDCackSuppliesDuring',
+    'standfastVSDCofferWeapons',
+    'standfastVSDCofferFuel',
+    'standfastVSDCofferSupplies',
+    'standfastVSDCofferWeaponsDone',
+    'standfastVSDCofferCreditsDone',
+    'standfastVSDCofferSuppliesDone',
+    'standfastVSDCofferBack',
+    'standfastVSDCofferWeaponsCheck',
+    'standfastVSDCofferCreditsCheck',
+    'standfastVSDCofferSuppliesCheck',
+    'VSDCduringStandoffUnrest',
+    'standfastVSDCofferHelpCredits',
+    'standfastVSDCofferHelpCredits2',
+    'standfastVSDCofferHelpCredits2b',
+    'standfastVSDCOfferHelpSupplies',
+    'standfastVSDCOfferHelpSupplies2',
+    'standfastVSDCOfferHelpSupplies2b',
+    'standfastVSDCOfferHelpWeapons',
+    'standfastVSDCOfferHelpWeapons2',
+    'standfastVSDCOfferHelpWeapons2b',
+    'standfastVSDCOfferDoneA',
+    'standfastVSDCOfferDoneB',
+    'standfastVSDCOfferDoneDuring',
+    'standfastVSDCOfferDone2',
+    'standfastVSDCOfferDone2during',
+)
+STANDFAST_RELOCATED = {
+    'greetingStandfastDiktat': 'greetingStandfastSDcom',
+}
 
 
 def rule_key(rule: str, field: str) -> Key:
@@ -134,6 +210,11 @@ RELOCATED = {
         rule_key(old, 'text'): tuple(rule_key(new, 'text') for new in targets)
         for old, targets in ARROYO_ZGR_BODIES.items()
     },
+    **{
+        rule_key(old, field): (rule_key(new, field),)
+        for old, new in STANDFAST_RELOCATED.items()
+        for field in ('text', 'options')
+    },
 }
 
 
@@ -172,6 +253,8 @@ def known_closures() -> dict[Key, Closure]:
     )
     closures[rule_key('ome_cantHire', 'options')] = Closure('not_loaded', 'missing_key')
     for rid, field in UNLOADED_RULES.items():
+        closures[rule_key(rid, field)] = Closure('not_loaded', 'missing_key')
+    for rid, field in STANDFAST_RETIRED_FIELDS:
         closures[rule_key(rid, field)] = Closure('not_loaded', 'missing_key')
     closures[rule_key(ALIAS_OLD, 'options')] = Closure(
         'covered_alias', 'missing_key', rule_key(ALIAS_CURRENT, 'options')
@@ -427,6 +510,64 @@ def verify_officer_retired_publishers(
     )
 
 
+def verify_standfast_retirement(
+    stock: Mapping[str, Mapping[str, str]],
+    overlay: Mapping[str, Mapping[str, str]],
+    *,
+    core_dir: Path | None = None,
+) -> None:
+    """Reject retired Standfast offering rules/signatures and guard 45 VSDC rules."""
+    retired_pattern = re.compile(
+        r'(?<![A-Za-z0-9_])(?:'
+        + '|'.join(
+            re.escape(sig)
+            for sig in (*STANDFAST_RETIRED_RULES, *STANDFAST_RETIRED_SIGNATURES)
+        )
+        + r')(?![A-Za-z0-9_])',
+        re.IGNORECASE,
+    )
+    for label, rows in (('RC9 原版', stock), ('试写层', overlay)):
+        for rid in STANDFAST_RETIRED_RULES:
+            require(rid not in rows, f'{label}: 旧 Standfast 捐赠规则仍加载：{rid}')
+        for rid, row in rows.items():
+            for field in ('id', 'trigger', 'conditions', 'script', 'text', 'options'):
+                for line in _active_rule_lines(row[field]):
+                    require(
+                        not retired_pattern.search(line),
+                        f'{label} {rid}.{field}: '
+                        f'仍有活跃规则引用旧 Standfast 捐赠标识符：{line}',
+                    )
+    if core_dir is not None and (core_dir / 'starfarer.api.jar').is_file():
+        with zipfile.ZipFile(core_dir / 'starfarer.api.jar', 'r') as zf:
+            market_cmd = zf.read(
+                'com/fs/starfarer/api/impl/campaign/rulecmd/salvage/MarketCMD.class'
+            )
+            require(
+                b'assistVolturnInsurgents' not in market_cmd,
+                'RC9 MarketCMD.class 仍包含 assistVolturnInsurgents',
+            )
+    for rid in STANDFAST_VSDC_RULES:
+        require(rid in stock and rid in overlay, f'缺少 RC9 VSDC 规则：{rid}')
+        require(
+            stock[rid] == overlay[rid],
+            f'RC9 VSDC 规则被意外修改（须保留 RC9 玩法与变更）：{rid}',
+        )
+    for rid, expected_prefix in (
+        ('convOptionLeave', '100:cutCommLink:'),
+        ('convOptionLeavePolite', '100:cutCommLinkPolite:'),
+    ):
+        require(
+            rid in overlay and overlay[rid]['options'].startswith(expected_prefix),
+            f'共用离开菜单 {rid} 选项前缀异常',
+        )
+    require(
+        'convEndPolite' in stock
+        and 'convEndPolite' in overlay
+        and overlay['convEndPolite'] == stock['convEndPolite'],
+        '共用规则 convEndPolite 状态异常',
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -455,6 +596,12 @@ def main() -> None:
         for rules in (stock, overlay):
             verify_stonewall_retirement(rules)
             verify_officer_retired_publishers(rules)
+        core_dir = (
+            args.stock.resolve().parents[2]
+            if len(args.stock.resolve().parents) >= 3
+            else None
+        )
+        verify_standfast_retirement(stock, overlay, core_dir=core_dir)
         verify_rule_receipts(stock, overlay, receipts)
     except (OSError, ValueError, csv.Error, KeyError) as exc:
         parser.error(str(exc))
