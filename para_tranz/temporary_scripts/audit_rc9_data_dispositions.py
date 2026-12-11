@@ -799,6 +799,11 @@ def main() -> None:
         )
         verify_rule_receipts(stock, overlay, receipts)
         verify_elek_first_relocation(inventory, stock, overlay, receipts)
+        from para_tranz.temporary_scripts.rc9_rules_display_batch.guards import (
+            verify_batch_overlay,
+        )
+
+        verify_batch_overlay(inventory, stock, overlay, receipts)
         verify_standfast_retirement(
             stock, overlay, core_dir=core_dir, receipts=receipts
         )

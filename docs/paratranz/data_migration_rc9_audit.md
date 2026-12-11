@@ -9,14 +9,14 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 11,234 | 5,338 条旧选项、5,688 条旧正文、208 条脚本的显示参数；实际写入 5,341 个选项字段、5,689 个正文字段 |
+| 已隔离试写规则译文 | 11,308 | 5,370 条旧选项、5,730 条旧正文、208 条脚本的显示参数；实际写入 5,373 个选项字段、5,731 个正文字段 |
 | 规则同源候选待核对 | 1,116 | 保留逐条留审原因 |
-| 规则原文变化或旧锚点未命中 | 375 | 单独判断用途、改词与 ID 变化 |
+| 规则原文变化或旧锚点未命中 | 301 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
 | 规则已核销，不重复写入 | 29 | 6 个旧 DevBar 字段、1 个 Siyavong 开场断通讯字段、1 个旧军官满编拒绝招募字段、8 个旧 Standfast 捐赠字段和 6 个旧 Caden 字段不再加载；1 个佣兵离开选项已由通用同译文覆盖；6 个 Umbra 字段随同译旧键合流 |
-| **合计** | **17,847** | **16,322 条旧译已试写，34 条已核销，1,491 条待核对** |
+| **合计** | **17,847** | **16,396 条旧译已试写，34 条已核销，1,417 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 16,326 个写入回执对应 16,322 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。待查均为规则：同源 662、同源但需核对动作或标记 454、改词 323、缺旧锚 52。[首遍逐条决策](../../para_tranz/temporary_scripts/rc9_firstpass/)首遍当时包含 2,039 个写入和 1,502 个留审原因；完整隔离层的 674 个文件中，673 个与基线逐字节相同。原生读取器核对 10,627 个规则 ID 及精确的 2,039 个显示字段差异。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 16,400 个写入回执对应 16,396 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。待查均为规则：同源 662、同源但需核对动作或标记 454、改词 249、缺旧锚 52。[首遍逐条决策](../../para_tranz/temporary_scripts/rc9_firstpass/)首遍当时包含 2,039 个写入和 1,502 个留审原因；完整隔离层的 674 个文件中，673 个与基线逐字节相同。原生读取器核对 10,627 个规则 ID 及精确的 2,039 个显示字段差异。
 
 首遍复跑使用先前数据层和审计层指针目录 `$Pointers`、盘点入口指针 `$UsePointer`、RC9 核心目录 `$Core` 和其随附 Java `$Rc9Java`。输出 `$Run` 须位于 TEMP 且尚不存在：
 
@@ -846,3 +846,15 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_display_rc9 --baseline $PopulateOptionsOut --stock "$Core/data/campaign/rules.csv" --output $DisplayOptionsOut
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_options_single_display_rc9 --baseline $CustomBountyOut --stock "$Core/data/campaign/rules.csv" --output $SingleDisplayOut
 ```
+
+### RC9 原文微调规则纯显示批次（42 正文 + 32 选项）
+
+依据[正文裁定清单](../../para_tranz/temporary_scripts/rc9_rules_display_batch/text_exact_adjudication_58.json)与[选项裁定清单](../../para_tranz/temporary_scripts/rc9_rules_display_batch/options_adjudication_65.json)，在 Volturn 基线（`16,326` 条既有回执）上隔离试写 `42` 条 `$text`（严格沿用 canonical 旧译，保留变量、换行与 `OR` 边界）与 `32` 条 `$options`（保留 RC9 选项 ID、显式优先级、顺序、变量与行骨架，仅替换可见标签），共计 `74` 个纯显示字段。`49` 条留审（`33` 条选项 + `16` 条正文）与 `#4551`（`CMSNTextSuitedPart1_persean$text`）继续保留 `pending` 且不核销；既有的 `Volturn #1736/#1737/#1738`、`Elek #13089`、`ZGR #10036`、`2,039` 条首遍写入与 `changes.json` 保持不变。
+
+审计守卫 `verify_batch_overlay` 已并入对账入口，经 `VerifyRc9DisplayBodyReadback` 完成原生 `10,627` 条规则三端全表回读（`stock→baseline` 11,238 格、`baseline→candidate` 74 格、`stock→candidate` 11,312 格），`674` 个覆盖文件仅 `rules.csv` 改动且逆向还原字节一致；全量对账共 `17,847` 行、`16,400` 回执、`16,396` 条 `verified_write`、`34` 条既有核销与 `1,417` 条 `pending`（`changed_source` 降至 `249`）。未做集中实机遍历。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc9_rules_display_batch.replay --output $DisplayBatchOut
+```
+
+`$DisplayBatchOut` 须为 `TEMP` 下尚不存在的新目录，自动读取当前 live 数据、审计、USE 与正式四 Jar 指针并校验输入指纹不漂移。
