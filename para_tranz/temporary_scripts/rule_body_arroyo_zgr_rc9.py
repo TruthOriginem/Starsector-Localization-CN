@@ -3,6 +3,7 @@
 import csv
 import json
 import zipfile
+from dataclasses import replace
 from pathlib import Path
 from typing import TypedDict
 
@@ -21,6 +22,10 @@ from .rule_options_first_batch import RULES, Approval, read_rules_file
 
 MANIFEST = Path(__file__).with_suffix('.tsv')
 ROUTES = Path(__file__).with_name('rule_body_arroyo_zgr_routes_rc9.json')
+PAIRS = Path(__file__).with_name('rule_zgr_pairs_rc9.json')
+LPT = 'lptOfferTextBarRich'
+LPT_SOURCE = 'contact_acceptBar:Accept\ncontact_declineBarNoContinue:Decline'
+LPT_TRANSLATION = 'contact_acceptBar:接受\ncontact_declineBarNoContinue:拒绝'
 PICK = 'DialogOptionSelected'
 BUCKETS = {
     'ArroyoAskAboutZGR1opts': 5,
@@ -223,8 +228,9 @@ def validate(
     idx = full_bucket(stock, current, read_witness())
     optplan = pitch.read_batch()
     pitch.verify_routes(stock, optplan, stock=True)
-    pitch.verify_routes(current, optplan, stock=False)
+    verify_pitch_current(stock, current, optplan, ledger)
     check_previous(current, ledger, normal)
+    check_pairs(stock, current, ledger)
 
     s, b = graph(stock, idx), graph(current, idx)
     require(s == witness, 'stock frozen controls drift')
@@ -240,12 +246,17 @@ def validate(
 
 
 def check_fields(stock: Rows, current: Rows, ledger: set[str]) -> None:
+    pairs = check_pairs(stock, current, ledger)
     for rid, before in stock.items():
         after = current[rid]
+        allowed_script = rid in pairs
         require(
             before.keys() == after.keys()
             and all(
-                before[k] == after[k] for k in before if k not in {'options', 'text'}
+                before[k] == after[k]
+                for k in before
+                if k not in {'options', 'text'}
+                and not (k == 'script' and allowed_script)
             ),
             'control shape changed ' + rid,
         )
@@ -261,6 +272,81 @@ def check_fields(stock: Rows, current: Rows, ledger: set[str]) -> None:
             before['text'] == after['text'] or key(rid) in ledger,
             'unreceipted body ' + rid,
         )
+
+
+def pair_data() -> dict[str, dict[str, dict[str, str]]]:
+    pairs = json.loads(PAIRS.read_text(encoding='utf-8'))
+    require(
+        set(pairs) == {'ZGRstartPitch0OMKI', 'ZGRstartPitch4OMKI'}
+        and all(set(fields) == {'script', 'text'} for fields in pairs.values()),
+        'ZGR pair inventory changed',
+    )
+    return pairs
+
+
+def check_pairs(stock: Rows, current: Rows, ledger: set[str]) -> set[str]:
+    checked: set[str] = set()
+    for rid, fields in pair_data().items():
+        if rid not in stock:
+            continue
+        require(
+            rid in current and set(fields) == {'script', 'text'}, 'pair missing ' + rid
+        )
+        source = tuple(fields[f]['source'] for f in ('script', 'text'))
+        translation = tuple(fields[f]['translation'] for f in ('script', 'text'))
+        before = tuple(stock[rid][f] for f in ('script', 'text'))
+        after = tuple(current[rid][f] for f in ('script', 'text'))
+        receipts = {key(rid, f) for f in ('script', 'text')}
+        require(
+            stock[rid].keys() == current[rid].keys()
+            and all(
+                stock[rid][f] == current[rid][f]
+                for f in stock[rid]
+                if f not in {'script', 'text'}
+            ),
+            'pair control changed ' + rid,
+        )
+        require(before == source, 'pair source changed ' + rid)
+        require(
+            (after == source and not (receipts & ledger))
+            or (after == translation and receipts <= ledger),
+            'pair payload or receipts changed ' + rid,
+        )
+        checked.add(rid)
+    return checked
+
+
+def verify_pitch_current(
+    stock: Rows, current: Rows, plan: pitch.PitchGargoyleBatch, ledger: set[str]
+) -> None:
+    old, donor = (
+        read(ROOT / folder / RULES) for folder in ('game data', 'localization')
+    )
+    source, translated = (
+        rows['ArroyoAskAboutZGR4']['options'] for rows in (old, donor)
+    )
+    expected = {LPT: (LPT_SOURCE, LPT_TRANSLATION)} | {
+        rid: (source, translated)
+        for rid in ('ArroyoAskAboutZGR4found', 'ArroyoAskAboutZGR4noOMKI')
+    }
+    held = dict(plan.batch.held)
+    for rid, (original, translation) in expected.items():
+        value = current[rid]['options']
+        require(
+            stock[rid]['options'] == held[rid] == original,
+            'held stock options changed ' + rid,
+        )
+        require(
+            value == original
+            and key(rid, 'options') not in ledger
+            or value == translation
+            and key(rid, 'options') in ledger
+            and check_options(original, value) is None,
+            'held option payload or receipt changed ' + rid,
+        )
+        held[rid] = value
+    batch = replace(plan.batch, held=held)
+    pitch.verify_routes(current, replace(plan, batch=batch), stock=False)
 
 
 def scan_java(stock_file: Path) -> None:

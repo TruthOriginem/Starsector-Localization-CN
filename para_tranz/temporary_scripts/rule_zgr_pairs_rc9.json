@@ -1,0 +1,22 @@
+{
+  "ZGRstartPitch0OMKI": {
+    "script": {
+      "source": "Highlight \"Onslaught Mk.I\"\n$option = zgr_makePitch0OKMIout 0\nFireBest DialogOptionSelected",
+      "translation": "Highlight \"攻势 Mk.I\"\n$option = zgr_makePitch0OKMIout 0\nFireBest DialogOptionSelected"
+    },
+    "text": {
+      "source": "\"Whatever your other, lesser accomplishments, there is one in particular which is why you are here. You found something very old in the Abyss. Something known to history as the Onslaught Mk.I, which is of interest to me.\"",
+      "translation": "\"无论你有哪些次要的收获，唯有一项收获令你此刻站在这里。你在深渊中发现了非常古老的存在，历史上被称为 攻势 Mk.I 的存在，而这正令我产生兴趣。\""
+    }
+  },
+  "ZGRstartPitch4OMKI": {
+    "script": {
+      "source": "Highlight \"Threat\"\nSetTextHighlightColors bad\nFireAll ZGRstartPitch8opts",
+      "translation": "Highlight \"威胁\"\nSetTextHighlightColors bad\nFireAll ZGRstartPitch8opts"
+    },
+    "text": {
+      "source": "\"You know the Perseus-Orion Abyss. You went there, and there you found the Onslaught Mk.I... and the 'Threat'.\"\n\nShe looks at you anew, more present somehow.\n\n\"I very much desire to have a look at the Mk.I.\"",
+      "translation": "\"你知道 英仙座-猎户座深渊。你去过那里，并在那里发现了 攻势 Mk.I...以及 '威胁'。\"\n\n她重新审视着你，目光也变得异常专注。\n\n\"我非常希望能亲自看看 Mk.I。\""
+    }
+  }
+}
