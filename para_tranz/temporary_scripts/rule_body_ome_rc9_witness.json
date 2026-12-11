@@ -1,0 +1,252 @@
+{
+  "bucket_counts": {
+    "PickGreeting": 231,
+    "PopulateOptionsHire": 5,
+    "HireOptionSet": 3,
+    "DialogOptionSelected": 6546,
+    "FireAllIntercept": 1
+  },
+  "closure_buckets": {
+    "PickGreeting": [
+      "ome_greeting",
+      "ome_greetingMerc",
+      "ome_greetingMercPlayerWasJerk",
+      "ome_greetingMercPlayerWasJerkReject",
+      "ome_greetingAdmin"
+    ],
+    "PopulateOptionsHire": [
+      "ome_askSkills",
+      "ome_askHire",
+      "ome_askHireMerc",
+      "ome_cantHireAdmin",
+      "ome_wontHire"
+    ],
+    "HireOptionSet": [
+      "ome_hireOptionsNormal",
+      "ome_hireOptionsNormalMerc",
+      "ome_hireOptionsCantAfford"
+    ],
+    "DialogOptionSelected": [
+      "ome_askSkillsSel",
+      "ome_askSkillsSelNoSkillAdmin",
+      "ome_askHireSel",
+      "ome_askHireSelMerc",
+      "ome_askHireSelAdmin",
+      "ome_hireYesSel",
+      "ome_hireNoSel",
+      "ome_hireNoSelJerk",
+      "ome_hireNoSel2",
+      "PersonnelOfficerLookForOfficersSel"
+    ],
+    "FireAllIntercept": [
+      "gaATGkantasDenHostileOverride1"
+    ]
+  },
+  "external_refs": {
+    "PersonnelOfficerLookForOfficersSel": {
+      "id": "PersonnelOfficerLookForOfficersSel",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == perOff_looking2",
+      "script": "CallEvent $ome_eventRef showSkillPicker",
+      "text": "",
+      "options": "",
+      "notes": ""
+    }
+  },
+  "retired_publishers": [
+    "ome_cantHire",
+    "ome_wontHireMerc"
+  ],
+  "legacy_deny_texts": [
+    "I can't hire on any more officers at the moment.",
+    "目前我无法雇用更多的军官了。"
+  ],
+  "preexisting_ome_writes": {
+    "ome_greetingMercPlayerWasJerkReject": {
+      "text": "你提交了连接请求。待机信号持续了很久，你正准备让通讯军官检查设备时，频道接通了。\n\n$personName 带着几乎毫不掩饰的敌意看了你一眼。\n\n\"你已经臭名远扬了，$playerName。老实说，我不需要你的星币。我也不想看到你的脸。\"\n\n$HeOrShe停顿了一会儿。\n\n\"出门时小心点。\"\n\n$HeOrShe切断了通讯链接。\nOR\n通讯链接的待机画面一直在没完没了地闪烁着。你的通讯军官耸了耸肩，表示它确实在正常工作。你正准备下令取消这个请求时，通讯接通了。\n\n$personName 看向你，装作一副惊讶的样子。\"很抱歉耽误了您宝贵的时间，我才刚听说了所有关于 $playerName 的故事，有点不敢相信真的遇到了您。而您居然主动跟我联系？真走运！\"\n\n你开始感觉到一种讽刺的气氛，而这时$heOrShe继续说了下去，\"... 因为现在我可以和大伙炫耀，我终于有机会对你讲 —— 吸他妈的真空去吧！\"\n\n$personName 做出一个粗鲁的手势并强行切断了通讯。你的通讯军官朝着控制台板着脸，把屏幕清空了。",
+      "options": "ome_convEnd2:继续"
+    },
+    "ome_askSkills": {
+      "options": "0:ome_askSkills:\"那要看情况。你能做些什么？\""
+    },
+    "ome_askHireMerc": {
+      "options": "1:ome_askHire:向$himOrHer询问合同条款"
+    },
+    "ome_cantHireAdmin": {
+      "options": "0:ome_convEnd:\"目前我无法聘用更多的管理员了。\""
+    },
+    "ome_wontHire": {
+      "options": "2:ome_convEnd:结束谈话"
+    },
+    "ome_hireOptionsNormal": {
+      "options": "0:ome_hireYes:\"听起来不错。\"\n1:ome_convEnd:\"还是算了吧。\""
+    },
+    "ome_hireOptionsNormalMerc": {
+      "options": "0:ome_hireYes:接受合同条款\n1:ome_convEnd:\"我需要再想想这事。\""
+    },
+    "ome_hireOptionsCantAfford": {
+      "options": "0:ome_convEnd:\"我暂时付不起...\""
+    }
+  },
+  "variants": {
+    "ome_greeting": {
+      "key": "rules.csv#ome_greeting$text",
+      "trigger": "PickGreeting",
+      "conditions": "$ome_hireable score:100",
+      "script": "ShowPersonVisual\nFireAll PopulateOptionsHire",
+      "alt_count": 1,
+      "alternatives": [
+        {
+          "index": 1,
+          "paragraphs": 3,
+          "double_newlines": 2,
+          "newlines": 4,
+          "variables": [
+            "$personName"
+          ],
+          "en": "After a short wait, your connection request is accepted.\n\n$personName looks you over appraisingly.\n\n\"Heard you might be looking to take on some help.\"",
+          "zh": "短暂的等待过后，你的连接请求被接受了。\n\n$personName 上下打量了你一番。\n\n\"听说你想找些帮手？\""
+        }
+      ]
+    },
+    "ome_greetingMerc": {
+      "key": "rules.csv#ome_greetingMerc$text",
+      "trigger": "PickGreeting",
+      "conditions": "$ome_hireable score:100\n$isMercenary",
+      "script": "ShowPersonVisual\nFireAll PopulateOptionsHire",
+      "alt_count": 2,
+      "alternatives": [
+        {
+          "index": 1,
+          "paragraphs": 3,
+          "double_newlines": 2,
+          "newlines": 4,
+          "variables": [
+            "$personName",
+            "$heOrShe"
+          ],
+          "en": "Your connection request is accepted promptly.\n\n$personName looks you over appraisingly. You get the feeling that $heOrShe could probably guess your credit balance to the nearest hundred-count.\n\n\"If you're looking for an experienced freelance officer - on a strictly temporary basis - I'm looking to take on a client. My asking rate is high, but you'd be losing money trusting one of your ships to someone with less experience.\"",
+          "zh": "你的连接请求被迅速接受了。\n\n$personName 上下打量了你一番。你觉得$heOrShe说不定能猜透你的星币余额，偏差不过百位。\n\n\"如果你正在寻找一个经验丰富的自由职业军官的话，那正巧，我也在找一个客户，不过仅限临时雇佣。我的要价很高，但把你的船交给那些经验不足的家伙会更加赔钱。\""
+        },
+        {
+          "index": 2,
+          "paragraphs": 3,
+          "double_newlines": 2,
+          "newlines": 4,
+          "variables": [
+            "$personName"
+          ],
+          "en": "Your comms request is promptly accepted.\n\n$personName looks you over for a moment then nods as if you've passed some kind of test.\n\n\"If you are looking to hire an experienced combat officer on a limited-time contract, then you've come to the right place. I think you will find my terms reasonable.  Excellence does not come cheap.\"",
+          "zh": "你的通讯请求被迅速接受了。\n\n$personName 看了你一会儿，然后点了点头，好比你通过了某种考验一样。\n\n\"如果你想短期雇佣一名有经验的战斗人员，那么你就找对地方了。我觉得你马上就会发现我的开价并不离谱。毕竟，卓越从不廉价。\""
+        }
+      ]
+    },
+    "ome_greetingMercPlayerWasJerk": {
+      "key": "rules.csv#ome_greetingMercPlayerWasJerk$text",
+      "trigger": "PickGreeting",
+      "conditions": "$ome_hireable score:100\n$isMercenary\n$player.wasJerkToMerc",
+      "script": "ShowPersonVisual\nFireAll PopulateOptionsHire",
+      "alt_count": 2,
+      "alternatives": [
+        {
+          "index": 1,
+          "paragraphs": 3,
+          "double_newlines": 2,
+          "newlines": 4,
+          "variables": [
+            "$personName"
+          ],
+          "en": "Your connection request is accepted after an extended delay.\n\n$personName looks you over with barely concealed suspicion.\n\n\"You have a bit of a reputation in the, ah, freelancing community. But I do need the credits. So: if you need the services of a better ship's captain than you probably deserve, here's your chance. I will, of course, have to charge a premium for the risk entailed by your engagement.\"",
+          "zh": "你的连接请求在一段漫长的延迟后终于被接受了。\n\n$personName 以不加掩饰的怀疑态度打量着你。\n\n\"你的名声在那个，啊，在那个自由佣兵圈子里不太好。不过我现在的确得赚些星币。所以如果你想雇一个活干得好，更配得上你的家伙，那么现在机会来了。当然，我将不得不为受你聘用所带来的风险加收一笔费用。\""
+        },
+        {
+          "index": 2,
+          "paragraphs": 4,
+          "double_newlines": 3,
+          "newlines": 6,
+          "variables": [
+            "$personName",
+            "$playerName",
+            "$heOrShe"
+          ],
+          "en": "The comms link opens after a significant delay.\n\n$personName looks you over with a flicker of disapproval.\n\n\"I've heard of you, $playerName, and despite your... mixed reputation, I am willing to deal. After all,\" $heOrShe takes a philosophical tone, \"I wouldn't be a mercenary if the offer of enough credits didn't turn my head against my better judgment.\"\n\n\"Now impress me.\"",
+          "zh": "通讯链接在经过明显的拖延之后接通了。\n\n$personName 看了看你，眼中带着一丝不满。\n\n\"我听说过你，$playerName，尽管你的名声有点... 褒贬不一，但我还是愿意和你谈谈。毕竟，\" $heOrShe摆出了一副豁达的口吻，\"有钱能使鬼推磨，如果我不是这种人，就不会干雇佣兵这一行。\"\n\n\"怎样，让我开开眼吧。\""
+        }
+      ]
+    },
+    "ome_greetingAdmin": {
+      "key": "rules.csv#ome_greetingAdmin$text",
+      "trigger": "PickGreeting",
+      "conditions": "$ome_hireable score:100\n$ome_isAdmin",
+      "script": "ShowPersonVisual\nFireAll PopulateOptionsHire",
+      "alt_count": 1,
+      "alternatives": [
+        {
+          "index": 1,
+          "paragraphs": 3,
+          "double_newlines": 2,
+          "newlines": 4,
+          "variables": [
+            "$personName"
+          ],
+          "en": "After a short wait, your connection request is accepted.\n\n$personName looks you over in eager appraisal.\n\n\"Word is you might be getting into the colony business. If so, I might be of some help - you will find that my credentials are impeccable.\"",
+          "zh": "短暂的等待过后，你的连接请求被接受了。\n\n$personName 饶有兴致地审视着你。\n\n\"有传言说你也许会参手殖民地业务。如果是这样，我也许能帮上些忙。你会发现我的资质无可挑剔。\""
+        }
+      ]
+    },
+    "ome_hireNoSel": {
+      "key": "rules.csv#ome_hireNoSel$text",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == ome_convEnd",
+      "script": "ShowDefaultVisual\nEndConversation",
+      "alt_count": 1,
+      "alternatives": [
+        {
+          "index": 1,
+          "paragraphs": 1,
+          "double_newlines": 0,
+          "newlines": 0,
+          "variables": [],
+          "en": "You cut the comm link after exchanging a few pleasantries.",
+          "zh": "你在寒暄了几句后切断了通讯链接。"
+        }
+      ]
+    },
+    "ome_hireNoSelJerk": {
+      "key": "rules.csv#ome_hireNoSelJerk$text",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == ome_convEnd\n$player.wasJerkToMerc",
+      "script": "ShowDefaultVisual\nEndConversation",
+      "alt_count": 1,
+      "alternatives": [
+        {
+          "index": 1,
+          "paragraphs": 1,
+          "double_newlines": 0,
+          "newlines": 0,
+          "variables": [],
+          "en": "You cut the comm link after exchanging a few hollow pleasantries.",
+          "zh": "你在敷衍地寒暄了几句后切断了通讯链接。"
+        }
+      ]
+    },
+    "ome_hireNoSel2": {
+      "key": "rules.csv#ome_hireNoSel2$text",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == ome_convEnd2",
+      "script": "ShowDefaultVisual\nEndConversation",
+      "alt_count": 1,
+      "alternatives": [
+        {
+          "index": 1,
+          "paragraphs": 1,
+          "double_newlines": 0,
+          "newlines": 0,
+          "variables": [],
+          "en": "You look around the bridge. The junior officers are all remarkably busy, with no-one even glancing in your direction.",
+          "zh": "你环顾舰桥。下级军官们都不太自然地忙碌着，甚至都没人向你的方向瞟一眼。"
+        }
+      ]
+    }
+  }
+}
