@@ -113,6 +113,7 @@
 | 军官招募七条在役正文 | 7 个 `text` 字段（含 9 个 `OR` 备选）在三层各对照 15 个场景与 196 个原生控制事件，照实保留 `$heOrShe` 动态代词输出 | 用复制存档分别打开普通军官、佣兵、曾惹怒佣兵、殖民地管理员开场与三种退出对话，核对随机备选分段、性别代词插值与招募菜单后继 |
 | 军官招募六条纯显示非正文 | 6 处显示参数经 193 项发布器控制事件与 147 项 8 键脚本控制事件对照，保留 `printActive`、扣费、故事点 `1 / hireMerc` 与高亮；`ome_askSkillsSelNoSkillAdmin$script` 与 `ome_askHireSelMerc$script` 暂挂保留原版 | 在复制存档抽查普通军官、佣兵与管理员的询问技能、出价雇用（含满编）、`printActive` 驻守薪资及故事点招募日志；确认暂挂的两条仍显示英文原文待人审后再测 |
 | 卢德朝圣偶遇与祭司对话正文 | 28 个同源 `text` 字段在三层对照 9 个场景、1,005 个原生控制事件一致，回读 10,627 条规则仅目标正文变化；7 条旧正文、2 条旧非正文（`lppHookResponseTroll$options`、`lppHookCurateInfoDump$script`）及 3 条 RC9 新增保持原版（未实机） | 在复制存档首次进港或圣地触发见习修士偶遇、祈祷与祭司问候、坐标上传与告别分支，核对 `$personName`/`$heOrShe` 性别插值与选项续接；确认 `lppHookStartAgain2`、AI 权利分流与 `Pilgrim's Path` 高亮等暂挂项仍显示英文 |
+| 辛达强权 Ram 安全屋与 Macario 对话 | 31 项（30 条正文与 `sdtuRamSafehouse10$options`）经正式四 Jar 全表回读及三层 129 次派发、1,648 个原生控制事件对照（`RemoveCommodity marines` 20→16、15→10）；`#sdtuRamSafehouse5$text` 含多余右花括号并留存高亮人审暂挂（未实机） | 在复制存档触发安全屋侦察、携带不同隐藏武器准备与缴械（核对陆战队员实际扣减）、`Oxana Hyder` 高亮、`$playerName` 称谓、坐下／站起选项及进入 Macario 会谈；确认 `#sdtuRamSafehouse5` 仍显示英文原文待平台清理后再测 |
 | Rao、Menes、Elek 的嵌套转接正文 | 8 个正文经随附 JRE 对照 472 条派发轨迹；内外层选项和内存写入保持 | 抽查 Rao 舞会胜／输／离开，Menes 的 BFFI 与水池路线，以及 Elek 说明后返回追问选项 |
 | 行星杀手、Bornanew 两段、Persean Zone 和 Gargoyle | 30 个正文通过原文、完整有序入口、发布者与后继选项及字节差分校验 | 抽查行星杀手的不同回答、Bornanew 偷窃与池塘、Persean Zone 开场及 Gargoyle 返回菜单，检查选项和正文顺序 |
 | 继续、离开与剧情回答的选项 | 16 个字段、18 个标签通过原版解析、直接派发查找及 ZGR 分流校验；没有执行规则脚本 | 抽查 Ulmus 的两种回答、空探针的两条离开路径、Isirah 首次点击、Rao 的两项回答、Elek 办公室与 ZGR 第八段的选项顺序 |
