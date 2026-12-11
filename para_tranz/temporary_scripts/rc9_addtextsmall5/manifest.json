@@ -1,0 +1,37 @@
+[
+  {
+    "index": 3733,
+    "key": "rules.csv#BFFIpartyOutro1buyer$script",
+    "id": "BFFIpartyOutro1buyer",
+    "source": "unset $global.bffi_intendToBeBuyer\n$player.bffi_boughtRelic = true\nAddTextSmall \"Acquired the false relic\" highlight\nBeginConversation bornanew\nFireBest BFFIpartyOutro1buyerCheck",
+    "translation": "unset $global.bffi_intendToBeBuyer\n$player.bffi_boughtRelic = true\nAddTextSmall \"获得伪造圣物\" highlight\nBeginConversation bornanew\nFireBest BFFIpartyOutro1buyerCheck"
+  },
+  {
+    "index": 3920,
+    "key": "rules.csv#BFFIulmusSedge3$script",
+    "id": "BFFIulmusSedge3",
+    "source": "AddTextSmall \"Ulmus Pond is shot\" highlight\nHideSecondPerson\n$global.bffi_pondFateKilledBySedge = true\n$option = bffi_ulmusTalkSedge3b 0\nFireBest DialogOptionSelected",
+    "translation": "AddTextSmall \"Ulmus Pond 中枪了\" highlight\nHideSecondPerson\n$global.bffi_pondFateKilledBySedge = true\n$option = bffi_ulmusTalkSedge3b 0\nFireBest DialogOptionSelected"
+  },
+  {
+    "index": 4100,
+    "key": "rules.csv#BFFIpsRuseNiceA$script",
+    "id": "BFFIpsRuseNiceA",
+    "source": "$didBribe = true\n$reasons++\nFireAll BFFIpsRuseNiceOpts\nAddTextSmall \"Promised to pay 50,000 credits if the Pather agrees to your terms.\" highlight",
+    "translation": "$didBribe = true\n$reasons++\nFireAll BFFIpsRuseNiceOpts\nAddTextSmall \"承诺以 50,000 星币换取左径分子对你的条件的接受\" highlight"
+  },
+  {
+    "index": 4146,
+    "key": "rules.csv#BFFIpatherStationDefeated$script",
+    "id": "BFFIpatherStationDefeated",
+    "source": "AddTextSmall \"Destroyed evidence of the Pather mole\" highlight\nAddTextSmall \"Destroyed nanoforge\" highlight\n$global.bffi_destroyedStationEarly = true\n$global.bffi_keepfaithEscaped = true\nCall $global.bffi_ref updateStage\nCall $global.bffi_ref cleanUpPatherBase",
+    "translation": "AddTextSmall \"已销毁左径内应的证据\" highlight\nAddTextSmall \"已摧毁纳米锻炉\" highlight\n$global.bffi_destroyedStationEarly = true\n$global.bffi_keepfaithEscaped = true\nCall $global.bffi_ref updateStage\nCall $global.bffi_ref cleanUpPatherBase"
+  },
+  {
+    "index": 4157,
+    "key": "rules.csv#BFFIpatherStationRaidOutro2$script",
+    "id": "BFFIpatherStationRaidOutro2",
+    "source": "AddTextSmall \"Extracted datacores\" highlight\nAddTextSmall \"Destroyed nanoforge\" highlight\n$global.bffi_raidedPatherStation = true\nCall $global.bffi_ref cleanUpPatherBase",
+    "translation": "AddTextSmall \"已提取数据核心\" highlight\nAddTextSmall \"已摧毁纳米锻炉\" highlight\n$global.bffi_raidedPatherStation = true\nCall $global.bffi_ref cleanUpPatherBase"
+  }
+]
