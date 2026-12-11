@@ -1,0 +1,67 @@
+# RC8 → Windows 0.98.5a-RC9 映射外旧译与仅汉化资源覆盖对账
+
+本文与逐项明细表 [data_migration_unmapped_reconciliation.tsv](data_migration_unmapped_reconciliation.tsv)（共 354 行）记录 RC8 至 Windows 0.98.5a-RC9 映射外旧译、仅汉化资源及本次全量扫描发现的“已映射文件内未映射差异”的对账结果。
+
+## 台账隔离与统计边界
+
+1. **禁止重复计数**：本文不计数 DATA 17,847 条映射词条（`data_migration_rc9_audit.md`、`AUDIT/mapped-dispositions.json`）与 Jar 12,518 条映射词条（`FORMAL/jar-all-dispositions.tsv`），亦不改写两条台账或工作区正式 `localization/`。
+2. **明确排除项**：`data/config/settings.json` 的 24 个 `designTypeColors` 中英文键（DATA 已试写 48 键）、`data/variants/kite/kite_Stock.variant` 与 `data/variants/ziggurat_HF.variant`（DATA 已按同 ID 核销 `covered_alias`），以及 `starfarer.api.jar`、`starfarer_obf.jar`、`fs.common_obf.jar`、`fs.sound_obf.jar` 4 个 Jar，均归属前述两条主台账，不纳入本文计数。
+3. **当前落盘边界**：截至本对账完成，工作树 `localization/` 仍为 RC8 快照；所有已完成校验的 RC9 迁移产物均仅生成于隔离 TEMP 目录（或 `DATA` 合并候选层中的 `name_gen_data.csv`），尚未正式回写 `localization/` 或打包发布，因此 `正式已写` 计数为 `0`。
+
+## 总览汇总
+
+| 分组（`cohort`） | 条数 | 正式已写 | 隔离已验证 | 人工留审 | 无旧译或确认不再用 | 核心依据与说明 |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `name_gen_35` | 35 | 0 | 35 | 0 | 0 | [data_migration_unmapped_audit.md](data_migration_unmapped_audit.md#命名表运行时回归)；`Migrate` + RC9 JRE `VerifyNameGen` 通过，已合入 `DATA` 隔离层（`Asteroid Field` 采「小行星群」） |
+| `settings_switch_2` | 2 | 0 | 2 | 0 | 0 | `cjkMode` 与 `showCNTranslationCredits`；`DATA` 隔离层保持 `false`，独立开关 overlay 已通过 RC9 JRE `VerifyLocalizationSwitchesRc9` 回读 `true / 48` |
+| `static_font_22` | 22 | 0 | 20 | 2 | 0 | 11 份 `.fnt` 与 11 张 `_0.png`；三变体各生成 10 套（20 文件）隔离层，`victor10` 2 项暂挂留审 |
+| `ui_artwork_5` | 5 | 0 | 4 | 1 | 0 | `launcher_bg.jpg`、`loading_widget_glow.png`、`play_button0/1.png` 通过同尺寸与逐像素 alpha 校验；`starsector_title_alpha.png` 暂挂留审 |
+| `packaging_metadata_2` | 2 | 0 | 2 | 0 | 0 | `localization_license.txt` 与 `localization_version.json` 通过隔离独立包冒烟 ZIP 回读与 15 项打包单测；正式版本号、URL 与 RC9 原版基准待定 |
+| `unmapped_no_delta_21` | 21 | 0 | 0 | 0 | 21 | 20 个 `byte_identical`（`channels.json`、`game_mechanics.txt`、`m2/m3` Java 及 16 张任务图标）与 1 个 `original_only`（`mission_list.csv`） |
+| `scope_omission_mapped_file` | 266 | 0 | 5 | 257 | 4 | 全量扫描 687 个已变更映射文件发现的映射外差异（含 `tag_data.json` 18 项仅旧译标签、`venture_p.skin` 误删数组与 `settings.json` 16 行分号改逗号） |
+| `extraction_anomaly` | 1 | 0 | 0 | 0 | 1 | `data/codex/spacers_manual_campaign.txt`（0 字节，官方 RC9 Windows ZIP 存在而隔离解包目录缺席） |
+| **合计** | **354** | **0** | **68** | **260** | **26** | 明细见 [data_migration_unmapped_reconciliation.tsv](data_migration_unmapped_reconciliation.tsv) |
+
+## 三字体变体配对与验证边界
+
+Windows 静态字体共 22 个路径（11 份 `.fnt` 与 11 张图集），跨三个分支核对：`lanting`（`0.985@45c0cede`，与 `master@ed502bf9` 一致）、`simsong`（`font-simsong@f388fc69`）、`zongyi`（`font-zongyi@023e8222`）。
+
+| 字体组 | 路径数量 | 配对关系 | 三变体差异 | 当前处置 | 实测边界与剩余验收 |
+| --- | ---: | --- | --- | --- | --- |
+| `insignia15LTaa`、`insignia21LTaa`、`insignia25LTaa` | 6 | `.fnt` 与同名 `_0.png` 成对原位替换 | 三变体各自独立（不可混叠），`lineHeight/base` 等度量不同 | `隔离已验证` | 仅通过头字段、单页约束、PNG CRC、RGBA 解码与字形零越界检查；未启客户端验证 GPU 采样、字距、行高裁切及 `U+00AD` 缺失 |
+| `orbitron12condensed` | 2 | `.fnt` 原位替换并将 `page file` 指向私有页 `orbitron12condensed_0.png` | 三变体 Git blob 逐字节相同（6,506 字形，`2048×1024`） | `隔离已验证` | RC9 原版 `orbitron12.fnt` 与共用页 `orbitron12_0.png` 原样保留；未在游戏内验证渲染效果 |
+| `orbitron20aa/20aabold/24aa/24aabold`、`victor14/16` | 12 | `.fnt` 与同名 `_0.png` 成对原位替换 | 三变体 Git blob 逐字节相同 | `隔离已验证` | 结构与像素校验通过；`victor14/16` 缺 `U+00AD`（半角 `{ }` 在全部 33 套中均为零面积/零 advance）；未启客户端实测 |
+| `victor10` | 2 | `.fnt` 指向 `victor10_0.png`，与 RC9 原版 `victor10-1.fnt` 共用同页 | 三变体 Git blob 逐字节相同（6,738 字形，`2048×512`） | `人工留审` | **已取消自动重试，仅引用既有证据**：覆盖会导致 `victor10-1` 236 个裁框中 18 个由可见变空、132 个图案改变；另漏 RC9 原版 `U+00A2` `yoffset 1→3` 及 `U+00AD/U+221E/U+2260/U+2264/U+2265` 五字符 |
+
+## 已取消／暂挂留审组（仅引既有证据）
+
+1. **`graphics/fonts/victor10.fnt` 与 `graphics/fonts/victor10_0.png`**：维持 `人工留审`，未重新构建或重试覆盖。证据固定在隔离字体审计目录 `starsector-rc9-static-font-audit-45c0cede`（`victor10-shared-page.tsv`、`victor10-stock-delta.tsv`、`visible-coverage.tsv`）及 `MigrateStaticFontsRc9.java` 显式排除逻辑。
+2. **`graphics/ui/starsector_title_alpha.png`**：维持 `人工留审`，未重新生成候选或运行评估脚本。既有证据固定在分支 `t3/rc9-title-evidence` 提交 `b6d5299f` 的 `title_alpha_rc9_eval.md` 与 `title_alpha_rc9_runs.tsv`（24 组离线 OpenGL 实测）：450×100 旧双语图在 `1280×720, uiScale=1.25` 下顶裁 `247/337` px，简单底裁 68/71 px 会压住载入条或触发外发光顶裁；450×50 候选版式待人工拍板后另行接入。
+
+## 扫描发现的原 Scope 遗漏与优先级
+
+`inventory_unmapped_migration.py` 原先仅审计未映射文件、手动开关与映射字段实存空译，未检查 687 个已变更映射文件中的其余字段、列或 Java 字面量。本次在隔离环境对 `RC8 original` 与 `RC8 localization` 执行全字段/全字面量/全列比对（并用 RC9 `javap` 核对消费类），新发现 266 项映射外差异及 1 项解包目录镜像差异：
+
+| 优先级 | 对象范围 | 项数 | RC9 使用证据（`starfarer_obf.jar`） | 处置 | 下一步 |
+| --- | --- | ---: | --- | --- | --- |
+| **P1** | `data/strings/tooltips.json` 8 个两层键（`logistics.*` 4、`misc.jumpPoint*` 3、`warroom.combatTime` 1） | 8 | `StarfarerStrings.new` 在值为字符串时直接取作 `body`；`JumpPointTooltipFactory$1` 直接消费 `misc.jumpPoint*` | 5 项隔离已验证，3 项人工留审 | 5 项纳入精确白名单；[查看试写与留审依据](data_migration_unmapped_tooltips8.md) |
+| **P1** | `data/characters/skills/*.skill` 的 `$.scopeStr` / `$.scopeStr2`（12 文件） | 14 | `SkillSpec` 直接以 `getString` 读取 | `人工留审` | 纳入 `.skill` 映射路径并回读验证技能界面作用域文本 |
+| **P1** | `data/hulls/skins/*.skin` 的 `$.hullDesignation`（5 文件） | 5 | `ShipHullSpecLoader` 读取并调用 `setDesignation` | `人工留审` | 纳入 `.skin` 映射路径并验证舰船改装与图鉴舰级文本 |
+| **P1** | `data/world/factions/*.faction` 名称与前缀（`fleetTypeNames` 87、`ranks.posts` 37、`ranks.ranks` 14、`entityNamePrefix` 3、`personNamePrefix` 5、`fleetCompositions.*.displayName` 4） | 150 | `SpecStore` 与 `Faction` 直接读取 | `人工留审` | 逐组核对词序与键名冲突边界后分批纳入映射或非规则补迁 |
+| **P2** | `data/world/factions/*.faction` 英文冠词/系动词清空（`displayNameIsOrAre` 21、`personNamePrefixAOrAn` 21） | 42 | `SpecStore` 使用 `optString(..., "is"/"a")` 传入 `Faction`；`DESIGN.md` 已注明不翻译且旧译置空 | `人工留审` | 核查 RC9 拼接模板置空后是否产生多余空格或默认值回退 |
+| **P2** | `data/missions/*/descriptor.json` 的 `$.difficulty`（14 任务） | 14 | `SpecStore` 读取并传入 `title.Object.N.o00000(String)` | `人工留审` | 反汇编确认 `title.Object.N` 是否仅原样显示（无枚举比较）再决定纳入映射 |
+| **P2** | `data/config/planets.json` 的 `$.*.aOrAn`（5 条目 `an`→`一颗`） | 5 | `PlanetSpec` 以 `optString("aOrAn", "a")` 读取并提供 `getAOrAn()` | `人工留审` | 检查 RC9 文本与 Jar 调用点是否仍直接拼接 `$aOrAn` |
+| **P2** | `data/config/tag_data.json` 18 个仅旧译新增标签对象（`.name` 18、`.width` 4）与 `Fleet log.sort`（`45→35`） | 23 | `SpecStore` 装载 `tag_data.json` 到 `ooOO`（读取 `name/width/putFirst/sort`），但 RC8 与 RC9 原版均仅 9 个键 | `人工留审` | 实机或字节码核查 RC9 情报标签栏是否仍读这些扩展键与宽/序配置 |
+| **P3** | `data/missions/forlornhope/MissionDefinition.java` 玩家舰队标语（`"The TTS Invincible"`→`"TTS Invincible"`） | 1 | 第 23 行 `setFleetTagline`；同文件第 31/35 行 `TTS Invincible` 为船舶内部名 | `人工留审` | 确认维持原文或单翻标语，切勿改动第 31/35 行船舶 ID |
+| **P3** | 非语义格式、误删与解包镜像差异（`skill_data.csv` 第 87 空行换行、16 行 `settings.json` `;`→`,`、`venture_p.skin` 误删 `removeWeaponSlots/removeEngineSlots`、`spacers_manual_campaign.txt` 0 字节文件在隔离解包目录缺席） | 5 | `RC9` 与 `DATA` 均已保留原版配置；官方 RC9 ZIP 实存 0 字节 `spacers_manual_campaign.txt` | `无旧译或确认不再用` | 保持 RC9 原版，不回迁误删或格式改写；重建干净 RC9 解包目录时从官方 ZIP 完整提取 |
+
+## 可复现验证记录
+
+在全新隔离 TEMP 目录执行以下只读/隔离重放，全部通过（未写入仓库 `localization/`、旧 TEMP、live 指针或游戏目录）：
+
+1. `inventory_unmapped_migration`：780 个旧端唯一路径，基准 17,847 条，实存空译 0，确认停用 0，增补候选 `review_manual_setting: 2`、`review_same_record: 35`；`unmapped-audit.json`、`unmapped-evidence.json`、`unmapped-old-deltas.diff` 与原报告逐字节一致（`unmapped-by-file.json` 仅反映上述 `spacers_manual_campaign.txt` 隔离解包目录缺失差异）。
+2. `migrate_name_gen` + RC9 Zulu 17.0.10 JRE `VerifyNameGen`：1,212 条规格，35 条可预测选中与 `$parent`/`$L` 展开及占用校验通过；输出 CSV 与 `DATA` 隔离层逐字节一致。
+3. `migrate_rc9_localization_switches` + RC9 Zulu 17.0.10 JRE `VerifyLocalizationSwitchesRc9`：基于 `DATA` 含 48 色表的 `settings.json` 仅改写 2 个布尔值，回读 `cjkMode=true, showCNTranslationCredits=true, palette=48`；与既有开关隔离层逐字节一致。
+4. `MigrateUiArtworkRc9`：4 张同尺寸 UI 图通过格式、尺寸与逐像素 alpha 校验，输出与既有隔离层逐字节一致。
+5. `MigrateStaticFontsRc9Test`（17 例正反控通过）+ `MigrateStaticFontsRc9`（`lanting`/`simsong`/`zongyi` 各 10 套 20 文件，均与既有隔离层逐字节一致）。
+6. 单元测试：`test_inventory_unmapped_migration`、`test_migrate_name_gen`、`test_migrate_rc9_localization_switches` 共 17 项通过；`packaging/tests` 共 15 项通过。

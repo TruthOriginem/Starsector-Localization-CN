@@ -239,7 +239,12 @@
     "path": "data/strings/tooltips.json",
     "text_paths": [
       "$.*.*.title",
-      "$.*.*.body"
+      "$.*.*.body",
+      "$.logistics.credits",
+      "$.logistics.crew",
+      "$.logistics.marines",
+      "$.misc.jumpPointNormal",
+      "$.misc.jumpPointStar"
     ]
   },
   {

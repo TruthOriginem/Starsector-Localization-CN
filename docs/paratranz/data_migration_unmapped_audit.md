@@ -1,6 +1,6 @@
 # RC8 → RC9 数据台账补充盘点
 
-本盘点补充 [17,847 条数据译文台账](data_migration_rc9_audit.md)。取 `0.985` 分支的 RC8 `original/` 和 `localization/` 隔离副本，目标使用未覆盖汉化的 Windows 0.98.5a-RC9 `starsector-core`。工具按实际 loader 展开通配映射，逐条核对基准台账中的 RC8 路径、key、原文和旧译。盘点工具只生成报告；已核定的名称由独立工具试写到隔离目录。
+本盘点补充 [17,847 条数据译文台账](data_migration_rc9_audit.md)。取 `0.985` 分支的 RC8 `original/` 和 `localization/` 隔离副本，目标使用未覆盖汉化的 Windows 0.98.5a-RC9 `starsector-core`。工具按实际 loader 展开通配映射，逐条核对基准台账中的 RC8 路径、key、原文和旧译。盘点工具只生成报告；已核定的名称由独立工具试写到隔离目录。已映射文件中的额外遗漏另见[逐项覆盖对账](data_migration_unmapped_reconciliation.md)，其中五条工具提示旧译已完成独立试写与原生回读。
 
 ## 隔离实跑结果
 
