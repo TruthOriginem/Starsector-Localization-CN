@@ -77,6 +77,18 @@ STONEWALL_OLD_PUBLISHER = 'GAFCSiyavongStonewallGreetOption2'
 STONEWALL_OLD_BUCKET = 'GAFCSiyavongStonewallGreetOptions'
 STONEWALL_STUB = 'GAFCsiyStonewallGreetOption2'
 STONEWALL_LATER_EXIT = 'GAFCSiyavongStonewallOption6'
+OFFICER_RETIRED_PUBLISHERS = ('ome_cantHire', 'ome_wontHireMerc')
+OFFICER_LEGACY_DENY_TEXTS = (
+    "I can't hire on any more officers at the moment.",
+    '目前我无法雇用更多的军官了。',
+)
+OFFICER_ACTIVE_HIRE_BUCKET = (
+    'ome_askSkills',
+    'ome_askHire',
+    'ome_askHireMerc',
+    'ome_cantHireAdmin',
+    'ome_wontHire',
+)
 
 
 def rule_key(rule: str, field: str) -> Key:
@@ -158,6 +170,7 @@ def known_closures() -> dict[Key, Closure]:
     closures[rule_key(STONEWALL_OLD_PUBLISHER, 'options')] = Closure(
         'not_loaded', 'missing_key'
     )
+    closures[rule_key('ome_cantHire', 'options')] = Closure('not_loaded', 'missing_key')
     for rid, field in UNLOADED_RULES.items():
         closures[rule_key(rid, field)] = Closure('not_loaded', 'missing_key')
     closures[rule_key(ALIAS_OLD, 'options')] = Closure(
@@ -319,6 +332,101 @@ def verify_stonewall_retirement(rows: Mapping[str, Mapping[str, str]]) -> None:
     )
 
 
+def _active_rule_lines(text: str) -> list[str]:
+    return [
+        line.strip()
+        for line in text.splitlines()
+        if line.strip() and not line.lstrip().startswith('#')
+    ]
+
+
+def verify_officer_retired_publishers(
+    rows: Mapping[str, Mapping[str, str]],
+) -> None:
+    """Reject reactivation of retired officer-hire publishers and guard active flow."""
+    for rid in OFFICER_RETIRED_PUBLISHERS:
+        require(rid not in rows, f'旧军官招募发布器仍加载：{rid}')
+    retired_pattern = re.compile(
+        r'(?<![A-Za-z0-9_])(?:'
+        + '|'.join(re.escape(rid) for rid in OFFICER_RETIRED_PUBLISHERS)
+        + r')(?![A-Za-z0-9_])',
+        re.IGNORECASE,
+    )
+    for rid, row in rows.items():
+        for field in ('trigger', 'conditions', 'script', 'text', 'options'):
+            active_lines = _active_rule_lines(row[field])
+            require(
+                not any(retired_pattern.search(line) for line in active_lines),
+                f'{rid}.{field}：仍有活跃规则引用已停用军官招募发布器',
+            )
+            active_blob = '\n'.join(active_lines).casefold()
+            for legacy in OFFICER_LEGACY_DENY_TEXTS:
+                require(
+                    legacy.casefold() not in active_blob,
+                    f'{rid}.{field}：仍有活跃规则保留旧满编拒聘文案',
+                )
+    bucket = [
+        rid for rid, row in rows.items() if row['trigger'] == 'PopulateOptionsHire'
+    ]
+    require(
+        tuple(bucket) == OFFICER_ACTIVE_HIRE_BUCKET,
+        f'仍在役军官招募选项桶偏离预期：{bucket}',
+    )
+    ask_skills_opts = _active_rule_lines(rows['ome_askSkills']['options'])
+    require(
+        len(ask_skills_opts) == 1 and ask_skills_opts[0].startswith('0:ome_askSkills:'),
+        'ome_askSkills 选项配置与原版见证不符',
+    )
+    ask_hire = rows['ome_askHire']
+    ask_hire_conds = _active_rule_lines(ask_hire['conditions'])
+    ask_hire_opts = _active_rule_lines(ask_hire['options'])
+    require(
+        '$ome_hireable score:100' in ask_hire_conds
+        and '!$isMercenary' in ask_hire_conds
+        and not any('atLimit' in line for line in ask_hire_conds)
+        and '#!CallEvent $ome_eventRef atLimit $id'
+        in ask_hire['conditions'].splitlines()
+        and len(ask_hire_opts) == 1
+        and ask_hire_opts[0].startswith('1:ome_askHire:'),
+        'ome_askHire 不再处于去掉上限拦截的在役状态',
+    )
+    ask_merc = rows['ome_askHireMerc']
+    ask_merc_conds = _active_rule_lines(ask_merc['conditions'])
+    ask_merc_opts = _active_rule_lines(ask_merc['options'])
+    require(
+        '$ome_hireable score:100' in ask_merc_conds
+        and '$isMercenary' in ask_merc_conds
+        and len(ask_merc_opts) == 1
+        and ask_merc_opts[0].startswith('1:ome_askHire:'),
+        'ome_askHireMerc 雇佣兵招募分支配置与原版见证不符',
+    )
+    cant_admin = rows['ome_cantHireAdmin']
+    cant_admin_conds = _active_rule_lines(cant_admin['conditions'])
+    cant_admin_opts = _active_rule_lines(cant_admin['options'])
+    require(
+        '$ome_hireable score:100' in cant_admin_conds
+        and 'CallEvent $ome_eventRef atLimit $id' in cant_admin_conds
+        and '$ome_isAdmin' in cant_admin_conds
+        and len(cant_admin_opts) == 1
+        and cant_admin_opts[0].startswith('0:ome_convEnd:'),
+        'ome_cantHireAdmin 仍在役上限检查偏离预期',
+    )
+    wont_hire = rows['ome_wontHire']
+    wont_hire_conds = _active_rule_lines(wont_hire['conditions'])
+    wont_hire_opts = _active_rule_lines(wont_hire['options'])
+    require(
+        '$ome_hireable score:100' in wont_hire_conds
+        and not any('atLimit' in line for line in wont_hire_conds)
+        and '#!CallEvent $ome_eventRef atLimit $id'
+        in wont_hire['conditions'].splitlines()
+        and _active_rule_lines(wont_hire['script'])
+        == ['SetShortcut ome_convEnd "ESCAPE"']
+        and len(wont_hire_opts) == 1
+        and wont_hire_opts[0].startswith('2:ome_convEnd:'),
+        'ome_wontHire 承接离开选项的配置与原版见证不符',
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -346,6 +454,7 @@ def main() -> None:
         overlay = rule_rows(read_rules_file(args.layer / 'overlay' / RULES))
         for rules in (stock, overlay):
             verify_stonewall_retirement(rules)
+            verify_officer_retired_publishers(rules)
         verify_rule_receipts(stock, overlay, receipts)
     except (OSError, ValueError, csv.Error, KeyError) as exc:
         parser.error(str(exc))

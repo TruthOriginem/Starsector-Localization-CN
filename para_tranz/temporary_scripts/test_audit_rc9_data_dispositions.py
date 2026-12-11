@@ -8,6 +8,7 @@ from para_tranz.temporary_scripts.audit_rc9_data_dispositions import (
     Resolution,
     reconcile,
     rule_key,
+    verify_officer_retired_publishers,
     verify_rule_receipts,
     verify_stonewall_retirement,
 )
@@ -21,6 +22,114 @@ HELD = rule_key('pending_rule', 'text')
 RETIRED = ('csv', 'data/sample.csv', 'sample.csv#removed$text')
 ALIAS = ('json', 'data/old.variant', 'data/old.variant$.displayName')
 CANONICAL = ('json', 'data/new.variant', 'data/new.variant$.displayName')
+
+
+class OfficerRetiredPublishersTest(unittest.TestCase):
+    def setUp(self) -> None:
+        def row(
+            trigger: str, conditions: str, script: str, options: str
+        ) -> dict[str, str]:
+            return {
+                'trigger': trigger,
+                'conditions': conditions,
+                'script': script,
+                'text': '',
+                'options': options,
+            }
+
+        self.rows = {
+            'ome_askSkills': row(
+                'PopulateOptionsHire',
+                '$ome_hireable score:100\n!$askedSkills',
+                '',
+                '0:ome_askSkills:"Depends. What can you do?"',
+            ),
+            'ome_askHire': row(
+                'PopulateOptionsHire',
+                '$ome_hireable score:100\n!$isMercenary\n'
+                '#!CallEvent $ome_eventRef atLimit $id',
+                '',
+                '1:ome_askHire:Offer to hire $himOrHer',
+            ),
+            'ome_askHireMerc': row(
+                'PopulateOptionsHire',
+                '$ome_hireable score:100\n$isMercenary',
+                'SetStoryColor ome_askHire',
+                '1:ome_askHire:Ask $himOrHer about the contract terms',
+            ),
+            'ome_cantHireAdmin': row(
+                'PopulateOptionsHire',
+                '$ome_hireable score:100\nCallEvent $ome_eventRef atLimit $id\n'
+                '$ome_isAdmin',
+                '',
+                '0:ome_convEnd:"目前我无法聘用更多的管理员了。"',
+            ),
+            'ome_wontHire': row(
+                'PopulateOptionsHire',
+                '$ome_hireable score:100\n#!CallEvent $ome_eventRef atLimit $id',
+                'SetShortcut ome_convEnd "ESCAPE"',
+                '2:ome_convEnd:结束谈话',
+            ),
+        }
+
+    def test_retired_publishers_removed_and_active_flow_intact(self) -> None:
+        self.rows['ome_wontHire']['script'] += '\n# ome_cantHire'
+        verify_officer_retired_publishers(self.rows)
+
+    def test_reactivated_publisher_or_active_reference_rejected(self) -> None:
+        for retired in ('ome_cantHire', 'ome_wontHireMerc'):
+            with self.assertRaises(ValueError):
+                verify_officer_retired_publishers(
+                    self.rows
+                    | {
+                        retired: {
+                            'trigger': 'PopulateOptionsHire',
+                            'conditions': '',
+                            'script': '',
+                            'text': '',
+                            'options': '0:ome_convEnd:Leave',
+                        }
+                    }
+                )
+        bad_ref = {k: dict(v) for k, v in self.rows.items()}
+        bad_ref['ome_askHire']['script'] = 'FireAll ome_cantHire'
+        with self.assertRaises(ValueError):
+            verify_officer_retired_publishers(bad_ref)
+        bad_text = {k: dict(v) for k, v in self.rows.items()}
+        bad_text['ome_askHire']['options'] = (
+            '0:ome_convEnd:"I can\'t hire on any more officers at the moment."'
+        )
+        with self.assertRaises(ValueError):
+            verify_officer_retired_publishers(bad_text)
+
+    def test_commented_negated_or_duplicated_guards_rejected(self) -> None:
+        bad_admin = {k: dict(v) for k, v in self.rows.items()}
+        bad_admin['ome_cantHireAdmin']['conditions'] = (
+            '$ome_hireable score:100\n'
+            '#!CallEvent $ome_eventRef atLimit $id\n'
+            '$ome_isAdmin'
+        )
+        with self.assertRaises(ValueError):
+            verify_officer_retired_publishers(bad_admin)
+
+        bad_ask = {k: dict(v) for k, v in self.rows.items()}
+        bad_ask['ome_askHire']['conditions'] += '\n!CallEvent $ome_eventRef atLimit $id'
+        with self.assertRaises(ValueError):
+            verify_officer_retired_publishers(bad_ask)
+
+        bad_wont = {k: dict(v) for k, v in self.rows.items()}
+        bad_wont['ome_wontHire']['conditions'] += (
+            '\nCallEvent $ome_eventRef atLimit $id'
+        )
+        with self.assertRaises(ValueError):
+            verify_officer_retired_publishers(bad_wont)
+
+        dup_opt = {k: dict(v) for k, v in self.rows.items()}
+        dup_opt['ome_wontHire']['options'] = (
+            '2:ome_convEnd:结束谈话\n0:ome_convEnd:重复'
+        )
+        with self.assertRaises(ValueError):
+            verify_officer_retired_publishers(dup_opt)
 
 
 class StonewallRetirementTest(unittest.TestCase):
