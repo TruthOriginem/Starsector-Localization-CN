@@ -301,6 +301,43 @@ COMMENT_ONLY_UNLOADED_OPTIONS: dict[str, str] = {
     ),
     'kpZigguratSel': '#kpLeaveProt:Continue',
 }
+YARIBAY_FOLLOWUP_RETIRED_RULE = 'YaribayFollowupNotDone'
+YARIBAY_FOLLOWUP_SUCCESSOR_RULE = 'HorusPostGAATGnoDealNag'
+YARIBAY_FOLLOWUP_NAG_CONTROLS: dict[str, str] = {
+    'id': YARIBAY_FOLLOWUP_SUCCESSOR_RULE,
+    'trigger': 'PopulateOptions',
+    'conditions': (
+        '$id == horus_yaribay score:1000\n'
+        '$global.gaATG_returnWithDeal score:1000\n'
+        '$player.metDaud\n'
+        '!$global.askoniaStandoff\n'
+        '!$buggedAboutNoDeal'
+    ),
+    'script': '$buggedAboutNoDeal = true 3',
+    'notes': '',
+}
+YARIBAY_FOLLOWUP_SHARED_EXITS: dict[str, dict[str, str]] = {
+    'convOptionLeave': {
+        'id': 'convOptionLeave',
+        'trigger': 'PopulateOptions',
+        'conditions': '$isPerson\n!$cutCommLinkPolite',
+        'script': 'SetShortcut cutCommLink "ESCAPE"',
+        'text': '',
+        'stock_options': '100:cutCommLink:Cut the comm link',
+        'overlay_options': '100:cutCommLink:切断通讯链接',
+        'notes': '',
+    },
+    'convOptionLeavePolite': {
+        'id': 'convOptionLeavePolite',
+        'trigger': 'PopulateOptions',
+        'conditions': '$isPerson\n$cutCommLinkPolite',
+        'script': 'SetShortcut cutCommLinkPolit "ESCAPE"',
+        'text': '',
+        'stock_options': '100:cutCommLinkPolite:Cut the comm link',
+        'overlay_options': '100:cutCommLinkPolite:切断通讯链接',
+        'notes': '',
+    },
+}
 
 
 def known_closures() -> dict[Key, Closure]:
@@ -335,6 +372,9 @@ def known_closures() -> dict[Key, Closure]:
         closures[rule_key(rid, 'options')] = Closure(
             'not_loaded', 'review_rule_action_or_markup'
         )
+    closures[rule_key(YARIBAY_FOLLOWUP_RETIRED_RULE, 'options')] = Closure(
+        'not_loaded', 'missing_key'
+    )
     closures[rule_key(ALIAS_OLD, 'options')] = Closure(
         'covered_alias', 'missing_key', rule_key(ALIAS_CURRENT, 'options')
     )
@@ -811,6 +851,96 @@ def verify_comment_only_options_retirement(
             )
 
 
+def verify_yaribay_followup_not_done_retirement(
+    stock: Mapping[str, Mapping[str, str]],
+    overlay: Mapping[str, Mapping[str, str]],
+    receipts: set[Key],
+    *,
+    closures: Mapping[Key, Closure] | None = None,
+) -> None:
+    """Keep #9806 YaribayFollowupNotDone$options retired without receipts or writes."""
+    retired_key = rule_key(YARIBAY_FOLLOWUP_RETIRED_RULE, 'options')
+    require(
+        retired_key not in receipts and retired_key not in RELOCATED,
+        f'{YARIBAY_FOLLOWUP_RETIRED_RULE}.options 已核销，不得写入回执或登记迁位',
+    )
+    if closures is not None:
+        require(
+            closures.get(retired_key) == Closure('not_loaded', 'missing_key'),
+            f'{YARIBAY_FOLLOWUP_RETIRED_RULE}.options 核销登记缺失或状态异常',
+        )
+
+    nag_opt_key = rule_key(YARIBAY_FOLLOWUP_SUCCESSOR_RULE, 'options')
+    require(
+        nag_opt_key not in receipts
+        and nag_opt_key not in RELOCATED
+        and (closures is None or nag_opt_key not in closures),
+        f'{YARIBAY_FOLLOWUP_SUCCESSOR_RULE}.options 必须保持空新格且无回执',
+    )
+
+    retired_pattern = re.compile(
+        rf'(?<![A-Za-z0-9_]){re.escape(YARIBAY_FOLLOWUP_RETIRED_RULE)}(?![A-Za-z0-9_])',
+        re.IGNORECASE,
+    )
+    for label, rows in (('RC9 原版', stock), ('试写层', overlay)):
+        require(
+            YARIBAY_FOLLOWUP_RETIRED_RULE not in rows,
+            f'{label}: 旧 Yaribay 规则仍加载：{YARIBAY_FOLLOWUP_RETIRED_RULE}',
+        )
+        for rid, row in rows.items():
+            for field in ('id', 'trigger', 'conditions', 'script', 'text', 'options'):
+                for line in _active_rule_lines(row.get(field, '')):
+                    require(
+                        not retired_pattern.search(line),
+                        f'{label} {rid}.{field}: 仍有活跃规则引用已停用旧规则：{line}',
+                    )
+
+    s_nag = stock.get(YARIBAY_FOLLOWUP_SUCCESSOR_RULE)
+    o_nag = overlay.get(YARIBAY_FOLLOWUP_SUCCESSOR_RULE)
+    require(
+        s_nag is not None and o_nag is not None,
+        f'缺少承接规则：{YARIBAY_FOLLOWUP_SUCCESSOR_RULE}',
+    )
+    assert s_nag is not None and o_nag is not None
+    require(
+        s_nag.get('options') == '' and o_nag.get('options') == '',
+        f'{YARIBAY_FOLLOWUP_SUCCESSOR_RULE}.options 必须为空字符串，不得生出局部退出',
+    )
+    for field, expected_value in YARIBAY_FOLLOWUP_NAG_CONTROLS.items():
+        require(
+            s_nag.get(field, '') == expected_value
+            and o_nag.get(field, '') == expected_value,
+            f'{YARIBAY_FOLLOWUP_SUCCESSOR_RULE}.{field} 控制字段偏离 RC9 原版见证',
+        )
+    nag_text_key = rule_key(YARIBAY_FOLLOWUP_SUCCESSOR_RULE, 'text')
+    require(
+        o_nag.get('text') == s_nag.get('text') or nag_text_key in receipts,
+        f'{YARIBAY_FOLLOWUP_SUCCESSOR_RULE}.text 出现未持回执的改动',
+    )
+
+    for rid, spec in YARIBAY_FOLLOWUP_SHARED_EXITS.items():
+        exit_key = rule_key(rid, 'options')
+        require(exit_key in receipts, f'共用退出规则缺少回执：{rid}.options')
+        s_exit = stock.get(rid)
+        o_exit = overlay.get(rid)
+        require(
+            s_exit is not None and o_exit is not None,
+            f'缺少共用退出规则：{rid}',
+        )
+        assert s_exit is not None and o_exit is not None
+        for field in ('id', 'trigger', 'conditions', 'script', 'text', 'notes'):
+            require(
+                s_exit.get(field, '') == spec[field]
+                and o_exit.get(field, '') == spec[field],
+                f'共用退出规则 {rid}.{field} 发生漂移',
+            )
+        require(
+            s_exit.get('options') == spec['stock_options']
+            and o_exit.get('options') == spec['overlay_options'],
+            f'共用退出规则 {rid}.options 译文或选项结构偏离预期',
+        )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -872,6 +1002,9 @@ def main() -> None:
         )
         verify_caden_retirement(stock, overlay, read_rules_file(args.stock))
         verify_volturn_shrine_options(stock, overlay, receipts, closures=closures)
+        verify_yaribay_followup_not_done_retirement(
+            stock, overlay, receipts, closures=closures
+        )
     except (OSError, ValueError, csv.Error, KeyError) as exc:
         parser.error(str(exc))
     pending = Counter()

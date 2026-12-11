@@ -9,6 +9,10 @@ from para_tranz.temporary_scripts.audit_rc9_data_dispositions import (
     VOLTURN_SHRINE_POST_LPP_RULE,
     VOLTURN_SHRINE_STOCK_OPTION,
     VOLTURN_SHRINE_ZH_OPTION,
+    YARIBAY_FOLLOWUP_NAG_CONTROLS,
+    YARIBAY_FOLLOWUP_RETIRED_RULE,
+    YARIBAY_FOLLOWUP_SHARED_EXITS,
+    YARIBAY_FOLLOWUP_SUCCESSOR_RULE,
     Closure,
     Resolution,
     known_closures,
@@ -20,6 +24,7 @@ from para_tranz.temporary_scripts.audit_rc9_data_dispositions import (
     verify_rule_receipts,
     verify_stonewall_retirement,
     verify_volturn_shrine_options,
+    verify_yaribay_followup_not_done_retirement,
 )
 from para_tranz.temporary_scripts.migrate_data_batch import Candidate
 
@@ -512,3 +517,202 @@ class CommentOnlyOptionsRetirementTest(unittest.TestCase):
                 missing = {k: dict(v) for k, v in self.rows.items() if k != rid}
                 with self.assertRaisesRegex(ValueError, '存在且活跃'):
                     verify_comment_only_options_retirement(missing, self.rows, set())
+
+
+class YaribayFollowupNotDoneRetirementTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.stock = {
+            YARIBAY_FOLLOWUP_SUCCESSOR_RULE: dict(YARIBAY_FOLLOWUP_NAG_CONTROLS)
+            | {'text': 'Stock nag text', 'options': ''},
+            'HorusGreetingDefault': {
+                'id': 'HorusGreetingDefault',
+                'trigger': 'PickGreeting',
+                'conditions': '$id == horus_yaribay score:1000\nFireBest SetPLtitle',
+                'script': (
+                    '$contact_printedFirstReturnGreeting = true 0\n'
+                    'ShowPersonVisual\n'
+                    'FireAll PopulateOptions'
+                ),
+                'text': 'Stock greeting',
+                'options': '',
+                'notes': '',
+            },
+        }
+        self.overlay = {
+            YARIBAY_FOLLOWUP_SUCCESSOR_RULE: dict(
+                self.stock[YARIBAY_FOLLOWUP_SUCCESSOR_RULE]
+            ),
+            'HorusGreetingDefault': dict(self.stock['HorusGreetingDefault']),
+        }
+        for rid, spec in YARIBAY_FOLLOWUP_SHARED_EXITS.items():
+            base = {
+                'id': spec['id'],
+                'trigger': spec['trigger'],
+                'conditions': spec['conditions'],
+                'script': spec['script'],
+                'text': spec['text'],
+                'notes': spec['notes'],
+            }
+            self.stock[rid] = base | {'options': spec['stock_options']}
+            self.overlay[rid] = base | {'options': spec['overlay_options']}
+        self.receipts = {
+            rule_key('convOptionLeave', 'options'),
+            rule_key('convOptionLeavePolite', 'options'),
+        }
+        self.retired_key = rule_key(YARIBAY_FOLLOWUP_RETIRED_RULE, 'options')
+        self.nag_opt_key = rule_key(YARIBAY_FOLLOWUP_SUCCESSOR_RULE, 'options')
+
+    def test_closure_registered_and_allows_unrelated_active_edits(self) -> None:
+        closures = known_closures()
+        self.assertEqual(
+            closures[self.retired_key], Closure('not_loaded', 'missing_key')
+        )
+        self.assertNotIn(self.retired_key, RELOCATED)
+        self.assertNotIn(self.nag_opt_key, closures)
+        verify_yaribay_followup_not_done_retirement(
+            self.stock, self.overlay, self.receipts, closures=closures
+        )
+
+        # Unrelated active rule edits (e.g. HorusGreetingDefault$text or future
+        # receipted #9805 HorusPostGAATGnoDealNag$text) must not be over-frozen.
+        localized_unrelated = {k: dict(v) for k, v in self.overlay.items()}
+        localized_unrelated['HorusGreetingDefault']['text'] = 'Localized greeting'
+        localized_unrelated[YARIBAY_FOLLOWUP_SUCCESSOR_RULE]['text'] = (
+            'Localized nag text'
+        )
+        verify_yaribay_followup_not_done_retirement(
+            self.stock,
+            localized_unrelated,
+            self.receipts | {rule_key(YARIBAY_FOLLOWUP_SUCCESSOR_RULE, 'text')},
+            closures=closures,
+        )
+
+        # Reconcile resolves #9806 to not_loaded and leaves #9805 pending.
+        nag_text_old = rule_key(YARIBAY_FOLLOWUP_RETIRED_RULE, 'text')
+        inv = {
+            self.retired_key: Candidate(
+                *self.retired_key,
+                'missing_key',
+                'cutCommLink:Cut the comm link',
+                'cutCommLink:切断通讯链接',
+                None,
+            ),
+            nag_text_old: Candidate(
+                *nag_text_old,
+                'missing_key',
+                'Old nag text',
+                '旧提醒',
+                None,
+            ),
+            rule_key('convOptionLeave', 'options'): Candidate(
+                *rule_key('convOptionLeave', 'options'),
+                'review_rule_action_or_markup',
+                '100:cutCommLink:Cut the comm link',
+                '100:cutCommLink:切断通讯链接',
+                '100:cutCommLink:Cut the comm link',
+            ),
+            rule_key('convOptionLeavePolite', 'options'): Candidate(
+                *rule_key('convOptionLeavePolite', 'options'),
+                'review_rule_action_or_markup',
+                '100:cutCommLinkPolite:Cut the comm link',
+                '100:cutCommLinkPolite:切断通讯链接',
+                '100:cutCommLinkPolite:Cut the comm link',
+            ),
+        }
+        res = reconcile(
+            inv,
+            self.receipts,
+            {},
+            {self.retired_key: closures[self.retired_key]},
+        )
+        self.assertEqual(res[self.retired_key], Resolution('not_loaded'))
+        self.assertEqual(res[nag_text_old], Resolution('pending'))
+
+    def test_rejects_invented_receipts_and_old_rule_regression(self) -> None:
+        with self.assertRaisesRegex(ValueError, '不得写入回执'):
+            verify_yaribay_followup_not_done_retirement(
+                self.stock, self.overlay, self.receipts | {self.retired_key}
+            )
+        with self.assertRaisesRegex(ValueError, '必须保持空新格且无回执'):
+            verify_yaribay_followup_not_done_retirement(
+                self.stock, self.overlay, self.receipts | {self.nag_opt_key}
+            )
+        for bad_target in ('stock', 'overlay'):
+            with self.subTest(bad_target=bad_target):
+                s = {k: dict(v) for k, v in self.stock.items()}
+                o = {k: dict(v) for k, v in self.overlay.items()}
+                target = s if bad_target == 'stock' else o
+                target[YARIBAY_FOLLOWUP_RETIRED_RULE] = {
+                    'id': YARIBAY_FOLLOWUP_RETIRED_RULE,
+                    'trigger': 'PickGreeting',
+                    'conditions': '$id == horus_yaribay',
+                    'script': 'ShowPersonVisual',
+                    'text': 'restored',
+                    'options': 'cutCommLink:Cut the comm link',
+                    'notes': '',
+                }
+                with self.assertRaisesRegex(ValueError, '旧 Yaribay 规则仍加载'):
+                    verify_yaribay_followup_not_done_retirement(s, o, self.receipts)
+
+        active_ref = {k: dict(v) for k, v in self.overlay.items()}
+        active_ref['HorusGreetingDefault']['script'] += (
+            '\nFireBest yaribayfollowupnotdone'
+        )
+        with self.assertRaisesRegex(ValueError, '引用已停用旧规则'):
+            verify_yaribay_followup_not_done_retirement(
+                self.stock, active_ref, self.receipts
+            )
+
+    def test_rejects_nag_local_exit_or_control_drift(self) -> None:
+        bad_opt = {k: dict(v) for k, v in self.overlay.items()}
+        bad_opt[YARIBAY_FOLLOWUP_SUCCESSOR_RULE]['options'] = 'cutCommLink:切断通讯链接'
+        with self.assertRaisesRegex(ValueError, '不得生出局部退出'):
+            verify_yaribay_followup_not_done_retirement(
+                self.stock, bad_opt, self.receipts
+            )
+
+        bad_cond = {k: dict(v) for k, v in self.overlay.items()}
+        bad_cond[YARIBAY_FOLLOWUP_SUCCESSOR_RULE]['conditions'] = '$id == horus_yaribay'
+        with self.assertRaisesRegex(ValueError, '控制字段偏离'):
+            verify_yaribay_followup_not_done_retirement(
+                self.stock, bad_cond, self.receipts
+            )
+
+        bad_script = {k: dict(v) for k, v in self.overlay.items()}
+        bad_script[YARIBAY_FOLLOWUP_SUCCESSOR_RULE]['script'] = ''
+        with self.assertRaisesRegex(ValueError, '控制字段偏离'):
+            verify_yaribay_followup_not_done_retirement(
+                self.stock, bad_script, self.receipts
+            )
+
+        bad_unreceipted_text = {k: dict(v) for k, v in self.overlay.items()}
+        bad_unreceipted_text[YARIBAY_FOLLOWUP_SUCCESSOR_RULE]['text'] = '未回执改字'
+        with self.assertRaisesRegex(ValueError, '未持回执的改动'):
+            verify_yaribay_followup_not_done_retirement(
+                self.stock, bad_unreceipted_text, self.receipts
+            )
+
+    def test_rejects_generic_leave_drift_or_missing_receipt(self) -> None:
+        for rid in YARIBAY_FOLLOWUP_SHARED_EXITS:
+            with self.subTest(rid=rid):
+                missing_receipt = self.receipts - {rule_key(rid, 'options')}
+                with self.assertRaisesRegex(ValueError, '缺少回执'):
+                    verify_yaribay_followup_not_done_retirement(
+                        self.stock, self.overlay, missing_receipt
+                    )
+
+                bad_label = {k: dict(v) for k, v in self.overlay.items()}
+                bad_label[rid]['options'] = bad_label[rid]['options'].replace(
+                    '切断通讯链接', '离开'
+                )
+                with self.assertRaisesRegex(ValueError, '译文或选项结构偏离预期'):
+                    verify_yaribay_followup_not_done_retirement(
+                        self.stock, bad_label, self.receipts
+                    )
+
+                bad_ctrl = {k: dict(v) for k, v in self.overlay.items()}
+                bad_ctrl[rid]['script'] = ''
+                with self.assertRaisesRegex(ValueError, '发生漂移'):
+                    verify_yaribay_followup_not_done_retirement(
+                        self.stock, bad_ctrl, self.receipts
+                    )

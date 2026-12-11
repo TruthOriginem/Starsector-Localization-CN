@@ -11,12 +11,12 @@
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
 | 已隔离试写规则译文 | 11,329 | 5,378 条旧选项、5,743 条旧正文、208 条脚本的显示参数；实际写入 5,381 个选项字段、5,744 个正文字段 |
 | 规则同源候选待核对 | 1,092 | 保留逐条留审原因 |
-| 规则原文变化或旧锚点未命中 | 301 | 单独判断用途、改词与 ID 变化 |
+| 规则原文变化或旧锚点未命中 | 300 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| 规则已核销，不重复写入 | 32 | 6 个旧 DevBar 字段、1 个 Siyavong 开场断通讯字段、1 个旧军官满编拒绝招募字段、8 个旧 Standfast 捐赠字段和 6 个旧 Caden 字段不再加载；3 个原规则仍在役但选项格全为 `#` 注释的字段核销 `not_loaded`；1 个佣兵离开选项已由通用同译文覆盖；6 个 Umbra 字段随同译旧键合流 |
-| **合计** | **17,847** | **16,417 条旧译已试写，37 条已核销，1,393 条待核对** |
+| 规则已核销，不重复写入 | 33 | 6 个旧 DevBar 字段、1 个 Siyavong 开场断通讯字段、1 个旧军官满编拒绝招募字段、8 个旧 Standfast 捐赠字段、6 个旧 Caden 字段和 1 个 Yaribay 旧等待提醒退出字段（`YaribayFollowupNotDone$options`）不再加载；3 个原规则仍在役但选项格全为 `#` 注释的字段核销 `not_loaded`；1 个佣兵离开选项已由通用同译文覆盖；6 个 Umbra 字段随同译旧键合流 |
+| **合计** | **17,847** | **16,417 条旧译已试写，38 条已核销，1,392 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 16,421 个写入回执对应 16,417 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。待查均为规则：同源 649、同源但需核对动作或标记 443、改词 249、缺旧锚 52。[首遍逐条决策](../../para_tranz/temporary_scripts/rc9_firstpass/)首遍当时包含 2,039 个写入和 1,502 个留审原因；完整隔离层的 674 个文件中，673 个与基线逐字节相同。原生读取器核对 10,627 个规则 ID 及精确的 2,039 个显示字段差异。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 16,421 个写入回执对应 16,417 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。待查均为规则：同源 649、同源但需核对动作或标记 443、改词 249、缺旧锚 51。[首遍逐条决策](../../para_tranz/temporary_scripts/rc9_firstpass/)首遍当时包含 2,039 个写入和 1,502 个留审原因；完整隔离层的 674 个文件中，673 个与基线逐字节相同。原生读取器核对 10,627 个规则 ID 及精确的 2,039 个显示字段差异。
 
 首遍复跑使用先前数据层和审计层指针目录 `$Pointers`、盘点入口指针 `$UsePointer`、RC9 核心目录 `$Core` 和其随附 Java `$Rc9Java`。输出 `$Run` 须位于 TEMP 且尚不存在：
 
@@ -825,7 +825,7 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 .\para_tranz\temporary_scripts\rule_options_relocated_rc9_native.ps1 -Rc8Core 'game data' -Rc9Core $Core -Layer $NewLayer
 ```
 
-[Yaribay 的两条问话与四处待核](../../para_tranz/temporary_scripts/rule_yaribay_options_rc9.json)单独回放。原版、累计层及候选层的规则桶顺序和 113 个原生控制事件一致，实际对照中立声望门槛、Daud 转交状态、Reynard 首次与再次追问。674 个覆盖文件仅 `rules.csv` 的两格变化。未执行选项后续的剧情或 DEV 揭除隐藏动作，未实机。等待 Daud 的提醒已移入 `PopulateOptions`，有对峙抑制和三天冷却，不再带专用离开选项；旧提醒正文、离开标签及两个 DEV 字段继续待核，未迁到无关的通用文本。
+[Yaribay 的两条问话与四处待核](../../para_tranz/temporary_scripts/rule_yaribay_options_rc9.json)单独回放。原版、累计层及候选层的规则桶顺序和 113 个原生控制事件一致，实际对照中立声望门槛、Daud 转交状态、Reynard 首次与再次追问。674 个覆盖文件仅 `rules.csv` 的两格变化。未执行选项后续的剧情或 DEV 揭除隐藏动作，未实机。等待 Daud 的提醒已移入 `PopulateOptions`，有对峙抑制和三天冷却，不再带专用离开选项；旧离开标签 `#9806`（`YaribayFollowupNotDone$options`）现已按 `not_loaded` 正式核销（见下文），旧提醒正文与两个 DEV 字段继续保留 `pending`，未迁到无关的通用文本。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_yaribay_options_rc9 --baseline $CheckedLayer --stock $Stock --reviewed-jars $ReviewedJars --output $YaribayOut
@@ -894,3 +894,15 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 ```
 
 `$Second40Out` 须为 `TEMP` 下尚不存在的新目录，自动读取当前 live 数据、审计、USE 与最新正式四 Jar 指针并校验输入指纹不漂移。
+
+### Yaribay 旧等待提醒退出选项核销（#9806 `not_loaded`）
+
+依据[Arroyo/Dolos/Yaribay 9 键证据表](data_migration_rule_missing_arroyo_dolos_yaribay.tsv)与 `second40` 基线（`16,421` 条既有回执），将零基 `#9806` `rules.csv#YaribayFollowupNotDone$options` 正式核销为无回执 `not_loaded`：RC8 旧规则为不调用 `PopulateOptions` 的 `PickGreeting`，RC9 已整行删除且全 RC9 674 个数据文件与四份 Jar 均无引用；新承接规则 `HorusPostGAATGnoDealNag` 保留空 `options` 与三天冷却（`$buggedAboutNoDeal = true 3`），离开选项统一由已入库的通用 `PopulateOptions` 规则 `convOptionLeave`（`100:cutCommLink:切断通讯链接`）与 `convOptionLeavePolite`（`100:cutCommLinkPolite:切断通讯链接`）提供。本次仅更新审计核销，不写新词条回执，候选 `674` 个 overlay 文件、`16,421` 条回执文件与 `changes.json` 均与 `second40` 基线逐字节一致；同证据表中其余 `6` 条迁位待审与 `2` 条 DEV 重构继续保留 `pending`。
+
+共享审计入口 `audit_rc9_data_dispositions.py` 同时保留 `verify_text40_overlay`、`verify_second40_text_overlay`、`verify_review20_options_overlay`、`verify_comment_only_options_retirement` 与新增的 `verify_yaribay_followup_not_done_retirement`。经 `VerifyRc9DisplayBodyReadback` 完成原生 `10,627` 条规则全表回读（`stock→candidate` `11,333` 个历史显示差分保持不变），并由[原生探针](../../para_tranz/temporary_scripts/rc9_yaribay_followup_not_done/VerifyYaribayFollowupNotDoneNative.java)在 RC9 原版、基线与候选三端实测 `YaribayFollowupNotDone` 全桶不加载、`HorusPostGAATGnoDealNag$options` 为空、两条通用退出分支真实派发、对峙抑制与四条 `HorusGreeting*` 变体（`502` 条加载期同形变量告警与控制轨迹三端一致），`1` 组正控与 `8` 组负控（含凭空回执、新格长出退出项、旧行回归及泛用退出/新正文未持回执改写）全部通过。全量对账共 `17,847` 行、`16,421` 回执、`16,417` 条 `verified_write`、`38` 条其他关闭（`28 not_loaded + 9 covered_alias + 1 retain_rc9`）与 `1,392` 条 `pending`（`same_key_same_source_candidate` `649`、`review_rule_action_or_markup` `443`、`changed_source` `249`、`missing_key` 降至 `51`）。未运行完整客户端。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc9_yaribay_followup_not_done.replay --output $Yaribay9806Out
+```
+
+`$Yaribay9806Out` 须为 `TEMP` 下尚不存在的新目录，自动读取当前 live 数据、审计、USE 与最新正式四 Jar 指针并校验输入指纹不漂移。
