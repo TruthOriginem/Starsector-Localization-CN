@@ -1,0 +1,22 @@
+old_key	stock_and_formal_ordinal	original_json	disposition
+starfarer_obf.jar#004715	550	"Level "	Level 拼上本级整数存 local 31；@599 用它比较真实标题，决定标签路径；不能只翻 LDC。
+starfarer_obf.jar#004716	561	"Mastery"	@562 String.equals 比较 Mastery，决定是否覆盖 local 31；控制值。
+starfarer_obf.jar#004717	564	"Mastery"	第二个 Mastery 存 local 31，仍进入 @599 标题比较，也在 @660 显示；与比较解耦前不写。
+starfarer_obf.jar#004718	686	"per skill level"	技能等级默认后缀存 local 34；多种 SHIP/舰队和其他效果部件再追加，保留到六处显示拼接及高亮的独立验证。
+starfarer_obf.jar#004719	690	"per aptitude level"	由 local 4 选择的天赋等级后缀，与 #004718 一组验证。
+starfarer_obf.jar#004720	899	", "	十个同字逗号位点之一，分属不同效果及高亮文本构造；这次不更动标点，不按值合并。
+starfarer_obf.jar#004721	920	", "	十个同字逗号位点之一，分属不同效果及高亮文本构造；这次不更动标点，不按值合并。
+starfarer_obf.jar#004722	1100	", "	十个同字逗号位点之一，分属不同效果及高亮文本构造；这次不更动标点，不按值合并。
+starfarer_obf.jar#004723	1121	", "	十个同字逗号位点之一，分属不同效果及高亮文本构造；这次不更动标点，不按值合并。
+starfarer_obf.jar#004726	1394	"."	@1395 endsWith(".") 后删尾字符，是 Mod 描述的裁剪条件；不能把句点替换为全角。
+starfarer_obf.jar#004729	1559	"."	@1560 endsWith(".") 后删尾字符，是能力描述的裁剪条件；不能把句点替换为全角。
+starfarer_obf.jar#004730	1776	", "	十个同字逗号位点之一，分属不同效果及高亮文本构造；这次不更动标点，不按值合并。
+starfarer_obf.jar#004731	1797	", "	十个同字逗号位点之一，分属不同效果及高亮文本构造；这次不更动标点，不按值合并。
+starfarer_obf.jar#004732	2055	", "	十个同字逗号位点之一，分属不同效果及高亮文本构造；这次不更动标点，不按值合并。
+starfarer_obf.jar#004733	2076	", "	十个同字逗号位点之一，分属不同效果及高亮文本构造；这次不更动标点，不按值合并。
+starfarer_obf.jar#004734	2337	", "	十个同字逗号位点之一，分属不同效果及高亮文本构造；这次不更动标点，不按值合并。
+starfarer_obf.jar#004735	2358	", "	十个同字逗号位点之一，分属不同效果及高亮文本构造；这次不更动标点，不按值合并。
+starfarer_obf.jar#004736	2480	"skills"	前置条件复数词，与 #004737–39 及动态天赋名/原数字高亮同组。
+starfarer_obf.jar#004737	2485	"skill"	前置条件单数词，reqPoints == 1 时覆盖复数；同组暂挂。
+starfarer_obf.jar#004738	2507	"Requires at least "	前置条件正文前缀，以整数和可选天赋名拼接；同组暂挂。
+starfarer_obf.jar#004739	2511	" lower tier "	前置条件中缀，之后接可空天赋名和单双数词；同组暂挂。
