@@ -197,6 +197,8 @@ c	com/fs/starfarer/api/impl/campaign/CoreReputationPlugin	shadow/starfarer_api/c
 	m	(Lcom/fs/starfarer/api/campaign/FactionAPI;Lcom/fs/starfarer/api/characters/PersonAPI;Lcom/fs/starfarer/api/campaign/TextPanelAPI;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)V	addCurrentStanding	method_000085
 	m	(FLcom/fs/starfarer/api/campaign/FactionAPI;Lcom/fs/starfarer/api/characters/PersonAPI;Lcom/fs/starfarer/api/campaign/comm/CommMessageAPI;Lcom/fs/starfarer/api/campaign/TextPanelAPI;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;ZFLjava/lang/String;)V	addNoChangeMessage	method_000086
 	m	(Lcom/fs/starfarer/api/campaign/FactionAPI;Lcom/fs/starfarer/api/campaign/RepLevel;Lcom/fs/starfarer/api/characters/PersonAPI;Lcom/fs/starfarer/api/campaign/TextPanelAPI;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;FZ)V	addRequiredStanding	method_000087
+c	com/fs/starfarer/api/impl/campaign/CoreRuleTokenReplacementGeneratorImpl	shadow/starfarer_api/class_000053
+	m	(Ljava/lang/String;Ljava/lang/Object;Ljava/util/Map;)Ljava/util/Map;	getTokenReplacements	method_000088
 c	com/fs/starfarer/api/impl/campaign/CoreScript	shadow/starfarer_api/class_000054
 	m	(Lcom/fs/starfarer/api/campaign/StarSystemAPI;Z)V	markSystemAsEntered	method_000090
 	m	()V	reportEconomyMonthEnd	method_000091

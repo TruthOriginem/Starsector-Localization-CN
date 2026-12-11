@@ -146,8 +146,8 @@ ParaTranz 导入。复核通过也不代表每条译文已经确认了显示用�
 在完成结构补丁或守卫的 Windows RC9 Jar 上，对 RC8 的全部 12,518 个普通加载点重新绑定。
 现行基底含第 16 项战役规则 UTF-8 修复。该结构修复仅改变 `LoadingUtils.class`；反向还原合并器的两条调用相关指令并移除新增辅助方法后，类的规范化字节码与原结构基底一致。
 两版都由同一结构补丁改动的方法，须对照补丁记录和原版方法，且补丁后整方法经符号重映射一致，才可直接沿用。
-最新隔离包从同一结构基底重新生成，**11,587 个旧加载点**已有普通绑定（含自动存档和 Codex 船体插件表头专补提供的独立显示槽），另有 5 个 RC9 目录新增点（相位场高亮、D-插件修复停靠提示、Coureuse 阵营高亮、Codex 的 D-插件高亮和 `FactionCommissionIntel.getName` 的 RC9 废除通知后缀）。未以跨版本指令序号、同文唯一性或整方法等价
-单独作为变化方法词条的写入依据。最新 `formal` 完整快照含 11,610 个普通目录项（`jar-all-dispositions.tsv` 12,518 条 = 普通 11,605 + `pending_locations` 666 + `closed_without_ordinary` 247，另加 5 条 RC9 新增位点；由仓库当前 `para_tranz/jar_v3/stable/` 与 `post-display/` 组件表经 `v3_catalog.merge_manifest` 合成的 API 7,092 / 混淆 4,518 清单与 `formal` 清单逐字节一致）；模拟审阅及四 Jar 重建写入 11,019 条（API 6,643、混淆 4,376），另有 591 条待格式单审（API 449、混淆 142，其中战果评分与任务高分弹窗 3 项见[逐键暂挂台账](jar_v3_obf_score_dialog_holds.tsv)）。草稿快照回导写入 0，各批文内所述写入计数均指对应历史批次范围。
+最新隔离包从同一结构基底重新生成，**11,591 个旧加载点**已有普通绑定（含自动存档和 Codex 船体插件表头专补提供的独立显示槽），另有 5 个 RC9 目录新增点（相位场高亮、D-插件修复停靠提示、Coureuse 阵营高亮、Codex 的 D-插件高亮和 `FactionCommissionIntel.getName` 的 RC9 废除通知后缀）。未以跨版本指令序号、同文唯一性或整方法等价
+单独作为变化方法词条的写入依据。最新 `formal` 完整快照含 11,614 个普通目录项（`jar-all-dispositions.tsv` 12,518 条 = 普通 11,609 + `pending_locations` 662 + `closed_without_ordinary` 247，另加 5 条 RC9 新增位点；由仓库当前 `para_tranz/jar_v3/stable/` 与 `post-display/` 组件表经 `v3_catalog.merge_manifest` 合成的 API 7,096 / 混淆 4,518 清单与 `formal` 清单逐字节一致）；模拟审阅及四 Jar 重建写入 11,023 条（API 6,647、混淆 4,376），另有 591 条待格式单审（API 449、混淆 142，其中战果评分与任务高分弹窗 3 项见[逐键暂挂台账](jar_v3_obf_score_dialog_holds.tsv)）。草稿快照回导写入 0，各批文内所述写入计数均指对应历史批次范围。
 
 | 对账结果 | API Jar | 混淆 Jar | 合计 |
 | --- | ---: | ---: | ---: |
@@ -258,7 +258,8 @@ ParaTranz 导入。复核通过也不代表每条译文已经确认了显示用�
 | 月报月末收支消息（`CoreScript.reportEconomyMonthEnd` `#000517–#000518`） | 2 | 0 | 2 |
 | 势力委任标题五旧点（`FactionCommissionIntel.getName` `#001996–#002000`） | 5 | 0 | 5 |
 | 市场商品悬停十三旧点（`MarketTooltipFactory$8.createImpl` `#000579–#000582`、`#000585`、`#000587–#000590`、`#000592–#000595`） | 0 | 13 | 13 |
-| 仍待定位、确认用途或构建专用显示槽 | 325 | 341 | 666 |
+| 活跃人物称呼四旧点（`CoreRuleTokenReplacementGeneratorImpl.getTokenReplacements` `#000492`、`#000495`、`#000506`、`#000509`） | 4 | 0 | 4 |
+| 仍待定位、确认用途或构建专用显示槽 | 321 | 341 | 662 |
 | 非玩家殖民条件的备用高亮原文不匹配，保留 | 1 | 0 | 1 |
 | 旧用途已移除、停用或被不同用途替代 | 5 | 10 | 15 |
 | 原版存读档不再使用的旧界面或未挂载标签 | 0 | 31 | 31 |
@@ -268,9 +269,11 @@ ParaTranz 导入。复核通过也不代表每条译文已经确认了显示用�
 | **旧加载点合计** | **7,468** | **5,050** | **12,518** |
 
 用旧加载点清单与最新普通写入按唯一 key 对账。未进入普通写入但已有处置的 [247 个旧点](jar_v3_closed_without_ordinary.tsv)另外列出，
-其中 68 个已由专用 ASM 覆盖，其余按控制值、原版隐藏列头或诊断保留、旧用途停用、显示前覆盖或合流分类。剩余 **666 个旧点待查**：[候选方法](jar_v3_pending_locations.tsv)含 482 处同方法唯一同文和 184 处多同文。同文计数不作为写入依据。
+其中 68 个已由专用 ASM 覆盖，其余按控制值、原版隐藏列头或诊断保留、旧用途停用、显示前覆盖或合流分类。剩余 **662 个旧点待查**：详见[待定位清单](jar_v3_pending_locations.tsv)。同文计数不作为写入依据。
 
 - **市场商品悬停（`MarketTooltipFactory$8.createImpl`）。** [13 个混淆 Jar 旧显示点](jar_v3_obf_market_tooltip_factory8_evidence.tsv)按实际字节码序号与 `addPara`/高亮消费链接入普通目录并从待定位清单移除（不新增专用 ASM）：首 4 键构成原子审阅组 `colony-header-location`（`#000579` @53 单个 ASCII 空格 `" "`、`#000580` @67 `" 超空间内"`、`#000581` @79 `"是一个规模为 %s 的 %s 殖民地，位于"`、`#000582` @83 `"。其目前的稳定性为 %s 。"`），在保持组内非空与 `fs.common_obf.jar` 渲染器 ASCII 词界高亮的同时避免星系/星云拼接双空格；其余 9 个独立段（`#000585` @312、`#000587` @533、`#000588` @659、`#000589` @677、`#000590` @692、`#000592` @741、`#000593` @793、`#000594` @817、`#000595` @850）去除花括号并按需保留 `%s` 数量、顺序与半角空格高亮边界，相邻已写点（`#000583`、`#000584`、`#000586`、`#000591`、`#000596`）与同族 `MarketTooltipFactory$7`（`#000575–#000578`）及既有 `held` 项（含战果弹窗 3 项）原样保持。`Rc9WriteDependencies` 仅对这 13 个位点实施最窄护栏，不放宽全局 null/空白/占位符守卫。由 `Rc9BuildMain` 从同一 Windows RC9 原版前向重建基线与候选四 Jar：基线四包与原正式产物逐字节一致，候选四包仅 `starfarer_obf.jar` 的 `MarketTooltipFactory$8.class` 条目变化（13 条目标 LDC；`VerifyMarketTooltipFactory8` 规范逆写与静态 `BytecodeVerifier` 通过），其余三包与条目不变；OBF 清单 4,505 → 4,518、OBF 写入 4,363 → 4,376、API 清单 7,092 / 写入 6,643 / 暂挂 449 与 OBF 暂挂 142 不变、草稿回导 0、12,518 旧账仅该 13 键由 `pending_locations` 转为 `ordinary`（11,605 / 666 / 247）、5 条 RC9 新增键不变、`review_groups` 仅增 `colony-header-location` 四键，9 项 `Rc9BuildMain` 负控与 4 项快照缺成员负控均被拒绝。随附 JRE 以输出四包运行 LWJGL `Pbuffer(800, 600)` 7 场景 121 标签及无空格/未初始化负控离屏对照全数通过；探针输入采用代理 `SectorAPI`/`FactionAPI`/`LocationAPI`/`MarketAPI` 与 `ProbeSpec`/`ProbeCommodity`（含原版对 `"Station 6"` 名称数字碰撞的既有一致行为），尚未在完整游戏客户端实机验收。
+
+- **活跃人物称呼 M1a 四键（`CoreRuleTokenReplacementGeneratorImpl.getTokenReplacements`）。** [四键台账](jar_v3_api_core_rule_person_honorific4_evidence.tsv)将 `#000492` @851、`#000506` @922 的 brother/sister 与 `#000495` @866、`#000509` @937 的 Sir/Ma'am 接入普通目录，分别译为「兄弟」「姐妹」「先生」「女士」。两组男女称谓各自成对受快照与构建护栏保护；共享常量池的玩家槽、同方法其余 51 键及 BaseHub 均保持。基于现行第三组 DATA 的 15 条规则、16 处消费核对写入回执；从相同 RC9 原版前向构建，基线四包与市场正式层逐字节一致，候选仅 API 目标类四条 LDC 变化，逆向校验及随附 JRE 代理正反例通过。完整客户端尚未验收，详见[说明](jar_v3_api_core_rule_person_honorific4_review.md)。
 
 - **势力委任标题（`FactionCommissionIntel.getName`）。** [五旧点与一新点](jar_v3_api_faction_commission_name_evidence.tsv)接入 API 普通目录与 `starfarer.api.jar.tiny`（补齐 `method_000500` `getName()Ljava/lang/String;`）并从待定位清单移除：`#001996`（ord 8 `' Commission'` → `' 雇佣协议'`）、`#001997`（ord 30 `' - Annulled'` → `' - 已废除'`）、`#001998`（ord 39 同）、`#001999`（ord 48 `' - Resigned'` → `' - 已解除'`）、`#002000`（ord 64 `' - Accepted'` → `' - 已接受'`）及 RC9 新增分支 `starfarer.api.jar#900003`（ord 80 `@192` `' - Annulled'` → `' - 已废除'`；经当前正式层与仓库 API 命名空间核查未冲突，独立于 OBF 同号条目）。三处同文 `' - Annulled'` 按指令序号独立写槽（非按常量池批量替换），保留月报 `#002002`（`reportEconomyTick`）、`getSortString()`（`"Commission"`）、`UPDATE_PARAM_ACCEPTED` / `UPDATE_PARAM_ANNULLED`、`node_id_fleet` / `node_id_stipend_` 及既有 591 条待审 payload（API 449 / OBF 142）；审阅原子组 `faction-commission-name` 与 `Rc9WriteDependencies` 同步阻止少分支及缺失前导 ASCII 空格（含缺失或 NBSP）的写入，并覆盖 `CP 错锚` / 重复序号反例。由 `Rc9BuildMain` 从同一 Windows RC9 原版前向重建四包，仅 `FactionCommissionIntel.class` 的 6 条目标 `LDC` 变化，规范化逆向比对与其余三包逐字节一致（API 清单 7,092 / 写入 6,643、OBF 4,505 / 4,363、草稿回导 0、12,518 台账仅目标 5 条由 `pending_locations` 转为 `ordinary` 成为 11,592 / 679 / 247、RC9 新增键表仅增 `API#900003` 总 5 条）；直接以候选输出四包（非 classpath 覆盖）通过真实 `StarfarerSettings`、LWJGL 离屏 9 组阵营 HUD/列表/详情/星图提示与窄宽布局及 `SDResolution` 崩溃通知接续 `@48` 收尾态校验（未实机游玩）。
 

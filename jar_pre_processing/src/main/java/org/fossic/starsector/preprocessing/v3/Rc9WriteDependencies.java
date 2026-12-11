@@ -52,6 +52,7 @@ final class Rc9WriteDependencies {
         validateBaseIndustryShortage(api);
         validateCommodityShowTotal(api);
         validateFactionCommissionName(api);
+        validateCoreRuleActivePersonHonorifics(api);
         for (var group : GROUPS) {
             if (!group.selected(api)) continue;
             for (var key : group.members()) {
@@ -78,8 +79,37 @@ final class Rc9WriteDependencies {
         validateBaseIndustryShortage(plan);
         validateCommodityShowTotal(plan);
         validateFactionCommissionName(plan);
+        validateCoreRuleActivePersonHonorifics(plan);
         for (var group : GROUPS) {
             require(!group.selected(plan), "write dependency " + group.name() + " requires Rc9BuildMain");
+        }
+    }
+
+    private record TokenBranch(String id, String expected) {}
+    private record TokenPairGroup(String name, List<TokenBranch> members) {}
+
+    private static final List<TokenPairGroup> CORE_RULE_HONORIFIC_PAIRS = List.of(
+            new TokenPairGroup("corerule-active-brother-or-sister", List.of(
+                    new TokenBranch("000492", "brother"),
+                    new TokenBranch("000506", "sister"))),
+            new TokenPairGroup("corerule-active-sir-or-madam", List.of(
+                    new TokenBranch("000495", "Sir"),
+                    new TokenBranch("000509", "Ma'am"))));
+
+    private static void validateCoreRuleActivePersonHonorifics(WritePlan plan) {
+        for (var pair : CORE_RULE_HONORIFIC_PAIRS) {
+            boolean anySelected = pair.members().stream().anyMatch(m -> plan.change(api(m.id())) != null);
+            if (!anySelected) continue;
+            for (var member : pair.members()) {
+                var key = api(member.id());
+                var change = plan.change(key);
+                require(change != null && !change.translated().isBlank(),
+                        "write dependency " + pair.name() + ": missing or blank member " + key);
+                require(member.expected().equals(change.expected()),
+                        "write dependency " + pair.name() + ": expected source drift for " + key);
+                require(!change.translated().startsWith("$"),
+                        "write dependency " + pair.name() + ": must not write token key for " + key);
+            }
         }
     }
 
