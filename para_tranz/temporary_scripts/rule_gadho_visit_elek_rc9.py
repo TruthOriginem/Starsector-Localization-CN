@@ -14,6 +14,8 @@ from para_tranz.temporary_scripts.audit_rc9_data_dispositions import (
     rule_key,
     verify_rule_receipts,
 )
+from para_tranz.temporary_scripts.elek_first_option_rc9 import RID as ELEK_FIRST_RID
+from para_tranz.temporary_scripts.elek_first_option_rc9 import ZH as ELEK_FIRST_ZH
 from para_tranz.temporary_scripts.migrate_data_batch import (
     Site,
     csv_sites,
@@ -459,6 +461,8 @@ def guard(
     for rid, expected in route.items():
         require(stock[rid] == (stock[rid] | expected), f'{rid}: 原版见证漂移')
         want_base = stock[rid] | baseline_display.get(rid, {})
+        if rid == ELEK_FIRST_RID and rule_key(rid, 'options')[2] in keys:
+            want_base = want_base | {'options': ELEK_FIRST_ZH}
         require(base[rid] == want_base, f'{rid}: 参与基底或已试写邻项漂移')
         for field in baseline_display.get(rid, {}):
             require(rule_key(rid, field)[2] in keys, f'{rid}.{field}: 邻项缺少回执')

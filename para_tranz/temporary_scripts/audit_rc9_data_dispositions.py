@@ -172,6 +172,9 @@ def rule_key(rule: str, field: str) -> Key:
 
 
 RELOCATED = {
+    rule_key('gaDHOvisitElekIntroz', 'options'): (
+        rule_key('gaDHOvisitElekIntroArrayFirst', 'options'),
+    ),
     rule_key('kdKantaFirstIntroRouteToGAATG', 'options'): (
         rule_key('kdKantaAudienceInGAATG', 'options'),
     ),
@@ -391,6 +394,43 @@ def reconcile(
             )
             resolved[source] = Resolution('covered_alias', anchor)
     return {key: resolved.get(key, Resolution('pending')) for key in inventory}
+
+
+def verify_elek_first_relocation(
+    inventory: dict[Key, Candidate],
+    stock: dict[str, dict[str, str]],
+    overlay: dict[str, dict[str, str]],
+    receipts: set[Key],
+) -> None:
+    """Validate the reviewed Elek option and its competing entry routes."""
+    from para_tranz.temporary_scripts.elek_first_option_rc9 import (
+        EN,
+        OLD_ID,
+        RID,
+        ZH,
+        route_witness,
+    )
+
+    if rule_key(RID, 'options') not in receipts:
+        return
+    old = inventory[rule_key(OLD_ID, 'options')]
+    require(
+        old.status == 'missing_key' and old.source == EN and old.translation == ZH,
+        'Elek 旧词条原文或译文漂移',
+    )
+    for rid, (expected, display) in route_witness().items():
+        require(rid in stock and rid in overlay, f'{rid}: 分流规则缺失')
+        require(
+            all(stock[rid].get(field) == value for field, value in expected.items()),
+            f'{rid}: 原版分流见证漂移',
+        )
+        wanted = expected | display
+        if rid == RID:
+            wanted = wanted | {'options': ZH}
+        require(
+            all(overlay[rid].get(field) == value for field, value in wanted.items()),
+            f'{rid}: 分流控制或显示文本漂移',
+        )
 
 
 def verify_rule_receipts(
@@ -675,6 +715,7 @@ def main() -> None:
             else None
         )
         verify_rule_receipts(stock, overlay, receipts)
+        verify_elek_first_relocation(inventory, stock, overlay, receipts)
         verify_standfast_retirement(
             stock, overlay, core_dir=core_dir, receipts=receipts
         )

@@ -184,6 +184,40 @@ class GaDhoVisitElekTests(unittest.TestCase):
             self.baseline_display,
         )
 
+        # The later first-visit relocation is valid only with its exact receipt.
+        rid = target.ELEK_FIRST_RID
+        option_key = target.rule_key(rid, 'options')[2]
+        translated = {key: row.copy() for key, row in base_rows.items()}
+        translated[rid]['options'] = target.ELEK_FIRST_ZH
+        args = (
+            stock_rows,
+            translated,
+            old_rows,
+            donor_rows,
+            keys | {option_key},
+            self.route,
+            self.text_approvals,
+            self.script_approvals,
+            self.baseline_display,
+        )
+        target.guard(*args)
+        with self.assertRaises(ValueError):
+            target.guard(*args[:4], keys, *args[5:])
+        with self.assertRaises(ValueError):
+            target.guard(
+                stock_rows,
+                base_rows,
+                old_rows,
+                donor_rows,
+                keys | {option_key},
+                *args[5:],
+            )
+        for field in ('options', 'conditions', 'script'):
+            bad = {key: row.copy() for key, row in translated.items()}
+            bad[rid][field] += ' changed'
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                target.guard(stock_rows, bad, *args[2:])
+
         # 1. Hold key present in baseline receipts must fail
         hold_key = next(iter(target.EXPECTED_HOLD_KEYS))
         with self.assertRaisesRegex(ValueError, '暂挂键'):
