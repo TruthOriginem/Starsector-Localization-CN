@@ -49,6 +49,7 @@ final class Rc9WriteDependencies {
     static void validate(WritePlan api, WritePlan obf) {
         validatePlanetHazard(obf);
         validateMarketTooltipFactory8(obf);
+        validatePlayerXpBonusMaxMult(obf);
         validateBaseIndustryShortage(api);
         validateCommodityShowTotal(api);
         validateFactionCommissionName(api);
@@ -76,6 +77,7 @@ final class Rc9WriteDependencies {
     static void requireStandalone(WritePlan plan) {
         validatePlanetHazard(plan);
         validateMarketTooltipFactory8(plan);
+        validatePlayerXpBonusMaxMult(plan);
         validateBaseIndustryShortage(plan);
         validateCommodityShowTotal(plan);
         validateFactionCommissionName(plan);
@@ -298,6 +300,45 @@ final class Rc9WriteDependencies {
             idx = text.indexOf('%', after);
         }
         return count == expectedCount;
+    }
+
+    private static final List<String> PLAYER_XP_BONUS_MAX_MULT_IDS =
+            List.of("003077", "003078", "003079", "003080");
+    private static final Map<String, LiteralChange> PLAYER_XP_BONUS_MAX_MULT_EXPECTED = Map.of(
+            "003077", new LiteralChange("triples", "三倍"),
+            "003078", new LiteralChange("quadruples", "四倍"),
+            "003079", new LiteralChange(
+                    "After reaching the maximum level, bonus experience %s your experience gains instead.",
+                    "到达最高等级后，额外经验会将您的经验获得提高至原来的 %s 。"),
+            "003080", new LiteralChange(
+                    "After reaching the maximum level, bonus experience increases your experience gains by %s instead.",
+                    "到达最高等级后，额外经验会将您的经验获取量提高至 %s 。"));
+
+    private static void validatePlayerXpBonusMaxMult(WritePlan plan) {
+        if (PLAYER_XP_BONUS_MAX_MULT_IDS.stream().noneMatch(id -> plan.change(obf(id)) != null)) return;
+        for (var id : PLAYER_XP_BONUS_MAX_MULT_IDS) {
+            var key = obf(id);
+            var change = plan.change(key);
+            require(change != null && !change.translated().isBlank(),
+                    "write dependency player-xp-bonus-max-mult: missing or blank member " + key);
+            var translated = change.translated();
+            require(!translated.contains("{") && !translated.contains("}"),
+                    "write dependency player-xp-bonus-max-mult: " + key + " must not contain control braces");
+            var rule = PLAYER_XP_BONUS_MAX_MULT_EXPECTED.get(id);
+            require(rule.expected().equals(change.expected()),
+                    "write dependency player-xp-bonus-max-mult: expected source drift for " + key);
+            if (id.equals("003079") || id.equals("003080")) {
+                require(hasAsciiBoundedPercentS(translated, 1, true)
+                                && translated.contains(" %s 。")
+                                && rule.translated().equals(translated),
+                        "write dependency player-xp-bonus-max-mult: " + key
+                                + " requires verified ASCII-space-bounded %s sentence");
+            } else {
+                require(rule.translated().equals(translated),
+                        "write dependency player-xp-bonus-max-mult: " + key
+                                + " requires verified multiplier translation \"" + rule.translated() + "\"");
+            }
+        }
     }
 
     // A body selects only its own prerequisites; existing fragment-only builds remain valid.
