@@ -1,0 +1,6 @@
+key	rc9_asm	disposition	atomic_candidate	evidence
+starfarer_obf.jar#003068	185	keep_pending	player-xp-story-paragraph	暂挂五件组：StringBuilder 前缀；随后 @187 读取共享 Misc.STORY，@210 取 LevelupPlugin.getStoryPointsPerLevel，@214 消费。
+starfarer_obf.jar#003069	189	keep_pending	player-xp-story-paragraph	暂挂五件组：紧接 @187 的 Misc.STORY；只改本键会留下 story 和中文混拼。
+starfarer_obf.jar#003070	191	keep_pending	player-xp-story-paragraph	暂挂五件组：第二句前缀，后接 @193 的 Misc.STORY；与另外四片同一 addPara @214。
+starfarer_obf.jar#003071	195	keep_pending	player-xp-story-paragraph	暂挂五件组：第二个 Misc.STORY @193 的后缀，非技能点名词位点。
+starfarer_obf.jar#003072	197	keep_pending	player-xp-story-paragraph	暂挂五件组：第二句末尾（最后追加片段），仍与两个 Misc.STORY 同一正文。

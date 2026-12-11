@@ -1,0 +1,15 @@
+key	rc8_asm	rc9_asm	original_json	rc8_localized_json	proposed_json	review_group	consumer
+starfarer_obf.jar#003060	51	51	"Current level: %s (maximum)."	"当前等级：{%s} (最大值)。"	"当前等级： %s （已达上限）。"	player-xp-at-cap	满级 iff level >= LevelupPlugin.getMaxLevel；local 3 → addPara @65。
+starfarer_obf.jar#003061	68	68	"%s out of %s experience gained."	"%s 经验 - {%s} 经验 (每一百万经验可获得 1 个 故事点)。"	"已获得 %s / %s 点经验。"	player-xp-at-cap	满级经验；(XP−当前级阈值, 下一级阈值−当前级阈值)，原 getWithDGS → addPara @89。不继承旧译的固定一百万经验规则。
+starfarer_obf.jar#003062	93	93	"Current level: %s, maximum is %s."	"当前等级：{%s}，最高 {%s}。"	"当前等级： %s ，最高等级： %s 。"	player-xp-below-cap	未满级；locals 3,4 同序 → addPara @116，保留来自 Mod LevelupPlugin 的等级上限。
+starfarer_obf.jar#003063	119	119	"%s out of %s experience gained towards next level."	"当前：{%s} 经验，升级共需 {%s} 经验。"	"距离下一级：已获得 %s / %s 点经验。"	player-xp-below-cap	未满级；与满级相同的 XP 差值次序及 getWithDGS → addPara @140。
+starfarer_obf.jar#003064	150	150	"points"	"点"	"个技能点"	player-next-level-skill-points	未满级 getPointsAtLevel(level+1) 的缺省分支写 local 20 → 拼接 @163 → addPara @180；排除延期奖励同文 @341。
+starfarer_obf.jar#003065	155	155	"point"	"点"	"个技能点"	player-next-level-skill-points	仅技能点==1 覆盖 local 20 → 拼接 @163 → addPara @180；排除延期奖励同文 @346。
+starfarer_obf.jar#003066	160	160	"You will gain %s skill "	"当您等级提升时，您将获得 {%s} 个技能"	"升级时将获得 %s "	player-next-level-skill-points	StringBuilder 构造实参；绑定保留尾随 U+0020，供数值高亮；→ addPara @180。
+starfarer_obf.jar#003067	164	164	" when you level up."	"。"	"。"	player-next-level-skill-points	接 local 20 的名词片段后再追加句号 → addPara @180。
+starfarer_obf.jar#003068	185	185	"You will gain %s "	"您每升一级将最多可以获得 {%s} 个"	null	-	暂挂五件组：StringBuilder 前缀；随后 @187 读取共享 Misc.STORY，@210 取 LevelupPlugin.getStoryPointsPerLevel，@214 消费。
+starfarer_obf.jar#003069	189	189	" points over the course of each level. "	"点。"	null	-	暂挂五件组：紧接 @187 的 Misc.STORY；只改本键会留下 story 和中文混拼。
+starfarer_obf.jar#003070	191	191	"In addition, you will continue to gain "	"此外，您到达最高等级后，仍可继续获得"	null	-	暂挂五件组：第二句前缀，后接 @193 的 Misc.STORY；与另外四片同一 addPara @214。
+starfarer_obf.jar#003071	195	195	" points "	"点"	null	-	暂挂五件组：第二个 Misc.STORY @193 的后缀，非技能点名词位点。
+starfarer_obf.jar#003072	197	197	"after reaching the maximum level."	"。"	null	-	暂挂五件组：第二句末尾（最后追加片段），仍与两个 Misc.STORY 同一正文。
+starfarer_obf.jar#003073	217	217	"Bonus experience"	"额外经验"	"额外经验"	-	普通标题独立项 → addSectionHeading @220；原 Alignment.MID 和 padding=10 不变，正文不在本批。
