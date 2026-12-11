@@ -989,12 +989,16 @@ def main() -> None:
         from para_tranz.temporary_scripts.rc9_rules_display_text_second40 import (
             guards as second40_guards,
         )
+        from para_tranz.temporary_scripts.rc9_rules_display_text_third40 import (
+            guards as third40_guards,
+        )
 
         verify_batch_overlay(inventory, stock, overlay, receipts)
         verify_text40_overlay(inventory, stock, overlay, receipts)
         second40_guards.verify_second40_text_overlay(
             inventory, stock, overlay, receipts
         )
+        third40_guards.verify_third40_text_overlay(inventory, stock, overlay, receipts)
         verify_review20_options_overlay(inventory, stock, overlay, receipts)
         verify_comment_only_options_retirement(stock, overlay, receipts)
         verify_standfast_retirement(

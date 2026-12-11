@@ -9,14 +9,14 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 11,329 | 5,378 条旧选项、5,743 条旧正文、208 条脚本的显示参数；实际写入 5,381 个选项字段、5,744 个正文字段 |
-| 规则同源候选待核对 | 1,092 | 保留逐条留审原因 |
+| 已隔离试写规则译文 | 11,341 | 5,378 条旧选项、5,755 条旧正文、208 条脚本的显示参数；实际写入 5,381 个选项字段、5,756 个正文字段 |
+| 规则同源候选待核对 | 1,080 | 保留逐条留审原因 |
 | 规则原文变化或旧锚点未命中 | 300 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
 | 规则已核销，不重复写入 | 33 | 6 个旧 DevBar 字段、1 个 Siyavong 开场断通讯字段、1 个旧军官满编拒绝招募字段、8 个旧 Standfast 捐赠字段、6 个旧 Caden 字段和 1 个 Yaribay 旧等待提醒退出字段（`YaribayFollowupNotDone$options`）不再加载；3 个原规则仍在役但选项格全为 `#` 注释的字段核销 `not_loaded`；1 个佣兵离开选项已由通用同译文覆盖；6 个 Umbra 字段随同译旧键合流 |
-| **合计** | **17,847** | **16,417 条旧译已试写，38 条已核销，1,392 条待核对** |
+| **合计** | **17,847** | **16,429 条旧译已试写，38 条已核销，1,380 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 16,421 个写入回执对应 16,417 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。待查均为规则：同源 649、同源但需核对动作或标记 443、改词 249、缺旧锚 51。[首遍逐条决策](../../para_tranz/temporary_scripts/rc9_firstpass/)首遍当时包含 2,039 个写入和 1,502 个留审原因；完整隔离层的 674 个文件中，673 个与基线逐字节相同。原生读取器核对 10,627 个规则 ID 及精确的 2,039 个显示字段差异。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 16,433 个写入回执对应 16,429 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。待查均为规则：同源 637、同源但需核对动作或标记 443、改词 249、缺旧锚 51。[首遍逐条决策](../../para_tranz/temporary_scripts/rc9_firstpass/)首遍当时包含 2,039 个写入和 1,502 个留审原因；完整隔离层的 674 个文件中，673 个与基线逐字节相同。原生读取器核对 10,627 个规则 ID 及精确的 2,039 个显示字段差异。
 
 首遍复跑使用先前数据层和审计层指针目录 `$Pointers`、盘点入口指针 `$UsePointer`、RC9 核心目录 `$Core` 和其随附 Java `$Rc9Java`。输出 `$Run` 须位于 TEMP 且尚不存在：
 
@@ -906,3 +906,15 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 ```
 
 `$Yaribay9806Out` 须为 `TEMP` 下尚不存在的新目录，自动读取当前 live 数据、审计、USE 与最新正式四 Jar 指针并校验输入指纹不漂移。
+
+### RC9 同源规则正文第三组 40 项隔离审查（12 试写 + 28 留审）
+
+依据[第三组 40 项复核说明](data_migration_rule_text_third40_note.md)与[40 项逐键证据台账](data_migration_rule_text_third40_evidence.tsv)，紧接第二组 40 项（`#1073–#2356`）之后从 `same_key_same_source_candidate` `$text` 组按零基索引升序审查 `40` 项（`#2485–#4083`），在 `#9806` 基线（`16,421` 条既有回执、`28` 条 `not_loaded`）上隔离试写 `12` 条 `$text`：其中 `8` 项（`#2514`、`#2522`、`#3001`、`#3011`、`#3150`、`#3249`、`#3255`、`#3431`）严格沿用 canonical 旧译并保持 `#3150` ` 50,000 ` 两侧空格与控制字段不变；另 `4` 项（`#4054`、`#4055`、`#4056`、`#4070`）仅按既有称谓大小写唯一对齐规则修正 `$hisOrHer -> $HisOrHer` 或 `$heOrShe -> $HeOrShe`。其余 `28` 项继续保留 `pending` 且不核销：其中 `2` 项（`#2889`、`#3669`）与既有暂挂重合、`7` 项缺代词中文省译后续候选（`#2502`、`#2551`、`#2581`、`#2612`、`#2617`、`#2619`、`#3870`）仍受 `check_rule_text` 严格守卫拦截而暂缓（不放宽守卫）、另 `19` 项含脏花括号与中文标点边界失效、`oO0o` 高亮目标失配（`#3168`、`#3781`）或混用变量大小写／语义误译继续留审。既有的 `#9806`（`not_loaded`）、`second40`（`4` 写）、`review20`（`8` 写 / `3` `not_loaded`）、`text40`（`9` 写）、`74` 批、`2,039` 条首遍写入与 `changes.json` 完整保留。
+
+共享审计入口 `audit_rc9_data_dispositions.py` 同时保留 `verify_text40_overlay`、`verify_second40_text_overlay`、`verify_review20_options_overlay`、`verify_comment_only_options_retirement`、`verify_yaribay_followup_not_done_retirement` 与新增的 `verify_third40_text_overlay`。经 `VerifyRc9DisplayBodyReadback`（基于 `rc9-mtf8-formal-0985-20261211-203500/bundle/formal/reviewed/starfarer_obf.jar`）完成原生 `10,627` 条规则三端全表回读（`stock→baseline` `11,333` 格、`baseline→candidate` `12` 格、`stock→candidate` `11,345` 格），并由[原生探针](../../para_tranz/temporary_scripts/rc9_rules_display_text_third40/VerifyRc9Third40Probe.java)执行 `23` 组三端原生正控对照（`502` 条加载期同形变量告警、控制事件、选项 ID、小字与内存赋值均一致，`#3150` `oO0o` 精确命中 `[50,000, 50,000]`）、`14` 组独立预览副本 `followup` 省译验证（与正式候选隔离）、`2` 组正控（逆向还原字节一致、重放幂等 `0` 写）与 `30` 组负控（含 `#3781/#3168/#3163/#3164/#2570/#2696/#2703/#3197/#3213/#3669/#2889`、`7` 项省译不放宽、混用大小写、`review20` `3` 项核销键及 `#9806` / `HorusPostGAATGnoDealNag$options` 守卫）全部通过。`674` 个覆盖文件仅 `rules.csv` 改动 `12` 格；全量对账共 `17,847` 行、`16,433` 回执、`16,429` 条 `verified_write`、`38` 条其他关闭（`28 not_loaded + 9 covered_alias + 1 retain_rc9`）与 `1,380` 条 `pending`（`same_key_same_source_candidate` 降至 `637`、`review_rule_action_or_markup` `443`、`changed_source` `249`、`missing_key` `51`）。未运行完整客户端。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc9_rules_display_text_third40.replay --output $Third40Out
+```
+
+`$Third40Out` 须为 `TEMP` 下尚不存在的新目录，自动读取当前 live 数据、审计、USE 与最新正式四 Jar 指针并校验输入指纹不漂移。
