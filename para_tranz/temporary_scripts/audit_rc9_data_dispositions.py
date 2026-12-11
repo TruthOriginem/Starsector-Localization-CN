@@ -986,6 +986,9 @@ def main() -> None:
         from para_tranz.temporary_scripts.rc9_rules_display_text40.guards import (
             verify_text40_overlay,
         )
+        from para_tranz.temporary_scripts.rc9_rules_display_text_fourth40 import (
+            guards as fourth40_guards,
+        )
         from para_tranz.temporary_scripts.rc9_rules_display_text_second40 import (
             guards as second40_guards,
         )
@@ -993,6 +996,7 @@ def main() -> None:
             guards as third40_guards,
         )
 
+        fourth40_guards.verify_fourth40_overlay(inventory, stock, overlay, receipts)
         verify_batch_overlay(inventory, stock, overlay, receipts)
         verify_text40_overlay(inventory, stock, overlay, receipts)
         second40_guards.verify_second40_text_overlay(
