@@ -11,6 +11,8 @@ from para_tranz.temporary_scripts import rule_standfast_rc9 as target
 from para_tranz.temporary_scripts.audit_rc9_data_dispositions import (
     STANDFAST_RETIRED_RULES,
     STANDFAST_VSDC_RULES,
+    rule_key,
+    verify_rule_receipts,
     verify_standfast_retirement,
 )
 
@@ -63,6 +65,22 @@ def _make_base_rows() -> dict[str, dict[str, str]]:
 
 
 class StandfastGuardTests(unittest.TestCase):
+    def test_receipted_shared_text_only(self) -> None:
+        stock = _make_base_rows()
+        overlay = {k: dict(v) for k, v in stock.items()}
+        overlay['convEndPolite']['text'] = '译文'
+        receipt = {rule_key('convEndPolite', 'text')}
+        verify_rule_receipts(stock, overlay, receipt)
+        verify_standfast_retirement(stock, overlay, receipts=receipt)
+        for receipts in (None, {rule_key('convEndPolite', 'options')}):
+            with self.assertRaisesRegex(ValueError, 'convEndPolite 状态异常'):
+                verify_standfast_retirement(stock, overlay, receipts=receipts)
+        with self.assertRaisesRegex(ValueError, '规则字段与回执不符'):
+            verify_rule_receipts(stock, overlay, {rule_key('convEndPolite', 'options')})
+        overlay['convEndPolite']['conditions'] = 'changed'
+        with self.assertRaisesRegex(ValueError, 'convEndPolite 状态异常'):
+            verify_standfast_retirement(stock, overlay, receipts=receipt)
+
     def test_verify_standfast_retirement_accepts_clean_and_rejects_drift(self) -> None:
         stock = _make_base_rows()
         overlay = {k: dict(v) for k, v in stock.items()}

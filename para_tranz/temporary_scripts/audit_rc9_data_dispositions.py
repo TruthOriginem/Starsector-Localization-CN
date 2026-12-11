@@ -536,6 +536,7 @@ def verify_standfast_retirement(
     overlay: Mapping[str, Mapping[str, str]],
     *,
     core_dir: Path | None = None,
+    receipts: set[Key] | None = None,
 ) -> None:
     """Reject retired Standfast offering rules/signatures and guard 45 VSDC rules."""
     retired_pattern = re.compile(
@@ -584,7 +585,16 @@ def verify_standfast_retirement(
     require(
         'convEndPolite' in stock
         and 'convEndPolite' in overlay
-        and overlay['convEndPolite'] == stock['convEndPolite'],
+        and stock['convEndPolite'].keys() == overlay['convEndPolite'].keys()
+        and all(
+            value == overlay['convEndPolite'][field]
+            or (
+                field == 'text'
+                and receipts is not None
+                and rule_key('convEndPolite', 'text') in receipts
+            )
+            for field, value in stock['convEndPolite'].items()
+        ),
         '共用规则 convEndPolite 状态异常',
     )
 
@@ -658,9 +668,11 @@ def main() -> None:
             if len(args.stock.resolve().parents) >= 3
             else None
         )
-        verify_standfast_retirement(stock, overlay, core_dir=core_dir)
-        verify_caden_retirement(stock, overlay, read_rules_file(args.stock))
         verify_rule_receipts(stock, overlay, receipts)
+        verify_standfast_retirement(
+            stock, overlay, core_dir=core_dir, receipts=receipts
+        )
+        verify_caden_retirement(stock, overlay, read_rules_file(args.stock))
     except (OSError, ValueError, csv.Error, KeyError) as exc:
         parser.error(str(exc))
     pending = Counter()
