@@ -19,6 +19,12 @@ from para_tranz.temporary_scripts.migrate_nonrule_followup import (
     read_followup,
     require,
 )
+from para_tranz.temporary_scripts.rule_arroyo_zgr_options_rc9 import (
+    OLD as ARROYO_ZGR_OPTIONS_SOURCE,
+)
+from para_tranz.temporary_scripts.rule_arroyo_zgr_options_rc9 import (
+    TARGETS as ARROYO_ZGR_OPTIONS_TARGETS,
+)
 from para_tranz.temporary_scripts.rule_body_arroyo_zgr_rc9 import (
     RELOCATED as ARROYO_ZGR_BODIES,
 )
@@ -70,6 +76,9 @@ def rule_key(rule: str, field: str) -> Key:
 
 
 RELOCATED = {
+    rule_key(ARROYO_ZGR_OPTIONS_SOURCE, 'options'): tuple(
+        rule_key(r, 'options') for r in ARROYO_ZGR_OPTIONS_TARGETS
+    ),
     **{
         rule_key(SDTU_PRIMARY, field): tuple(rule_key(*site) for site in targets)
         for field, targets in SDTU_TARGETS.items()

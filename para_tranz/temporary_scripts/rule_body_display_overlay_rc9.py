@@ -97,7 +97,14 @@ def verify_readback(
 
 
 def verify_display_dispatch(
-    core: Path, baseline: Path, overlay: Path, jars: Path, witness: Path, probe: str
+    core: Path,
+    baseline: Path,
+    overlay: Path,
+    jars: Path,
+    witness: Path,
+    probe: str,
+    *,
+    same_stock_and_baseline_displays: bool = True,
 ) -> str:
     java = core.parent / 'jre/bin/java.exe'
     names = (
@@ -172,7 +179,9 @@ def verify_display_dispatch(
         modes = ('stock', 'baseline', 'overlay')
         a, b, c = [(scratch / f'trace-{m}.json').read_bytes() for m in modes]
         x, y, z = [(scratch / f'displays-{m}.json').read_bytes() for m in modes]
-        require(a == b == c and x == y != z, '原生派发控制事件或显示回归不符')
+        require(a == b == c and y != z, '原生派发控制事件或显示回归不符')
+        if same_stock_and_baseline_displays:
+            require(x == y, '原版与基底的正文或标签不同')
         return ''.join(logs)
 
 
