@@ -1,4 +1,4 @@
-key	owner	method	descriptor	ordinal	expected_original_json
+key	owner	method	descriptor	match_status	matching_sites
 starfarer.api.jar#000455	shadow/starfarer_api/class_000053	method_000088	(Ljava/lang/String;Ljava/lang/Object;Ljava/util/Map;)Ljava/util/Map;	repeated_text_only	2
 starfarer.api.jar#000456	shadow/starfarer_api/class_000053	method_000088	(Ljava/lang/String;Ljava/lang/Object;Ljava/util/Map;)Ljava/util/Map;	repeated_text_only	2
 starfarer.api.jar#000457	shadow/starfarer_api/class_000053	method_000088	(Ljava/lang/String;Ljava/lang/Object;Ljava/util/Map;)Ljava/util/Map;	repeated_text_only	2
@@ -145,10 +145,6 @@ starfarer.api.jar#001335	shadow/starfarer_api/class_000126	method_000267	(Lcom/f
 starfarer.api.jar#001336	shadow/starfarer_api/class_000126	method_000267	(Lcom/fs/starfarer/api/campaign/econ/Industry$IndustryTooltipMode;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	repeated_text_only	2
 starfarer.api.jar#001337	shadow/starfarer_api/class_000126	method_000267	(Lcom/fs/starfarer/api/campaign/econ/Industry$IndustryTooltipMode;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	unique_text_only	1
 starfarer.api.jar#001342	shadow/starfarer_api/class_000126	method_000267	(Lcom/fs/starfarer/api/campaign/econ/Industry$IndustryTooltipMode;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	unique_text_only	1
-starfarer.api.jar#001605	shadow/starfarer_api/class_000159	method_000369	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/econ/Industry$AICoreDescriptionMode;)V	unique_text_only	1
-starfarer.api.jar#001606	shadow/starfarer_api/class_000159	method_000369	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/econ/Industry$AICoreDescriptionMode;)V	unique_text_only	1
-starfarer.api.jar#001608	shadow/starfarer_api/class_000159	method_000369	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/econ/Industry$AICoreDescriptionMode;)V	repeated_text_only	2
-starfarer.api.jar#001610	shadow/starfarer_api/class_000159	method_000369	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/econ/Industry$AICoreDescriptionMode;)V	repeated_text_only	2
 starfarer.api.jar#001723	shadow/starfarer_api/class_000174	method_000404	(Ljava/lang/String;Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/List;Ljava/util/Map;)Z	unique_text_only	1
 starfarer.api.jar#001724	shadow/starfarer_api/class_000174	method_000404	(Ljava/lang/String;Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/List;Ljava/util/Map;)Z	unique_text_only	1
 starfarer.api.jar#001727	shadow/starfarer_api/class_000174	method_000406	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;)V	unique_text_only	1
