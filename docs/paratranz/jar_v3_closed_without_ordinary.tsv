@@ -215,6 +215,8 @@ starfarer_obf.jar#003866	internal_control	未绑定键位的内部哨兵沿用�
 starfarer_obf.jar#004003	internal_control	未绑定键位的内部哨兵沿用原版。
 starfarer_obf.jar#004004	internal_control	未绑定键位的内部哨兵沿用原版。
 starfarer_obf.jar#004265	overwritten_or_unused	RC9 @453 将旧 Seconds / charge 写入局部槽 27。首次可能读取前，@466→@467 无条件以 Seconds / recharge 覆盖；进入另一支前直接跳到 @492，不能绕过覆盖读取旧值。三版 CFG 校验无异常入口或中段跳入。活跃回充标签保持独立译文。
+starfarer_obf.jar#004286	overwritten_or_unused	compareMode 分支 (bl7==true) 装配点行名；RC8/RC9 入口 @0 ACONST_NULL / @1 ASTORE 3 无条件覆盖参数 o2=null（无任何跳入/异常入口，全 4 Jar 6559 类及 data/ 调用闭包均从 @0 进入），@1009 ALOAD 3 / @1010 IFNULL 必跳 @1020 ICONST_0 -> var51=0，@1138 ILOAD 51 / @1139 IFEQ 必跳 @1176，@1140..@1175 严格不可达；且该签名经 Z.add 参与 travel speed/maneuverability 判断，非普通显示路径
+starfarer_obf.jar#004288	overwritten_or_unused	compareMode 分支 (bl7==true) 射程行名；RC8/RC9 入口 @0 ACONST_NULL / @1 ASTORE 3 无条件覆盖参数 o2=null（无任何跳入/异常入口，全 4 Jar 6559 类及 data/ 调用闭包均从 @0 进入），@1009 ALOAD 3 / @1010 IFNULL 必跳 @1020 ICONST_0 -> var51=0，@1187 ILOAD 51 / @1188 IFEQ 必跳 @1226，@1189..@1225 严格不可达；且该签名经 Z.add 参与 travel speed/maneuverability 判断，非普通显示路径
 starfarer_obf.jar#004308	overwritten_or_unused	RC9 @1678 将旧 Firing cycle 写入局部槽 59，立即由 @1680→@1681 的 Refire delay 覆盖；RC8 是同形的槽 58。原版与重建包不存在覆盖前的读取、跳入或异常入口。只核销旧点，不改活跃标签。
 starfarer_obf.jar#004450	internal_control	双版 class_000495/method_000827(Z) 的 LDC @609（'(?is)Jump Point'）：@611 调 String.replaceAll(regex, 空串)；显示用另一条后缀 @627。保留原版英文。
 starfarer_obf.jar#004483	internal_control	双版 class_000497/method_000830(Z) 的 LDC @228（'unidentified vessel'）：@229 调 String.equals 作为小写比较；命中改读 Description.getText3 @232，显示另走 addPara @246。保留原版英文。
