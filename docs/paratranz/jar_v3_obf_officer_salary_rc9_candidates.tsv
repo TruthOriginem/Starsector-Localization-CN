@@ -1,0 +1,4 @@
+rc9_stock_pc	rc9_formal_pc	ordinal	original_json	fixture_only_draft_json	consumer
+1717	1723	739	"Monthly salary: %s (in civilized space, reduced to %s)"	"月薪： %s （在文明区域内，降至 %s ）"	文明区月薪实参：金额和倍率百分比；独立槽，不借用 #004855。
+1829	1835	794	"Officers receive bonus pay every time they are deployed into combat. The amount is added to your monthly expenses, and is much higher for officers commanding larger ships."	"军官每次被派遣参战都会获得额外薪酬。这笔薪酬计入每月开支，指挥大型舰船的军官获得的金额高得多。"	仅舰船存在且战斗津贴 > 0 时显示的说明。
+1839	1845	799	"Combat bonus pay: %s"	"战斗津贴： %s"	与说明同门；取真实 getCombatPay 的整数经 getDGSCredits。
