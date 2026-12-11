@@ -802,8 +802,12 @@ def main() -> None:
         from para_tranz.temporary_scripts.rc9_rules_display_batch.guards import (
             verify_batch_overlay,
         )
+        from para_tranz.temporary_scripts.rc9_rules_display_text40.guards import (
+            verify_text40_overlay,
+        )
 
         verify_batch_overlay(inventory, stock, overlay, receipts)
+        verify_text40_overlay(inventory, stock, overlay, receipts)
         verify_standfast_retirement(
             stock, overlay, core_dir=core_dir, receipts=receipts
         )
