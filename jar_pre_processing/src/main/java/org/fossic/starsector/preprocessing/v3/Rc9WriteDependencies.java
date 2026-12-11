@@ -39,6 +39,7 @@ final class Rc9WriteDependencies {
 
     static void validate(WritePlan api, WritePlan obf) {
         validatePlanetHazard(obf);
+        validateBaseIndustryShortage(api);
         for (var group : GROUPS) {
             if (!group.selected(api)) continue;
             for (var key : group.members()) {
@@ -61,8 +62,24 @@ final class Rc9WriteDependencies {
 
     static void requireStandalone(WritePlan plan) {
         validatePlanetHazard(plan);
+        validateBaseIndustryShortage(plan);
         for (var group : GROUPS) {
             require(!group.selected(plan), "write dependency " + group.name() + " requires Rc9BuildMain");
+        }
+    }
+
+    private static void validateBaseIndustryShortage(WritePlan plan) {
+        var key1360 = api("001360");
+        var t1360 = plan.change(key1360);
+        if (t1360 != null) {
+            require(t1360.expected().equals("Various shortages") && t1360.translated().equals("全面短缺"),
+                    "write dependency base-industry-shortage: " + key1360 + " requires \"全面短缺\"");
+        }
+        var key1361 = api("001361");
+        var t1361 = plan.change(key1361);
+        if (t1361 != null) {
+            require(t1361.expected().equals(" shortage") && t1361.translated().endsWith(" 短缺"),
+                    "write dependency base-industry-shortage: " + key1361 + " requires suffix \" 短缺\"");
         }
     }
 

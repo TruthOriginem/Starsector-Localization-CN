@@ -22,6 +22,7 @@ starfarer.api.jar#000781	overwritten_or_unused	两版 LDC 后只 ASTORE 8，无�
 starfarer.api.jar#000848	overwritten_or_unused	两版 optionSelected 的 @97 LDC → @98 ASTORE 4。到 @109 覆盖或方法退出均不读取槽 4；createInitialOptions 的同文显示 #000837 独立、继续写入。
 starfarer.api.jar#000851	overwritten_or_unused	两版 optionSelected 的黑洞分支 @108 LDC → @109 ASTORE 4 到方法退出不读取槽 4；createInitialOptions 的同文显示 #000840 独立、继续写入。
 starfarer.api.jar#001206	overwritten_or_unused	RC9 非玩家分支 @179 的 removed 只作为 @181 的备用高亮槽 1；固定正文只含 negated，无 removed。原版和译文均不产生槽 1 的匹配，原值保留；玩家分支的独立词条 #001203 随配对正文写入。
+starfarer.api.jar#001342	asm	保留原版 "shortage" 谓词语义与空值守卫，在 BaseIndustry.createTooltip@907–908 由局部 ASM 投影同时匹配英文 "shortage"、#001360「全面短缺」及 #001361 后缀「 短缺」；不扩大至无关说明，#001343/#001344 随之重绑为 976/1108。
 starfarer.api.jar#001369	asm	管理员加成由商品和市场提示的专用显示补丁覆盖。
 starfarer.api.jar#001370	internal_control	需求减免说明在 RC9 仅供数值统计，原版英文控制值保留。
 starfarer.api.jar#001430	asm	英文控制字段及资格、筛选和 Codex 消费者保持。GenericSpecialItemPlugin.addReqsSection 只在已验证的原生提示中投影着色正文。

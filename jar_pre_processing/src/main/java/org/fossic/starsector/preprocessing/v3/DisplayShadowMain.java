@@ -113,6 +113,7 @@ public final class DisplayShadowMain {
                 parse(new ClassReader(read(stock.resolve(API), fuelEntry))),
                 parse(new ClassReader(read(input.resolve(API), fuelEntry))));
         SkillDisplayPatch.checkStoryConstant(read(input.resolve(API), SkillDisplayPatch.MISC + ".class"));
+        var baseIndustry = apiMap.owner(BaseIndustryShortageDisplayPatch.OWNER);
         var installReq = apiMap.owner(InstallRequirementDisplayPatch.OWNER);
         var installReqUi = InstallRequirementDisplayPatch.preflight(obfMap,
                 parse(new ClassReader(read(inputObf, colonyTooltip.entry()))),
@@ -142,7 +143,9 @@ public final class DisplayShadowMain {
                 bountyProducer.entry(), bake(stock.resolve(API), input.resolve(API), bountyProducer, sites,
                         (map, before, after) -> BountyMapTargetDisplayPatch.producer(map, before, after, bountyPanel, bountyMarker)),
                 installReq.entry(), bake(stock.resolve(API), input.resolve(API), installReq, sites,
-                        (map, before, after) -> InstallRequirementDisplayPatch.apply(map, before, after, installReqUi)));
+                        (map, before, after) -> InstallRequirementDisplayPatch.apply(map, before, after, installReqUi)),
+                baseIndustry.entry(), bake(stock.resolve(API), input.resolve(API), baseIndustry, sites,
+                        BaseIndustryShortageDisplayPatch::apply));
         var obfEdits = Map.ofEntries(
                 Map.entry(playerXp.entry(), bake(stockObf, inputObf, playerXp, sites, PlayerXpStoryDisplayPatch::apply)),
                 Map.entry(monthlyRow.entry(), bake(stockObf, inputObf, monthlyRow, sites,
@@ -198,7 +201,7 @@ public final class DisplayShadowMain {
                 + ", " + fighterWing.entry() + ", " + saveManager.entry() + ", " + saveWidget.entry()
                 + ", " + codexHullmodCaller.entry() + ", " + codexHullmodTable.entry() + ", " + hullmodCommonRow.entry()
                 + ", " + bountyProducer.entry() + ", " + bountyMarker.entry() + ", " + BountyMapTargetDisplayPatch.carrierEntry(bountyMarker)
-                + ", " + installReq.entry() + ", " + monthlyRow.entry() + ", " + skillHeader.entry());
+                + ", " + installReq.entry() + ", " + baseIndustry.entry() + ", " + monthlyRow.entry() + ", " + skillHeader.entry());
     }
 
     @FunctionalInterface
