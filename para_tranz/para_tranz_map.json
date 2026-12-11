@@ -266,7 +266,8 @@
     "type": "json",
     "path": "data/missions/*/descriptor.json",
     "text_paths": [
-      "$.title"
+      "$.title",
+      "$.difficulty"
     ],
     "combined_output": "data/missions/mission_descriptor_combined.json"
   },
