@@ -66,6 +66,9 @@ from para_tranz.temporary_scripts.rule_sdtu_umbra_rc9 import (
 from para_tranz.temporary_scripts.rule_sdtu_umbra_rc9 import (
     TARGETS as SDTU_TARGETS,
 )
+from para_tranz.temporary_scripts.rule_yaribay_options_rc9 import (
+    MOVED as YARIBAY_OPTIONS,
+)
 
 Key = tuple[str, str, str]  # loader, relative path, key
 RULE_FIELDS = frozenset({'options', 'script', 'text'})
@@ -88,6 +91,10 @@ RELOCATED = {
         for old, new in RAO_DOLOS_OPTIONS.items()
     },
     **{rule_key(*old): (rule_key(*new),) for old, new in KANTA_DEV_DISPLAY.items()},
+    **{
+        rule_key(old, 'options'): (rule_key(new, 'options'),)
+        for old, new in YARIBAY_OPTIONS.items()
+    },
     **{
         rule_key(old, 'options'): (rule_key(new, 'options'),)
         for old, (new, _, _) in MOVED.items()

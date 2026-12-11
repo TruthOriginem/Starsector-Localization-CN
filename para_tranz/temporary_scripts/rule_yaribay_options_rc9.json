@@ -1,0 +1,239 @@
+{
+  "moves": [
+    {
+      "old": [
+        "csv",
+        "data/campaign/rules.csv",
+        "rules.csv#YaribayFollowup$options"
+      ],
+      "target": [
+        "csv",
+        "data/campaign/rules.csv",
+        "rules.csv#YaribayDaudFollowup$options"
+      ],
+      "english": "2:yaribay_followup1:\"Heard from our mutual friend yet?\"",
+      "chinese": "2:yaribay_followup1:\"和我们共同的朋友联系上了吗？\"",
+      "selection": "yaribay_followup1",
+      "priority": 2
+    },
+    {
+      "old": [
+        "csv",
+        "data/campaign/rules.csv",
+        "rules.csv#HYaribayTalkAboutReynardOption$options"
+      ],
+      "target": [
+        "csv",
+        "data/campaign/rules.csv",
+        "rules.csv#HorusTalkAboutReynardOption$options"
+      ],
+      "english": "5:hyaribay_askReynardHub:\"I'd like to talk about Reynard Hannan.\"",
+      "chinese": "5:hyaribay_askReynardHub:\"我想谈谈 Reynard Hannan。\"",
+      "selection": "hyaribay_askReynardHub",
+      "priority": 5
+    }
+  ],
+  "held": [
+    {
+      "old": [
+        "csv",
+        "data/campaign/rules.csv",
+        "rules.csv#YaribayFollowupNotDone$text"
+      ],
+      "candidate_target": [
+        "csv",
+        "data/campaign/rules.csv",
+        "rules.csv#HorusPostGAATGnoDealNag$text"
+      ],
+      "reason": "RC9 rewrote the delivery and moved it into PopulateOptions, with standoff suppression and a cooldown.",
+      "old_english": "\"I have not yet heard from High Hegemon Daud. I presume you are still to make contact using the credentials I have provided, as per our agreement.\" \n\nHe looks you over in a manner that could be interpreted somewhat uncharitably, and says \"I shall wait with the greatest patience.\"",
+      "old_chinese": "\"我还没有收到 至高霸主 Daud 的消息。我认为你应该继续按照我们之前的协议，用我提供的材料来进行联系。\"\n\n他用一种看起来很无情的态度打量了你一番，说道：\"我会很有耐心地在这等着的。\"",
+      "rc9_english": "He hesitates, then says, \"I have not yet heard from High Hegemon Daud. I presume you are still to make contact using the credentials I have provided, as per our agreement.\" \n\nHorus gives you another look, one that could be interpreted somewhat uncharitably. \"I shall wait with the greatest patience.\""
+    },
+    {
+      "old": [
+        "csv",
+        "data/campaign/rules.csv",
+        "rules.csv#YaribayFollowupNotDone$options"
+      ],
+      "candidate_target": [
+        "csv",
+        "data/campaign/rules.csv",
+        "rules.csv#HorusPostGAATGnoDealNag$options"
+      ],
+      "reason": "No dedicated cut-comm field on replacement; not an option migration.",
+      "old_english": "cutCommLink:Cut the comm link",
+      "old_chinese": "cutCommLink:切断通讯链接",
+      "rc9_english": ""
+    },
+    {
+      "old": [
+        "csv",
+        "data/campaign/rules.csv",
+        "rules.csv#DevHYaribayUnhideOption$options"
+      ],
+      "candidate_target": [
+        "csv",
+        "data/campaign/rules.csv",
+        "rules.csv#DEVhorusUnhideOpt$options"
+      ],
+      "reason": "Same unhide effect but new DEV submenu, selection ID, caption, priority and gate scope.",
+      "old_english": "200:hyaribay_devUnhideOption:DEV unhide Horus Yaribay",
+      "old_chinese": "200:hyaribay_devUnhideOption:DEV 揭露 Horus Yaribay",
+      "rc9_english": "dev_horusSetUnhidden:set Horus Yaribay to unhidden"
+    },
+    {
+      "old": [
+        "csv",
+        "data/campaign/rules.csv",
+        "rules.csv#DevHYaribayUnhideOptionSel$text"
+      ],
+      "candidate_target": [
+        "csv",
+        "data/campaign/rules.csv",
+        "rules.csv#DEVhorusSetUnhidden$text"
+      ],
+      "reason": "New generic Done. and no RemoveOption; not a verbatim relocation.",
+      "old_english": "Horus Yaribay set to visible",
+      "old_chinese": "Horus Yaribay 已暴露",
+      "rc9_english": "Done."
+    }
+  ],
+  "rc8_rows": {
+    "YaribayFollowup": {
+      "id": "YaribayFollowup",
+      "trigger": "PopulateOptions",
+      "conditions": "$id == horus_yaribay\n!$global.gaATG_returnWithDeal\n!$didCryptokeyFollowUp",
+      "script": "",
+      "text": "",
+      "options": "yaribay_followup1:\"Heard from our mutual friend yet?\"",
+      "notes": ""
+    },
+    "HYaribayTalkAboutReynardOption": {
+      "id": "HYaribayTalkAboutReynardOption",
+      "trigger": "PopulateOptions",
+      "conditions": "$id == horus_yaribay\n$player.metReynardHannan",
+      "script": "",
+      "text": "",
+      "options": "hyaribay_askReynardHub:\"I'd like to talk about Reynard Hannan.\"",
+      "notes": ""
+    }
+  },
+  "rc9_rows": {
+    "YaribayDaudFollowup": {
+      "id": "YaribayDaudFollowup",
+      "trigger": "PopulateOptions",
+      "conditions": "$id == horus_yaribay\n!$global.gaATG_returnWithDeal\n!$didCryptokeyFollowUp",
+      "script": "SetTooltip yaribay_followup1 \"Ask if the High Hegemon has made contact.\"",
+      "text": "",
+      "options": "2:yaribay_followup1:\"Heard from our mutual friend yet?\"",
+      "notes": ""
+    },
+    "HorusTalkAboutReynardOption": {
+      "id": "HorusTalkAboutReynardOption",
+      "trigger": "PopulateOptions",
+      "conditions": "$id == horus_yaribay\n$player.metReynardHannan\nRepGTE NEUTRAL",
+      "script": "",
+      "text": "",
+      "options": "5:hyaribay_askReynardHub:\"I'd like to talk about Reynard Hannan.\"",
+      "notes": ""
+    },
+    "HorusPostGAATGnoDealNag": {
+      "id": "HorusPostGAATGnoDealNag",
+      "trigger": "PopulateOptions",
+      "conditions": "$id == horus_yaribay score:1000\n$global.gaATG_returnWithDeal score:1000\n$player.metDaud\n!$global.askoniaStandoff\n!$buggedAboutNoDeal",
+      "script": "$buggedAboutNoDeal = true 3",
+      "text": "He hesitates, then says, \"I have not yet heard from High Hegemon Daud. I presume you are still to make contact using the credentials I have provided, as per our agreement.\" \n\nHorus gives you another look, one that could be interpreted somewhat uncharitably. \"I shall wait with the greatest patience.\"",
+      "options": "",
+      "notes": ""
+    },
+    "DEVYaribayOptions": {
+      "id": "DEVYaribayOptions",
+      "trigger": "PopulateOptions",
+      "conditions": "$id == horus_yaribay\n$global.isDevMode",
+      "script": "SetOptionColor dev_yaribayOptions gray",
+      "text": "",
+      "options": "101:dev_yaribayOptions:DEV Horus Yaribay test options",
+      "notes": ""
+    },
+    "DEVhorusUnhideOpt": {
+      "id": "DEVhorusUnhideOpt",
+      "trigger": "DEVYaribayOptions",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "dev_horusSetUnhidden:set Horus Yaribay to unhidden",
+      "notes": ""
+    },
+    "YaribayFollowup1": {
+      "id": "YaribayFollowup1",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == yaribay_followup1\n$player.gaveDaudYaribayContact",
+      "script": "AddPotentialContact horus_yaribay\n$didCryptokeyFollowUp = true\nAdjustRepActivePerson FRIENDLY 15\n$global.earnedYaribayTrust = true\nAddTextSmall \"Earned the trust of Horus Yaribay\" highlight\nFireAll PopulateOptions",
+      "text": "\"I am pleased to say that I have been in contact with our mutual friend,\" Horus says with a wink. \"As with all good things, it will take time for this effort to bear fruit.\"\n\n\"It appears I was right to trust you. Perhaps we shall have future dealings? Ah, and did I mention that despite the eroded morals of our youth, the name of Gens Yaribay is proving its academic prowess in this latest generation? Well, let me tell you...\"\n\nYou manage to extricate yourself fairly quickly from hearing too many tales of the Yaribay offspring's latest success at the Galatia Academy.",
+      "options": "",
+      "notes": ""
+    },
+    "YaribayFollowup2": {
+      "id": "YaribayFollowup2",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == yaribay_followup1\n!$player.gaveDaudYaribayContact",
+      "script": "$didCryptokeyFollowUp = true 1\nFireAll PopulateOptions",
+      "text": "\"Unfortunately I have not yet received word from... our mutual friend,\" Horus says, his brow creased. \"Perhaps it is simply a matter of time. Like all good things, one must suppose.\"",
+      "options": "",
+      "notes": ""
+    },
+    "HYaribayAskReynardHub": {
+      "id": "HYaribayAskReynardHub",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == hyaribay_askReynardHub",
+      "script": "FireAll YaribayAskReynardHubOpts\n$player.talkedToHorusYaribayAboutReynard = true\nFireBest SetPLtitle",
+      "text": "\"Our Prime Demarchon.\" He slowly exhales, expression kept quite politic. \"You've met him? I suppose congratulations are in order.\"",
+      "options": "",
+      "notes": ""
+    },
+    "HYaribayAskReynardHubAgain": {
+      "id": "HYaribayAskReynardHubAgain",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == hyaribay_askReynardHub\n$player.talkedToHorusYaribayAboutReynard",
+      "script": "FireAll YaribayAskReynardHubOpts\nFireBest SetPLtitle",
+      "text": "\"Our Prime Demarchon.\" He exhales, expression kept quite politic.",
+      "options": "",
+      "notes": ""
+    }
+  },
+  "captions": {
+    "yaribay_followup1": {
+      "stock": "\"Heard from our mutual friend yet?\"",
+      "baseline": "\"Heard from our mutual friend yet?\"",
+      "overlay": "\"和我们共同的朋友联系上了吗？\""
+    },
+    "hyaribay_askReynardHub": {
+      "stock": "\"I'd like to talk about Reynard Hannan.\"",
+      "baseline": "\"I'd like to talk about Reynard Hannan.\"",
+      "overlay": "\"我想谈谈 Reynard Hannan。\""
+    }
+  },
+  "tested_base": {
+    "HorusPostGAATGnoDealNag": {
+      "text": "He hesitates, then says, \"I have not yet heard from High Hegemon Daud. I presume you are still to make contact using the credentials I have provided, as per our agreement.\" \n\nHorus gives you another look, one that could be interpreted somewhat uncharitably. \"I shall wait with the greatest patience.\"",
+      "options": "",
+      "script": "$buggedAboutNoDeal = true 3"
+    },
+    "DEVYaribayOptions": {
+      "text": "",
+      "options": "101:dev_yaribayOptions:DEV Horus Yaribay test options",
+      "script": "SetOptionColor dev_yaribayOptions gray"
+    },
+    "DEVhorusUnhideOpt": {
+      "text": "",
+      "options": "dev_horusSetUnhidden:set Horus Yaribay to unhidden",
+      "script": ""
+    },
+    "DEVhorusSetUnhidden": {
+      "text": "Done.",
+      "options": "",
+      "script": "SetPersonHidden horus_yaribay false"
+    }
+  }
+}
