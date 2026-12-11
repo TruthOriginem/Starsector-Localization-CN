@@ -1,0 +1,11 @@
+key	old_review_class	enum	physical_method	stable_method	descriptor	rc8_ldc	rc9_stock_ldc	rc9_formal_ldc	rc9_formal_call	rc9_formal_gate	arg_1based	original_json	rc8_translation_json	candidate_json	disposition
+starfarer.api.jar#000642	repeated_text_only	FORCE_ENGAGE	updateEngagementChoice	method_000115	(Z)V	561	565	565	567	546	3	"Yes"	"是的"	"确认"	ordinary
+starfarer.api.jar#000643	repeated_text_only	FORCE_ENGAGE	updateEngagementChoice	method_000115	(Z)V	562	566	566	567	546	4	"Never mind"	"放弃"	"取消"	ordinary
+starfarer.api.jar#000649	repeated_text_only	HARRY_PURSUE	updateEngagementChoice	method_000115	(Z)V	672	676	676	678	657	3	"Yes"	"是的"	"确认"	ordinary
+starfarer.api.jar#000650	repeated_text_only	HARRY_PURSUE	updateEngagementChoice	method_000115	(Z)V	673	677	677	678	657	4	"Never mind"	"放弃"	"取消"	ordinary
+starfarer.api.jar#000653	repeated_text_only	PURSUE	updateEngagementChoice	method_000115	(Z)V	693	697	697	699	657	3	"Yes"	"是的"	"确认"	ordinary
+starfarer.api.jar#000654	repeated_text_only	PURSUE	updateEngagementChoice	method_000115	(Z)V	694	698	698	699	657	4	"Never mind"	"放弃"	"取消"	ordinary
+starfarer.api.jar#000664	repeated_text_only	ENGAGE	updateEngagementChoice	method_000115	(Z)V	963	967	967	969	948	3	"Yes"	"是的"	"确认"	ordinary
+starfarer.api.jar#000665	repeated_text_only	ENGAGE	updateEngagementChoice	method_000115	(Z)V	964	968	968	969	948	4	"Never mind"	"放弃"	"取消"	ordinary
+starfarer.api.jar#000680	unique_text_only	JOIN_ONGOING_BATTLE	updateMainState	method_000116	(Z)V	126	126	126	128	107	3	"Yes"	"是的"	"确认"	ordinary
+starfarer.api.jar#000681	unique_text_only	JOIN_ONGOING_BATTLE	updateMainState	method_000116	(Z)V	127	127	127	128	107	4	"Never mind"	"放弃"	"取消"	ordinary
