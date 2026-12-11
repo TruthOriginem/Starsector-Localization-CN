@@ -9,6 +9,7 @@ from para_tranz.temporary_scripts.audit_rc9_data_dispositions import (
     reconcile,
     rule_key,
     verify_rule_receipts,
+    verify_stonewall_retirement,
 )
 from para_tranz.temporary_scripts.migrate_data_batch import Candidate
 
@@ -20,6 +21,33 @@ HELD = rule_key('pending_rule', 'text')
 RETIRED = ('csv', 'data/sample.csv', 'sample.csv#removed$text')
 ALIAS = ('json', 'data/old.variant', 'data/old.variant$.displayName')
 CANONICAL = ('json', 'data/new.variant', 'data/new.variant$.displayName')
+
+
+class StonewallRetirementTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.later = {
+            'trigger': 'GAFCSiyavongStonewall',
+            'conditions': '',
+            'script': '',
+            'options': 'cutCommLink:Cut the comm link',
+        }
+        self.rows = {'GAFCSiyavongStonewallOption6': self.later}
+
+    def test_dedicated_opening_publisher_removed_but_later_exit_alive(self) -> None:
+        self.later['script'] = '  # FireAll GAFCSiyavongStonewallGreetOptions'
+        verify_stonewall_retirement(self.rows)
+        self.later['options'] = 'otherAction:Leave'
+        with self.assertRaises(ValueError):
+            verify_stonewall_retirement(self.rows)
+
+    def test_active_legacy_lookup_or_publisher_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            verify_stonewall_retirement(
+                self.rows | {'GAFCsiyStonewallGreetOption2': self.later}
+            )
+        self.later['script'] = 'FireAll gafcsiyavongstonewallgreetoptions'
+        with self.assertRaises(ValueError):
+            verify_stonewall_retirement(self.rows)
 
 
 class DispositionTest(unittest.TestCase):

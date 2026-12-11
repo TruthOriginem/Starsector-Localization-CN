@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import re
 from collections import Counter
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass
@@ -72,6 +73,10 @@ from para_tranz.temporary_scripts.rule_yaribay_options_rc9 import (
 
 Key = tuple[str, str, str]  # loader, relative path, key
 RULE_FIELDS = frozenset({'options', 'script', 'text'})
+STONEWALL_OLD_PUBLISHER = 'GAFCSiyavongStonewallGreetOption2'
+STONEWALL_OLD_BUCKET = 'GAFCSiyavongStonewallGreetOptions'
+STONEWALL_STUB = 'GAFCsiyStonewallGreetOption2'
+STONEWALL_LATER_EXIT = 'GAFCSiyavongStonewallOption6'
 
 
 def rule_key(rule: str, field: str) -> Key:
@@ -150,6 +155,9 @@ def known_closures() -> dict[Key, Closure]:
         closures[key(n)] = Closure(
             'covered_alias', 'missing_file', ('json', path, f'{path}$.displayName')
         )
+    closures[rule_key(STONEWALL_OLD_PUBLISHER, 'options')] = Closure(
+        'not_loaded', 'missing_key'
+    )
     for rid, field in UNLOADED_RULES.items():
         closures[rule_key(rid, field)] = Closure('not_loaded', 'missing_key')
     closures[rule_key(ALIAS_OLD, 'options')] = Closure(
@@ -285,6 +293,32 @@ def verify_rule_receipts(
     )
 
 
+def verify_stonewall_retirement(rows: Mapping[str, Mapping[str, str]]) -> None:
+    """Reject reactivation of the old dedicated opening-menu publisher."""
+    require(
+        STONEWALL_OLD_PUBLISHER not in rows and STONEWALL_STUB not in rows,
+        'Siyavong 的旧开场退出发布器仍加载',
+    )
+    legacy = re.compile(rf'\b{re.escape(STONEWALL_OLD_BUCKET)}\b', re.IGNORECASE)
+    for rid, row in rows.items():
+        for field in ('trigger', 'conditions', 'script'):
+            require(
+                not any(
+                    legacy.search(line)
+                    for line in row[field].splitlines()
+                    if not line.lstrip().startswith('#')
+                ),
+                f'{rid}：仍有活跃规则引用旧开场选项桶',
+            )
+    later = rows.get(STONEWALL_LATER_EXIT)
+    require(
+        later is not None
+        and later['trigger'] == 'GAFCSiyavongStonewall'
+        and later['options'].startswith('cutCommLink:'),
+        'Siyavong 的后续退出选项与原版见证不符',
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -308,11 +342,11 @@ def main() -> None:
         ledger, _ = read_base(args.layer, expected_counts=None)
         receipts = {(kind, path, key) for kind, path, key, _ in ledger}
         resolutions = reconcile(inventory, receipts, RELOCATED, known_closures())
-        verify_rule_receipts(
-            rule_rows(read_rules_file(args.stock)),
-            rule_rows(read_rules_file(args.layer / 'overlay' / RULES)),
-            receipts,
-        )
+        stock = rule_rows(read_rules_file(args.stock))
+        overlay = rule_rows(read_rules_file(args.layer / 'overlay' / RULES))
+        for rules in (stock, overlay):
+            verify_stonewall_retirement(rules)
+        verify_rule_receipts(stock, overlay, receipts)
     except (OSError, ValueError, csv.Error, KeyError) as exc:
         parser.error(str(exc))
     pending = Counter()
