@@ -117,13 +117,13 @@ def apply_batch(
     stock: str,
     approvals: list[Approval],
     *,
-    column: Literal['options', 'text'] = 'options',
+    column: Literal['options', 'text', 'script'] = 'options',
 ) -> tuple[str, list[Change], list[str]]:
     base_rows, stock_rows = rule_rows(baseline), rule_rows(stock)
     item = (
         OPTION_MAP if column == 'options' else CsvMapItem('csv', RULES, 'id', [column])
     )
-    field = '选项' if column == 'options' else '正文'
+    field = {'options': '选项', 'text': '正文', 'script': '脚本'}[column]
     base_sites = csv_sites(baseline, RULES, item)
     edits = []
     changes = []
