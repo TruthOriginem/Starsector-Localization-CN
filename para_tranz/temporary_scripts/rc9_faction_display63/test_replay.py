@@ -2,7 +2,10 @@
 
 import unittest
 
-from para_tranz.temporary_scripts.rc9_faction_display63.replay import patch
+from para_tranz.temporary_scripts.rc9_faction_display63.replay import (
+    fleet_cohort,
+    patch,
+)
 
 REL = 'data/world/factions/luddic_path.faction'
 BASE = (
@@ -74,6 +77,26 @@ class RankPatchTest(unittest.TestCase):
                 target_rows,
                 source_rel=REL,
             )
+
+    def test_rank_and_fleet_name_are_both_written_to_same_file(self):
+        stock = BASE[:-1] + ',"fleetTypeNames":{"patrolSmall":"Patrol"}}'
+        old = OLD[:-1] + ',"fleetTypeNames":{"patrolSmall":"巡逻队"}}'
+        fleet = dict(
+            key=f'{REL}$.fleetTypeNames.patrolSmall',
+            source='Patrol',
+            rc8_translation='巡逻队',
+        )
+        self.assertEqual(patch(stock, stock, old, stock, REL, [*ROWS, fleet]), old)
+
+    def test_combined_uses_only_adjudicated_fleet_writes(self):
+        writes, checks = fleet_cohort()
+        written_keys = {row['key'] for row in writes}
+        self.assertEqual(len(written_keys), 46)
+        self.assertEqual(len(checks), 96)
+        self.assertEqual(
+            {row['key'] for row in checks if row['baseline'] != row['candidate']},
+            written_keys,
+        )
 
 
 if __name__ == '__main__':

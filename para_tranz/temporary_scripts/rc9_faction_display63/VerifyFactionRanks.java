@@ -57,6 +57,7 @@ public class VerifyFactionRanks {
             Faction f = new Faction(row.getString("faction"));
             String id = row.getString("id");
             String actual = switch (row.getString("group")) {
+                case "fleet" -> f.getFleetTypeName(id);
                 case "posts" -> f.getPost(id);
                 case "ranks" -> f.getRank(id);
                 case "display" -> switch (id) {
@@ -71,6 +72,14 @@ public class VerifyFactionRanks {
             String expected = row.getString(args[3]);
             if (!expected.equals(actual)) throw new AssertionError(row.getString("key")
                     + ": expected " + expected + ", got " + actual);
+            if (args[3].equals("candidate") && row.has("candidate_display")) {
+                var fleet = VerifyFleetTypeNamesRc9.nameProbe(f);
+                fleet.setName(actual);
+                String display = fleet.getNameWithFaction();
+                if (!row.getString("candidate_display").equals(display)) {
+                    throw new AssertionError(row.getString("key") + ": unexpected name " + display);
+                }
+            }
             System.out.println("PASS " + row.getString("key") + " = " + actual);
         }
     }

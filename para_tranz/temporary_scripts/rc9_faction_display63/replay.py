@@ -31,6 +31,7 @@ RECONCILIATION = ROOT / 'docs/paratranz/data_migration_unmapped_reconciliation.t
 REFORMER = 'data/world/factions/diktat_achilles.faction'
 DIKTAT = 'data/world/factions/sindrian_diktat.faction'
 STAGE0 = HERE.parent / 'rc9_faction_new_fields/entries.json'
+FLEET = HERE.parent / 'rc9_unmapped_fleet_names'
 REFORMER_TITLES = (
     ('ranks.ranks.factionLeader.name', 'Supreme Executor', '最高元首'),
     ('ranks.posts.factionLeader.name', 'Supreme Executor', '最高元首'),
@@ -216,7 +217,78 @@ def reformer_rows(base: Path, stock_core: Path) -> tuple[list[dict], list[dict]]
     return rows, controls
 
 
-def run(output: Path, pilot: bool, reformer: bool = False):
+def fleet_cohort() -> tuple[list[dict], list[dict]]:
+    def read_table(path: Path) -> list[dict[str, str]]:
+        with path.open(encoding='utf-8-sig', newline='') as stream:
+            return list(csv.DictReader(stream, delimiter='\t'))
+
+    decisions = read_table(FLEET / 'decisions.tsv')
+    semantic = read_table(FLEET / 'semantic-dispositions.tsv')
+    accepted = {row['key']: row for row in semantic if row['decision'] == 'retain'}
+    ledger = {
+        row['stable_key_or_path']: row
+        for row in read_table(RECONCILIATION)
+        if row['cohort'] == 'scope_omission_mapped_file'
+        and '$.fleetTypeNames.' in row['stable_key_or_path']
+    }
+    if (
+        len(decisions) != 87
+        or len({row['key'] for row in decisions}) != 87
+        or len(accepted) != 46
+        or {row['key'] for row in decisions} != ledger.keys()
+        or accepted.keys()
+        != {
+            key
+            for key, row in ledger.items()
+            if row['current_disposition'] == '隔离已验证'
+        }
+    ):
+        raise ValueError('舰队名合载键集与已验证台账不一致')
+    writes = []
+    checks = []
+    for row in decisions:
+        key = row['key']
+        original, old = row['rc8_source'], row['rc8_translation']
+        entry = ledger[key]
+        if (original, old) != (entry['rc8_original'], entry['rc8_localization']):
+            raise ValueError(f'{key}: 舰队名台账漂移')
+        verdict = accepted.get(key)
+        if verdict and (original, old) != (verdict['source'], verdict['translation']):
+            raise ValueError(f'{key}: 舰队名审校证据漂移')
+        if verdict:
+            writes.append(dict(key=key, source=original, rc8_translation=old))
+        checks.append(
+            dict(
+                key=key,
+                group='fleet',
+                id=key.split('$.fleetTypeNames.', 1)[1],
+                baseline=original,
+                candidate=old if verdict else original,
+                **({'candidate_display': verdict['displayed']} if verdict else {}),
+            )
+        )
+    reusable = json.loads(
+        (FLEET / 'reusable-evidence.json').read_text(encoding='utf-8')
+    )
+    if len(reusable) != 9 or len({row['key'] for row in reusable}) != 9:
+        raise ValueError('改革派舰队名留审对照漂移')
+    for row in reusable:
+        key = row['key']
+        if not key.startswith(REFORMER + '$.fleetTypeNames.') or key in ledger:
+            raise ValueError(f'{key}: 非预期改革派舰队名对照')
+        checks.append(
+            dict(
+                key=key,
+                group='fleet',
+                id=key.split('$.fleetTypeNames.', 1)[1],
+                baseline=row['original'],
+                candidate=row['original'],
+            )
+        )
+    return writes, checks
+
+
+def run(output: Path, pilot: bool, reformer: bool = False, combined: bool = False):
     out = _validate_output_dir(output)
     live = resolve_live_anchors()
     base = live.data_dir / 'overlay'
@@ -231,9 +303,18 @@ def run(output: Path, pilot: bool, reformer: bool = False):
     verify_reconciliation(all_rows, RECONCILIATION)
     all_keys = {r['key'] for r in all_rows}
     display_controls = []
-    if reformer:
-        rows, display_controls = reformer_rows(base, live.stock_core)
-        all_keys = {r['key'] for r in rows}
+    fleet_checks = []
+    if reformer or combined:
+        new_ranks, display_controls = reformer_rows(base, live.stock_core)
+        if reformer:
+            rows = new_ranks
+            all_keys = {r['key'] for r in rows}
+        else:
+            fleet_writes, fleet_checks = fleet_cohort()
+            rows = [*rows, *new_ranks, *fleet_writes]
+            all_keys |= {r['key'] for r in rows}
+            if len(rows) != 101 or len({r['key'] for r in rows}) != 101:
+                raise ValueError('势力合载目标数量或键集异常')
     elif pilot:
         rows = [r for r in rows if '/luddic_path.faction$' in r['key']]
         if len(rows) != 8:
@@ -260,9 +341,11 @@ def run(output: Path, pilot: bool, reformer: bool = False):
     shutil.copytree(base, candidate)
     baseline_text = {}
     for rel, group in grouped.items():
-        source_rel = DIKTAT if reformer else rel
+        source_rel = DIKTAT if rel == REFORMER else rel
         stock = (live.stock_core / rel).read_bytes().decode('utf-8')
-        baseline = stock if reformer else (base / rel).read_bytes().decode('utf-8')
+        baseline = (
+            stock if rel == REFORMER else (base / rel).read_bytes().decode('utf-8')
+        )
         baseline_text[rel] = baseline
         result = patch(
             baseline,
@@ -275,21 +358,31 @@ def run(output: Path, pilot: bool, reformer: bool = False):
         )
         (candidate / rel).write_bytes(result.encode('utf-8'))
     before, after = _files_in(base), _files_in(candidate)
-    added = {REFORMER} if reformer else set()
+    added = {REFORMER} if reformer or combined else set()
     if after.keys() != before.keys() | added:
         raise ValueError('覆盖层文件集合异常')
     altered = {p for p in before if before[p].read_bytes() != after[p].read_bytes()}
     if altered != set(grouped) - added:
         raise ValueError(f'非目标文件变化: {altered ^ (set(grouped) - added)}')
     manifest = list(display_controls)
+    for row in fleet_checks:
+        rel = row['key'].split('$', 1)[0]
+        row['faction'] = parse_alexson_strict(
+            (live.stock_core / rel).read_text(encoding='utf-8'), rel
+        )['id']
+        if row['key'] in keys:
+            row['source_key'] = row['key']
+        manifest.append(row)
     for row in rows:
+        if '$.fleetTypeNames.' in row['key']:
+            continue
         rel, jsonpath = row['key'].split('$.', 1)
         _, group, key, _ = jsonpath.split('.')
         faction_id = parse_alexson_strict(baseline_text[rel], rel)['id']
         manifest.append(
             dict(
                 key=row['key'],
-                source_key=(DIKTAT if reformer else rel) + '$.' + jsonpath,
+                source_key=(DIKTAT if rel == REFORMER else rel) + '$.' + jsonpath,
                 faction=faction_id,
                 group=group,
                 id=key,
@@ -306,6 +399,8 @@ def run(output: Path, pilot: bool, reformer: bool = False):
         default_path.read_text(encoding='utf-8'), default_rel
     )
     for rel in grouped:
+        if not any('$.ranks.' in row['key'] for row in grouped[rel]):
+            continue
         obj = parse_alexson_strict(baseline_text[rel], rel)
         for group in ('posts', 'ranks'):
             own = obj.get('ranks', {}).get(group, {})
@@ -369,6 +464,7 @@ def run(output: Path, pilot: bool, reformer: bool = False):
             str(classes),
             str(helper),
             str(HERE / 'VerifyFactionRanks.java'),
+            str(FLEET / 'VerifyFleetTypeNamesRc9.java'),
         ],
         cwd=out,
         check=True,
@@ -419,5 +515,6 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--pilot', action='store_true')
     mode.add_argument('--reformer', action='store_true')
+    mode.add_argument('--combined', action='store_true')
     args = parser.parse_args()
-    run(args.output, args.pilot, args.reformer)
+    run(args.output, args.pilot, args.reformer, args.combined)

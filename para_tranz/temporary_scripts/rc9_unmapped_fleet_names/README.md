@@ -1,6 +1,6 @@
 # RC9 势力舰队名称隔离验证
 
-`decisions.tsv` 保留 87 条既有静态分类：66 条旧译候选、21 条留审。`native-dispositions.tsv` 记录原生名称拼接筛选：49 条进入语义审校，17 条因混语留审。`semantic-dispositions.tsv` 逐项记录这 49 条的原文、原样旧译、显示结果和判断，其中 46 条保留旧译，3 条因语义可能偏移留审。其余既有留审未重新分类。覆盖层只供隔离审校，不写入正式汉化。
+`decisions.tsv` 保留 87 条既有静态分类：66 条旧译候选、21 条留审。`native-dispositions.tsv` 记录原生名称拼接筛选：49 条进入语义审校，17 条因混语留审。`semantic-dispositions.tsv` 逐项记录这 49 条的原文、原样旧译、显示结果和判断，其中 46 条保留旧译，3 条因语义可能偏移留审。其余既有留审未重新分类。覆盖层只供隔离审校，不写入正式汉化。与军衔及职位同用时请生成[合载覆盖层](../../../docs/paratranz/data_migration_faction_display63_inventory.md)，避免完整势力文件互相覆盖。
 
 改革派 `diktat_achilles.faction` 的九个舰队名叶项与 RC8 `sindrian_diktat.faction` 的对应叶项同英文，九条旧译均存在。`reusable-evidence.json` 保存对应关系及实际原生拼接结果。九条属于可复用旧译证据，不是无旧译新增项；由于显示结果带有 `Sindrian Reformer` 英文前缀，九条均留审，不写入审校结果。四条真正新增显示名和前缀已另行入库，本模块不重新导出。
 

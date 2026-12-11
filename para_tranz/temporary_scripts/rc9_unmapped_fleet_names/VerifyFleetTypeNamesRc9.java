@@ -35,7 +35,7 @@ public final class VerifyFleetTypeNamesRc9 {
     }
 
     // Exercise only the name methods without creating a commander or running scripts.
-    private static CampaignFleet nameProbe(Faction faction) throws Exception {
+    static CampaignFleet nameProbe(Faction faction) throws Exception {
         var field = Class.forName("sun.misc.Unsafe").getDeclaredField("theUnsafe");
         field.setAccessible(true);
         Object unsafe = field.get(null);

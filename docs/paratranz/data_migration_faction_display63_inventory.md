@@ -22,4 +22,10 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 uv run --project para_tranz --locked python -X utf8 -m unittest para_tranz.temporary_scripts.rc9_faction_display63.test_replay
 ```
 
-`manifest.json` 记录原生验证项及期望值，`native-baseline.log` 和 `native-candidate.log` 保存读回结果。专项测试覆盖同原文不同键、非目标键、原文漂移及空译拒绝。前缀和编制名称仍缺少消费位置、空格拼接或运行时覆盖行为的证明，不纳入试写。共享映射、主台账和正式汉化文件保持只读。
+将三批已验证旧译一同使用时，运行 `--combined`，不能直接互相覆盖完整 `.faction` 文件。军衔／职位与舰队名称在 5 个文件重叠；合载按精确键合成每份文件，并与基线作全叶差异和逆向字节比较。合载结果包含 51 条既有势力军衔／职位、46 条舰队类型名、4 条改革派同源称谓，共 101 条旧译。候选改变现行 DATA 的 10 个势力文件，另新增一份仅改四个称谓的改革派覆盖文件。随附 JRE 以现行 FORMAL 对合载结果读回全部目标及 70 项对照，并校验 46 条舰队名的实际拼接。改革派四项空译原文及九条留审舰队名均保持原样。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc9_faction_display63.replay --combined --output "$env:TEMP\rc9-faction-combined-new"
+```
+
+`manifest.json` 记录原生验证项及期望值，`native-baseline.log` 和 `native-candidate.log` 保存读回结果。专项测试覆盖同原文不同键、非目标键、原文漂移及空译拒绝。前缀和编制名仍有消费位置、冠词拼接或运行时覆盖待核对，不纳入试写；余辉人物前缀旧译为空，保留 RC9 原文。共享映射、主台账和正式汉化文件保持只读。
