@@ -981,6 +981,11 @@ def main() -> None:
         )
 
         verify_addtextsmall18(stock, overlay, receipts)
+        from para_tranz.temporary_scripts.rc9_ga_decline.replay import (
+            verify_overlay as verify_ga_decline,
+        )
+
+        verify_ga_decline(inventory, stock, overlay, receipts)
         verify_elek_first_relocation(inventory, stock, overlay, receipts)
         from para_tranz.temporary_scripts.rc9_rule_options_review20.guards import (
             verify_review20_options_overlay,
