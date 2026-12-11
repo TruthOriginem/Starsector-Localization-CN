@@ -11,12 +11,12 @@
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
 | 已隔离试写规则译文 | 9,147 | 5,218 条旧选项、3,726 条旧正文、203 条脚本的显示参数；实际写入 5,221 个选项字段、3,727 个正文字段 |
 | 规则同源候选待核对 | 3,194 | 高亮、递归派发、反射和复杂分支继续单审 |
-| 规则原文变化或旧锚点未命中 | 390 | 单独判断用途、改词与 ID 变化 |
+| 规则原文变化或旧锚点未命中 | 384 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| 规则已核销，不重复写入 | 23 | 6 个旧 DevBar 字段、1 个 Siyavong 开场断通讯字段、1 个旧军官满编拒绝招募字段与 8 个旧 Standfast 捐赠字段不再加载；1 个佣兵离开选项已由通用同译文覆盖；6 个 Umbra 字段随同译旧键合流 |
-| **合计** | **17,847** | **14,235 条旧译已试写，28 条已核销，3,584 条待核对** |
+| 规则已核销，不重复写入 | 29 | 6 个旧 DevBar 字段、1 个 Siyavong 开场断通讯字段、1 个旧军官满编拒绝招募字段、8 个旧 Standfast 捐赠字段和 6 个旧 Caden 字段不再加载；1 个佣兵离开选项已由通用同译文覆盖；6 个 Umbra 字段随同译旧键合流 |
+| **合计** | **17,847** | **14,235 条旧译已试写，34 条已核销，3,578 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 14,239 个写入回执对应 14,235 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,620、同源但需核对动作或标记 574、改词 327、缺旧锚 63。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 14,239 个写入回执对应 14,235 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,620、同源但需核对动作或标记 574、改词 327、缺旧锚 57。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -713,6 +713,16 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_sdtu_ram_safehouse_rc9 --baseline $CheckedLayer --stock "$Core/data/campaign/rules.csv" --structured-jars $ReviewedJars --output $SdtuSafehouseOut
 ```
+
+### Caden 通讯旧字段
+
+四个弱舰队旧正文／选项字段在 RC9 中只留注释，两个旧选项字段由共用菜单替代，按 `not_loaded` 核销；数据层与写入回执不变。三端原生回放 12 个场景，选项 ID、胜出规则、后续动作及控制一致。两个改词正文保持待审，原文、旧译与候选逐键记录在 [Caden 留审表](data_migration_caden_review.tsv)，不写入数据层。
+
+```powershell
+./para_tranz/temporary_scripts/run_caden_native.ps1 -Core $Core -ReviewedJars $ReviewedJars -Baseline $CheckedLayer -Logs $NativeLogs
+```
+
+`$ReviewedJars` 直接包含四个正式 Jar，日志目录须尚不存在。尚待使用复制存档检查通讯文本和选项。
 
 ### 直接结束对话正文
 

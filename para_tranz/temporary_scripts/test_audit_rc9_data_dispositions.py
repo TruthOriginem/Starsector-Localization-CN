@@ -8,6 +8,7 @@ from para_tranz.temporary_scripts.audit_rc9_data_dispositions import (
     Resolution,
     reconcile,
     rule_key,
+    verify_caden_retirement,
     verify_officer_retired_publishers,
     verify_rule_receipts,
     verify_stonewall_retirement,
@@ -22,6 +23,37 @@ HELD = rule_key('pending_rule', 'text')
 RETIRED = ('csv', 'data/sample.csv', 'sample.csv#removed$text')
 ALIAS = ('json', 'data/old.variant', 'data/old.variant$.displayName')
 CANONICAL = ('json', 'data/new.variant', 'data/new.variant$.displayName')
+
+
+class CadenRetirementTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.raw = (
+            '#defaultCadenGreetPostSDTUWeakPlayer,OpenCommLink\n'
+            '#defaultCadenGreetPreSDTUWeak,OpenCommLink\n'
+        )
+        new = {'script': 'FireAll PopulateOptions', 'options': '', 'text': 'stock'}
+        self.stock = {
+            'defaultCadenGreeting': dict(new),
+            'defaultCadenGreetPostSDTUcom': dict(new),
+            'convOptionLeave': {'options': '100:cutCommLink:Cut the comm link'},
+        }
+        self.overlay = {k: dict(v) for k, v in self.stock.items()}
+        self.overlay['convOptionLeave']['options'] = '100:cutCommLink:切断通讯链接'
+
+    def test_retirement_guard_rejects_revived_rules_and_menu_drift(self) -> None:
+        verify_caden_retirement(self.stock, self.overlay, self.raw)
+        with self.assertRaises(ValueError):
+            verify_caden_retirement(
+                self.stock | {'defaultCadenGreetPreSDTUWeakPlayer': {}},
+                self.overlay,
+                self.raw,
+            )
+        modified = {k: dict(v) for k, v in self.overlay.items()}
+        modified['defaultCadenGreeting']['script'] = 'EndConversation'
+        with self.assertRaises(ValueError):
+            verify_caden_retirement(self.stock, modified, self.raw)
+        with self.assertRaises(ValueError):
+            verify_caden_retirement(self.stock, self.overlay, '')
 
 
 class OfficerRetiredPublishersTest(unittest.TestCase):

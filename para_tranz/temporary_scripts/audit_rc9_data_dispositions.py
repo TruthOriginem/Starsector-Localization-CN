@@ -233,6 +233,16 @@ class Resolution:
     additional_targets: tuple[Key, ...] = ()
 
 
+CADEN_WEAK_RULES = (
+    'defaultCadenGreetPreSDTUWeakPlayer',
+    'defaultCadenGreetPostSDTUWeakPlayer',
+)
+CADEN_RETIRED_OPTIONS = (
+    'defaultCadenGreetingPreSDTU',
+    'defaultCadenGreetPostSDTUcommission',
+)
+
+
 def known_closures() -> dict[Key, Closure]:
     entries = read_followup()
 
@@ -256,6 +266,11 @@ def known_closures() -> dict[Key, Closure]:
         closures[rule_key(rid, field)] = Closure('not_loaded', 'missing_key')
     for rid, field in STANDFAST_RETIRED_FIELDS:
         closures[rule_key(rid, field)] = Closure('not_loaded', 'missing_key')
+    for rid in CADEN_WEAK_RULES:
+        for field in ('text', 'options'):
+            closures[rule_key(rid, field)] = Closure('not_loaded', 'missing_key')
+    for rid in CADEN_RETIRED_OPTIONS:
+        closures[rule_key(rid, 'options')] = Closure('not_loaded', 'missing_key')
     closures[rule_key(ALIAS_OLD, 'options')] = Closure(
         'covered_alias', 'missing_key', rule_key(ALIAS_CURRENT, 'options')
     )
@@ -568,6 +583,42 @@ def verify_standfast_retirement(
     )
 
 
+def verify_caden_retirement(
+    stock: Mapping[str, Mapping[str, str]],
+    overlay: Mapping[str, Mapping[str, str]],
+    stock_raw: str,
+) -> None:
+    """Freeze retired Caden slots and their shared-menu replacements."""
+    for rid in (
+        *CADEN_WEAK_RULES,
+        *CADEN_RETIRED_OPTIONS,
+        'defaultCadenGreetPreSDTUWeak',
+    ):
+        require(rid not in stock and rid not in overlay, f'Caden 旧规则重新加载：{rid}')
+    comments = [
+        line for line in stock_raw.splitlines() if line.startswith('#defaultCadenGreet')
+    ]
+    require(
+        len(comments) == 2
+        and comments[0].startswith('#defaultCadenGreetPostSDTUWeakPlayer,')
+        and comments[1].startswith('#defaultCadenGreetPreSDTUWeak,'),
+        'Caden 弱舰队注释行发生变化',
+    )
+    for rid in ('defaultCadenGreeting', 'defaultCadenGreetPostSDTUcom'):
+        require(rid in stock and rid in overlay, f'缺少 Caden 现役规则：{rid}')
+        require(
+            stock[rid]['script'] == overlay[rid]['script'] == 'FireAll PopulateOptions'
+            and stock[rid]['options'] == overlay[rid]['options'] == ''
+            and stock[rid]['text'] == overlay[rid]['text'],
+            f'Caden 现役出口变化，需重新审核：{rid}',
+        )
+    require(
+        stock['convOptionLeave']['options'] == '100:cutCommLink:Cut the comm link'
+        and overlay['convOptionLeave']['options'] == '100:cutCommLink:切断通讯链接',
+        'Caden 共用退出菜单变化',
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -602,6 +653,7 @@ def main() -> None:
             else None
         )
         verify_standfast_retirement(stock, overlay, core_dir=core_dir)
+        verify_caden_retirement(stock, overlay, read_rules_file(args.stock))
         verify_rule_receipts(stock, overlay, receipts)
     except (OSError, ValueError, csv.Error, KeyError) as exc:
         parser.error(str(exc))
