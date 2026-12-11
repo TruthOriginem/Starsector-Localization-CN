@@ -1,0 +1,12 @@
+key	rc8_asm	rc9_asm	original_json	rc8_localized_json	proposed_json	review_group	consumer
+starfarer_obf.jar#002442	2963	3129	"Base value: %s per unit"	"基础价值：{%s} 每单位"	"单位基础价值： %s"	-	CommoditySpecAPI.isMeta @3115 和 no_sell @3119 原样；getBaseValuePerUnit @3122 → getDGSCredits @3139 → addPara @3141。
+starfarer_obf.jar#002443	3076	3242	"Industry"	"工业设施"	"工业设施"	codex-industry-type	原 tag industry @3239；命中给 local 28，随后 structure 分支可覆盖；仅送 addPara @3268 的同一替换/高亮项。
+starfarer_obf.jar#002444	3082	3248	"Structure"	"其他设施"	"其他设施"	codex-industry-type	原 tag structure @3245；命中覆盖 local 28；仅送 addPara @3268 的同一替换/高亮项。
+starfarer_obf.jar#002445	3092	3258	"Type: %s"	"类型：{%s}"	"类型： %s"	codex-industry-type	仅 IndustrySpecAPI 分支 @3258（不是舰船系统 @1193）；local 28 空串原样跳过 @3252；addPara @3268。
+starfarer_obf.jar#002446	3115	3281	"the colony"	"殖民地"	"殖民地"	codex-industry-colony-display-tokens	仅作为局部 HashMap 的 $market 值，原索引 @3280；不传 Market 或 spec。
+starfarer_obf.jar#002447	3120	3286	"The colony"	"殖民地"	"殖民地"	codex-industry-colony-display-tokens	仅作为局部 HashMap 的 $Market 值，原索引 @3285；不改键大小写。
+starfarer_obf.jar#002448	3125	3291	"the colony"	"殖民地"	"殖民地"	codex-industry-colony-display-tokens	仅作为局部 HashMap 的 $marketName 值，原索引 @3290；原版 regex 不限制 token 的结尾。
+starfarer_obf.jar#002449	3130	3296	"The colony"	"殖民地"	"殖民地"	codex-industry-colony-display-tokens	仅作为局部 HashMap 的 $MarketName 值，原索引 @3295；原版 regex 不限制 token 的结尾。
+starfarer_obf.jar#002450	3186	3352	"Can be upgraded to: %s"	"可升级至：{%s}"	"可升级至： %s"	codex-industry-upgrade-relations	升级 ID @3343/@3347、原 null 跳转与查表 @3348 不改；动态 getName @3360，4 参数 addPara @3362。
+starfarer_obf.jar#002451	3208	3374	"Can be upgraded from: %s"	"可从此升级：{%s}"	"可由以下设施升级而来： %s"	codex-industry-upgrade-relations	from 行取 downgrade ID @3365/@3369，null 跳转和查表 @3370 不改；动态 getName @3382，4 参数 addPara @3384。
+starfarer_obf.jar#002454	3442	3608	"Construction cost: %s"	"建造成本：{%s}"	"建造成本： %s"	-	getCost @3598、F2I @3599、非正数跳转 @3602 保留；getDGSCredits @3618 → addPara @3620。
