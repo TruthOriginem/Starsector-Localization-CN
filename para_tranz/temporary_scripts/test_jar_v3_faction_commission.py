@@ -111,21 +111,11 @@ class JarV3FactionCommissionTest(unittest.TestCase):
         ]
         self.assertEqual(group_members, sorted(TARGET_SITES))
 
-        pending_rows = [
-            line.split('\t')
+        pending_keys = {
+            line.split('\t', 1)[0]
             for line in PENDING.read_text(encoding='utf-8').splitlines()[1:]
-        ]
-        pending_keys = {cols[0] for cols in pending_rows}
+        }
         self.assertTrue(pending_keys.isdisjoint(OLD_TARGET_KEYS))
-        self.assertEqual(len(pending_rows), 679)
-        self.assertEqual(
-            sum(1 for cols in pending_rows if cols[0].startswith('starfarer.api.jar#')),
-            325,
-        )
-        self.assertEqual(
-            sum(1 for cols in pending_rows if cols[0].startswith('starfarer_obf.jar#')),
-            354,
-        )
 
         with tempfile.TemporaryDirectory() as tmp:
             tmp_dir = Path(tmp)

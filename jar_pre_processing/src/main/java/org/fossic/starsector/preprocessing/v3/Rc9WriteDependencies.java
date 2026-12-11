@@ -48,6 +48,7 @@ final class Rc9WriteDependencies {
 
     static void validate(WritePlan api, WritePlan obf) {
         validatePlanetHazard(obf);
+        validateMarketTooltipFactory8(obf);
         validateBaseIndustryShortage(api);
         validateCommodityShowTotal(api);
         validateFactionCommissionName(api);
@@ -73,6 +74,7 @@ final class Rc9WriteDependencies {
 
     static void requireStandalone(WritePlan plan) {
         validatePlanetHazard(plan);
+        validateMarketTooltipFactory8(plan);
         validateBaseIndustryShortage(plan);
         validateCommodityShowTotal(plan);
         validateFactionCommissionName(plan);
@@ -174,6 +176,100 @@ final class Rc9WriteDependencies {
         }
     }
 
+    private static final List<String> MTF8_HEADER_IDS = List.of("000579", "000580", "000581", "000582");
+
+    private record Mtf8StandaloneRule(String id, String expected, int slots, boolean requireTrailingSpace) {}
+
+    private static final List<Mtf8StandaloneRule> MTF8_STANDALONE_RULES = List.of(
+            new Mtf8StandaloneRule("000585", "Available: %s", 1, false),
+            new Mtf8StandaloneRule("000587", "Maximum demand: %s", 1, false),
+            new Mtf8StandaloneRule("000588", "Excess stockpiles: %s units.", 1, true),
+            new Mtf8StandaloneRule("000589", "Local deficit: %s units.", 1, true),
+            new Mtf8StandaloneRule(
+                    "000590",
+                    "Can be bought for %s and sold for %s per unit, assuming a batch of %s units traded.",
+                    3,
+                    true),
+            new Mtf8StandaloneRule("000592", "Accessibility: %s", 1, false),
+            new Mtf8StandaloneRule("000593", "Same-faction imports and exports limited to %s units", 1, true),
+            new Mtf8StandaloneRule("000594", "Other imports and exports limited to %s units", 1, true),
+            new Mtf8StandaloneRule("000595", "Market share of exports multiplied by %s", 1, false));
+
+    private static void validateMarketTooltipFactory8(WritePlan plan) {
+        if (MTF8_HEADER_IDS.stream().anyMatch(id -> plan.change(obf(id)) != null)) {
+            for (var id : MTF8_HEADER_IDS) {
+                var key = obf(id);
+                var change = plan.change(key);
+                require(change != null && !change.translated().isEmpty(),
+                        "write dependency colony-header-location: missing or empty member " + key);
+                var translated = change.translated();
+                require(!translated.contains("{") && !translated.contains("}"),
+                        "write dependency colony-header-location: " + key + " must not contain control braces");
+                switch (id) {
+                    case "000579" -> require(change.expected().equals("in the ") && translated.equals(" "),
+                            "write dependency colony-header-location: " + key
+                                    + " requires single ASCII space \" \"");
+                    case "000580" -> require(
+                            change.expected().equals("in hyperspace")
+                                    && translated.startsWith(" ")
+                                    && !translated.startsWith("  ")
+                                    && !translated.substring(1).isBlank(),
+                            "write dependency colony-header-location: " + key
+                                    + " requires single leading ASCII space");
+                    case "000581" -> require(
+                            change.expected().equals(" is a size %s %s colony located ")
+                                    && !translated.isBlank()
+                                    && !translated.endsWith(" ")
+                                    && !translated.endsWith("\u00a0")
+                                    && !translated.endsWith("\u3000")
+                                    && hasAsciiBoundedPercentS(translated, 2, true),
+                            "write dependency colony-header-location: " + key
+                                    + " requires two ASCII-space-bounded %s slots and no trailing space");
+                    case "000582" -> require(
+                            change.expected().equals(". Its current stability is %s.")
+                                    && !translated.isBlank()
+                                    && hasAsciiBoundedPercentS(translated, 1, true)
+                                    && translated.contains(" %s 。"),
+                            "write dependency colony-header-location: " + key
+                                    + " requires one %s bounded by \" %s 。\"");
+                    default -> throw new IllegalStateException("unexpected header id: " + id);
+                }
+            }
+        }
+        for (var rule : MTF8_STANDALONE_RULES) {
+            var key = obf(rule.id());
+            var change = plan.change(key);
+            if (change == null) continue;
+            var translated = change.translated();
+            require(!translated.isBlank() && !translated.contains("{") && !translated.contains("}"),
+                    "write dependency market-tooltip-8: " + key + " must be non-blank without control braces");
+            require(rule.expected().equals(change.expected())
+                            && hasAsciiBoundedPercentS(translated, rule.slots(), rule.requireTrailingSpace()),
+                    "write dependency market-tooltip-8: " + key
+                            + " requires expected source and ASCII-space-bounded %s slot(s)");
+        }
+    }
+
+    private static boolean hasAsciiBoundedPercentS(String text, int expectedCount, boolean requireTrailingOnAll) {
+        int count = 0;
+        int idx = text.indexOf('%');
+        while (idx != -1) {
+            if (!text.startsWith("%s", idx)) return false;
+            if (idx < 1 || text.charAt(idx - 1) != ' ') return false;
+            if (idx >= 2 && text.charAt(idx - 2) == ' ') return false;
+            int after = idx + 2;
+            if (after < text.length()) {
+                if (text.charAt(after) != ' ') return false;
+                if (after + 1 < text.length() && text.charAt(after + 1) == ' ') return false;
+            } else if (requireTrailingOnAll) {
+                return false;
+            }
+            count++;
+            idx = text.indexOf('%', after);
+        }
+        return count == expectedCount;
+    }
+
     // A body selects only its own prerequisites; existing fragment-only builds remain valid.
     private static Group salvorsTally(String member, Prerequisite... prerequisites) {
         return new Group("salvors-tally-" + member, List.of(api(member)), List.of(prerequisites));
@@ -185,6 +281,10 @@ final class Rc9WriteDependencies {
 
     private static String api(String id) {
         return API_JAR + "#" + id;
+    }
+
+    private static String obf(String id) {
+        return OBF_JAR + "#" + id;
     }
 
     private static Prerequisite prerequisite(String jar, String id, String expected, String translated) {
