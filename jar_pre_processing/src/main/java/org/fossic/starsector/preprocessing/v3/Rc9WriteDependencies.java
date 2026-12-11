@@ -5,6 +5,7 @@ import static org.fossic.starsector.preprocessing.JarWorkspace.OBF_JAR;
 import static org.fossic.starsector.preprocessing.v3.DisplayShadowMain.require;
 
 import java.util.List;
+import java.util.Map;
 import org.fossic.starsector.preprocessing.v3.OrdinaryShadowMain.LiteralChange;
 import org.fossic.starsector.preprocessing.v3.OrdinaryShadowMain.WritePlan;
 
@@ -35,11 +36,20 @@ final class Rc9WriteDependencies {
             salvorsTally("004042", prerequisite(API_JAR, "004041",
                     "A log of the salvage known to be available in the ", "一份记录，列出了已知在 ")));
 
+    private static final Map<String, String> COMMODITY_CAPACITY_ORIGINALS = Map.of(
+            "002265", "Your fleet's fuel tanks can hold an additional %s units of fuel.",
+            "002267", "Your fleet's crew quarters can accommodate an additional %s personnel.",
+            "002269", "Your fleet's holds can accommodate an additional %s units of cargo.");
+    private static final String COMMODITY_TOTAL_PRICE_ID = "002271";
+    private static final String COMMODITY_TOTAL_PRICE_ORIGINAL = "The total price is %s. You have %s available.";
+    private static final List<String> COMMODITY_SHOW_TOTAL_IDS = List.of("002265", "002267", "002269", "002271");
+
     private Rc9WriteDependencies() {}
 
     static void validate(WritePlan api, WritePlan obf) {
         validatePlanetHazard(obf);
         validateBaseIndustryShortage(api);
+        validateCommodityShowTotal(api);
         for (var group : GROUPS) {
             if (!group.selected(api)) continue;
             for (var key : group.members()) {
@@ -63,6 +73,7 @@ final class Rc9WriteDependencies {
     static void requireStandalone(WritePlan plan) {
         validatePlanetHazard(plan);
         validateBaseIndustryShortage(plan);
+        validateCommodityShowTotal(plan);
         for (var group : GROUPS) {
             require(!group.selected(plan), "write dependency " + group.name() + " requires Rc9BuildMain");
         }
@@ -80,6 +91,43 @@ final class Rc9WriteDependencies {
         if (t1361 != null) {
             require(t1361.expected().equals(" shortage") && t1361.translated().endsWith(" 短缺"),
                     "write dependency base-industry-shortage: " + key1361 + " requires suffix \" 短缺\"");
+        }
+    }
+
+    private static void validateCommodityShowTotal(WritePlan plan) {
+        // BaseGetCommodityBarEvent.showTotalAndOptions() highlights numbers with fs.common_obf.jar's
+        // ASCII word-boundary matcher; in particular, #002271 requires one ASCII space before "。".
+        if (COMMODITY_SHOW_TOTAL_IDS.stream().noneMatch(id -> plan.change(api(id)) != null)) return;
+        for (var id : COMMODITY_SHOW_TOTAL_IDS) {
+            var key = api(id);
+            var change = plan.change(key);
+            require(change != null && !change.translated().isBlank(),
+                    "write dependency commodity-show-total: missing or blank member " + key);
+            var translated = change.translated();
+            require(!translated.contains("{") && !translated.contains("}"),
+                    "write dependency commodity-show-total: " + key + " must not contain control braces");
+            if (id.equals(COMMODITY_TOTAL_PRICE_ID)) {
+                int first = translated.indexOf("%s");
+                int second = first < 0 ? -1 : translated.indexOf("%s", first + 2);
+                require(change.expected().equals(COMMODITY_TOTAL_PRICE_ORIGINAL)
+                                && first >= 1 && second > first + 2
+                                && translated.indexOf('%') == first
+                                && translated.indexOf('%', first + 2) == second
+                                && translated.lastIndexOf('%') == second
+                                && translated.startsWith(" %s 。", first - 1)
+                                && translated.startsWith(" %s ", second - 1),
+                        "write dependency commodity-show-total: " + key
+                                + " requires two %s placeholders with a single ASCII space before '。' after the first %s");
+            } else {
+                int idx = translated.indexOf("%s");
+                require(change.expected().equals(COMMODITY_CAPACITY_ORIGINALS.get(id))
+                                && idx >= 1
+                                && translated.indexOf('%') == idx
+                                && translated.lastIndexOf('%') == idx
+                                && translated.startsWith(" %s ", idx - 1),
+                        "write dependency commodity-show-total: " + key
+                                + " requires one %s placeholder bounded by ASCII spaces");
+            }
         }
     }
 
