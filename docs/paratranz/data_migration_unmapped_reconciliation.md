@@ -18,9 +18,9 @@
 | `ui_artwork_5` | 5 | 0 | 4 | 1 | 0 | `launcher_bg.jpg`、`loading_widget_glow.png`、`play_button0/1.png` 通过同尺寸与逐像素 alpha 校验；`starsector_title_alpha.png` 暂挂留审 |
 | `packaging_metadata_2` | 2 | 0 | 2 | 0 | 0 | `localization_license.txt` 与 `localization_version.json` 通过隔离独立包冒烟 ZIP 回读与 15 项打包单测；正式版本号、URL 与 RC9 原版基准待定 |
 | `unmapped_no_delta_21` | 21 | 0 | 0 | 0 | 21 | 20 个 `byte_identical`（`channels.json`、`game_mechanics.txt`、`m2/m3` Java 及 16 张任务图标）与 1 个 `original_only`（`mission_list.csv`） |
-| `scope_omission_mapped_file` | 266 | 0 | 37 | 225 | 4 | 全量扫描 687 个已变更映射文件发现的映射外差异（含 `tag_data.json` 18 项仅旧译标签、`venture_p.skin` 误删数组与 `settings.json` 16 行分号改逗号） |
+| `scope_omission_mapped_file` | 266 | 0 | 88 | 174 | 4 | 全量扫描 687 个已变更映射文件发现的映射外差异（含 `tag_data.json` 18 项仅旧译标签、`venture_p.skin` 误删数组与 `settings.json` 16 行分号改逗号） |
 | `extraction_anomaly` | 1 | 0 | 0 | 0 | 1 | `data/codex/spacers_manual_campaign.txt`（0 字节，官方 RC9 Windows ZIP 存在而隔离解包目录缺席） |
-| **合计** | **354** | **0** | **100** | **228** | **26** | 明细见 [data_migration_unmapped_reconciliation.tsv](data_migration_unmapped_reconciliation.tsv) |
+| **合计** | **354** | **0** | **151** | **177** | **26** | 明细见 [data_migration_unmapped_reconciliation.tsv](data_migration_unmapped_reconciliation.tsv) |
 
 ## 三字体变体配对与验证边界
 
@@ -47,7 +47,7 @@ Windows 静态字体共 22 个路径（11 份 `.fnt` 与 11 张图集），跨�
 | **P1** | `data/strings/tooltips.json` 8 个两层键（`logistics.*` 4、`misc.jumpPoint*` 3、`warroom.combatTime` 1） | 8 | `StarfarerStrings.new` 在值为字符串时直接取作 `body`；`JumpPointTooltipFactory$1` 直接消费 `misc.jumpPoint*` | 5 项隔离已验证，3 项人工留审 | 5 项纳入精确白名单；[查看试写与留审依据](data_migration_unmapped_tooltips8.md) |
 | **P1** | `data/characters/skills/*.skill` 的 `$.scopeStr` / `$.scopeStr2`（12 文件） | 14 | `SkillSpec` 直接以 `getString` 读取 | 13 项原样旧译隔离已验证，`neural_link` 留审 | 使用仅含目标标量的覆盖文件，避免重复技能效果；待实机核对 |
 | **P1** | `data/hulls/skins/*.skin` 的 `$.hullDesignation`（5 文件） | 5 | `ShipHullSpecLoader` 读取并调用 `setDesignation` | 5 项原样旧译隔离已验证 | 保留图鉴与变体原生读回证据；现行 DATA 叠加基线已有插件重复，暂不合入 |
-| **P1** | `data/world/factions/*.faction` 名称与前缀（`fleetTypeNames` 87、`ranks.posts` 37、`ranks.ranks` 14、`entityNamePrefix` 3、`personNamePrefix` 5、`fleetCompositions.*.displayName` 4） | 150 | `SpecStore` 与 `Faction` 直接读取 | `人工留审` | 逐组核对词序与键名冲突边界后分批纳入映射或非规则补迁 |
+| **P1** | `data/world/factions/*.faction` 名称与前缀（`fleetTypeNames` 87、`ranks.posts` 37、`ranks.ranks` 14、`entityNamePrefix` 3、`personNamePrefix` 5、`fleetCompositions.*.displayName` 4） | 150 | `SpecStore` 与 `Faction` 直接读取 | 51 项军衔和职位隔离已验证，99 项留审 | [军衔与职位原生读回](data_migration_faction_display63_inventory.md)；舰队名、前缀和编制名称单列审校 |
 | **P2** | `data/world/factions/*.faction` 英文冠词/系动词清空（`displayNameIsOrAre` 21、`personNamePrefixAOrAn` 21） | 42 | `SpecStore` 使用 `optString(..., "is"/"a")` 传入 `Faction`；`DESIGN.md` 已注明不翻译且旧译置空 | `人工留审` | 核查 RC9 拼接模板置空后是否产生多余空格或默认值回退 |
 | **P2** | `data/missions/*/descriptor.json` 的 `$.difficulty`（14 任务） | 14 | `SpecStore` 读取，任务卡片直接拼接难度标签 | `隔离已验证` | 14 条旧译原样保留；[原生回读和独立导出](../../para_tranz/temporary_scripts/rc9_mission_difficulty/README.md)，未实机 |
 | **P2** | `data/config/planets.json` 的 `$.*.aOrAn`（5 条目 `an`→`一颗`） | 5 | `PlanetSpec` 以 `optString("aOrAn", "a")` 读取并提供 `getAOrAn()` | `人工留审` | 检查 RC9 文本与 Jar 调用点是否仍直接拼接 `$aOrAn` |
