@@ -172,6 +172,12 @@ def rule_key(rule: str, field: str) -> Key:
 
 
 RELOCATED = {
+    rule_key('kdKantaFirstIntroRouteToGAATG', 'options'): (
+        rule_key('kdKantaAudienceInGAATG', 'options'),
+    ),
+    rule_key('kpAudience1Bluffs', 'options'): (
+        rule_key('kdKantaAudience1Bluffs', 'options'),
+    ),
     rule_key('ImoinuUmbraGreeting2', 'text'): (
         rule_key('ImoinuGreetDefaultAgain', 'text'),
     ),
