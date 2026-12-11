@@ -976,6 +976,11 @@ def main() -> None:
             else None
         )
         verify_rule_receipts(stock, overlay, receipts)
+        from para_tranz.temporary_scripts.rc9_addtextsmall18.guards import (
+            verify_overlay as verify_addtextsmall18,
+        )
+
+        verify_addtextsmall18(stock, overlay, receipts)
         verify_elek_first_relocation(inventory, stock, overlay, receipts)
         from para_tranz.temporary_scripts.rc9_rule_options_review20.guards import (
             verify_review20_options_overlay,
