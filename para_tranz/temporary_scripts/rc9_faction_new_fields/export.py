@@ -1,4 +1,4 @@
-"""Export two verified RC9 reformer prefixes as independent untranslated entries."""
+"""Export untranslated RC9 reformer display names and prefixes."""
 
 import argparse
 import csv
@@ -9,8 +9,13 @@ from para_tranz.json_loader.alexson.parser import AlexsonParser
 
 ROOT = Path(__file__).resolve().parents[3]
 REL = 'data/world/factions/diktat_achilles.faction'
-FIELDS = ('entityNamePrefix', 'personNamePrefix')
-SOURCE = 'Sindrian Reformer'
+FIELDS = {
+    'entityNamePrefix': 'Sindrian Reformer',
+    'personNamePrefix': 'Sindrian Reformer',
+    'displayName': 'Sindrian Reformers',
+    'displayNameWithArticle': 'the Reformed Sindrian Diktat',
+}
+OLD_NAME_FIELDS = (*FIELDS, 'displayNameLong', 'displayNameLongWithArticle')
 
 
 def parse(path: Path) -> dict:
@@ -39,16 +44,17 @@ def main() -> None:
         raise ValueError('RC8 faction now exists; re-evaluate')
     stock = parse(args.core / REL)
     if stock.get('id') != 'diktat_achilles' or any(
-        stock.get(k) != SOURCE for k in FIELDS
+        stock.get(k) != value for k, value in FIELDS.items()
     ):
-        raise ValueError('RC9 faction or prefix drift')
+        raise ValueError('RC9 faction or display text drift')
+    sources = {value.casefold() for value in FIELDS.values()}
     # Check each RC8 faction value, not merely the absent file path.
     for path in (ROOT / 'original/data/world/factions').glob('*.faction'):
         data = parse(path)
-        if any(data.get(k) == SOURCE for k in FIELDS):
-            raise ValueError(f'RC8 prefix source already exists: {path}')
+        if any(str(data.get(k, '')).casefold() in sources for k in OLD_NAME_FIELDS):
+            raise ValueError(f'RC8 display source already exists: {path}')
     keys = {f'{REL}$.{field}' for field in FIELDS}
-    if len(keys) != 2:
+    if len(keys) != 4:
         raise ValueError('duplicate keys')
     for path in (ROOT / 'docs/paratranz').glob('*.tsv'):
         with path.open(encoding='utf-8-sig', newline='') as handle:
@@ -64,7 +70,7 @@ def main() -> None:
     rows = [
         {
             'key': f'{REL}$.{field}',
-            'original': SOURCE,
+            'original': value,
             'translation': '',
             'stage': 0,
             'context': '\n'.join(
@@ -75,7 +81,7 @@ def main() -> None:
                 )
             ),
         }
-        for field in FIELDS
+        for field, value in FIELDS.items()
     ]
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open('x', encoding='utf-8', newline='\n') as handle:
