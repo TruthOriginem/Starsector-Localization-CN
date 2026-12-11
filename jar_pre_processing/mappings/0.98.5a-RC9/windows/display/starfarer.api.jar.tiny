@@ -2154,6 +2154,8 @@ c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/SalvageEntity	shadow/starfa
 	m	()V	showDebrisDescription	method_001524
 c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/SalvageGenFromSeed	shadow/starfarer_api/class_000580
 	m	(Ljava/lang/String;Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/List;Ljava/util/Map;)Z	execute	method_001525
+c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/ZGRTurnIn	shadow/starfarer_api/class_000581
+	m	()V	selectSellableItems	method_001526
 c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/special/BlueprintSpecial	shadow/starfarer_api/class_000583
 	m	(Lcom/fs/starfarer/api/campaign/CargoStackAPI;)V	initBP	method_001528
 	m	()V	initNothing	method_001529
