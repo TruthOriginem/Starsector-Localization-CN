@@ -3,6 +3,7 @@
 import unittest
 
 from para_tranz.temporary_scripts.audit_rc9_data_dispositions import (
+    COMMENT_ONLY_UNLOADED_OPTIONS,
     RELOCATED,
     VOLTURN_SHRINE_CONTROLS,
     VOLTURN_SHRINE_POST_LPP_RULE,
@@ -14,6 +15,7 @@ from para_tranz.temporary_scripts.audit_rc9_data_dispositions import (
     reconcile,
     rule_key,
     verify_caden_retirement,
+    verify_comment_only_options_retirement,
     verify_officer_retired_publishers,
     verify_rule_receipts,
     verify_stonewall_retirement,
@@ -453,3 +455,60 @@ class VolturnShrineOptionsGuardTest(unittest.TestCase):
             ),
         )
         self.assertEqual(reconciled[self.post_key], Resolution('pending'))
+
+
+class CommentOnlyOptionsRetirementTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.rows = {
+            rid: {
+                'id': rid,
+                'trigger': 'DialogOptionSelected',
+                'conditions': f'$option == {rid}',
+                'script': '',
+                'text': 'localized',
+                'options': opt,
+                'notes': '',
+            }
+            for rid, opt in COMMENT_ONLY_UNLOADED_OPTIONS.items()
+        }
+
+    def test_closures_registered_and_active_rules_accepted(self) -> None:
+        closures = known_closures()
+        for rid in COMMENT_ONLY_UNLOADED_OPTIONS:
+            self.assertEqual(
+                closures[rule_key(rid, 'options')],
+                Closure('not_loaded', 'review_rule_action_or_markup'),
+            )
+        verify_comment_only_options_retirement(self.rows, self.rows, set())
+
+    def test_rejects_active_options_empty_write_removed_rule_or_receipt(self) -> None:
+        for rid in COMMENT_ONLY_UNLOADED_OPTIONS:
+            with self.subTest(rid=rid):
+                # 1. Active option inserted into overlay
+                bad_active = {k: dict(v) for k, v in self.rows.items()}
+                bad_active[rid]['options'] += '\nfakeOpt:Injected'
+                with self.assertRaisesRegex(ValueError, '填入活跃选项'):
+                    verify_comment_only_options_retirement(self.rows, bad_active, set())
+
+                # 2. Active option uncommented in stock
+                bad_stock = {k: dict(v) for k, v in self.rows.items()}
+                bad_stock[rid]['options'] = 'activeOpt:Uncommented'
+                with self.assertRaisesRegex(ValueError, '填入活跃选项'):
+                    verify_comment_only_options_retirement(bad_stock, self.rows, set())
+
+                # 3. Empty string written
+                bad_empty = {k: dict(v) for k, v in self.rows.items()}
+                bad_empty[rid]['options'] = ''
+                with self.assertRaisesRegex(ValueError, '写空新文'):
+                    verify_comment_only_options_retirement(self.rows, bad_empty, set())
+
+                # 4. Write receipt added
+                with self.assertRaisesRegex(ValueError, '不得写入回执'):
+                    verify_comment_only_options_retirement(
+                        self.rows, self.rows, {rule_key(rid, 'options')}
+                    )
+
+                # 5. Rule removed (no longer active)
+                missing = {k: dict(v) for k, v in self.rows.items() if k != rid}
+                with self.assertRaisesRegex(ValueError, '存在且活跃'):
+                    verify_comment_only_options_retirement(missing, self.rows, set())

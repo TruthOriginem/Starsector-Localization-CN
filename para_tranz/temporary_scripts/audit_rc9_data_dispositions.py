@@ -291,6 +291,16 @@ CADEN_RETIRED_OPTIONS = (
     'defaultCadenGreetingPreSDTU',
     'defaultCadenGreetPostSDTUcommission',
 )
+COMMENT_ONLY_UNLOADED_OPTIONS: dict[str, str] = {
+    'gaIntro2returnSeb7': '# > "Want me to kill him for you?"',
+    'sdtuCadenAgentMacarioLieB': (
+        '#sdtu_cadenAgentMacarioSecondLie:"But... Macario said only his '
+        'authority was second to the Supreme Executor..." (lie)\n'
+        '#sdtu_cadenTooFar:"Treason it is, I guess. Death to Andrada! '
+        'Death to all oppressors!"'
+    ),
+    'kpZigguratSel': '#kpLeaveProt:Continue',
+}
 
 
 def known_closures() -> dict[Key, Closure]:
@@ -321,6 +331,10 @@ def known_closures() -> dict[Key, Closure]:
             closures[rule_key(rid, field)] = Closure('not_loaded', 'missing_key')
     for rid in CADEN_RETIRED_OPTIONS:
         closures[rule_key(rid, 'options')] = Closure('not_loaded', 'missing_key')
+    for rid in COMMENT_ONLY_UNLOADED_OPTIONS:
+        closures[rule_key(rid, 'options')] = Closure(
+            'not_loaded', 'review_rule_action_or_markup'
+        )
     closures[rule_key(ALIAS_OLD, 'options')] = Closure(
         'covered_alias', 'missing_key', rule_key(ALIAS_CURRENT, 'options')
     )
@@ -763,6 +777,40 @@ def verify_volturn_shrine_options(
         )
 
 
+def verify_comment_only_options_retirement(
+    stock: Mapping[str, Mapping[str, str]],
+    overlay: Mapping[str, Mapping[str, str]],
+    receipts: set[Key],
+) -> None:
+    """Keep 3 active rules' comment-only $options retired without receipts or writes."""
+    for rid, expected_comments in COMMENT_ONLY_UNLOADED_OPTIONS.items():
+        key = rule_key(rid, 'options')
+        require(key not in receipts, f'{rid}.options 已核销，不得写入回执')
+        s_row = stock.get(rid)
+        o_row = overlay.get(rid)
+        require(
+            s_row is not None and o_row is not None,
+            f'纯注释选项核销规则本身必须仍存在且活跃：{rid}',
+        )
+        assert s_row is not None and o_row is not None
+        require(
+            bool(s_row.get('trigger', '').strip())
+            and all(
+                s_row.get(ctrl) == o_row.get(ctrl)
+                for ctrl in ('id', 'trigger', 'conditions', 'script')
+            ),
+            f'{rid}: 核销规则仍活跃但控制字段与 RC9 原版不一致',
+        )
+        for label, row in (('RC9 原版', s_row), ('试写层', o_row)):
+            opt = row.get('options', '')
+            require(
+                bool(opt.strip())
+                and not _active_rule_lines(opt)
+                and opt == expected_comments,
+                f'{label} {rid}.options 不得写空新文或填入活跃选项',
+            )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -799,6 +847,9 @@ def main() -> None:
         )
         verify_rule_receipts(stock, overlay, receipts)
         verify_elek_first_relocation(inventory, stock, overlay, receipts)
+        from para_tranz.temporary_scripts.rc9_rule_options_review20.guards import (
+            verify_review20_options_overlay,
+        )
         from para_tranz.temporary_scripts.rc9_rules_display_batch.guards import (
             verify_batch_overlay,
         )
@@ -808,6 +859,8 @@ def main() -> None:
 
         verify_batch_overlay(inventory, stock, overlay, receipts)
         verify_text40_overlay(inventory, stock, overlay, receipts)
+        verify_review20_options_overlay(inventory, stock, overlay, receipts)
+        verify_comment_only_options_retirement(stock, overlay, receipts)
         verify_standfast_retirement(
             stock, overlay, core_dir=core_dir, receipts=receipts
         )
