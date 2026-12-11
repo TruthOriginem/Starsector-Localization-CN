@@ -1,0 +1,3 @@
+key	rc8_ordinal	rc9_ordinal	sink_ordinal	branch	english_anchor_json	current_cn_json	candidate_cn_json	inserted_ascii_spaces	highlight_arg_source	evidence
+starfarer.api.jar#001607	48	34	59	INDUSTRY_TOOLTIP (image child.addPara)	"Reduces upkeep cost by %s. "	"维护成本降低 %s。"	"维护成本降低 %s 。"	1	((int)((1.0f - Waystation.UPKEEP_MULT) * 100.0f)) + "%" @48-57	原句末中文句号紧贴 %s 导致底层渲染器词界判断拒绝高亮；在 %s 与句号间加入 1 个半角空格，保留前缀 #001605/#001606、后缀 #001608、图标容器路径、颜色 Misc.getHighlightColor() 与实参来源。
+starfarer.api.jar#001609	99	72	97	non-INDUSTRY_TOOLTIP (parent.addPara)	"Reduces upkeep cost by %s. "	"维护成本降低 %s。"	"维护成本降低 %s 。"	1	((int)((1.0f - Waystation.UPKEEP_MULT) * 100.0f)) + "%" @86-95	同一方法非图标提示路径的独立 LDC；在 %s 与句号间加入 1 个半角空格，保留前缀 #001605/#001606、后缀 #001610、10f 间距、高亮颜色与实参来源。
