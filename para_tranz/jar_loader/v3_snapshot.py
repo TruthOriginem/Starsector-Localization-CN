@@ -21,9 +21,11 @@ _GAME_VERSION = re.compile(r'[0-9]+(?:\.[0-9]+)+[a-z]?(?:-RC[0-9]+)?')
 _STAGES = {-1, 0, 1, 2, 3, 5, 9}
 # Default guard supports simple placeholders only.
 _PERCENT = re.compile(r'%[sdf%](?![a-zA-Z0-9_])')
-# Reviewed display sites: a signed number or a suffix of a runtime number.
+# Reviewed display sites: a signed number, an unsigned range, or a runtime suffix.
+_DECIMAL = r'[0-9]+(?:\.[0-9]+)?'
 _DISPLAY_PERCENT = re.compile(
-    r'(?:(?<![A-Za-z0-9_.+-])([+-]?[0-9]+(?:\.[0-9]+)?)|^)%(?![A-Za-z0-9_%+#-]|\.[0-9])'
+    rf'(?:(?<![A-Za-z0-9_.+-])({_DECIMAL}-{_DECIMAL}|[+-]?{_DECIMAL})|^)'
+    r'%(?![A-Za-z0-9_%+#-]|\.[0-9])'
 )
 _MARKUP = re.compile(r'[{}\\^]|\$[\w$]|<[!?/a-zA-Z]|\[[/a-zA-Z][^\]\r\n]*\]')
 

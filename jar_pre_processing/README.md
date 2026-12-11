@@ -117,7 +117,7 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_
 - RC9 Windows 补丁后的绑定：[para_tranz/jar_v3/bindings/0.98.5a-RC9/windows/post-display/](../para_tranz/jar_v3/bindings/0.98.5a-RC9/windows/post-display/)。
 - 对应两个核心 Jar 的完整 Tiny：[mappings/0.98.5a-RC9/windows/display/](mappings/0.98.5a-RC9/windows/display/)。
 
-API 显示文案中的字面百分号使用 [RC9 API 专用表](../para_tranz/jar_v3/bindings/0.98.5a-RC9/windows/post-display/starfarer.api.jar.literal-percent.tsv)。它是版本绑定的严格子集，列和表头完全相同；只有逐点核实 `%` 直接供技能说明、武器描述等界面显示而不参与格式化，才复制对应行。导入规则要求有序的百分号数值（含正负号）不变，动态整数后的 `%` 保持在词条开头，脚注 `*` 数量一致。旧有控制标记及未知格式串仍拒绝。
+API 显示文案中的字面百分号使用 [RC9 API 专用表](../para_tranz/jar_v3/bindings/0.98.5a-RC9/windows/post-display/starfarer.api.jar.literal-percent.tsv)。它是版本绑定的严格子集，列和表头完全相同；只有逐点核实 `%` 直接供技能说明、武器描述等界面显示而不参与格式化，才复制对应行。导入规则要求有序的百分号数值（含正负号及 `30-40%` 这类范围的两个端点）不变，动态整数后的 `%` 保持在词条开头，脚注 `*` 数量一致。旧有控制标记及未知格式串仍拒绝。
 字面百分号表和[审阅原子组表](../para_tranz/jar_v3/README.md)由本地版本控制维护，不出现在 ParaTranz 快照中。回导分支的完整快照时，API Jar 传入两表，混淆 Jar 只传对应的审阅原子组表：
 
 ```powershell

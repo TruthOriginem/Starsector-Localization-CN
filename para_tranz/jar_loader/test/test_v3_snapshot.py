@@ -271,6 +271,14 @@ class SnapshotTest(unittest.TestCase):
             ('25% bonus', '{25%} 增益', 'unsupported control marker'),
             ('25% bonus', '25% $bonus', 'unsupported control marker'),
             ('25% bonus*', '25% 增益', 'display footnote markers differ'),
+            ('30-40% hull', '船体 30-40%', None),
+            ('1.5-2.5% hull', '船体 1.5-2.5%', None),
+            ('30-40% hull', '船体 31-40%', 'ordered literal percentages differ'),
+            ('30-40% hull', '船体 40-30%', 'ordered literal percentages differ'),
+            ('30-40% hull', '船体 40%', 'ordered literal percentages differ'),
+            ('30-40% hull', '船体 30-40%s', 'unsupported literal percent'),
+            ('30-40% hull', '船体 %30-40d', 'unsupported literal percent'),
+            ('30-40% hull', '船体 20-30-40%', 'unsupported literal percent'),
             ('% bonus', '%+4d 增益', 'unsupported literal percent'),
         ):
             with self.subTest(original=original, translation=translation):
