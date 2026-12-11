@@ -51,6 +51,15 @@ from para_tranz.temporary_scripts.rule_options_relocated_rc9 import (
 from para_tranz.temporary_scripts.rule_rao_dolos_rc9 import (
     MOVED as RAO_DOLOS_OPTIONS,
 )
+from para_tranz.temporary_scripts.rule_sdtu_umbra_rc9 import (
+    ALIASES as SDTU_ALIASES,
+)
+from para_tranz.temporary_scripts.rule_sdtu_umbra_rc9 import (
+    PRIMARY as SDTU_PRIMARY,
+)
+from para_tranz.temporary_scripts.rule_sdtu_umbra_rc9 import (
+    TARGETS as SDTU_TARGETS,
+)
 
 Key = tuple[str, str, str]  # loader, relative path, key
 RULE_FIELDS = frozenset({'options', 'script', 'text'})
@@ -61,6 +70,10 @@ def rule_key(rule: str, field: str) -> Key:
 
 
 RELOCATED = {
+    **{
+        rule_key(SDTU_PRIMARY, field): tuple(rule_key(*site) for site in targets)
+        for field, targets in SDTU_TARGETS.items()
+    },
     **{
         rule_key(old, 'options'): (rule_key(new, 'options'),)
         for old, new in RAO_DOLOS_OPTIONS.items()
@@ -126,6 +139,11 @@ def known_closures() -> dict[Key, Closure]:
     closures[rule_key(ALIAS_OLD, 'options')] = Closure(
         'covered_alias', 'missing_key', rule_key(ALIAS_CURRENT, 'options')
     )
+    for rule in SDTU_ALIASES:
+        for field in SDTU_TARGETS:
+            closures[rule_key(rule, field)] = Closure(
+                'covered_alias', 'missing_key', rule_key(SDTU_PRIMARY, field)
+            )
     return closures
 
 
@@ -188,15 +206,43 @@ def reconcile(
             inventory[source].status == closure.expected_inventory_status,
             f'核销的盘点依据已变化：{source}',
         )
-        if closure.alias is not None:
-            alias_write = resolved.get(closure.alias)
+        if closure.alias is None:
+            resolved[source] = Resolution(closure.status)
+            continue
+        anchor = closure.alias
+        require(
+            closure.status == 'covered_alias'
+            and anchor in inventory
+            and anchor not in closures,
+            f'合流别名须直接指向有效旧译：{source} -> {anchor}',
+        )
+        alias_write = resolved.get(anchor)
+        same_translation = (
+            inventory[anchor].translation == inventory[source].translation
+        )
+        if anchor in relocated:
             require(
-                alias_write == Resolution('verified_write', closure.alias)
-                and inventory[closure.alias].translation
-                == inventory[source].translation,
-                f'合流别名缺少同译文回执：{source} -> {closure.alias}',
+                same_translation
+                and inventory[anchor].source == inventory[source].source,
+                f'迁位合流别名的旧原文或译文不一致：{source} -> {anchor}',
             )
-        resolved[source] = Resolution(closure.status, closure.alias)
+            # Older layers without any write to the canonical relocation leave
+            # all its aliases pending. Partial families are rejected above.
+            if alias_write is None:
+                continue
+            targets = relocated[anchor]
+            require(
+                alias_write == Resolution('verified_write', targets[0], targets[1:]),
+                f'迁位合流别名未覆盖完整目标：{source} -> {anchor}',
+            )
+            resolved[source] = Resolution('covered_alias', targets[0], targets[1:])
+        else:
+            require(
+                alias_write == Resolution('verified_write', anchor)
+                and same_translation,
+                f'合流别名缺少同译文回执：{source} -> {anchor}',
+            )
+            resolved[source] = Resolution('covered_alias', anchor)
     return {key: resolved.get(key, Resolution('pending')) for key in inventory}
 
 

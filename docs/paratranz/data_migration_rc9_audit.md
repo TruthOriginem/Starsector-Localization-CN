@@ -9,14 +9,14 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,918 | 5,210 条旧选项、3,520 条旧正文、188 条脚本的显示参数；实际写入 5,211 个选项字段、3,521 个正文字段 |
+| 已隔离试写规则译文 | 8,920 | 5,211 条旧选项、3,520 条旧正文、189 条脚本的显示参数；实际写入 5,213 个选项字段、3,521 个正文字段 |
 | 规则同源候选待核对 | 3,409 | 高亮、递归派发、反射和复杂分支继续单审 |
-| 规则原文变化或旧锚点未命中 | 420 | 单独判断用途、改词与 ID 变化 |
+| 规则原文变化或旧锚点未命中 | 412 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
-| 规则已核销，不重复写入 | 7 | 6 个旧 DevBar 字段不再加载；1 个佣兵离开选项已由通用同译文覆盖 |
-| **合计** | **17,847** | **14,006 条旧译已试写，12 条已核销，3,829 条待核对** |
+| 规则已核销，不重复写入 | 13 | 6 个旧 DevBar 字段不再加载；1 个佣兵离开选项已由通用同译文覆盖；6 个 Umbra 字段随同译旧键合流 |
+| **合计** | **17,847** | **14,008 条旧译已试写，18 条已核销，3,821 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 14,008 个写入回执对应 14,006 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,819、同源但需核对动作或标记 590、改词 334、缺旧锚 86。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 14,011 个写入回执对应 14,008 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,819、同源但需核对动作或标记 590、改词 334、缺旧锚 78。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -307,6 +307,16 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_hesperus_wrapup_rc9 --baseline $RaoDolosOut --stock "$Core/data/campaign/rules.csv" --structured-jars $Structured --output $HesperusWrapOut
+```
+
+### Umbra 特工撤离菜单
+
+[四个旧岗位的选项与脚本](../../para_tranz/temporary_scripts/rule_sdtu_umbra_rc9.json)两两同文同译。旧选项拆到 `sdtuUmbraVIPoptA$options`、`sdtuUmbraVIPoptB$options`，故事日志参数写入 `sdtuUmbraVIPoptB$script`。保留原选项 ID 与 RC9 的 `FireBest SDTUUmbraVIPwarnCheck`，不沿用旧汉化中省略警告派发的脚本。管理员的两个旧键登记三个写入目标，其他六个旧键按参照目标核销。
+
+完整层只改这三格，随附 JRE 回读 10,627 条规则。RC9 原版、基底和试写层对照 18 个原生场景，185 项控制事件保持一致，覆盖任务门槛、岗位、两条警告分支及故事选项发布。任务入口使用夹具，尚未点击选项、扣故事点、实际写日志或渲染。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_sdtu_umbra_rc9 --baseline $HesperusWrapOut --stock "$Core/data/campaign/rules.csv" --structured-jars $Structured --output $SdtuUmbraOut
 ```
 
 ### Bornanew 逮捕对话

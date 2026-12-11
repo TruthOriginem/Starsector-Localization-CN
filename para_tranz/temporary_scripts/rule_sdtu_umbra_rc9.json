@@ -1,0 +1,262 @@
+{
+  "sources": [
+    {
+      "key": "rules.csv#sdtuUmbraAdmin$options",
+      "post": "administrator",
+      "targets": [
+        "rules.csv#sdtuUmbraVIPoptA$options",
+        "rules.csv#sdtuUmbraVIPoptB$options"
+      ],
+      "source": "sdtu_umbraAskAgent:\"I need to find an agent working for the Sindrian Diktat.\"\nsdtu_umbraTrickVIP:Pretend to be capturing a triple-agent to assist the Resistance",
+      "translation": "sdtu_umbraAskAgent:\"\u6211\u9700\u8981\u627e\u5230\u4e00\u4e2a\u4e3a \u8f9b\u8fbe\u5f3a\u6743 \u5de5\u4f5c\u7684\u7279\u5de5\u3002\"\nsdtu_umbraTrickVIP:\u5047\u88c5\u6355\u83b7\u4e09\u9762\u7279\u5de5\u4ee5\u534f\u52a9\u62b5\u6297\u7ec4\u7ec7"
+    },
+    {
+      "key": "rules.csv#sdtuUmbraAdmin$script",
+      "post": "administrator",
+      "targets": [
+        "rules.csv#sdtuUmbraVIPoptB$script"
+      ],
+      "source": "SetStoryOption sdtu_umbraTrickVIP general \"Tricked a leader on Umbra into handing over Caden's agent without a fight\"\nFireBest SDTUUmbraVIPwarnCheck",
+      "translation": "SetStoryOption sdtu_umbraTrickVIP general \"\u8bf1\u9a97 Umbra \u7684\u4e00\u540d\u9996\u9886\u4e0d\u6218\u800c\u4ea4\u51fa Caden \u7684\u7279\u5de5\""
+    },
+    {
+      "key": "rules.csv#sdtuUmbraQM$options",
+      "post": "supplyOfficer",
+      "targets": [
+        "rules.csv#sdtuUmbraVIPoptA$options",
+        "rules.csv#sdtuUmbraVIPoptB$options"
+      ],
+      "source": "sdtu_umbraAskAgent:\"I need to find an agent working for the Sindrian Diktat.\"\nsdtu_umbraTrickVIP:Pretend to be capturing a triple-agent to assist the Resistance",
+      "translation": "sdtu_umbraAskAgent:\"\u6211\u9700\u8981\u627e\u5230\u4e00\u4e2a\u4e3a \u8f9b\u8fbe\u5f3a\u6743 \u5de5\u4f5c\u7684\u7279\u5de5\u3002\"\nsdtu_umbraTrickVIP:\u5047\u88c5\u6355\u83b7\u4e09\u9762\u7279\u5de5\u4ee5\u534f\u52a9\u62b5\u6297\u7ec4\u7ec7"
+    },
+    {
+      "key": "rules.csv#sdtuUmbraQM$script",
+      "post": "supplyOfficer",
+      "targets": [
+        "rules.csv#sdtuUmbraVIPoptB$script"
+      ],
+      "source": "SetStoryOption sdtu_umbraTrickVIP general \"Tricked a leader on Umbra into handing over Caden's agent without a fight\"\nFireBest SDTUUmbraVIPwarnCheck",
+      "translation": "SetStoryOption sdtu_umbraTrickVIP general \"\u8bf1\u9a97 Umbra \u7684\u4e00\u540d\u9996\u9886\u4e0d\u6218\u800c\u4ea4\u51fa Caden \u7684\u7279\u5de5\""
+    },
+    {
+      "key": "rules.csv#sdtuUmbraComm$options",
+      "post": "baseCommander",
+      "targets": [
+        "rules.csv#sdtuUmbraVIPoptA$options",
+        "rules.csv#sdtuUmbraVIPoptB$options"
+      ],
+      "source": "sdtu_umbraAskAgent:\"I need to find an agent working for the Sindrian Diktat.\"\nsdtu_umbraTrickVIP:Pretend to be capturing a triple-agent to assist the Resistance",
+      "translation": "sdtu_umbraAskAgent:\"\u6211\u9700\u8981\u627e\u5230\u4e00\u4e2a\u4e3a \u8f9b\u8fbe\u5f3a\u6743 \u5de5\u4f5c\u7684\u7279\u5de5\u3002\"\nsdtu_umbraTrickVIP:\u5047\u88c5\u6355\u83b7\u4e09\u9762\u7279\u5de5\u4ee5\u534f\u52a9\u62b5\u6297\u7ec4\u7ec7"
+    },
+    {
+      "key": "rules.csv#sdtuUmbraComm$script",
+      "post": "baseCommander",
+      "targets": [
+        "rules.csv#sdtuUmbraVIPoptB$script"
+      ],
+      "source": "SetStoryOption sdtu_umbraTrickVIP general \"Tricked a leader on Umbra into handing over Caden's agent without a fight\"\nFireBest SDTUUmbraVIPwarnCheck",
+      "translation": "SetStoryOption sdtu_umbraTrickVIP general \"\u8bf1\u9a97 Umbra \u7684\u4e00\u540d\u9996\u9886\u4e0d\u6218\u800c\u4ea4\u51fa Caden \u7684\u7279\u5de5\""
+    },
+    {
+      "key": "rules.csv#sdtuUmbraPM$options",
+      "post": "portmaster",
+      "targets": [
+        "rules.csv#sdtuUmbraVIPoptA$options",
+        "rules.csv#sdtuUmbraVIPoptB$options"
+      ],
+      "source": "sdtu_umbraAskAgent:\"I need to find an agent working for the Sindrian Diktat.\"\nsdtu_umbraTrickVIP:Pretend to be capturing a triple-agent to assist the Resistance",
+      "translation": "sdtu_umbraAskAgent:\"\u6211\u9700\u8981\u627e\u5230\u4e00\u4e2a\u4e3a \u8f9b\u8fbe\u5f3a\u6743 \u5de5\u4f5c\u7684\u7279\u5de5\u3002\"\nsdtu_umbraTrickVIP:\u5047\u88c5\u6355\u83b7\u4e09\u9762\u7279\u5de5\u4ee5\u534f\u52a9\u62b5\u6297\u7ec4\u7ec7"
+    },
+    {
+      "key": "rules.csv#sdtuUmbraPM$script",
+      "post": "portmaster",
+      "targets": [
+        "rules.csv#sdtuUmbraVIPoptB$script"
+      ],
+      "source": "SetStoryOption sdtu_umbraTrickVIP general \"Tricked a leader on Umbra into handing over Caden's agent without a fight\"\nFireBest SDTUUmbraVIPwarnCheck",
+      "translation": "SetStoryOption sdtu_umbraTrickVIP general \"\u8bf1\u9a97 Umbra \u7684\u4e00\u540d\u9996\u9886\u4e0d\u6218\u800c\u4ea4\u51fa Caden \u7684\u7279\u5de5\""
+    }
+  ],
+  "rc8_rows": {
+    "sdtuUmbraAdmin": {
+      "id": "sdtuUmbraAdmin",
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == umbra\n$postId == administrator\n$personFaction.id == pirates\nCall $global.sdtu_ref updateData\n$sdtu_stage == EXTRACT_AGENT\n!$liedAboutSDTUagent",
+      "script": "SetStoryOption sdtu_umbraTrickVIP general \"Tricked a leader on Umbra into handing over Caden's agent without a fight\"\nFireBest SDTUUmbraVIPwarnCheck",
+      "text": "",
+      "options": "sdtu_umbraAskAgent:\"I need to find an agent working for the Sindrian Diktat.\"\nsdtu_umbraTrickVIP:Pretend to be capturing a triple-agent to assist the Resistance",
+      "notes": ""
+    },
+    "sdtuUmbraQM": {
+      "id": "sdtuUmbraQM",
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == umbra\n$postId == supplyOfficer\n$personFaction.id == pirates\nCall $global.sdtu_ref updateData\n$sdtu_stage == EXTRACT_AGENT\n!$liedAboutSDTUagent",
+      "script": "SetStoryOption sdtu_umbraTrickVIP general \"Tricked a leader on Umbra into handing over Caden's agent without a fight\"\nFireBest SDTUUmbraVIPwarnCheck",
+      "text": "",
+      "options": "sdtu_umbraAskAgent:\"I need to find an agent working for the Sindrian Diktat.\"\nsdtu_umbraTrickVIP:Pretend to be capturing a triple-agent to assist the Resistance",
+      "notes": ""
+    },
+    "sdtuUmbraComm": {
+      "id": "sdtuUmbraComm",
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == umbra\n$postId == baseCommander\n$personFaction.id == pirates\nCall $global.sdtu_ref updateData\n$sdtu_stage == EXTRACT_AGENT\n!$liedAboutSDTUagent",
+      "script": "SetStoryOption sdtu_umbraTrickVIP general \"Tricked a leader on Umbra into handing over Caden's agent without a fight\"\nFireBest SDTUUmbraVIPwarnCheck",
+      "text": "",
+      "options": "sdtu_umbraAskAgent:\"I need to find an agent working for the Sindrian Diktat.\"\nsdtu_umbraTrickVIP:Pretend to be capturing a triple-agent to assist the Resistance",
+      "notes": ""
+    },
+    "sdtuUmbraPM": {
+      "id": "sdtuUmbraPM",
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == umbra\n$postId == portmaster\n$personFaction.id == pirates\nCall $global.sdtu_ref updateData\n$sdtu_stage == EXTRACT_AGENT\n!$liedAboutSDTUagent",
+      "script": "SetStoryOption sdtu_umbraTrickVIP general \"Tricked a leader on Umbra into handing over Caden's agent without a fight\"\nFireBest SDTUUmbraVIPwarnCheck",
+      "text": "",
+      "options": "sdtu_umbraAskAgent:\"I need to find an agent working for the Sindrian Diktat.\"\nsdtu_umbraTrickVIP:Pretend to be capturing a triple-agent to assist the Resistance",
+      "notes": ""
+    }
+  },
+  "rc9_rows": {
+    "sdtuUmbraVIPoptA": {
+      "id": "sdtuUmbraVIPoptA",
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == umbra\n$personFaction.id == pirates\n!$market.sdtu_askedAgentWithSDcom\nPersonIsDefaultMarketPost\nCall $global.sdtu_ref updateData\n$sdtu_stage == EXTRACT_AGENT",
+      "script": "",
+      "text": "",
+      "options": "sdtu_umbraAskAgent:\"I need to find an agent working for the Sindrian Diktat.\"",
+      "notes": ""
+    },
+    "sdtuUmbraVIPoptB": {
+      "id": "sdtuUmbraVIPoptB",
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == umbra\n$personFaction.id == pirates\n!$market.sdtu_askedAgentWithSDcom\nPersonIsDefaultMarketPost\nCall $global.sdtu_ref updateData\n$sdtu_stage == EXTRACT_AGENT\n!$liedAboutSDTUagent\n!$expressedSupport",
+      "script": "SetStoryOption sdtu_umbraTrickVIP general \"Tricked a leader on Umbra into handing over Caden's agent without a fight\"\nFireBest SDTUUmbraVIPwarnCheck",
+      "text": "",
+      "options": "sdtu_umbraTrickVIP:Pretend to be capturing a triple-agent to assist the Resistance",
+      "notes": ""
+    },
+    "sdtuUmbraImoinuWarning": {
+      "id": "sdtuUmbraImoinuWarning",
+      "trigger": "SDTUUmbraVIPwarnCheck",
+      "conditions": "$market.imoinuDidWarn\n!$market.imoinuWillWarn\n$postId != supplyOfficer",
+      "script": "SetEnabled sdtu_umbraAskAgent false\nSetEnabled sdtu_umbraTrickVIP false\nSetTooltip sdtu_umbraAskAgent \"Imoinu Kato has almost certainly warned $himOrHer about you.\"\nSetTooltip sdtu_umbraTrickVIP \"Imoinu Kato has almost certainly warned $himOrHer about you.\"",
+      "text": "",
+      "options": "",
+      "notes": ""
+    },
+    "sdtuUmbraImoinuWarningHerself": {
+      "id": "sdtuUmbraImoinuWarningHerself",
+      "trigger": "SDTUUmbraVIPwarnCheck",
+      "conditions": "$market.imoinuDidWarn\n!$market.imoinuWillWarn\n$postId == supplyOfficer",
+      "script": "SetEnabled sdtu_umbraAskAgent false\nSetEnabled sdtu_umbraTrickVIP false\nSetTooltip sdtu_umbraAskAgent \"Imoinu is unlikely to respond well to this subject.\"\nSetTooltip sdtu_umbraTrickVIP \"Imoinu is unlikely to respond well to this subject.\"",
+      "text": "",
+      "options": "",
+      "notes": ""
+    },
+    "sdtuUmbraAskAgent": {
+      "id": "sdtuUmbraAskAgent",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == sdtu_umbraAskAgent",
+      "script": "$askedAboutAgent = true 1\nRemoveOption sdtu_umbraAskAgent",
+      "text": "\"An agent?\" $HeOrShe looks suspicious, \"If you know anything about a Sindie spy on Umbra, tell me now and I'll have 'em before a revolutionary tribunal before the day is out.\"",
+      "options": "",
+      "notes": ""
+    },
+    "sdtuUmbraAskAgentQM": {
+      "id": "sdtuUmbraAskAgentQM",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == sdtu_umbraAskAgent\n$id == imoinu_kato",
+      "script": "$askedAboutAgent = true 1\nRemoveOption sdtu_umbraAskAgent",
+      "text": "$HeOrShe is taken aback. \"An agent? Here? I... I don't know what you're talking about. I mostly handle logistics.\"",
+      "options": "",
+      "notes": ""
+    },
+    "sdtuUmbraAskAgentQM2": {
+      "id": "sdtuUmbraAskAgentQM2",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == sdtu_umbraAskAgent\n$id == imoinu_kato\n$player.helpedUmbraARC",
+      "script": "",
+      "text": "\"An agent. Here?\"\n\nA look of concern grows on her face.\n\n\"I can't say I'm surprised. If you have definitive intel about a Diktat spy on Umbra, then tell me. We'll assemble a revolutionary tribunal to sort this out.\"",
+      "options": "sdtu_umbraImoinuAgent2:Explain the true situation\nsdtu_umbraTrickVIP:Explain as if they were a triple-agent (lie)\nsdtu_umbraAskAgentBack:\"Um, never mind actually.\"",
+      "notes": ""
+    },
+    "sdtuUmbraAskAgentSD": {
+      "id": "sdtuUmbraAskAgentSD",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == sdtu_umbraAskAgent\n$player.fcm_faction == sindrian_diktat score:10",
+      "script": "$market.sdtu_askedAgentWithSDcom = true\nAdjustRepActivePerson VENGEFUL -10\nFireAll SDTUUmbraMakeFleetsHostile\nFireAll PopulateOptions",
+      "text": "$HeOrShe is taken aback, then does a double take at a secondary display. \n\n\"Wait, aren't you working for the Sindies? You've got some real jets coming and talking to me direct and admitting it.\" $HeOrShe turns aside, \"Gonna have a real talk with traffic control... \"\n\nThen $heOrShe furiously taps something into a comm-interface. Self-satisfied, $heOrShe says \"I've put out an alert. Might want to go running back to hide behind daddy Andrada.\"",
+      "options": "",
+      "notes": ""
+    },
+    "sdtuUmbraTrickVIPimoinu": {
+      "id": "sdtuUmbraTrickVIPimoinu",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == sdtu_umbraTrickVIP\n$id == imoinu_kato",
+      "script": "$player.ethosLiar++\n$player.sdtu_liedToImoinuAboutAgent = true\nFireAll SDTUUmbraTrickVIPOptions",
+      "text": "You explain that an agent who Horacio Caden thinks is working for the Lion's Guard, and who the resistance thinks is working for them, is in fact working for a separate branch of Sindrian Diktat intelligence entirely - under Dolos Macario's command. \n\nA triple agent, in other words. How else would you have such detailed inside information 'stolen' directly from Macario's INTSEC database?\n\nIt's a complex story, but you begin to see your suggested truth sink in to $personName.\n\n\"You mean to tell me they've been working against the uprising the whole time,\" she says, her outrage growing. \"How do you have this information?\"",
+      "options": "",
+      "notes": ""
+    },
+    "sdtuUmbraTrickVIPimoinuB": {
+      "id": "sdtuUmbraTrickVIPimoinuB",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == sdtu_umbraTrickVIP\n$id == imoinu_kato\n$player.helpedUmbraARC",
+      "script": "$player.ethosLiar++\n$player.sdtu_liedToImoinuAboutAgent = true\n#FireAll SDTUUmbraTrickVIPOptions",
+      "text": "You explain that an agent who Horacio Caden thinks is working for the Lion's Guard, and who the resistance thinks is working for them, is in fact working for a separate branch of Sindrian Diktat intelligence entirely - under Dolos Macario's command. \n\nA triple agent, in other words. How else would you have such detailed inside information 'stolen' directly from Macario's INTSEC database?\n\nIt's a complex story, but you begin to see your suggested truth sink in to $personName.\n\n\"You mean to tell me they've been working against the uprising the whole time,\" she says, her outrage growing. \"You've helped us before, captain... and now this.\"",
+      "options": "sdtu_umbraTrickVIPimoinuB2:\"And I need this agent. To get into Macario's favor, infiltrate his schemes.\"",
+      "notes": ""
+    },
+    "sdtuUmbraTrickVIPwarned": {
+      "id": "sdtuUmbraTrickVIPwarned",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == sdtu_umbraTrickVIP\n$market.imoinuDidWarn\n!$market.imoinuWillWarn",
+      "script": "",
+      "text": "You explain that an agent who Horacio Caden thinks is working for the Lion's Guard, and who the resistance thinks is working for them, is in fact working for a separate branch of Sindrian Diktat intelligence entirely - under Dolos Macario's command. \n\nA triple agent, in other words. How else would you have such detailed inside information 'stolen' directly from Macario's INTSEC database?\n\nIt's a complex story. And $personName is not buying it.",
+      "options": "sdtu_umbraTrickVIPwarned2:Continue",
+      "notes": ""
+    },
+    "sdtuUmbraTrickVIP": {
+      "id": "sdtuUmbraTrickVIP",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == sdtu_umbraTrickVIP",
+      "script": "FireAll SDTUUmbraTrickVIPOptions",
+      "text": "You explain that an agent who Horacio Caden thinks is working for the Lion's Guard, and who the resistance thinks is working for them, is in fact working for a separate branch of Sindrian Diktat intelligence entirely - under Dolos Macario's command. \n\nA triple agent, in other words. How else would you have such detailed inside information 'stolen' directly from Macario's INTSEC database?\n\nIt's a complex story, but you begin to see your suggested truth sink in to $personName.\n\n\"So... they've been working for the Sindies that whole time,\" $heOrShe says, shocked. \"But how did you get this information? Who do you work for?\"",
+      "options": "\n\n",
+      "notes": ""
+    }
+  },
+  "moves": [
+    {
+      "rule": "sdtuUmbraVIPoptA",
+      "field": "options",
+      "upstream": "sdtu_umbraAskAgent:\"I need to find an agent working for the Sindrian Diktat.\"",
+      "candidate": "sdtu_umbraAskAgent:\"\u6211\u9700\u8981\u627e\u5230\u4e00\u4e2a\u4e3a \u8f9b\u8fbe\u5f3a\u6743 \u5de5\u4f5c\u7684\u7279\u5de5\u3002\""
+    },
+    {
+      "rule": "sdtuUmbraVIPoptB",
+      "field": "options",
+      "upstream": "sdtu_umbraTrickVIP:Pretend to be capturing a triple-agent to assist the Resistance",
+      "candidate": "sdtu_umbraTrickVIP:\u5047\u88c5\u6355\u83b7\u4e09\u9762\u7279\u5de5\u4ee5\u534f\u52a9\u62b5\u6297\u7ec4\u7ec7"
+    },
+    {
+      "rule": "sdtuUmbraVIPoptB",
+      "field": "script",
+      "upstream": "SetStoryOption sdtu_umbraTrickVIP general \"Tricked a leader on Umbra into handing over Caden's agent without a fight\"\nFireBest SDTUUmbraVIPwarnCheck",
+      "candidate": "SetStoryOption sdtu_umbraTrickVIP general \"\u8bf1\u9a97 Umbra \u7684\u4e00\u540d\u9996\u9886\u4e0d\u6218\u800c\u4ea4\u51fa Caden \u7684\u7279\u5de5\"\nFireBest SDTUUmbraVIPwarnCheck"
+    }
+  ],
+  "displays": {
+    "sdtu_umbraAskAgent": {
+      "english": "\"I need to find an agent working for the Sindrian Diktat.\"",
+      "chinese": "\"\u6211\u9700\u8981\u627e\u5230\u4e00\u4e2a\u4e3a \u8f9b\u8fbe\u5f3a\u6743 \u5de5\u4f5c\u7684\u7279\u5de5\u3002\""
+    },
+    "sdtu_umbraTrickVIP": {
+      "english": "Pretend to be capturing a triple-agent to assist the Resistance",
+      "chinese": "\u5047\u88c5\u6355\u83b7\u4e09\u9762\u7279\u5de5\u4ee5\u534f\u52a9\u62b5\u6297\u7ec4\u7ec7"
+    },
+    "storyLog": {
+      "english": "Tricked a leader on Umbra into handing over Caden's agent without a fight",
+      "chinese": "\u8bf1\u9a97 Umbra \u7684\u4e00\u540d\u9996\u9886\u4e0d\u6218\u800c\u4ea4\u51fa Caden \u7684\u7279\u5de5"
+    }
+  }
+}

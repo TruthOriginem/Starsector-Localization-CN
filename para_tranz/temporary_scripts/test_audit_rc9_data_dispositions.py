@@ -104,6 +104,36 @@ class DispositionTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '别名缺少同译文回执'):
             reconcile(self.inventory, {NEW}, {OLD: (NEW,)}, self.closures)
 
+    def test_relocated_alias_only_covered_after_full_canonical_write(self) -> None:
+        split = {OLD: (NEW, SIBLING)}
+        closures = self.closures | {
+            ALIAS: Closure('covered_alias', 'missing_file', OLD)
+        }
+        initial = reconcile(self.inventory, set(), split, closures)
+        self.assertEqual(initial[ALIAS], Resolution('pending'))
+        with self.assertRaisesRegex(ValueError, '拆分目标回执不完整'):
+            reconcile(self.inventory, {NEW}, split, closures)
+        complete = reconcile(self.inventory, {NEW, SIBLING}, split, closures)
+        self.assertEqual(complete[ALIAS], Resolution('covered_alias', NEW, (SIBLING,)))
+        self.assertEqual(complete[OLD], Resolution('verified_write', NEW, (SIBLING,)))
+        with self.assertRaisesRegex(ValueError, '已核销'):
+            reconcile(self.inventory, {NEW, SIBLING, ALIAS}, split, closures)
+
+    def test_relocated_alias_rejects_drift_and_chaining(self) -> None:
+        split = {OLD: (NEW,)}
+        closures = self.closures | {
+            ALIAS: Closure('covered_alias', 'missing_file', OLD)
+        }
+        for en, zh in (('Back', '离开'), ('Leave', '返回')):
+            inventory = self.inventory | {
+                ALIAS: Candidate(*ALIAS, 'missing_file', en, zh, None)
+            }
+            with self.assertRaisesRegex(ValueError, '原文或译文不一致'):
+                reconcile(inventory, {NEW}, split, closures)
+        chaining = closures | {HELD: Closure('covered_alias', 'changed_source', ALIAS)}
+        with self.assertRaisesRegex(ValueError, '须直接指向有效旧译'):
+            reconcile(self.inventory, {NEW}, split, chaining)
+
     def test_reject_retired_entry_written_again(self) -> None:
         with self.assertRaisesRegex(ValueError, '已核销'):
             reconcile(
