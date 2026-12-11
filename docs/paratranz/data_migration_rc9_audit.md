@@ -9,14 +9,14 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,964 | 5,214 条旧选项、3,561 条旧正文、189 条脚本的显示参数；实际写入 5,217 个选项字段、3,562 个正文字段 |
-| 规则同源候选待核对 | 3,368 | 高亮、递归派发、反射和复杂分支继续单审 |
+| 已隔离试写规则译文 | 8,967 | 5,214 条旧选项、3,564 条旧正文、189 条脚本的显示参数；实际写入 5,217 个选项字段、3,565 个正文字段 |
+| 规则同源候选待核对 | 3,365 | 高亮、递归派发、反射和复杂分支继续单审 |
 | 规则原文变化或旧锚点未命中 | 407 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
 | 规则已核销，不重复写入 | 15 | 6 个旧 DevBar 字段、1 个 Siyavong 开场断通讯字段与 1 个旧军官满编拒绝招募字段不再加载；1 个佣兵离开选项已由通用同译文覆盖；6 个 Umbra 字段随同译旧键合流 |
-| **合计** | **17,847** | **14,052 条旧译已试写，20 条已核销，3,775 条待核对** |
+| **合计** | **17,847** | **14,055 条旧译已试写，20 条已核销，3,772 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 14,056 个写入回执对应 14,052 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,778、同源但需核对动作或标记 590、改词 334、缺旧锚 73。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 14,059 个写入回执对应 14,055 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,775、同源但需核对动作或标记 590、改词 334、缺旧锚 73。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -628,6 +628,12 @@ javac '-J-Dfile.encoding=UTF-8' -encoding UTF-8 --release 17 -cp $ClassPath -d $
 [8 个正文](../../para_tranz/temporary_scripts/rule_body_nested_option_rc9.tsv)经两次选项派发进入 Rao、Menes 和 Elek 的对话，守卫完整核对七个外层入口、五个内层入口及 31 个只发布选项的后继。只改 `text`；同一输入两次重建文件一致，对已应用层再写会被拒绝。随附 JRE 覆盖 472 条派发轨迹：468 条完全相同，另四个 Rao 并列用例的选项和内存写入保持一致。未实机。
 
 [BFFI 的 Menes 谈判](../../para_tranz/temporary_scripts/rule_menes_buyer_rc9.tsv)另试写 20 段正文。复用旧译，包括同一动作下民选统领、联盟委任及普通来访的分流；正文金额与 RC9 一致，报价实际状态、人物代词变量、发布脚本和末端选项保持。原版、累计层和候选层各核对 70 次真实派发、948 个控制事件，只有所选正文不同。完整层仅 20 个 `text` 格变化，未实机。[两条暂挂正文](data_migration_menes_buyer_holds.tsv)分别缺少可达返回路径和现行菜单发布者，不发布对应选项。
+
+[星门干扰微卫星与警报正文](../../para_tranz/temporary_scripts/rule_gaatg_scan_bodies_rc9.tsv)试写 `gaATGscanJammerDestroy2$text`、`gaATGscanJammerRecover3$text` 与 `gaATGscanTripwireAlarm$text` 三条同源旧译，守卫校验 38 条见证规则、16 条既有邻项显示回执及全五桶（`OpenInteractionDialog` 124、`DialogOptionSelected` 6546、`PopulateGateOptions` 8、`GAATGGateScanSummary` 3、`FireAllIntercept` 1）条件、选项结构与非豁免脚本零漂移。随附 JRE 在原版、累计层与候选层各执行 26 次原生派发、267 个控制事件与 11 次正文渲染（覆盖男女称谓、单舰／舰队变量代入与清旗后 `PopulateGateOptions` 菜单），只改 3 个 `text` 字段、重复回放零写入，其余 673 个数据文件不变；未实机。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_gaatg_scan_bodies_rc9 --baseline $CheckedLayer --stock "$Core/data/campaign/rules.csv" --structured-jars $ReviewedJars --output $GaAtgOut
+```
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_menes_buyer_rc9 --baseline $CheckedLayer --stock "$Core/data/campaign/rules.csv" --structured-jars $ReviewedJars --output $MenesOut
