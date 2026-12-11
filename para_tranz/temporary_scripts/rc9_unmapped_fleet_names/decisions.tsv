@@ -1,0 +1,88 @@
+key	rc8_source	rc8_translation	decision	reason
+data/world/factions/dweller.faction$.fleetTypeNames.patrolLarge	Transcendent Manifestation	超然显现	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/dweller.faction$.fleetTypeNames.patrolMedium	Greater Manifestation	高阶显现	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/dweller.faction$.fleetTypeNames.patrolSmall	Lesser Manifestation	次级显现	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/independent.faction$.fleetTypeNames.mercArmada	Mercenary Company	佣兵舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/independent.faction$.fleetTypeNames.mercBountyHunter	Bounty Hunter	赏金猎人	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/independent.faction$.fleetTypeNames.mercPatrol	Mercenary Patrol	巡逻佣兵	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/independent.faction$.fleetTypeNames.mercPrivateer	Privateer	掠夺者	hold	Privateer 旧译与劫掠者含义混淆
+data/world/factions/independent.faction$.fleetTypeNames.mercScout	Mercenary Scout	侦查佣兵	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/lions_guard.faction$.fleetTypeNames.patrolLarge	Lion's Guard Detachment	狮心卫队特遣舰队	hold	名称已含势力名，组合显示可能重复
+data/world/factions/lions_guard.faction$.fleetTypeNames.patrolMedium	Lion's Guard Patrol	狮心卫队巡逻舰队	hold	名称已含势力名，组合显示可能重复
+data/world/factions/lions_guard.faction$.fleetTypeNames.patrolSmall	Lion's Guard Recon	狮心卫队侦察舰队	hold	名称已含势力名，组合显示可能重复
+data/world/factions/luddic_church.faction$.fleetTypeNames.inspectionFleet	Hallowed Arbiter	神佑仲裁者	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/luddic_church.faction$.fleetTypeNames.patrolLarge	Holy Armada	神圣无敌舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/luddic_church.faction$.fleetTypeNames.patrolMedium	Righteous Flotilla	正义舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/luddic_church.faction$.fleetTypeNames.patrolSmall	Watchers	守护者	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/luddic_church.faction$.fleetTypeNames.smallTrader	Faithful Trader	传信商队	hold	Faithful 旧译为传信，语义存疑
+data/world/factions/luddic_church.faction$.fleetTypeNames.taskForce	Blessed Mission	受祝之事	hold	Mission 旧译为事，语义存疑
+data/world/factions/luddic_church.faction$.fleetTypeNames.trade	Faithful Convoy	传信旅人	hold	Convoy 旧译为旅人，语义存疑
+data/world/factions/luddic_church.faction$.fleetTypeNames.tradeLiner	Pilgrimage	朝圣者	hold	Pilgrimage 旧译为朝圣者，语义存疑
+data/world/factions/luddic_path.faction$.fleetTypeNames.inspectionFleet	Blessed Arbiter	神佑仲裁者	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/luddic_path.faction$.fleetTypeNames.patrolLarge	Holy Armada	神圣无敌舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/luddic_path.faction$.fleetTypeNames.patrolMedium	Righteous Flotilla	正义舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/luddic_path.faction$.fleetTypeNames.patrolSmall	Watchers	守护者	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/luddic_path.faction$.fleetTypeNames.smallTrader	Faithful Trader	传信商队	hold	Faithful 旧译为传信，语义存疑
+data/world/factions/luddic_path.faction$.fleetTypeNames.taskForce	Crusade	十字军	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/luddic_path.faction$.fleetTypeNames.trade	Faithful Convoy	传信旅人	hold	Convoy 旧译为旅人，语义存疑
+data/world/factions/luddic_path.faction$.fleetTypeNames.tradeLiner	Pilgrimage	朝圣者	hold	Pilgrimage 旧译为朝圣者，语义存疑
+data/world/factions/luddic_path.faction$.fleetTypeNames.tradeSmuggler	Smuggler	走私者	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/mercenary.faction$.fleetTypeNames.mercArmada	Mercenary Fleet	雇佣军舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/mercenary.faction$.fleetTypeNames.mercBountyHunter	Bounty Hunter	赏金猎人	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/mercenary.faction$.fleetTypeNames.mercPatrol	Mercenary Patrol	雇佣军巡逻队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/mercenary.faction$.fleetTypeNames.mercPrivateer	Privateer	私掠舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/mercenary.faction$.fleetTypeNames.mercScout	Mercenary Scout	雇佣兵侦察舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/mercenary.faction$.fleetTypeNames.patrolLarge	Mercenary Company	佣兵公司	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/mercenary.faction$.fleetTypeNames.patrolMedium	Mercenary Flotilla	佣兵连队	hold	Flotilla 旧译为连队，规模语义需审核
+data/world/factions/mercenary.faction$.fleetTypeNames.patrolSmall	Mercenary Squadron	佣兵中队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/omega.faction$.fleetTypeNames.battlestation	Stable Incursion	稳固侵进	hold	Incursion 旧译及世界观语境需审核
+data/world/factions/omega.faction$.fleetTypeNames.patrolLarge	Major Incursion	介入	hold	旧译遗漏 Major，且 Incursion 语义需审核
+data/world/factions/omega.faction$.fleetTypeNames.patrolMedium	Manifestation	显灵	hold	Manifestation 与同组术语一致性需审核
+data/world/factions/omega.faction$.fleetTypeNames.patrolSmall	Minor Apparition	虚影	hold	旧译遗漏 Minor
+data/world/factions/persean_league.faction$.fleetTypeNames.foodReliefFleet	Relief Convoy	救援舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/persean_league.faction$.fleetTypeNames.inspectionFleet	Inspection Fleet	视察舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/persean_league.faction$.fleetTypeNames.patrolLarge	Detachment	特遣队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/persean_league.faction$.fleetTypeNames.patrolMedium	Patrol	巡逻队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/persean_league.faction$.fleetTypeNames.patrolSmall	Fast Picket	纠察队	hold	Fast 旧译遗漏
+data/world/factions/persean_league.faction$.fleetTypeNames.smallTrader	Trader	商队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/persean_league.faction$.fleetTypeNames.taskForce	Task Force	特遣队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/persean_league.faction$.fleetTypeNames.trade	Mercantile Convoy	贸易舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/persean_league.faction$.fleetTypeNames.tradeLiner	Liner Convoy	客运舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/persean_league.faction$.fleetTypeNames.tradeSmuggler	Smuggler	走私者	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/pirates.faction$.fleetTypeNames.mercArmada	Armada	无敌舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/pirates.faction$.fleetTypeNames.mercBountyHunter	Raiders	掠夺者	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/pirates.faction$.fleetTypeNames.mercPatrol	Attack Fleet	攻击舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/pirates.faction$.fleetTypeNames.mercPrivateer	Raiders	掠夺者	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/pirates.faction$.fleetTypeNames.mercScout	Scout	斥候	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/pirates.faction$.fleetTypeNames.patrolLarge	Armada	无敌舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/pirates.faction$.fleetTypeNames.patrolMedium	Raiders	掠夺者	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/pirates.faction$.fleetTypeNames.patrolSmall	Corsair	劫掠者	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/pirates.faction$.fleetTypeNames.smallTrader	Trade Convoy	贸易商队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/pirates.faction$.fleetTypeNames.taskForce	Revenge Fleet	复仇舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/pirates.faction$.fleetTypeNames.trade	Trade Convoy	贸易商队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/pirates.faction$.fleetTypeNames.tradeLiner	Passenger Convoy	客运舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/remnants.faction$.fleetTypeNames.battlestation	Nexus	中枢	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/remnants.faction$.fleetTypeNames.patrolLarge	Ordo	秩序	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/remnants.faction$.fleetTypeNames.patrolMedium	Sub-Ordo	次级秩序	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/remnants.faction$.fleetTypeNames.patrolSmall	Fragment	断片	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/sindrian_diktat.faction$.fleetTypeNames.foodReliefFleet	Relief Convoy	救援舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/sindrian_diktat.faction$.fleetTypeNames.inspectionFleet	Internal Security Fleet	内部安防舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/sindrian_diktat.faction$.fleetTypeNames.patrolLarge	Detachment	特遣队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/sindrian_diktat.faction$.fleetTypeNames.patrolMedium	Patrol	巡逻队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/sindrian_diktat.faction$.fleetTypeNames.patrolSmall	Fast Picket	纠察队	hold	Fast 旧译遗漏
+data/world/factions/sindrian_diktat.faction$.fleetTypeNames.smallTrader	Trader	商队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/sindrian_diktat.faction$.fleetTypeNames.taskForce	Task Force	特别行动组	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/sindrian_diktat.faction$.fleetTypeNames.trade	Mercantile Convoy	贸易舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/sindrian_diktat.faction$.fleetTypeNames.tradeLiner	Liner Convoy	客运舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/tritachyon.faction$.fleetTypeNames.foodReliefFleet	Relief Convoy	救援舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/tritachyon.faction$.fleetTypeNames.inspectionFleet	QA Inspector	QA 巡视员	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/tritachyon.faction$.fleetTypeNames.mercBountyHunter	Retrieval Contractor	回收承包商	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/tritachyon.faction$.fleetTypeNames.mercPrivateer	Security Contractor	安保承包商	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/tritachyon.faction$.fleetTypeNames.patrolLarge	Capital Assurance Fleet	商业保障舰队	hold	Capital Assurance 语义需审核
+data/world/factions/tritachyon.faction$.fleetTypeNames.patrolMedium	Security Flotilla	安全护卫队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/tritachyon.faction$.fleetTypeNames.patrolSmall	Security Patrol	安全巡逻队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/tritachyon.faction$.fleetTypeNames.smallTrader	Distribution Convoy	配送舰队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/tritachyon.faction$.fleetTypeNames.taskForce	Special Affairs Fleet	特别事务行动小组	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/tritachyon.faction$.fleetTypeNames.trade	Corporate Trader	企业商队	candidate	同叶同源的显示名称，保留 RC8 旧译
+data/world/factions/tritachyon.faction$.fleetTypeNames.tradeLiner	TriWay Spaceline Flight	速子空间旅游舰队	hold	TriWay 专名旧译需核对
+data/world/factions/tritachyon.faction$.fleetTypeNames.tradeSmuggler	Expedited Trader	运输舰队	hold	Expedited 旧译遗漏加急含义
