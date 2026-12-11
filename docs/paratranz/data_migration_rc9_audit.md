@@ -33,7 +33,11 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ## RC9 新增规则词条
 
-[新增规则导出](../../para_tranz/temporary_scripts/export_rc9_new_rule_terms.py)将 21 个 RC9 新增显示字段纳入待译词条：9 段阿喀琉斯势力关系说明、2 段支持阿喀琉斯的补充说明、2 段卢德左径 AI 核心交付对话，以及 4 组扩展模式开局选项的标签和悬停文本。导出前逐键核对 RC8 不存在、现行 DATA 仍与 RC9 原文一致、项目现有词条无重键；开局脚本只接受一个合法的 `SetTooltip`。输出全部为 `stage: 0`、译文为空，不计入旧译迁移台账，不写入仓库词条目录，也不上传平台。
+[新增规则导出](../../para_tranz/temporary_scripts/export_rc9_new_rule_terms.py)将 40 个 RC9 显示字段纳入待译：阿喀琉斯势力关系与卢德左径 AI 核心交付共 13 段正文，扩展模式开局 8 个标签和悬停字段，舰队支援 18 个字段（8 段正文、6 格选项、4 格禁用提示），另有 1 条勘探完成后由 `CheckNoColonization` 显示的禁建殖民地提示。
+
+舰队支援范围只到通信中继器／军事基地指挥官的请求入口、分支结果和规模选择。按 RC9 规则检查 `COB_support` 和 `csf_callInFromBase` 的显示链，以及补给与作战两种派发；不导出仅负责路由的字段或规模选择中已注释的提示。4 格禁用提示保留原脚本作词条原文，翻译时只改 `SetTooltip` 的引号内文本，不改 `SetEnabled`、选项 ID 或动作顺序。
+
+导出前核对 RC8 无对应旧键、现行 DATA 与 RC9 原版一致、项目现有词条无重键；舰队支援与勘探提示还核对不同键是否已有同源正文、选项标签或悬停文本。上述入口以规则关系静态核对，未运行完整游戏。输出全部为 `stage: 0`、译文为空，不计入旧译迁移台账，不写入仓库词条目录，也不上传平台。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.export_rc9_new_rule_terms --stock "$Core/data/campaign/rules.csv" --layer $CheckedLayer --output $NewRuleDraft

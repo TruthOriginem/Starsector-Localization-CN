@@ -30,16 +30,71 @@ TURN_IN = {
     'aiCores_turnInOptionSelPath': 'DialogOptionSelected',
     'aiCores_turnInResponsePath': 'AICoresTurnedIn',
 }
+SURVEY = 'surveyNoColonization'
 OPENINGS = {
     'ngcRandomStartExtLoneShip': 'ngcRandomExt1',
     'ngcRandomStartExtSmallFleet': 'ngcRandomExt2',
     'ngcRandomStartExtHyperion': 'ngcRandomExt3',
     'ngcSpacerStartExt': 'ngcSpacer',
 }
+FLEET_ENTRIES = {
+    'CSFdefaultGreeting': ('PickGreeting', 'text'),
+    'CSFdefaultGreetingAgain': ('PickGreeting', 'text'),
+    'cob_requestFleetSupport': ('COB_AddOptions', 'options'),
+    'cob_disableSupport': ('COB_DisableOptionsIfNeeded', 'script'),
+    'cob_disableSupport2': ('COB_DisableOptionsIfNeeded', 'script'),
+    'CallSupportFleetBeginFromBaseCom': ('PopulateOptions', 'options'),
+    'CSFcallInFromBaseSel': ('DialogOptionSelected', 'text options'),
+    'CallSupportFleetBeginFromRelay': ('CallSupportFleetBegin', 'text options'),
+    'SupportFleetCheckAvailableResupply': ('SupportFleetCheckAvailable', 'script'),
+    'SupportFleetCheckAvailableTF': ('SupportFleetCheckAvailable', 'script'),
+    'CallSupportFleetReturnCommRelay': ('DialogOptionSelected', 'text'),
+    'CallSupportFleetReturnPerson': ('DialogOptionSelected', 'text'),
+    'CallSupportFleetPickSize1': ('CallSupportFleetPickSize', 'text options'),
+    'CallSupportFleetPickSize2': ('CallSupportFleetPickSize', 'text options'),
+}
+FLEET_CHOICE = ('csf_supplyFleet', 'csf_taskForce', 'csf_neverMind')
+FLEET_SIZE_CHOICE = ('csf_small', 'csf_medium', 'csf_large', 'csf_neverMind')
+SUPPORT_FLEET_OPTIONS = {
+    'cob_requestFleetSupport': ('12:COB_support',),
+    'CallSupportFleetBeginFromBaseCom': ('csf_callInFromBase',),
+    'CSFcallInFromBaseSel': FLEET_CHOICE,
+    'CallSupportFleetBeginFromRelay': FLEET_CHOICE,
+    'CallSupportFleetPickSize1': FLEET_SIZE_CHOICE,
+    'CallSupportFleetPickSize2': FLEET_SIZE_CHOICE,
+}
+SUPPORT_FLEET_TOOLTIPS = {
+    'cob_disableSupport': 'COB_support',
+    'cob_disableSupport2': 'COB_support',
+    'SupportFleetCheckAvailableResupply': 'csf_supplyFleet',
+    'SupportFleetCheckAvailableTF': 'csf_taskForce',
+}
+FLEET_DISPATCH = {
+    'cob_openDialog': ('FireAll COB_AddOptions', 'FireBest COB_DisableOptionsIfNeeded'),
+    'cob_supportSel': ('FireBest CallSupportFleetBegin',),
+    'CSFdefaultGreeting': ('FireAll PopulateOptions',),
+    'CSFdefaultGreetingAgain': ('FireAll PopulateOptions',),
+    'CSFcallInFromBaseSel': ('FireAll SupportFleetCheckAvailable',),
+    'CallSupportFleetBeginFromRelay': ('FireAll SupportFleetCheckAvailable',),
+    'csf_supplyFleetSel': (
+        '$fleetType = RESUPPLY 0',
+        'FireBest CallSupportFleetPickSize',
+    ),
+    'csf_taskForceSel': (
+        '$fleetType = TASK_FORCE 0',
+        'FireBest CallSupportFleetPickSize',
+    ),
+}
+
 FIELDS: dict[str, tuple[str, ...]] = {
-    rid: ('text',) for rid in (*RELATIONSHIP, *SUPPORT, *TURN_IN)
+    rid: ('text',) for rid in (*RELATIONSHIP, *SUPPORT, *TURN_IN, SURVEY)
 }
 FIELDS.update(dict.fromkeys(OPENINGS, ('script', 'options')))
+FIELDS.update(
+    {rid: tuple(columns.split()) for rid, (_, columns) in FLEET_ENTRIES.items()}
+)
+OPTION_LINE = re.compile(r'^((?:[0-9]+:)?[A-Za-z0-9_]+):([^\r\n]+)$', re.M)
+TOOLTIP_LINE = re.compile(r'^SetTooltip [A-Za-z0-9_]+ "([^"\r\n]+)"$', re.M)
 
 
 class ExportRejected(ValueError):
@@ -82,8 +137,86 @@ def _check_rule(rid: str, row: dict[str, str]) -> None:
             and '$faction.id == luddic_path' in conditions,
             f'{rid}: AI 核心交付显示入口不匹配',
         )
-    else:
+    elif rid == SURVEY:
+        _require(
+            row['trigger'] == 'CheckNoColonization'
+            and '$tag:noColonization' in conditions
+            and row['script'] == 'RemoveOption surveyPerform',
+            f'{rid}: 勘探禁建殖民地提示入口不匹配',
+        )
+    elif rid in OPENINGS:
         _check_opening(rid, row)
+
+
+def _display_parts(column: str, value: str) -> list[str]:
+    if column == 'text':
+        return [value] if value.strip() else []
+    if column == 'options':
+        return [label for _, label in OPTION_LINE.findall(value)]
+    return TOOLTIP_LINE.findall(value)
+
+
+def _display_identity(value: str) -> str:
+    return ' '.join(value.strip().strip('"').casefold().split())
+
+
+def _check_fleet_routes(
+    stock: dict[str, dict[str, str]],
+    current: dict[str, dict[str, str]],
+) -> None:
+    for rid, commands in FLEET_DISPATCH.items():
+        _require(rid in stock and rid in current, f'{rid}: 舰队支援路由缺失')
+        row = stock[rid]
+        _require(
+            all(command in row['script'].splitlines() for command in commands)
+            and all(
+                row[c] == current[rid][c] for c in ('trigger', 'conditions', 'script')
+            ),
+            f'{rid}: 舰队支援派发路由与核对范围不符',
+        )
+    for rid, (trigger, _) in FLEET_ENTRIES.items():
+        row = stock[rid]
+        _require(
+            row['trigger'] == trigger
+            and all(row[c] == current[rid][c] for c in ('script', 'options')),
+            f'{rid}: 舰队支援显示入口与核对范围不符',
+        )
+        if rid in SUPPORT_FLEET_OPTIONS:
+            options = OPTION_LINE.findall(row['options'])
+            _require(
+                len(options) == len(row['options'].splitlines())
+                and tuple(opt for opt, _ in options) == SUPPORT_FLEET_OPTIONS[rid],
+                f'{rid}: 舰队支援选项 ID 不匹配',
+            )
+        if rid in SUPPORT_FLEET_TOOLTIPS:
+            option = re.escape(SUPPORT_FLEET_TOOLTIPS[rid])
+            _require(
+                re.fullmatch(
+                    rf'SetEnabled {option} false\nSetTooltip {option} "[^"\r\n]+"',
+                    row['script'],
+                )
+                is not None,
+                f'{rid}: 仅接受同一选项的禁用与显示提示',
+            )
+
+
+def _check_new_display_source(
+    old: dict[str, dict[str, str]], stock: dict[str, dict[str, str]]
+) -> None:
+    old_display = {
+        _display_identity(value)
+        for row in old.values()
+        for column in ('text', 'options', 'script')
+        for value in _display_parts(column, row[column])
+    }
+    for rid in (*FLEET_ENTRIES, SURVEY):
+        for column in FIELDS[rid]:
+            parts = _display_parts(column, stock[rid][column])
+            _require(
+                bool(parts)
+                and all(_display_identity(v) not in old_display for v in parts),
+                f'{rid}${column}: 缺少显示原文或存在 RC8 同源文本',
+            )
 
 
 def verify_keys(
@@ -108,6 +241,17 @@ def verify_keys(
             _require(bool(row[field].strip()), f'{key}: 空显示字段')
             _require(key not in existing, f'{key}: 已在项目词条中')
             keys.add(key)
+    _check_fleet_routes(stock, current)
+    _check_new_display_source(old, stock)
+    entry = stock.get('surveyAddOptionPerformedAlready', {})
+    live_entry = current.get('surveyAddOptionPerformedAlready', {})
+    _require(
+        entry.get('trigger') == live_entry.get('trigger') == 'PopulateOptions'
+        and entry.get('conditions') == live_entry.get('conditions')
+        and entry.get('script') == live_entry.get('script')
+        and 'FireBest CheckNoColonization' in entry.get('script', '').splitlines(),
+        f'{SURVEY}: 已勘探行星菜单未派发禁建提示',
+    )
     return keys
 
 
