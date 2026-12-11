@@ -13,7 +13,11 @@ from typing import cast
 
 from ..utils.mapping import CsvMapItem
 from .migrate_data_batch import csv_sites, normalize, splice
-from .rule_body_display_overlay_rc9 import verify_readback, write_json
+from .rule_body_display_overlay_rc9 import (
+    verify_display_dispatch,
+    verify_readback,
+    write_json,
+)
 from .rule_body_firebest50 import files_in
 from .rule_body_firebest_handoff_rc9 import ROOT, Rows, read_ledger
 from .rule_body_greetings_rc9 import require
@@ -164,84 +168,6 @@ def prepare_layer(baseline: Path, stock: Path, stage: Path) -> tuple[list[Move],
     return moves, len(prior)
 
 
-def verify_dispatch(core: Path, baseline: Path, overlay: Path, jars: Path) -> str:
-    java = core.parent / 'jre/bin/java.exe'
-    names = (
-        'starfarer_obf.jar',
-        'starfarer.api.jar',
-        'fs.common_obf.jar',
-        'fs.sound_obf.jar',
-    )
-    reviewed = [jars / name for name in names]
-    require(
-        java.is_file() and all(p.is_file() for p in reviewed),
-        '需要 RC9 JRE 和四个正式试写 Jar',
-    )
-    sources = WITNESS.parent
-    with TemporaryDirectory(prefix='rc9-kanta-native-') as path:
-        scratch = Path(path)
-        log = scratch / 'log4j.properties'
-        log.write_text('log4j.rootLogger=OFF\n', encoding='ascii')
-        subprocess.run(
-            [
-                'javac',
-                '-J-Dfile.encoding=UTF-8',
-                '-encoding',
-                'UTF-8',
-                '--release',
-                '17',
-                '-cp',
-                str(core / '*'),
-                '-d',
-                str(scratch),
-                str(sources / 'VerifyAddTextSmall.java'),
-                str(sources / 'VerifyKantasDenDev.java'),
-            ],
-            cwd=scratch,
-            check=True,
-        )
-        logs = []
-        for mode, csv_path in (
-            ('stock', core / RULES),
-            ('baseline', baseline),
-            ('overlay', overlay),
-        ):
-            inputs = scratch / mode
-            (inputs / RULES).parent.mkdir(parents=True)
-            shutil.copyfile(csv_path, inputs / RULES)
-            active_jars = [] if mode == 'stock' else reviewed
-            jar = core / names[0] if mode == 'stock' else reviewed[0]
-            result = subprocess.run(
-                [
-                    str(java),
-                    '-Dfile.encoding=UTF-8',
-                    f'-Dlog4j.configuration={log.as_uri()}',
-                    f'-Djava.library.path={core / "native/windows"}',
-                    '--enable-preview',
-                    '-noverify',
-                    '-Xmx700m',
-                    '-cp',
-                    ';'.join(map(str, [scratch, *active_jars, core / '*'])),
-                    'VerifyKantasDenDev',
-                    mode,
-                    str(inputs),
-                    str(WITNESS),
-                    str(scratch),
-                    str(jar),
-                ],
-                cwd=scratch,
-                check=True,
-                stdout=subprocess.PIPE,
-                encoding='utf-8',
-            )
-            logs.append(result.stdout)
-        modes = ('stock', 'baseline', 'overlay')
-        a, b, c = [(scratch / f'trace-{m}.json').read_bytes() for m in modes]
-        x, y, z = [(scratch / f'displays-{m}.json').read_bytes() for m in modes]
-        require(a == b == c and x == y != z, 'DEV 派发控制事件或显示回归不符')
-        return ''.join(logs)
-
-
 def replay(baseline: Path, stock: Path, structured: Path, out: Path) -> tuple[int, int]:
     baseline, stock, structured, out = (
         p.resolve() for p in (baseline, stock, structured, out)
@@ -277,8 +203,13 @@ def replay(baseline: Path, stock: Path, structured: Path, out: Path) -> tuple[in
         (stage / 'native-readback.log').write_text(
             readback, encoding='utf-8', newline='\n'
         )
-        dispatch = verify_dispatch(
-            core, baseline / 'overlay' / RULES, stage / 'overlay' / RULES, structured
+        dispatch = verify_display_dispatch(
+            core,
+            baseline / 'overlay' / RULES,
+            stage / 'overlay' / RULES,
+            structured,
+            WITNESS,
+            'VerifyKantasDenDev',
         )
         (stage / 'native-dispatch.log').write_text(
             dispatch, encoding='utf-8', newline='\n'

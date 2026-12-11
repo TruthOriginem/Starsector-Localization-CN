@@ -96,6 +96,86 @@ def verify_readback(
     return result.stdout
 
 
+def verify_display_dispatch(
+    core: Path, baseline: Path, overlay: Path, jars: Path, witness: Path, probe: str
+) -> str:
+    java = core.parent / 'jre/bin/java.exe'
+    names = (
+        'starfarer_obf.jar',
+        'starfarer.api.jar',
+        'fs.common_obf.jar',
+        'fs.sound_obf.jar',
+    )
+    reviewed = [jars / name for name in names]
+    require(
+        java.is_file() and all(p.is_file() for p in reviewed),
+        '需要 RC9 JRE 和四个正式试写 Jar',
+    )
+    sources = witness.parent
+    with TemporaryDirectory(prefix='rc9-display-dispatch-') as path:
+        scratch = Path(path)
+        log = scratch / 'log4j.properties'
+        log.write_text('log4j.rootLogger=OFF\n', encoding='ascii')
+        subprocess.run(
+            [
+                'javac',
+                '-J-Dfile.encoding=UTF-8',
+                '-encoding',
+                'UTF-8',
+                '--release',
+                '17',
+                '-cp',
+                str(core / '*'),
+                '-d',
+                str(scratch),
+                str(sources / 'VerifyAddTextSmall.java'),
+                str(sources / f'{probe}.java'),
+            ],
+            cwd=scratch,
+            check=True,
+        )
+        logs = []
+        for mode, csv_path in (
+            ('stock', core / RULES),
+            ('baseline', baseline),
+            ('overlay', overlay),
+        ):
+            inputs = scratch / mode
+            (inputs / RULES).parent.mkdir(parents=True)
+            shutil.copyfile(csv_path, inputs / RULES)
+            active_jars = [] if mode == 'stock' else reviewed
+            jar = core / names[0] if mode == 'stock' else reviewed[0]
+            result = subprocess.run(
+                [
+                    str(java),
+                    '-Dfile.encoding=UTF-8',
+                    f'-Dlog4j.configuration={log.as_uri()}',
+                    f'-Djava.library.path={core / "native/windows"}',
+                    '--enable-preview',
+                    '-noverify',
+                    '-Xmx700m',
+                    '-cp',
+                    ';'.join(map(str, [scratch, *active_jars, core / '*'])),
+                    probe,
+                    mode,
+                    str(inputs),
+                    str(witness),
+                    str(scratch),
+                    str(jar),
+                ],
+                cwd=scratch,
+                check=True,
+                stdout=subprocess.PIPE,
+                encoding='utf-8',
+            )
+            logs.append(result.stdout)
+        modes = ('stock', 'baseline', 'overlay')
+        a, b, c = [(scratch / f'trace-{m}.json').read_bytes() for m in modes]
+        x, y, z = [(scratch / f'displays-{m}.json').read_bytes() for m in modes]
+        require(a == b == c and x == y != z, '原生派发控制事件或显示回归不符')
+        return ''.join(logs)
+
+
 def verify_native(
     core: Path,
     before: Path,

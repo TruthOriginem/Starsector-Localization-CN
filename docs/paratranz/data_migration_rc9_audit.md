@@ -9,14 +9,14 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 8,910 | 5,203 条旧选项、3,519 条旧正文、188 条脚本的显示参数；实际写入 5,204 个选项字段、3,520 个正文字段 |
+| 已隔离试写规则译文 | 8,917 | 5,210 条旧选项、3,519 条旧正文、188 条脚本的显示参数；实际写入 5,211 个选项字段、3,520 个正文字段 |
 | 规则同源候选待核对 | 3,410 | 高亮、递归派发、反射和复杂分支继续单审 |
-| 规则原文变化或旧锚点未命中 | 427 | 单独判断用途、改词与 ID 变化 |
+| 规则原文变化或旧锚点未命中 | 420 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
 | 规则已核销，不重复写入 | 7 | 6 个旧 DevBar 字段不再加载；1 个佣兵离开选项已由通用同译文覆盖 |
-| **合计** | **17,847** | **13,998 条旧译已试写，12 条已核销，3,837 条待核对** |
+| **合计** | **17,847** | **14,005 条旧译已试写，12 条已核销，3,830 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 14,000 个写入回执对应 13,998 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,820、同源但需核对动作或标记 590、改词 334、缺旧锚 93。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。当前 14,007 个写入回执对应 14,005 条旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,820、同源但需核对动作或标记 590、改词 334、缺旧锚 86。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -291,6 +291,14 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_hesperus_initiate_rc9 --baseline $KantaDevOut --stock "$Core/data/campaign/rules.csv" --structured-jars $Structured --output $HesperusOut
+```
+
+### Rao 对 Dolos 的问答
+
+[7 个失锚选项](../../para_tranz/temporary_scripts/rule_rao_dolos_rc9.json)迁到 RC9 的首层 A–F 发布者及 E 的后继「继续」。保留 RC9 选择 ID、顺序和派发脚本；第二层的重复英文不作为首层旧键的目标。随附 JRE 整表回读 10,627 条规则，仅七个 `options` 字段变化，其他 673 个数据文件及已有回执保持原样。三层共用的 74 个原生控制事件覆盖四个入口条件、两种霸主称谓、首层发布顺序和 E 的真实继续链。A/B/C/D/F 只核对选择目标，未执行其任务或声望动作；A、E、E2、F 的四段原文已改写，保留在同一见证的人审清单。未启动战役或渲染菜单。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_rao_dolos_rc9 --baseline $HesperusOut --stock "$Core/data/campaign/rules.csv" --structured-jars $Structured --output $RaoDolosOut
 ```
 
 ### Bornanew 逮捕对话

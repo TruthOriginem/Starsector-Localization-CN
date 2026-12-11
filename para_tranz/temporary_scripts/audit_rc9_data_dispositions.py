@@ -48,6 +48,9 @@ from para_tranz.temporary_scripts.rule_options_relocated_rc9 import (
 from para_tranz.temporary_scripts.rule_options_relocated_rc9 import (
     NOT_LOADED as UNLOADED_RULES,
 )
+from para_tranz.temporary_scripts.rule_rao_dolos_rc9 import (
+    MOVED as RAO_DOLOS_OPTIONS,
+)
 
 Key = tuple[str, str, str]  # loader, relative path, key
 RULE_FIELDS = frozenset({'options', 'script', 'text'})
@@ -58,6 +61,10 @@ def rule_key(rule: str, field: str) -> Key:
 
 
 RELOCATED = {
+    **{
+        rule_key(old, 'options'): (rule_key(new, 'options'),)
+        for old, new in RAO_DOLOS_OPTIONS.items()
+    },
     **{rule_key(*old): (rule_key(*new),) for old, new in KANTA_DEV_DISPLAY.items()},
     **{
         rule_key(old, 'options'): (rule_key(new, 'options'),)
