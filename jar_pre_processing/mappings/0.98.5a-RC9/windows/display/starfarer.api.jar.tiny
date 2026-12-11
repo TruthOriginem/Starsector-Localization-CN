@@ -199,6 +199,7 @@ c	com/fs/starfarer/api/impl/campaign/CoreReputationPlugin	shadow/starfarer_api/c
 	m	(Lcom/fs/starfarer/api/campaign/FactionAPI;Lcom/fs/starfarer/api/campaign/RepLevel;Lcom/fs/starfarer/api/characters/PersonAPI;Lcom/fs/starfarer/api/campaign/TextPanelAPI;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;FZ)V	addRequiredStanding	method_000087
 c	com/fs/starfarer/api/impl/campaign/CoreScript	shadow/starfarer_api/class_000054
 	m	(Lcom/fs/starfarer/api/campaign/StarSystemAPI;Z)V	markSystemAsEntered	method_000090
+	m	()V	reportEconomyMonthEnd	method_000091
 	m	(I)V	reportEconomyTick	method_000092
 c	com/fs/starfarer/api/impl/campaign/ExplosionEntityPlugin	shadow/starfarer_api/class_000055
 	m	(Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;F)V	applyDamageToFleet	method_000093
