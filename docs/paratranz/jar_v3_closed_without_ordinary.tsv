@@ -196,6 +196,11 @@ starfarer_obf.jar#002999	asm	技能故事点显示由专用 ASM 覆盖，详见 
 starfarer_obf.jar#003003	asm	技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。
 starfarer_obf.jar#003004	asm	技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。
 starfarer_obf.jar#003005	overwritten_or_unused	@122→array[2]@123→setHighlight@124，色为负色@139；renderer 以 indexOf 查找（新 @61、失败 @65 跳过）。唯一含 permanent 的正文 #002995 在 @35 已被盖成空串；活动正文与已验证 STORY 均无 permanent，第三项无可命中对象，保留槽位但不写译文。
+starfarer_obf.jar#003068	asm	玩家角色页等级提示旧片段 @185 保留；构造器参数；后接 @187 的第一次 Misc.STORY。 同组 #003068–#003072 由最终故事点说明的局部模板投影覆盖；共享 Misc.STORY 与普通写入不动。
+starfarer_obf.jar#003069	asm	玩家角色页等级提示旧片段 @189 保留；紧跟 @187 共享词，结束第一句。 同组 #003068–#003072 由最终故事点说明的局部模板投影覆盖；共享 Misc.STORY 与普通写入不动。
+starfarer_obf.jar#003070	asm	玩家角色页等级提示旧片段 @191 保留；第二句前缀；后接 @193 的第二次 Misc.STORY。 同组 #003068–#003072 由最终故事点说明的局部模板投影覆盖；共享 Misc.STORY 与普通写入不动。
+starfarer_obf.jar#003071	asm	玩家角色页等级提示旧片段 @195 保留；紧跟 @193 共享词；保留首尾空格。 同组 #003068–#003072 由最终故事点说明的局部模板投影覆盖；共享 Misc.STORY 与普通写入不动。
+starfarer_obf.jar#003072	asm	玩家角色页等级提示旧片段 @197 保留；英文拼接末段，接 @199 toString。 同组 #003068–#003072 由最终故事点说明的局部模板投影覆盖；共享 Misc.STORY 与普通写入不动。
 starfarer_obf.jar#003103	retired_use	RC8 updateStatusString 在超额分支拼接提示（@122）并用同文 highlightLast（@142）；RC9 采用在役/非在役状态与薪资文字，旧超额追加句和对应高亮调用均消失。
 starfarer_obf.jar#003104	retired_use	RC8 updateStatusString 在超额分支拼接提示（@122）并用同文 highlightLast（@142）；RC9 采用在役/非在役状态与薪资文字，旧超额追加句和对应高亮调用均消失。
 starfarer_obf.jar#003225	overwritten_or_unused	双版 ModPicker 图例列标题均在显示前被覆盖。

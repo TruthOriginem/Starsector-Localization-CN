@@ -122,6 +122,7 @@ public final class OrdinaryShadowMain {
             HullmodCommonDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
             BountyMapTargetDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
             PlanetIntelTitleDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
+            PlayerXpStoryDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
             var site = new Site(owner.getSrcName(), member.getSrcName(), member.getSrcDesc(), ordinal);
             MonthlyReportRowDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
             require(sites.add(site), "duplicate resolved write site: " + col[0]);

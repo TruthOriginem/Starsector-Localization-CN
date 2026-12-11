@@ -85,6 +85,7 @@ public final class DisplayShadowMain {
                 parse(new ClassReader(read(inputObf, hullmodReceiver))));
         var planetTitle = obfMap.owner(MarketPlanetTitleDisplayPatch.OWNER);
         var planetIntel = obfMap.owner(PlanetIntelTitleDisplayPatch.OWNER);
+        var playerXp = obfMap.owner(PlayerXpStoryDisplayPatch.OWNER);
         var codexProducer = obfMap.owner(CodexTooltipDisplayPatch.PRODUCER_OWNER);
         var personNone = obfMap.owner(PersonNoneDisplayPatch.OWNER);
         var crNoun = obfMap.owner(CombatReadinessNounDisplayPatch.OWNER);
@@ -142,6 +143,7 @@ public final class DisplayShadowMain {
                 installReq.entry(), bake(stock.resolve(API), input.resolve(API), installReq, sites,
                         (map, before, after) -> InstallRequirementDisplayPatch.apply(map, before, after, installReqUi)));
         var obfEdits = Map.ofEntries(
+                Map.entry(playerXp.entry(), bake(stockObf, inputObf, playerXp, sites, PlayerXpStoryDisplayPatch::apply)),
                 Map.entry(monthlyRow.entry(), bake(stockObf, inputObf, monthlyRow, sites,
                         MonthlyReportRowDisplayPatch::apply)),
                 Map.entry(bountyMarker.entry(), bake(stockObf, inputObf, bountyMarker, sites,
