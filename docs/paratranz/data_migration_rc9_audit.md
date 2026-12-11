@@ -9,14 +9,14 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
-| 已隔离试写规则译文 | 9,039 | 5,216 条旧选项、3,629 条旧正文、194 条脚本的显示参数；实际写入 5,219 个选项字段、3,630 个正文字段 |
-| 规则同源候选待核对 | 3,297 | 高亮、递归派发、反射和复杂分支继续单审 |
-| 规则原文变化或旧锚点未命中 | 403 | 单独判断用途、改词与 ID 变化 |
+| 已隔离试写规则译文 | 9,077 | 5,217 条旧选项、3,661 条旧正文、199 条脚本的显示参数；实际写入 5,220 个选项字段、3,662 个正文字段 |
+| 规则同源候选待核对 | 3,261 | 高亮、递归派发、反射和复杂分支继续单审 |
+| 规则原文变化或旧锚点未命中 | 401 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
 | 规则已核销，不重复写入 | 15 | 6 个旧 DevBar 字段、1 个 Siyavong 开场断通讯字段与 1 个旧军官满编拒绝招募字段不再加载；1 个佣兵离开选项已由通用同译文覆盖；6 个 Umbra 字段随同译旧键合流 |
-| **合计** | **17,847** | **14,127 条旧译已试写，20 条已核销，3,700 条待核对** |
+| **合计** | **17,847** | **14,165 条旧译已试写，20 条已核销，3,662 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 14,131 个写入回执对应 14,127 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,713、同源但需核对动作或标记 584、改词 330、缺旧锚 73。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 14,169 个写入回执对应 14,165 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。本轮待查均为规则：同源 2,683、同源但需核对动作或标记 578、改词 328、缺旧锚 73。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_data_dispositions --inventory "$Run/baseline/data-audit.json" --layer $CheckedLayer --stock "$Core/data/campaign/rules.csv" --output "$Run/dispositions"
@@ -712,6 +712,15 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_sdtu_ram_safehouse_rc9 --baseline $CheckedLayer --stock "$Core/data/campaign/rules.csv" --structured-jars $ReviewedJars --output $SdtuSafehouseOut
+```
+
+### 深渊异象任务结案与 Elek 汇报对话（`gaDHOending`）
+
+[结案对话 38 条写入](../../para_tranz/temporary_scripts/gaDHOending_rc9_manifest.tsv)（32 条正文、5 条脚本显示参数与 1 条选项 `gaDHOendingAskRewardPostOptB$options`；参见[逐键台账](data_migration_gadho_ending_dispositions.tsv)）在 `14,131` 基底与正式四 Jar 上隔离试写，将 `gaDHOending*` 83 条规则与相邻的 `gaDHOvisitElek*`、`gaDHOabyssEnd*` 切开。守卫冻结全部 `AddCredits` 赏金与危险津贴实参、4 条退出规则（`$global.gaDHO_completed`、`updateStage`、`$ignorePlayerCommRequests` 及保持注释的 `#FireBest gaDHOendingLastWord`）、5 条不可达 `gaDHOendingLastWordA..E` 既有译文不重开、`gaDHOendingFoundFirst1` 正文与 `Highlight "威胁"` 成组迁移及 `ZGRpostGADHOconfrontOpt` 解锁控制字段；随附 JRE 经正式四 Jar 原生全表回读 10,627 条规则仅这 38 格变化，并通过[原生派发探针](../../para_tranz/temporary_scripts/VerifyGaDhoEndingRc9.java)在原版、基底与试写层对照 291 个原生控制事件一致且仅 38 个显示项差分（`stock == baseline != candidate`），其余 673 个数据文件逐字节不变，重复回放零写入，尚未实机（参见[控制冻结与切分台账](data_migration_gadho_ending_holds.tsv)）。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rule_gadho_ending_rc9 --baseline $CheckedLayer --stock "$Core/data/campaign/rules.csv" --structured-jars $ReviewedJars --output $GaDhoEndingOut
+.\para_tranz\temporary_scripts\run_gadho_ending_native.ps1 -Core $Core -ReviewedJars $ReviewedJars -Baseline $CheckedLayer -Candidate $GaDhoEndingOut -Logs $GaDhoEndingLogs
 ```
 
 [回放脚本](../../para_tranz/temporary_scripts/rule_options_relocated_rc9.py)只写 3 个 `options` 字段，反向恢复后整表字节一致，其他 673 个文件不变；重复回放零写入。两版原版加载器检查了 DevBar 加载状态、3 个选项的标签、ID、优先级和实际接收规则；RC9 另对佣兵身份与可聘状态作四组谓词对照。未执行派发后脚本或启动游戏。
