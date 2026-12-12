@@ -239,6 +239,7 @@ public final class VerifyAskoniaExactNative {
         // 4. Verify every merged rule in native RuleAPI
         int mergedOptsVerified = 0, mergedTextsVerified = 0;
         int mergedScriptVerified = 0;
+        Set<String> notices = new HashSet<>();
         for (JSONObject item : mergeableByKey.values()) {
             String rid = item.getString("rule_id");
             String field = item.getString("field");
@@ -267,6 +268,26 @@ public final class VerifyAskoniaExactNative {
                 mergedTextsVerified++;
             } else if ("script".equals(field)) {
                 List<ExpressionAPI> exprs = overlayRule.getScriptCopy();
+                if (Set.of("SD7SPLdecryptionSel2a", "SD7SdecryptionPLreynard2", "SD7SdecryptionPLhorus3").contains(rid)) {
+                    List<ExpressionAPI> before = stockRule.getScriptCopy();
+                    check(before.size() == exprs.size(), rid + ": dispatch length changed");
+                    for (int i = 0; i < before.size(); i++) {
+                        Object cmd = getCmd.invoke(before.get(i));
+                        check(Objects.equals(cmd, getCmd.invoke(exprs.get(i))), rid + ": command changed");
+                        if (!"com.fs.starfarer.api.impl.campaign.rulecmd.AddTextSmall".equals(cmd)) continue;
+                        @SuppressWarnings("unchecked")
+                        List<Misc.Token> old = (List<Misc.Token>) getParams.invoke(before.get(i));
+                        @SuppressWarnings("unchecked")
+                        List<Misc.Token> now = (List<Misc.Token>) getParams.invoke(exprs.get(i));
+                        check(old.size() == 2 && now.size() == 2 && notices.add(rid)
+                                && "Received comms ID for Finlay Siyavong".equals(old.get(0).string)
+                                && "获得了 Finlay Siyavong 的通讯 ID".equals(now.get(0).string)
+                                && "highlight".equals(old.get(1).string) && "highlight".equals(now.get(1).string),
+                                rid + ": invalid comms notice");
+                    }
+                    check(notices.contains(rid), rid + ": comms notice missing");
+                    continue;
+                }
                 check(exprs.size() == 1, rid + ": expected 1 AddBarEvent expression, got " + exprs.size());
                 ExpressionAPI expr = exprs.get(0);
                 check("com.fs.starfarer.api.impl.campaign.rulecmd.salvage.AddBarEvent"
@@ -287,7 +308,8 @@ public final class VerifyAskoniaExactNative {
                 throw new AssertionError("Unexpected merged field: " + field);
             }
         }
-        check(mergedOptsVerified + mergedTextsVerified + mergedScriptVerified == mergeableArr.length(),
+        check(notices.isEmpty() || notices.size() == 3, "Incomplete comms notices");
+        check(mergedOptsVerified + mergedTextsVerified + mergedScriptVerified + notices.size() == mergeableArr.length(),
                 "Unverified or duplicate candidate field");
         check(holdByKey.size() == holdArr.length(), "Duplicate hold field");
         check(mergedScriptVerified == 2, "Expected 2 merged scripts verified, got " + mergedScriptVerified);

@@ -10,10 +10,37 @@ from pathlib import Path
 
 from para_tranz.utils.util import String
 
-from .join import _index, _transfer, build, check_partition
+from .join import (
+    NOTICE_EN,
+    NOTICE_ZH,
+    SIYAVONG_DONORS,
+    _index,
+    _notice,
+    _promote_notices,
+    _transfer,
+    build,
+    check_partition,
+)
 
 
 class TestJoin(unittest.TestCase):
+    def test_notice_control_and_receipts(self) -> None:
+        before = 'AdjustRepActivePerson 1\n' + NOTICE_EN + '\nFireAll PopulateOptions'
+        self.assertEqual(_notice(before), before.replace(NOTICE_EN, NOTICE_ZH))
+        for changed in (
+            '#' + before.splitlines()[1],
+            before + '\n' + NOTICE_EN,
+            'FireAll X',
+        ):
+            with self.assertRaises(ValueError):
+                _notice(changed)
+        stock = {(rid,): {'script': before} for rid in SIYAVONG_DONORS}
+        self.assertEqual(_promote_notices({}, [], stock, stock, None, {}, {}), 0)
+        key = 'rules.csv#' + SIYAVONG_DONORS[0] + '$script'
+        receipts = [['csv', 'data/campaign/rules.csv', key, 'verified_write']]
+        with self.assertRaises(ValueError):
+            _promote_notices({}, receipts, stock, stock, None, {}, {})
+
     def test_partition(self) -> None:
         draft = String('a', 'New', '', 0, '版本：0.98.5a-RC9 词条格式：v2\n')
         hold = replace(draft, key='A')
@@ -91,8 +118,12 @@ class TestJoin(unittest.TestCase):
                 for key in ('CORE', 'LAYER', 'FORMAL')
             ]
             report = build(*args, output=Path(d) / 'joined')
-            self.assertEqual(report['fields'], {'options': 729, 'text': 4, 'script': 2})
-            self.assertEqual(report['diff_count'], 735)
+            n = report['comm_notices']
+            self.assertIn(n, (0, 3))
+            self.assertEqual(
+                report['fields'], {'options': 729, 'text': 4, 'script': 2 + n}
+            )
+            self.assertEqual(report['diff_count'], 735 + n)
             self.assertEqual(report['visible'], 7160)
-            self.assertEqual(report['review'], 15)
+            self.assertEqual(report['review'], 15 - n)
             self.assertEqual(report['reverse_restore_diff_count'], 0)

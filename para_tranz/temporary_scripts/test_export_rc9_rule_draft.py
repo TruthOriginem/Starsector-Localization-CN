@@ -7,7 +7,11 @@ from para_tranz.temporary_scripts.export_rc9_rule_draft import (
     REVIEW_NOTES,
     REVISIONS,
     check_disjoint,
+    coverage,
+    coverage_note,
+    coverage_sites,
     normalized_cell,
+    verify_new_cell,
     verify_review,
     verify_review_note,
 )
@@ -15,6 +19,63 @@ from para_tranz.utils.util import String
 
 
 class TestRuleDraft(unittest.TestCase):
+    def test_coverage_partition_and_exact_id(self) -> None:
+        groups = [
+            coverage_sites(g)
+            for g in (
+                coverage.DRAFT,
+                coverage.REUSE,
+                coverage.HOLD,
+                coverage.EXCLUDE,
+                coverage.DEV,
+            )
+        ]
+        self.assertEqual([len(g) for g in groups], [557, 117, 19, 53, 176])
+        self.assertEqual(len(set().union(*groups)), 922)
+        self.assertIn(('SD7SyaribayDiscussStartGive2 ', 'text'), groups[0])
+        self.assertNotIn(('SD7SyaribayDiscussStartGive2', 'text'), groups[0])
+        self.assertIn(('BeginRetirementCheckA', 'script'), groups[2])
+        self.assertIn(('gaDHO_mk1explore8interruptCalt', 'text'), groups[3])
+        self.assertIn(('DEVretirementTest', 'text'), groups[4])
+        with self.assertRaises(ExportRejected):
+            coverage_sites({'options': ['x', 'x']})
+
+    def test_coverage_source_and_route(self) -> None:
+        row = dict(
+            id='Example',
+            trigger='Open',
+            conditions='$x',
+            notes='',
+            text='$a.\nOR\n$b.name.',
+            script='Highlight "word"',
+        )
+        verify_new_cell(row, row, 'text', '', None)
+        note = coverage_note(row, 'text')
+        for word in ('2 个', 'OR', '$a、$b.name。', '高亮'):
+            self.assertIn(word, note)
+        for bad in ({'conditions': '$dev'}, {'trigger': 'Other'}, {'text': '已有译文'}):
+            with self.assertRaises(ExportRejected):
+                verify_new_cell(row, row | bad, 'text', '', None)
+        for changed in (
+            {'script': 'Highlight 100'},
+            {'conditions': '$global.isDevMode'},
+        ):
+            with self.assertRaises(ExportRejected):
+                verify_new_cell(row | changed, row | changed, 'script', '', None)
+        with self.assertRaises(ExportRejected):
+            verify_new_cell(row, row, 'text', 'old', None)
+        for rid, cmd in coverage.CONTROL_TO_DISPLAY.items():
+            updated = row | dict(id=rid, script=cmd + '\nFireAll X')
+            prior = dict(stage=5, original='FireAll X', translation='FireAll X')
+            verify_new_cell(updated, updated, 'script', 'FireAll X', prior)
+            for wrong in (
+                None,
+                prior | {'stage': 1},
+                prior | {'translation': 'changed'},
+            ):
+                with self.assertRaises(ExportRejected):
+                    verify_new_cell(updated, updated, 'script', 'FireAll X', wrong)
+
     def test_duplicate_receipt_and_nonempty_rejected(self) -> None:
         item = String(
             key='rules.csv#example$text',
@@ -41,7 +102,7 @@ class TestRuleDraft(unittest.TestCase):
                 key=key,
                 original=source,
                 translation='旧译',
-                stage=5 if index in (7717, 8476) else 1,
+                stage=5 if index in (4841, 7717, 8476) else 1,
             )
             row = dict(
                 key=key,

@@ -1221,6 +1221,9 @@ def main() -> None:
         from para_tranz.temporary_scripts.rc9_revised_reuse.guards import (
             verify_audit_overlay as verify_revised_reuse,
         )
+        from para_tranz.temporary_scripts.rc9_revised_script_reuse.guards import (
+            verify_audit_overlay as verify_revised_scripts,
+        )
         from para_tranz.temporary_scripts.rc9_scholarship_credit.guards import (
             verify_overlay as verify_scholarship,
         )
@@ -1244,6 +1247,7 @@ def main() -> None:
         verify_raid(inventory, stock, overlay, receipts)
         verify_assignments(inventory, stock, overlay, receipts)
         verify_revised_reuse(inventory, stock, overlay, receipts)
+        verify_revised_scripts(inventory, stock, overlay, receipts)
         verify_paired(inventory, stock, overlay, receipts)
         verify_typo(inventory, stock, overlay, receipts)
         verify_paragraphs(stock, overlay, receipts)

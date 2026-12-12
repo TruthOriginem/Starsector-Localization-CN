@@ -115,12 +115,81 @@ def _transfer(source: String, row: dict[str, str], handlers: set[str]) -> str:
     return source.translation
 
 
+SIYAVONG_DONORS = (
+    'gaFCFikenhildBioneB2',
+    'gaFCFikenhildCavinLeave3End',
+    'gaFCFikenhildSiyavongInterruptEnd',
+)
+SIYAVONG_TARGETS = (
+    'SD7SPLdecryptionSel2a',
+    'SD7SdecryptionPLreynard2',
+    'SD7SdecryptionPLhorus3',
+)
+NOTICE_EN = 'AddTextSmall "Received comms ID for Finlay Siyavong" highlight'
+NOTICE_ZH = 'AddTextSmall "获得了 Finlay Siyavong 的通讯 ID" highlight'
+
+
+def _notice(script: str) -> str:
+    lines = script.split('\n')
+    require(lines.count(NOTICE_EN) == 1 and NOTICE_ZH not in lines, '通讯 ID 提示漂移')
+    lines[lines.index(NOTICE_EN)] = NOTICE_ZH
+    return '\n'.join(lines)
+
+
+def _promote_notices(rc8, receipts, main, main_stock, loader, writes, holds) -> int:
+    keys = [f'rules.csv#{rid}$script' for rid in SIYAVONG_DONORS]
+    counts = [receipts.count(['csv', RULES_REL, key, 'verified_write']) for key in keys]
+    if counts == [0, 0, 0]:
+        require(
+            all(
+                main[(rid,)]['script'] == main_stock[(rid,)]['script']
+                for rid in SIYAVONG_DONORS
+            ),
+            '无回执的通讯 ID 译文',
+        )
+        return 0
+    require(counts == [1, 1, 1], '通讯 ID 旧译回执不全或重复')
+    for rid, key in zip(SIYAVONG_DONORS, keys, strict=True):
+        source = rc8[key]
+        require(
+            source.stage == 1
+            and source.translation == _notice(source.original)
+            and main[(rid,)]['script'] == _notice(main_stock[(rid,)]['script']),
+            f'通讯 ID 旧译或主表控制变化：{key}',
+        )
+    for rid in SIYAVONG_TARGETS:
+        key = f'askoniaCrisis2.csv#{rid}$script'
+        row = loader.original_id_data[(rid,)]
+        item = holds[key]
+        require(
+            key not in writes
+            and item['original'] == row['script']
+            and set(item['source_keys']) == set(keys)
+            and row['trigger'] == 'DialogOptionSelected',
+            f'通讯 ID 派发或来源变化：{key}',
+        )
+        writes[key] = dict(
+            target_key=key,
+            rule_id=rid,
+            field='script',
+            original=row['script'],
+            source_keys=keys,
+            candidate_translation=_notice(row['script']),
+            source_key=', '.join(keys),
+            source_stage=1,
+            category='confirmed_main_rule_receipt',
+        )
+        del holds[key]
+    return len(SIYAVONG_TARGETS)
+
+
 def _promote(
     layer: Path,
+    main_stock: CsvFile,
     loader: CsvFile,
     writes: dict[str, dict[str, Any]],
     holds: dict[str, dict[str, Any]],
-) -> None:
+) -> int:
     rc8 = {s.key: s for s in CsvFile.read_json_strings(DEFAULT_RC8_JSON)}
     receipts = _read(layer / 'verified-mapped.json')
     main = parse_csv_rules(layer / 'overlay' / RULES_REL, RULES_REL).original_id_data
@@ -158,6 +227,9 @@ def _promote(
                 source_stage=1,
                 category='confirmed_main_rule_receipt',
             )
+    return _promote_notices(
+        rc8, receipts, main, main_stock.original_id_data, loader, writes, holds
+    )
 
 
 def check_partition(
@@ -213,7 +285,9 @@ def build(core: Path, layer: Path, formal: Path, output: Path) -> dict[str, Any]
         ),
         '专项复用必须有已审旧译',
     )
-    _promote(layer, loader, writes, holds)
+    notices = _promote(
+        layer, parse_csv_rules(core / RULES_REL, RULES_REL), loader, writes, holds
+    )
     expected = {
         f'askoniaCrisis2.csv#{rid}${field}': loader.original_id_data[(rid,)][field]
         for (rid, field), disp in scan.dispositions.items()
@@ -261,7 +335,10 @@ def build(core: Path, layer: Path, formal: Path, output: Path) -> dict[str, Any]
 
     reused, review = entries(writes, 1), entries(holds, 0)
     check_partition(expected, draft, reused, review)
-    require((len(draft), len(reused), len(review)) == (6410, 735, 15), '独立表总数漂移')
+    require(
+        (len(draft), len(reused), len(review)) == (6410, 735 + notices, 15 - notices),
+        '独立表总数漂移',
+    )
     for folder, group in [
         ('recheck', review),
         ('reuse', reused),
@@ -288,7 +365,8 @@ def build(core: Path, layer: Path, formal: Path, output: Path) -> dict[str, Any]
         review=len(review),
         reused=len(reused),
         reviewed_sources=713,
-        receipt_sources=22,
+        receipt_sources=22 + notices,
+        comm_notices=notices,
         main_layer=str(layer),
         formal=str(formal),
         fields=Counter(item['field'] for item in writes.values()),

@@ -22,12 +22,12 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 | 子目录 | 数量 | 处置 |
 | --- | ---: | --- |
 | `draft` | 6,410 | 首轮待译，`stage:0`。33 条同源片段分布于 29 格，全部保留整格空译。 |
-| `recheck` | 15 | `stage:0` 空译复审。3 组消息正文与高亮共 6 格、3 格通讯 ID 脚本、3 格 `Burn bright.`、酒吧返回、关闭通讯界面与 `"No."` 各 1 格。 |
-| `reuse` | 735 | 729 个选项、4 段正文、2 个酒吧事件脚本。目标仅标 `stage:1`，不继承来源审核等级。 |
+| `recheck` | 12 | `stage:0` 空译复审。3 组消息正文与高亮共 6 格、3 格 `Burn bright.`、酒吧返回、关闭通讯界面与 `"No."` 各 1 格。 |
+| `reuse` | 738 | 729 个选项、4 段正文、2 个酒吧事件脚本、3 个通讯 ID 脚本。目标仅标 `stage:1`，不继承来源审核等级。 |
 
-[精确同源与脚本](../rc9_askonia_exact/README.md)的 89 格和[导航标签](../rc9_askonia_navigation/README.md)的 624 格均有唯一已审译文。其余 37 格逐一与主表核准回执比对：10 个 `cutCommLink:Cut the comms` 仅取 `GAPZArroyoKelise3` 同一行；8 个 TriPad 转接沿用 `gaDHOhookStart` 的标签，核实各自后继动作；2 个 Fortuna 点头和 2 个 Hannan 秘书拒见分别沿用 `imoinuUmbraGoBackB` 和 `RHannanGreetingRealGAFCnope` 的同文正文。仅上述 22 格允许凭主表已验证译文跨表复用。剩余 15 格见 `checklists/hold_manifest.json`。
+[精确同源与脚本](../rc9_askonia_exact/README.md)的 89 格和[导航标签](../rc9_askonia_navigation/README.md)的 624 格均有唯一已审译文。其余 37 格逐一与主表核准回执比对：10 个 `cutCommLink:Cut the comms` 仅取 `GAPZArroyoKelise3` 同一行；8 个 TriPad 转接沿用 `gaDHOhookStart` 的标签，核实各自后继动作；2 个 Fortuna 点头和 2 个 Hannan 秘书拒见分别沿用 `imoinuUmbraGoBackB` 和 `RHannanGreetingRealGAFCnope` 的同文正文。另 3 格仅复用 Finlay Siyavong 的通讯 ID 显示行，必须同时确认主表 `#5441`、`#5466`、`#5517` 的旧译与回执，保留独立表其余命令。历史层若三条回执均未写入，保留 735 格复用、15 格复审；拒绝部分写入。当前剩余 12 格见 `checklists/hold_manifest.json`。
 
-`overlay/` 只写独立表。对照原版逐格检查，二次写入逐字节一致，反向还原零格差异。`native_verify/` 用 FORMAL 的四个 Jar 和实际候选主表联合加载，验证 16,141 个规则 ID、735 格差分、选项顺序与标识、正文、脚本参数、正负控及原版与候选各 678 条同集告警。`summary.json` 仅在全部通过后生成。设置 `RC9_ASKONIA_CORE`、`RC9_ASKONIA_LAYER`、`RC9_ASKONIA_FORMAL` 后运行 `rc9_askonia_new_terms.test_join` 可复跑联合集成测试。
+`overlay/` 只写独立表。对照原版逐格检查，二次写入逐字节一致，反向还原零格差异。`native_verify/` 用 FORMAL 的四个 Jar 和实际候选主表联合加载，验证 16,141 个规则 ID、738 格差分、选项顺序与标识、正文、脚本参数、正负控及原版与候选各 678 条同集告警。`summary.json` 仅在全部通过后生成。设置 `RC9_ASKONIA_CORE`、`RC9_ASKONIA_LAYER`、`RC9_ASKONIA_FORMAL` 后运行 `rc9_askonia_new_terms.test_join` 可复跑联合集成测试。
 
 ## 盘点与导出统计
 

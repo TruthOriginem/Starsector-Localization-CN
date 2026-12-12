@@ -2,10 +2,13 @@
 
 import argparse
 import json
+import re
 import tempfile
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 from para_tranz.csv_loader.csv_file import CsvFile
+from para_tranz.temporary_scripts import rc9_rule_coverage as coverage
 from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
     REPO,
     RULES,
@@ -21,6 +24,7 @@ from para_tranz.temporary_scripts.rc9_revised_text_terms.manifest import (
     validate_manifest,
 )
 from para_tranz.temporary_scripts.rc9_rule_review_notes import REVIEW_NOTES
+from para_tranz.temporary_scripts.rule_data_guards import VARIABLE
 from para_tranz.utils.util import String, replace_weird_chars
 
 # Canonical index, target, required wording in RC9 and translator context.
@@ -135,6 +139,11 @@ REVISIONS = {
     ),
 }
 RECHECK = {
+    4841: (
+        'mercs_leavingInitial$text',
+        'high-priority call',
+        '与新增脚本一起审核。旧译高亮短语两侧紧贴汉字，原生渲染零命中。',
+    ),
     7861: (
         'GABAPatherMainOptions$script',
         'Bluffed Pather',
@@ -350,7 +359,7 @@ def verify_review(
         and row['resolution']['status'] == 'pending'
         and row['source'] == previous['original'] == source
         and row['translation'] == previous['translation'] == translated
-        and previous['stage'] == (5 if index in (7717, 8476) else 1)
+        and previous['stage'] == (5 if index in (4841, 7717, 8476) else 1)
         and bool(translated)
         and row['target'] == current == target
         and phrase in target
@@ -557,6 +566,159 @@ def review_entries(
     return revised, held
 
 
+def coverage_sites(group: Mapping[str, Sequence[str]]) -> set[tuple[str, str]]:
+    sites = {(rid, col) for col, ids in group.items() for rid in ids}
+    _require(len(sites) == sum(map(len, group.values())), '补查清单重键')
+    return sites
+
+
+def coverage_note(row: dict[str, str], field: str) -> str:
+    value = row[field]
+    notes = []
+    if field == 'options':
+        notes.append('保留每行的动作 ID、优先级、注释和顺序。')
+    if field == 'script':
+        notes.append('仅处理显示参数，保留命令、动作 ID、控制值与调用顺序。')
+    if field == 'text':
+        branches = value.split('\nOR\n')
+        if len(branches) > 1:
+            notes.append(f'保留 {len(branches)} 个候选分支和独立成行的 OR。')
+        if '* * *' in value:
+            notes.append('保留 * * * 分隔行。')
+    if field in ('text', 'script') and re.search(
+        r'(?m)^(?:SetTextHighlights|Highlight)\s', row['script']
+    ):
+        notes.append('与同行正文和脚本联审，按变量替换后的顺序和词界核对高亮。')
+    if variables := VARIABLE.findall(value):
+        notes.append('逐项保留变量：' + '、'.join(variables) + '。')
+    if field != 'script' and value.count('"') % 2:
+        notes.append('原文双引号为奇数，核对引语范围。')
+    if hint := coverage.HINTS.get(row['id']):
+        notes.append(hint)
+    return ''.join(notes)
+
+
+def verify_new_cell(
+    row: dict, candidate: dict, field: str, legacy: str, prior: dict | None
+) -> None:
+    rid = row['id']
+    value = row[field]
+    _require(
+        bool(value.strip())
+        and all(
+            row[c] == candidate[c]
+            for c in ('id', 'trigger', 'conditions', 'notes', field)
+        )
+        and 'isDevMode' not in row['conditions']
+        and not rid.lower().startswith('dev'),
+        f'{rid}${field}: 补查字段或入口漂移',
+    )
+    if field == 'script' and rid in coverage.CONTROL_TO_DISPLAY:
+        _require(
+            prior is not None
+            and prior['stage'] == 5
+            and prior['original'] == prior['translation'] == normalized_cell(legacy)
+            and bool(legacy)
+            and coverage.CONTROL_TO_DISPLAY[rid] in value.splitlines()
+            and legacy != value,
+            f'{rid}: 原纯控制脚本或新增显示命令漂移',
+        )
+    else:
+        _require(not legacy.strip() and prior is None, f'{rid}${field}: 已有旧词条')
+    if field == 'script':
+        _require(
+            bool(
+                re.search(
+                    r'(?m)^(?:AddText(?:Small)?|SetTooltip|SetStoryOption|'
+                    r'Highlight|SetTextHighlights|MarketCMD addUnrest) [^\n]*"[A-Za-z]',
+                    value,
+                )
+            ),
+            f'{rid}: 脚本缺少可见参数',
+        )
+
+
+def coverage_entries(
+    core: Path, layer: Path, work: Path, covered: set[str]
+) -> list[String]:
+    groups = [
+        coverage_sites(g)
+        for g in (
+            coverage.DRAFT,
+            coverage.REUSE,
+            coverage.HOLD,
+            coverage.EXCLUDE,
+            coverage.DEV,
+        )
+    ]
+    sites = set().union(*groups)
+    _require(
+        len(sites) == 922 and list(map(len, groups)) == [557, 117, 19, 53, 176],
+        '补查分组重叠或数量不符',
+    )
+    old, stock, current = [
+        rule_rows(read_rules_file(d / RULES))
+        for d in (REPO / 'original', core, layer / 'overlay')
+    ]
+    prior = {
+        e.key: e.as_dict()
+        for e in CsvFile.read_json_strings(
+            REPO / 'para_tranz/output' / Path(RULES).with_suffix('.json')
+        )
+    }
+    # 从全表反推新增正文和选项。脚本仅取逐项核实的显示命令。
+    unmatched = {
+        (rid, col)
+        for rid, row in stock.items()
+        for col in ('text', 'options')
+        if not old.get(rid, {}).get(col, '').strip()
+        and any(
+            line.strip() and not line.lstrip().startswith('#')
+            for line in row[col].splitlines()
+        )
+        and f'rules.csv#{rid}${col}' not in covered
+    }
+    expected = {
+        (rid, col)
+        for rid, col in sites
+        if col != 'script' and f'rules.csv#{rid}${col}' not in covered
+    }
+    _require(
+        unmatched == expected,
+        f'补查正文或选项全集偏离：{sorted(unmatched ^ expected)[:5]}',
+    )
+    selected = {rid for rid, _ in groups[0]}
+    loader = CsvFile(
+        Path(RULES),
+        'id',
+        {'text', 'options', 'script'},
+        original_path=core / RULES,
+        translation_path=work / 'absent.csv',
+    )
+    loader.original_id_data = {
+        k: r for k, r in loader.original_id_data.items() if k[0] in selected
+    }
+    result = []
+    for entry in loader.get_strings():
+        rid, col = entry.key.removeprefix('rules.csv#').split('$')
+        if (rid, col) not in groups[0]:
+            continue
+        row = stock[rid]
+        verify_new_cell(
+            row, current[rid], col, old.get(rid, {}).get(col, ''), prior.get(entry.key)
+        )
+        _require(
+            entry.key not in covered and entry.original == normalized_cell(row[col]),
+            f'{entry.key}: 已有结果或原文回读漂移',
+        )
+        entry.context = '版本：0.98.5a-RC9 ' + entry.context.split(' ', 1)[1]
+        if note := coverage_note(row, col):
+            entry.context += '\n' + note
+        result.append(entry)
+    _require(len(result) == len(groups[0]), '补查导出缺键')
+    return result
+
+
 def check_disjoint(entries: list[String], receipts: set[str]) -> None:
     keys = {entry.key for entry in entries}
     _require(
@@ -602,10 +764,13 @@ def build(core: Path, layer: Path, audit: Path, output: Path) -> None:
         )
         summary = json.loads((audit / 'summary.json').read_text(encoding='utf-8'))
         _require(summary['write_receipts'] == len(receipts), '候选回执与审计基线不匹配')
-        check_disjoint(
-            entries + held,
-            {k for kind, path, k, _ in receipts if kind == 'csv' and path == RULES},
+        written = {
+            k for kind, path, k, _ in receipts if kind == 'csv' and path == RULES
+        }
+        entries += coverage_entries(
+            core, layer, work, written | {e.key for e in entries + held}
         )
+        check_disjoint(entries + held, written)
         for name, batch in [('draft', entries), ('recheck', held)]:
             dest = work / 'result' / name / rel
             CsvFile.write_json_strings(dest, batch)
