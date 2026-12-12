@@ -267,6 +267,12 @@ RELOCATED = {
     },
 }
 
+EXTENDED: dict[Key, tuple[Key, ...]] = {
+    rule_key('ZGRtechPlayerHasOption', 'options'): (
+        rule_key('InesisZGRhubTurnIn', 'options'),
+    ),
+}
+
 
 @dataclass(frozen=True)
 class Closure:
@@ -412,9 +418,14 @@ def reconcile(
     receipts: set[Key],
     relocated: Mapping[Key, tuple[Key, ...]],
     closures: dict[Key, Closure],
+    extended: Mapping[Key, tuple[Key, ...]] | None = None,
 ) -> dict[Key, Resolution]:
+    extended_map = extended or {}
     inverse = {
         target: source for source, targets in relocated.items() for target in targets
+    }
+    inverse_extended = {
+        target: source for source, targets in extended_map.items() for target in targets
     }
     require(
         len(inverse) == sum(map(len, relocated.values()))
@@ -425,8 +436,20 @@ def reconcile(
         and not (closures.keys() & relocated.keys()),
         '迁位或核销登记必须指向有效旧键，新目标不得撞到另一旧键',
     )
+    require(
+        len(inverse_extended) == sum(map(len, extended_map.values()))
+        and all(extended_map.values())
+        and not (inverse_extended.keys() & inventory.keys())
+        and not (inverse_extended.keys() & inverse.keys())
+        and extended_map.keys() <= inventory.keys()
+        and not (closures.keys() & extended_map.keys())
+        and not (relocated.keys() & extended_map.keys()),
+        '扩展目标登记必须指向有效旧键，新目标不得撞到旧键或迁位目标',
+    )
     resolved: dict[Key, Resolution] = {}
     for target in sorted(receipts):
+        if target in inverse_extended:
+            continue
         source = inverse.get(target, target)
         require(source in inventory, f'回执无法对应旧译文：{target}')
         require(
@@ -440,6 +463,15 @@ def reconcile(
         if present:
             require(len(present) == len(targets), f'迁位拆分目标回执不完整：{source}')
             resolved[source] = Resolution('verified_write', targets[0], targets[1:])
+    for source, extra_targets in extended_map.items():
+        present = receipts.intersection(extra_targets)
+        if present:
+            require(source in receipts, f'扩展目标缺少原键回执：{source}')
+            require(
+                len(present) == len(extra_targets),
+                f'扩展目标回执不完整：{source}',
+            )
+            resolved[source] = Resolution('verified_write', source, extra_targets)
     for source, closure in closures.items():
         require(
             inventory[source].status == closure.expected_inventory_status,
@@ -452,7 +484,8 @@ def reconcile(
         require(
             closure.status == 'covered_alias'
             and anchor in inventory
-            and anchor not in closures,
+            and anchor not in closures
+            and anchor not in extended_map,
             f'合流别名须直接指向有效旧译：{source} -> {anchor}',
         )
         alias_write = resolved.get(anchor)
@@ -964,7 +997,7 @@ def main() -> None:
         ledger, _ = read_base(args.layer, expected_counts=None)
         receipts = {(kind, path, key) for kind, path, key, _ in ledger}
         closures = known_closures()
-        resolutions = reconcile(inventory, receipts, RELOCATED, closures)
+        resolutions = reconcile(inventory, receipts, RELOCATED, closures, EXTENDED)
         stock = rule_rows(read_rules_file(args.stock))
         overlay = rule_rows(read_rules_file(args.layer / 'overlay' / RULES))
         for rules in (stock, overlay):
@@ -1047,6 +1080,11 @@ def main() -> None:
         verify_yaribay_followup_not_done_retirement(
             stock, overlay, receipts, closures=closures
         )
+        from para_tranz.temporary_scripts.rc9_inesis_zgr_option.guards import (
+            verify_overlay as verify_inesis_zgr_hub_turn_in,
+        )
+
+        verify_inesis_zgr_hub_turn_in(inventory, stock, overlay, receipts)
     except (OSError, ValueError, csv.Error, KeyError) as exc:
         parser.error(str(exc))
     pending = Counter()
