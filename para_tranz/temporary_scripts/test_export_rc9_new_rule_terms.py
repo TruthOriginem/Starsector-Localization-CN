@@ -14,6 +14,7 @@ from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
     SUPPORT_FLEET_TOOLTIPS,
     SURVEY,
     TURN_IN,
+    ZGR_ROUTES,
     ExportRejected,
     verify_keys,
 )
@@ -154,7 +155,9 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
             options='retire_neverMind:Return',
             conditions='$fromHistorian',
         )
-        for rid, (trigger, cond, script) in ARROYO_INESIS_DISPATCH.items():
+        for rid, (trigger, cond, script) in (
+            ARROYO_INESIS_DISPATCH | ZGR_ROUTES
+        ).items():
             self.stock[rid] = dict(
                 trigger=trigger,
                 conditions=cond,
@@ -181,6 +184,7 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
                 if option_ids
                 else '',
             )
+        self.stock['ZGRstartPitch8respA']['options'] = 'zgr_makePitch9a:Ask'
         self.stock['InesisTechTurnInResponseDefault']['text'] = '\nOR\n'.join(
             f'Repeat response {i}' for i in range(7)
         )
@@ -196,8 +200,8 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
 
     def test_only_approved_fields(self) -> None:
         keys = verify_keys({}, self.stock, self.current, set())
-        self.assertEqual(140, len(keys))
-        self.assertEqual(68, sum(k.endswith('$text') for k in keys))
+        self.assertEqual(142, len(keys))
+        self.assertEqual(70, sum(k.endswith('$text') for k in keys))
         self.assertEqual(28, sum(k.endswith('$script') for k in keys))
         self.assertEqual(44, sum(k.endswith('$options') for k in keys))
         self.assertNotIn(f'rules.csv#{RELATIONSHIP[0]}$script', keys)
@@ -283,6 +287,28 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
                 stock[rid][field] = changed
                 with self.assertRaisesRegex(ExportRejected, '退役对话显示入口'):
                     verify_keys({}, stock, deepcopy(stock), set())
+
+    def test_zgr_new_bodies_exclude_the_reused_option(self) -> None:
+        keys = verify_keys({}, self.stock, self.current, set())
+        self.assertIn('rules.csv#ZGRtechReturnDisableOMKIcheck$text', keys)
+        self.assertIn('rules.csv#ZGRstartPitch9aNoThreat$text', keys)
+        self.assertNotIn('rules.csv#ZGRtechReturnDisableOMKIcheck$options', keys)
+        for rid, field, value in (
+            ('ZGRtechReturnAgain', 'script', 'FireAll ZGRdisableTurnInTech'),
+            ('ZGRstartPitch8respA', 'options', 'other:Ask'),
+            ('ZGRtechReturnDisableOMKIcheck', 'options', 'zgr_makePitch9OMKIbuy:Buy'),
+            ('ZGRstartPitch9aNoThreat', 'conditions', '$option == zgr_makePitch9a'),
+        ):
+            with self.subTest(rid=rid):
+                stock = deepcopy(self.stock)
+                stock[rid][field] = value
+                with self.assertRaisesRegex(ExportRejected, 'ZGR'):
+                    verify_keys({}, stock, deepcopy(stock), set())
+        old = dict(
+            text='Display body for ZGRstartPitch9aNoThreat', script='', options=''
+        )
+        with self.assertRaisesRegex(ExportRejected, 'RC8 同源文本'):
+            verify_keys({'legacy': old}, self.stock, self.current, set())
 
     def test_inesis_intro_and_turn_in_routes(self) -> None:
         keys = verify_keys({}, self.stock, self.current, set())

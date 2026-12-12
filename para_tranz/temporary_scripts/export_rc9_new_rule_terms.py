@@ -349,7 +349,53 @@ INESIS_ENTRIES: dict[str, DialogEntry] = {
         for kind, other in (('Threat', 'Monster'), ('Monster', 'Threat'))
     },
 }
-DIALOG_ENTRIES = ARROYO_INESIS_ENTRIES | INESIS_ENTRIES
+ZGR_ENTRIES: dict[str, DialogEntry] = {
+    'ZGRtechReturnDisableOMKIcheck': (
+        'ZGRdisableTurnInTech',
+        '!ZGRTurnIn playerHasSellableItems\n$global.foundOneslaught\n'
+        '!$offeredToSellOneslaught\n!$global.gaveZGRoneslaughtAccess\n'
+        'PlayerFleetHasShipWithBaseHull onslaught_mk1',
+        '',
+        'text',
+        ('1:zgr_makePitch9OMKIbuy',),
+    ),
+    'ZGRstartPitch9aNoThreat': (
+        'DialogOptionSelected',
+        '$option == zgr_makePitch9a\n!$global.foundOneslaught',
+        '$option = zgr_makePitch10 0\nFireBest DialogOptionSelected',
+        'text',
+        (),
+    ),
+}
+ZGR_ROUTES = {
+    'ZGRtechReturn': (
+        'PopulateOptions',
+        '$id == glamor_rotanev\n$player.returnedToZGRpostWeird\n!$saidTechReturn',
+        'FireBest ZGRdisableTurnInTech',
+    ),
+    'ZGRtechReturnAgain': (
+        'PopulateOptions',
+        '$id == glamor_rotanev score\n$player.returnedToZGRpostWeird\n$saidTechReturn',
+        'FireBest ZGRdisableTurnInTech',
+    ),
+    'ZGRstartPitch8': (
+        'DialogOptionSelected',
+        '$option == zgr_makePitch8',
+        'FireAll ZGRstartPitch8opts',
+    ),
+    'ZGRstartPitch8respA': (
+        'ZGRstartPitch8opts',
+        '!$player.encounteredWeird\n!$global.foundOneslaught',
+        '',
+    ),
+    'ZGRstartPitch10': ('DialogOptionSelected', '$option == zgr_makePitch10', ''),
+    'ZGRmakePitch9OMKIbuy': (
+        'DialogOptionSelected',
+        '$option == zgr_makePitch9OMKIbuy',
+        '$offeredToSellOneslaught = true',
+    ),
+}
+DIALOG_ENTRIES = ARROYO_INESIS_ENTRIES | INESIS_ENTRIES | ZGR_ENTRIES
 
 FIELDS: dict[str, tuple[str, ...]] = {
     rid: ('text',) for rid in (*RELATIONSHIP, *SUPPORT, *TURN_IN, SURVEY)
@@ -557,9 +603,23 @@ def _check_retirement_routes(
     )
 
 
-def _check_inesis_routes(
+def _check_dialog_routes(
     stock: dict[str, dict[str, str]], current: dict[str, dict[str, str]]
 ) -> None:
+    for rid, controls in ZGR_ROUTES.items():
+        for rows in (stock, current):
+            row = rows.get(rid, {})
+            _require(
+                tuple(row.get(c) for c in ('trigger', 'conditions', 'script'))
+                == controls,
+                f'{rid}: ZGR 派发路由不匹配',
+            )
+            if rid == 'ZGRstartPitch8respA':
+                _require(
+                    re.fullmatch(r'zgr_makePitch9a:[^\r\n]+', row.get('options', ''))
+                    is not None,
+                    f'{rid}: ZGR 提问选项不匹配',
+                )
     offer = stock.get('InesisOfferContact', {})
     _require(
         offer.get('trigger') == 'PopulateOptions'
@@ -593,6 +653,8 @@ def _check_inesis_routes(
         option_ids,
     ) in DIALOG_ENTRIES.items():
         branch = 'Arroyo 询问 Inesis' if rid in ARROYO_INESIS_ENTRIES else 'Inesis 对话'
+        if rid in ZGR_ENTRIES:
+            branch = 'ZGR 对话'
         row = stock[rid]
         _require(
             row['trigger'] == trigger
@@ -609,7 +671,7 @@ def _check_inesis_routes(
             bool(row['text'].strip()) == ('text' in col_set),
             f'{rid}: {branch} 正文范围不匹配',
         )
-        # The contact offer mixes new and reused labels. Validate its routes only.
+        # Some option labels have RC8 sources. Check their IDs without exporting them.
         if option_ids:
             labels = OPTION_LINE.findall(row['options'])
             _require(
@@ -676,7 +738,7 @@ def verify_keys(
             keys.add(key)
     _check_fleet_routes(stock, current)
     _check_retirement_routes(stock, current)
-    _check_inesis_routes(stock, current)
+    _check_dialog_routes(stock, current)
     _check_new_display_source(old, stock)
     entry = stock.get('surveyAddOptionPerformedAlready', {})
     live_entry = current.get('surveyAddOptionPerformedAlready', {})
