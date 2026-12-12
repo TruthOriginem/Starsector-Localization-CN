@@ -7,7 +7,8 @@ import tempfile
 from pathlib import Path
 
 from para_tranz.csv_loader.csv_file import CsvFile
-from para_tranz.temporary_scripts.migrate_data_batch import RULES
+from para_tranz.temporary_scripts.migrate_data_batch import RULES, ReviewRequired
+from para_tranz.temporary_scripts.rc9_dho_array import guards as dho
 from para_tranz.temporary_scripts.rule_data_guards import rule_rows
 from para_tranz.temporary_scripts.rule_options_first_batch import read_rules_file
 from para_tranz.utils.util import String
@@ -513,6 +514,8 @@ FIELDS.update(dict.fromkeys(OPENINGS, ('script', 'options')))
 FIELDS.update(
     {rid: tuple(columns.split()) for rid, (_, columns) in FLEET_ENTRIES.items()}
 )
+DHO_FIELDS = {dho.ALT: ('text',), dho.ALT2: ('text', 'options')}
+FIELDS.update(DHO_FIELDS)
 FIELDS.update(RETIRE_FIELDS)
 FIELDS.update(dict.fromkeys(SDTU_TOOLTIPS, ('script',)))
 FIELDS.update(
@@ -791,9 +794,44 @@ def _check_sdtu_routes(
         )
 
 
+def _check_array_routes(
+    stock: dict[str, dict[str, str]], current: dict[str, dict[str, str]]
+) -> None:
+    # Either the unmodified layer or the entire approved three-script slice is valid.
+    try:
+        dho.verify_routes(stock, dho.SOURCE)
+        script = current.get(dho.SOURCE_ID, {}).get('script')
+        dho.verify_routes(
+            current, dho.TRANSLATION if script == dho.TRANSLATION else dho.SOURCE
+        )
+    except ReviewRequired as exc:
+        raise ExportRejected(str(exc)) from exc
+    for rows in (stock, current):
+        publisher = rows.get('gaDHOjustFoundArray4', {})
+        _require(
+            publisher.get('trigger') == 'DialogOptionSelected'
+            and publisher.get('conditions') == '$option == gaDHO_justFoundArray4'
+            and re.fullmatch(dho.CHOICE + r':[^\r\n]+', publisher.get('options', ''))
+            is not None,
+            'gaDHO 坐标选项入口变化',
+        )
+        for rid, ids in (
+            (dho.ALT, ('gaDHO_justFoundArrayEndAbyss', 'gaDHO_justFoundArrayEndElek')),
+            (dho.ALT2, ('gaDHO_justFoundArrayEndAbyss',)),
+        ):
+            options = rows[rid]['options']
+            _require(
+                len(options.splitlines()) == len(ids)
+                and tuple(k for k, _ in OPTION_LINE.findall(options)) == ids
+                and options == stock[rid]['options'],
+                f'{rid}: gaDHO 坐标选项派发变化',
+            )
+
+
 def _check_dialog_routes(
     stock: dict[str, dict[str, str]], current: dict[str, dict[str, str]]
 ) -> None:
+    _check_array_routes(stock, current)
     _check_sdtu_routes(stock, current)
     for rid, controls in ZGR_ROUTES.items():
         for rows in (stock, current):
@@ -892,6 +930,7 @@ def _check_new_display_source(
         SURVEY,
         *RETIRE_FIELDS,
         *SDTU_TOOLTIPS,
+        *DHO_FIELDS,
         *DIALOG_ENTRIES,
     ):
         for column in FIELDS[rid]:

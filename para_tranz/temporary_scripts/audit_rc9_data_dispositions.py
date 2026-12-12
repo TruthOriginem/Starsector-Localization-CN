@@ -268,6 +268,10 @@ RELOCATED = {
 }
 
 EXTENDED: dict[Key, tuple[Key, ...]] = {
+    rule_key('gaDHOjustFoundArray5', 'script'): (
+        rule_key('gaDHOjustFoundArray5alt', 'script'),
+        rule_key('gaDHOjustFoundArray5alt2', 'script'),
+    ),
     rule_key('ZGRtechPlayerHasOption', 'options'): (
         rule_key('InesisZGRhubTurnIn', 'options'),
     ),
@@ -1042,6 +1046,10 @@ def main() -> None:
         verify_addtextsmall_batch6(stock, overlay, receipts)
         verify_addtextsmall_batch7(stock, overlay, receipts)
         verify_addtextsmall_batch8(stock, overlay, receipts)
+        from para_tranz.temporary_scripts.rc9_dho_array import guards as dho_array
+
+        dho_array.verify_inventory(inventory)
+        dho_array.verify_overlay(stock, overlay, receipts)
         from para_tranz.temporary_scripts.rc9_ga_decline.replay import (
             verify_overlay as verify_ga_decline,
         )

@@ -86,7 +86,7 @@ public final class VerifyScript5Batch8Native {
         return iface.cast(Proxy.newProxyInstance(iface.getClassLoader(), new Class<?>[]{iface}, h));
     }
 
-    private static void bootParser() throws Exception {
+    static void bootParser() throws Exception {
         var settings = Class.forName("com.fs.starfarer.settings.StarfarerSettings");
         var config = settings.getDeclaredField("öØ0000");
         config.setAccessible(true);
@@ -131,7 +131,7 @@ public final class VerifyScript5Batch8Native {
         return f.get(null);
     }
 
-    private static final class LoadResult {
+    static final class LoadResult {
         final Map<String, RuleAPI> byId;
         final List<String> warnings;
 
@@ -141,7 +141,7 @@ public final class VerifyScript5Batch8Native {
         }
     }
 
-    private static LoadResult loadRulesNative(Path csvPath, Path scratchRoot) throws Exception {
+    static LoadResult loadRulesNative(Path csvPath, Path scratchRoot) throws Exception {
         Path isolated = scratchRoot.resolve("isolated-data");
         Files.createDirectories(isolated.resolve(RULES_REL).getParent());
         Files.copy(csvPath, isolated.resolve(RULES_REL), StandardCopyOption.REPLACE_EXISTING);
@@ -191,7 +191,7 @@ public final class VerifyScript5Batch8Native {
         return out;
     }
 
-    private static String exprSignature(Object exprObj, boolean maskFirstAddTextSmallLiteral) throws Exception {
+    static String exprSignature(Object exprObj, boolean maskFirstAddTextSmallLiteral) throws Exception {
         Class<?> aCls = exprObj.getClass();
         String cmdClass = (String) aCls.getMethod("getCommandClass").invoke(exprObj);
         Object opEnum = aCls.getMethod("getOperatorEnum").invoke(exprObj);

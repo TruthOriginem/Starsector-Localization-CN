@@ -75,6 +75,7 @@ def run_native_probe(
     expected_probe_marker: str,
     tsv_name: str,
     probe_log_name: str,
+    extra_sources: Sequence[Path] = (),
 ) -> None:
     """Compile and execute VerifyAddTextSmall, full readback, and the batch probe."""
     temp = Path(tempfile.gettempdir()).resolve()
@@ -100,6 +101,7 @@ def run_native_probe(
     scripts = Path(__file__).resolve().parents[1]
     sources = [
         probe_source,
+        *extra_sources,
         scripts / 'VerifyRc9DisplayBodyReadback.java',
         scripts / 'VerifyAddTextSmall.java',
     ]

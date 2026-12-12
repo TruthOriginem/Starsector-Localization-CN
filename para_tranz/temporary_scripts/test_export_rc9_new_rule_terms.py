@@ -21,6 +21,7 @@ from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
     ExportRejected,
     verify_keys,
 )
+from para_tranz.temporary_scripts.rc9_dho_array import guards as dho
 
 
 class TestExportRc9NewRuleTerms(unittest.TestCase):
@@ -232,14 +233,28 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
             options='',
             text='',
         )
+        self.stock['gaDHOjustFoundArray4'] = dict(
+            trigger='DialogOptionSelected',
+            conditions='$option == gaDHO_justFoundArray4',
+            options=dho.CHOICE + ':Coordinates',
+        )
+        for rid, condition in dho.ROUTES.items():
+            self.stock[rid] = dict(
+                trigger='DialogOptionSelected',
+                conditions=condition,
+                script=dho.SOURCE,
+                text='Array result ' + rid,
+                options='gaDHO_justFoundArrayEndAbyss:Visit the coordinates',
+            )
+        self.stock[dho.ALT]['options'] += '\ngaDHO_justFoundArrayEndElek:Ask again'
         self.current = deepcopy(self.stock)
 
     def test_only_approved_fields(self) -> None:
         keys = verify_keys({}, self.stock, self.current, set())
-        self.assertEqual(149, len(keys))
-        self.assertEqual(74, sum(k.endswith('$text') for k in keys))
+        self.assertEqual(152, len(keys))
+        self.assertEqual(76, sum(k.endswith('$text') for k in keys))
         self.assertEqual(30, sum(k.endswith('$script') for k in keys))
-        self.assertEqual(45, sum(k.endswith('$options') for k in keys))
+        self.assertEqual(46, sum(k.endswith('$options') for k in keys))
         self.assertNotIn(f'rules.csv#{RELATIONSHIP[0]}$script', keys)
         self.assertNotIn('rules.csv#CallSupportFleetPickSize1$script', keys)
         self.assertNotIn('rules.csv#csf_supplyFleetSel$script', keys)
@@ -254,6 +269,34 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
         self.assertNotIn('rules.csv#ArroyoAskAboutInesis1$script', keys)
         self.assertNotIn('rules.csv#ArroyoAskAboutInesis2b2$script', keys)
         self.assertNotIn('rules.csv#ArroyoAskAboutInesis3$script', keys)
+
+    def test_array_choices_exclude_old_label_and_scripts(self) -> None:
+        for rid in dho.ROUTES:
+            self.current[rid]['script'] = dho.TRANSLATION
+        keys = verify_keys({}, self.stock, self.current, set())
+        self.assertEqual(
+            {key for key in keys if key.startswith('rules.csv#gaDHO')},
+            {
+                f'rules.csv#{dho.ALT}$text',
+                f'rules.csv#{dho.ALT2}$text',
+                f'rules.csv#{dho.ALT2}$options',
+            },
+        )
+        for rid, col, value in [
+            (dho.ALT, 'script', dho.SOURCE),
+            (dho.ALT2, 'conditions', dho.CONDITION),
+            (dho.ALT, 'options', 'bad:Route'),
+            ('gaDHOjustFoundArray4', 'options', 'bad:Route'),
+        ]:
+            with self.subTest(rid=rid, col=col), self.assertRaises(ExportRejected):
+                current = deepcopy(self.current)
+                current[rid][col] = value
+                verify_keys({}, self.stock, current, set())
+        for col in ('text', 'options'):
+            old = dict(text='', options='', script='')
+            old[col] = self.stock[dho.ALT2][col]
+            with self.assertRaisesRegex(ExportRejected, 'RC8 同源'):
+                verify_keys({'other': old}, self.stock, self.current, set())
 
     def test_refuses_legacy_or_existing_key(self) -> None:
         rid = RELATIONSHIP[0]

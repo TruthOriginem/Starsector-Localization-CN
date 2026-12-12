@@ -60,7 +60,7 @@
   - `#13033` `rules.csv#gaDHOjustFoundArray5$script`（`changed_source`：RC9 去除首行前导换行）。
 - **周边迁位与改源线索**（本批次未导出或写入）：
   - `plReynardHannanJoinSelNoMore`、`plReynardHannanJoinSelNoMoreDEV`（RC9 新增规则，待核对旧源，均含 `AddTextSmall`、`$text` 与 `$options`）。
-  - `gaDHOjustFoundArray5alt`、`gaDHOjustFoundArray5alt2`（RC9 新增规则，待核对旧源，均含 `AddTextSmall`、`$text` 与 `$options`）。
+  - `gaDHOjustFoundArray5alt`、`gaDHOjustFoundArray5alt2` 的坐标提示与 `#13033` 同源，见[阵列调查专项](../../para_tranz/temporary_scripts/rc9_dho_array/README.md)。
   - `anhDiktatPatrolQuestEnd$script`（`changed_source`）、`anhCheckCompletionOnlyKid2$script` 与 `anhCompleteDelivery$script`（新增 `FireAll ANHcheckSDRupdate`）、`ANHcheckSDRupdate`（纯规则指令 `SDR_CMD`）、`anhDiktatPatrolGreeting$text`（`officers -> officer` 拼写修正）及 `mk1_wreckDetails$text`（末尾空格改句号）。
 
 ## 6. 验证边界、留审项与下一入口
