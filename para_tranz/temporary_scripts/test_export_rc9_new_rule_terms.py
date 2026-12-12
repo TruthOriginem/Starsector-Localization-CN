@@ -3,6 +3,9 @@ from copy import deepcopy
 
 from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
     ARROYO_INESIS_DISPATCH,
+    BACK_MIXED,
+    BACK_NOD,
+    BACK_REPLIES,
     DIALOG_ENTRIES,
     FLEET_DISPATCH,
     FLEET_ENTRIES,
@@ -20,12 +23,82 @@ from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
     ZGR_ROUTES,
     ExportRejected,
     verify_array_followup,
+    verify_back_replies,
     verify_book_scripts,
     verify_keys,
 )
 from para_tranz.temporary_scripts.rc9_andrada_office_book import guards as book
 from para_tranz.temporary_scripts.rc9_dho_array import guards as dho
 from para_tranz.temporary_scripts.rc9_dho_followup import guards as followup
+
+
+class BackReplyTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.old = {
+            'PLArmadaThisIsPiracy2a': dict(text=BACK_NOD, options='', script='')
+        }
+        self.stock = {
+            'InesisZGRhubBack': dict(
+                trigger='InesisZGRhubOpts',
+                conditions='',
+                options='defaultBackConv:"Maybe later."',
+            )
+        }
+        for rid, count in BACK_REPLIES.items():
+            cond = '$option == defaultBackConv'
+            if rid == 'RayanArroyoDefaultBack':
+                cond += '\n$id == arroyo score:1000'
+            elif rid != 'defaultBackConv':
+                cond += '\n$voice == ' + rid.removeprefix('defaultBackConv').lower()
+            parts = [f'Reply {i}' for i in range(count)]
+            if rid in BACK_MIXED:
+                parts[BACK_MIXED[rid]] = BACK_NOD
+            self.stock[rid] = dict(
+                trigger='DialogOptionSelected',
+                conditions=cond,
+                script='FireAll PopulateOptions',
+                options='',
+                text='\nOR\n'.join(parts),
+            )
+
+    def test_distinct_reply_keys_and_mixed_branches(self) -> None:
+        keys = verify_back_replies(self.old, self.stock, self.stock, set())
+        self.assertEqual(len(keys), 11)
+        self.assertEqual(sum(BACK_REPLIES.values()), 37)
+        self.assertTrue(
+            {
+                'rules.csv#defaultBackConvFaithful$text',
+                'rules.csv#defaultBackConvPather$text',
+            }
+            <= keys
+        )
+        with self.assertRaises(ExportRejected):
+            verify_back_replies(self.old, self.stock, self.stock, keys)
+        other = self.old | {'legacy': dict(text='Reply 0', script='', options='')}
+        with self.assertRaises(ExportRejected):
+            verify_back_replies(other, self.stock, self.stock, set())
+
+    def test_rejects_route_and_alternative_drift(self) -> None:
+        for rid, field, value in (
+            ('defaultBackConv', 'text', 'Reply 0\nOR\nReply 1\nOR\nReply 2'),
+            ('defaultBackConvSpacer', 'text', 'Reply 0\nOR\n'),
+            ('defaultBackConvAristo', 'conditions', '$option == defaultBackConv'),
+            (
+                'RayanArroyoDefaultBack',
+                'conditions',
+                '$option == defaultBackConv\n$id == arroyo',
+            ),
+            ('defaultBackConvPather', 'script', 'FireBest PopulateOptions'),
+            ('InesisZGRhubBack', 'options', 'defaultBack:Back'),
+        ):
+            changed = deepcopy(self.stock)
+            changed[rid][field] = value
+            with self.subTest(rid=rid), self.assertRaises(ExportRejected):
+                verify_back_replies(self.old, changed, changed, set())
+        changed = deepcopy(self.stock)
+        changed['defaultBackConvSpacer']['text'] += '!'
+        with self.assertRaises(ExportRejected):
+            verify_back_replies(self.old, self.stock, changed, set())
 
 
 class TestExportRc9NewRuleTerms(unittest.TestCase):

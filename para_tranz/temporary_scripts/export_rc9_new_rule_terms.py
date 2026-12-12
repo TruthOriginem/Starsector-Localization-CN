@@ -1001,6 +1001,89 @@ def verify_keys(
     return keys
 
 
+BACK_REPLIES = {
+    'defaultBackConv': 3,
+    'defaultBackConvAristo': 6,
+    'defaultBackConvSpacer': 2,
+    'defaultBackConvSoldier': 3,
+    'defaultBackConvScientist': 3,
+    'defaultBackConvBusiness': 4,
+    'defaultBackConvOfficial': 3,
+    'defaultBackConvVillain': 4,
+    'defaultBackConvFaithful': 2,
+    'defaultBackConvPather': 2,
+    'RayanArroyoDefaultBack': 5,
+}
+BACK_NOD = '$HeOrShe nods.'
+BACK_MIXED = {
+    'defaultBackConv': 1,
+    'defaultBackConvSoldier': 2,
+    'defaultBackConvOfficial': 1,
+}
+
+
+def verify_back_replies(
+    old: dict[str, dict[str, str]],
+    stock: dict[str, dict[str, str]],
+    current: dict[str, dict[str, str]],
+    existing: set[str],
+) -> set[str]:
+    """Admit whole reply cells, never partial translations of random alternatives."""
+    option = '$option == defaultBackConv'
+    for table in (stock, current):
+        routes = {
+            rid
+            for rid, row in table.items()
+            if row['trigger'] == 'DialogOptionSelected'
+            and option in row['conditions'].splitlines()
+        }
+        _require(routes == BACK_REPLIES.keys(), '返回对话的应答分支集合变化')
+        hub = table.get('InesisZGRhubBack', {})
+        _require(
+            hub.get('trigger') == 'InesisZGRhubOpts'
+            and hub.get('options') == 'defaultBackConv:"Maybe later."',
+            '返回对话的 Inesis 选项入口变化',
+        )
+    legacy = _legacy_display(old)
+    _require(
+        old.get('PLArmadaThisIsPiracy2a', {}).get('text') == BACK_NOD,
+        '返回对话点头旧句来源变化',
+    )
+    keys = set()
+    for rid, count in BACK_REPLIES.items():
+        key = f'rules.csv#{rid}$text'
+        _require(rid not in old and key not in existing, f'{key}: 已有旧键或项目词条')
+        expected = option
+        if rid == 'RayanArroyoDefaultBack':
+            expected = ARROYO_INESIS_DISPATCH[rid][1]
+        elif rid != 'defaultBackConv':
+            expected += '\n$voice == ' + rid.removeprefix('defaultBackConv').lower()
+        row = stock[rid]
+        _require(
+            row['conditions'] == expected
+            and row['script'] == 'FireAll PopulateOptions'
+            and not row['options']
+            and all(
+                row[k] == current[rid][k]
+                for k in ('conditions', 'script', 'text', 'options')
+            ),
+            f'{rid}: 应答条件、派发或正文变化',
+        )
+        parts = row['text'].split('\nOR\n')
+        _require(
+            len(parts) == count
+            and all(t.strip() for t in parts)
+            and len(set(parts)) == count
+            and _display_identity(row['text']) not in legacy,
+            f'{rid}: 随机应答分段或整格旧译冲突',
+        )
+        matched = {i: t for i, t in enumerate(parts) if _display_identity(t) in legacy}
+        allowed = {BACK_MIXED[rid]: BACK_NOD} if rid in BACK_MIXED else {}
+        _require(matched == allowed, f'{rid}: 随机应答与旧句重合范围变化')
+        keys.add(key)
+    return keys
+
+
 def verify_array_followup(
     old: dict[str, dict[str, str]],
     stock: dict[str, dict[str, str]],
@@ -1169,13 +1252,14 @@ def export(stock: Path, layer: Path, output: Path) -> tuple[Path, int]:
     _require(len(stock_rows) == len(current) == 10627, 'RC9 规则总数不匹配')
     previous = REPO / 'para_tranz/output' / Path(RULES).with_suffix('.json')
     prior = json.loads(previous.read_text(encoding='utf-8'))
-    keys = verify_keys(old, stock_rows, current, {row['key'] for row in prior})
+    existing = {row['key'] for row in prior}
+    keys = verify_keys(old, stock_rows, current, existing)
+    back_keys = verify_back_replies(old, stock_rows, current, existing)
+    keys.update(back_keys)
     localized = rule_rows(read_rules_file(REPO / 'localization' / RULES))
     book_keys = verify_book_scripts(old, localized, stock_rows, current, prior)
     keys.update(book_keys)
-    keys.update(
-        verify_array_followup(old, stock_rows, current, {row['key'] for row in prior})
-    )
+    keys.update(verify_array_followup(old, stock_rows, current, existing))
     keys.update(verify_reynard_revisions(old, localized, stock_rows, current, prior))
     selected_ids = {key.split('#', 1)[1].split('$', 1)[0] for key in keys}
     loader = CsvFile(
@@ -1202,6 +1286,19 @@ def export(stock: Path, layer: Path, output: Path) -> tuple[Path, int]:
             bool(entry.original) and not entry.translation and entry.stage == 0,
             f'{entry.key}: 只接受有原文的未译词条',
         )
+        if entry.key in back_keys:
+            rid = entry.key.split('#', 1)[1].split('$', 1)[0]
+            _require(
+                entry.original == stock_rows[rid]['text'], f'{rid}: 随机应答原文变化'
+            )
+            entry.context += (
+                f'\n返回对话，保留 {BACK_REPLIES[rid]} 个随机分支及独立 OR 行。'
+            )
+            if rid in BACK_MIXED:
+                entry.context += (
+                    f'第 {BACK_MIXED[rid] + 1} 段同 '
+                    'PLArmadaThisIsPiracy2a 正文，整格复核。'
+                )
         if entry.key in book_keys:
             rid = entry.key.split('#', 1)[1].split('$', 1)[0]
             _require(
