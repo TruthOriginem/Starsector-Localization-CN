@@ -1176,6 +1176,11 @@ def main() -> None:
             inventory, layer_dir=args.layer, stock_core_dir=core_dir, receipts=receipts
         )
         verify_rule_receipts(stock, overlay, receipts)
+        from para_tranz.temporary_scripts.rc9_simple_text8.guards import (
+            verify_overlay as verify_simple_text8,
+        )
+
+        verify_simple_text8(inventory, stock, overlay, receipts)
         from para_tranz.temporary_scripts.rc9_addtextsmall5.guards import (
             verify_overlay as verify_addtextsmall5,
         )
