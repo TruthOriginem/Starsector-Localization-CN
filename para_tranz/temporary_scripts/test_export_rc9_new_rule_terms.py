@@ -19,11 +19,13 @@ from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
     TURN_IN,
     ZGR_ROUTES,
     ExportRejected,
+    verify_array_followup,
     verify_book_scripts,
     verify_keys,
 )
 from para_tranz.temporary_scripts.rc9_andrada_office_book import guards as book
 from para_tranz.temporary_scripts.rc9_dho_array import guards as dho
+from para_tranz.temporary_scripts.rc9_dho_followup import guards as followup
 
 
 class TestExportRc9NewRuleTerms(unittest.TestCase):
@@ -368,6 +370,56 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
             old[col] = self.stock[dho.ALT2][col]
             with self.assertRaisesRegex(ExportRejected, 'RC8 同源'):
                 verify_keys({'other': old}, self.stock, self.current, set())
+
+    def test_array_followup_requires_exact_mixed_cell_and_translated_continue(
+        self,
+    ) -> None:
+        target = followup.CONTINUE_TARGET_ID
+        old = {
+            dho.SOURCE_ID: dict(
+                text='',
+                script='',
+                options=followup.WITNESS_CONTROLS[dho.ALT]['options'].splitlines()[0],
+            )
+        }
+        stock = deepcopy(followup.WITNESS_CONTROLS)
+        stock['gaDHOjustFoundArray2'] = dict(
+            trigger='DialogOptionSelected',
+            conditions='$option == gaDHO_justFoundArray2',
+            options='gaDHO_justFoundArray3:Ask',
+        )
+        stock[target]['text'] = 'You met Elek and rejected his offer.'
+        for rid in (target, followup.CONTINUE_SOURCE_ID):
+            stock[rid]['options'] = 'gaDHO_justFoundArray3e2:Continue'
+        current = deepcopy(stock)
+        for rid in (target, followup.CONTINUE_SOURCE_ID):
+            current[rid]['options'] = 'gaDHO_justFoundArray3e2:继续'
+        expected = {f'rules.csv#{target}$text', f'rules.csv#{dho.ALT}$options'}
+        self.assertEqual(verify_array_followup(old, stock, current, set()), expected)
+        for rid, col in (
+            (target, 'options'),
+            (target, 'text'),
+            (dho.ALT, 'options'),
+            ('gaDHOjustFoundArray2', 'conditions'),
+            ('gaDHOjustFoundArray3e2', 'script'),
+        ):
+            broken = deepcopy(current)
+            broken[rid][col] += '!'
+            with self.subTest(rid=rid, col=col), self.assertRaises(ExportRejected):
+                verify_array_followup(old, stock, broken, set())
+        with self.assertRaises(ExportRejected):
+            verify_array_followup(old, stock, current, expected)
+        for text in (
+            stock[target]['text'],
+            stock[dho.ALT]['options'].splitlines()[1].partition(':')[2],
+        ):
+            with self.assertRaises(ExportRejected):
+                verify_array_followup(
+                    old | {'other': dict(text=text, options='', script='')},
+                    stock,
+                    current,
+                    set(),
+                )
 
     def test_refuses_legacy_or_existing_key(self) -> None:
         rid = RELATIONSHIP[0]

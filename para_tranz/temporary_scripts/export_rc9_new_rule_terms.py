@@ -10,6 +10,7 @@ from para_tranz.csv_loader.csv_file import CsvFile
 from para_tranz.temporary_scripts.migrate_data_batch import RULES, ReviewRequired
 from para_tranz.temporary_scripts.rc9_andrada_office_book import guards as book
 from para_tranz.temporary_scripts.rc9_dho_array import guards as dho
+from para_tranz.temporary_scripts.rc9_dho_followup import guards as followup
 from para_tranz.temporary_scripts.rc9_reynard_join_no_options import guards as reynard
 from para_tranz.temporary_scripts.rule_data_guards import rule_rows
 from para_tranz.temporary_scripts.rule_options_first_batch import read_rules_file
@@ -1000,6 +1001,54 @@ def verify_keys(
     return keys
 
 
+def verify_array_followup(
+    old: dict[str, dict[str, str]],
+    stock: dict[str, dict[str, str]],
+    current: dict[str, dict[str, str]],
+    existing: set[str],
+) -> set[str]:
+    """Verify the rejected-offer body and one mixed options cell, never its Continue."""
+    target = followup.CONTINUE_TARGET_ID
+    keys = {f'rules.csv#{target}$text', f'rules.csv#{dho.ALT}$options'}
+    _require(
+        target not in old and dho.ALT not in old and not keys & existing,
+        '拒邀后阵列调查词条已存在',
+    )
+    spec = next(s for s in followup.SPECS if s.target_rule_id == target)
+    for rows, choice in ((stock, spec.source), (current, spec.translation)):
+        for rid in (target, spec.source_rule_id, 'gaDHOjustFoundArray3e2', dho.ALT):
+            _require(
+                followup.WITNESS_CONTROLS[rid].items() <= rows.get(rid, {}).items(),
+                f'{rid}: 拒邀后调查派发或选项变化',
+            )
+        publisher = rows.get('gaDHOjustFoundArray2', {})
+        _require(
+            publisher.get('trigger') == 'DialogOptionSelected'
+            and publisher.get('conditions') == '$option == gaDHO_justFoundArray2'
+            and re.fullmatch(
+                r'gaDHO_justFoundArray3:[^\r\n]+', publisher.get('options', '')
+            )
+            is not None
+            and rows[target]['options']
+            == rows[spec.source_rule_id]['options']
+            == choice,
+            '阵列调查入口或继续选项变化',
+        )
+    body = stock[target]['text']
+    legacy = _legacy_display(old)
+    # The first label is unchanged; the other now says “again” rather than “first”.
+    shared, revised = stock[dho.ALT]['options'].splitlines()
+    _require(
+        body == current[target]['text']
+        and 'and rejected his offer.' in body
+        and _display_identity(body) not in legacy
+        and shared in old.get(dho.SOURCE_ID, {}).get('options', '').splitlines()
+        and _display_identity(revised.partition(':')[2]) not in legacy,
+        '拒邀后阵列调查正文或混合选项与旧文关系不符',
+    )
+    return keys
+
+
 def verify_book_scripts(
     old: dict[str, dict[str, str]],
     localized: dict[str, dict[str, str]],
@@ -1124,6 +1173,9 @@ def export(stock: Path, layer: Path, output: Path) -> tuple[Path, int]:
     localized = rule_rows(read_rules_file(REPO / 'localization' / RULES))
     book_keys = verify_book_scripts(old, localized, stock_rows, current, prior)
     keys.update(book_keys)
+    keys.update(
+        verify_array_followup(old, stock_rows, current, {row['key'] for row in prior})
+    )
     keys.update(verify_reynard_revisions(old, localized, stock_rows, current, prior))
     selected_ids = {key.split('#', 1)[1].split('$', 1)[0] for key in keys}
     loader = CsvFile(

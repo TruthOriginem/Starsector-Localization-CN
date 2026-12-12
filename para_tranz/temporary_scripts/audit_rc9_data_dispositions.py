@@ -282,6 +282,21 @@ EXTENDED: dict[Key, tuple[Key, ...]] = {
         rule_key('InesisZGRhubTurnIn', 'options'),
     ),
     rule_key('andradaOfficeBook1', 'text'): (rule_key('andradaOfficeBook1sd', 'text'),),
+    rule_key('gaDHOjustFoundArrayStart', 'script'): (
+        rule_key('gaDHOjustFoundArrayStartDeniedE', 'script'),
+    ),
+    rule_key('gaDHOjustFoundArrayStart', 'options'): (
+        rule_key('gaDHOjustFoundArrayStartDeniedE', 'options'),
+    ),
+    rule_key('gaDHOjustFoundArray3e1', 'options'): (
+        rule_key('gaDHOjustFoundArray3alt1', 'options'),
+    ),
+    rule_key('gaDHOjustFoundArrayEndElek', 'text'): (
+        rule_key('gaDHOjustFoundArrayEndElekB', 'text'),
+    ),
+    rule_key('gaDHOjustFoundArrayEndElek', 'options'): (
+        rule_key('gaDHOjustFoundArrayEndElekB', 'options'),
+    ),
 }
 
 
@@ -1102,6 +1117,9 @@ def main() -> None:
         from para_tranz.temporary_scripts.rc9_andrada_office_book.guards import (
             verify_overlay as verify_andrada_office_book1sd,
         )
+        from para_tranz.temporary_scripts.rc9_dho_followup.guards import (
+            verify_overlay as verify_dho_followup,
+        )
         from para_tranz.temporary_scripts.rc9_inesis_zgr_option.guards import (
             verify_overlay as verify_inesis_zgr_hub_turn_in,
         )
@@ -1114,6 +1132,7 @@ def main() -> None:
         verify_reynard_join_no_options(
             inventory, stock, overlay, receipts, core_dir=core_dir
         )
+        verify_dho_followup(inventory, stock, overlay, receipts)
     except (OSError, ValueError, csv.Error, KeyError) as exc:
         parser.error(str(exc))
     pending = Counter()
