@@ -8,6 +8,7 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 from para_tranz.csv_loader.csv_file import CsvFile
+from para_tranz.temporary_scripts import rc9_brace_review as braces
 from para_tranz.temporary_scripts import rc9_rule_coverage as coverage
 from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
     REPO,
@@ -247,7 +248,22 @@ OPTION_RECHECK = {
         '保留产业、市场变量和动作 ID。',
     ),
 }
-REVIEWED_STAGE_FIVE = {740, 804, 808, 1529, 4841, 5572, 7717, 8476, 9089, 9226}
+REVIEWED_STAGE_FIVE = {
+    740,
+    782,
+    783,
+    804,
+    808,
+    1529,
+    4841,
+    5572,
+    7717,
+    8060,
+    8083,
+    8476,
+    9089,
+    9226,
+}
 
 FOLLOWUP_RECHECK = {
     1357: (
@@ -611,6 +627,13 @@ RECHECK = {
 }
 
 
+BRACE_RECHECK = braces.review_specs()
+_require(
+    BRACE_RECHECK.keys().isdisjoint(RECHECK | REVISIONS | REVIEW_NOTES),
+    '旧高亮复审与已有清单重叠',
+)
+RECHECK.update(BRACE_RECHECK)
+
 APOSTROPHE_BYTES = {7351: 1, 7423: 2, 7464: 2, 7557: 1}
 
 
@@ -759,6 +782,8 @@ def review_entries(
     historical = withdrawn == {'verified_write'}
     held_options = {item.index: item for item in load_options_review().held}
     _require(held_options.keys() == OPTION_RECHECK.keys(), '九格选项复审清单漂移')
+    for table in (stock, current):
+        braces.verify_response(table)
     for index, (suffix, _, _) in (REVISIONS | RECHECK).items():
         if historical and index in WITHDRAWN_TEXT:
             _require(ledger[index]['key'] == 'rules.csv#' + suffix, '撤回前旧键漂移')
@@ -783,6 +808,11 @@ def review_entries(
             and not rid.upper().startswith('DEV'),
             f'{rid}: 复审规则入口漂移',
         )
+        if index in braces.SITES:
+            braces.verify_body(
+                index, ledger[index]['translation'], stock[rid], current[rid]
+            )
+        _require(key not in notes, f'{key}: 复核清单重键')
         if index in held_options:
             item = held_options[index]
             _require(

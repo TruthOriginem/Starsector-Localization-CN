@@ -321,6 +321,39 @@ class TestElekSpelling(unittest.TestCase):
                     {**stock, elek.PAYMENT: {**row, field: row[field] + '!'}}
                 )
 
+    def test_array_exit_requires_exact_translation_and_leave_receipt(self) -> None:
+        if not all(k in os.environ for k in ('RC9_INVENTORY', 'RC9_STOCK_RULES')):
+            self.skipTest('需要 RC9 盘点和主表')
+        inventory = elek.read_inventory(Path(os.environ['RC9_INVENTORY']))
+        stock = rule_rows(guards.read_rules_file(Path(os.environ['RC9_STOCK_RULES'])))
+        item = elek.array_approval(stock)
+        rid = item.rule_id
+        option = {elek.ARRAY_OPTION}
+        both = option | {elek.ARRAY_TEXT}
+        base = {**stock[rid], 'options': 'defaultLeave:离开'}
+        applied = {**base, 'text': item.translation}
+
+        def verify(row: dict[str, str], keys: set[guards.Key]) -> bool:
+            return elek.verify_array_end(inventory, stock, {rid: row}, keys)
+
+        self.assertFalse(verify(stock[rid], set()))
+        self.assertFalse(verify(base, option))
+        self.assertTrue(verify(applied, both))
+        for row, receipts in [
+            (applied, option),
+            (base, both),
+            (applied, {elek.ARRAY_TEXT}),
+        ]:
+            with self.assertRaises(ReviewRequired):
+                verify(row, receipts)
+        for field in ('script', 'options', 'text', 'conditions'):
+            with self.subTest(field=field), self.assertRaises(ReviewRequired):
+                verify({**applied, field: applied[field] + '!'}, both)
+        with self.assertRaises(ReviewRequired):
+            elek.array_approval(
+                {rid: {**stock[rid], 'text': item.source.replace('may', 'can')}}
+            )
+
     def test_complete_receipts_and_controls(self) -> None:
         if not all(k in os.environ for k in ('RC9_INVENTORY', 'RC9_STOCK_RULES')):
             self.skipTest('需要 RC9 盘点和主表')

@@ -1,5 +1,6 @@
 import unittest
 
+from para_tranz.temporary_scripts import rc9_brace_review as braces
 from para_tranz.temporary_scripts.export_rc9_new_rule_terms import ExportRejected
 from para_tranz.temporary_scripts.export_rc9_rule_draft import (
     APOSTROPHE_BYTES,
@@ -175,7 +176,23 @@ class TestRuleDraft(unittest.TestCase):
                 original=source,
                 translation='旧译',
                 stage=5
-                if index in (740, 804, 808, 1529, 4841, 5572, 7717, 8476, 9089, 9226)
+                if index
+                in (
+                    740,
+                    782,
+                    783,
+                    804,
+                    808,
+                    1529,
+                    4841,
+                    5572,
+                    7717,
+                    8060,
+                    8083,
+                    8476,
+                    9089,
+                    9226,
+                )
                 else 1,
             )
             row = dict(
@@ -214,6 +231,87 @@ class TestRuleDraft(unittest.TestCase):
                 ):
                     with self.assertRaises(ExportRejected):
                         verify_review(row | bad, *args, index=index)
+
+    def test_brace_scope_and_sibling_exclusions(self) -> None:
+        specs = braces.review_specs()
+        self.assertEqual(len(specs), 137)
+        self.assertEqual(len({suffix for suffix, _, _ in specs.values()}), 137)
+        self.assertEqual(sum(s.endswith('$text') for s, _, _ in specs.values()), 88)
+        self.assertTrue(specs.items() <= RECHECK.items())
+        self.assertTrue(specs.keys().isdisjoint(REVISIONS | REVIEW_NOTES))
+        for i in (1393, 1400, 1405, 3163, 4646, 5038, 7364, 8762, 8987, 12790):
+            self.assertNotIn(i, specs)
+        for i in (
+            1392,
+            1404,
+            4645,
+            5037,
+            7363,
+            8761,
+            8986,
+            12789,
+            2654,
+            7766,
+            8620,
+            9015,
+            9022,
+            9122,
+            9125,
+            9382,
+        ):
+            self.assertNotIn(i, specs)
+        self.assertIn(9382, RECHECK)
+        for i, (rid, _, paired) in braces.SITES.items():
+            if paired:
+                self.assertEqual(specs[i - 1][0], rid + '$script')
+        self.assertIn('gaTJPlanetContact3', specs[8060][2])
+
+    def test_brace_markers_and_targets(self) -> None:
+        script = braces.SITES[4837][1]
+        row = dict(text='10, 1, hypershunt tap', script=script)
+        for previous in ('{旧译}', '旧译}', '{旧译'):
+            braces.verify_body(4837, previous, row, row)
+        with self.assertRaises(ExportRejected):
+            braces.verify_body(4837, '旧译', row, row)
+        for change in (
+            dict(text='{10}, 1, hypershunt tap'),
+            dict(text='10, 1'),
+            dict(text='10, hypershunt tap'),
+            dict(script=script + ' 1'),
+            dict(script=script + '\nHighlight 1'),
+        ):
+            with self.subTest(change=change), self.assertRaises(ExportRejected):
+                braces.verify_body(4837, '{旧译}', row | change, row | change)
+        deciv = dict(
+            text='$rdsm_planetName $rdsm_systemName $rdsm_dist',
+            script=braces.SITES[9126][1],
+        )
+        braces.verify_body(9126, '旧译}', deciv, deciv)
+        with self.assertRaises(ExportRejected):
+            braces.verify_body(9123, '旧译}', deciv, deciv)
+        with self.assertRaises(ExportRejected):
+            braces.verify_body(
+                9126, '旧译}', deciv | {'text': deciv['text'] + ' $rdsm_reward'}, deciv
+            )
+
+    def test_transverse_jump_cross_rule_highlight(self) -> None:
+        parent, line, _ = braces.SITES[8059]
+        child = dict(
+            trigger='gaTJ_planetContact4response',
+            conditions='$player.ability:fracture_jump',
+            script=line,
+            text='',
+        )
+        rows = {
+            parent: dict(script=line + '\nFireBest gaTJ_planetContact4response'),
+            braces.RESPONSE: child,
+        }
+        braces.verify_response(rows)
+        for k in child:
+            with self.subTest(field=k), self.assertRaises(ExportRejected):
+                braces.verify_response(rows | {braces.RESPONSE: child | {k: 'changed'}})
+        with self.assertRaises(ExportRejected):
+            braces.verify_response(rows | {parent: dict(script=line)})
 
     def test_cross_review_coverage(self) -> None:
         from para_tranz.temporary_scripts.rc9_rule_options_review20.manifest import (
