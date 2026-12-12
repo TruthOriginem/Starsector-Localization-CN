@@ -333,6 +333,29 @@ COMMENT_ONLY_UNLOADED_OPTIONS: dict[str, str] = {
     ),
     'kpZigguratSel': '#kpLeaveProt:Continue',
 }
+# Only the translated lines are retired. The first two scripts still run commands.
+COMMENTED_SCRIPT_TRANSLATIONS = {
+    'gaATGreturnLokeZalShows2': (
+        'Call $global.gaATG_ref zalCommHack\n'
+        '#AddText "COMM FEED 0 INTERRUPTED" $faction.baseColor\n'
+        '#AddText "COMM FEED 1 INTERRUPTED" $faction.baseColor',
+        'Call $global.gaATG_ref zalCommHack\n'
+        '#AddText "通讯反馈 0 已中断" $faction.baseColor\n'
+        '#AddText "通讯反馈 1 已中断" $faction.baseColor',
+    ),
+    'gaATGkillLokeKantaCheck': (
+        'KantaCMD loseProtection\n#AddTextSmall "Kanta\'s Protection lost" bad',
+        'KantaCMD loseProtection\n#AddTextSmall "失去了 Kanta 的保护" bad',
+    ),
+    'contactOpenMHOptionText': (
+        '#SetOptionText mh_open "Inquire about available jobs"',
+        '#SetOptionText mh_open "询问可提供的任务"',
+    ),
+    'lptPostAccept': (
+        '#AddTextSmall "Luddic pilgrims boarded $shipOrFleet" highlight',
+        '#AddTextSmall "卢德朝圣者们登上了你的$shipOrFleet" highlight',
+    ),
+}
 YARIBAY_FOLLOWUP_RETIRED_RULE = 'YaribayFollowupNotDone'
 YARIBAY_FOLLOWUP_SUCCESSOR_RULE = 'HorusPostGAATGnoDealNag'
 YARIBAY_FOLLOWUP_NAG_CONTROLS: dict[str, str] = {
@@ -400,6 +423,10 @@ def known_closures() -> dict[Key, Closure]:
             closures[rule_key(rid, field)] = Closure('not_loaded', 'missing_key')
     for rid in CADEN_RETIRED_OPTIONS:
         closures[rule_key(rid, 'options')] = Closure('not_loaded', 'missing_key')
+    for rid in COMMENTED_SCRIPT_TRANSLATIONS:
+        closures[rule_key(rid, 'script')] = Closure(
+            'not_loaded', 'review_rule_action_or_markup'
+        )
     for rid in COMMENT_ONLY_UNLOADED_OPTIONS:
         closures[rule_key(rid, 'options')] = Closure(
             'not_loaded', 'review_rule_action_or_markup'
@@ -876,6 +903,38 @@ def verify_volturn_shrine_options(
         )
 
 
+def verify_commented_script_translations(
+    inventory: Mapping[Key, Candidate],
+    stock: Mapping[str, Mapping[str, str]],
+    overlay: Mapping[str, Mapping[str, str]],
+    receipts: set[Key],
+) -> None:
+    """Reject active translations, re-enabled commands, and writes to retired lines."""
+    for rid, (source, translation) in COMMENTED_SCRIPT_TRANSLATIONS.items():
+        key = rule_key(rid, 'script')
+        row = inventory.get(key)
+        require(
+            row is not None
+            and row.source == row.target == source
+            and row.translation == translation
+            and _active_rule_lines(source) == _active_rule_lines(translation)
+            and key not in receipts,
+            f'{rid}: 旧译并非仅改注释或已被写入',
+        )
+        before = stock.get(rid, {})
+        after = overlay.get(rid, {})
+        require(
+            before.get('id') == rid
+            and bool(before.get('trigger', '').strip())
+            and before.get('script') == source
+            and all(
+                before.get(col) == after.get(col)
+                for col in ('id', 'trigger', 'conditions', 'script')
+            ),
+            f'{rid}: 注释或在役控制字段变化',
+        )
+
+
 def verify_comment_only_options_retirement(
     stock: Mapping[str, Mapping[str, str]],
     overlay: Mapping[str, Mapping[str, str]],
@@ -1106,6 +1165,7 @@ def main() -> None:
         third40_guards.verify_third40_text_overlay(inventory, stock, overlay, receipts)
         verify_review20_options_overlay(inventory, stock, overlay, receipts)
         verify_comment_only_options_retirement(stock, overlay, receipts)
+        verify_commented_script_translations(inventory, stock, overlay, receipts)
         verify_standfast_retirement(
             stock, overlay, core_dir=core_dir, receipts=receipts
         )

@@ -59,7 +59,7 @@ def verify_overlay(
     overlay: Mapping[str, Mapping[str, str]],
     receipts: set[Key],
 ) -> None:
-    """Verify exact stock/overlay script state and keep #7233 and #8734 held pending."""
+    """Verify exact stock/overlay script state and prevent writes to #7233 and #8734."""
     verify_batch_overlay(
         approvals(),
         HELD_RULE_ID,

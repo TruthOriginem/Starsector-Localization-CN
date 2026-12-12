@@ -1,6 +1,6 @@
-# RC9 AddTextSmall 第五批（筛查 10 键：8 写 2 留审）旧译迁移
+# RC9 AddTextSmall 第五批（筛查 10 键：8 写 1 核销 1 留审）旧译迁移
 
-本批次从 canonical 索引 `#7203`（`rules.csv#gaATGmeetCottonEnd4$script`）起按序筛查 10 个 pending 同源 `AddTextSmall` `$script` 候选：将合格的 **8 键**（`#7203`、`#7229`、`#7231`、`#7256`、`#7320`、`#8324`、`#8853`、`#8863`，含 8 条 `AddTextSmall` 显示指令）固化为清单并写入当前 DATA；`#7233`（`rules.csv#gaATGkillLokeKantaCheck$script`）因仅含 `#AddTextSmall` 注释行且不由 RC9 加载执行而留审 `pending`；`#8734`（`rules.csv#LOCRMremoveBecauseColony2$script`）因 RC8 旧译同时修改 `AddPopGrowth` 显示参数（超出仅替换 `AddTextSmall` 范围）而留审 `pending`；下一入口为 `#9062`（`rules.csv#lptPostAccept$script`）。详情与逐键证据见[第五批复核说明](../../../docs/paratranz/data_migration_rule_script_addtextsmall_batch5.md)。
+本批次从 canonical 索引 `#7203`（`rules.csv#gaATGmeetCottonEnd4$script`）起按序筛查 10 个 pending 同源 `AddTextSmall` `$script` 候选：将合格的 **8 键**（`#7203`、`#7229`、`#7231`、`#7256`、`#7320`、`#8324`、`#8853`、`#8863`，含 8 条 `AddTextSmall` 显示指令）固化为清单并写入当前 DATA；`#7233`（`rules.csv#gaATGkillLokeKantaCheck$script`）因仅注释行有译文，核销为 `not_loaded`；`#8734`（`rules.csv#LOCRMremoveBecauseColony2$script`）因 RC8 旧译同时修改 `AddPopGrowth` 显示参数（超出仅替换 `AddTextSmall` 范围）而留审 `pending`；下一入口为 `#9062`（`rules.csv#lptPostAccept$script`）。详情与逐键证据见[第五批复核说明](../../../docs/paratranz/data_migration_rule_script_addtextsmall_batch5.md)。
 
 从仓库根目录运行，`$BASE` 指向本批试写前的 live DATA（`TEMP/rc9-addtextsmall-batch4-publish-7f4858c4/candidate`），`$STOCK` 为 RC9 原版 `rules.csv`，`$INVENTORY` 为当前 `USE` 盘点，`$OUT` 必须是不存在的 TEMP 目录：
 

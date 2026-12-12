@@ -4,6 +4,7 @@ import unittest
 
 from para_tranz.temporary_scripts.audit_rc9_data_dispositions import (
     COMMENT_ONLY_UNLOADED_OPTIONS,
+    COMMENTED_SCRIPT_TRANSLATIONS,
     RELOCATED,
     VOLTURN_SHRINE_CONTROLS,
     VOLTURN_SHRINE_POST_LPP_RULE,
@@ -20,6 +21,7 @@ from para_tranz.temporary_scripts.audit_rc9_data_dispositions import (
     rule_key,
     verify_caden_retirement,
     verify_comment_only_options_retirement,
+    verify_commented_script_translations,
     verify_officer_retired_publishers,
     verify_rule_receipts,
     verify_stonewall_retirement,
@@ -36,6 +38,38 @@ HELD = rule_key('pending_rule', 'text')
 RETIRED = ('csv', 'data/sample.csv', 'sample.csv#removed$text')
 ALIAS = ('json', 'data/old.variant', 'data/old.variant$.displayName')
 CANONICAL = ('json', 'data/new.variant', 'data/new.variant$.displayName')
+
+
+class CommentedScriptTranslationsTest(unittest.TestCase):
+    def test_only_comment_changes_without_receipts_are_retired(self) -> None:
+        inventory, rows = {}, {}
+        closures = known_closures()
+        status = 'review_rule_action_or_markup'
+        for rid, (src, zh) in COMMENTED_SCRIPT_TRANSLATIONS.items():
+            key = rule_key(rid, 'script')
+            inventory[key] = Candidate(*key, status, src, zh, src)
+            rows[rid] = dict(id=rid, trigger='Trigger', conditions='', script=src)
+            self.assertEqual(closures[key], Closure('not_loaded', status))
+        verify_commented_script_translations(inventory, rows, rows, set())
+        for rid, (src, zh) in COMMENTED_SCRIPT_TRANSLATIONS.items():
+            key = rule_key(rid, 'script')
+            for drift in (src.replace('#', '', 1), zh, '', src + '\nFireAll Other'):
+                changed = rows | {rid: rows[rid] | {'script': drift}}
+                with self.subTest(rid=rid, drift=drift), self.assertRaises(ValueError):
+                    verify_commented_script_translations(
+                        inventory, rows, changed, set()
+                    )
+                with self.assertRaises(ValueError):
+                    verify_commented_script_translations(
+                        inventory, changed, changed, set()
+                    )
+            with self.assertRaises(ValueError):
+                verify_commented_script_translations(inventory, rows, rows, {key})
+            bad = Candidate(*key, status, src, zh.replace('#', '', 1), src)
+            with self.assertRaises(ValueError):
+                verify_commented_script_translations(
+                    inventory | {key: bad}, rows, rows, set()
+                )
 
 
 class CadenRetirementTest(unittest.TestCase):

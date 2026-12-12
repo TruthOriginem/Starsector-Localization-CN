@@ -2,7 +2,7 @@
 
 本复核基于本地 `0.985` 提交 `ca94a16e` 与第五批 `DATA/AUDIT`（`TEMP/rc9-addtextsmall-batch5-publish-f7cc1de3/{candidate,audit}`，前五批 49 键已晋升），从 canonical 零基索引 `#9062`（`rules.csv#lptPostAccept$script`）起按序筛查接下来的 **10 个** pending 同源 `AddTextSmall` `$script` 候选：`9062, 9147, 9156, 9160, 9173, 9179, 9207, 9456, 10206, 10217`（其间跳过已核销或已写入的 `#9447` `standfastGiveOffering$script`〔`not_loaded`〕、`#9709` `kdDevToggleKantaProtectionOn$script`、`#9710` `kdDevToggleKantaProtectionOff$script` 与 `#10193` `ZGRmakePitch9OMKIscan0$script`〔`verified_write`〕，区间内无 `changed_source` 跳过项）。逐键台账见 [data_migration_rule_script_addtextsmall_batch6.tsv](data_migration_rule_script_addtextsmall_batch6.tsv)。
 
-**当前处置**：**9 键**（`9147, 9156, 9160, 9173, 9179, 9207, 9456, 10206, 10217`，含 **10 条** `AddTextSmall` 指令，其中 `#10206` 含 2 条）通过语义、控制、颜色/无色后缀、前导空格与守卫核对，原样复用 RC8 旧译仅替换 `AddTextSmall` 首个带引号显示参数，在新 TEMP 隔离目录通过重放、全量审计与原生验证；**1 键**留审 `pending`（`#9062` `rules.csv#lptPostAccept$script` 仅含 `#AddTextSmall` 注释行且不由 RC9 加载执行），不放宽规则、不补译。已更新[共享审计总表](data_migration_rc9_audit.md)及本地隔离 DATA/AUDIT 指针，USE 与 FORMAL 不变。
+**当前处置**：**9 键**（`9147, 9156, 9160, 9173, 9179, 9207, 9456, 10206, 10217`，含 **10 条** `AddTextSmall` 指令，其中 `#10206` 含 2 条）通过语义、控制、颜色/无色后缀、前导空格与守卫核对，原样复用 RC8 旧译仅替换 `AddTextSmall` 首个带引号显示参数，在新 TEMP 隔离目录通过重放、全量审计与原生验证；**1 键**核销 `not_loaded`（`#9062` `rules.csv#lptPostAccept$script` 仅含 `#AddTextSmall` 注释行且不由 RC9 加载执行），不放宽规则、不补译。已更新[共享审计总表](data_migration_rc9_audit.md)及本地隔离 DATA/AUDIT 指针，USE 与 FORMAL 不变。
 
 ## 1. 基底与范围
 
@@ -14,7 +14,7 @@
 核对 `original/data/campaign/rules.csv`、`localization/data/campaign/rules.csv`、RC9 原版 `rules.csv`、`AUDIT` 台账、既有 `audit_rc9_data_dispositions.py` 守卫，并使用 `javap` 检查 RC9 `Rules`、`AddTextSmall`、`AddRemoveCommodity`（`AddCommodity` / `AddCredits`）、`ShowImageVisual`、`ShowDefaultVisual` 与 `Misc` 高亮色获取方法：
 
 1. **原文与非显示字段一致性**：10 条候选规则的 `id`、`trigger`、`conditions`、`script` 原文与 `notes` 在 RC8 与 RC9 原版之间均逐字节一致，基底 `DATA` 中 10 格 `$script` 均为 RC9 原文，且与既有各批守卫均无冲突。
-2. **`#9062` `lptPostAccept$script`（不合格/留审）**：唯一内容为 `#AddTextSmall "Luddic pilgrims boarded $shipOrFleet" highlight` 注释行；`javap` 实核 RC9 `Rules` 加载 `script` 时按 `trim().startsWith("#")` 直接跳过，不解析也不执行，不得作为活跃 `AddTextSmall` 写入或写回执，保留 `pending`。
+2. **`#9062` `lptPostAccept$script`（注释核销）**：唯一内容为 `#AddTextSmall "Luddic pilgrims boarded $shipOrFleet" highlight` 注释行；`javap` 实核 RC9 `Rules` 加载 `script` 时按 `trim().startsWith("#")` 直接跳过，不解析也不执行，不得作为活跃 `AddTextSmall` 写入或写回执，核销为 `not_loaded`。
 3. **`#9147` `rdsmFinishedRaid$script` 与 `#9156` `rdsmPlanetGetDataDistraction2$script`**：两键均原样复用 `"获得了 $rdsm_megacorpName 的数据核心"`，保留 `$rdsm_megacorpName` 变量、`highlight` 颜色、`$global.rdsm_gotData = true`、`Call $global.rdsm_ref updateStage` 与前者 `ShowImageVisual salvor_ruins`；两行 `$text`（`#9148`、`#9157`）与 `$options`（`#9149`、`#9158`）均已在 `DATA` 写入。
 4. **`#9160` `rdsmreturnToContact2$script`**：原样复用 `"已移交数据核心"`，保留 `$global.rdsm_returnedData = true 0`、`Call $global.rdsm_ref updateStage` 与 `FireAll PopulateOptions`；同行 `$text`（`#9161`）已在 `DATA` 写入。
 5. **`#9173` `RSOMfakeAccept$script`**：原样复用 `"已接收到敌对走私者据点的 IFF 代码"`，保留 `$option = contact_accept 0` 与 `FireBest DialogOptionSelected`（派发至 `contactMissionAcceptGeneric`）；上游 `RSOMofferTextContact2` / `RSOMofferAsk1` / `RSOMofferAsk2` 的 `rsom_fakeAccept` 选项均已写入。
@@ -27,7 +27,7 @@
 
 | 零基索引 | 规则 ID | 处置 | 显示片段（条数/颜色/前导空格） | 同行 `$text/$options` 状态 | 核对结论 |
 | ---: | --- | --- | --- | --- | --- |
-| `9062` | `lptPostAccept` | `hold_commented_out`（保持 `pending`） | 1 条 `#` 注释行（未写入）：`卢德朝圣者们登上了你的$shipOrFleet` | `text=verified_write`; `options=empty` | **留审阻断**：`#AddTextSmall` 为注释行，RC9 不加载执行 |
+| `9062` | `lptPostAccept` | `not_loaded`（仅译文未加载） | 1 条 `#` 注释行（未写入）：`卢德朝圣者们登上了你的$shipOrFleet` | `text=verified_write`; `options=empty` | **核销依据**：`#AddTextSmall` 为注释行，RC9 不加载执行 |
 | `9147` | `rdsmFinishedRaid` | `verified_write` | 1 条 `highlight`（0 空格）：`获得了 $rdsm_megacorpName 的数据核心` | `text=verified_write`; `options=verified_write` | 合格：保留 `$rdsm_megacorpName` 与 `ShowImageVisual salvor_ruins` 等 3 条控制 |
 | `9156` | `rdsmPlanetGetDataDistraction2` | `verified_write` | 1 条 `highlight`（0 空格）：`获得了 $rdsm_megacorpName 的数据核心` | `text=verified_write`; `options=verified_write` | 合格：对齐 `#9147`，保留 `updateStage` 等 2 条控制 |
 | `9160` | `rdsmreturnToContact2` | `verified_write` | 1 条 `highlight`（0 空格）：`已移交数据核心` | `text=verified_write`; `options=empty` | 合格：保留 `updateStage` 与 `PopulateOptions` 等 3 条控制 |
@@ -62,5 +62,5 @@
 ## 6. 验证边界、留审项与下一入口
 
 - **验证边界**：未启动完整游戏客户端、OpenGL 界面渲染或加载真实存档遍历剧情；未改动旧 TEMP、`localization/`、游戏目录、平台或远端。
-- **本次留审项**：`#9062`（`rules.csv#lptPostAccept$script`，仅含 `#AddTextSmall` 注释行）。
+- **注释核销项**：`#9062`（`rules.csv#lptPostAccept$script`，仅含 `#AddTextSmall` 注释行）。
 - **下一入口**：`AddTextSmall` 同组下一个待核对 canonical 入口为 `#10218`（`rules.csv#ZGRstartPitch9threat2OMKI$script`）。
