@@ -23,6 +23,9 @@ from para_tranz.temporary_scripts.rc9_revised_text_terms.manifest import (
     RETRANSLATE_ITEMS,
     validate_manifest,
 )
+from para_tranz.temporary_scripts.rc9_rule_options_review20.manifest import (
+    load_manifest as load_options_review,
+)
 from para_tranz.temporary_scripts.rc9_rule_review_notes import REVIEW_NOTES
 from para_tranz.temporary_scripts.rule_data_guards import VARIABLE
 from para_tranz.utils.util import String, replace_weird_chars
@@ -33,6 +36,31 @@ SCHOLARSHIP_NOTE = (
     '紧接中文句号会丢失余额高亮。保留同行 RC9 脚本。'
 )
 REVISIONS = {
+    9947: (
+        'ZGRpostGADHOimply3b$text',
+        'acquired something special indeed',
+        '第二段改写并删去了未感意外的旁白，核对引语边界。',
+    ),
+    9960: (
+        'ZGRpostGADHOelekHowKnow$text',
+        'exploit their own resources',
+        '首段删去 curtly，末句改写，核对动机与资源利用的关系。',
+    ),
+    11177: (
+        'anhDiktatPatrolGreeting$text',
+        'Diktat officer says',
+        '原文改为单数，旧译最后一句旁白多出闭引号。核对两处 $HeOrShe。',
+    ),
+    12893: (
+        'gaDHOvisitElekAgainDecline$text',
+        'of, of, of wealth',
+        '注意反复停顿和感叹语气，通讯切断的动作已单独成段。',
+    ),
+    13095: (
+        'gaDHOvisitElekAltIntroA2b$text',
+        "it's very...",
+        '第二段独立成句，原文删去 dangerous，注意欲言又止的语气。',
+    ),
     500: ('abyssalLight_maxSensorsSel$text', 'drive bubble', '注意 RC9 改动的场类型。'),
     741: (
         'StrandedInDeepSpace2$text',
@@ -158,7 +186,157 @@ WITHDRAWN_TEXT = {
     ),
 }
 
+SCHOLARSHIP_OPTIONS = (
+    '前两项金额后旧译各残留一个右花括号。两处奖学金菜单须一致，'
+    '保留四个动作 ID、金额和顺序，与同行已改源的余额正文联审。'
+)
+OPTION_RECHECK = {
+    4502: (
+        'cmsn_meetsCriteria2$options',
+        '0:cmsn_accept:',
+        '保留 0: 和 1:、动作 ID 及 $faction，复核旧译省去 $factionAOrAn 的处理。',
+    ),
+    4629: (
+        'dcall_paymentOptions$options',
+        '[$distressPaymentC]',
+        '复核旧译省去的方括号。金额自带 ¢，保留优先级、动作 ID 和 $himOrHer。',
+    ),
+    4713: (
+        'RACA_force$options',
+        '(dev)RACA_override:',
+        '仅第三项限开发模式；保留 (dev) 动作前缀、方括号及 only 的限定。',
+    ),
+    4846: (
+        'mercs_leavingOptions$options',
+        'mercs_letGoJerk:',
+        '核对第 2、3 项的 $hisOrHer 及三处 $himOrHer，勿改动作 ID 或故事点绑定。',
+    ),
+    5572: (
+        'GAFCSiyavongFikenhildHubB4$options',
+        'secret project."\n',
+        '旧译遗漏 secret project 的关键含义，保留动作 ID、成对双引号及末尾换行。',
+    ),
+    7371: (
+        'asebScholarshipPitch$options',
+        'aseb_scholarship100k:',
+        SCHOLARSHIP_OPTIONS,
+    ),
+    7374: (
+        'asebScholarshipPitchAgainSel$options',
+        'aseb_scholarship100k:',
+        SCHOLARSHIP_OPTIONS,
+    ),
+    9089: (
+        'AVIPTtextBar2$options',
+        'avipt_textBarDeclineRude:',
+        '第三项原文为 they，旧译额外引入 $hisOrHer，须核对指代。保留三项动作 ID。',
+    ),
+    9226: (
+        'dhiOfferOption$options',
+        'dhi_start:',
+        '与 dhiOfferTextBar 联审 $dhi_marketOnOrAt 的省略，'
+        '保留产业、市场变量和动作 ID。',
+    ),
+}
+REVIEWED_STAGE_FIVE = {4841, 5572, 7717, 8476, 9089, 9226}
+
 RECHECK = {
+    **OPTION_RECHECK,
+    7471: (
+        'gaDAMissionReturn$text',
+        'He considers for a moment',
+        '保留独立的 OR 行。备选二把固定人称换成了变量，核对数据板及物件名后的感叹。',
+    ),
+    8608: (
+        'ssatBlurbBar$text',
+        'perfect posture',
+        '旧译重复使用 $ssat_manOrWoman；核对坐姿，以及点头动作的不确定语气。',
+    ),
+    8610: (
+        'ssatBlurbBarUW$text',
+        'nursing a drink',
+        '旧译重复使用 $ssat_manOrWoman；核对饮酒动作，以及点头动作的不确定语气。',
+    ),
+    9088: (
+        'AVIPTtextBar2$text',
+        '$avipt_marketName',
+        '旧译目的地后多出右花括号。原脚本重复高亮报酬，勿重复写金额。联审选项，勿改地图标题。',
+    ),
+    10121: (
+        'ZGRstartPitch0OMKIb$script',
+        'Highlight "Onslaught Mk.I"',
+        '仅复核高亮参数与正文中的舰级名称，保留赋值、到期值和 FireBest。',
+    ),
+    10122: (
+        'ZGRstartPitch0OMKIb$text',
+        'Onslaught Mk.I',
+        '核对旧译“那所”的量词及舰级名称的高亮词界。',
+    ),
+    11192: (
+        'anhDiktatPatrolGreetingAgain$text',
+        'knowing you know',
+        '核对双方知道对方知情的层次、两处 $heOrShe 及旧译“说到”的用字。',
+    ),
+    11215: (
+        'anhDiktatPatrolMixedEnd$text',
+        'hisOrHer bridge crew',
+        '核对 now、“说到”和军官人称。仅交出一人，区分 $personRank 和 $PersonRank。',
+    ),
+    11217: (
+        'anhDiktatPatrolBothEnd$text',
+        'and his accomplice',
+        '核对 now 的时间含义、旧译“说到”的用字和军官人称。注意同伙与机器人的不同身份。',
+    ),
+    11487: (
+        'pirateStationKingBusinessSelUntrusted$script',
+        'Highlight "10% of the gross income"',
+        '高亮短语须与正文匹配。保留百分比及下行 FireAll。',
+    ),
+    11488: (
+        'pirateStationKingBusinessSelUntrusted$text',
+        '10% of the gross income',
+        '核对旧译中包围分成比例的花括号及高亮词界，与同行脚本联审。',
+    ),
+    12284: (
+        'pk_executorInsistSel2$script',
+        'Highlight "one week"',
+        '只核对高亮参数，勿改声望、时限及 $removeSpecialModifications = false。',
+    ),
+    12285: (
+        'pk_executorInsistSel2$text',
+        'one week',
+        '旧译时限带花括号，高亮未命中。联审同行脚本，注意本分支含 power armor。',
+    ),
+    12287: (
+        'pk_executorSpecialSel$script',
+        'Highlight "one week"',
+        '只核对高亮参数，勿改声望、时限及 $removeSpecialModifications = true。',
+    ),
+    12288: (
+        'pk_executorSpecialSel$text',
+        'demeaning extortion',
+        '旧译时限带花括号，高亮未命中。联审同行脚本，注意与一般请求分支的措辞差异。',
+    ),
+    12792: (
+        'gaDHOhookStart$script',
+        'Highlight "message for you"',
+        '联审同行消息提示的高亮短语和词界，保留命令和双引号。',
+    ),
+    12793: (
+        'gaDHOhookStart$text',
+        'message for you',
+        '旧译消息提示带花括号，核对高亮词界，保留 $shipOrFleet 和 $PlayerSirOrMadam。',
+    ),
+    12869: (
+        'gaDHOvisitElekAskPatron3$text',
+        'Zunya Glamor-Rotanev',
+        '姓名后残留右花括号，核对姓名高亮词界及末段的语序。',
+    ),
+    13138: (
+        'gaDHOvisitElekAltPayment100k$text',
+        '75,000',
+        '旧译金额后残留右花括号，高亮需匹配 75,000，保留 $playerSirOrMadam。',
+    ),
     **WITHDRAWN_TEXT,
     4841: (
         'mercs_leavingInitial$text',
@@ -369,7 +547,7 @@ def verify_review(
         'changed_source'
         if revised
         else 'review_rule_action_or_markup'
-        if script
+        if script or suffix.endswith('$options')
         else 'same_key_same_source_candidate'
     )
     _require(
@@ -380,7 +558,7 @@ def verify_review(
         and row['resolution']['status'] == 'pending'
         and row['source'] == previous['original'] == source
         and row['translation'] == previous['translation'] == translated
-        and previous['stage'] == (5 if index in (4841, 7717, 8476) else 1)
+        and previous['stage'] == (5 if index in REVIEWED_STAGE_FIVE else 1)
         and bool(translated)
         and row['target'] == current == target
         and phrase in target
@@ -470,6 +648,8 @@ def review_entries(
     withdrawn = {ledger[i]['resolution']['status'] for i in WITHDRAWN_TEXT}
     _require(withdrawn in ({'verified_write'}, {'pending'}), '高亮撤回状态不一致')
     historical = withdrawn == {'verified_write'}
+    held_options = {item.index: item for item in load_options_review().held}
+    _require(held_options.keys() == OPTION_RECHECK.keys(), '九格选项复审清单漂移')
     for index, (suffix, _, _) in (REVISIONS | RECHECK).items():
         if historical and index in WITHDRAWN_TEXT:
             _require(ledger[index]['key'] == 'rules.csv#' + suffix, '撤回前旧键漂移')
@@ -485,6 +665,23 @@ def review_entries(
             current[rid][field],
             index=index,
         )
+        _require(
+            all(
+                stock[rid][c] == current[rid][c]
+                for c in ('id', 'trigger', 'conditions')
+            )
+            and 'isDevMode' not in stock[rid]['conditions']
+            and not rid.upper().startswith('DEV'),
+            f'{rid}: 复审规则入口漂移',
+        )
+        if index in held_options:
+            item = held_options[index]
+            _require(
+                key == item.key
+                and ledger[index]['target'] == item.expected_options
+                and ledger[index]['translation'] == item.old_translation,
+                f'{key}: 留审选项与既有专题不符',
+            )
         if index in REVISIONS:
             _require(
                 not any(entry.original == stock[rid][field] for entry in previous),

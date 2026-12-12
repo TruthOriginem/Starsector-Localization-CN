@@ -132,7 +132,7 @@ class TestRuleDraft(unittest.TestCase):
                 key=key,
                 original=source,
                 translation='旧译',
-                stage=5 if index in (4841, 7717, 8476) else 1,
+                stage=5 if index in (4841, 5572, 7717, 8476, 9089, 9226) else 1,
             )
             row = dict(
                 key=key,
@@ -145,7 +145,7 @@ class TestRuleDraft(unittest.TestCase):
                 status='changed_source'
                 if changed
                 else 'review_rule_action_or_markup'
-                if suffix.endswith('$script')
+                if suffix.endswith(('$script', '$options'))
                 else 'same_key_same_source_candidate',
             )
             if index in APOSTROPHE_BYTES:
@@ -158,6 +158,11 @@ class TestRuleDraft(unittest.TestCase):
                 self.assertEqual(verify_review(row, *args, index=index), (key, note))
                 for bad in (
                     dict(status='missing_key'),
+                    dict(
+                        status='changed_source'
+                        if not changed
+                        else 'same_key_same_source_candidate'
+                    ),
                     dict(target='drift'),
                     dict(translation='drift'),
                     dict(resolution={'status': 'verified_write'}),
@@ -165,6 +170,20 @@ class TestRuleDraft(unittest.TestCase):
                 ):
                     with self.assertRaises(ExportRejected):
                         verify_review(row | bad, *args, index=index)
+
+    def test_cross_review_coverage(self) -> None:
+        from para_tranz.temporary_scripts.rc9_rule_options_review20.manifest import (
+            HELD_INDEXES,
+        )
+
+        self.assertEqual(
+            {i for i, (k, _, _) in RECHECK.items() if k.endswith('$options')},
+            HELD_INDEXES,
+        )
+        for index in (10121, 11487, 12284, 12287, 12792):
+            rule = RECHECK[index][0].removesuffix('$script')
+            self.assertEqual(RECHECK[index + 1][0], rule + '$text')
+        self.assertTrue(RECHECK.keys().isdisjoint(REVISIONS))
 
     def test_review_note_guards_and_boundaries(self) -> None:
         self.assertEqual(normalized_cell('\udc93sample\udc94'), '"sample"')
