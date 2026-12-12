@@ -2,6 +2,33 @@
 
 本包针对 RC9 新增规则表 `data/campaign/rules/askoniaCrisis2.csv`（由 `data/config/settings.json` 第 1300–1303 行与 `data/campaign/rules.csv` 一并加载；RC8 同路径不存在），复用项目现有 `CsvFile` 与规则解析逻辑，筛选在役、玩家可见且无合格同源旧译的 `text` / `options` / `script` 显示字段，在新建 TEMP 目录生成独立、可复跑的 `stage: 0` 空译 RC9 JSON 及三类可核对清单。
 
+## 完整交付入口
+
+在仓库根运行 `join`，显式指定已验的主表 DATA 层和 FORMAL 目录。只读输入，输出限新 TEMP；独立表尚未纳入 RC8 映射，不改变主表回执、盘点或指针。
+
+```powershell
+$ptr = Join-Path $env:TEMP 'starsector-rc9-remaining-data-f531f795'
+$layer = (Get-Content -Encoding utf8 "$ptr/checked-data-layer-pointer.txt" -Raw).Trim()
+$use = (Get-Content -Encoding utf8 "$env:TEMP/starsector-rc9-current-use-audit.txt" -Raw).Trim()
+$formal = (Get-Content -Encoding utf8 "$use/latest-formal-v3-replay.txt" -Raw).Trim()
+$core = 'F:/Game/Starsector/0985-RC9/starsector-core'
+$out = Join-Path $env:TEMP ('rc9-askonia-' + [guid]::NewGuid().ToString('N'))
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc9_askonia_new_terms.join `
+  --core $core --layer $layer --formal $formal --output $out
+```
+
+`combined/data/campaign/rules/askoniaCrisis2.json` 为 7,160 个区分大小写的唯一键。以下三个分包与合包二选一，不重复导入：
+
+| 子目录 | 数量 | 处置 |
+| --- | ---: | --- |
+| `draft` | 6,410 | 首轮待译，`stage:0`。33 条同源片段分布于 29 格，全部保留整格空译。 |
+| `recheck` | 15 | `stage:0` 空译复审。3 组消息正文与高亮共 6 格、3 格通讯 ID 脚本、3 格 `Burn bright.`、酒吧返回、关闭通讯界面与 `"No."` 各 1 格。 |
+| `reuse` | 735 | 729 个选项、4 段正文、2 个酒吧事件脚本。目标仅标 `stage:1`，不继承来源审核等级。 |
+
+[精确同源与脚本](../rc9_askonia_exact/README.md)的 89 格和[导航标签](../rc9_askonia_navigation/README.md)的 624 格均有唯一已审译文。其余 37 格逐一与主表核准回执比对：10 个 `cutCommLink:Cut the comms` 仅取 `GAPZArroyoKelise3` 同一行；8 个 TriPad 转接沿用 `gaDHOhookStart` 的标签，核实各自后继动作；2 个 Fortuna 点头和 2 个 Hannan 秘书拒见分别沿用 `imoinuUmbraGoBackB` 和 `RHannanGreetingRealGAFCnope` 的同文正文。仅上述 22 格允许凭主表已验证译文跨表复用。剩余 15 格见 `checklists/hold_manifest.json`。
+
+`overlay/` 只写独立表。对照原版逐格检查，二次写入逐字节一致，反向还原零格差异。`native_verify/` 用 FORMAL 的四个 Jar 和实际候选主表联合加载，验证 16,141 个规则 ID、735 格差分、选项顺序与标识、正文、脚本参数、正负控及原版与候选各 678 条同集告警。`summary.json` 仅在全部通过后生成。设置 `RC9_ASKONIA_CORE`、`RC9_ASKONIA_LAYER`、`RC9_ASKONIA_FORMAL` 后运行 `rc9_askonia_new_terms.test_join` 可复跑联合集成测试。
+
 ## 盘点与导出统计
 
 - **CSV 总行分解**：`6,124` 行 = `357` 条 `#` 注释行 + `253` 条空 ID 行 + `5,514` 条有效规则（与 `data/campaign/rules.csv` `10,627` 条零重名、零大小写冲突；原生 `Rules` 联合装载 `16,141` 条）。

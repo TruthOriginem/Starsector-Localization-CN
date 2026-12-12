@@ -250,8 +250,8 @@ public final class VerifyAskoniaNative {
         }
         check(rtCsv.get("SD7SstartHubC").getString("script").contains("\\n\\n"),
                 "Roundtrip CSV lost literal \\n in SD7SstartHubC$script");
-        check(rtCsv.get("SD7SstartHubC").getString("script").contains("你手中握着这些文件中的导火索吗？"),
-                "Roundtrip CSV did not apply UTF-8 Chinese translation to SD7SstartHubC$script");
+        check(rtCsv.get("SD7SstartHubC").getString("script").contains("[RC9回读探针]"),
+                "Roundtrip CSV did not apply UTF-8 sentinel to SD7SstartHubC$script");
 
         System.out.printf(
                 "PASS VerifyAskoniaNative: settings=2 files; combined=%d; askonia=%d; exported=%d; roundtrip=OK%n",

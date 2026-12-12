@@ -49,7 +49,7 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ## RC9 新增规则词条
 
-[Askonia Crisis 2 独立规则表](../../para_tranz/temporary_scripts/rc9_askonia_new_terms/README.md)与主表联合装载共 16,141 条规则。独立表的 5,514 条有效规则中排除 273 条开发测试规则，首轮筛出 6,410 格空译和 750 格整格复用候选。混合格仍整格交审，候选须另验来源。联合装载不等于逐条实机可达。
+[Askonia Crisis 2 独立规则表](../../para_tranz/temporary_scripts/rc9_askonia_new_terms/README.md#完整交付入口)有 5,514 条有效规则，排除 273 条开发测试规则。联合清单 7,160 格：6,410 格首轮空译、15 格复审空译、735 格旧译候选（713 格已审来源，22 格主表回执复核）。33 条局部匹配落在 29 格，已含在首轮空译中。FORMAL 与候选主表联合回读 16,141 条规则，独立表精确变更 729 个选项、4 段正文、2 个脚本。该表独立输出，不计入主表盘点；联合装载不等于逐条实机可达。
 
 [奖学金](../../para_tranz/temporary_scripts/rc9_scholarship_credit/README.md)的 `$player.creditsStrC` 已带单位；机械替换后紧跟句号会丢失余额高亮，保留 RC9 脚本，两段正文交审。
 

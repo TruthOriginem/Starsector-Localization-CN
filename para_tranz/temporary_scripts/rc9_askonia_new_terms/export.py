@@ -33,7 +33,7 @@ DEFAULT_RC8_JSON = PROJECT_DIRECTORY / 'para_tranz/output/data/campaign/rules.js
 ASKONIA_JSON_REL = Path(ASKONIA_REL).with_suffix('.json')
 
 
-def _ensure_safe_temp_output(output: Path, *inputs: Path) -> Path:
+def ensure_safe_temp_output(output: Path, *inputs: Path) -> Path:
     resolved = output.resolve()
     temp = Path(tempfile.gettempdir()).resolve(strict=True)
     require(
@@ -119,7 +119,7 @@ def export_askonia_new_terms(
         inputs.append(main_rules)
     if settings is not None:
         inputs.append(settings)
-    output = _ensure_safe_temp_output(output, *inputs)
+    output = ensure_safe_temp_output(output, *inputs)
 
     askonia_loader = parse_csv_rules(stock, ASKONIA_REL)
     main_ids: set[str] | None = None

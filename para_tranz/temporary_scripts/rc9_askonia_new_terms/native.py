@@ -18,7 +18,7 @@ from .export import export_askonia_new_terms
 
 
 def _prepare_roundtrip_csv(stock: Path, draft_json: Path, work_dir: Path) -> Path:
-    """Apply one temporary translated ^n sample via CsvFile for roundtrip check."""
+    """Apply one temporary sentinel ^n sample via CsvFile for roundtrip check."""
     rt_csv = work_dir / 'roundtrip_askoniaCrisis2.csv'
     shutil.copyfile(stock, rt_csv)
     loader = CsvFile(
@@ -39,7 +39,7 @@ def _prepare_roundtrip_csv(stock: Path, draft_json: Path, work_dir: Path) -> Pat
         original=sample.original,
         translation=sample.original.replace(
             'Do you hold the igniter in these files?',
-            '你手中握着这些文件中的导火索吗？',
+            '[RC9回读探针]',
         ),
         stage=1,
         context=f'{EXPORTED_STRING_CONTEXT_PREFIX}文件：askoniaCrisis2.csv\n行：00001',
