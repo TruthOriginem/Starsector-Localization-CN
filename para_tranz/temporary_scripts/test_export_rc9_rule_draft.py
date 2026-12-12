@@ -30,8 +30,8 @@ class TestRuleDraft(unittest.TestCase):
                 coverage.DEV,
             )
         ]
-        self.assertEqual([len(g) for g in groups], [557, 117, 19, 53, 176])
-        self.assertEqual(len(set().union(*groups)), 922)
+        self.assertEqual([len(g) for g in groups], [561, 117, 19, 53, 176])
+        self.assertEqual(len(set().union(*groups)), 926)
         self.assertIn(('SD7SyaribayDiscussStartGive2 ', 'text'), groups[0])
         self.assertNotIn(('SD7SyaribayDiscussStartGive2', 'text'), groups[0])
         self.assertIn(('BeginRetirementCheckA', 'script'), groups[2])
@@ -75,6 +75,36 @@ class TestRuleDraft(unittest.TestCase):
             ):
                 with self.assertRaises(ExportRejected):
                     verify_new_cell(updated, updated, 'script', 'FireAll X', wrong)
+
+    def test_titles_only_allow_exact_display_assignments(self) -> None:
+        for rid, (condition, script) in coverage.TITLE_ASSIGNMENTS.items():
+            row = dict(
+                id=rid, trigger=rid[:-1], conditions=condition, notes='', script=script
+            )
+            verify_new_cell(row, row, 'script', '', None)
+            self.assertIn('称谓', coverage_note(row, 'script'))
+            for change in (
+                {'conditions': 'other'},
+                {'trigger': 'other'},
+                {'script': script[:-1] + '1'},
+                {'script': script.lower()},
+                {'id': 'Unknown'},
+            ):
+                bad = row | change
+                with self.assertRaises(ExportRejected):
+                    verify_new_cell(bad, bad, 'script', '', None)
+
+    def test_withdrawn_text_is_review_only(self) -> None:
+        from para_tranz.temporary_scripts.export_rc9_rule_draft import WITHDRAWN_TEXT
+        from para_tranz.temporary_scripts.rc9_highlight_withdraw.guards import SPECS
+
+        self.assertEqual(
+            {s.index: s.key_str for s in SPECS},
+            {i: 'rules.csv#' + value[0] for i, value in WITHDRAWN_TEXT.items()},
+        )
+        for index, value in WITHDRAWN_TEXT.items():
+            self.assertEqual(RECHECK[index], value)
+            self.assertNotIn(index, REVISIONS)
 
     def test_duplicate_receipt_and_nonempty_rejected(self) -> None:
         item = String(

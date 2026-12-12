@@ -138,7 +138,28 @@ REVISIONS = {
         '物资短缺的时间及分段有变化，留意原文第一段引号未闭合。',
     ),
 }
+WITHDRAWN_TEXT = {
+    3950: (
+        'BFFIulmusSedge8$text',
+        '$bffi_patherStationSystem.',
+        '星系变量自带类型，勿重复。高亮目标含紧随变量的英文句点，旧译未命中。',
+    ),
+    8537: (
+        'cpmOfferTextBarUW2$text',
+        '$cpm_monthlyPayment',
+        '高亮按顺序匹配，$cpm_monthlyPayment 须先于 $cpm_contractCycles，'
+        '旧译倒序导致合同年数不亮。',
+    ),
+    9165: (
+        'RSOMofferTextContact$text',
+        '$rsom_planetName in the $rsom_systemName',
+        '高亮按顺序匹配，$rsom_planetName 须先于 $rsom_systemName。'
+        '注意同名行星与星系的误命中，保留同行地图标题。',
+    ),
+}
+
 RECHECK = {
+    **WITHDRAWN_TEXT,
     4841: (
         'mercs_leavingInitial$text',
         'high-priority call',
@@ -446,7 +467,13 @@ def review_entries(
     )
     notes = {key: 'RC8 多行菜单拆出，动作 ID 已改，旧菜单未核销，须单独确认。'}
     selected = {back.target_rule_id}
+    withdrawn = {ledger[i]['resolution']['status'] for i in WITHDRAWN_TEXT}
+    _require(withdrawn in ({'verified_write'}, {'pending'}), '高亮撤回状态不一致')
+    historical = withdrawn == {'verified_write'}
     for index, (suffix, _, _) in (REVISIONS | RECHECK).items():
+        if historical and index in WITHDRAWN_TEXT:
+            _require(ledger[index]['key'] == 'rules.csv#' + suffix, '撤回前旧键漂移')
+            continue
         rid, field = suffix.split('$')
         selected.add(rid)
         key, note = verify_review(
@@ -560,7 +587,7 @@ def review_entries(
         ).append(entry)
     _require(
         len(revised) == len(REVISIONS) + 1 + len(RETRANSLATE_ITEMS) + 14
-        and len(held) == len(RECHECK) + 84,
+        and len(held) == len(RECHECK) + 84 - (len(WITHDRAWN_TEXT) if historical else 0),
         '改源或复审词条缺失',
     )
     return revised, held
@@ -578,7 +605,12 @@ def coverage_note(row: dict[str, str], field: str) -> str:
     if field == 'options':
         notes.append('保留每行的动作 ID、优先级、注释和顺序。')
     if field == 'script':
-        notes.append('仅处理显示参数，保留命令、动作 ID、控制值与调用顺序。')
+        if row['id'] in coverage.TITLE_ASSIGNMENTS:
+            notes.append(
+                '只译等号右侧的两处称谓，不加首尾空格。保留变量大小写与行尾 0。'
+            )
+        else:
+            notes.append('仅处理显示参数，保留命令、动作 ID、控制值与调用顺序。')
     if field == 'text':
         branches = value.split('\nOR\n')
         if len(branches) > 1:
@@ -625,7 +657,15 @@ def verify_new_cell(
         )
     else:
         _require(not legacy.strip() and prior is None, f'{rid}${field}: 已有旧词条')
-    if field == 'script':
+    if field == 'script' and rid in coverage.TITLE_ASSIGNMENTS:
+        condition, script = coverage.TITLE_ASSIGNMENTS[rid]
+        _require(
+            row['trigger'] == rid[:-1]
+            and row['conditions'] == condition
+            and value == script,
+            f'{rid}: 称谓赋值、期限或委任条件偏离',
+        )
+    elif field == 'script':
         _require(
             bool(
                 re.search(
@@ -653,7 +693,7 @@ def coverage_entries(
     ]
     sites = set().union(*groups)
     _require(
-        len(sites) == 922 and list(map(len, groups)) == [557, 117, 19, 53, 176],
+        len(sites) == 926 and list(map(len, groups)) == [561, 117, 19, 53, 176],
         '补查分组重叠或数量不符',
     )
     old, stock, current = [

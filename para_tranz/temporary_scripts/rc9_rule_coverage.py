@@ -231,7 +231,7 @@ DRAFT = {
         BlancTalkCryoPackageBudgetSel BlancTalkCryoPackageMidSel
         BlancTalkCryoPackageDeluxeSel BlancTalkCryoPackageBestSel
         PersonnelOfficerPicksMade CallFleetTargetSelected taskForceOptionsExtend
-        lppJangalaProtestMarines3
+        lppJangalaProtestMarines3 SetPLtitleA SetPLtitleB SetHegTitleA SetHegTitleB
         """.split()
     ),
 }
@@ -425,6 +425,20 @@ DEV = {
 }
 
 
+# 两表正文共用的称谓。仅这四对已核实的局部赋值属于显示文本，不能放开通用赋值。
+TITLE_ASSIGNMENTS = {
+    'SetPLtitleA': (
+        '$player.isLeagueMember',
+        '$titlePL = demarchon 0\n$TitlePL = Demarchon 0',
+    ),
+    'SetPLtitleB': ('', '$titlePL = captain 0\n$TitlePL = Captain 0'),
+    'SetHegTitleA': (
+        '$player.fcm_faction == hegemony',
+        '$titleHeg = "captain-auxiliary" 0\n$TitleHeg = "Captain-auxiliary" 0',
+    ),
+    'SetHegTitleB': ('', '$titleHeg = captain 0\n$TitleHeg = Captain 0'),
+}
+
 CONTROL_TO_DISPLAY = {
     'YaribayFollowup1': 'AddTextSmall "Earned the trust of Horus Yaribay" highlight',
     'ZGRtechTurnInResponseFirst': (
@@ -438,6 +452,7 @@ CONTROL_TO_DISPLAY = {
 
 # 具体控制缺陷由管理员核查，译者只处理显示参数。
 HINTS = {
+    'SetHegTitleA': '正式军礼和问责对话也使用此称谓，须统一术语，保留双引号。',
     'stellarShadeDialog': '在 PrintDescription 1 前单独显示。',
     'SD7SyaribayDiscussStartGive2 ': '规则 ID 末尾有一个空格，须原样保留。',
     'SD7SyaribayDiscussStartGive': '自动跳转未命中，仍会显示 Continue。',

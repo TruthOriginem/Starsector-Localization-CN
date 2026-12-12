@@ -1209,6 +1209,9 @@ def main() -> None:
         from para_tranz.temporary_scripts.rc9_fire_text.guards import (
             verify_audit_overlay as verify_fire_text,
         )
+        from para_tranz.temporary_scripts.rc9_highlight_withdraw.guards import (
+            verify_audit_overlay as verify_withdrawal,
+        )
         from para_tranz.temporary_scripts.rc9_mk1_interrupt.guards import (
             verify_overlay as verify_mk1_interrupt,
         )
@@ -1248,6 +1251,7 @@ def main() -> None:
         verify_assignments(inventory, stock, overlay, receipts)
         verify_revised_reuse(inventory, stock, overlay, receipts)
         verify_revised_scripts(inventory, stock, overlay, receipts)
+        verify_withdrawal(inventory, stock, overlay, receipts)
         verify_paired(inventory, stock, overlay, receipts)
         verify_typo(inventory, stock, overlay, receipts)
         verify_paragraphs(stock, overlay, receipts)
