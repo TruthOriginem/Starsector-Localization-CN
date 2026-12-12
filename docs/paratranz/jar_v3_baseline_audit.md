@@ -46,6 +46,30 @@ uv run --project para_tranz --locked python -X utf8 packaging/rc8_baseline.py `
 - `name_gen_data.csv` 不在旧映射中，35 个 `name` 值回退为原文。3 个 Java 文件中两份仅空白不同，`forlornhope/MissionDefinition.java` 的非白名单英文标语由 `TTS Invincible` 变回 `The TTS Invincible`。
 - 两轮各有三条旧导入告警：`ise_offerBribeSelNotEnough` 缺少 `ESCAPE` 高亮目标，`PLLeaveThreatsC2` 缺少“再也不能加入联盟”高亮目标，`spacers_manual_campaign.txt` 缺键。最后一项原文和成品均为空文件。告警照实列出，不放宽正式导入校验。
 
+## Windows 旧基准隔离预览（M1）
+
+[预览入口](../../packaging/windows_preview.py)只接受 `0.98a-RC8/windows/x86_64`。它固定使用上表三份提交和兰亭黑体提交锁定的 Alexson、旧 map 及 v2 快照，不从当前分支、工作树成品或平台选择输入。沿用 M0 的离线环境，每次使用仓库外的专用临时目录，所有输入须独占，期间不要启动游戏或改动文件。
+
+```powershell
+$env:TEMP = $env:TMP = (New-Item -ItemType Directory -Path (Join-Path 'F:/temp/Starsector-Localization-CN' ([guid]::NewGuid().ToString('N')))).FullName
+$cli = @('run', '--project', 'para_tranz', '--locked', 'python', '-X', 'utf8', 'packaging/windows_preview.py')
+$target = '0.98a-RC8/windows/x86_64'
+$build = Join-Path $env:TEMP 'build'
+$digest = uv @cli build --target $target --output $build
+if ($LASTEXITCODE) { throw '预览构建失败' }
+$inputArgs = @('--root', $build, '--digest', $digest, '--target', $target, '--font', 'lantinghei')
+uv @cli verify @inputArgs
+uv @cli package @inputArgs --kind zip --output (Join-Path $env:TEMP 'zip')
+uv @cli package @inputArgs --kind exe --iscc 'C:/Program Files (x86)/Inno Setup 6/ISCC.exe' --output (Join-Path $env:TEMP 'exe')
+```
+
+- `build` 一次生成 `lantinghei`、`simsong`、`zongyi` 三套目录和一份 `manifest.json`。每套 779 个文件，两两只允许上述 7 个覆盖文件不同。四个 Jar 都来自本次预处理及重建；非 Jar 采用**旧成品数据模板重导**以保留映射外内容。清单包含逐文件归属和摘要、三份输入提交、工具链、补丁与两轮对账。`complete` 仅表示预览完成；64 个冷导入差异、未映射快照及三条旧告警仍须复核，`release_ready` 固定为 `false`。
+- 快照回读在独立副本中执行旧导出 `1`，保留旧导出器按 key 取回 `stage` 的行为。仅在副本 JSON 末尾添加合法空白，以区分未重写的文件。102 份、37,274 条已重新导出，按文件和 key 核对 `original`、`translation`、`stage`、`context` 无差异。`data/campaign/reports.json` 的 99 条仅原样保留，未计入重导。文件、键、字段或未重写范围改变均中止。这不验证平台历史、评论或 v3 身份。
+- `verify` 和 `package` 要求显式字体与**构建时另存的可信摘要**。不要从待验目录现场重算摘要作为凭据，摘要不等于签名。两者均复查所有字体的目录、文件和元数据，拒绝重解析点、额外或缺失文件、未完成或被改动的清单。打包另验独占副本；临时工作副本清理后才交付新目录，不覆盖已有结果。`receipt.json` 关联清单和实际包的摘要，安装器及 ZIP 本身不承诺跨次字节相同。
+- 默认生成独立包。ZIP 逐条解压比对，保留 `localization/`；独立 EXE 从固定提交提取安装脚本、素材及片段生成器，仅对 `settings.json` 生成 24 项中文设计色补丁。加 `--game 'F:/Game/Starsector/098-RC8'` 并换新输出目录可演练完整包，游戏根目录及独占副本都须通过现有原版校验，汉化覆盖 `starsector-core/`。预览不替代生产打包入口，禁止上传完整包或将预览用于正式发布。
+
+两次隔离构建的清单逐字节一致。另在 detached HEAD 复跑综艺体独立 ZIP 和宋体独立 EXE，未依赖分支选择。三字体均已实跑独立 ZIP 和 Inno Setup 6.7.1 编译；兰亭黑体另实跑完整 ZIP 和 EXE（原版 5,845 文件、309 目录）。安装器未运行，未验证实际安装、切换字体、启动或恢复。编译器提示现有 `WizardResizable` 已忽略，完整包另有管理员安装与用户桌面快捷方式作用域告警，留待 Windows 安装验收。
+
 ## 准备 Jar 使用点对账基线
 
 在仓库外的隔离目录复制 `game data/` 中的四个原版 Jar，以及 `jar_pre_processing/` 的 `pom.xml`、
