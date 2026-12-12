@@ -183,6 +183,7 @@ class TestRuleDraft(unittest.TestCase):
                     783,
                     804,
                     808,
+                    1073,
                     1529,
                     4841,
                     5572,

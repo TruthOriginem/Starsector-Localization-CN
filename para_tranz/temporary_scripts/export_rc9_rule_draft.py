@@ -40,6 +40,18 @@ SCHOLARSHIP_NOTE = (
     '紧接中文句号会丢失余额高亮。保留同行 RC9 脚本。'
 )
 REVISIONS = {
+    3554: (
+        'BFFImpBuyerHub3OptB$options',
+        'fellow demarchon of the League',
+        '联盟成员专属选项。demarch 改为 demarchon，和 SetPLtitleA 统一称谓。'
+        '保留动作 ID bffi_mpBuyerHub3OptDemarch，勿套用同动作的独立殖民地台词。',
+    ),
+    4551: (
+        'CMSNTextSuitedPart1_persean$text',
+        'tagged you with a veto.',
+        '委任说明分三段，各段独立使用英文双引号。核对首句和否决措辞；'
+        '旧译在联盟宪章处额外加入方括号，须按新版原文复审标记。',
+    ),
     9947: (
         'ZGRpostGADHOimply3b$text',
         'acquired something special indeed',
@@ -254,6 +266,7 @@ REVIEWED_STAGE_FIVE = {
     783,
     804,
     808,
+    1073,
     1529,
     4841,
     5572,
@@ -287,7 +300,81 @@ FOLLOWUP_RECHECK = {
         '保留赋值期限与故事选项参数。',
     ),
 }
+RANK_HINT = '仅提供 $rank 时，原版 $ranks 会在军衔后留下字母 s。勿自动替换，须联审。'
+BOUNTY_HINT = (
+    '原文 REDACTED 无方括号。保留 $bcb_dist、$bcb_reward、$bcb_days 及高亮词界，'
+    '不要替换或重排同行高亮脚本。'
+)
+DISPLAY_RECHECK = {
+    1073: (
+        'greetingRemnantFriendly$text',
+        '[TARGET FRIENDLY]',
+        '友好通讯有两个 OR 备选。首段旧译分段和方括号有变化；'
+        '中断处原文仅有右括号，勿自动配平。',
+    ),
+    1074: (
+        'greetingRemnantHostile$text',
+        '[TARGET HOSTILE]',
+        '敌对通讯有两个 OR 备选。核对未收到识别信号的含义'
+        '和第二条残句 -SERIAL]，勿自行补左括号。',
+    ),
+    1076: (
+        'greetingRemnantNeutral$text',
+        '[TARGET UNKNOWN]',
+        '中立通讯有两个 OR 备选。not received 描述未收到识别信号，'
+        '勿误解成目标并非未知；保留中断和残句。',
+    ),
+    1078: (
+        'greetingDerelictHostile$text',
+        'MINEX Establishment Act',
+        '核对财产归属与警告措辞，旧译为法案名称添加了原文没有的方括号。',
+    ),
+    1475: (
+        'lppHookStartAgain2$text',
+        'Sacred Texts of Ludd',
+        '再次遇见传教士。经书名原文无方括号，保留第二段被选项接续的停顿。',
+    ),
+    5193: (
+        'gaKAPatrolRefuse$text',
+        '$ranks eyes widen',
+        '与 gaKAPatrolCut 联审。旧译将 $ranks 改为 $rank，且漏译 inspection。'
+        '核对 $HisOrHer。' + RANK_HINT,
+    ),
+    5195: (
+        'gaKAPatrolCut$text',
+        '$ranks eyes start to widen',
+        '与 gaKAPatrolRefuse 联审。原文是 $ranks，旧译改为 $rank。'
+        '保留 $hisOrHer 与 $PlayerSirOrMadam 的大小写。' + RANK_HINT,
+    ),
+    6348: (
+        'gaPZ_hegHub3$text',
+        'Interstellar Transit Accords of cycle 81',
+        '核对纪年与条约名称，原文无方括号。区分首段'
+        ' $personRank 和末段 $PersonRank，核对第二段引语边界。',
+    ),
+    6960: (
+        'gaATGgateJanusNeedScan$text',
+        'UNKNOWN GATE SIGNATURE, SCAN REQUIRED',
+        '扫描警告独立成段，原文无方括号；不要与已扫描的星门提示混用。',
+    ),
+    8709: ('CBDerelict$text', 'REDACTED blocks', '人之领遗留无人舰队。' + BOUNTY_HINT),
+    8710: ('CBRemnant$text', 'REDACTED blocks', '余辉舰队。' + BOUNTY_HINT),
+    8712: (
+        'CBRemnantStation1$text',
+        'REDACTED warnings',
+        '霸主发布的余辉空间站悬赏。区分 $Rank 和 $rank。' + BOUNTY_HINT,
+    ),
+    9421: (
+        'fwtOpenCommRemnantAggroPay$text',
+        'transfer to [target_fleet]',
+        '有偿且敌对的分支。旧译转账目标缺方括号。'
+        '保留 $fwt_thingDesc 和 $fwt_payment，'
+        '勿将正文变量换成高亮脚本中的实体变量。',
+    ),
+}
+
 RECHECK = {
+    **DISPLAY_RECHECK,
     **OPTION_RECHECK,
     **FOLLOWUP_RECHECK,
     13034: (
@@ -738,6 +825,119 @@ def verify_review_note(
     return key, note
 
 
+def verify_league_routes(rows: dict[str, dict[str, str]]) -> None:
+    """Keep the shared action distinct from the membership-only option."""
+    action = 'bffi_mpBuyerHub3OptDemarch'
+    member = rows['BFFImpBuyerHub3OptB']
+    colony = rows['BFFImpBuyerHub3OptBv2']
+    receiver = rows['BFFImpBuyerHub3OptDemarch']
+    _require(
+        member['trigger'] == colony['trigger'] == 'BFFImpBuyerHub3Opts'
+        and member['conditions'] == '!$madeArgDemarch\n$player.isLeagueMember'
+        and colony['conditions']
+        == '!$madeArgDemarch\n!$player.isLeagueMember\n$player.numColonies > 0'
+        and member['options']
+        == action
+        + ':"Surely my status as a fellow demarchon of the League means something."'
+        and colony['options'].partition(':')[0] == action
+        and receiver['trigger'] == 'DialogOptionSelected'
+        and receiver['conditions'] == '$option == ' + action
+        and 'FireAll BFFImpBuyerHub3Opts' in receiver['script'].splitlines(),
+        '#3554 联盟成员选项或同动作分支漂移',
+    )
+    entry = rows['cmsn_meetsCriteria']
+    speech = rows['CMSNTextSuitedPart1_persean']
+    paragraphs = speech['text'].split('\n\n')
+    _require(
+        entry['trigger'] == 'DialogOptionSelected'
+        and entry['conditions']
+        == '$option == cmsn_askCommission\nCommission playerMeetsCriteria'
+        and entry['script'] == 'FireBest CMSNTextSuitedPart1'
+        and speech['trigger'] == 'CMSNTextSuitedPart1'
+        and speech['conditions'] == '$faction.id == persean'
+        and not speech['script']
+        and len(paragraphs) == 3
+        and all(re.fullmatch(r'"[^"\n]+"', part) for part in paragraphs)
+        and not any(c in speech['text'] for c in '[]'),
+        '#4551 联盟委任入口、段落引号或方括号漂移',
+    )
+
+
+def verify_display_review(
+    index: int, text: str, translation: str, row: dict[str, str]
+) -> None:
+    """Verify why a same-source cell needs review; never auto-repair the original."""
+    if index in (5193, 5195):
+        valid = (
+            row['trigger'] == 'DialogOptionSelected'
+            and row['conditions']
+            == '$option == gaKA_patrol' + ('Refuse' if index == 5193 else 'Cut')
+            and '$ranks' in VARIABLE.findall(text)
+            and '$rank' in VARIABLE.findall(translation)
+            and '$ranks' not in VARIABLE.findall(translation)
+        )
+    elif index in (1073, 1074, 1076):
+        marker = DISPLAY_RECHECK[index][1]
+        valid = (
+            row['trigger'] == 'OpenCommLink'
+            and row['conditions'].splitlines()
+            == [
+                '$faction.id == remnant score:1000',
+                {
+                    1073: '$faction.friendlyToPlayer',
+                    1074: '$entity.isHostile',
+                    1076: '$faction.neutralToPlayer',
+                }[index],
+            ]
+            and marker in text
+            and text.count('\nOR\n') == translation.count('\nOR\n') == 1
+        )
+    elif index == 9421:
+        valid = (
+            row['trigger'] == 'OpenCommLink'
+            and {'$entity.fwt_aggressive', '$entity.fwt_payment > 0'}
+            <= set(row['conditions'].splitlines())
+            and 'Highlight $entity.fwt_payment' in row['script'].splitlines()
+            and text.count('[') == 6
+            and translation.count('[') == 5
+        )
+    else:
+        valid = (
+            '[' not in text
+            and ']' not in text
+            and '[' in translation
+            and ']' in translation
+        )
+        if index in (1078, 1475, 6348, 6960):
+            trigger, condition = {
+                1078: ('OpenCommLink', '$faction.id == derelict score:1000'),
+                1475: ('DialogOptionSelected', '$option == lpp_hookStart2'),
+                6348: ('DialogOptionSelected', '$option == gaPZ_hegHub3'),
+                6960: ('OpenInteractionDialog', '$global.gaATG_useJanusPrototype'),
+            }[index]
+            valid = (
+                valid
+                and row['trigger'] == trigger
+                and condition in row['conditions'].splitlines()
+            )
+        if index in (8709, 8710, 8712):
+            creator = {8709: 'CBDerelict', 8710: 'CBRemnant', 8712: 'CBRemnantStation'}[
+                index
+            ]
+            valid = (
+                valid
+                and row['trigger'] == creator + 'OfferDesc'
+                and row['conditions']
+                == ('$personFaction.id == hegemony' if index == 8712 else '')
+                and row['script'] == 'Highlight $bcb_dist $bcb_reward $bcb_days'
+                and all(
+                    VARIABLE.findall(text).count(v) == 1
+                    for v in row['script'].split()[1:]
+                )
+            )
+    _require(valid, f'#{index} 显示复审的变量、标记或入口漂移')
+
+
 def review_entries(
     core: Path, layer: Path, audit: Path, work: Path
 ) -> tuple[list[String], list[String]]:
@@ -784,6 +984,7 @@ def review_entries(
     _require(held_options.keys() == OPTION_RECHECK.keys(), '九格选项复审清单漂移')
     for table in (stock, current):
         braces.verify_response(table)
+        verify_league_routes(table)
     for index, (suffix, _, _) in (REVISIONS | RECHECK).items():
         if historical and index in WITHDRAWN_TEXT:
             _require(ledger[index]['key'] == 'rules.csv#' + suffix, '撤回前旧键漂移')
@@ -808,6 +1009,14 @@ def review_entries(
             and not rid.upper().startswith('DEV'),
             f'{rid}: 复审规则入口漂移',
         )
+        if index in DISPLAY_RECHECK:
+            for table in (stock, current):
+                verify_display_review(
+                    index,
+                    ledger[index]['source'],
+                    ledger[index]['translation'],
+                    table[rid],
+                )
         if index in braces.SITES:
             braces.verify_body(
                 index, ledger[index]['translation'], stock[rid], current[rid]
