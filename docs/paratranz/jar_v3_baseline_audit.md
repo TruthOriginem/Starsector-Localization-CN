@@ -7,7 +7,46 @@
 
 [SD 事件与动荡来源增量](../../para_tranz/temporary_scripts/rc9_sd_event_terms/README.md)单独使用 RC9 v2 候选格式，不计入 v3 旧键总账。83 个新增类中 212 个可见常量分为 211 条空译和 1 条已核实的独立动作旧译。四个段落高亮词只供对照，仍与正文一起待译。`lion's guard`、`navigation` 的三处英文判等不导出，须另核对中文名称对分支的影响。
 
-## 准备基线
+## Windows 三字体旧版基线（M0）
+
+[隔离核对脚本](../../packaging/rc8_baseline.py)只复跑受信任的 RC8 旧代码。它从本地 Git 对象取三份提交、旧 map、快照及其锁定的 Alexson 子模块，不读取工作树中的同名产品，不切分支，不访问平台，不打包。先准备 Git 对象和子模块、Python 3.14、运行在 JDK 17 上的 Maven 及离线依赖（包括 exec 插件 3.5.0）。在仓库根目录执行，临时目录须在仓库外，报告名不能已存在：
+
+```powershell
+$env:TEMP = $env:TMP = (New-Item -ItemType Directory -Force 'F:/temp/Starsector-Localization-CN/m0').FullName
+uv run --project para_tranz --locked python -X utf8 packaging/rc8_baseline.py `
+  --lantinghei ed502bf9 --simsong f388fc69 --zongyi 023e8222 `
+  --output (Join-Path $env:TEMP 'rc8-windows.json')
+```
+
+报告记录解析后的提交、工具版本、补丁、字体、快照计数、输入范围和逐文件结果。**本组基准预期退出 2**：已完成对账，有 `review_required` 待复核。退出 0 表示没有这些待复核项；任一结果都只供审计，`release_ready` 固定为 `false`。构建或导入失败、Jar 条目或解压内容不同、文件清单异常、静态资源漂移、旧成品重导出现非换行差异均中止，不生成新报告。临时构建副本随运行结束清理。
+
+### 同平台可共用的输入
+
+三份提交两两比较都只有 8 个跟踪文件不同：`README.md` 的分支下载链接，`localization_version.json` 的 `branch`，以及 `insignia15LTaa`、`insignia21LTaa`、`insignia25LTaa` 的三个 `.fnt` 和对应三张 `_0.png`。版本查询仍指向 `master`，发布时另验。三款字体均核对页面、图集尺寸、字形数和坐标。基于其余文件一致的前提，只重建一次公共内容，宋体与综艺体分别核对 7 个产品覆盖文件；未执行三套安装或实机验收。
+
+| 层次 | 固定输入和核对结果 |
+| --- | --- |
+| 原版 → `original` | 1,400 个非 Jar 文件中选取 747 个；746 个字节相同，`settings.json` 为 `designTypeColors` 原样追加第二组 24 个键值，按原始字节核对，避免字典折叠重复键。另 653 个仅列清单，不据此推断漏译。 |
+| Jar | 从空输出目录执行旧版预处理，只启用 `localization`，15 个补丁 ID、19 条记录（含预期零命中检查）。API、混淆主包、common、sound 分别 3,540、2,928、122、26 个条目。前两包重建译文。四包在预处理、冷导入和重导后均与各自参考包逐字节相同；另列条目顺序及压缩方法或压缩长度变化。 |
+| 快照 | 102 条旧映射覆盖 725 个数据文件和两个 Jar。103 份快照共 37,373 行，`data/campaign/reports.json` 的 99 行不在旧 map 消费范围，保留待核。 |
+| 产品 | 746 个数据文件（排除仅原文存在的 `data/missions/mission_list.csv`）、四个 Jar、29 个显式静态文件（22 个字库文件、5 张 UI 图、许可证和版本文件）。 |
+
+### 冷导入与旧成品重导的差异
+
+旧 loader 会在已有文件上修改译文。对同一快照分别以 `original/data` 和旧成品 `localization/data` 为模板执行 `2 --rebuild-jars`，对比 Git 存储的内容，单列 CRLF/LF 差异。**不能用旧成品重导一致来证明可从原文重建**。
+
+| 775 个非 Jar 文件 | 字节相同 | 仅换行不同 | 其他差异 |
+| --- | ---: | ---: | ---: |
+| 原文模板 | 50 | 661 | 64 |
+| 旧成品模板 | 51 | 724 | 0 |
+
+对 64 个文件另外做了只读抽取和逐字段复核，脚本报告仍保留文件级差异，不据此自动修改旧译或配置：
+
+- 60 个 Alexson 文件中，4 个只有格式或注释差异；56 个有 265 处叶节点差异。247 处在旧映射外，另 18 处是 `tag_data.json` 中只有成品才有的标签名。旧原文可遍历的映射值未发现差异。对象视图不能证明重复键逐次相同。`cjkMode`、`showCNTranslationCredits` 两个开关以及 `venture_p.skin` 的两个数组应独立核对，不能整文件照搬。这里的叶节点数与 [RC9 映射外台账](data_migration_unmapped_reconciliation.md) 口径不同。
+- `name_gen_data.csv` 不在旧映射中，35 个 `name` 值回退为原文。3 个 Java 文件中两份仅空白不同，`forlornhope/MissionDefinition.java` 的非白名单英文标语由 `TTS Invincible` 变回 `The TTS Invincible`。
+- 两轮各有三条旧导入告警：`ise_offerBribeSelNotEnough` 缺少 `ESCAPE` 高亮目标，`PLLeaveThreatsC2` 缺少“再也不能加入联盟”高亮目标，`spacers_manual_campaign.txt` 缺键。最后一项原文和成品均为空文件。告警照实列出，不放宽正式导入校验。
+
+## 准备 Jar 使用点对账基线
 
 在仓库外的隔离目录复制 `game data/` 中的四个原版 Jar，以及 `jar_pre_processing/` 的 `pom.xml`、
 `src/`、`vendor/`。保留仓库目录布局，并在隔离目录创建空的 `original/` 和 `localization/`。
