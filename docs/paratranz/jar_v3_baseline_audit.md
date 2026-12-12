@@ -70,6 +70,24 @@ uv @cli package @inputArgs --kind exe --iscc 'C:/Program Files (x86)/Inno Setup 
 
 两次隔离构建的清单逐字节一致。另在 detached HEAD 复跑综艺体独立 ZIP 和宋体独立 EXE，未依赖分支选择。三字体均已实跑独立 ZIP 和 Inno Setup 6.7.1 编译；兰亭黑体另实跑完整 ZIP 和 EXE（原版 5,845 文件、309 目录）。安装器未运行，未验证实际安装、切换字体、启动或恢复。编译器提示现有 `WizardResizable` 已忽略，完整包另有管理员安装与用户桌面快捷方式作用域告警，留待 Windows 安装验收。
 
+### Windows 文件级切换与恢复演练（M4 的一部分）
+
+沿用 M1 的 `$build`、`$digest`、`$target` 和独占 TEMP。[演练入口](../../packaging/windows_rehearsal.py)只读预览和未经使用的 RC8 原版，**没有就地安装模式**。每次指定新的输出目录，成功时仅交付 `rehearsal.json`。原版和预览在演练前后都须通过校验。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 packaging/windows_rehearsal.py `
+  --root $build --digest $digest --target $target `
+  --game 'F:/Game/Starsector/098-RC8' --output (Join-Path $env:TEMP 'rehearsal')
+```
+
+| 检查 | 设计与两轮 RC8 副本实测结果 |
+| --- | --- |
+| 初装与配置保护 | 在验证过的副本里加入模拟存档、Mod、截图、空目录、未知配置与字体。预置自定义帧率和“普通”色值，仅开启 `cjkMode`、`showCNTranslationCredits` 并补齐缺少的 23 项中文设计色。遇到歧义或不支持的设置格式直接拒绝。兰亭黑体 779 个目标中替换 731 个、新增 3 个、保留 45 个，同字体再次运行零写入。 |
+| 换字体 | 兰亭黑体 → 宋体 → 兰亭黑体 → 综艺体 → 宋体 → 综艺体 → 兰亭黑体。每次恰好改变 6 个字库文件和版本文件，公共 Jar、数据、原版共享图集及玩家内容不变。 |
+| 失败与恢复 | 写入前核对差量清单、备份与待写副本。初装写完第 711 项（新增私有图集）、首次切换写完第 3 项时分别注入异常，均逆序恢复。模拟安装后玩家修改帧率时，整批恢复在写入前拒绝；撤回该模拟编辑后，从首次备份还原。逐步核对文件内容、路径、类型及空目录，最终 6,162 个条目与初态一致。另用小夹具实测 Windows 文件占用导致第二个目标替换失败，首个目标已恢复。 |
+
+这里验证的是独占副本内的文件内容和进程内异常处理，临时备份随副本清理。报告不作为恢复指令，不保证断电、进程终止、并发修改或文件系统元数据恢复。未执行安装器或启动游戏，不能据此判定正式版本、实机字形、新档和读档验收通过。
+
 ## 准备 Jar 使用点对账基线
 
 在仓库外的隔离目录复制 `game data/` 中的四个原版 Jar，以及 `jar_pre_processing/` 的 `pom.xml`、
