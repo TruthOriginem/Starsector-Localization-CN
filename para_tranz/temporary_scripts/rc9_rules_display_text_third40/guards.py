@@ -270,9 +270,20 @@ def verify_third40_text_overlay(
     *,
     manifest: Third40Manifest | None = None,
 ) -> None:
-    """Audit hook: enforce exact 12 writes, untouched 28 holds, and narrow guards."""
+    """Enforce 12 writes and keep holds intact except for verified B6 handoffs."""
     loaded = manifest if manifest is not None else load_third40_manifest()
-    held_receipts = loaded.held_keys & receipts
+    # The later B6 pass can account for mixed token case at specific positions.
+    transferred = {
+        hold.canonical_key
+        for hold in loaded.mixed_case_held
+        if hold.index in (4074, 4076) and hold.canonical_key in receipts
+    }
+    if transferred:
+        from para_tranz.temporary_scripts.rc9_text_reorder import guards as b6
+
+        require(transferred <= set(b6.TARGET_KEYS), '第三组移交键不在 B6 核准范围内')
+        b6.verify_overlay(inventory, stock, overlay, receipts)
+    held_receipts = (loaded.held_keys & receipts) - transferred
     require(
         not held_receipts,
         f'第三组 40 项留审条目不得写入回执：{sorted(held_receipts)[:3]}',
@@ -294,6 +305,8 @@ def verify_third40_text_overlay(
             f'{item.key}: overlay notes 偏离 stock',
         )
     for hold in loaded.held:
+        if hold.canonical_key in transferred:
+            continue
         stock_row = stock.get(hold.rule_id)
         overlay_row = overlay.get(hold.rule_id)
         require(

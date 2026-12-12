@@ -53,6 +53,9 @@ class TestRuleDraft(unittest.TestCase):
                 if suffix.endswith('$script')
                 else 'same_key_same_source_candidate',
             )
+            if index == 7351:
+                prior['original'] = row['target'] = row['source'] = target + "'"
+                source = target = target + '\udc92'
             args = prior, source, '旧译', target, target
             with self.subTest(index=index):
                 self.assertEqual(verify_review(row, *args, index=index), (key, note))

@@ -1194,8 +1194,14 @@ def main() -> None:
         from para_tranz.temporary_scripts.rc9_anh_delivery.guards import (
             verify_overlay as verify_anh_delivery,
         )
+        from para_tranz.temporary_scripts.rc9_copyedit_spacing.guards import (
+            verify_overlay as verify_spacing,
+        )
         from para_tranz.temporary_scripts.rc9_elek_comms.guards import (
             verify_overlay as verify_elek_comms,
+        )
+        from para_tranz.temporary_scripts.rc9_fire_text.guards import (
+            verify_audit_overlay as verify_fire_text,
         )
         from para_tranz.temporary_scripts.rc9_mk1_interrupt.guards import (
             verify_overlay as verify_mk1_interrupt,
@@ -1209,11 +1215,17 @@ def main() -> None:
         from para_tranz.temporary_scripts.rc9_story_option_scripts.guards import (
             verify_inventory_and_overlay as verify_story_options,
         )
+        from para_tranz.temporary_scripts.rc9_text_reorder.guards import (
+            verify_overlay as verify_reorder,
+        )
         from para_tranz.temporary_scripts.rc9_tooltip_scripts.guards import (
             verify_audit_overlay as verify_tooltips,
         )
 
         verify_tooltips(inventory, stock, overlay, receipts)
+        verify_reorder(inventory, stock, overlay, receipts)
+        verify_spacing(inventory, stock, overlay, receipts)
+        verify_fire_text(inventory, stock, overlay, receipts)
         verify_paragraphs(stock, overlay, receipts)
         verify_map_titles(inventory, stock, overlay, receipts)
         verify_story_options(inventory, stock, overlay, receipts)

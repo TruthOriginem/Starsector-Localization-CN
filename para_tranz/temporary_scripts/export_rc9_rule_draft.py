@@ -15,7 +15,7 @@ from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
     rule_rows,
 )
 from para_tranz.temporary_scripts.rc9_imoinu_new_terms.export import export_imoinu_terms
-from para_tranz.utils.util import String
+from para_tranz.utils.util import String, replace_weird_chars
 
 # Canonical index, target, required wording in RC9 and translator context.
 SCHOLARSHIP_NOTE = (
@@ -23,6 +23,16 @@ SCHOLARSHIP_NOTE = (
     '紧接中文句号会丢失余额高亮。保留同行 RC9 脚本。'
 )
 REVISIONS = {
+    1711: (
+        'lppJaspisBaird1$text',
+        'I hold not your work for her against your character.',
+        '核对否定关系及后文 suitability 的对象；按 RC9 分段。',
+    ),
+    10831: (
+        'sdtuUmbraRaidStart$text',
+        'ARC/ANTI-affiliated insurrectionists',
+        '旧译遗漏 ANTI 阵营关联，注意 RC9 专名大小写。',
+    ),
     7370: (
         'asebScholarshipPitch$text',
         'You have $player.creditsStrC available.',
@@ -60,6 +70,51 @@ REVISIONS = {
     ),
 }
 RECHECK = {
+    4512: (
+        'CMSNResignAskToConfirm_default$text',
+        '$TheFaction needs',
+        '核对 needs 与 rely on 的关系及势力变量大小写。',
+    ),
+    5435: (
+        'gaFCFikenhildBioneAstart$text',
+        'Unless she thought the teacher was wrong',
+        '核对学习表现、对老师的异议及引语断句。',
+    ),
+    7351: (
+        'asebMeetDo$text',
+        'run jobs by the finance office',
+        '核对财务部门与任务的关系、见面语境及院长称呼间距。',
+    ),
+    7654: (
+        'gaProbeConfront$text',
+        'ours fair and square',
+        '核对打捞权语境下的物品归属及代词。',
+    ),
+    7662: (
+        'gaProbeConfrontAfter$text',
+        'ours fair and square',
+        '与 gaProbeConfront 对照，核对打捞权与物品归属。',
+    ),
+    7668: (
+        'gaProbeConfrontAfter3$text',
+        'signs off',
+        '核对通讯结束时的动作，旧译误作签字。',
+    ),
+    7726: (
+        'gaVIPReturnToHubGoHostile$text',
+        'Finally, the dam breaks.',
+        '旧译写死男性，与后文动态人物代词冲突。',
+    ),
+    9389: (
+        'fwtAcceptPirates$text',
+        'why back in-',
+        '核对末句追忆往事的语气和通讯中断位置。',
+    ),
+    10163: (
+        'ZGRstartPitch6a$text',
+        'we have people for that',
+        '核对后句 they 指代前文的人员。',
+    ),
     1338: (
         'ome_askSkillsSelNoSkillAdmin$script',
         'capable administrator',
@@ -137,6 +192,12 @@ def verify_review(
     revised = index in REVISIONS
     suffix, phrase, note = (REVISIONS if revised else RECHECK)[index]
     key = 'rules.csv#' + suffix
+    if index == 7351:
+        _require(
+            current == target == source and target.count('\udc92') == 1,
+            'asebMeetDo: RC8/RC9 单引号字节变化',
+        )
+        source = current = target = replace_weird_chars(target)
     script = suffix.endswith('$script')
     if script:
         source, translated, target, current = (
@@ -258,7 +319,8 @@ def review_entries(
             continue
         rid, field = entry.key.removeprefix('rules.csv#').split('$')
         _require(
-            entry.original == stock[rid][field].replace('\\n', '^n'),
+            entry.original
+            == replace_weird_chars(stock[rid][field]).replace('\\n', '^n'),
             f'{rid}: 复核原文回读变化',
         )
         entry.context = (
@@ -269,7 +331,9 @@ def review_entries(
         )
         (
             held
-            if rid in old and entry.original == old[rid][field].replace('\\n', '^n')
+            if rid in old
+            and entry.original
+            == replace_weird_chars(old[rid][field]).replace('\\n', '^n')
             else revised
         ).append(entry)
     _require(
