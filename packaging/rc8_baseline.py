@@ -462,7 +462,7 @@ def write_report(refs: dict[str, str], output: Path) -> dict:
     require(
         not os.path.lexists(out)
         and parent.is_relative_to(Path(tempfile.gettempdir()).resolve())
-        and not parent.is_relative_to(ROOT)
+        and not parent.is_relative_to(ROOT.resolve(strict=True))
         and out.suffix.lower() == '.json'
         and ':' not in out.name,
         'Choose a new JSON report in TEMP outside the repository',

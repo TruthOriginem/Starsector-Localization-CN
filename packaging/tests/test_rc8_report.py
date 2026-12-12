@@ -63,6 +63,20 @@ class ReportTest(unittest.TestCase):
                     baseline.write_report({}, self.out)
                 self.assertEqual(list(self.work.iterdir()), [])
 
+    def test_rejects_repository_alias_before_creating_a_workspace(self):
+        # Exercise distinct spellings even on volumes without Windows 8.3 names.
+        child = self.work / 'child'
+        child.mkdir()
+        with (
+            patch.object(baseline, 'ROOT', child / '..'),
+            patch.object(
+                baseline, 'replay', side_effect=AssertionError('unsafe replay')
+            ),
+            self.assertRaisesRegex(ValueError, 'outside the repository'),
+        ):
+            baseline.write_report({}, child / 'audit.json')
+        self.assertEqual(list(child.iterdir()), [])
+
     def test_refuses_destinations_outside_temp_or_in_repo_before_replay(self):
         with patch.object(baseline, 'replay') as replay:
             with (
