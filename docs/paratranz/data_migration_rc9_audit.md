@@ -33,7 +33,7 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ## RC9 新增规则词条
 
-[新增规则导出](../../para_tranz/temporary_scripts/export_rc9_new_rule_terms.py)将 142 个 RC9 显示字段纳入待译（70 格正文、44 格选项、28 格脚本）：阿喀琉斯势力关系与卢德左径 AI 核心交付共 13 段正文，扩展模式开局 8 个标签和悬停字段，舰队支援 18 个字段（8 段正文、6 格选项、4 格禁用提示），另有 1 条勘探完成后由 `CheckNoColonization` 显示的禁建殖民地提示，退役对话的 63 个显示字段，Arroyo 询问 Faro Inesis 分支的 11 个显示字段（6 段正文、5 格选项），Faro Inesis 本人对话的 26 个显示字段（20 格正文、6 格选项），以及 ZGR 的 2 格正文。
+[新增规则导出](../../para_tranz/temporary_scripts/export_rc9_new_rule_terms.py)将 149 个 RC9 显示字段纳入待译（74 格正文、45 格选项、30 格脚本）：阿喀琉斯势力关系与卢德左径 AI 核心交付共 13 段正文，扩展模式开局 8 个标签和悬停字段，舰队支援 18 个字段（8 段正文、6 格选项、4 格禁用提示），另有 1 条勘探完成后由 `CheckNoColonization` 显示的禁建殖民地提示，退役对话的 63 个显示字段，Arroyo 询问 Faro Inesis 分支的 11 个显示字段（6 段正文、5 格选项），Faro Inesis 本人对话的 26 个显示字段（20 格正文、6 格选项），ZGR 的 2 格正文，以及 SDTU 辛达强权委任分支的 7 个字段（4 格正文、1 格选项、2 格悬停脚本）。
 
 舰队支援范围只到通信中继器／军事基地指挥官的请求入口、分支结果和规模选择。按 RC9 规则检查 `COB_support` 和 `csf_callInFromBase` 的显示链，以及补给与作战两种派发；不导出仅负责路由的字段或规模选择中已注释的提示。4 格禁用提示保留原脚本作词条原文，翻译时只改 `SetTooltip` 的引号内文本，不改 `SetEnabled`、选项 ID 或动作顺序。
 
@@ -45,7 +45,9 @@ Faro Inesis 对话覆盖初次与再次问候、ZGR 和 SD7S 两种引荐、工�
 
 ZGR 只导出 `ZGRtechReturnDisableOMKIcheck$text` 和 `ZGRstartPitch9aNoThreat$text`。原版与现行 DATA 的原生规则代理各验证 11 个场景：首次和再次交付入口、5 种不应显示出价对话的条件，以及发现攻势 Mk.I 与深渊佣兵两种标记的 4 种组合。前者的出价选项与 RC8 两个旧键同文同译，保留 RC9 顺序前缀 `1:`，不生成待译项。后者与普通分支首句含义不同，不套用旧译。
 
-导出前核对 RC8 无对应旧键、现行 DATA 与 RC9 原版一致、项目现有词条无重键；舰队支援、勘探提示、退役对话、两组 Inesis 对话及 ZGR 还核对不同键是否已有同源正文、选项标签或悬停文本。上述入口以规则关系静态核对（Arroyo 询问 Inesis 分支另于新 TEMP 完成原生装载、正负控可达性与新旧导出差分验证），未运行完整游戏。输出全部为 `stage: 0`、译文为空，不计入旧译迁移台账，不写入仓库词条目录，也不上传平台。
+SDTU 的 4 段正文对应 Caden 对自由佣兵身份的回应、Macario 对质、中断对话与结尾效忠。另收录 `sdtuPostCadenNoTrustOptsF` 的委任选项和 Hyder、Caden 两组共 4 条 `SetTooltip`。原版与隔离层各加载 10,627 条规则，分别验证辛达强权、霸主及无委任时的派发，核对两对提示及其关联选项的显示条件。中断对话验证至命中 `sdtuPostCadenInt2`，未执行其脚本；结尾从已付款状态选择规则，未执行音乐调用。`sdtuPostCadenInterruptionOptsB` 和 `sdtuNewsEndOptionsSD` 的选项格混有旧标签，整格留审；`sdtuNewsEndHullEagle` 正文与 RC8 旧键同源，不列为新增。
+
+导出前核对 RC8 无对应旧键、现行 DATA 与 RC9 原版一致、项目现有词条无重键；舰队支援、勘探提示、退役对话、两组 Inesis 对话、ZGR 及 SDTU 还核对不同键是否已有同源正文、选项标签或悬停文本。上述入口以规则关系静态核对（Arroyo 询问 Inesis 分支另于新 TEMP 完成原生装载、正负控可达性与新旧导出差分验证），未运行完整游戏。输出全部为 `stage: 0`、译文为空，不计入旧译迁移台账，不写入仓库词条目录，也不上传平台。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.export_rc9_new_rule_terms --stock "$Core/data/campaign/rules.csv" --layer $CheckedLayer --output $NewRuleDraft

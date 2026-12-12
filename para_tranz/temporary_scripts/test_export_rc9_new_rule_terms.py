@@ -9,6 +9,9 @@ from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
     OPENINGS,
     RELATIONSHIP,
     RETIRE_DESTINATIONS,
+    SD_COMMISSION,
+    SDTU_ROUTES,
+    SDTU_TOOLTIPS,
     SUPPORT,
     SUPPORT_FLEET_OPTIONS,
     SUPPORT_FLEET_TOOLTIPS,
@@ -156,7 +159,7 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
             conditions='$fromHistorian',
         )
         for rid, (trigger, cond, script) in (
-            ARROYO_INESIS_DISPATCH | ZGR_ROUTES
+            ARROYO_INESIS_DISPATCH | ZGR_ROUTES | SDTU_ROUTES
         ).items():
             self.stock[rid] = dict(
                 trigger=trigger,
@@ -184,6 +187,39 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
                 if option_ids
                 else '',
             )
+        for rid, (trigger, gate, targets) in SDTU_TOOLTIPS.items():
+            self.stock[rid] = dict(
+                trigger=trigger,
+                conditions=SD_COMMISSION,
+                text='',
+                options='',
+                script='\n'.join(
+                    f'SetTooltip {opt} "Hint for {opt}"' for _, opt in targets
+                ),
+            )
+            for publisher, opt in targets:
+                self.stock[publisher] = dict(
+                    trigger=trigger, conditions=gate, options=f'{opt}:Choice'
+                )
+        self.stock['sdtuNewsEndOptionsSD']['options'] = (
+            'sdtu_returnNewsEndGlory:Glory\nsdtu_returnNewsEndLoyal:Loyal\nsdtu_returnNewsEndHull:Hull'
+        )
+        self.stock['sdtuNewsEndGlory']['options'] = 'sdtu_returnNewsEnd:Continue'
+        self.stock['sdtuCadenAgentAsks']['options'] = (
+            'sdtu_cadenMacFreelancer1:Freelancer'
+        )
+        self.stock['sdtuPostCadenSDcom']['options'] = 'sdtu_postCaden2:Continue'
+        common = (
+            'sdtu_postCadenInt2:Talk\nsdtu_postCadenIntNotCheap:Cost\n'
+            'sdtu_postCadenIntBegPlease:Beg'
+        )
+        self.stock['sdtuPostCadenInterruptionOptsA']['options'] = common
+        self.stock['sdtuPostCadenInterruptionOptsB']['options'] = (
+            'sdtu_postCadenInt2sd:Serve\n' + common
+        )
+        self.stock['sdtuPostCadenInt2'] = dict(
+            trigger='DialogOptionSelected', conditions='$option == sdtu_postCadenInt2'
+        )
         self.stock['ZGRstartPitch8respA']['options'] = 'zgr_makePitch9a:Ask'
         self.stock['InesisTechTurnInResponseDefault']['text'] = '\nOR\n'.join(
             f'Repeat response {i}' for i in range(7)
@@ -200,10 +236,10 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
 
     def test_only_approved_fields(self) -> None:
         keys = verify_keys({}, self.stock, self.current, set())
-        self.assertEqual(142, len(keys))
-        self.assertEqual(70, sum(k.endswith('$text') for k in keys))
-        self.assertEqual(28, sum(k.endswith('$script') for k in keys))
-        self.assertEqual(44, sum(k.endswith('$options') for k in keys))
+        self.assertEqual(149, len(keys))
+        self.assertEqual(74, sum(k.endswith('$text') for k in keys))
+        self.assertEqual(30, sum(k.endswith('$script') for k in keys))
+        self.assertEqual(45, sum(k.endswith('$options') for k in keys))
         self.assertNotIn(f'rules.csv#{RELATIONSHIP[0]}$script', keys)
         self.assertNotIn('rules.csv#CallSupportFleetPickSize1$script', keys)
         self.assertNotIn('rules.csv#csf_supplyFleetSel$script', keys)
@@ -287,6 +323,61 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
                 stock[rid][field] = changed
                 with self.assertRaisesRegex(ExportRejected, '退役对话显示入口'):
                     verify_keys({}, stock, deepcopy(stock), set())
+
+    def test_sdtu_commission_routes_and_mixed_options(self) -> None:
+        keys = verify_keys({}, self.stock, self.current, set())
+        self.assertEqual(
+            {k for k in keys if k.startswith('rules.csv#sdtu')},
+            {
+                'rules.csv#sdtuCadenMacFreelancer1sd$text',
+                'rules.csv#sdtuPostCadenNoTrustOptsF$options',
+                'rules.csv#sdtuPostCadenSDcom$text',
+                'rules.csv#sdtuPostCadenInt2sd$text',
+                'rules.csv#sdtuNewsEndGlory$text',
+                'rules.csv#sdtuHyderTalkRound2CheckA$script',
+                'rules.csv#sdtuCadenDemandOptSDcom$script',
+            },
+        )
+        for rid, field, value in (
+            ('sdtuHyderTalkRound2CheckA', 'script', 'FireAll PopulateOptions'),
+            ('sdtuCadenDemandOptA', 'options', 'other:Caption'),
+            ('sdtuNewsEndOptionsSD', 'options', 'other:Changed'),
+            ('sdtuCadenAgentAsks', 'options', 'other:Ask'),
+            (
+                'sdtuCadenMacFreelancer1sd',
+                'conditions',
+                '$option == sdtu_cadenMacFreelancer1',
+            ),
+            ('sdtuPostCadenNoTrustOptsF', 'conditions', ''),
+            ('sdtuPostCadenSDcom', 'script', '$hate++'),
+            (
+                'sdtuPostCadenInterruptionOptsB',
+                'options',
+                self.stock['sdtuPostCadenInterruptionOptsA']['options'],
+            ),
+            ('sdtuPostCadenInt2', 'conditions', '$option == other'),
+        ):
+            with self.subTest(rid=rid):
+                stock = deepcopy(self.stock)
+                stock[rid][field] = value
+                with self.assertRaisesRegex(ExportRejected, 'SDTU'):
+                    verify_keys({}, stock, deepcopy(stock), set())
+        old = dict(
+            text='',
+            script='',
+            options='renamed:'
+            + self.stock['sdtuPostCadenNoTrustOptsF']['options'].split(':', 1)[1],
+        )
+        with self.assertRaisesRegex(ExportRejected, 'RC8 同源文本'):
+            verify_keys({'legacy': old}, self.stock, self.current, set())
+
+        old = dict(
+            text='',
+            options='',
+            script='SetTooltip old "Hint for sdtu_hyderTalk2ToMacario"',
+        )
+        with self.assertRaisesRegex(ExportRejected, 'RC8 同源文本'):
+            verify_keys({'old_hint': old}, self.stock, self.current, set())
 
     def test_zgr_new_bodies_exclude_the_reused_option(self) -> None:
         keys = verify_keys({}, self.stock, self.current, set())

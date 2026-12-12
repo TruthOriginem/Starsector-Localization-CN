@@ -395,7 +395,116 @@ ZGR_ROUTES = {
         '$offeredToSellOneslaught = true',
     ),
 }
-DIALOG_ENTRIES = ARROYO_INESIS_ENTRIES | INESIS_ENTRIES | ZGR_ENTRIES
+SD_COMMISSION = '$player.fcm_faction == sindrian_diktat'
+# Two commission-only tooltip pairs. Each targets options from the same FireAll.
+SDTU_TOOLTIPS = {
+    'sdtuHyderTalkRound2CheckA': (
+        'SDTUHyderTalkRound2Options',
+        '!$global.sdtu_fulfilledPromiseToPatrolTraitor',
+        (
+            ('sdtuHyderTalkRound2OptionsB', 'sdtu_hyderTalk2Transfer'),
+            ('sdtuHyderTalkRound2OptionsC', 'sdtu_hyderTalk2ToMacario'),
+        ),
+    ),
+    'sdtuCadenDemandOptSDcom': (
+        'SDTUCadenDemandOptions',
+        '!$global.sdtu_umbraAgentCoop',
+        (
+            ('sdtuCadenDemandOptA', 'sdtu_cadenAgentTransfer'),
+            ('sdtuCadenDemandOptB', 'sdtu_cadenAgentMacario'),
+        ),
+    ),
+}
+SDTU_ENTRIES: dict[str, DialogEntry] = {
+    'sdtuNewsEndGlory': (
+        'DialogOptionSelected',
+        '$option == sdtu_returnNewsEndGlory',
+        '$player.ethosOrder++\n$player.sd_trueBeliever++\n#$hate++',
+        'text',
+        ('sdtu_returnNewsEnd',),
+    ),
+    'sdtuCadenMacFreelancer1sd': (
+        'DialogOptionSelected',
+        f'$option == sdtu_cadenMacFreelancer1\n{SD_COMMISSION}',
+        'FireAll SDTUCadenExecReplies',
+        'text',
+        (),
+    ),
+    'sdtuPostCadenNoTrustOptsF': (
+        'SDTUPostCadenNoTrustOpts',
+        SD_COMMISSION,
+        '',
+        'options',
+        ('sdtu_postCadenSDcom',),
+    ),
+    'sdtuPostCadenSDcom': (
+        'DialogOptionSelected',
+        '$option == sdtu_postCadenSDcom',
+        'AdjustRepActivePerson VENGEFUL -1\n$hate++',
+        'text',
+        ('sdtu_postCaden2',),
+    ),
+    'sdtuPostCadenInt2sd': (
+        'DialogOptionSelected',
+        '$option == sdtu_postCadenInt2sd',
+        '$option = sdtu_postCadenInt2\nFireBest DialogOptionSelected',
+        'text',
+        (),
+    ),
+}
+SDTU_ROUTES = {
+    'sdtuHyderTalkRound2start': (
+        'DialogOptionSelected',
+        '$option == sdtu_hyderTalkRound2start',
+        'FireAll SDTUHyderTalkRound2Options',
+    ),
+    'sdtuCadenAgentMacario2': (
+        'DialogOptionSelected',
+        '$option == sdtu_cadenAgentMacario2',
+        'FireAll SDTUCadenDemandOptions',
+    ),
+    'sdtuNewsEndWhat': (
+        'DialogOptionSelected',
+        '$option == sdtu_newsEndWhat',
+        'FireBest SDTUNewsEndOptions',
+    ),
+    'sdtuNewsEndOptionsSD': (
+        'SDTUNewsEndOptions',
+        SD_COMMISSION,
+        'Call $global.sdtu_ref playMusicMacario',
+    ),
+    'sdtuCadenAgentAsks': (
+        'DialogOptionSelected',
+        '$option == sdtu_cadenAgentAsks',
+        '',
+    ),
+    'sdtuCadenMacFreelancer1': (
+        'DialogOptionSelected',
+        '$option == sdtu_cadenMacFreelancer1',
+        'FireAll SDTUCadenExecReplies',
+    ),
+    'sdtuPostCadenNoTrust': (
+        'DialogOptionSelected',
+        '$option == sdtu_postCadenNoTrust',
+        'FireAll SDTUPostCadenNoTrustOpts',
+    ),
+    'sdtuPostCadenInterruption': (
+        'DialogOptionSelected',
+        '$option == sdtu_postCaden2',
+        '$option = sdtu_postCaden2opts 0\nFireBest DialogOptionSelected',
+    ),
+    'sdtuPostCadenInterruptionOptsA': (
+        'DialogOptionSelected',
+        '$option == sdtu_postCaden2opts',
+        '',
+    ),
+    'sdtuPostCadenInterruptionOptsB': (
+        'DialogOptionSelected',
+        f'$option == sdtu_postCaden2opts\n{SD_COMMISSION}',
+        '',
+    ),
+}
+DIALOG_ENTRIES = ARROYO_INESIS_ENTRIES | INESIS_ENTRIES | ZGR_ENTRIES | SDTU_ENTRIES
 
 FIELDS: dict[str, tuple[str, ...]] = {
     rid: ('text',) for rid in (*RELATIONSHIP, *SUPPORT, *TURN_IN, SURVEY)
@@ -405,6 +514,7 @@ FIELDS.update(
     {rid: tuple(columns.split()) for rid, (_, columns) in FLEET_ENTRIES.items()}
 )
 FIELDS.update(RETIRE_FIELDS)
+FIELDS.update(dict.fromkeys(SDTU_TOOLTIPS, ('script',)))
 FIELDS.update(
     {
         rid: tuple(columns.split())
@@ -603,9 +713,88 @@ def _check_retirement_routes(
     )
 
 
+def _check_sdtu_routes(
+    stock: dict[str, dict[str, str]], current: dict[str, dict[str, str]]
+) -> None:
+    for rows in (stock, current):
+        for rid, (trigger, gate, targets) in SDTU_TOOLTIPS.items():
+            hint = rows[rid]
+            lines = hint['script'].splitlines()
+            _require(
+                hint['trigger'] == trigger
+                and hint['conditions'] == SD_COMMISSION
+                and not hint['text']
+                and not hint['options']
+                and len(lines) == len(targets),
+                f'{rid}: SDTU 悬停提示入口不匹配',
+            )
+            for line, (publisher, option) in zip(lines, targets, strict=True):
+                row = rows.get(publisher, {})
+                _require(
+                    row.get('trigger') == trigger
+                    and row.get('conditions') == gate
+                    and re.fullmatch(rf'{option}:[^\r\n]+', row.get('options', ''))
+                    is not None
+                    and re.fullmatch(rf'SetTooltip {option} "[^"\r\n]+"', line)
+                    is not None,
+                    f'{rid}: SDTU 悬停目标或脚本不匹配',
+                )
+        for rid, controls in SDTU_ROUTES.items():
+            row = rows.get(rid, {})
+            _require(
+                tuple(row.get(c) for c in ('trigger', 'conditions', 'script'))
+                == controls,
+                f'{rid}: SDTU 委任分支派发不匹配',
+            )
+        _require(
+            tuple(
+                opt
+                for opt, _ in OPTION_LINE.findall(
+                    rows['sdtuNewsEndOptionsSD']['options']
+                )
+            )
+            == (
+                'sdtu_returnNewsEndGlory',
+                'sdtu_returnNewsEndLoyal',
+                'sdtu_returnNewsEndHull',
+            )
+            and rows['sdtuNewsEndGlory']['options'] == 'sdtu_returnNewsEnd:Continue',
+            'SDTU 结尾选项派发不匹配',
+        )
+        # The B menu adds one new choice to three RC8 choices. Do not export it whole.
+        common = (
+            'sdtu_postCadenInt2',
+            'sdtu_postCadenIntNotCheap',
+            'sdtu_postCadenIntBegPlease',
+        )
+        for suffix, expected in (
+            ('A', common),
+            ('B', ('sdtu_postCadenInt2sd', *common)),
+        ):
+            menu = rows[f'sdtuPostCadenInterruptionOpts{suffix}']['options']
+            _require(
+                len(menu.splitlines()) == len(expected)
+                and tuple(opt for opt, _ in OPTION_LINE.findall(menu)) == expected,
+                'SDTU 中断选项派发不匹配',
+            )
+        _require(
+            sum(
+                opt == 'sdtu_cadenMacFreelancer1'
+                for opt, _ in OPTION_LINE.findall(rows['sdtuCadenAgentAsks']['options'])
+            )
+            == 1
+            and rows['sdtuPostCadenSDcom']['options'] == 'sdtu_postCaden2:Continue'
+            and rows.get('sdtuPostCadenInt2', {}).get('conditions')
+            == '$option == sdtu_postCadenInt2'
+            and rows['sdtuPostCadenInt2'].get('trigger') == 'DialogOptionSelected',
+            'SDTU 委任选项入口或后续派发不匹配',
+        )
+
+
 def _check_dialog_routes(
     stock: dict[str, dict[str, str]], current: dict[str, dict[str, str]]
 ) -> None:
+    _check_sdtu_routes(stock, current)
     for rid, controls in ZGR_ROUTES.items():
         for rows in (stock, current):
             row = rows.get(rid, {})
@@ -655,6 +844,8 @@ def _check_dialog_routes(
         branch = 'Arroyo 询问 Inesis' if rid in ARROYO_INESIS_ENTRIES else 'Inesis 对话'
         if rid in ZGR_ENTRIES:
             branch = 'ZGR 对话'
+        elif rid in SDTU_ENTRIES:
+            branch = 'SDTU 对话'
         row = stock[rid]
         _require(
             row['trigger'] == trigger
@@ -696,7 +887,13 @@ def _check_new_display_source(
         for value in _display_parts(column, row[column])
         for part in (value, *value.split('\nOR\n'))
     }
-    for rid in (*FLEET_ENTRIES, SURVEY, *RETIRE_FIELDS, *DIALOG_ENTRIES):
+    for rid in (
+        *FLEET_ENTRIES,
+        SURVEY,
+        *RETIRE_FIELDS,
+        *SDTU_TOOLTIPS,
+        *DIALOG_ENTRIES,
+    ):
         for column in FIELDS[rid]:
             value = stock[rid][column]
             parts = _display_parts(column, value)
