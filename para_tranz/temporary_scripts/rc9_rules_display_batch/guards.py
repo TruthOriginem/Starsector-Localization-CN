@@ -137,8 +137,23 @@ def verify_batch_overlay(
         )
         assert stock_row is not None and overlay_row is not None
         for ctrl in CONTROL_FIELDS:
+            expected = stock_row.get(ctrl)
+            script_key = ('csv', RULES, f'rules.csv#{item.rule_id}$script')
+            if (
+                ctrl == 'script'
+                and item.rule_id in ('GS_ADVENTURERS_cont2Sel', 'GS_ACADEMY_cont7Sel')
+                and script_key in receipts
+            ):
+                require(
+                    expected == '$salvageLeaveText = Leave 0'
+                    and script_key in inventory
+                    and inventory[script_key].translation
+                    == '$salvageLeaveText = 离开 0',
+                    f'{key}: 打捞退出脚本来源变化',
+                )
+                expected = inventory[script_key].translation
             require(
-                stock_row.get(ctrl) == overlay_row.get(ctrl),
+                expected == overlay_row.get(ctrl),
                 f'{key}: overlay 控制字段 {ctrl} 偏离 stock',
             )
         field = item.field

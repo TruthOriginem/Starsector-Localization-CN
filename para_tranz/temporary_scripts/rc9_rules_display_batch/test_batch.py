@@ -73,7 +73,14 @@ class ManifestAndHoldIntegrityTests(unittest.TestCase):
             self.assertTrue(hold.reason.strip())
             self.assertTrue(hold.next_action.strip())
             self.assertNotIn(hold.canonical_key, closures)
-            self.assertNotIn(hold.canonical_key, RELOCATED)
+        self.assertEqual(
+            {key: RELOCATED[key] for key in self.manifest.held_keys & RELOCATED.keys()},
+            {
+                rule_key('plReynardHannanJoinSelNo', 'options'): (
+                    rule_key('plReynardHannanJoinSelNoMore', 'options'),
+                )
+            },
+        )
         self.assertNotIn(rule_key('CMSNTextSuitedPart1_persean', 'text'), closures)
 
         # Every approved text item must strictly reuse canonical old_translation.
@@ -184,6 +191,30 @@ class BatchGuardsAndNegativeControlsTests(unittest.TestCase):
         )
         self.overlay_rows = rule_rows(self.patch.patched_csv)
         self.receipts = set(self.manifest.approved_keys)
+
+    def test_salvage_assignment_requires_exact_receipt_and_script(self) -> None:
+        source = '$salvageLeaveText = Leave 0'
+        translated = '$salvageLeaveText = 离开 0'
+        for rid in ('GS_ADVENTURERS_cont2Sel', 'GS_ACADEMY_cont7Sel'):
+            with self.subTest(rule=rid):
+                key = rule_key(rid, 'script')
+                inv = self.inventory | {
+                    key: Candidate(
+                        *key, 'review_rule_action_or_markup', source, translated, source
+                    )
+                }
+                stock = self.stock_rows | {
+                    rid: self.stock_rows[rid] | {'script': source}
+                }
+                layer = self.overlay_rows | {
+                    rid: self.overlay_rows[rid] | {'script': translated}
+                }
+                verify_batch_overlay(inv, stock, layer, self.receipts | {key})
+                with self.assertRaises(ValueError):
+                    verify_batch_overlay(inv, stock, layer, self.receipts)
+                layer[rid]['script'] = translated + ' 1'
+                with self.assertRaises(ValueError):
+                    verify_batch_overlay(inv, stock, layer, self.receipts | {key})
 
     def test_roundtrip_reversibility_and_disjoint_audit_pass(self) -> None:
         verify_rule_receipts(self.stock_rows, self.overlay_rows, self.receipts)

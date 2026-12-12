@@ -134,6 +134,31 @@ REVISIONS = {
     ),
 }
 RECHECK = {
+    7861: (
+        'GABAPatherMainOptions$script',
+        'Bluffed Pather',
+        '核对同行者身份与安抚话术，旧译误作恐吓。保留物品变量及脚本参数。',
+    ),
+    7888: (
+        'GABAPirateMainOptions$script',
+        'Bluffed pirate',
+        '核对下游玩笑与吹捧话术，旧译误作恐吓。注意物品变量和尾部空格。',
+    ),
+    7997: (
+        'GARRPirateMainOptions$script',
+        'Bluffed pirate kidnapper',
+        '核对欺瞒对象和赎人语境，统一日志与突袭目标中的人物称谓。',
+    ),
+    8513: (
+        'dcomOpenMarket$script',
+        'Raid designated warehouse',
+        '核对 warehouse 所指的具体任务目标，旧译过于笼统。',
+    ),
+    9145: (
+        'rdsmDecivInteractionRaidOptions$script',
+        'swap the datacore',
+        '核对 swap 和 retrieve 的区别，旧译遗漏替换动作。',
+    ),
     7423: (
         'gaDataMissionTextDeciv$text',
         'take on a spaceship',

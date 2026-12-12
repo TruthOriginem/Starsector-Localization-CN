@@ -1200,6 +1200,9 @@ def main() -> None:
         from para_tranz.temporary_scripts.rc9_copyedit_typo.guards import (
             verify_audit_overlay as verify_typo,
         )
+        from para_tranz.temporary_scripts.rc9_display_assignments.guards import (
+            verify_audit_overlay as verify_assignments,
+        )
         from para_tranz.temporary_scripts.rc9_elek_comms.guards import (
             verify_overlay as verify_elek_comms,
         )
@@ -1211,6 +1214,9 @@ def main() -> None:
         )
         from para_tranz.temporary_scripts.rc9_paired_highlight.guards import (
             verify_audit_overlay as verify_paired,
+        )
+        from para_tranz.temporary_scripts.rc9_raid_objective_scripts.guards import (
+            verify_audit_overlay as verify_raid,
         )
         from para_tranz.temporary_scripts.rc9_scholarship_credit.guards import (
             verify_overlay as verify_scholarship,
@@ -1232,6 +1238,8 @@ def main() -> None:
         verify_reorder(inventory, stock, overlay, receipts)
         verify_spacing(inventory, stock, overlay, receipts)
         verify_fire_text(inventory, stock, overlay, receipts)
+        verify_raid(inventory, stock, overlay, receipts)
+        verify_assignments(inventory, stock, overlay, receipts)
         verify_paired(inventory, stock, overlay, receipts)
         verify_typo(inventory, stock, overlay, receipts)
         verify_paragraphs(stock, overlay, receipts)

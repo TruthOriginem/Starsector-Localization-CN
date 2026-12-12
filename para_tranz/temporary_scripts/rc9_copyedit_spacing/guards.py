@@ -991,9 +991,24 @@ def verify_overlay(
         o_row = overlay.get(spec.rule_id)
         require(o_row is not None, f'覆盖层缺少留审规则：{spec.rule_id}')
         assert o_row is not None
+        expected_script = s_row.get('script')
+        raid_key = ('csv', RULES, 'rules.csv#sdtuUmbraRaidStart$script')
+        if spec.index == 10831 and raid_key in receipts:
+            from para_tranz.temporary_scripts.rc9_raid_objective_scripts.guards import (
+                load_manifest as load_raids,
+            )
+
+            raid = next(e for e in load_raids().approved if e.index == 10830)
+            require(
+                raid.source == expected_script
+                and raid_key in inventory
+                and inventory[raid_key].translation == raid.translation,
+                '双面特工突袭目标或回执来源变化',
+            )
+            expected_script = raid.translation
         require(
             o_row.get('text') == s_row.get('text')
-            and o_row.get('script') == s_row.get('script')
+            and o_row.get('script') == expected_script
             and o_row.get('trigger') == s_row.get('trigger')
             and o_row.get('conditions') == s_row.get('conditions'),
             f'{spec.rule_id}: 留审规则正文或控制字段必须保持 RC9 原版不变',

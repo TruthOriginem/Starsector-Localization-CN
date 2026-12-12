@@ -417,6 +417,33 @@ class CopyeditSpacingTests(unittest.TestCase):
 
             # Negative control 1: partial receipt set rejected by verify_overlay.
             inv_map = {(r[0], r[1], r[2]): Candidate(*r) for r in inv_raw}
+            from para_tranz.temporary_scripts.rc9_raid_objective_scripts.guards import (
+                load_manifest as load_raids,
+            )
+
+            raid = next(e for e in load_raids().approved if e.index == 10830)
+            rid = raid.rule_id
+            key = raid.canonical_key
+            raid_inv = inv_map | {
+                key: Candidate(
+                    *key,
+                    'review_rule_action_or_markup',
+                    raid.source,
+                    raid.translation,
+                    raid.source,
+                )
+            }
+            stock = stock_tbl | {rid: stock_tbl[rid] | {'script': raid.source}}
+            layer = cand_tbl | {rid: cand_tbl[rid] | {'script': raid.translation}}
+            receipts = set(guards.TARGET_KEYS) | {key}
+            guards.verify_overlay(raid_inv, stock, layer, receipts)
+            with self.assertRaises(ReviewRequired):
+                guards.verify_overlay(raid_inv, stock, layer, receipts - {key})
+            for field in ('script', 'text', 'conditions'):
+                with self.subTest(field=field), self.assertRaises(ReviewRequired):
+                    bad = layer | {rid: layer[rid] | {field: layer[rid][field] + '!'}}
+                    guards.verify_overlay(raid_inv, stock, bad, receipts)
+
             partial = set(guards.TARGET_KEYS[:-1])
             with self.assertRaises(ReviewRequired):
                 guards.verify_overlay(
