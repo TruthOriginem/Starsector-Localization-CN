@@ -33,6 +33,10 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 `$CheckedLayer` 指向完整隔离层，输出目录须尚不存在且位于 TEMP 下。对账复用上述非规则核销证据及各批写入守卫，不以规则差分代替定向行为验证。
 
+## RC9 新增非规则映射词条
+
+[独立导出器](../../para_tranz/temporary_scripts/rc9_nonrule_new_terms/README.md)对照 RC8 原版、现有映射、隔离层及词条台账，发现 138 个新增非规则键。七份 `stage: 0` 空译草稿含 103 个新增待译字段和 2 个小行星基地语法留审字段；另 29 个有同文旧译的候选独立验证，2 个势力称谓由既有生成器覆盖，图鉴解锁标记与纯数值高亮各 1 个不翻译。新增键不增加 17,847 条旧译的分母，也不包含未映射文件或 Jar。
+
 ## RC9 新增规则词条
 
 [新增规则导出](../../para_tranz/temporary_scripts/export_rc9_new_rule_terms.py)将 162 个 RC9 显示字段纳入待译或复核（80 格正文、48 格选项、34 格脚本）：阿喀琉斯势力关系与卢德左径 AI 核心交付共 13 段正文，扩展模式开局 8 个标签和悬停字段，舰队支援 18 个字段（8 段正文、6 格选项、4 格禁用提示），另有 1 条勘探完成后由 `CheckNoColonization` 显示的禁建殖民地提示，退役对话的 63 个显示字段，Arroyo 询问 Faro Inesis 分支的 11 个显示字段（6 段正文、5 格选项），Faro Inesis 本人对话的 26 个显示字段（20 格正文、6 格选项），ZGR 的 2 格正文，SDTU 辛达强权委任分支的 7 个字段（4 格正文、1 格选项、2 格悬停脚本），gaDHO 阵列调查的 3 格正文和 2 格选项，安德拉达赠书的 2 格脚本，以及 Hannan 拒绝入盟分支的 6 格拆分和改源词条。
