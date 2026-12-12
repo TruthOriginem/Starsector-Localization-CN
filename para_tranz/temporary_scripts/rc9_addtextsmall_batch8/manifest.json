@@ -1,0 +1,37 @@
+[
+  {
+    "index": 11214,
+    "key": "rules.csv#anhDiktatPatrolMixedEnd$script",
+    "id": "anhDiktatPatrolMixedEnd",
+    "source": "AddTextSmall \"Delivered possible Volturnian Resistance member to the Sindrian Diktat\" highlight\nCall $entity.anh_ref makeUnimportant\n$entity.ignorePlayerCommRequests = true\nAddCredits 8000\nAdjustRepActivePerson FRIENDLY 5\nAdjustRep $personFaction.id COOPERATIVE 2\n$global.anh_handedOverRobedMan = true\nMakeOtherFleetGoAway true\nMakeOtherFleetNonHostile true\nMakeOtherFleetAvoidContact true",
+    "translation": "AddTextSmall \"把可能是 Volturn 反抗军的人员交给了 辛达强权\" highlight\nCall $entity.anh_ref makeUnimportant\n$entity.ignorePlayerCommRequests = true\nAddCredits 8000\nAdjustRepActivePerson FRIENDLY 5\nAdjustRep $personFaction.id COOPERATIVE 2\n$global.anh_handedOverRobedMan = true\nMakeOtherFleetGoAway true\nMakeOtherFleetNonHostile true\nMakeOtherFleetAvoidContact true"
+  },
+  {
+    "index": 11929,
+    "key": "rules.csv#SDMakeDealSel$script",
+    "id": "SDMakeDealSel",
+    "source": "AddTextSmall \"Earmarks 50% of your fuel export gross profits for the Diktat\" highlight",
+    "translation": "AddTextSmall \"将 50% 燃料产业毛利润交给 辛达强权\" highlight"
+  },
+  {
+    "index": 11940,
+    "key": "rules.csv#SDMakeDealSelCom2$script",
+    "id": "SDMakeDealSelCom2",
+    "source": "AddTextSmall \"Earmarks 50% of your fuel export gross profits for the Diktat\" highlight\nFireAll SDMakeDealSelComOptions",
+    "translation": "AddTextSmall \"将 50% 燃料产业毛利润交给 辛达强权\" highlight\nFireAll SDMakeDealSelComOptions"
+  },
+  {
+    "index": 11950,
+    "key": "rules.csv#SDHAmakeDealSelComReject2$script",
+    "id": "SDHAmakeDealSelComReject2",
+    "source": "Commission resignNoPenalty\nAddTextSmall \"Sindrian Diktat commission lost\" bad\nAdjustRepActivePerson VENGEFUL -20\nAdjustRep sindrian_diktat INHOSPITABLE -80",
+    "translation": "Commission resignNoPenalty\nAddTextSmall \"失去 辛达强权 的雇佣协议\" bad\nAdjustRepActivePerson VENGEFUL -20\nAdjustRep sindrian_diktat INHOSPITABLE -80"
+  },
+  {
+    "index": 12785,
+    "key": "rules.csv#mk1_explore8$script",
+    "id": "mk1_explore8",
+    "source": "AddTextSmall \"T H R E A T  D E T E C T E D\" bad\nAddTextSmall \"T H R E A T  D E T E C T E D\" bad\nAddTextSmall \"T H R E A T  D E T E C T E D\" bad\nAddTextSmall \"T H R E A T  D E T E C T E D\" bad\nAddTextSmall \"T H R E A T  D E T E C T E D\" bad\nSalvageSpecialInteraction",
+    "translation": "AddTextSmall \"侦 测 到 威 胁\" bad\nAddTextSmall \"侦 测 到 威 胁\" bad\nAddTextSmall \"侦 测 到 威 胁\" bad\nAddTextSmall \"侦 测 到 威 胁\" bad\nAddTextSmall \"侦 测 到 威 胁\" bad\nSalvageSpecialInteraction"
+  }
+]
