@@ -1,0 +1,65 @@
+[
+  {
+    "index": 9147,
+    "key": "rules.csv#rdsmFinishedRaid$script",
+    "id": "rdsmFinishedRaid",
+    "source": "$global.rdsm_gotData = true\nAddTextSmall \"Acquired $rdsm_megacorpName datacore\" highlight\nCall $global.rdsm_ref updateStage\nShowImageVisual salvor_ruins",
+    "translation": "$global.rdsm_gotData = true\nAddTextSmall \"获得了 $rdsm_megacorpName 的数据核心\" highlight\nCall $global.rdsm_ref updateStage\nShowImageVisual salvor_ruins"
+  },
+  {
+    "index": 9156,
+    "key": "rules.csv#rdsmPlanetGetDataDistraction2$script",
+    "id": "rdsmPlanetGetDataDistraction2",
+    "source": "$global.rdsm_gotData = true\nAddTextSmall \"Acquired $rdsm_megacorpName datacore\" highlight\nCall $global.rdsm_ref updateStage",
+    "translation": "$global.rdsm_gotData = true\nAddTextSmall \"获得了 $rdsm_megacorpName 的数据核心\" highlight\nCall $global.rdsm_ref updateStage"
+  },
+  {
+    "index": 9160,
+    "key": "rules.csv#rdsmreturnToContact2$script",
+    "id": "rdsmreturnToContact2",
+    "source": "$global.rdsm_returnedData = true 0\nAddTextSmall \"Transferred datacore\" highlight\nCall $global.rdsm_ref updateStage\nFireAll PopulateOptions",
+    "translation": "$global.rdsm_returnedData = true 0\nAddTextSmall \"已移交数据核心\" highlight\nCall $global.rdsm_ref updateStage\nFireAll PopulateOptions"
+  },
+  {
+    "index": 9173,
+    "key": "rules.csv#RSOMfakeAccept$script",
+    "id": "RSOMfakeAccept",
+    "source": "AddTextSmall \"Received IFF codes for rival smuggler's outpost\" highlight\n$option = contact_accept 0\nFireBest DialogOptionSelected",
+    "translation": "AddTextSmall \"已接收到敌对走私者据点的 IFF 代码\" highlight\n$option = contact_accept 0\nFireBest DialogOptionSelected"
+  },
+  {
+    "index": 9179,
+    "key": "rules.csv#rsomDidRaidOutro$script",
+    "id": "rsomDidRaidOutro",
+    "source": "AddTextSmall \"Plundered outpost\" highlight\nAddCommodity $rsom_productID $rsom_quantity\nCall $global.rsom_ref updateStage\nFireAll PopulateOptions\nShowDefaultVisual",
+    "translation": "AddTextSmall \"掠夺据点\" highlight\nAddCommodity $rsom_productID $rsom_quantity\nCall $global.rsom_ref updateStage\nFireAll PopulateOptions\nShowDefaultVisual"
+  },
+  {
+    "index": 9207,
+    "key": "rules.csv#rsomAvoidCombatOutro$script",
+    "id": "rsomAvoidCombatOutro",
+    "source": "$global.rsom_raidedOutpost = true\nAddTextSmall \"Plundered outpost\" highlight\nAddCommodity $rsom_productID $rsom_quantity\nCall $global.rsom_ref updateStage\nFireAll PopulateOptions\nShowDefaultVisual",
+    "translation": "$global.rsom_raidedOutpost = true\nAddTextSmall \"掠夺据点\" highlight\nAddCommodity $rsom_productID $rsom_quantity\nCall $global.rsom_ref updateStage\nFireAll PopulateOptions\nShowDefaultVisual"
+  },
+  {
+    "index": 9456,
+    "key": "rules.csv#defaultDaudHolo2$script",
+    "id": "defaultDaudHolo2",
+    "source": "$gotHoloExperience = true\n$player.gotHegemonyHoloExperience = true\nAddTextSmall \"Received Hegemony 150th anniversary holo experience\" highlight\nFireAll PopulateOptions",
+    "translation": "$gotHoloExperience = true\n$player.gotHegemonyHoloExperience = true\nAddTextSmall \"获得了霸主 150 周年纪念活动全息体验影像\" highlight\nFireAll PopulateOptions"
+  },
+  {
+    "index": 10206,
+    "key": "rules.csv#ZGRmakePitch9both2$script",
+    "id": "ZGRmakePitch9both2",
+    "source": "AddTextSmall \"Transferred 'Threat' encounter data\" highlight\nAddTextSmall \"Transferred anomalous encounter data\" highlight\n$global.gaveZGRthreatData = true\n$global.gaveZGRdwellerData = true\n$option = zgr_makePitch9both2aside 0\nFireBest DialogOptionSelected",
+    "translation": "AddTextSmall \"已传输 '威胁' 的遭遇数据\" highlight\nAddTextSmall \"已传输异常遭遇数据\" highlight\n$global.gaveZGRthreatData = true\n$global.gaveZGRdwellerData = true\n$option = zgr_makePitch9both2aside 0\nFireBest DialogOptionSelected"
+  },
+  {
+    "index": 10217,
+    "key": "rules.csv#ZGRstartPitch9threat2$script",
+    "id": "ZGRstartPitch9threat2",
+    "source": "AddTextSmall \"Transferred anomalous encounter data\" highlight\n$global.gaveZGRthreatData = true\n$option = zgr_makePitch9threat3 0\nFireBest DialogOptionSelected",
+    "translation": "AddTextSmall \"已传输异常遭遇数据\" highlight\n$global.gaveZGRthreatData = true\n$option = zgr_makePitch9threat3 0\nFireBest DialogOptionSelected"
+  }
+]
