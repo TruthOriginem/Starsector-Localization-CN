@@ -6,7 +6,7 @@ RC8 `#13033`（`gaDHOjustFoundArray5$script`）原文和旧译均比 RC9 多一�
 
 | 条件 | 命中规则 | 待译范围 |
 | --- | --- | --- |
-| 两个标记均未设置 | `gaDHOjustFoundArray5` | 无新增字段。`#13034` 旧译改变 `$PlayerSirOrMadam` 大小写，继续留审 |
+| 两个标记均未设置 | `gaDHOjustFoundArray5` | 无新增字段。`#13034` 旧译改变 `$PlayerSirOrMadam` 大小写，与 `#13023` 联审，分别按同源和改源导出空译正文 |
 | 仅 `gaDHO_rejectedOffer` | `gaDHOjustFoundArray5alt` | 正文。选项中前往深渊的标签已有旧源，重谈的标签是新增内容，整格留审 |
 | `gaDHO_declinedTwice2`，不论前一标记是否设置 | `gaDHOjustFoundArray5alt2`（`score:100`） | 正文及唯一的前往坐标选项 |
 

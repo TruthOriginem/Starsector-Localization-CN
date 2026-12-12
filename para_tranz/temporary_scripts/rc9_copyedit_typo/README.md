@@ -6,6 +6,8 @@
 - **留审保持原版（`pending`）**：**15** 格（含语义/数值冲突、反义误译、术语偏差、孤立花括号/单引号与多余/缺失 `$` 变量等，不写入且不写回执）
 - 兼容任意后继基底：不锁定 `overlay` 文件总数，亦不锁定目标规则的旁列（`script` / `options`）。
 
+[Elek 三格勘误](elek.py)独立于这 52 格。`#12916` 只改所有格拼写；没有获知赞助人线索时才走 `3d`，只知道赞助人存在时由 `3c` 优先。`#13141、#13142` 只改 `marvellous` 的拼法，两条回复相同，但必须分别增加 `ethosKnowledge` 和 `ethosLiar`。三格均与 RC8 逐列对照，要求控制列不变、两段正文逐字复用、回执同时存在或同时缺席。重放时以尚未写入三格的候选为 `--base`，运行下方第 1 步时将模块名换为 `rc9_copyedit_typo.elek`，然后运行共享全量审计。37 格专用增量审计与探针不适用于这三格。
+
 ## 核准与留审统计（37 写入 / 15 留审）
 
 ### 核准原样复用（37 格）
@@ -45,8 +47,8 @@
 $env:PYTHONDONTWRITEBYTECODE = '1'
 $Core = 'F:/Game/Starsector/0985-RC9/starsector-core'
 $Stock = "$Core/data/campaign/rules.csv"
-$Base = (Get-Content "$env:TEMP/starsector-rc9-remaining-data-f531f795/checked-data-layer-pointer.txt" -Raw).Trim()
-$BaseAudit = (Get-Content "$env:TEMP/starsector-rc9-remaining-data-f531f795/checked-data-audit-pointer.txt" -Raw).Trim()
+$Base = "$env:TEMP/rc9-display110-2783ce3e/tooltip_scripts/candidate"
+$BaseAudit = "$env:TEMP/rc9-display110-2783ce3e/tooltip_scripts/audit"
 $Use = (Get-Content "$env:TEMP/starsector-rc9-current-use-audit.txt" -Raw).Trim()
 $Inv = "$Use/data-inventory-checked/data-audit.json"
 $Formal = (Get-Content "$Use/latest-formal-v3-replay.txt" -Raw).Trim()

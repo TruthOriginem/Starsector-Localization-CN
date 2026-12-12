@@ -59,6 +59,12 @@ REVISIONS = {
         'of, of, of wealth',
         '注意反复停顿和感叹语气，通讯切断的动作已单独成段。',
     ),
+    13023: (
+        'gaDHOjustFoundArray2$text',
+        "$PlayerSirOrMadam. It's clean.",
+        '首句保留 $PlayerSirOrMadam 的大写 P，旧译会把英文称谓变成小写。'
+        '按新版去掉正文末尾换行。',
+    ),
     13095: (
         'gaDHOvisitElekAltIntroA2b$text',
         "it's very...",
@@ -268,6 +274,12 @@ FOLLOWUP_RECHECK = {
 RECHECK = {
     **OPTION_RECHECK,
     **FOLLOWUP_RECHECK,
+    13034: (
+        'gaDHOjustFoundArray5$text',
+        '$PlayerSirOrMadam.',
+        '与 gaDHOjustFoundArray2 联审首句称谓，保留 $PlayerSirOrMadam 的大写 P。'
+        '区分两个拒绝分支的末段，不改同行坐标脚本。',
+    ),
     740: (
         'StrandedInDeepSpace2$script',
         'SetTextHighlights "Transverse Jump"',

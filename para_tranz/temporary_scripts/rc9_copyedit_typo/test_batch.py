@@ -18,7 +18,7 @@ from para_tranz.temporary_scripts.migrate_data_batch import (
 )
 from para_tranz.temporary_scripts.rule_data_guards import rule_rows
 
-from . import guards
+from . import elek, guards
 from .replay import replay
 
 REPO = Path(__file__).resolve().parents[3]
@@ -303,6 +303,47 @@ def _build_fixture(root: Path, *, extra_overlay_files: int = 0) -> dict[str, Pat
         'base': base_dir,
         'inventory': inv_path,
     }
+
+
+class TestElekSpelling(unittest.TestCase):
+    def test_only_spelling_changes(self) -> None:
+        old = rule_rows(guards.read_rules_file(REPO / 'original' / RULES))
+        stock = {
+            rid: {**old[rid], 'text': old[rid]['text'].replace(before, after)}
+            for rid, before, after in elek.SPECS.values()
+        }
+        batch = elek.approvals(stock)
+        self.assertEqual([item.key for item in batch], [k[2] for k in elek.KEYS])
+        for field in ('conditions', 'text', 'script', 'options'):
+            with self.subTest(field=field), self.assertRaises(ReviewRequired):
+                row = stock[elek.PAYMENT]
+                elek.approvals(
+                    {**stock, elek.PAYMENT: {**row, field: row[field] + '!'}}
+                )
+
+    def test_complete_receipts_and_controls(self) -> None:
+        if not all(k in os.environ for k in ('RC9_INVENTORY', 'RC9_STOCK_RULES')):
+            self.skipTest('需要 RC9 盘点和主表')
+        inventory = elek.read_inventory(Path(os.environ['RC9_INVENTORY']))
+        stock = rule_rows(guards.read_rules_file(Path(os.environ['RC9_STOCK_RULES'])))
+        batch = elek.approvals(stock)
+        translated = {
+            i.rule_id: {**stock[i.rule_id], 'text': i.translation} for i in batch
+        }
+        keys = set(elek.KEYS)
+        self.assertFalse(elek.verify_overlay(inventory, stock, stock, set()))
+        self.assertTrue(elek.verify_overlay(inventory, stock, translated, keys))
+        for item, key in zip(batch, elek.KEYS, strict=True):
+            partial = {**translated, item.rule_id: stock[item.rule_id]}
+            for receipts in (keys, keys - {key}):
+                with (
+                    self.subTest(key=key, count=len(receipts)),
+                    self.assertRaises(ReviewRequired),
+                ):
+                    elek.verify_overlay(inventory, stock, partial, receipts)
+        translated[elek.PAYMENT]['script'] = stock[elek.PAYMENT + 'Lie']['script']
+        with self.assertRaises(ReviewRequired):
+            elek.verify_overlay(inventory, stock, translated, keys)
 
 
 class TestCopyeditTypoBatch(unittest.TestCase):

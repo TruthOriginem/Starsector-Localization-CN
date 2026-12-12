@@ -1200,6 +1200,9 @@ def main() -> None:
         from para_tranz.temporary_scripts.rc9_copyedit_spacing.guards import (
             verify_overlay as verify_spacing,
         )
+        from para_tranz.temporary_scripts.rc9_copyedit_typo.elek import (
+            verify_overlay as verify_elek_spelling,
+        )
         from para_tranz.temporary_scripts.rc9_copyedit_typo.guards import (
             verify_audit_overlay as verify_typo,
         )
@@ -1261,6 +1264,7 @@ def main() -> None:
         verify_withdrawal(inventory, stock, overlay, receipts)
         verify_paired(inventory, stock, overlay, receipts)
         verify_typo(inventory, stock, overlay, receipts)
+        verify_elek_spelling(inventory, stock, overlay, receipts)
         verify_paragraphs(stock, overlay, receipts)
         verify_map_titles(inventory, stock, overlay, receipts)
         verify_story_options(inventory, stock, overlay, receipts)
