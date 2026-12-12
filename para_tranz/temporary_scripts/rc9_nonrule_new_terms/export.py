@@ -7,7 +7,7 @@ import csv
 import json
 import re
 import tempfile
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -494,6 +494,28 @@ def export(
         verified_nonrule_keys=verified_nonrule_keys,
     )
 
+    # A matching RC8 label alone never proves that the RC9 field was written.
+    expanded = {
+        (path, key): row['key']
+        for row in audit_rows
+        if row.get('resolution', {}).get('status') == 'verified_write'
+        for _, path, key in row['resolution'].get('additional_targets', [])
+    }
+    reuse_status = {}
+    for spec in REUSABLE_SAME_SOURCE:
+        pair = (spec.path, spec.key)
+        written = pair in verified_nonrule_keys
+        _require(
+            (not written and pair not in expanded)
+            or (written and expanded.get(pair) == spec.source_key),
+            f'新增同源字段的回执与审计去向不符：{spec.key}',
+        )
+        if spec.control_sensitive:
+            _require(not written, f'不得替换参与判等的英文原值：{spec.key}')
+            reuse_status[spec.key] = 'control_review'
+        else:
+            reuse_status[spec.key] = 'verified_write' if written else 'candidate'
+
     grouped_entries = _generate_stage0_entries(discovered)
     output.mkdir(parents=True, exist_ok=False)
 
@@ -512,7 +534,7 @@ def export(
         'total_discovered': len(discovered),
         'already_handled': len(ALREADY_HANDLED),
         'non_translatable': len(NON_TRANSLATABLE),
-        'reusable_same_source': len(REUSABLE_SAME_SOURCE),
+        'same_source_status': dict(Counter(reuse_status.values())),
         'exported': sum(counts_by_file.values()),
         'exported_by_file': counts_by_file,
         'grammar_review_keys': sorted(GRAMMAR_REVIEW),
@@ -530,6 +552,7 @@ def export(
                 'key': x.key,
                 'source_output_file': x.source_output_file,
                 'source_key': x.source_key,
+                'status': reuse_status[x.key],
                 'rationale': x.rationale,
             }
             for x in REUSABLE_SAME_SOURCE

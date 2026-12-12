@@ -8,7 +8,7 @@
 
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
-| 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，共 672 个文件 |
+| 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，按旧键计数；另扩展 23 格，新增 4 个装配覆盖文件 |
 | 已隔离试写规则译文 | 11,432 | 5,380 条旧选项、5,771 条旧正文、281 条脚本的显示参数；实际写入 5,387 个选项、5,774 个正文、284 个脚本字段 |
 | 规则同源候选待核对 | 988 | 保留逐条留审原因 |
 | 规则原文变化或旧锚点未命中 | 295 | 单独判断用途、改词与 ID 变化 |
@@ -16,7 +16,7 @@
 | 规则已核销，不重复写入 | 39 | 6 个旧 DevBar 字段、1 个 Siyavong 开场断通讯字段、1 个旧军官满编拒绝招募字段、8 个旧 Standfast 捐赠字段、6 个旧 Caden 字段、2 个辛达惩戒远征说谎独白和 1 个 Yaribay 旧等待提醒退出字段（`YaribayFollowupNotDone$options`）不再加载；3 个原规则仍在役但选项格全为 `#` 注释的字段及 4 个仅注释行有译文的脚本核销 `not_loaded`；1 个佣兵离开选项已由通用同译文覆盖；6 个 Umbra 字段随同译旧键合流 |
 | **合计** | **17,847** | **16,520 条旧译已试写，44 条已核销，1,283 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 16,533 个写入回执对应 16,520 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。第四组 15 条正文的核对与复跑见[该批说明](data_migration_rule_text_fourth40_note.md)。同源 `AddTextSmall` 已写入八批共 72 条既有译文，只替换脚本显示参数。[首批 18 条](../../para_tranz/temporary_scripts/rc9_addtextsmall18/README.md)保留 `#488`、`#1010` 和 `#2307` 正文待审；[第二批 5 条](data_migration_rule_script_addtextsmall_batch2.md)保留 Nile Virens 相关七条待审；[第三批 9 条](data_migration_rule_script_addtextsmall_batch3.md)保留 `#4899` 待审，未放宽同行正文的脚本守卫；[第四批 9 条](data_migration_rule_script_addtextsmall_batch4.md)保留 `#6586` 待审（含 `Highlight` 改词且同行 `#6587` `$text` 仍为 `pending`）；[第五批 8 条](data_migration_rule_script_addtextsmall_batch5.md)保留 `#8734`（同时改写 `AddPopGrowth` 显示参数）待审；[第六批 9 条](data_migration_rule_script_addtextsmall_batch6.md)包含 10 处小字显示，`#9062` 的注释译文已核销；[第七批 9 条](data_migration_rule_script_addtextsmall_batch7.md)保留 `#11066` 与 `#11067` 待审，旧译同时改动高亮参数，同行正文仍为英文；[第八批 5 条](data_migration_rule_script_addtextsmall_batch8.md)包含 9 处小字显示，`#11823`、`#11853` 同时改动悬停提示及高亮，`#12782` 同时改动 `AddText`，三条均留审。同源小字脚本已筛查至清单末尾。[第五组](data_migration_rule_text_fifth40_note.md)仅写入 `#4997`，其余 39 条仍待审。待查均为规则：同源 621、同源但需核对动作或标记 367、改词 247、缺旧锚 48。[首遍逐条决策](../../para_tranz/temporary_scripts/rc9_firstpass/)首遍当时包含 2,039 个写入和 1,502 个留审原因；完整隔离层的 674 个文件中，673 个与基线逐字节相同。原生读取器核对 10,627 个规则 ID 及精确的 2,039 个显示字段差异。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 16,556 个写入回执对应 16,520 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。第四组 15 条正文的核对与复跑见[该批说明](data_migration_rule_text_fourth40_note.md)。同源 `AddTextSmall` 已写入八批共 72 条既有译文，只替换脚本显示参数。[首批 18 条](../../para_tranz/temporary_scripts/rc9_addtextsmall18/README.md)保留 `#488`、`#1010` 和 `#2307` 正文待审；[第二批 5 条](data_migration_rule_script_addtextsmall_batch2.md)保留 Nile Virens 相关七条待审；[第三批 9 条](data_migration_rule_script_addtextsmall_batch3.md)保留 `#4899` 待审，未放宽同行正文的脚本守卫；[第四批 9 条](data_migration_rule_script_addtextsmall_batch4.md)保留 `#6586` 待审（含 `Highlight` 改词且同行 `#6587` `$text` 仍为 `pending`）；[第五批 8 条](data_migration_rule_script_addtextsmall_batch5.md)保留 `#8734`（同时改写 `AddPopGrowth` 显示参数）待审；[第六批 9 条](data_migration_rule_script_addtextsmall_batch6.md)包含 10 处小字显示，`#9062` 的注释译文已核销；[第七批 9 条](data_migration_rule_script_addtextsmall_batch7.md)保留 `#11066` 与 `#11067` 待审，旧译同时改动高亮参数，同行正文仍为英文；[第八批 5 条](data_migration_rule_script_addtextsmall_batch8.md)包含 9 处小字显示，`#11823`、`#11853` 同时改动悬停提示及高亮，`#12782` 同时改动 `AddText`，三条均留审。同源小字脚本已筛查至清单末尾。[第五组](data_migration_rule_text_fifth40_note.md)仅写入 `#4997`，其余 39 条仍待审。待查均为规则：同源 621、同源但需核对动作或标记 367、改词 247、缺旧锚 48。[首遍逐条决策](../../para_tranz/temporary_scripts/rc9_firstpass/)首遍当时包含 2,039 个写入和 1,502 个留审原因；完整隔离层的 674 个文件中，673 个与基线逐字节相同。原生读取器核对 10,627 个规则 ID 及精确的 2,039 个显示字段差异。
 
 [脚本注释核验](../../para_tranz/temporary_scripts/VerifyCommentedRuleScripts.java)覆盖 `#7221`、`#7233`、`#8407`、`#9062`。RC8 译文只改动 5 行注释，RC9 原版和隔离层仍执行 `zalCommHack` 与 `KantaCMD loseProtection`，后两格无可执行表达式。仅在临时副本删除 5 个注释符后，原生解析才增加 5 条命令。核销仅针对未加载的译文，不删除规则、不生成回执或新词条。
 
@@ -37,7 +37,11 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ## RC9 新增非规则映射词条
 
-[独立导出器](../../para_tranz/temporary_scripts/rc9_nonrule_new_terms/README.md)对照 RC8 原版、现有映射、隔离层及词条台账，发现 138 个新增非规则键。七份 `stage: 0` 空译草稿含 103 个新增待译字段和 2 个小行星基地语法留审字段；另 29 个有同文旧译的候选独立验证，2 个势力称谓由既有生成器覆盖，图鉴解锁标记与纯数值高亮各 1 个不翻译。新增键不增加 17,847 条旧译的分母，也不包含未映射文件或 Jar。
+[独立导出器](../../para_tranz/temporary_scripts/rc9_nonrule_new_terms/README.md)对照 RC8 原版、现有映射、隔离层及词条台账，发现 138 个新增非规则键。七份 `stage: 0` 空译草稿含 103 个新增待译字段和 2 个小行星基地语法留审字段；另 29 个同文候选中 23 格已复用、6 格因英文判等保留原值，2 个势力称谓由既有生成器覆盖，图鉴解锁标记与纯数值高亮各 1 个不翻译。新增键不增加 17,847 条旧译的分母，也不包含未映射文件或 Jar。
+
+[职级与装配](../../para_tranz/temporary_scripts/rc9_rank_variant_extensions/README.md)复用 4 个职级或职务名称和 4 个装配名；[图鉴与 Volturn](../../para_tranz/temporary_scripts/rc9_description_extensions/README.md)复用 11 个受限图鉴说明和 4 个行星首段。9 个旧源键通过 `additional_targets` 关联 23 条回执，完整层共 678 个覆盖文件。原生三端回读 42 个职级、75 个职务、724 个装配和 772 条描述。三端均提示 `flare`、`module_hightech_decor` 缺少船体表记录，未出现新增装载错误。`mudskipper2_Starting` 的装配名已译，合成舰名末尾 `Frigate` 仍待核查。
+
+6 个 Threat 舰船 `text2` 同时用于显示和控制：`ui.impl.L$1.createImpl` 比较小写英文 `unidentified vessel` 后转读 `text3`，直接替换会改变分支。保留英文并标记 `control_review`，不计为已迁或普通待译。
 
 ## RC9 新增规则词条
 

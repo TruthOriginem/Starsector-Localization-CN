@@ -8,7 +8,8 @@
 | --- | ---: | --- | --- |
 | 已由既有脚本处理 | 2 | 去重不导出 | 与 `rc9_faction_new_fields` 重复 |
 | 内部控制标记 / 纯数值占位 | 2 | 排除不导出 | 图鉴解锁开关与纯数字高亮参数 |
-| 同源旧译候选 | 29 | 另列清单 | 有同文非空旧译，仍须核对实际用途和旧译质量 |
+| 同源扩展 | 23 | 按回执和审计去向核实 | 8 格职级和装配，15 格图鉴和行星介绍 |
+| 显示兼控制 | 6 | 保留原值 | Threat 舰船的 `text2` 参与英文判等 |
 | 新增待译或复核字段 | 105 | 生成 `stage: 0` 空译 | 按项目既有 loader 与映射路径导出 |
 
 ## 导出明细（105 条 `stage: 0` 空译）
@@ -43,7 +44,9 @@
 | `data/strings/descriptions.csv` | `descriptions.csv#('distant_asteroid', 'GALLERY')$text3` | `unlocked` | `CodexDataV2$23.isLocked()` 检查 `getText3().toLowerCase().contains("unlocked")`，属内部解锁控制标记，不可翻译 |
 | `data/weapons/weapon_data.csv` | `weapon_data.csv#taclaser$customPrimaryHL` | `3% \| 6% \| 8% \| 10% \| 4` | 纯数值与符号高亮参数，不含英文，`CsvFile` 自动判为 `stage: 1` 留空 |
 
-### 3. 同源旧译候选（29 条，需独立验证）
+### 3. 同文旧译来源（23 格复用，6 格保留英文）
+
+`summary.json` 按实际输入层将下列各项标成 `candidate`、`verified_write` 或 `control_review`。前六格 `Unidentified Vessel` 的旧译只作来源见证，不能直接写回。
 
 | 词条键 | 原文 | 同源旧译来源键（`para_tranz/output`） | 现有旧译 |
 | --- | --- | --- | --- |

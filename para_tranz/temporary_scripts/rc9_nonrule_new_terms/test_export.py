@@ -633,7 +633,9 @@ class TestRc9NonruleNewTerms(unittest.TestCase):
         self.assertEqual(summary['total_discovered'], 138)
         self.assertEqual(summary['already_handled'], 2)
         self.assertEqual(summary['non_translatable'], 2)
-        self.assertEqual(summary['reusable_same_source'], 29)
+        self.assertEqual(
+            summary['same_source_status'], {'control_review': 6, 'candidate': 23}
+        )
         self.assertEqual(summary['exported'], 105)
 
         grammar = [
@@ -651,6 +653,28 @@ class TestRc9NonruleNewTerms(unittest.TestCase):
             },
         )
         self.assertEqual(summary['grammar_review_keys'], sorted(e.key for e in grammar))
+
+    def test_reuse_requires_matching_audit_target_and_protects_sentinel(self) -> None:
+        spec = next(x for x in manifest.REUSABLE_SAME_SOURCE if x.control_sensitive)
+        target = ['csv', spec.path, spec.key]
+        _write_json(self.cand / 'verified-mapped.json', [[*target, 'verified_write']])
+        with self.assertRaisesRegex(exporter.ExportRejected, '回执与审计去向不符'):
+            self._run_export('out-orphan-receipt')
+        _write_json(
+            self.audit / 'mapped-dispositions.json',
+            [
+                {
+                    'path': spec.path,
+                    'key': spec.source_key,
+                    'resolution': {
+                        'status': 'verified_write',
+                        'additional_targets': [target],
+                    },
+                }
+            ],
+        )
+        with self.assertRaisesRegex(exporter.ExportRejected, '不得替换参与判等'):
+            self._run_export('out-sentinel')
 
     def test_rejects_grammar_review_drift(self) -> None:
         path = self.core / manifest.CUSTOM_ENTITIES_PATH

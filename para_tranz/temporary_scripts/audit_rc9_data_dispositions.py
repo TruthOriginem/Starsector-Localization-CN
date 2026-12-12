@@ -22,6 +22,12 @@ from para_tranz.temporary_scripts.migrate_nonrule_followup import (
     read_followup,
     require,
 )
+from para_tranz.temporary_scripts.rc9_description_extensions import (
+    guards as description_extensions,
+)
+from para_tranz.temporary_scripts.rc9_rank_variant_extensions import (
+    guards as rank_extensions,
+)
 from para_tranz.temporary_scripts.rule_arroyo_zgr_options_rc9 import (
     OLD as ARROYO_ZGR_OPTIONS_SOURCE,
 )
@@ -275,6 +281,8 @@ RELOCATED = {
 }
 
 EXTENDED: dict[Key, tuple[Key, ...]] = {
+    **description_extensions.DESCRIPTION_EXTENDED,
+    **rank_extensions.EXTENDED,
     rule_key('gaDHOjustFoundArray5', 'script'): (
         rule_key('gaDHOjustFoundArray5alt', 'script'),
         rule_key('gaDHOjustFoundArray5alt2', 'script'),
@@ -1158,6 +1166,14 @@ def main() -> None:
             args.stock.resolve().parents[2]
             if len(args.stock.resolve().parents) >= 3
             else None
+        )
+        if core_dir is None or args.stock.resolve() != core_dir / RULES:
+            raise ValueError('须传入 RC9 核心目录下的 data/campaign/rules.csv')
+        rank_extensions.verify_overlay(
+            inventory, core_dir, args.layer / 'overlay', receipts
+        )
+        description_extensions.verify_audit_layer(
+            inventory, layer_dir=args.layer, stock_core_dir=core_dir, receipts=receipts
         )
         verify_rule_receipts(stock, overlay, receipts)
         from para_tranz.temporary_scripts.rc9_addtextsmall5.guards import (

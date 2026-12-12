@@ -113,6 +113,7 @@ class ReusableKeySpec:
     source_output_file: str
     source_key: str
     rationale: str
+    control_sensitive: bool = False
 
 
 @dataclass(frozen=True)
@@ -169,7 +170,8 @@ REUSABLE_SAME_SOURCE: tuple[ReusableKeySpec, ...] = (
             expected_original=UNIDENTIFIED_VESSEL,
             source_output_file=DESCRIPTIONS_OUTPUT,
             source_key="descriptions.csv#('aspect', 'SHIP')$text2",
-            rationale='同文件同列 SHIP$text2 已有 stage:5 旧译「不明舰船」。',
+            rationale='ui.impl.L$1 按英文判等改读 text3，暂不复用「不明舰船」。',
+            control_sensitive=True,
         )
         for ship_id in THREAT_SHIP_IDS
     ),
