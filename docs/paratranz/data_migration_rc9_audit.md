@@ -33,7 +33,7 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ## RC9 新增规则词条
 
-[新增规则导出](../../para_tranz/temporary_scripts/export_rc9_new_rule_terms.py)将 114 个 RC9 显示字段纳入待译：阿喀琉斯势力关系与卢德左径 AI 核心交付共 13 段正文，扩展模式开局 8 个标签和悬停字段，舰队支援 18 个字段（8 段正文、6 格选项、4 格禁用提示），另有 1 条勘探完成后由 `CheckNoColonization` 显示的禁建殖民地提示，退役对话的 63 个显示字段，以及 Arroyo 询问 Faro Inesis 分支的 11 个显示字段（6 段正文、5 格选项）。
+[新增规则导出](../../para_tranz/temporary_scripts/export_rc9_new_rule_terms.py)将 140 个 RC9 显示字段纳入待译（68 格正文、44 格选项、28 格脚本）：阿喀琉斯势力关系与卢德左径 AI 核心交付共 13 段正文，扩展模式开局 8 个标签和悬停字段，舰队支援 18 个字段（8 段正文、6 格选项、4 格禁用提示），另有 1 条勘探完成后由 `CheckNoColonization` 显示的禁建殖民地提示，退役对话的 63 个显示字段，Arroyo 询问 Faro Inesis 分支的 11 个显示字段（6 段正文、5 格选项），以及 Faro Inesis 本人对话的 26 个显示字段（20 格正文、6 格选项）。
 
 舰队支援范围只到通信中继器／军事基地指挥官的请求入口、分支结果和规模选择。按 RC9 规则检查 `COB_support` 和 `csf_callInFromBase` 的显示链，以及补给与作战两种派发；不导出仅负责路由的字段或规模选择中已注释的提示。4 格禁用提示保留原脚本作词条原文，翻译时只改 `SetTooltip` 的引号内文本，不改 `SetEnabled`、选项 ID 或动作顺序。
 
@@ -41,7 +41,9 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 Arroyo 询问 Faro Inesis 分支覆盖 `ArroyoAskAboutInesis` 至 `ArroyoAskAboutInesis3` 共 7 条规则的 6 段正文与 5 格选项，检查 `RayanArroyoDefaultGreeting`、`RayanArroyoDefaultBack` 与 `InesisGreetingDefault` 上游派发及 `$player.metFaroInesis`／`!$askedAboutFaroInesis` 门控，不收录仅设标记、好感度或 `FireAll PopulateOptions` 的纯控制脚本。
 
-导出前核对 RC8 无对应旧键、现行 DATA 与 RC9 原版一致、项目现有词条无重键；舰队支援、勘探提示、退役对话与 Arroyo 询问 Inesis 分支还核对不同键是否已有同源正文、选项标签或悬停文本。上述入口以规则关系静态核对（Arroyo 询问 Inesis 分支另于新 TEMP 完成原生装载、正负控可达性与新旧导出差分验证），未运行完整游戏。输出全部为 `stage: 0`、译文为空，不计入旧译迁移台账，不写入仓库词条目录，也不上传平台。
+Faro Inesis 对话覆盖初次与再次问候、ZGR 和 SD7S 两种引荐、工作内容问答、样本交付与联络人邀约。重复交付的 7 段随机响应按 `OR` 分别查重，仍按一格导出。`InesisZGRhubTurnIn$options` 可追溯到 RC8 `ZGRtechPlayerHasOption$options`，不列为新增；`InesisOfferContactStart$options` 混有旧标签 `Yes?` 和 `No.`，整格留审。原版和现行 DATA 各加载 10,627 条规则，核对 25 条目标规则的显示字段。限定菜单范围的代理测试覆盖两种引荐、四条问答路径、交付响应及邀约派发，两端 231 个事件一致。货舱状态由代理提供，邀约只验证至命中 `InesisOfferContactStart2`，未实际创建联络人。
+
+导出前核对 RC8 无对应旧键、现行 DATA 与 RC9 原版一致、项目现有词条无重键；舰队支援、勘探提示、退役对话及两组 Inesis 对话还核对不同键是否已有同源正文、选项标签或悬停文本。上述入口以规则关系静态核对（Arroyo 询问 Inesis 分支另于新 TEMP 完成原生装载、正负控可达性与新旧导出差分验证），未运行完整游戏。输出全部为 `stage: 0`、译文为空，不计入旧译迁移台账，不写入仓库词条目录，也不上传平台。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.export_rc9_new_rule_terms --stock "$Core/data/campaign/rules.csv" --layer $CheckedLayer --output $NewRuleDraft

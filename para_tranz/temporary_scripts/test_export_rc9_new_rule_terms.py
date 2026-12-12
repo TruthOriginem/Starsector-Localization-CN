@@ -3,7 +3,7 @@ from copy import deepcopy
 
 from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
     ARROYO_INESIS_DISPATCH,
-    ARROYO_INESIS_ENTRIES,
+    DIALOG_ENTRIES,
     FLEET_DISPATCH,
     FLEET_ENTRIES,
     OPENINGS,
@@ -168,7 +168,7 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
             script,
             columns,
             option_ids,
-        ) in ARROYO_INESIS_ENTRIES.items():
+        ) in DIALOG_ENTRIES.items():
             col_set = set(columns.split())
             self.stock[rid] = dict(
                 trigger=trigger,
@@ -178,17 +178,28 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
                 options='\n'.join(
                     f'{opt}:"Unique option {rid} {opt}"' for opt in option_ids
                 )
-                if 'options' in col_set
+                if option_ids
                 else '',
             )
+        self.stock['InesisTechTurnInResponseDefault']['text'] = '\nOR\n'.join(
+            f'Repeat response {i}' for i in range(7)
+        )
+        self.stock['InesisOfferContact'] = dict(
+            trigger='PopulateOptions',
+            conditions='$id == faro_inesis\n$didFirstSale\n!$offeredContactStatus',
+            script='$option = inesis_offerContactStart 0\n'
+            'FireBest DialogOptionSelected',
+            options='',
+            text='',
+        )
         self.current = deepcopy(self.stock)
 
     def test_only_approved_fields(self) -> None:
         keys = verify_keys({}, self.stock, self.current, set())
-        self.assertEqual(114, len(keys))
-        self.assertEqual(48, sum(k.endswith('$text') for k in keys))
+        self.assertEqual(140, len(keys))
+        self.assertEqual(68, sum(k.endswith('$text') for k in keys))
         self.assertEqual(28, sum(k.endswith('$script') for k in keys))
-        self.assertEqual(38, sum(k.endswith('$options') for k in keys))
+        self.assertEqual(44, sum(k.endswith('$options') for k in keys))
         self.assertNotIn(f'rules.csv#{RELATIONSHIP[0]}$script', keys)
         self.assertNotIn('rules.csv#CallSupportFleetPickSize1$script', keys)
         self.assertNotIn('rules.csv#csf_supplyFleetSel$script', keys)
@@ -272,6 +283,37 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
                 stock[rid][field] = changed
                 with self.assertRaisesRegex(ExportRejected, '退役对话显示入口'):
                     verify_keys({}, stock, deepcopy(stock), set())
+
+    def test_inesis_intro_and_turn_in_routes(self) -> None:
+        keys = verify_keys({}, self.stock, self.current, set())
+        self.assertNotIn('rules.csv#InesisZGRhubTurnIn$options', keys)
+        self.assertNotIn('rules.csv#InesisOfferContactStart$options', keys)
+        self.assertIn('rules.csv#InesisOfferContactStart$text', keys)
+        self.assertNotIn('rules.csv#InesisAskWhatDoSel$script', keys)
+        self.assertIn('rules.csv#InesisAskWhatDo2bNoZGR$text', keys)
+        self.assertIn('rules.csv#InesisTechTurnInResponseThreat$text', keys)
+        for rid, field, value in (
+            ('InesisOfferContact', 'conditions', '$id == faro_inesis'),
+            ('InesisOfferContactStart', 'options', 'other:Ask'),
+            ('InesisTechTurnInResponseDefault', 'text', 'Only one response'),
+            ('InesisAskWhatDoOpt', 'options', '51:inesis_askWhatDo:Ask'),
+            ('InesisAskWhatDo2aNoZGR', 'conditions', '$option == inesis_askWhatDo2a'),
+            ('SD7SInesisFromTTcontactSel', 'script', 'FireAll PopulateOptions'),
+            ('InesisTechTurnInResponseMonster', 'trigger', 'Other'),
+            ('InesisZGRhubAutoExit', 'conditions', 'ZGRTurnIn playerHasSellableItems'),
+        ):
+            with self.subTest(rid=rid):
+                stock = deepcopy(self.stock)
+                stock[rid][field] = value
+                with self.assertRaisesRegex(ExportRejected, 'Inesis 对话'):
+                    verify_keys({}, stock, deepcopy(stock), set())
+        for text in (
+            'Display body for InesisAskWhatDo2a',
+            'Other\nOR\nRepeat response 6',
+        ):
+            legacy = dict(text=text, script='', options='')
+            with self.assertRaisesRegex(ExportRejected, 'RC8 同源文本'):
+                verify_keys({'other': legacy}, self.stock, self.current, set())
 
     def test_arroyo_inesis_source_and_routes(self) -> None:
         old = {

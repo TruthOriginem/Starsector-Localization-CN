@@ -143,7 +143,9 @@ ARROYO_INESIS_DISPATCH = {
         '$player.metFaroInesis = true',
     ),
 }
-ARROYO_INESIS_ENTRIES: dict[str, tuple[str, str, str, str, tuple[str, ...]]] = {
+# Trigger, conditions, script, display columns, ordered option IDs with priorities.
+DialogEntry = tuple[str, str, str, str, tuple[str, ...]]
+ARROYO_INESIS_ENTRIES: dict[str, DialogEntry] = {
     'ArroyoAskAboutInesis': (
         'PopulateOptions',
         '$id == arroyo\n$player.metFaroInesis\n!$askedAboutFaroInesis',
@@ -199,6 +201,156 @@ ARROYO_INESIS_ENTRIES: dict[str, tuple[str, str, str, str, tuple[str, ...]]] = {
     ),
 }
 
+INESIS_ENTRIES: dict[str, DialogEntry] = {
+    'InesisGreetingDefault': (
+        'PickGreeting',
+        '$id == faro_inesis score:1000',
+        'ShowPersonVisual\n$player.metFaroInesis = true\n'
+        '$contact_printedFirstReturnGreeting = true 0\nFireAll PopulateOptions',
+        'text',
+        (),
+    ),
+    'InesisGreetingDefaultAgain': (
+        'PickGreeting',
+        '$id == faro_inesis score:1000\n$contact_printedFirstReturnGreeting',
+        'ShowPersonVisual\nFireAll PopulateOptions',
+        'text',
+        (),
+    ),
+    'InesisZGRstartOpt': (
+        'PopulateOptions',
+        '$id == faro_inesis\n!$ZGRtoldMe\n$player.gotInesisContactFromZGR',
+        '',
+        'options',
+        ('1:inesis_zgrTold',),
+    ),
+    'SD7SInesisFromTTcontactOpt': (
+        'PopulateOptions',
+        '$id == faro_inesis\n!$didInesisIntro\n$global.sd7s_gotInesisContactFromTT\n'
+        '!$player.gotInesisContactFromZGR\n!$global.sd7s_decryptedAndradaFiles',
+        '',
+        'options',
+        ('1:inesis_contactToldDecrypt',),
+    ),
+    'SD7SInesisFromTTcontactSel': (
+        'DialogOptionSelected',
+        '$option == inesis_contactToldDecrypt',
+        '$didInesisIntro = true\nFireAll PopulateOptions',
+        'text',
+        (),
+    ),
+    'InesisZGRstartOptSel': (
+        'DialogOptionSelected',
+        '$option == inesis_zgrTold',
+        '$ZGRtoldMe = true\n$didInesisIntro = true\nFireAll InesisZGRhubOpts',
+        'text',
+        (),
+    ),
+    'InesisZGRdiscussOpt': (
+        'PopulateOptions',
+        '$id == faro_inesis\n$ZGRtoldMe',
+        '',
+        'options',
+        ('10:inesis_zgrHubStart',),
+    ),
+    'InesisZGRhubStart': (
+        'DialogOptionSelected',
+        '$option == inesis_zgrHubStart',
+        'FireAll InesisZGRhubOpts',
+        'text',
+        (),
+    ),
+    'InesisZGRhubBack': ('InesisZGRhubOpts', '', '', 'options', ('defaultBackConv',)),
+    'InesisZGRhubAutoExit': (
+        'InesisZGRhubOpts',
+        '!ZGRTurnIn playerHasSellableItems',
+        'FireAll PopulateOptions',
+        'text',
+        (),
+    ),
+    'InesisAskWhatDoOpt': (
+        'PopulateOptions',
+        '$id == faro_inesis\n!$whatDoYouDo\n$didInesisIntro',
+        '',
+        'options',
+        ('50:inesis_askWhatDo',),
+    ),
+    'InesisAskWhatDoSel': (
+        'DialogOptionSelected',
+        '$option == inesis_askWhatDo',
+        '$whatDoYouDo = true',
+        'text options',
+        ('inesis_askWhatDo2a', 'inesis_askWhatDo2b'),
+    ),
+    **{
+        f'InesisAskWhatDo2{choice}{suffix}': (
+            'DialogOptionSelected',
+            f'$option == inesis_askWhatDo2{choice}{condition}',
+            'FireAll PopulateOptions',
+            'text',
+            (),
+        )
+        for choice in ('a', 'b')
+        for suffix, condition in (('', ''), ('NoZGR', '\n!$ZGRtoldMe'))
+    },
+    'InesisOfferContactStart': (
+        'DialogOptionSelected',
+        '$option == inesis_offerContactStart',
+        '$offeredContactStatus = true',
+        'text',
+        (
+            'inesis_offerContactStartA',
+            'inesis_offerContactStartB',
+            'inesis_offerContactStartC',
+        ),
+    ),
+    **{
+        f'InesisOfferContactStart{choice}': (
+            'DialogOptionSelected',
+            f'$option == inesis_offerContactStart{choice}',
+            '$option = inesis_offerContactStart2 0\nFireBest DialogOptionSelected',
+            'text',
+            (),
+        )
+        for choice in 'ABC'
+    },
+    'InesisOfferContactStart2': (
+        'DialogOptionSelected',
+        '$option == inesis_offerContactStart2',
+        'AddPotentialContact faro_inesis\nFireAll PopulateOptions',
+        'text',
+        (),
+    ),
+    'InesisTechTurnInResponseFirst': (
+        'ZGRItemsTurnedIn',
+        '$id == faro_inesis\n!$didFirstSale',
+        '$didFirstSale = true\nFireAll PopulateOptions',
+        'text',
+        (),
+    ),
+    'InesisTechTurnInResponseDefault': (
+        'ZGRItemsTurnedIn',
+        '$id == faro_inesis\n$didFirstSale',
+        'FireAll PopulateOptions',
+        'text',
+        (),
+    ),
+    **{
+        f'InesisTechTurnInResponse{kind}': (
+            'ZGRItemsTurnedIn',
+            '$id == faro_inesis\n'
+            f'$player.itemValueSoldToZGRJustNow{kind} > '
+            f'$player.itemValueSoldToZGRJustNow{other}\n!$didFirstSale',
+            f'$didFirstSale{kind} = true\n'
+            '$didFirstSale = true\nFireAll PopulateOptions',
+            'text',
+            (),
+        )
+        for kind, other in (('Threat', 'Monster'), ('Monster', 'Threat'))
+    },
+}
+DIALOG_ENTRIES = ARROYO_INESIS_ENTRIES | INESIS_ENTRIES
+
 FIELDS: dict[str, tuple[str, ...]] = {
     rid: ('text',) for rid in (*RELATIONSHIP, *SUPPORT, *TURN_IN, SURVEY)
 }
@@ -210,7 +362,7 @@ FIELDS.update(RETIRE_FIELDS)
 FIELDS.update(
     {
         rid: tuple(columns.split())
-        for rid, (_, _, _, columns, _) in ARROYO_INESIS_ENTRIES.items()
+        for rid, (_, _, _, columns, _) in DIALOG_ENTRIES.items()
     }
 )
 OPTION_LINE = re.compile(r'^((?:[0-9]+:)?[A-Za-z0-9_]+):([^\r\n]+)$', re.M)
@@ -405,9 +557,19 @@ def _check_retirement_routes(
     )
 
 
-def _check_arroyo_inesis_routes(
+def _check_inesis_routes(
     stock: dict[str, dict[str, str]], current: dict[str, dict[str, str]]
 ) -> None:
+    offer = stock.get('InesisOfferContact', {})
+    _require(
+        offer.get('trigger') == 'PopulateOptions'
+        and offer.get('conditions')
+        == '$id == faro_inesis\n$didFirstSale\n!$offeredContactStatus'
+        and offer.get('script')
+        == '$option = inesis_offerContactStart 0\nFireBest DialogOptionSelected'
+        and offer == current.get('InesisOfferContact'),
+        'Inesis 对话：联络人派发路由不匹配',
+    )
     for rid, (trigger, cond_line, script_line) in ARROYO_INESIS_DISPATCH.items():
         _require(
             rid in stock and rid in current,
@@ -429,7 +591,8 @@ def _check_arroyo_inesis_routes(
         script,
         columns,
         option_ids,
-    ) in ARROYO_INESIS_ENTRIES.items():
+    ) in DIALOG_ENTRIES.items():
+        branch = 'Arroyo 询问 Inesis' if rid in ARROYO_INESIS_ENTRIES else 'Inesis 对话'
         row = stock[rid]
         _require(
             row['trigger'] == trigger
@@ -439,24 +602,25 @@ def _check_arroyo_inesis_routes(
                 row[c] == current[rid][c]
                 for c in ('trigger', 'conditions', 'script', 'text', 'options')
             ),
-            f'{rid}: Arroyo 询问 Inesis 显示入口或控制脚本不匹配',
+            f'{rid}: {branch} 显示入口或控制脚本不匹配',
         )
         col_set = set(columns.split())
         _require(
             bool(row['text'].strip()) == ('text' in col_set),
-            f'{rid}: Arroyo 询问 Inesis 正文范围不匹配',
+            f'{rid}: {branch} 正文范围不匹配',
         )
-        if 'options' in col_set:
+        # The contact offer mixes new and reused labels. Validate its routes only.
+        if option_ids:
             labels = OPTION_LINE.findall(row['options'])
             _require(
                 len(labels) == len(row['options'].splitlines())
                 and tuple(opt for opt, _ in labels) == option_ids,
-                f'{rid}: Arroyo 询问 Inesis 选项路由不匹配',
+                f'{rid}: {branch} 选项路由不匹配',
             )
         else:
             _require(
                 not row['options'].strip(),
-                f'{rid}: Arroyo 询问 Inesis 存在未纳入的选项',
+                f'{rid}: {branch} 存在未纳入的选项',
             )
 
 
@@ -464,14 +628,23 @@ def _check_new_display_source(
     old: dict[str, dict[str, str]], stock: dict[str, dict[str, str]]
 ) -> None:
     old_display = {
-        _display_identity(value)
+        _display_identity(part)
         for row in old.values()
         for column in ('text', 'options', 'script')
         for value in _display_parts(column, row[column])
+        for part in (value, *value.split('\nOR\n'))
     }
-    for rid in (*FLEET_ENTRIES, SURVEY, *RETIRE_FIELDS, *ARROYO_INESIS_ENTRIES):
+    for rid in (*FLEET_ENTRIES, SURVEY, *RETIRE_FIELDS, *DIALOG_ENTRIES):
         for column in FIELDS[rid]:
-            parts = _display_parts(column, stock[rid][column])
+            value = stock[rid][column]
+            parts = _display_parts(column, value)
+            if rid == 'InesisTechTurnInResponseDefault':
+                alternatives = value.split('\nOR\n')
+                _require(
+                    len(alternatives) == 7 and all(v.strip() for v in alternatives),
+                    f'{rid}: Inesis 对话随机正文分支不匹配',
+                )
+                parts.extend(alternatives)
             _require(
                 bool(parts)
                 and all(_display_identity(v) not in old_display for v in parts),
@@ -503,7 +676,7 @@ def verify_keys(
             keys.add(key)
     _check_fleet_routes(stock, current)
     _check_retirement_routes(stock, current)
-    _check_arroyo_inesis_routes(stock, current)
+    _check_inesis_routes(stock, current)
     _check_new_display_source(old, stock)
     entry = stock.get('surveyAddOptionPerformedAlready', {})
     live_entry = current.get('surveyAddOptionPerformedAlready', {})
