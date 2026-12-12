@@ -164,6 +164,42 @@ class CatalogTest(unittest.TestCase):
             _manifest_row(_KEY, 7, 'Text', '确认译文').encode('utf-8'),
         )
 
+    def test_same_local_id_and_source_are_independent_across_jars(self) -> None:
+        # Deliberately keep the entire site, original and context identical.
+        # The Jar component of the key is the only discriminator.
+        other = 'starfarer_obf.jar#000071'
+        outputs = []
+        for key, translation in ((_KEY, '船坞'), (other, '停靠')):
+            jar = key.split('#')[0]
+            catalog, binding, manifest, snapshot, writes = (
+                self.root / f'{jar}.{suffix}'
+                for suffix in ('catalog', 'binding', 'manifest', 'json', 'writes')
+            )
+            _write(manifest, _manifest_row(key, 7, 'Dock'))
+            split_manifest(manifest, catalog, binding)
+            self.assertEqual(merge_manifest(catalog, binding, manifest), 1)
+            export_snapshot(manifest, snapshot, reference_version='0.98.5a-RC9')
+            rows = json.loads(snapshot.read_text(encoding='utf-8'))
+            self.assertEqual(
+                [(r['key'], r['stage'], r['translation']) for r in rows], [(key, 0, '')]
+            )
+            rows[0].update(stage=5, translation=translation)
+            _write(snapshot, json.dumps(rows, ensure_ascii=False))
+            self.assertEqual(import_snapshot(manifest, snapshot, writes), 1)
+            self.assertEqual(
+                writes.read_bytes(), _manifest_row(key, 7, 'Dock', translation).encode()
+            )
+            outputs.append((catalog, binding, manifest, snapshot, writes))
+
+        for i, (catalog, _, manifest, _, writes) in enumerate(outputs):
+            _, foreign_binding, _, foreign_snapshot, _ = outputs[1 - i]
+            before = manifest.read_bytes(), writes.read_bytes()
+            with self.assertRaisesRegex(ValueError, 'unknown catalog key'):
+                merge_manifest(catalog, foreign_binding, manifest)
+            with self.assertRaisesRegex(ValueError, 'unknown key'):
+                import_snapshot(manifest, foreign_snapshot, writes)
+            self.assertEqual((manifest.read_bytes(), writes.read_bytes()), before)
+
     def test_bad_catalog_never_replaces_output(self) -> None:
         _write(self.bindings, self.bindings_text)
         cases = (
