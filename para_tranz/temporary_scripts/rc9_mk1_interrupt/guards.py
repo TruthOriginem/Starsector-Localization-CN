@@ -88,20 +88,9 @@ INTERRUPT_ZH_OPT = 'gaDHO_mk1continue8interruptOutB:继续'
 # Fields approved for verbatim reuse in this batch.
 WRITE_TARGET_KEYS: tuple[Key, Key] = (MK1_WRECK_KEY, INTERRUPT_D_OPT_KEY)
 
-# Held fields: C$text (#12920) is pending changed_source outside this batch;
-# D$text is homologous to #12920 and awaits #12920 review/EXTENDED reuse;
-# Calt$options and Calt$text are unreachable in RC9.
+TEXT_PAIR = (INTERRUPT_C_TEXT_KEY, INTERRUPT_D_TEXT_KEY)
+# Only Calt is unreachable. The C/D text pair is checked independently.
 HELD_TARGET_FIELDS: tuple[tuple[str, str, str], ...] = (
-    (
-        INTERRUPT_C_RULE,
-        'text',
-        "RC8 #12920 changed_source（elses' -> else's）仍为 pending，不在本批写入范围",
-    ),
-    (
-        INTERRUPT_D_RULE,
-        'text',
-        '与 #12920 C$text 逐字同源，因原键 #12920 尚为 pending，不得绕过守卫单写',
-    ),
     (
         INTERRUPT_CALT_RULE,
         'text',
@@ -117,8 +106,6 @@ HELD_TARGET_FIELDS: tuple[tuple[str, str, str], ...] = (
 )
 
 HELD_RECEIPT_KEYS: tuple[Key, ...] = (
-    INTERRUPT_C_TEXT_KEY,
-    INTERRUPT_D_TEXT_KEY,
     INTERRUPT_CALT_OPT_KEY,
     INTERRUPT_CALT_TEXT_KEY,
 )
@@ -360,6 +347,54 @@ def approvals() -> tuple[Approval, Approval]:
     return wreck, opt
 
 
+def text_approvals() -> tuple[Approval, Approval]:
+    require(
+        INTERRUPT_RC8_TEXT_EN.replace("elses'", "else's") == INTERRUPT_RC9_TEXT_EN
+        and len(INTERRUPT_RC9_TEXT_EN.split('\n\n'))
+        == len(INTERRUPT_RC8_TEXT_ZH.split('\n\n'))
+        == 3
+        and check_rule_text(INTERRUPT_RC9_TEXT_EN, INTERRUPT_RC8_TEXT_ZH) is None,
+        '#12920 原文勘误、三段结构或旧译正文校验失败',
+    )
+    return (
+        Approval(
+            INTERRUPT_C_TEXT_KEY_STR,
+            INTERRUPT_C_RULE,
+            INTERRUPT_RC9_TEXT_EN,
+            INTERRUPT_RC8_TEXT_ZH,
+        ),
+        Approval(
+            INTERRUPT_D_TEXT_KEY_STR,
+            INTERRUPT_D_RULE,
+            INTERRUPT_RC9_TEXT_EN,
+            INTERRUPT_RC8_TEXT_ZH,
+        ),
+    )
+
+
+def verify_text_pair(
+    stock: Mapping[str, Mapping[str, str]],
+    overlay: Mapping[str, Mapping[str, str]],
+    receipts: set[Key],
+) -> None:
+    active = INTERRUPT_C_TEXT_KEY in receipts
+    require(
+        active == (INTERRUPT_D_TEXT_KEY in receipts), 'C/D 正文须成对写入或同时留空'
+    )
+    if active:
+        require(
+            {INTERRUPT_C_OPT_KEY, INTERRUPT_D_OPT_KEY} <= receipts,
+            'C/D 正文缺少前置选项回执',
+        )
+    for item in text_approvals():
+        require(
+            stock[item.rule_id].get('text') == item.source
+            and overlay[item.rule_id].get('text')
+            == (item.translation if active else item.source),
+            f'{item.key}: C/D 正文与回执不符',
+        )
+
+
 def verify_legacy_sources(
     original: Mapping[str, Mapping[str, str]],
     localization: Mapping[str, Mapping[str, str]],
@@ -509,6 +544,13 @@ def verify_overlay(
         f'基底或隔离层缺少前置回执/译文：{INTERRUPT_C_OPT_KEY_STR}',
     )
 
+    require(
+        stock[INTERRUPT_CALT_RULE].get('text') == INTERRUPT_RC9_TEXT_EN
+        and stock[INTERRUPT_CALT_RULE].get('options') == INTERRUPT_STOCK_OPT
+        and stock[INTERRUPT_C_RULE].get('options') == INTERRUPT_STOCK_OPT,
+        'Calt 原版正文或 C/Calt 原版选项偏离见证',
+    )
+    verify_text_pair(stock, overlay, receipts)
     for key in HELD_RECEIPT_KEYS:
         require(key not in receipts, f'留审或不可达键 {key[2]} 不得写入回执')
 
@@ -574,7 +616,7 @@ def verify_export_terms(
 
     Returns the empty set of keys to export as ``stage: 0`` terms so the shared
     exporter can call this check without admitting unreachable Calt fields or
-    splitting D$text away from pending RC8 key #12920 (C$text).
+    splitting D$text away from RC8 key #12920 (C$text).
     """
     try:
         verify_legacy_sources(old, localized, stock)
@@ -595,12 +637,17 @@ def verify_export_terms(
     if current[INTERRUPT_C_RULE].get('options') != INTERRUPT_ZH_OPT:
         raise ExportRejected(f'{INTERRUPT_C_OPT_KEY_STR}: 同源选项缺失译文')
 
+    pair = (
+        current[INTERRUPT_C_RULE].get('text'),
+        current[INTERRUPT_D_RULE].get('text'),
+    )
+    if pair not in ((INTERRUPT_RC9_TEXT_EN,) * 2, (INTERRUPT_RC8_TEXT_ZH,) * 2):
+        raise ExportRejected('C/D 正文须同时为原版或同时复用 #12920')
     for rid, field, reason in HELD_TARGET_FIELDS:
         if current[rid].get(field) != stock[rid].get(field):
             raise ExportRejected(f'{rid}.{field}: 不得偏离 RC9 原版（{reason}）')
 
     forbidden_keys = {
-        MK1_WRECK_KEY_STR,
         INTERRUPT_D_OPT_KEY_STR,
         INTERRUPT_D_TEXT_KEY_STR,
         INTERRUPT_CALT_OPT_KEY_STR,
@@ -611,15 +658,16 @@ def verify_export_terms(
     if overlap:
         raise ExportRejected(f'项目词条不应包含复用或留审键：{sorted(overlap)}')
 
-    c_text_rows = [
-        row for row in previous if row.get('key') == INTERRUPT_C_TEXT_KEY_STR
-    ]
-    if len(c_text_rows) != 1:
-        raise ExportRejected(f'{INTERRUPT_C_TEXT_KEY_STR}: 旧项目词条缺失或重复')
-    c_row = c_text_rows[0]
-    if (
-        c_row.get('original') != INTERRUPT_RC8_TEXT_EN
-        or c_row.get('translation') != INTERRUPT_RC8_TEXT_ZH
+    for key, source, translation in (
+        (MK1_WRECK_KEY_STR, MK1_WRECK_RC8_EN, MK1_WRECK_ZH),
+        (INTERRUPT_C_TEXT_KEY_STR, INTERRUPT_RC8_TEXT_EN, INTERRUPT_RC8_TEXT_ZH),
     ):
-        raise ExportRejected(f'{INTERRUPT_C_TEXT_KEY_STR}: 旧项目原文或译文漂移')
+        rows = [row for row in previous if row.get('key') == key]
+        if len(rows) != 1:
+            raise ExportRejected(f'{key}: 旧项目词条缺失或重复')
+        if (
+            rows[0].get('original') != source
+            or rows[0].get('translation') != translation
+        ):
+            raise ExportRejected(f'{key}: 旧项目原文或译文漂移')
     return set()

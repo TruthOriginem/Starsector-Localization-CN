@@ -65,10 +65,11 @@ def _synth_texts(spec: guards.ReuseSpec) -> tuple[str, str, str]:
         loc_txt = '"英仙座 [联盟宪章] 旧译。"'
         return orig_txt, stock_txt, loc_txt
     if spec.disposition == guards.HELD_EXISTING_LOCK:
-        orig_txt = "Someone elses' project."
-        stock_txt = "Someone else's project."
-        loc_txt = '别人的项目。'
-        return orig_txt, stock_txt, loc_txt
+        return (
+            mk1_guards.INTERRUPT_RC8_TEXT_EN,
+            mk1_guards.INTERRUPT_RC9_TEXT_EN,
+            mk1_guards.INTERRUPT_RC8_TEXT_ZH,
+        )
     orig_txt = f'RC8 source for {rid} {tokens}'.strip()
     stock_txt = f'RC9 source for {rid} {tokens}'.strip()
     loc_txt = f'RC8 译文 {rid} {tokens}'.strip()
@@ -379,7 +380,7 @@ class TestRevisedReuseBatch(unittest.TestCase):
                     inventory, stock_tbl, base_tbl, set(guards.TARGET_KEYS[:-1])
                 )
 
-            # 3. Held #4551 or #12920 receipted must fail.
+            # 3. #4551 or a lone #12920 receipt must fail.
             for held_key in guards.HELD_KEYS:
                 with self.assertRaises(ReviewRequired):
                     guards.verify_overlay(inventory, stock_tbl, base_tbl, {held_key})
@@ -392,7 +393,7 @@ class TestRevisedReuseBatch(unittest.TestCase):
             with self.assertRaises(ReviewRequired):
                 guards.verify_overlay(inventory, stock_tbl, mutated, set())
 
-            # 5. Lock handoff: writing D$text or Calt$text before handoff must fail.
+            # 5. Lock handoff: reject unreceipted D text and unreachable Calt edits.
             mutated_d = {k: dict(v) for k, v in base_tbl.items()}
             mutated_d[mk1_guards.INTERRUPT_D_RULE]['text'] = '别人的项目。'
             with self.assertRaises(ReviewRequired):

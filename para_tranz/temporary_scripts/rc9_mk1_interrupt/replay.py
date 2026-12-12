@@ -1,4 +1,4 @@
-"""Idempotent isolated two-key replay for mk1_wreckDetails$text and D$options."""
+"""Replay Mk.I wreck/options or the subsequent C/D interruption text pair."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import shutil
 import tempfile
 from collections import Counter
 from pathlib import Path
+from typing import Literal
 
 from para_tranz.temporary_scripts.audit_rc9_data_dispositions import (
     EXTENDED,
@@ -28,12 +29,16 @@ from para_tranz.temporary_scripts.rule_options_first_batch import (
 
 from .guards import (
     INTERRUPT_C_OPT_KEY,
+    INTERRUPT_C_TEXT_KEY,
     INTERRUPT_D_OPT_KEY,
+    INTERRUPT_D_TEXT_KEY,
     MK1_WRECK_KEY,
+    TEXT_PAIR,
     WRITE_TARGET_KEYS,
     Key,
     approvals,
     require,
+    text_approvals,
     verify_legacy_sources,
     verify_overlay,
 )
@@ -51,8 +56,12 @@ def replay(
     output: Path,
     *,
     inventory_path: Path | None = None,
+    interrupt_text: bool = False,
 ) -> Path:
-    """Replay mk1_wreckDetails$text and D$options onto base."""
+    """Replay one of two ordered batches, with independent before/after checks."""
+    if interrupt_text:
+        require(inventory_path is not None, 'C/D 正文必须提供旧盘点')
+    targets = TEXT_PAIR if interrupt_text else WRITE_TARGET_KEYS
     base, stock_path, output = base.resolve(), stock_path.resolve(), output.resolve()
     temp = Path(tempfile.gettempdir()).resolve()
     require(
@@ -81,7 +90,9 @@ def replay(
         INTERRUPT_C_OPT_KEY in receipt_set,
         f'基底缺少同源前置回执：{INTERRUPT_C_OPT_KEY[2]}',
     )
-    for key in WRITE_TARGET_KEYS:
+    if interrupt_text:
+        require(set(WRITE_TARGET_KEYS) <= receipt_set, '缺少残骸与 D 选项前置回执')
+    for key in targets:
         require(key not in receipt_set, f'基底已包含目标回执：{key[2]}')
 
     stock_raw = read_rules_file(stock_path)
@@ -108,69 +119,35 @@ def replay(
         closures = None
         base_res = None
 
-    wreck_item, opt_item = approvals()
-
-    step1_raw, edits1, already1 = apply_batch(
-        base_raw, stock_raw, [wreck_item], column='text'
+    items = text_approvals() if interrupt_text else approvals()
+    columns: tuple[Literal['text', 'options'], ...] = (
+        'text',
+        'text' if interrupt_text else 'options',
     )
-    require(
-        len(edits1) == 1 and not already1,
-        f'{wreck_item.key} 在基底并非待写英文原值',
-    )
-    patched_raw, edits2, already2 = apply_batch(
-        step1_raw, stock_raw, [opt_item], column='options'
-    )
-    require(
-        len(edits2) == 1 and not already2,
-        f'{opt_item.key} 在基底并非待写英文原值',
-    )
-
-    again1, re_edits1, re_already1 = apply_batch(
-        patched_raw, stock_raw, [wreck_item], column='text'
-    )
-    again2, re_edits2, re_already2 = apply_batch(
-        again1, stock_raw, [opt_item], column='options'
-    )
-    require(
-        again2 == patched_raw
-        and not re_edits1
-        and not re_edits2
-        and re_already1 == [wreck_item.key]
-        and re_already2 == [opt_item.key],
-        '两键重放不幂等',
-    )
-
-    rev_opt = Approval(
-        key=opt_item.key,
-        rule_id=opt_item.rule_id,
-        source=opt_item.translation,
-        translation=opt_item.source,
-    )
-    rev_wreck = Approval(
-        key=wreck_item.key,
-        rule_id=wreck_item.rule_id,
-        source=wreck_item.translation,
-        translation=wreck_item.source,
-    )
-    rev1_raw, rev_e1, rev_a1 = apply_batch(
-        patched_raw, patched_raw, [rev_opt], column='options'
-    )
-    restored_raw, rev_e2, rev_a2 = apply_batch(
-        rev1_raw, rev1_raw, [rev_wreck], column='text'
-    )
-    require(
-        restored_raw == base_raw
-        and len(rev_e1) == 1
-        and len(rev_e2) == 1
-        and not rev_a1
-        and not rev_a2,
-        '逆向切片无法逐字节还原基底',
-    )
-
-    added_entries = [
-        ['csv', RULES, item.key, 'verified_write'] for item in (wreck_item, opt_item)
-    ]
-    new_receipts = receipt_set | set(WRITE_TARGET_KEYS)
+    steps = list(zip(items, columns, strict=True))
+    patched_raw = base_raw
+    for item, column in steps:
+        patched_raw, edits, already = apply_batch(
+            patched_raw, stock_raw, [item], column=column
+        )
+        require(len(edits) == 1 and not already, f'{item.key} 在基底并非待写英文原值')
+    restored_raw = patched_raw
+    for item, column in reversed(steps):
+        again, edits, already = apply_batch(
+            patched_raw, stock_raw, [item], column=column
+        )
+        require(
+            again == patched_raw and not edits and already == [item.key],
+            f'{item.key} 重放不幂等',
+        )
+        reverse = Approval(item.key, item.rule_id, item.translation, item.source)
+        restored_raw, edits, already = apply_batch(
+            restored_raw, restored_raw, [reverse], column=column
+        )
+        require(len(edits) == 1 and not already, f'{item.key} 逆向切片失败')
+    require(restored_raw == base_raw, '逆向切片无法逐字节还原基底')
+    added_entries = [['csv', RULES, item.key, 'verified_write'] for item in items]
+    new_receipts = receipt_set | set(targets)
     patched_table = rule_rows(patched_raw)
     verify_rule_receipts(stock_table, patched_table, new_receipts)
 
@@ -221,20 +198,20 @@ def replay(
             f'{before_counts} -> {after_counts}',
         )
         changed_keys = [k for k in inventory if base_res[k] != after_res[k]]
-        require(
-            changed_keys == [MK1_WRECK_KEY, INTERRUPT_C_OPT_KEY],
-            f'对账结果仅允许更新 #12762 与 #12921，实际变化：{changed_keys}',
+        expected = (
+            {INTERRUPT_C_TEXT_KEY: (INTERRUPT_D_TEXT_KEY,)}
+            if interrupt_text
+            else {MK1_WRECK_KEY: (), INTERRUPT_C_OPT_KEY: (INTERRUPT_D_OPT_KEY,)}
         )
-        require(
-            after_res[MK1_WRECK_KEY].status == 'verified_write'
-            and after_res[MK1_WRECK_KEY].target == MK1_WRECK_KEY
-            and after_res[MK1_WRECK_KEY].additional_targets == ()
-            and after_res[INTERRUPT_C_OPT_KEY].status == 'verified_write'
-            and after_res[INTERRUPT_C_OPT_KEY].target == INTERRUPT_C_OPT_KEY
-            and after_res[INTERRUPT_C_OPT_KEY].additional_targets
-            == (INTERRUPT_D_OPT_KEY,),
-            '写入与扩展目标对账结果异常',
-        )
+        require(changed_keys == list(expected), f'对账差量异常：{changed_keys}')
+        for key, extra in expected.items():
+            result = after_res[key]
+            require(
+                result.status == 'verified_write'
+                and result.target == key
+                and result.additional_targets == extra,
+                f'{key}: 写入与扩展目标对账结果异常',
+            )
     return candidate
 
 
@@ -244,10 +221,19 @@ def main() -> None:
     parser.add_argument('--stock', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--inventory', required=True, type=Path)
+    parser.add_argument(
+        '--interrupt-text',
+        action='store_true',
+        help='在已核准选项层上复用 #12920 两格正文',
+    )
     args = parser.parse_args()
     try:
         candidate = replay(
-            args.base, args.stock, args.output, inventory_path=args.inventory
+            args.base,
+            args.stock,
+            args.output,
+            inventory_path=args.inventory,
+            interrupt_text=args.interrupt_text,
         )
     except (OSError, ValueError, csv.Error, KeyError, ReviewRequired) as exc:
         parser.error(str(exc))

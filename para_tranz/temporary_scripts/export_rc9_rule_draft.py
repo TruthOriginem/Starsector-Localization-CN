@@ -12,6 +12,7 @@ from para_tranz.temporary_scripts import rc9_rule_coverage as coverage
 from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
     REPO,
     RULES,
+    ExportRejected,
     _require,
     export,
     read_rules_file,
@@ -19,6 +20,7 @@ from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
 )
 from para_tranz.temporary_scripts.rc9_elek_comms import guards as elek
 from para_tranz.temporary_scripts.rc9_imoinu_new_terms.export import export_imoinu_terms
+from para_tranz.temporary_scripts.rc9_mk1_interrupt import guards as mk1
 from para_tranz.temporary_scripts.rc9_revised_text_terms.export import review_note
 from para_tranz.temporary_scripts.rc9_revised_text_terms.manifest import (
     RETRANSLATE_ITEMS,
@@ -699,6 +701,10 @@ def review_entries(
         HELD_REUSABLE_ITEM as back,
     )
 
+    try:
+        mk1.verify_export_terms(old, loc, stock, current, list(prior.values()))
+    except mk1.ExportRejected as exc:
+        raise ExportRejected(str(exc)) from exc
     key = back.target_key[2]
     source = ledger[back.inventory_index]
     _require(
@@ -958,7 +964,7 @@ def coverage_entries(
     ]
     sites = set().union(*groups)
     _require(
-        len(sites) == 926 and list(map(len, groups)) == [558, 117, 19, 56, 176],
+        len(sites) == 926 and list(map(len, groups)) == [558, 118, 18, 56, 176],
         '补查分组重叠或数量不符',
     )
     old, stock, current = [
@@ -1037,6 +1043,8 @@ def check_elek_scope(keys: set[str]) -> None:
 
 def check_disjoint(entries: list[String], receipts: set[str]) -> None:
     keys = {entry.key for entry in entries}
+    excluded = {k[2] for k in (*mk1.TEXT_PAIR, *mk1.HELD_RECEIPT_KEYS)}
+    _require(keys.isdisjoint(excluded), 'Mk.I 成对复用或不可达项不得导出')
     _require(
         len(entries) == len(keys) and keys.isdisjoint(receipts), '草稿重复或已写入'
     )

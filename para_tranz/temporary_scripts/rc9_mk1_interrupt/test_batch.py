@@ -184,13 +184,13 @@ class Mk1InterruptUnitTest(unittest.TestCase):
             with self.assertRaisesRegex(ReviewRequired, '成对写入或同时留空'):
                 guards.verify_overlay(inv, stock, cand, base_receipts | {single})
 
-        # Held receipts (C$text, D$text, Calt$options, Calt$text) rejected.
+        # Unreachable Calt receipts rejected.
         for held in guards.HELD_RECEIPT_KEYS:
             with self.subTest(held=held[2]):
                 with self.assertRaisesRegex(ReviewRequired, '不得写入回执'):
                     guards.verify_overlay(inv, stock, cand, cand_receipts | {held})
 
-        # Reject any modification to held fields (C$text, D$text, Calt$text/options).
+        # Reject any modification to Calt fields.
         for rid, field, _ in guards.HELD_TARGET_FIELDS:
             with self.subTest(drifted=f'{rid}.{field}'):
                 drifted = _rc9_rows(written=True, base_c_opt_written=True)
@@ -241,10 +241,15 @@ class Mk1InterruptUnitTest(unittest.TestCase):
         current = _rc9_rows(written=True, base_c_opt_written=True)
         previous = [
             {
+                'key': guards.MK1_WRECK_KEY_STR,
+                'original': guards.MK1_WRECK_RC8_EN,
+                'translation': guards.MK1_WRECK_ZH,
+            },
+            {
                 'key': guards.INTERRUPT_C_TEXT_KEY_STR,
                 'original': guards.INTERRUPT_RC8_TEXT_EN,
                 'translation': guards.INTERRUPT_RC8_TEXT_ZH,
-            }
+            },
         ]
         self.assertEqual(
             guards.verify_export_terms(old, localized, stock, current, previous),
@@ -257,7 +262,6 @@ class Mk1InterruptUnitTest(unittest.TestCase):
             guards.INTERRUPT_D_OPT_KEY_STR,
             guards.INTERRUPT_CALT_OPT_KEY_STR,
             guards.INTERRUPT_CALT_TEXT_KEY_STR,
-            guards.MK1_WRECK_KEY_STR,
         ):
             with self.assertRaisesRegex(guards.ExportRejected, '不应包含'):
                 guards.verify_export_terms(
@@ -275,11 +279,58 @@ class Mk1InterruptUnitTest(unittest.TestCase):
         with self.assertRaisesRegex(guards.ExportRejected, '缺失或重复'):
             guards.verify_export_terms(old, localized, stock, current, [])
 
-        # Reject if D$text was modified away from stock.
+        with self.assertRaisesRegex(guards.ExportRejected, '缺失或重复'):
+            guards.verify_export_terms(old, localized, stock, current, previous[:1])
+        # Reject a partial migration; accept a complete pair without new terms.
         bad_curr = _rc9_rows(written=True, base_c_opt_written=True)
         bad_curr[guards.INTERRUPT_D_RULE]['text'] = guards.INTERRUPT_RC8_TEXT_ZH
-        with self.assertRaisesRegex(guards.ExportRejected, '不得偏离 RC9 原版'):
+        with self.assertRaisesRegex(guards.ExportRejected, 'C/D 正文'):
             guards.verify_export_terms(old, localized, stock, bad_curr, previous)
+        bad_curr[guards.INTERRUPT_C_RULE]['text'] = guards.INTERRUPT_RC8_TEXT_ZH
+        self.assertEqual(
+            guards.verify_export_terms(old, localized, stock, bad_curr, previous), set()
+        )
+
+    def test_interrupt_text_pair(self) -> None:
+        inv = _inventory()
+        stock = _rc9_rows(written=False, base_c_opt_written=False)
+        cand = _rc9_rows(written=True)
+        before = {guards.INTERRUPT_C_OPT_KEY, *guards.WRITE_TARGET_KEYS}
+        full = before | set(guards.TEXT_PAIR)
+        guards.verify_overlay(inv, stock, cand, before)
+        for item in guards.text_approvals():
+            cand[item.rule_id]['text'] = item.translation
+        guards.verify_overlay(inv, stock, cand, full)
+        ext = {
+            k: EXTENDED[k]
+            for k in (guards.INTERRUPT_C_OPT_KEY, guards.INTERRUPT_C_TEXT_KEY)
+        }
+        result = reconcile(inv, full, {}, {}, ext)[guards.INTERRUPT_C_TEXT_KEY]
+        self.assertEqual(result.status, 'verified_write')
+        self.assertEqual(result.additional_targets, (guards.INTERRUPT_D_TEXT_KEY,))
+        for missing in (
+            *guards.TEXT_PAIR,
+            guards.INTERRUPT_C_OPT_KEY,
+            guards.INTERRUPT_D_OPT_KEY,
+        ):
+            with self.subTest(missing=missing), self.assertRaises(ReviewRequired):
+                guards.verify_overlay(inv, stock, cand, full - {missing})
+        with self.assertRaises(ReviewRequired):
+            guards.verify_overlay(inv, stock, cand, before)
+        for rid in (
+            guards.INTERRUPT_C_RULE,
+            guards.INTERRUPT_D_RULE,
+            guards.INTERRUPT_CALT_RULE,
+        ):
+            for value in (
+                guards.INTERRUPT_RC9_TEXT_EN
+                if rid != guards.INTERRUPT_CALT_RULE
+                else guards.INTERRUPT_RC8_TEXT_ZH,
+                'drift',
+            ):
+                changed = cand | {rid: cand[rid] | {'text': value}}
+                with self.subTest(rid=rid), self.assertRaises(ReviewRequired):
+                    guards.verify_overlay(inv, stock, changed, full)
 
     @unittest.skipUnless(
         all(os.environ.get(name) for name in REPLAY_INPUTS),
@@ -302,6 +353,17 @@ class Mk1InterruptUnitTest(unittest.TestCase):
                     ['csv', RULES, guards.MK1_WRECK_KEY_STR, 'verified_write'],
                     ['csv', RULES, guards.INTERRUPT_D_OPT_KEY_STR, 'verified_write'],
                 ],
+            )
+            nxt = replay(
+                cand,
+                stock,
+                Path(tmp) / 'next',
+                inventory_path=inventory,
+                interrupt_text=True,
+            )
+            result = json.loads((nxt / 'result.json').read_text(encoding='utf-8'))
+            self.assertEqual(
+                result, [[*key, 'verified_write'] for key in guards.TEXT_PAIR]
             )
             closures = known_closures()
             self.assertNotIn(guards.MK1_WRECK_KEY, closures)

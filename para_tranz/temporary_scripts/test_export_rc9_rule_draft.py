@@ -31,7 +31,7 @@ class TestRuleDraft(unittest.TestCase):
                 coverage.DEV,
             )
         ]
-        self.assertEqual([len(g) for g in groups], [558, 117, 19, 56, 176])
+        self.assertEqual([len(g) for g in groups], [558, 118, 18, 56, 176])
         self.assertEqual(len(set().union(*groups)), 926)
         self.assertIn(('SD7SyaribayDiscussStartGive2 ', 'text'), groups[0])
         self.assertNotIn(('SD7SyaribayDiscussStartGive2', 'text'), groups[0])
@@ -136,6 +136,11 @@ class TestRuleDraft(unittest.TestCase):
             check_disjoint([item, item], set())
         with self.assertRaises(ExportRejected):
             check_disjoint([item], {item.key})
+        for branch in ('C$text', 'D$text', 'Calt$text', 'Calt$options'):
+            item.key = 'rules.csv#gaDHO_mk1explore8interrupt' + branch
+            with self.assertRaisesRegex(ExportRejected, 'Mk.I'):
+                check_disjoint([item], set())
+        item.key = 'rules.csv#example$text'
         item.translation = '已有内容'
         with self.assertRaises(ExportRejected):
             check_disjoint([item], set())

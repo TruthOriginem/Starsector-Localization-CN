@@ -2,7 +2,7 @@
 
 本包对 `rc9_revised_text_terms` 未落层的 **8** 个可复用线索（`#4529`、`#4551`、`#4562`、`#6685`、`#9435`、`#9486`、`#10861`、`#11061`）以及 `#12920` `rules.csv#gaDHO_mk1explore8interruptC$text` 连同相邻 RC9 新增规则 `gaDHO_mk1explore8interruptD`、`gaDHO_mk1explore8interruptCalt` 与既有锁进行逐格核验、控制/可达性验证与可逆隔离重放。
 
-## 逐项处置汇总（7 写入 / 2 留审 + D/Calt）
+## 逐项处置汇总（7 写入 / 1 留审 / 1 交由 Mk.I 专题处理）
 
 | 索引 | 规则键 | 处置 | 分类依据与核验结论 |
 | ---: | --- | --- | --- |
@@ -14,14 +14,11 @@
 | 9486 | `rules.csv#raoWarHero1$text` | **核准复用（写入）** | RC9 仅将 `- for` 改为 `. For`；`$saidWarHero = true` 与 `FireAll PopulateOptions` 无正文高亮耦合 |
 | 10861 | `rules.csv#sdtuUmbraAskAgentSD$text` | **核准复用（写入）** | RC9 正文删去旧译本未译出的 `at first`；`script` 新增 `$market.sdtu_askedAgentWithSDcom = true` 与 `FireAll PopulateOptions` 用于隐藏 Umbra VIP 选项，`SDTUUmbraMakeFleetsHostile` 仅调 `MakeNearbyFleetsHostile` 置舰队敌对记忆，JAR 字节码与原生运行期均无 `TextPanel`/高亮耦合；`$HeOrShe(2)/$heOrShe(2)` 精确匹配 |
 | 11061 | `rules.csv#sdtuPostCaden1$text` | **核准复用（写入）** | RC9 将 `Rao` 补全为 `Orcus Rao`，RC8 旧译已作 `Orcus Rao`；`script` 独立 |
-| 12920 | `rules.csv#gaDHO_mk1explore8interruptC$text` | **既有锁留审（`hold_existing_lock`）** | RC9 仅修正 `elses'` -> `else's` 且旧译可通过 `check_rule_text`；但共享审计钩子 `rc9_mk1_interrupt.guards.verify_overlay` 仍锁定 `C$text` 与逐字同源可达规则 `gaDHO_mk1explore8interruptD$text` 保持原版且禁止写入回执，且 `audit_rc9_data_dispositions.EXTENDED` 尚未登记 `C$text -> D$text`，故保持 `pending` 待统一锁交接 |
+| 12920 | `rules.csv#gaDHO_mk1explore8interruptC$text` | **交由 [Mk.I 专题](../rc9_mk1_interrupt/README.md)复用** | RC9 仅修正 `elses'` 为 `else's`。C 与新增 D 正文共用一条旧译，计入 Mk.I 专题，不重复计入本批。 |
 
-### 相邻 `D` / `Calt` 与既有锁交接说明
+### 相邻规则的校验
 
-- `gaDHO_mk1explore8interruptD$text`：RC9 新增且可达（二次拒绝 Elek 后 `$global.gaDHO_declinedTwice2 score:4` 胜出），与 `#12920` `C$text` 逐字同源；同条 `D$options` 已由 `rc9_mk1_interrupt` 经 `EXTENDED` 入库。当前与 `C$text` 同受 `rc9_mk1_interrupt` 既有锁保护，**合并整合时**须同步：
-  1. 在 `rc9_mk1_interrupt/guards.py` 将 `C$text` 与 `D$text` 移出 `HELD_RECEIPT_KEYS` / `HELD_TARGET_FIELDS`（仅继续锁定 `Calt$text` 与 `Calt$options`）；
-  2. 在 `audit_rc9_data_dispositions.py` `EXTENDED` 登记 `rule_key('gaDHO_mk1explore8interruptC', 'text'): (rule_key('gaDHO_mk1explore8interruptD', 'text'),)`；
-  3. 随后成对写入 `#12920 C$text` 与 `D$text`。
+`EXTENDED` 将 C 正文扩展至 D。两条正文必须均为原文且无回执，或均持回执、逐字复用旧译且已有两条选项回执。
 - `gaDHO_mk1explore8interruptCalt`（`$text` 与 `$options`）：**控制/不可达（`hold_control_unreachable`）**。`$global.gaDHO_declinedTwice2` 与 `$gaDHO_stage == ABYSS_NO_ELEK` 在 RC9 `GADetectHyperspaceOddity` 中不可兼得（强行同置亦与 `D` 同为 6 分平局），永久保持 RC9 原版英文，不写入亦不导出。
 
 ## 共享审计可调守卫入口
@@ -46,7 +43,7 @@ $Inv = "$Use/data-inventory-checked/data-audit.json"
 $Formal = (Get-Content "$Use/latest-formal-v3-replay.txt" -Encoding utf8 -Raw).Trim()
 $Out = Join-Path $env:TEMP ("rc9-revised-reuse-" + [guid]::NewGuid().ToString('N').Substring(0, 8))
 
-# 1. 可逆、幂等隔离重放（7 写 + 2 留审 + D/Calt 保护）
+# 1. 可逆、幂等隔离重放（7 写 + 1 留审 + Mk.I 专题保护）
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc9_revised_reuse.replay `
   --base $Base --stock $Stock --inventory $Inv --terms $Terms --output "$Out/replay"
 

@@ -240,6 +240,7 @@ REUSE = {
         """
         lppHookProAI gaATGdaudMeetingHubEndSel KDSKgreetingDefault KDSKgreeting2b
         HorusGreetingDefault sdtuNewsEndOptionsSD sdtuNewsEndHullEagle
+        gaDHO_mk1explore8interruptD
         """.split()
     ),
     'options': (
@@ -293,11 +294,7 @@ REUSE = {
 }
 
 HOLD = {
-    'text': (
-        """
-        gaDHO_mk1explore8interruptD
-        """.split()
-    ),
+    'text': [],
     'options': (
         """
         lppShrineRazedFirstTime5do lppShrineRazedFirstTime5dontB

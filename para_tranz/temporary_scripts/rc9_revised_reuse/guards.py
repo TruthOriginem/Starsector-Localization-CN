@@ -183,10 +183,7 @@ SPECS: tuple[ReuseSpec, ...] = (
         reason=(
             'RC9 仅修正 "elses\'" -> "else\'s"，旧译语义忠实且通过 check_rule_text，'
             'RC9 新增可达规则 gaDHO_mk1explore8interruptD$text 与之逐字同源；'
-            '但既有共享审计钩子 rc9_mk1_interrupt.guards.verify_overlay 仍锁定 '
-            'C$text 与 D$text 必须保持原版且禁止写入回执，且 '
-            'audit_rc9_data_dispositions.EXTENDED 尚未登记 C$text -> D$text '
-            '扩展映射，故本批不绕过校验，保持 pending 待统一锁交接。'
+            '由 rc9_mk1_interrupt 单独成对核验和重放，不计入本批七条。'
         ),
     ),
 )
@@ -209,7 +206,7 @@ ADJACENT_MK1_NEW_HELD: tuple[tuple[str, str, str, str], ...] = (
         'text',
         HELD_EXISTING_LOCK,
         '与 #12920 C$text 逐字同源且在 RC9 可达（declinedTwice2 score:4），'
-        '受 rc9_mk1_interrupt 既有锁保护，待与 C$text 一并交接按 EXTENDED 复用',
+        '由 rc9_mk1_interrupt 与 C$text 成对校验，按 EXTENDED 复用',
     ),
     (
         mk1_guards.INTERRUPT_CALT_RULE,
@@ -493,12 +490,11 @@ def verify_lock_handoff(
     receipts: set[Key],
 ) -> None:
     """Confirm #12920/D/Calt lock status and EXTENDED map before or after handoff."""
-    mk1_locked = (
-        mk1_guards.INTERRUPT_C_TEXT_KEY in mk1_guards.HELD_RECEIPT_KEYS
-        and mk1_guards.INTERRUPT_D_TEXT_KEY in mk1_guards.HELD_RECEIPT_KEYS
+    require(
+        EXTENDED.get(mk1_guards.INTERRUPT_C_TEXT_KEY)
+        == (mk1_guards.INTERRUPT_D_TEXT_KEY,),
+        '#12920 的扩展目标必须且只能为 D 正文',
     )
-    extended_has_c_text = mk1_guards.INTERRUPT_C_TEXT_KEY in EXTENDED
-
     require(
         mk1_guards.INTERRUPT_CALT_TEXT_KEY not in receipts
         and mk1_guards.INTERRUPT_CALT_OPT_KEY not in receipts,
@@ -512,25 +508,7 @@ def verify_lock_handoff(
         '不可达规则 gaDHO_mk1explore8interruptCalt 必须永远保持 RC9 原版',
     )
 
-    if mk1_locked or not extended_has_c_text:
-        require(
-            mk1_guards.INTERRUPT_C_TEXT_KEY not in receipts
-            and mk1_guards.INTERRUPT_D_TEXT_KEY not in receipts,
-            '既有锁尚未交接且 EXTENDED 未登记 C$text->D$text，'
-            '不得写入 C$text 或 D$text 回执',
-        )
-        for rid in (mk1_guards.INTERRUPT_C_RULE, mk1_guards.INTERRUPT_D_RULE):
-            require(
-                overlay[rid].get('text') == stock[rid].get('text'),
-                f'{rid}$text 在锁交接前必须保持 RC9 原版',
-            )
-    else:
-        c_in = mk1_guards.INTERRUPT_C_TEXT_KEY in receipts
-        d_in = mk1_guards.INTERRUPT_D_TEXT_KEY in receipts
-        require(
-            c_in == d_in,
-            '锁交接后 C$text 与 D$text 必须成对写入或同时留空',
-        )
+    mk1_guards.verify_text_pair(stock, overlay, receipts)
 
 
 def verify_overlay(

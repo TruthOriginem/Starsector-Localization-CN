@@ -287,6 +287,9 @@ EXTENDED: dict[Key, tuple[Key, ...]] = {
     **imoinu_extensions.EXTENDED,
     **description_extensions.DESCRIPTION_EXTENDED,
     **rank_extensions.EXTENDED,
+    rule_key('gaDHO_mk1explore8interruptC', 'text'): (
+        rule_key('gaDHO_mk1explore8interruptD', 'text'),
+    ),
     rule_key('gaDHO_mk1explore8interruptC', 'options'): (
         rule_key('gaDHO_mk1explore8interruptD', 'options'),
     ),
