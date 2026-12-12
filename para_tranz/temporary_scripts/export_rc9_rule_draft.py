@@ -15,6 +15,11 @@ from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
     rule_rows,
 )
 from para_tranz.temporary_scripts.rc9_imoinu_new_terms.export import export_imoinu_terms
+from para_tranz.temporary_scripts.rc9_revised_text_terms.export import review_note
+from para_tranz.temporary_scripts.rc9_revised_text_terms.manifest import (
+    RETRANSLATE_ITEMS,
+    validate_manifest,
+)
 from para_tranz.utils.util import String, replace_weird_chars
 
 # Canonical index, target, required wording in RC9 and translator context.
@@ -23,6 +28,65 @@ SCHOLARSHIP_NOTE = (
     '紧接中文句号会丢失余额高亮。保留同行 RC9 脚本。'
 )
 REVISIONS = {
+    500: ('abyssalLight_maxSensorsSel$text', 'drive bubble', '注意 RC9 改动的场类型。'),
+    741: (
+        'StrandedInDeepSpace2$text',
+        'Transverse Jump',
+        '旧译含孤立右花括号，联审同行高亮。',
+    ),
+    4168: (
+        'BFFIpsDestroyed3$text',
+        'upon our meeting',
+        '按修正后的会面语境复核人物评价。',
+    ),
+    4966: (
+        'goToGA_barEvent1a$text',
+        'he grins',
+        '核对固定人称，旧译额外增加两处变量。',
+    ),
+    4968: ('goToGA_barEvent1b$text', 'He wi', '核对固定人称，旧译额外增加两处变量。'),
+    5564: (
+        'GAFCSiyavongFikenhildLongEnough$text',
+        'glancing at it',
+        '核对观察动作、分段及多余的 $playerName。',
+    ),
+    5566: (
+        'GAFCSiyavongFikenhildLongEnoPL$text',
+        'glancing at it',
+        '核对观察动作、分段及多余的 $playerName。',
+    ),
+    5944: (
+        'gaFCLaicaileVisitStartAlamangYes$text',
+        'Sub-Kay',
+        '旧译沿用了 RC8 多余的单引号。',
+    ),
+    8041: (
+        'gaTJMissionText5$text',
+        'Transverse Jump',
+        '旧译花括号未闭合，核对人名和高亮配对。',
+    ),
+    8703: (
+        'CBPather1Aristo$text',
+        'use real technology',
+        '注意单复数、派别译名及技术描述。',
+    ),
+    9230: (
+        'dhiOfferTextBar$text',
+        '$dhi_marketOnOrAt',
+        '核对省略的介词变量及地点拼接。',
+    ),
+    10583: (
+        'sdtuPatrolAgainDidWarrantOpen$text',
+        'shoulder',
+        '核对修正后的动作与属格变量。',
+    ),
+    10732: (
+        'sdtuHyderTalkBossPromotionA$text',
+        'emphatically',
+        '注意与 RC8 的 empathically 意思不同。',
+    ),
+    10744: ('sdtuHyderTalk3Leadership$text', 'joyless', '核对 RC9 对笑声新增的修饰。'),
+    12270: ('PKGiveToDiktat3$text', '100,000', '金额和高亮已变，旧译含未闭合的标记。'),
     1711: (
         'lppJaspisBaird1$text',
         'I hold not your work for her against your character.',
@@ -70,6 +134,36 @@ REVISIONS = {
     ),
 }
 RECHECK = {
+    7423: (
+        'gaDataMissionTextDeciv$text',
+        'take on a spaceship',
+        '核对能否对付飞船与可否在舰上搭载的区别，以及伤亡、表情描述。',
+    ),
+    7464: (
+        'gaDAMissionTextBasic$text',
+        "I guess it's in the ship?",
+        '旧译第二段缺起始引号，核对引语和叙述边界。',
+    ),
+    7557: (
+        'gaCOMissionTextBasicPulsar$text',
+        'sweep',
+        '结合仪器和轨道观测任务核对 sweep，旧译误作清扫。',
+    ),
+    8476: (
+        'proComDeliverGreeting$text',
+        'yes, it says here',
+        '核对 yes 的肯定语气，旧译误作否定。',
+    ),
+    8555: (
+        'cpcOfferTextContact1$text',
+        'a million-credit smile',
+        '核对笑容的比喻，原文没有放贷人身份。',
+    ),
+    8557: (
+        'cpcOfferTextBar1$text',
+        'let me waste no time in laying out terms',
+        '核对是否马上说明条件，旧译把不耽搁说成不花时间陈述条件。',
+    ),
     4512: (
         'CMSNResignAskToConfirm_default$text',
         '$TheFaction needs',
@@ -178,6 +272,14 @@ RECHECK = {
 }
 
 
+APOSTROPHE_BYTES = {7351: 1, 7423: 2, 7464: 2, 7557: 1}
+
+
+def normalized_cell(value: str) -> str:
+    # CsvFile 转义发生在解析 CSV 之前；已拆列的 0x93 对应一个双引号。
+    return replace_weird_chars(value.replace('\udc93', '"')).replace('\\n', '^n')
+
+
 def verify_review(
     row: dict,
     previous: dict,
@@ -192,10 +294,11 @@ def verify_review(
     revised = index in REVISIONS
     suffix, phrase, note = (REVISIONS if revised else RECHECK)[index]
     key = 'rules.csv#' + suffix
-    if index == 7351:
+    if index in APOSTROPHE_BYTES:
         _require(
-            current == target == source and target.count('\udc92') == 1,
-            'asebMeetDo: RC8/RC9 单引号字节变化',
+            current == target == source
+            and target.count('\udc92') == APOSTROPHE_BYTES[index],
+            f'{key}: RC8/RC9 单引号字节变化',
         )
         source = current = target = replace_weird_chars(target)
     script = suffix.endswith('$script')
@@ -219,7 +322,7 @@ def verify_review(
         and row['resolution']['status'] == 'pending'
         and row['source'] == previous['original'] == source
         and row['translation'] == previous['translation'] == translated
-        and previous['stage'] == (5 if index == 7717 else 1)
+        and previous['stage'] == (5 if index in (7717, 8476) else 1)
         and bool(translated)
         and row['target'] == current == target
         and phrase in target
@@ -282,6 +385,35 @@ def review_entries(
                 f'{rid}: 改源格找到旧词条',
             )
         notes[key] = note
+    validate_manifest()
+    for item in RETRANSLATE_ITEMS:
+        rid = item.csv_id
+        row = ledger[item.tsv_index]
+        target = stock[rid]['text']
+        if item.tsv_index == 7415:
+            _require(target.endswith('\udc93'), f'{rid}: 末尾引号字节变化')
+        _require(
+            row['key'] == item.key == f'rules.csv#{rid}$text'
+            and item.key not in notes
+            and row['kind'] == 'csv'
+            and row['path'] == RULES
+            and row['status'] == 'changed_source'
+            and row['resolution']['status'] == 'pending'
+            and row['source']
+            == prior[item.key]['original']
+            == normalized_cell(old[rid]['text'])
+            and row['translation']
+            == prior[item.key]['translation']
+            == normalized_cell(loc[rid]['text'])
+            and row['target'] == normalized_cell(target) != row['source']
+            and bool(target)
+            and target == current[rid]['text']
+            and 'isDevMode' not in stock[rid]['conditions']
+            and not rid.upper().startswith('DEV'),
+            f'{item.key}: 实质改源键、状态或原文变化',
+        )
+        selected.add(rid)
+        notes[item.key] = review_note(item, stock[rid])
     for table in (stock, current):
         for rid in ('asebScholarshipPitch', 'asebScholarshipPitchAgainSel'):
             _require(
@@ -319,8 +451,7 @@ def review_entries(
             continue
         rid, field = entry.key.removeprefix('rules.csv#').split('$')
         _require(
-            entry.original
-            == replace_weird_chars(stock[rid][field]).replace('\\n', '^n'),
+            entry.original == normalized_cell(stock[rid][field]),
             f'{rid}: 复核原文回读变化',
         )
         entry.context = (
@@ -331,13 +462,12 @@ def review_entries(
         )
         (
             held
-            if rid in old
-            and entry.original
-            == replace_weird_chars(old[rid][field]).replace('\\n', '^n')
+            if rid in old and entry.original == normalized_cell(old[rid][field])
             else revised
         ).append(entry)
     _require(
-        len(revised) == len(REVISIONS) + 1 and len(held) == len(RECHECK),
+        len(revised) == len(REVISIONS) + 1 + len(RETRANSLATE_ITEMS)
+        and len(held) == len(RECHECK),
         '改源或复审词条缺失',
     )
     return revised, held

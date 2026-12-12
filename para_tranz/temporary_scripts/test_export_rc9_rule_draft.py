@@ -2,6 +2,7 @@ import unittest
 
 from para_tranz.temporary_scripts.export_rc9_new_rule_terms import ExportRejected
 from para_tranz.temporary_scripts.export_rc9_rule_draft import (
+    APOSTROPHE_BYTES,
     RECHECK,
     REVISIONS,
     check_disjoint,
@@ -37,7 +38,7 @@ class TestRuleDraft(unittest.TestCase):
                 key=key,
                 original=source,
                 translation='旧译',
-                stage=5 if index == 7717 else 1,
+                stage=5 if index in (7717, 8476) else 1,
             )
             row = dict(
                 key=key,
@@ -53,9 +54,11 @@ class TestRuleDraft(unittest.TestCase):
                 if suffix.endswith('$script')
                 else 'same_key_same_source_candidate',
             )
-            if index == 7351:
-                prior['original'] = row['target'] = row['source'] = target + "'"
-                source = target = target + '\udc92'
+            if index in APOSTROPHE_BYTES:
+                prior['original'] = row['target'] = row['source'] = (
+                    target + "'" * APOSTROPHE_BYTES[index]
+                )
+                source = target = target + '\udc92' * APOSTROPHE_BYTES[index]
             args = prior, source, '旧译', target, target
             with self.subTest(index=index):
                 self.assertEqual(verify_review(row, *args, index=index), (key, note))
