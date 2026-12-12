@@ -6,6 +6,8 @@ from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
     BACK_MIXED,
     BACK_NOD,
     BACK_REPLIES,
+    COMMISSION_BODIES,
+    COMMISSION_ROUTES,
     DIALOG_ENTRIES,
     FLEET_DISPATCH,
     FLEET_ENTRIES,
@@ -25,11 +27,102 @@ from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
     verify_array_followup,
     verify_back_replies,
     verify_book_scripts,
+    verify_commission_revisions,
     verify_keys,
 )
 from para_tranz.temporary_scripts.rc9_andrada_office_book import guards as book
 from para_tranz.temporary_scripts.rc9_dho_array import guards as dho
 from para_tranz.temporary_scripts.rc9_dho_followup import guards as followup
+
+
+class CommissionRevisionTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.old = {}
+        self.localized = {}
+        self.stock = {}
+        self.prior: list[dict[str, object]] = []
+        for trigger, (rid, condition, script, choices, _) in COMMISSION_ROUTES.items():
+            self.stock[rid] = dict(
+                trigger='DialogOptionSelected',
+                conditions=condition,
+                script=script,
+                options='\n'.join(choice + ':Label' for choice in choices),
+            )
+            for suffix in (
+                'default',
+                'luddic',
+                'hegemony',
+                'tritachyon',
+                'persean',
+                'sindrian_diktat',
+            ):
+                faction = 'luddic_church' if suffix == 'luddic' else suffix
+                self.stock[f'{trigger}_{suffix}'] = dict(
+                    trigger=trigger,
+                    conditions=''
+                    if suffix == 'default'
+                    else f'$faction.id == {faction}',
+                    text='',
+                    script='',
+                    options='',
+                )
+            target = f'{trigger}_tritachyon'
+            self.old[target] = {'text': 'prior ' + trigger}
+            self.localized[target] = {'text': '旧译'}
+            self.prior.append(
+                dict(
+                    key=f'rules.csv#{target}$text',
+                    original=self.old[target]['text'],
+                    translation='旧译',
+                    stage=1,
+                )
+            )
+            self.stock[target]['text'] = COMMISSION_BODIES[trigger]
+        self.current = deepcopy(self.stock)
+        self.receipts: set[str] = set()
+
+    def verify(self) -> dict[str, str]:
+        return verify_commission_revisions(
+            self.old,
+            self.localized,
+            self.stock,
+            self.current,
+            self.prior,
+            self.receipts,
+        )
+
+    def test_exact_revisions(self) -> None:
+        self.assertEqual(set(self.verify()), {r['key'] for r in self.prior})
+        self.assertIn(
+            'will be be responsible', COMMISSION_BODIES['CMSNTextSuitedPart1']
+        )
+
+    def test_reject_dispatch_and_body_drift(self) -> None:
+        for rid, field in (
+            ('cmsn_meetsCriteria', 'options'),
+            ('cmsn_meetsCriteria2', 'script'),
+            ('cmsn_accept', 'conditions'),
+            ('CMSNTextSuitedPart1_default', 'conditions'),
+            ('CMSNTextWelcomePart1_tritachyon', 'text'),
+            ('CMSNTextSuitedPart2_tritachyon', 'script'),
+        ):
+            self.current = deepcopy(self.stock)
+            self.current[rid][field] = '!' + self.current[rid][field]
+            with self.subTest(rid=rid), self.assertRaises(ExportRejected):
+                self.verify()
+
+    def test_reject_same_source_receipt_or_stale_prior(self) -> None:
+        self.old['duplicate'] = {'text': COMMISSION_BODIES['CMSNTextSuitedPart1']}
+        with self.assertRaises(ExportRejected):
+            self.verify()
+        self.old.pop('duplicate')
+        self.receipts.add(str(self.prior[1]['key']))
+        with self.assertRaises(ExportRejected):
+            self.verify()
+        self.receipts.clear()
+        self.prior[2]['translation'] = '漂移'
+        with self.assertRaises(ExportRejected):
+            self.verify()
 
 
 class BackReplyTest(unittest.TestCase):

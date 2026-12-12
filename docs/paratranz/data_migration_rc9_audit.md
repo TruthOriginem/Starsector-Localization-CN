@@ -45,7 +45,9 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ## RC9 新增规则词条
 
-[新增规则导出](../../para_tranz/temporary_scripts/export_rc9_new_rule_terms.py)将 173 个 RC9 显示字段纳入待译或复核（91 格正文、48 格选项、34 格脚本）：阿喀琉斯势力关系与卢德左径 AI 核心交付共 13 段正文，扩展模式开局 8 个标签和悬停字段，舰队支援 18 个字段（8 段正文、6 格选项、4 格禁用提示），另有 1 条勘探完成后由 `CheckNoColonization` 显示的禁建殖民地提示，退役对话的 63 个显示字段，Arroyo 询问 Faro Inesis 分支的 11 个显示字段（6 段正文、5 格选项），Faro Inesis 本人对话的 26 个显示字段（20 格正文、6 格选项），ZGR 的 2 格正文，SDTU 辛达强权委任分支的 7 个字段（4 格正文、1 格选项、2 格悬停脚本），gaDHO 阵列调查的 3 格正文和 2 格选项，安德拉达赠书的 2 格脚本、Hannan 拒绝入盟分支的 6 格拆分和改源词条，以及返回对话的 11 格随机应答。
+[新增规则导出](../../para_tranz/temporary_scripts/export_rc9_new_rule_terms.py)将 176 个 RC9 显示字段纳入待译或复核（94 格正文、48 格选项、34 格脚本）：阿喀琉斯势力关系与卢德左径 AI 核心交付共 13 段正文，扩展模式开局 8 个标签和悬停字段，舰队支援 18 个字段（8 段正文、6 格选项、4 格禁用提示），另有 1 条勘探完成后由 `CheckNoColonization` 显示的禁建殖民地提示，退役对话的 63 个显示字段，Arroyo 询问 Faro Inesis 分支的 11 个显示字段（6 段正文、5 格选项），Faro Inesis 本人对话的 26 个显示字段（20 格正文、6 格选项），ZGR 的 2 格正文，SDTU 辛达强权委任分支的 7 个字段（4 格正文、1 格选项、2 格悬停脚本），gaDHO 阵列调查的 3 格正文和 2 格选项，安德拉达赠书的 2 格脚本、Hannan 拒绝入盟分支的 6 格拆分和改源词条、返回对话的 11 格随机应答和三一速子委任的 3 格改源正文。
+
+[委任派发验证](../../para_tranz/temporary_scripts/VerifyCommissionRc9.java)在原版和隔离层各检查三个 `FireBest` 桶的五个势力与默认分支，共 18 次匹配。只导出三一速子 `#4540..#4542`：首段新增 `$hisOrHer` 动作及责任条款，第二段改为触碰通知并新增安全隐患描写，欢迎辞改为合同服务。原文 `will be be responsible` 保持不变；三格旧键仍为 `pending`，不回填旧译。
 
 [返回对话原生验证](../../para_tranz/temporary_scripts/VerifyBackConvRc9.java)覆盖 `defaultBackConv` 默认应答、9 种 `$voice` 变体及 Arroyo 的高分覆盖。原版与隔离层各执行 30 个匹配检查，含无效选项负控；核对 37 个随机分段和 `FireAll PopulateOptions`，未假定全部人物在实际存档中都能走到该入口。默认、士兵和官员应答各含一段与 `PLArmadaThisIsPiracy2a` 相同的点头旧句，标注段号后整格交审；信徒与左径共用英文但分别导出，保留独立规则键。
 
@@ -67,7 +69,7 @@ SDTU 的 4 段正文对应 Caden 对自由佣兵身份的回应、Macario 对质
 
 [Hannan 拒绝入盟](../../para_tranz/temporary_scripts/rc9_reynard_join_no_options/README.md)的退出选项 `#11581`、`#11584` 分别迁至 `NoMore` 与 `NoMoreDEV`，保留 DEV 优先级 `80:`。第一步正文和 `rh_joinLeagueNoMore:Continue` 按原键改源复核，第二步普通与 DEV 分支各收录正文和小字脚本。旧译把“共至少三个殖民地”误作另有一个三级殖民地，原生 `HA_CMD` 验证 `(4,3)` 不满足条件而 `(4,3,3)` 满足。两条旧脚本与两条拆分前正文仍待核对，不计作迁移。
 
-除赠书纯控制键和 Hannan 第一步两个已核对的改源键外，新增字段须无 RC8 旧键和项目重键。所有目标格均须与 RC9 原版一致；舰队支援、勘探提示、退役对话、两组 Inesis 对话、ZGR 及 SDTU 还核对不同键是否已有同源正文、选项标签或悬停文本。上述入口以规则关系静态核对（Arroyo 询问 Inesis 分支另于新 TEMP 完成原生装载、正负控可达性与新旧导出差分验证），未运行完整游戏。输出全部为 `stage: 0`、译文为空，不计入旧译迁移台账，不写入仓库词条目录，也不上传平台。
+除赠书纯控制键、Hannan 第一步两个改源键和三一速子委任三个改源键外，新增字段须无 RC8 旧键和项目重键。所有目标格均须与 RC9 原版一致；舰队支援、勘探提示、退役对话、两组 Inesis 对话、ZGR 及 SDTU 还核对不同键是否已有同源正文、选项标签或悬停文本。上述入口以规则关系静态核对（Arroyo 询问 Inesis 分支另于新 TEMP 完成原生装载、正负控可达性与新旧导出差分验证），未运行完整游戏。输出全部为 `stage: 0`、译文为空，不计入旧译迁移台账，不写入仓库词条目录，也不上传平台。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.export_rc9_new_rule_terms --stock "$Core/data/campaign/rules.csv" --layer $CheckedLayer --output $NewRuleDraft

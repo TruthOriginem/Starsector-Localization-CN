@@ -1239,6 +1239,143 @@ def verify_reynard_revisions(
     return keys
 
 
+COMMISSION_ROUTES = {
+    'CMSNTextSuitedPart1': (
+        'cmsn_meetsCriteria',
+        '$option == cmsn_askCommission\nCommission playerMeetsCriteria',
+        'FireBest CMSNTextSuitedPart1',
+        ('0:cmsn_continueMeetsReq',),
+        '新增 $hisOrHer 动作描写，交战对象、辞职与责任条款均有改写；原文含重复 be。',
+    ),
+    'CMSNTextSuitedPart2': (
+        'cmsn_meetsCriteria2',
+        '$option == cmsn_continueMeetsReq',
+        'Commission printInfo\nFireBest CMSNTextSuitedPart2',
+        ('0:cmsn_accept', '1:cmsn_cancel'),
+        '签约方式改为触碰通知，另增提示音及安全隐患描写。',
+    ),
+    'CMSNTextWelcomePart1': (
+        'cmsn_accept',
+        '$option == cmsn_accept',
+        'FireBest CMSNTextWelcomePart1\nCommission accept\n'
+        'FireBest CMSNTextWelcomePart2\nFireAll PopulateOptions',
+        (),
+        '欢迎辞改为合同服务，留意 TriLink 邀请的语气。',
+    ),
+}
+COMMISSION_BODIES = {
+    'CMSNTextSuitedPart1': '"Hmm, yes," $hisOrHer eyes flick rapidly, accessing '
+    'cybernetic implants. "Your resume is impressive. Our '
+    'human capital department has been watching you for some '
+    'time now."\n'
+    '\n'
+    '"Now understand that signing this commission contract '
+    'with the Tri-Tachyon Corporation (and associated '
+    'subsidiary incorporations) is a serious commitment. You '
+    'will undertake that risk involved in fighting '
+    'Company-designated belligerents be they pirates, '
+    'anti-market terrorists, or polity-level entities which '
+    'engage in illegitimate search and seizure of Company '
+    'property."\n'
+    '\n'
+    '"You will, of course, be able to resign your commission '
+    'at any time without immediate financial penalty; '
+    'generous terms indeed in my opinion. Were you to do so, '
+    "that would mean you would be... how to put it, 'thrown "
+    "to the sharks'? Competition in the Company is fierce, "
+    'my friend, and if you withdraw from its legal '
+    'protection, only you will be be responsible for what '
+    'happens."',
+    'CMSNTextSuitedPart2': '"So, still want to sign? A touch on the notification '
+    'that has just appeared on your TriPad would be '
+    'sufficient."\n'
+    '\n'
+    'With a friendly ping, the notification appears. The '
+    'security implications of this are mildly worrying.',
+    'CMSNTextWelcomePart1': '"Excellent! Let me be the first to welcome you into '
+    'contractual service to the Company."\n'
+    '\n'
+    '"And, ah, would you mind if I added you on TriLink? '
+    'I\'m always looking to network with rising stars..."',
+}
+
+
+def verify_commission_revisions(
+    old: dict[str, dict[str, str]],
+    localized: dict[str, dict[str, str]],
+    stock: dict[str, dict[str, str]],
+    current: dict[str, dict[str, str]],
+    previous: list[dict[str, object]],
+    receipts: set[str],
+) -> dict[str, str]:
+    """Allow exactly the three rewritten Tri-Tachyon commission speeches."""
+    notes = {}
+    for trigger, (
+        caller,
+        condition,
+        script,
+        options,
+        note,
+    ) in COMMISSION_ROUTES.items():
+        rid = f'{trigger}_tritachyon'
+        key = f'rules.csv#{rid}$text'
+        body = COMMISSION_BODIES[trigger]
+        prior = [entry for entry in previous if entry['key'] == key]
+        _require(
+            len(prior) == 1
+            and prior[0].get('stage') == 1
+            and bool(prior[0].get('original'))
+            and prior[0].get('original') == old.get(rid, {}).get('text') != body
+            and bool(prior[0].get('translation'))
+            and prior[0]['translation'] == localized.get(rid, {}).get('text')
+            and not any(entry.get('original') == body for entry in previous)
+            and not any(row.get('text') == body for row in old.values())
+            and key not in receipts,
+            f'{rid}: 委任旧译来源变化、发现同源或已有回执',
+        )
+        for table in (stock, current):
+            entry = table.get(caller, {})
+            _require(
+                entry.get('trigger') == 'DialogOptionSelected'
+                and entry.get('conditions') == condition
+                and entry.get('script') == script
+                and tuple(
+                    line.rpartition(':')[0]
+                    for line in entry.get('options', '').splitlines()
+                )
+                == options,
+                f'{caller}: 委任入口变化',
+            )
+            bucket = [
+                (name, row.get('conditions'))
+                for name, row in table.items()
+                if row.get('trigger') == trigger
+            ]
+            expected = [(f'{trigger}_default', '')] + [
+                (
+                    f'{trigger}_{suffix}',
+                    '$faction.id == '
+                    + ('luddic_church' if suffix == 'luddic' else suffix),
+                )
+                for suffix in (
+                    'luddic',
+                    'hegemony',
+                    'tritachyon',
+                    'persean',
+                    'sindrian_diktat',
+                )
+            ]
+            _require(bucket == expected, f'{trigger}: 委任派发顺序或条件变化')
+            row = table[rid]
+            _require(
+                row.get('text') == body
+                and row.get('script') == row.get('options') == '',
+                f'{rid}: 委任正文或控制变化',
+            )
+        notes[key] = note
+    return notes
+
+
 def export(stock: Path, layer: Path, output: Path) -> tuple[Path, int]:
     temp = Path(tempfile.gettempdir()).resolve(strict=True)
     output = output.resolve()
@@ -1261,6 +1398,20 @@ def export(stock: Path, layer: Path, output: Path) -> tuple[Path, int]:
     keys.update(book_keys)
     keys.update(verify_array_followup(old, stock_rows, current, existing))
     keys.update(verify_reynard_revisions(old, localized, stock_rows, current, prior))
+    receipts = json.loads((layer / 'verified-mapped.json').read_text(encoding='utf-8'))
+    commission = verify_commission_revisions(
+        old,
+        localized,
+        stock_rows,
+        current,
+        prior,
+        {
+            key
+            for loader_name, path, key, _ in receipts
+            if loader_name == 'csv' and path == RULES
+        },
+    )
+    keys.update(commission)
     selected_ids = {key.split('#', 1)[1].split('$', 1)[0] for key in keys}
     loader = CsvFile(
         Path(RULES),
@@ -1286,6 +1437,15 @@ def export(stock: Path, layer: Path, output: Path) -> tuple[Path, int]:
             bool(entry.original) and not entry.translation and entry.stage == 0,
             f'{entry.key}: 只接受有原文的未译词条',
         )
+        if entry.key in commission:
+            rid = entry.key.split('#', 1)[1].split('$', 1)[0]
+            _require(
+                entry.original == stock_rows[rid]['text'],
+                f'{rid}: 委任改源正文导出漂移',
+            )
+            entry.context += (
+                '\n三一速子委任，RC9 改源，整格复核。' + commission[entry.key]
+            )
         if entry.key in back_keys:
             rid = entry.key.split('#', 1)[1].split('$', 1)[0]
             _require(
