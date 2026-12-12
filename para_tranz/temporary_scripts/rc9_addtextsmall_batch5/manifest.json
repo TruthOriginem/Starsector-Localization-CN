@@ -1,0 +1,58 @@
+[
+  {
+    "index": 7203,
+    "key": "rules.csv#gaATGmeetCottonEnd4$script",
+    "id": "gaATGmeetCottonEnd4",
+    "source": "AddTextSmall \"Acquired clone Loke\" highlight\nBeginConversation clone_loke\nunset $global.gaATG_findingLoke\n$global.gaATG_foundLoke = true\nCall $global.gaATG_ref updateStage",
+    "translation": "AddTextSmall \"获得克隆人 Loke\" highlight\nBeginConversation clone_loke\nunset $global.gaATG_findingLoke\n$global.gaATG_foundLoke = true\nCall $global.gaATG_ref updateStage"
+  },
+  {
+    "index": 7229,
+    "key": "rules.csv#gaATGreturnLokeAirlock1a$script",
+    "id": "gaATGreturnLokeAirlock1a",
+    "source": "AddTextSmall \"Spaced clone Loke\" highlight\n$option = gaATG_returnLokeGateRunStart1\nFireBest DialogOptionSelected",
+    "translation": "AddTextSmall \"把克隆人 Loke 丢进了太空\" highlight\n$option = gaATG_returnLokeGateRunStart1\nFireBest DialogOptionSelected"
+  },
+  {
+    "index": 7231,
+    "key": "rules.csv#gaATGreturnLokeAirlock1b$script",
+    "id": "gaATGreturnLokeAirlock1b",
+    "source": "AddTextSmall \"Spaced clone Loke\" highlight\n$global.murderedCloneLoke = true\nAdjustRepPerson kanta VENGEFUL -100\nFireBest GAATGkillLokeKantaCheck\n$option = gaATG_returnLokeGateRunStart1\nFireBest DialogOptionSelected",
+    "translation": "AddTextSmall \"把克隆人 Loke 丢进了太空\" highlight\n$global.murderedCloneLoke = true\nAdjustRepPerson kanta VENGEFUL -100\nFireBest GAATGkillLokeKantaCheck\n$option = gaATG_returnLokeGateRunStart1\nFireBest DialogOptionSelected"
+  },
+  {
+    "index": 7256,
+    "key": "rules.csv#gaATGMagecGateJanus$script",
+    "id": "gaATGMagecGateJanus",
+    "source": "AddTextSmall \"Janus Device temporarily installed\" highlight\n$global.gatesActive = true\n$global.playerCanUseGates = true\nFireAll GAATGmagecGateOptions",
+    "translation": "AddTextSmall \"双面神装置已临时安装\" highlight\n$global.gatesActive = true\n$global.playerCanUseGates = true\nFireAll GAATGmagecGateOptions"
+  },
+  {
+    "index": 7320,
+    "key": "rules.csv#gaATGconclusion$script",
+    "id": "gaATGconclusion",
+    "source": "$global.gatesActive = true\n$global.bairdWillTalk = false\nCall $global.gaATG_ref giveJanusDevice\nSetPersonHidden coureuse true\nSetPersonHidden adonya_coureuse false\n$global.gaATG_completed = true\nCall $global.gaATG_ref updateStage\nAddStoryPoints 1\n$global.playerCanUseGates = false\nAddTextSmall \"Acquired Janus Device\" highlight",
+    "translation": "$global.gatesActive = true\n$global.bairdWillTalk = false\nCall $global.gaATG_ref giveJanusDevice\nSetPersonHidden coureuse true\nSetPersonHidden adonya_coureuse false\n$global.gaATG_completed = true\nCall $global.gaATG_ref updateStage\nAddStoryPoints 1\n$global.playerCanUseGates = false\nAddTextSmall \"'双面神'装置已获取\" highlight"
+  },
+  {
+    "index": 8324,
+    "key": "rules.csv#soeDuelPrepStudied$script",
+    "id": "soeDuelPrepStudied",
+    "source": "AddTextSmall \"Revealed sword combat training\" highlight\n$player.bladeSkill = true\n$player.gotSword = true 0\nFireAll SOEDuelPrepResponse",
+    "translation": "AddTextSmall \"展现出接受过剑术训练\" highlight\n$player.bladeSkill = true\n$player.gotSword = true 0\nFireAll SOEDuelPrepResponse"
+  },
+  {
+    "index": 8853,
+    "key": "rules.csv#LOCRPtransportLie$script",
+    "id": "LOCRPtransportLie",
+    "source": "AddTextSmall \"Took marooned pirate crew prisoner\"\n$player.ethosOrder++\n$player.ethosLiar++\nunset $entity.locr_pirate\nAdjustRepPerson locr_pirate_contact VENGEFUL -30\nEndConversation NO_CONTINUE\n$player.locr_piratesOnBoardPrisoners = true",
+    "translation": "AddTextSmall \"俘虏了被遗弃的海盗船员\"\n$player.ethosOrder++\n$player.ethosLiar++\nunset $entity.locr_pirate\nAdjustRepPerson locr_pirate_contact VENGEFUL -30\nEndConversation NO_CONTINUE\n$player.locr_piratesOnBoardPrisoners = true"
+  },
+  {
+    "index": 8863,
+    "key": "rules.csv#LOCRPraidFinishedB$script",
+    "id": "LOCRPraidFinishedB",
+    "source": "AddTextSmall \"Took pirate prisoners\" highlight\n$player.locr_piratesOnBoardPrisoners = true\nAdjustRepPerson locr_pirate_contact VENGEFUL -20\nunset $entity.locr_pirate\nEndConversation DO_NOT_FIRE\nFireAll PopulateOptions",
+    "translation": "AddTextSmall \"抓捕了海盗\" highlight\n$player.locr_piratesOnBoardPrisoners = true\nAdjustRepPerson locr_pirate_contact VENGEFUL -20\nunset $entity.locr_pirate\nEndConversation DO_NOT_FIRE\nFireAll PopulateOptions"
+  }
+]

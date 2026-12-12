@@ -988,11 +988,15 @@ def main() -> None:
         from para_tranz.temporary_scripts.rc9_addtextsmall_batch4.guards import (
             verify_overlay as verify_addtextsmall_batch4,
         )
+        from para_tranz.temporary_scripts.rc9_addtextsmall_batch5.guards import (
+            verify_overlay as verify_addtextsmall_batch5,
+        )
 
         verify_addtextsmall18(stock, overlay, receipts)
         verify_addtextsmall5(stock, overlay, receipts)
         verify_addtextsmall9(stock, overlay, receipts)
         verify_addtextsmall_batch4(stock, overlay, receipts)
+        verify_addtextsmall_batch5(stock, overlay, receipts)
         from para_tranz.temporary_scripts.rc9_ga_decline.replay import (
             verify_overlay as verify_ga_decline,
         )
