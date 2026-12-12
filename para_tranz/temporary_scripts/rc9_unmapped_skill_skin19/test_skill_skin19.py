@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import tempfile
 import unittest
@@ -341,6 +343,68 @@ class SkillSkin19Tests(unittest.TestCase):
         self.assertEqual(summary['held_for_review'], 1)
         self.assertEqual(summary['main_ledger_receipts_added'], 0)
         self.assertTrue(all(e['main_ledger_17847'] is False for e in entries))
+
+    def test_sealed_base_rejects_renames_and_byte_drift(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            layer = root / 'candidate'
+            overlay = layer / 'overlay'
+            overlay.mkdir(parents=True)
+            path = overlay / 'one'
+            path.write_bytes(b'one')
+            (root / 'sealed.json').write_text(
+                json.dumps(
+                    {
+                        'candidate/overlay/one': hashlib.sha256(b'one').hexdigest(),
+                        'audit/summary.json': 'not-an-overlay',
+                    }
+                ),
+                encoding='utf-8',
+            )
+            replay._verify_baseline(layer, replay._files_in(overlay))
+            path.write_bytes(b'two')
+            with self.assertRaisesRegex(ValueError, '文件与封签不符'):
+                replay._verify_baseline(layer, replay._files_in(overlay))
+            path.rename(overlay / 'two')
+            with self.assertRaisesRegex(ValueError, '集合与封签不符'):
+                replay._verify_baseline(layer, replay._files_in(overlay))
+
+    def test_single_root_replaces_whole_files_and_preserves_unrelated_data(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            stock, overlay = root / 'stock', root / 'overlay'
+            for base in (stock, overlay):
+                (base / 'data').mkdir(parents=True)
+            (stock / 'data/other').write_bytes(b'keep')
+            (stock / 'data/test.skill').write_bytes(b'{"effectGroups":[1]}')
+            full = b'{"effectGroups":[1],"scopeStr":"display"}'
+            (overlay / 'data/test.skill').write_bytes(full)
+            result = replay._stage_single_root(stock, overlay, root / 'stage')
+            self.assertEqual((result / 'data/test.skill').read_bytes(), full)
+            self.assertEqual((result / 'data/other').read_bytes(), b'keep')
+            with self.assertRaises(FileExistsError):
+                replay._stage_single_root(stock, overlay, result)
+
+    def test_review_is_one_empty_draft_outside_overlay(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            replay._write_review_draft(root)
+            path = root / 'review/data/characters/skills/skills_combined.json'
+            [row] = json.loads(path.read_text(encoding='utf-8'))
+            [held] = held_targets()
+            self.assertEqual(row['key'], held.key)
+            self.assertEqual(row['original'], held.rc9_stock)
+            self.assertEqual((row['translation'], row['stage']), ('', 0))
+            self.assertFalse((root / 'overlay').exists())
+
+    def test_variant_guard_rejects_gameplay_or_non_target_drift(self) -> None:
+        base = {'variants': {str(i): {'hullId': 'other'} for i in range(724)}}
+        cand = {'variants': dict(base['variants'])}
+        cand['variants']['1'] = {'hullId': 'unexpected'}
+        with self.assertRaisesRegex(ValueError, '原生装配结构'):
+            replay._check_variants(base, cand)
 
     def test_validate_output_dir_boundaries(self) -> None:
         with self.assertRaisesRegex(ValueError, '不得位于仓库内'):

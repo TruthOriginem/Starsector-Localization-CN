@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from para_tranz.temporary_scripts.rc9_rank_variant_extensions.native import _run_logged
 from para_tranz.temporary_scripts.rc9_unmapped_skill_skin19.guards import (
     build_independent_ledger,
     file_sha256_map,
@@ -31,18 +32,40 @@ from para_tranz.temporary_scripts.rc9_unmapped_skill_skin19.patcher import (
     patch_file_text,
     reverse_patch_file_text,
 )
+from para_tranz.utils.util import DataFile, String
 
 DIR = Path(__file__).resolve().parent
 ROOT = DIR.parents[2]
 NATIVE_JAVA = DIR / 'VerifySkillSkin19Native.java'
+VARIANT_JAVA = DIR.parent / 'rc9_rank_variant_extensions/VerifyRankVariantNative.java'
 REVIEWED_JARS = (
     'starfarer_obf.jar',
     'starfarer.api.jar',
     'fs.common_obf.jar',
     'fs.sound_obf.jar',
 )
-EXPECTED_BASELINE_OVERLAY_COUNT = 674
-EXPECTED_CANDIDATE_OVERLAY_COUNT = 685  # 674 + 11 approved .skill files
+
+
+def _verify_baseline(layer: Path, files: dict[str, Path]) -> None:
+    # Different checked DATA generations include different sets of variants.
+    seal = json.loads((layer.parent / 'sealed.json').read_text(encoding='utf-8'))
+    prefix = f'{layer.name}/overlay/'
+    expected = {
+        k.removeprefix(prefix): v for k, v in seal.items() if k.startswith(prefix)
+    }
+    if not expected or files.keys() != expected.keys():
+        raise ValueError('DATA 覆盖文件集合与封签不符')
+    digests = file_sha256_map(list(files.values()))
+    for rel, path in files.items():
+        if digests[path].hex() != expected[rel]:
+            raise ValueError(f'DATA 覆盖文件与封签不符：{rel}')
+
+
+def _stage_single_root(stock: Path, overlay: Path, dest: Path) -> Path:
+    # A plain file replacement must retain the full skill, including effectGroups.
+    shutil.copytree(stock / 'data', dest / 'data')
+    shutil.copytree(overlay / 'data', dest / 'data', dirs_exist_ok=True)
+    return dest
 
 
 def _files_in(root: Path) -> dict[str, Path]:
@@ -75,6 +98,74 @@ def _build_java_classpath(formal_reviewed: Path, stock_core: Path) -> str:
     return ';'.join(str(p) for p in [*reviewed_paths, *stock_jars])
 
 
+def _check_variants(before: dict, after: dict) -> list[str]:
+    # Only the designation and its three derived names may change, even for
+    # variants outside the five targeted skins.
+    base = before['variants']
+    cand = after['variants']
+    if (
+        base.keys() != cand.keys()
+        or len(base) != 724
+        or before | {'variants': cand} != after
+    ):
+        raise ValueError('原生装配清单、职级或角色发生变化')
+    labels = {
+        Path(t.rel_path).stem: (t.rc9_stock, t.candidate_value)
+        for t in TARGETS
+        if t.kind == 'skin_designation'
+    }
+    seen = set()
+    changed = []
+    for vid, row in base.items():
+        expected = row.copy()
+        hull = row['hullId']
+        if hull in labels:
+            old, new = labels[hull]
+            if row['designation'] != old or not new:
+                raise ValueError(f'{vid} 舰级原文与见证不符')
+            for key in (
+                'designation',
+                'fullDesignationForShip',
+                'fullDesignationWithHullName',
+                'fullDesignationWithHullNameForShip',
+            ):
+                expected[key] = row[key].replace(old, new)
+            seen.add(hull)
+            changed.append(vid)
+        if cand[vid] != expected:
+            raise ValueError(
+                f'{vid} 原生装配结构或合成称谓不符：{cand[vid]} != {expected}'
+            )
+    if seen != labels.keys():
+        raise ValueError(f'原生装配缺少目标船体：{labels.keys() - seen}')
+    if (
+        cand['mudskipper2_Starting']['fullDesignationWithHullNameForShip']
+        != '弹涂鱼 Mk.II 级 特装 护卫舰'
+    ):
+        raise ValueError('弹涂鱼开局装配未同时保留已迁装配名与舰级')
+    return sorted(changed)
+
+
+def _write_review_draft(out: Path) -> None:
+    # The held source, RC8 evidence and absence from live ledgers were checked
+    # before replay. Keep it separate from both the overlay and approved writes.
+    entries = [
+        String(
+            t.key,
+            t.rc9_stock,
+            '',
+            0,
+            f'版本：0.98.5a-RC9\n文件：{t.rel_path}\n字段：{t.json_path}\n'
+            '技能作用范围。旧译含非标准简称，需按船体插件术语复核；当前正式映射未覆盖该字段。',
+        )
+        for t in held_targets()
+    ]
+    dest = out / 'review/data/characters/skills/skills_combined.json'
+    DataFile.write_json_strings(dest, entries)
+    if DataFile.read_json_strings(dest) != entries:
+        raise ValueError('技能范围待审草稿回读不符')
+
+
 def _run_native_probe(
     *,
     output_dir: Path,
@@ -84,6 +175,7 @@ def _run_native_probe(
     baseline_overlay: Path,
     candidate_overlay: Path,
     manifest_json: Path,
+    single_root: bool,
 ) -> str:
     classes_dir = output_dir / 'native-classes'
     classes_dir.mkdir(parents=True, exist_ok=True)
@@ -103,6 +195,7 @@ def _run_native_probe(
             '-d',
             str(classes_dir),
             str(NATIVE_JAVA),
+            *([str(VARIANT_JAVA)] if single_root else []),
         ],
         cwd=ROOT,
         check=False,
@@ -116,6 +209,13 @@ def _run_native_probe(
             f'javac 编译失败 (exit={compile_proc.returncode}):\n{compile_proc.stdout}'
         )
     run_cp = f'{classes_dir};{compile_cp}'
+    if single_root:
+        baseline_overlay = _stage_single_root(
+            stock_core, baseline_overlay, output_dir / 'base-root'
+        )
+        candidate_overlay = _stage_single_root(
+            stock_core, candidate_overlay, output_dir / 'candidate-root'
+        )
     proc = subprocess.run(
         [
             str(stock_java),
@@ -132,6 +232,7 @@ def _run_native_probe(
             str(baseline_overlay),
             str(candidate_overlay),
             str(manifest_json),
+            'single-root' if single_root else 'multi-root',
         ],
         cwd=ROOT,
         check=False,
@@ -147,10 +248,43 @@ def _run_native_probe(
             f'RC9 原生验证失败 (exit={proc.returncode})，详情见 {log_path}:\n'
             f'{proc.stdout}'
         )
+    if single_root:
+        snapshots = []
+        for role, root in [
+            ('baseline', baseline_overlay),
+            ('candidate', candidate_overlay),
+        ]:
+            result = output_dir / f'{role}-variants.json'
+            _run_logged(
+                role,
+                [
+                    stock_java,
+                    '-Dfile.encoding=UTF-8',
+                    '-noverify',
+                    '-Dlog4j.defaultInitOverride=true',
+                    f'-Dcom.fs.starfarer.settings.paths.mods={empty_mods}',
+                    f'-Djava.library.path={stock_core / "native/windows"}',
+                    '-cp',
+                    run_cp,
+                    'VerifyRankVariantNative',
+                    root,
+                    result,
+                ],
+                cwd=output_dir,
+                log_path=output_dir / f'{role}-variants.log',
+                marker='PASS VerifyRankVariantNative:',
+            )
+            snapshots.append(json.loads(result.read_text(encoding='utf-8')))
+        changed = _check_variants(*snapshots)
+        (output_dir / 'changed-variants.json').write_text(
+            json.dumps(changed, indent=2) + '\n', encoding='utf-8'
+        )
     return proc.stdout
 
 
-def run_replay(output_dir: Path, *, temp_root: Path | None = None) -> dict[str, Any]:
+def run_replay(
+    output_dir: Path, *, temp_root: Path | None = None, single_root: bool = False
+) -> dict[str, Any]:
     """Execute full isolated verification and materialization to ``output_dir``."""
     out = _validate_output_dir(output_dir)
     live = resolve_live_anchors(temp_root)
@@ -165,11 +299,7 @@ def run_replay(output_dir: Path, *, temp_root: Path | None = None) -> dict[str, 
     jar_disp_path = live.formal_dir / 'jar-all-dispositions.tsv'
 
     base_files = _files_in(base_overlay)
-    if len(base_files) != EXPECTED_BASELINE_OVERLAY_COUNT:
-        raise ValueError(
-            f'基线 DATA/overlay 文件数偏离预期：{len(base_files)} '
-            f'!= {EXPECTED_BASELINE_OVERLAY_COUNT}'
-        )
+    _verify_baseline(live.data_dir, base_files)
 
     guarded_inputs = [
         verified_mapped_path,
@@ -178,6 +308,7 @@ def run_replay(output_dir: Path, *, temp_root: Path | None = None) -> dict[str, 
         live.data_dir / 'changes.json',
         jar_disp_path,
         NATIVE_JAVA,
+        VARIANT_JAVA,
         *(live.formal_reviewed / jar for jar in REVIEWED_JARS),
         *live.stock_core.glob('*.jar'),
         *(orig_root / t.rel_path for t in TARGETS),
@@ -295,7 +426,7 @@ def run_replay(output_dir: Path, *, temp_root: Path | None = None) -> dict[str, 
         dest.parent.mkdir(parents=True, exist_ok=True)
         # RC9 merges skill JSON arrays across resource roots. A full copy duplicates
         # effectGroups, so overlay only the changed scalars; stock supplies all else.
-        if rel_path.endswith('.skill'):
+        if not single_root and rel_path.endswith('.skill'):
             patched_text = (
                 json.dumps(
                     {
@@ -318,14 +449,10 @@ def run_replay(output_dir: Path, *, temp_root: Path | None = None) -> dict[str, 
         if (cand_overlay / held.rel_path).exists():
             raise ValueError(f'留审文件意外写入了候选 overlay：{held.rel_path}')
 
-    # Confirm all other 669 files in candidate overlay are byte-identical to DATA/overlay  # noqa: E501
     cand_files = _files_in(cand_overlay)
-    if len(cand_files) != EXPECTED_CANDIDATE_OVERLAY_COUNT:
-        raise ValueError(
-            f'候选 overlay 文件数异常：{len(cand_files)} '
-            f'!= {EXPECTED_CANDIDATE_OVERLAY_COUNT}'
-        )
     approved_rels = set(targets_by_file(only_approved=True))
+    if cand_files.keys() != base_files.keys() | approved_rels:
+        raise ValueError('候选覆盖层路径不等于已封签基线加批准的技能文件')
     for rel_path, base_p in base_files.items():
         if rel_path in approved_rels:
             continue
@@ -346,15 +473,18 @@ def run_replay(output_dir: Path, *, temp_root: Path | None = None) -> dict[str, 
         formal_reviewed=live.formal_reviewed,
         baseline_overlay=base_overlay,
         candidate_overlay=cand_overlay,
+        single_root=single_root,
         manifest_json=out / 'unmapped-skill-skin19-dispositions.json',
     )
 
     if resolve_live_anchors(temp_root) != live or _git_head() != head:
         raise RuntimeError('重放期间 live 锚点或 Git HEAD 已变化，请重新验证')
 
+    _write_review_draft(out)
     result = {
         'reconciliation_commit': RECONCILIATION_COMMIT,
         'git_head': head,
+        'resource_mode': 'single-root' if single_root else 'multi-root',
         'anchors': {
             'data': str(live.data_dir),
             'audit': str(live.audit_dir),
@@ -401,8 +531,13 @@ def main(argv: list[str] | None = None) -> int:
         required=True,
         help='TEMP 下尚不存在的输出目录',
     )
+    parser.add_argument(
+        '--single-root',
+        action='store_true',
+        help='按完整文件替换合成单一 data 资源根，不叠加数组',
+    )
     args = parser.parse_args(argv)
-    result = run_replay(args.output)
+    result = run_replay(args.output, single_root=args.single_root)
     print(
         f'DONE {args.output}: total={result["summary"]["total"]}, '
         f'approved={result["summary"]["approved_isolated_write"]}, '

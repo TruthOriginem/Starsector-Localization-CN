@@ -39,7 +39,7 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 [独立导出器](../../para_tranz/temporary_scripts/rc9_nonrule_new_terms/README.md)对照 RC8 原版、现有映射、隔离层及词条台账，发现 138 个新增非规则键。七份 `stage: 0` 空译草稿含 103 个新增待译字段和 2 个小行星基地语法留审字段；另 29 个同文候选中 23 格已复用、6 格因英文判等保留原值，2 个势力称谓由既有生成器覆盖，图鉴解锁标记与纯数值高亮各 1 个不翻译。新增键不增加 17,847 条旧译的分母，也不包含未映射文件或 Jar。
 
-[职级与装配](../../para_tranz/temporary_scripts/rc9_rank_variant_extensions/README.md)复用 4 个职级或职务名称和 4 个装配名；[图鉴与 Volturn](../../para_tranz/temporary_scripts/rc9_description_extensions/README.md)复用 11 个受限图鉴说明和 4 个行星首段。9 个旧源键通过 `additional_targets` 关联 23 条回执，完整层共 678 个覆盖文件。原生三端回读 42 个职级、75 个职务、724 个装配和 772 条描述。三端均提示 `flare`、`module_hightech_decor` 缺少船体表记录，未出现新增装载错误。`mudskipper2_Starting` 的装配名已译，合成舰名末尾 `Frigate` 仍待核查。
+[职级与装配](../../para_tranz/temporary_scripts/rc9_rank_variant_extensions/README.md)复用 4 个职级或职务名称和 4 个装配名；[图鉴与 Volturn](../../para_tranz/temporary_scripts/rc9_description_extensions/README.md)复用 11 个受限图鉴说明和 4 个行星首段。9 个旧源键通过 `additional_targets` 关联 23 条回执，完整层共 678 个覆盖文件。原生三端回读 42 个职级、75 个职务、724 个装配和 772 条描述。三端均提示 `flare`、`module_hightech_decor` 缺少船体表记录，未出现新增装载错误。`mudskipper2_Starting` 的 `Frigate` 来自映射外的皮肤舰级；[单资源根补充验证](../../para_tranz/temporary_scripts/rc9_unmapped_skill_skin19/README.md)合成「弹涂鱼 Mk.II 级 特装 护卫舰」，不重复计入本表。
 
 6 个 Threat 舰船 `text2` 同时用于显示和控制：`ui.impl.L$1.createImpl` 比较小写英文 `unidentified vessel` 后转读 `text3`，直接替换会改变分支。保留英文并标记 `control_review`，不计为已迁或普通待译。
 

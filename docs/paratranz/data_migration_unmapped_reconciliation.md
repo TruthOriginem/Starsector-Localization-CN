@@ -45,8 +45,8 @@ Windows 静态字体共 22 个路径（11 份 `.fnt` 与 11 张图集），跨�
 | 优先级 | 对象范围 | 项数 | RC9 使用证据（`starfarer_obf.jar`） | 处置 | 下一步 |
 | --- | --- | ---: | --- | --- | --- |
 | **P1** | `data/strings/tooltips.json` 8 个两层键（`logistics.*` 4、`misc.jumpPoint*` 3、`warroom.combatTime` 1） | 8 | `StarfarerStrings.new` 在值为字符串时直接取作 `body`；`JumpPointTooltipFactory$1` 直接消费 `misc.jumpPoint*` | 5 项隔离已验证，3 项人工留审 | 5 项纳入精确白名单；[查看试写与留审依据](data_migration_unmapped_tooltips8.md) |
-| **P1** | `data/characters/skills/*.skill` 的 `$.scopeStr` / `$.scopeStr2`（12 文件） | 14 | `SkillSpec` 直接以 `getString` 读取 | 13 项原样旧译隔离已验证，`neural_link` 留审 | 使用仅含目标标量的覆盖文件，避免重复技能效果；待实机核对 |
-| **P1** | `data/hulls/skins/*.skin` 的 `$.hullDesignation`（5 文件） | 5 | `ShipHullSpecLoader` 读取并调用 `setDesignation` | 5 项原样旧译隔离已验证 | 保留图鉴与变体原生读回证据；现行 DATA 叠加基线已有插件重复，暂不合入 |
+| **P1** | `data/characters/skills/*.skill` 的 `$.scopeStr` / `$.scopeStr2`（12 文件） | 14 | `SkillSpec` 直接以 `getString` 读取 | 13 项原样旧译隔离已验证，`neural_link` 留审 | 单资源根按完整文件替换，技能效果与原版一致；留审项独立导出空译 |
+| **P1** | `data/hulls/skins/*.skin` 的 `$.hullDesignation`（5 文件） | 5 | `ShipHullSpecLoader` 读取并调用 `setDesignation` | 5 项原样旧译隔离已验证 | 单资源根的插件与内置武器均与原版一致；多资源根会重复追加插件，不可混用 |
 | **P1** | `data/world/factions/*.faction` 名称与前缀（`fleetTypeNames` 87、`ranks.posts` 37、`ranks.ranks` 14、`entityNamePrefix` 3、`personNamePrefix` 5、`fleetCompositions.*.displayName` 4） | 150 | `SpecStore` 与 `Faction` 直接读取 | 51 项军衔、职位及 46 项舰队名隔离已验证，53 项留审 | [军衔与职位原生读回](data_migration_faction_display63_inventory.md)、[舰队名称拼接复核](../../para_tranz/temporary_scripts/rc9_unmapped_fleet_names/README.md)；前缀和编制名称继续留审 |
 | **P2** | `data/world/factions/*.faction` 英文冠词/系动词清空（`displayNameIsOrAre` 21、`personNamePrefixAOrAn` 21） | 42 | `SpecStore` 使用 `optString(..., "is"/"a")` 传入 `Faction`；`DESIGN.md` 已注明不翻译且旧译置空 | `人工留审` | 核查 RC9 拼接模板置空后是否产生多余空格或默认值回退 |
 | **P2** | `data/missions/*/descriptor.json` 的 `$.difficulty`（14 任务） | 14 | `SpecStore` 读取，任务卡片直接拼接难度标签 | `隔离已验证` | 14 条旧译原样保留；[原生回读和独立导出](../../para_tranz/temporary_scripts/rc9_mission_difficulty/README.md)，未实机 |
@@ -55,7 +55,7 @@ Windows 静态字体共 22 个路径（11 份 `.fnt` 与 11 张图集），跨�
 | **P3** | `data/missions/forlornhope/MissionDefinition.java` 玩家舰队标语（`"The TTS Invincible"`→`"TTS Invincible"`） | 1 | 第 23 行 `setFleetTagline`；同文件第 31/35 行 `TTS Invincible` 为船舶内部名 | `人工留审` | 确认维持原文或单翻标语，切勿改动第 31/35 行船舶 ID |
 | **P3** | 非语义格式、误删与解包镜像差异（`skill_data.csv` 第 87 空行换行、16 行 `settings.json` `;`→`,`、`venture_p.skin` 误删 `removeWeaponSlots/removeEngineSlots`、`spacers_manual_campaign.txt` 0 字节文件在隔离解包目录缺席） | 5 | `RC9` 与 `DATA` 均已保留原版配置；官方 RC9 ZIP 实存 0 字节 `spacers_manual_campaign.txt` | `无旧译或确认不再用` | 保持 RC9 原版，不回迁误删或格式改写；重建干净 RC9 解包目录时从官方 ZIP 完整提取 |
 
-技能与舰壳候选的[精确范围和复跑入口](../../para_tranz/temporary_scripts/rc9_unmapped_skill_skin19/README.md)独立于现行 DATA。18 项试写不改历史主台账或共享映射。
+技能与舰壳候选的[精确范围和复跑入口](../../para_tranz/temporary_scripts/rc9_unmapped_skill_skin19/README.md)独立于现行 DATA。18 项试写不改历史主台账或共享映射。单资源根对照 724 个原生装配，仅 12 个装配的舰级和派生名称变化。
 
 ## 可复现验证记录
 

@@ -2,10 +2,19 @@
 
 重放时读取当前 DATA 和 FORMAL，只读核对 RC8 原文、旧译、RC9 原版和 DATA 基线。清单覆盖 14 个技能范围字段及 5 个舰壳称谓，18 项沿用旧译试写；`neural_link.skill$.scopeStr` 的旧译含“船插”，留审并保持原文。逐项原文、译文和处置见 `dispositions.tsv`，可执行清单见 `manifest.py`。
 
-在仓库根运行 `uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc9_unmapped_skill_skin19.replay --output <TEMP下不存在的目录>`。脚本只读现有指针和输入，输出独立候选，不修改 localization 或主台账。基线 DATA 为 674 文件，候选为 685 文件；新增 11 个技能字段覆盖文件，修改 5 个已有舰壳文件，其余 669 个基线文件逐字节不变。17,847 项 DATA 审计及 12,518 项 Jar 台账均无 19 个目标键，5 个舰壳既有 15 个同文件映射字段保留。逐字段核对、逆向还原和幂等检查均通过；留审项同时精确核对三份源值。
+## 单资源根验证
 
-RC9 加载器会合并资源根目录中的技能数组。完整复制 `.skill` 到覆盖层会重复追加 effectGroups；候选技能文件因此只含目标标量字段。原生回放使用 RC9 Java、正式审校 Jar 和真实 SpecStore/舰壳加载器，按 SpecStore 顺序先加载武器，再加载舰壳；只对颜色等 UI 环境使用最小代理。输出目录的 `native-verify.log` 保留完整输出：12 个技能显示范围、4 个基础舰壳、5 个皮肤的图鉴标题与舰船变体读回均通过，技能效果与原版一致，留审项仍为英文。此为原生类加载与读回探针，未启动游戏或进行实机测试。
+在仓库根运行以下命令，`$Out` 须为 TEMP 下尚不存在的目录：
 
-加载器对 `flare` 和 `module_hightech_decor` 在三组读回中均记录缺少 ship_data 行，探针继续完成。既有 DATA 基线的 5 个皮肤在原生读取时已经出现内置插件重复，日志列出原版与基线；本候选与基线比较，插件列表及武器配置保持不变。修复该既存问题前，不将本候选合入 live DATA，也不扩充平台共享映射。
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc9_unmapped_skill_skin19.replay --single-root --output $Out
+uv run --project para_tranz --locked python -X utf8 -m unittest para_tranz.temporary_scripts.rc9_unmapped_skill_skin19.test_skill_skin19
+```
 
-单元与负向控制：`uv run --project para_tranz --locked python -X utf8 -m unittest para_tranz.temporary_scripts.rc9_unmapped_skill_skin19.test_skill_skin19`，10 项通过。游戏、存档、平台、远端、旧 TEMP 和 live 指针未写入。
+此模式按完整文件替换。以已封签 DATA 的文件清单和内容为基线，`overlay/` 新增 11 个完整技能文件，改动 5 个已有皮肤文件，其他文件逐字节不变。`base-root/data` 和 `candidate-root/data` 分别以原版为底合成，每次只注册一个资源根。不能将这里的完整技能文件作为第二个资源根加载，否则会重复追加 `effectGroups`。`review/data/characters/skills/skills_combined.json` 单列 `neural_link` 的 `stage: 0` 空译草稿，不属于覆盖层。正式映射尚未包含该字段。
+
+RC9 随附 JRE 与审校 Jar 原生核对 12 个技能、4 个基础舰壳、5 个皮肤；技能效果、内置插件和内置武器保持原版。两个独立 JVM 通过 `VerifyRankVariantNative` 比较 724 个装配的快照：只有相关 12 个装配的舰级及合成称谓变化，`mudskipper2_Starting` 显示「弹涂鱼 Mk.II 级 特装 护卫舰」。原生探针中 `flare`、`module_hightech_decor` 缺少船体表记录的日志在原版、基线与候选均有。未启动完整客户端或实际存档。
+
+## 多资源根对照
+
+省略 `--single-root` 可复现多资源根诊断，技能文件只含标量，禁止用作整文件替换。此时 5 个皮肤在 DATA 基线就重复添加内置插件，候选与基线相同，不能把多根结果当作上线验证。两种模式均不改 live 指针、游戏或正式资源；独立台账不重复计入 17,847 条数据或 12,518 条 Jar 盘点。

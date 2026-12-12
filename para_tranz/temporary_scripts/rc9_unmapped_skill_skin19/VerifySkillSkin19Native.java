@@ -479,8 +479,8 @@ public final class VerifySkillSkin19Native {
 
     public static void main(String[] args) throws Exception {
         check(
-            args.length == 4,
-            "Usage: VerifySkillSkin19Native <stockCore> <baselineOverlay> <candidateOverlay> <manifestJson>"
+            args.length == 5 && Set.of("single-root", "multi-root").contains(args[4]),
+            "Usage: VerifySkillSkin19Native <stockCore> <baselineOverlay> <candidateOverlay> <manifestJson> <single-root|multi-root>"
         );
         BasicConfigurator.configure();
         Logger.getRootLogger().setLevel(Level.ERROR);
@@ -493,8 +493,10 @@ public final class VerifySkillSkin19Native {
         verifyTemplateConstants();
 
         Snapshot stock = loadSnapshot(stockCore, null);
-        Snapshot baseline = loadSnapshot(stockCore, baselineOverlay);
-        Snapshot candidate = loadSnapshot(stockCore, candidateOverlay);
+        boolean singleRoot = args[4].equals("single-root");
+        Snapshot baseline = singleRoot ? loadSnapshot(baselineOverlay, null) : loadSnapshot(stockCore, baselineOverlay);
+        Snapshot candidate = singleRoot ? loadSnapshot(candidateOverlay, null) : loadSnapshot(stockCore, candidateOverlay);
+        System.out.println("RESOURCE_MODE " + args[4]);
 
         JSONArray manifest = new JSONArray(
             Files.readString(manifestJson, StandardCharsets.UTF_8)
@@ -612,7 +614,11 @@ public final class VerifySkillSkin19Native {
             );
             check(!hBase.hullName.equals(hStk.hullName), "Baseline missing hullName: " + skinId);
 
-            if (!hBase.builtInMods.equals(hStk.builtInMods)) {
+            if (singleRoot) {
+                check(hBase.builtInMods.equals(hStk.builtInMods), "Baseline mods differ: " + skinId);
+                check(hBase.builtInWeapons.equals(hStk.builtInWeapons), "Baseline weapons differ: " + skinId);
+                System.out.printf("STOCK_LOADOUT_OK %s | mods=%s%n", skinId, hCand.builtInMods);
+            } else if (!hBase.builtInMods.equals(hStk.builtInMods)) {
                 System.out.printf("BASELINE_MODS_DIFFER %s | stock=%s | baseline=%s%n",
                     skinId, hStk.builtInMods, hBase.builtInMods);
             }
