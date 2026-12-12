@@ -9,6 +9,7 @@ from pathlib import Path
 
 from para_tranz.csv_loader.csv_file import CsvFile
 from para_tranz.temporary_scripts import rc9_brace_review as braces
+from para_tranz.temporary_scripts import rc9_dialogue_review as dialogue
 from para_tranz.temporary_scripts import rc9_rule_coverage as coverage
 from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
     REPO,
@@ -268,6 +269,7 @@ REVIEWED_STAGE_FIVE = {
     808,
     1073,
     1529,
+    2606,
     4841,
     5572,
     7717,
@@ -275,6 +277,8 @@ REVIEWED_STAGE_FIVE = {
     8083,
     8476,
     9089,
+    9098,
+    9225,
     9226,
 }
 
@@ -721,7 +725,13 @@ _require(
 )
 RECHECK.update(BRACE_RECHECK)
 
-APOSTROPHE_BYTES = {7351: 1, 7423: 2, 7464: 2, 7557: 1}
+_require(
+    dialogue.SPECS.keys().isdisjoint(RECHECK | REVISIONS | REVIEW_NOTES),
+    '同源对话复审重复登记',
+)
+RECHECK.update(dialogue.SPECS)
+
+APOSTROPHE_BYTES = {7351: 1, 7423: 2, 7439: 1, 7464: 2, 7557: 1}
 
 
 def normalized_cell(value: str) -> str:
@@ -983,6 +993,7 @@ def review_entries(
     held_options = {item.index: item for item in load_options_review().held}
     _require(held_options.keys() == OPTION_RECHECK.keys(), '九格选项复审清单漂移')
     for table in (stock, current):
+        dialogue.verify_routes(table)
         braces.verify_response(table)
         verify_league_routes(table)
     for index, (suffix, _, _) in (REVISIONS | RECHECK).items():
@@ -1009,6 +1020,11 @@ def review_entries(
             and not rid.upper().startswith('DEV'),
             f'{rid}: 复审规则入口漂移',
         )
+        if index in dialogue.SPECS or index == 2695:
+            for table in (stock, current):
+                dialogue.verify_evidence(
+                    index, table[rid], ledger[index]['translation']
+                )
         if index in DISPLAY_RECHECK:
             for table in (stock, current):
                 verify_display_review(

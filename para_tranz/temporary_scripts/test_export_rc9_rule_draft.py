@@ -185,6 +185,7 @@ class TestRuleDraft(unittest.TestCase):
                     808,
                     1073,
                     1529,
+                    2606,
                     4841,
                     5572,
                     7717,
@@ -192,6 +193,8 @@ class TestRuleDraft(unittest.TestCase):
                     8083,
                     8476,
                     9089,
+                    9098,
+                    9225,
                     9226,
                 )
                 else 1,

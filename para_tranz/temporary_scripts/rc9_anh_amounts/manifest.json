@@ -1,0 +1,66 @@
+{
+  "items": [
+    {
+      "index": 11155,
+      "key": "rules.csv#anhCantinaTransport$text",
+      "source": "\"You are quite correct, captain,\" the old man says. \"You shall be paid 10,000 credits upon arrival in Volturn, in the Askonia system. It is as you say: we should like to avoid any patrols or inspections.\"",
+      "translation": "\"你说得对，舰长。\" 老人说，\"抵达 Askonia 星系的 Volturn 后，你将获得 10,000 星币的报酬。正如你所说：我们应该避开任何巡逻队或检查。\"",
+      "stock": {
+        "trigger": "DialogOptionSelected",
+        "conditions": "$option == anh_cantinaAskTransport",
+        "script": "$madeOffer = true 1\nSetTextHighlights 10,000\nCall $global.anh_ref showMap \"Volturn\"",
+        "options": "anh_cantinaAccept:\"It's a deal.\"\nanh_cantinaAuthorities:\"Why do the authorities want you so badly?\"",
+        "notes": ""
+      },
+      "translated_options": "anh_cantinaAccept:\"那就这么定了。\"\nanh_cantinaAuthorities:\"为什么当局会那么想抓到你们？\""
+    },
+    {
+      "index": 11160,
+      "key": "rules.csv#anhCantinaChargeMore$text",
+      "source": "The old man nods like he expected this. The kid looks offended, \"We could buy an old ship for that much! I bet I could get it working in no time, then we just-\" the old man raises a hand to quiet him.\n\n\"I can offer you 17,000 credits upon arrival,\" he says calmly, \"and no more.\"\n\nThe kid crosses his arms and sulks.",
+      "translation": "老人点点头，仿佛他预料到了这一点。孩子看起来很生气，\"这么多星币，够我们买一艘旧船了！我打赌我很快就能让它飞起来，然后我们就 ——\" 老人举手让他安静。\n\n\"抵达后我可以支付给你 17,000 星币。\" 他平静地说，\"不能再多了。\"\n\n孩子交叉双臂，生着闷气。",
+      "stock": {
+        "trigger": "DialogOptionSelected",
+        "conditions": "$option == anh_cantinaChargeMore",
+        "script": "$chargeMoreTerror = true 1\n$global.anh_chargeMore = true\nSetTextHighlights 17,000\nFireAll anhCantinaAskHubOptions",
+        "options": "",
+        "notes": ""
+      },
+      "translated_options": ""
+    }
+  ],
+  "witness": {
+    "anhCantinaAskStart": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == anh_cantinaAsk",
+      "script": "BeginConversation robed_man\nBeginMission anh false\nCall $global.anh_ref updateData\n$player.metANHRobedMan = true\nFireAll anhCantinaAskHubOptions\n$option = anh_cantinaAsk0\nFireAll anhCantinaAskHubOptions"
+    },
+    "anhCantinaAskTransport": {
+      "trigger": "anhCantinaAskHubOptions",
+      "conditions": "!$whyAuthorities",
+      "script": "",
+      "action": "anh_cantinaAskTransport"
+    },
+    "anhCantinaAuthorities": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == anh_cantinaAuthorities",
+      "script": "$whyAuthorities = true 1\nFireAll anhCantinaAskHubOptions"
+    },
+    "anhCantinaAskTerroristC": {
+      "trigger": "anhCantinaAskHubOptions",
+      "conditions": "$whyAuthorities\n!$dontLookLikeTerrorists\n!$chargeMoreTerror",
+      "script": "",
+      "action": "anh_cantinaChargeMore"
+    },
+    "anhRewardHigh": {
+      "trigger": "ANHRewardTrigger",
+      "conditions": "$global.anh_chargeMore",
+      "script": "AddTextSmall \"Delivered reinforcements to the Volturnian Resistance?\" highlight\nAddCredits 17000\nunset $global.anh_chargeMore"
+    },
+    "anhRewardLow": {
+      "trigger": "ANHRewardTrigger",
+      "conditions": "!$global.anh_chargeMore",
+      "script": "AddTextSmall \"Delivered reinforcements to the Volturnian Resistance?\" highlight\nAddCredits 10000"
+    }
+  }
+}

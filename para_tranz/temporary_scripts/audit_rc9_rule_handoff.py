@@ -16,8 +16,9 @@ from para_tranz.temporary_scripts.audit_rc9_data_dispositions import (
     verify_rule_receipts,
 )
 from para_tranz.temporary_scripts.export_rc9_rule_draft import (
-    DISPLAY_RECHECK,
+    RECHECK,
     REPO,
+    REVIEW_NOTES,
     REVISIONS,
     RULES,
     _require,
@@ -31,9 +32,13 @@ from para_tranz.temporary_scripts.export_rc9_rule_draft import (
     verify_league_routes,
 )
 from para_tranz.temporary_scripts.migrate_nonrule_followup import read_base
+from para_tranz.temporary_scripts.rc9_anh_amounts.guards import (
+    verify_audit_overlay as verify_anh_amounts,
+)
 from para_tranz.temporary_scripts.rc9_new_navigation_reuse.guards import (
     verify_reuse_sources,
 )
+from para_tranz.temporary_scripts.rule_data_guards import check_rule_text
 
 # 旧格 → 现行显示位置或功能入口。共享入口、拆分和改写均不构成译文等价证明。
 # 各目标与该旧格同列；按实际来源核验，禁止将独立导航计入主表回执。
@@ -229,6 +234,67 @@ UNPUBLISHED = {10631: 'sdtuHyderTalk1DServeHeg$text'}
 Rows = dict[str, dict[str, str]]
 
 
+# 保留原因仅供交接，不作核销。每个旧键只能归入一个主因。
+SCRIPT_HOLDS: dict[str, dict[int, str]] = {
+    '提示控制缺陷': {
+        3342: 'BFFImmBornBuyerOptHubFno',
+        7375: 'asebScholarshipCredCheck1',
+        7376: 'asebScholarshipCredCheck2',
+        7377: 'asebScholarshipCredCheck3',
+        10592: 'sdtuPatrolOptionHelpYou',
+    },
+    '停用、开发或仅见注释入口': {
+        1392: 'ise_greetingTOn',
+        1404: 'igr_greetingTOn',
+        8761: 'LOCRMaskPayment',
+        12789: 'gaDHOhookStartDev',
+    },
+    '旧译合并高亮': {
+        2632: 'LKEaskMazalotBar2',
+        4645: 'tut_mainGetDataGoDark',
+        5037: 'bairdIntro7',
+        7363: 'asebGivePlayerNDetectorOnAccept',
+        8040: 'gaTJMissionText5',
+    },
+    '小字、混合命令或旁列锁': {
+        488: 'abyssalLight_whatSel2',
+        1010: 'TTpatrolWeirdMods6',
+        4899: 'zig_encounterDesc1',
+        7446: 'gaDataGiveCoordsSel',
+        8734: 'LOCRMremoveBecauseColony2',
+        12782: 'mk1_explore7',
+    },
+    '配对或跨段高亮': {
+        4648: 'tut_mainGetDataEBurn',
+        8986: 'LOCRLoffloadToPathMarket',
+        10159: 'ZGRstartPitch4OMKIelek',
+        11609: 'PLDealArgumentsHannanNanoforge',
+        11664: 'PLLeaveThreatsC2',
+    },
+    'Elek 金额无落点': {
+        13107: 'gaDHOvisitElekAltIntroBusiness',
+        13110: 'gaDHOvisitElekAltIntroBusiness100k',
+        13134: 'gaDHOvisitElekAltAboutThatPayment',
+    },
+}
+
+
+def check_script_holds(same: dict[int, str]) -> dict[str, list[int]]:
+    expected = {
+        i: f'rules.csv#{rid}$script'
+        for group in SCRIPT_HOLDS.values()
+        for i, rid in group.items()
+    }
+    actual = {i: key for i, key in same.items() if key.endswith('$script')}
+    _require(
+        len(expected) == sum(map(len, SCRIPT_HOLDS.values()))
+        and len(set(expected.values())) == len(expected)
+        and actual == expected,
+        '同源脚本留审范围变化，须复核交接清单',
+    )
+    return {reason: sorted(group) for reason, group in SCRIPT_HOLDS.items()}
+
+
 def check_routes(stock: Rows, buckets: dict[str, set[str]]) -> dict[str, str]:
     """Resolve each destination exactly once, even when several old keys share it."""
     routes: dict[str, str] = {}
@@ -292,6 +358,29 @@ def check_controls(stock: Rows) -> None:
     )
 
 
+def check_recheck(notes: dict[str, str], row_numbers: dict[str, int]) -> None:
+    """The handoff is for the current, post-withdrawal layer only."""
+    expected = {'rules.csv#' + suffix: hint for suffix, _, hint in RECHECK.values()}
+    expected.update(
+        {
+            'rules.csv#' + suffix: hint
+            for suffix, hint in REVIEW_NOTES.values()
+            if suffix.endswith('$text')
+        }
+    )
+    _require(
+        notes.keys() == expected.keys(),
+        f'同源复审键集变化：{sorted(notes.keys() ^ expected.keys())}',
+    )
+    for key, hint in expected.items():
+        rid = key.removeprefix('rules.csv#').split('$')[0]
+        context = (
+            '版本：0.98.5a-RC9 词条格式：v2\n文件：rules.csv\n'
+            f'行：{row_numbers[rid]:05d}\n{hint}'
+        )
+        _require(notes[key] == context, f'{key} 复审行号或提示变化')
+
+
 def audit_handoff(core: Path, layer: Path, inventory: Path, terms: Path) -> dict:
     """Reconcile against the candidate itself, not a cached audit."""
     stock, overlay, old, loc = [
@@ -303,6 +392,7 @@ def audit_handoff(core: Path, layer: Path, inventory: Path, terms: Path) -> dict
     verify_rule_receipts(stock, overlay, receipts)
     written = {k for _, path, k in receipts if path == RULES}
     ledger = read_inventory(inventory)
+    verify_anh_amounts(ledger, stock, overlay, receipts)
     resolutions = reconcile(ledger, receipts, RELOCATED, known_closures(), EXTENDED)
     rel = Path(RULES).with_suffix('.json')
     draft, recheck = [
@@ -368,13 +458,15 @@ def audit_handoff(core: Path, layer: Path, inventory: Path, terms: Path) -> dict
             and row.key not in blocked,
             f'#{i} {row.key} 旧键、译文、候选或回执漂移',
         )
-    for i in (3554, 4551, *DISPLAY_RECHECK):
-        group = 'draft' if i in REVISIONS else 'recheck'
-        suffix = (REVISIONS if i in REVISIONS else DISPLAY_RECHECK)[i][0]
+    # CsvFile counts CSV records, including comments, not physical lines.
+    _, records, _ = CsvFile.load_csv(core / RULES, 'id')
+    row_numbers = {row['id']: i for i, row in enumerate(records, 1)}
+    check_recheck({term.key: term.context for term in recheck}, row_numbers)
+    for i, (suffix, _, _) in REVISIONS.items():
         _require(
             pending[i].key == 'rules.csv#' + suffix
-            and pending[i].key in buckets[group],
-            f'#{i} 缺 {group} 词条',
+            and pending[i].key in buckets['draft'],
+            f'#{i} 缺 draft 词条',
         )
     same = {
         i: row.key
@@ -385,7 +477,18 @@ def audit_handoff(core: Path, layer: Path, inventory: Path, terms: Path) -> dict
         all(outstanding[i].source == outstanding[i].target for i in same),
         '同源队列混入改源格',
     )
+    # First failed check only; neither a translation verdict nor a write permit.
+    checks = Counter(
+        (
+            check_rule_text(outstanding[i].source, outstanding[i].translation)
+            or '通过正文检查，仍需专题核对'
+        ).split(': ')[-1]
+        for i, key in same.items()
+        if key.endswith('$text')
+    )
     return {
+        'same_source_text_checks': dict(checks),
+        'same_source_script_holds': check_script_holds(same),
         'pending': len(pending),
         'stage0_pending': len(pending) - len(outstanding),
         'missing_keys': len(MISSING),

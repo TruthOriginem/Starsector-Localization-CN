@@ -4,6 +4,7 @@ import unittest
 from collections import Counter
 
 from para_tranz.temporary_scripts import audit_rc9_rule_handoff as handoff
+from para_tranz.temporary_scripts import rc9_dialogue_review as dialogue
 from para_tranz.temporary_scripts.export_rc9_rule_draft import (
     DISPLAY_RECHECK,
     RECHECK,
@@ -57,6 +58,27 @@ class HandoffTest(unittest.TestCase):
                 handoff.check_routes(
                     self.stock | {rid: {'options': '\n\n'}}, self.buckets
                 )
+
+    def test_script_holds_are_exact_and_disjoint(self) -> None:
+        same = {
+            i: f'rules.csv#{rid}$script'
+            for group in handoff.SCRIPT_HOLDS.values()
+            for i, rid in group.items()
+        }
+        self.assertEqual(len(same), 28)
+        self.assertTrue(same.keys().isdisjoint(RECHECK | REVISIONS))
+        reasons = handoff.check_script_holds(
+            same | {8987: 'rules.csv#LOCRLoffloadToPathMarket$text'}
+        )
+        self.assertEqual(reasons['Elek 金额无落点'], [13107, 13110, 13134])
+        self.assertIn(8761, reasons['停用、开发或仅见注释入口'])
+        for bad in (
+            same | {13107: same[13110], 13110: same[13107]},
+            same | {2695: 'rules.csv#lkeMazBarAgentRespSiyavong4$script'},
+            {i: key for i, key in same.items() if i != 8761},
+        ):
+            with self.assertRaisesRegex(ExportRejected, '脚本留审范围'):
+                handoff.check_script_holds(bad)
 
     def test_menu_and_control_holds(self) -> None:
         stock = {
@@ -201,3 +223,117 @@ class HandoffTest(unittest.TestCase):
             verify_display_review(index, source, old, row)
             with self.subTest(index=index), self.assertRaises(ExportRejected):
                 verify_display_review(index, source, old, row | change)
+
+    def test_recheck_requires_exact_scope_and_context(self) -> None:
+        prefix = '版本：0.98.5a-RC9 词条格式：v2\n文件：rules.csv\n行：00042\n'
+        notes = {
+            'rules.csv#' + suffix: prefix + hint for suffix, _, hint in RECHECK.values()
+        }
+        notes.update(
+            {
+                'rules.csv#' + suffix: prefix + hint
+                for suffix, hint in handoff.REVIEW_NOTES.values()
+                if suffix.endswith('$text')
+            }
+        )
+        self.assertEqual(len(notes), 404)
+        rows = {key[10:].split('$')[0]: 42 for key in notes}
+        handoff.check_recheck(notes, rows)
+        key = 'rules.csv#gaDHOhook3$script'
+        for bad in [
+            notes | {key: 'missing hint'},
+            notes | {key: notes[key].replace('00042', '00043')},
+            notes | {key: notes[key].replace('rules.csv', 'other.csv')},
+            notes | {'rules.csv#LOCRMaskPayment$text': 'held'},
+            {k: v for k, v in notes.items() if k != key},
+        ]:
+            with self.assertRaises(ExportRejected):
+                handoff.check_recheck(bad, rows)
+
+    def test_dialogue_review_scope(self) -> None:
+        self.assertEqual(len(dialogue.SPECS), 89)
+        self.assertTrue(dialogue.SPECS.items() <= RECHECK.items())
+        self.assertEqual(
+            sum(k.endswith('$script') for k, _, _ in dialogue.SPECS.values()), 11
+        )
+        self.assertEqual(set(dialogue.NILE_SCRIPTS) - dialogue.SPECS.keys(), {2695})
+        self.assertIn(2695, RECHECK)
+        for i, script in dialogue.PAIRS.items():
+            suffix = RECHECK[i][0].removesuffix('$script')
+            self.assertEqual(RECHECK[i + 1][0], suffix + '$text')
+            row = dict(script=script, text=RECHECK[i + 1][1])
+            dialogue.verify_evidence(i, row, '')
+            for change in [dict(script=script.rsplit(' ', 1)[0]), dict(text='')]:
+                with self.subTest(index=i), self.assertRaises(ExportRejected):
+                    dialogue.verify_evidence(i, row | change, '')
+        for i in (
+            1392,
+            3163,
+            4645,
+            5038,
+            7364,
+            8761,
+            8762,
+            8987,
+            9048,
+            9840,
+            11155,
+            11160,
+            11346,
+            12789,
+            13107,
+        ):
+            self.assertNotIn(i, RECHECK)
+
+    def test_dialogue_evidence(self) -> None:
+        tooltip = (
+            'SetTooltip lcDealConfirm "' + dialogue.CHURCH + '"\n'
+            'SetTooltipHighlights lcDealConfirm "Knights of Ludd" "Luddic '
+            'Majority" "Luddic Majority"\n'
+            'SetTooltipHighlightColors lcDealConfirm  luddic_church\n'
+            'AddTextSmall "Removes benefits of Luddic Majority on your '
+            'colonies" highlight'
+        )
+        for i, source, old, script, bad in [
+            (
+                1580,
+                '',
+                '，10 单位',
+                'SetTextHighlights 10',
+                dict(script='SetTextHighlights 100'),
+            ),
+            (
+                3781,
+                '',
+                ' 10000 星币',
+                'SetTextHighlights 10,000',
+                dict(script='SetTextHighlights 10000'),
+            ),
+            (
+                5373,
+                '"$PlayerSirOrMadam.',
+                '"$playerSirOrMadam。',
+                '',
+                dict(text='"$playerSirOrMadam.'),
+            ),
+            (11541, '$post\nOR\n$post', '$Post\nOR\n$Post', '', dict(text='$post')),
+            (
+                2558,
+                '',
+                'AddTextSmall "获得了突袭 Nile Virens 藏身处的方案" highlight',
+                dialogue.NILE,
+                dict(script=dialogue.NILE + '\n' + dialogue.NILE),
+            ),
+            (11823, '', '将失去 卢德信众', tooltip, dict(options='other:Confirm')),
+            (
+                11853,
+                '',
+                '将失去 卢德信众',
+                '$player.wasOfferedChurchImmigrationDeal = true\n' + tooltip,
+                dict(script=tooltip),
+            ),
+        ]:
+            row = dict(script=script, text=source, options='lcDealConfirm:Confirm')
+            dialogue.verify_evidence(i, row, old)
+            with self.subTest(index=i), self.assertRaises(ExportRejected):
+                dialogue.verify_evidence(i, row | bad, old)
