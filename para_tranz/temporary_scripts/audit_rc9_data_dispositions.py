@@ -275,6 +275,7 @@ EXTENDED: dict[Key, tuple[Key, ...]] = {
     rule_key('ZGRtechPlayerHasOption', 'options'): (
         rule_key('InesisZGRhubTurnIn', 'options'),
     ),
+    rule_key('andradaOfficeBook1', 'text'): (rule_key('andradaOfficeBook1sd', 'text'),),
 }
 
 
@@ -1097,6 +1098,11 @@ def main() -> None:
         )
 
         verify_inesis_zgr_hub_turn_in(inventory, stock, overlay, receipts)
+        from para_tranz.temporary_scripts.rc9_andrada_office_book.guards import (
+            verify_overlay as verify_andrada_office_book1sd,
+        )
+
+        verify_andrada_office_book1sd(inventory, stock, overlay, receipts)
     except (OSError, ValueError, csv.Error, KeyError) as exc:
         parser.error(str(exc))
     pending = Counter()

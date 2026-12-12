@@ -19,8 +19,10 @@ from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
     TURN_IN,
     ZGR_ROUTES,
     ExportRejected,
+    verify_book_scripts,
     verify_keys,
 )
+from para_tranz.temporary_scripts.rc9_andrada_office_book import guards as book
 from para_tranz.temporary_scripts.rc9_dho_array import guards as dho
 
 
@@ -269,6 +271,75 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
         self.assertNotIn('rules.csv#ArroyoAskAboutInesis1$script', keys)
         self.assertNotIn('rules.csv#ArroyoAskAboutInesis2b2$script', keys)
         self.assertNotIn('rules.csv#ArroyoAskAboutInesis3$script', keys)
+
+    def test_book_scripts_only_admit_confirmed_new_display(self) -> None:
+        rid = 'andradaOfficeBook'
+        control = '$askedServeAndrada = true 1'
+        key = f'rules.csv#{rid}$script'
+        new_key = f'rules.csv#{book.TARGET_RULE_ID}$script'
+        prior: dict[str, object] = dict(
+            key=key, original=control, translation=control, stage=5
+        )
+        old = {
+            rid: dict(
+                trigger='DialogOptionSelected',
+                conditions='$option == andradaOffice_book',
+                script=control,
+                text='',
+                options='',
+            )
+        }
+        stock = deepcopy(book.WITNESS_CONTROLS)
+        stock['andradaOfficeServe2'] = dict(
+            trigger='DialogOptionSelected',
+            conditions='$option == andradaOffice_serve2\n!$player.gotAndradaBook',
+            options='andradaOffice_book:Continue',
+        )
+        current = deepcopy(stock)
+        current['andradaOfficeServe2']['options'] = 'andradaOffice_book:继续'
+        current[book.TARGET_RULE_ID]['text'] = book.CHINESE_TEXT
+        approved = verify_book_scripts(old, old, stock, current, [prior])
+        self.assertEqual(approved, {key, new_key})
+        self.assertEqual(
+            len(approved | verify_keys({}, self.stock, self.current, set())), 154
+        )
+        for entries in (
+            [],
+            [prior, prior],
+            [prior | {'translation': '旧译'}],
+            [prior | {'original': 'other'}],
+            [prior | {'stage': 0}],
+            [prior, prior | {'key': new_key}],
+        ):
+            with self.subTest(entries=entries), self.assertRaises(ExportRejected):
+                verify_book_scripts(old, old, stock, current, entries)
+        for name, field in (
+            ('andradaOfficeServe2', 'options'),
+            (rid, 'script'),
+            (rid, 'options'),
+            (book.SOURCE_RULE_ID, 'conditions'),
+            (book.TARGET_RULE_ID, 'script'),
+        ):
+            altered = deepcopy(current)
+            altered[name][field] += ' bad'
+            with (
+                self.subTest(name=name, field=field),
+                self.assertRaises(ExportRejected),
+            ):
+                verify_book_scripts(old, old, stock, altered, [prior])
+        for script in (
+            'AddTextSmall "Pledged to study the wisdom of Philip Andrada" bad',
+            stock[rid]['script'].splitlines()[1],
+        ):
+            other = old | {'other': dict(script=script, options='', text='')}
+            with self.assertRaises(ExportRejected):
+                verify_book_scripts(other, old, stock, current, [prior])
+        for changed in (
+            {rid: old[rid] | {'script': 'other'}},
+            old | {book.TARGET_RULE_ID: old[rid]},
+        ):
+            with self.assertRaises(ExportRejected):
+                verify_book_scripts(old, changed, stock, current, [prior])
 
     def test_array_choices_exclude_old_label_and_scripts(self) -> None:
         for rid in dho.ROUTES:

@@ -8,6 +8,7 @@ from pathlib import Path
 
 from para_tranz.csv_loader.csv_file import CsvFile
 from para_tranz.temporary_scripts.migrate_data_batch import RULES, ReviewRequired
+from para_tranz.temporary_scripts.rc9_andrada_office_book import guards as book
 from para_tranz.temporary_scripts.rc9_dho_array import guards as dho
 from para_tranz.temporary_scripts.rule_data_guards import rule_rows
 from para_tranz.temporary_scripts.rule_options_first_batch import read_rules_file
@@ -525,7 +526,13 @@ FIELDS.update(
     }
 )
 OPTION_LINE = re.compile(r'^((?:[0-9]+:)?[A-Za-z0-9_]+):([^\r\n]+)$', re.M)
-TOOLTIP_LINE = re.compile(r'^SetTooltip [A-Za-z0-9_]+ "([^"\r\n]+)"$', re.M)
+DISPLAY_LINE = re.compile(
+    r'^[ \t]*(?:SetTooltip [A-Za-z0-9_]+|AddTextSmall)[ \t]+"'
+    r'((?:\\.|[^"\\\r\n])+)"(?:[ \t]+\w+)?[ \t]*$',
+    re.M,
+)
+BOOK = 'andradaOfficeBook'
+BOOK_CONTROL = '$askedServeAndrada = true 1'
 
 
 class ExportRejected(ValueError):
@@ -584,7 +591,7 @@ def _display_parts(column: str, value: str) -> list[str]:
         return [value] if value.strip() else []
     if column == 'options':
         return [label for _, label in OPTION_LINE.findall(value)]
-    return TOOLTIP_LINE.findall(value)
+    return DISPLAY_LINE.findall(value)
 
 
 def _display_identity(value: str) -> str:
@@ -915,16 +922,20 @@ def _check_dialog_routes(
             )
 
 
-def _check_new_display_source(
-    old: dict[str, dict[str, str]], stock: dict[str, dict[str, str]]
-) -> None:
-    old_display = {
+def _legacy_display(old: dict[str, dict[str, str]]) -> set[str]:
+    return {
         _display_identity(part)
         for row in old.values()
         for column in ('text', 'options', 'script')
         for value in _display_parts(column, row[column])
         for part in (value, *value.split('\nOR\n'))
     }
+
+
+def _check_new_display_source(
+    old: dict[str, dict[str, str]], stock: dict[str, dict[str, str]]
+) -> None:
+    old_display = _legacy_display(old)
     for rid in (
         *FLEET_ENTRIES,
         SURVEY,
@@ -988,6 +999,61 @@ def verify_keys(
     return keys
 
 
+def verify_book_scripts(
+    old: dict[str, dict[str, str]],
+    localized: dict[str, dict[str, str]],
+    stock: dict[str, dict[str, str]],
+    current: dict[str, dict[str, str]],
+    previous: list[dict[str, object]],
+) -> set[str]:
+    """The original Book script was a control-only entry, not an old translation."""
+    target = book.TARGET_RULE_ID
+    control_key = f'rules.csv#{BOOK}$script'
+    new_key = f'rules.csv#{target}$script'
+    matches = [row for row in previous if row['key'] == control_key]
+    _require(
+        len(matches) == 1
+        and matches[0].get('stage') == 5
+        and matches[0].get('original') == matches[0].get('translation') == BOOK_CONTROL
+        and not any(row['key'] == new_key for row in previous),
+        '赠书旧控制词条缺失、重复、已有译文或新增小字键已存在',
+    )
+    for rows in (old, localized):
+        row = rows.get(BOOK, {})
+        _require(
+            target not in rows
+            and row.get('script') == BOOK_CONTROL
+            and all(
+                row.get(k) == book.WITNESS_CONTROLS[BOOK][k]
+                for k in ('trigger', 'conditions')
+            ),
+            'RC8 赠书入口或纯控制脚本变化',
+        )
+    for rows, label in ((stock, 'Continue'), (current, '继续')):
+        publisher = rows.get('andradaOfficeServe2', {})
+        _require(
+            publisher.get('trigger') == 'DialogOptionSelected'
+            and publisher.get('conditions')
+            == '$option == andradaOffice_serve2\n!$player.gotAndradaBook'
+            and publisher.get('options') == f'andradaOffice_book:{label}',
+            '赠书入口选项派发变化',
+        )
+        for rid in (BOOK, book.SOURCE_RULE_ID, target):
+            _require(
+                book.WITNESS_CONTROLS[rid].items() <= rows.get(rid, {}).items(),
+                f'{rid}: 赠书选项、提示或控制命令变化',
+            )
+    legacy = _legacy_display(old)
+    for rid, count in ((BOOK, 2), (target, 1)):
+        parts = _display_parts('script', stock[rid]['script'])
+        _require(
+            len(parts) == count
+            and all(_display_identity(v) not in legacy for v in parts),
+            f'{rid}: 提示缺失或存在 RC8 同源文本',
+        )
+    return {control_key, new_key}
+
+
 def export(stock: Path, layer: Path, output: Path) -> tuple[Path, int]:
     temp = Path(tempfile.gettempdir()).resolve(strict=True)
     output = output.resolve()
@@ -1000,8 +1066,12 @@ def export(stock: Path, layer: Path, output: Path) -> tuple[Path, int]:
     stock_rows = rule_rows(read_rules_file(stock))
     _require(len(stock_rows) == len(current) == 10627, 'RC9 规则总数不匹配')
     previous = REPO / 'para_tranz/output' / Path(RULES).with_suffix('.json')
-    existing = {row['key'] for row in json.loads(previous.read_text(encoding='utf-8'))}
-    keys = verify_keys(old, stock_rows, current, existing)
+    prior = json.loads(previous.read_text(encoding='utf-8'))
+    keys = verify_keys(old, stock_rows, current, {row['key'] for row in prior})
+    localized = rule_rows(read_rules_file(REPO / 'localization' / RULES))
+    book_keys = verify_book_scripts(old, localized, stock_rows, current, prior)
+    keys.update(book_keys)
+    selected_ids = {key.split('#', 1)[1].split('$', 1)[0] for key in keys}
     loader = CsvFile(
         Path(RULES),
         'id',
@@ -1010,7 +1080,9 @@ def export(stock: Path, layer: Path, output: Path) -> tuple[Path, int]:
         translation_path=output / 'no-translation.csv',
     )
     loader.original_id_data = {
-        key: row for key, row in loader.original_id_data.items() if key[0] in FIELDS
+        key: row
+        for key, row in loader.original_id_data.items()
+        if key[0] in selected_ids
     }
     entries: list[String] = [
         entry for entry in loader.get_strings() if entry.key in keys
@@ -1024,6 +1096,12 @@ def export(stock: Path, layer: Path, output: Path) -> tuple[Path, int]:
             bool(entry.original) and not entry.translation and entry.stage == 0,
             f'{entry.key}: 只接受有原文的未译词条',
         )
+        if entry.key in book_keys:
+            rid = entry.key.split('#', 1)[1].split('$', 1)[0]
+            _require(
+                entry.original.replace('^n', '\\n') == stock_rows[rid]['script'],
+                f'{rid}: 赠书脚本导出后无法还原原文',
+            )
         entry.context, substitutions = re.subn(
             r'^版本：\S+', '版本：0.98.5a-RC9', entry.context, count=1
         )
