@@ -69,5 +69,11 @@ jobs:
       - name: Unit tests
         run: uv run --locked python -X utf8 -m unittest discover -s jar_loader/test
 
+      - name: Offline RC8 key migration tests
+        run: |
+          uv run --locked python -X utf8 -m unittest temporary_scripts.test_audit_rc8_shadow_origins
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          uv run --locked python -X utf8 -m unittest discover -s temporary_scripts/rc8_cutover
+
       - name: Integration tests
         run: uv run --locked python -X utf8 -m unittest discover -s jar_loader/integration

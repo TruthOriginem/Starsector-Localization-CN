@@ -108,6 +108,37 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 启动器、主菜单、中文技能及战略界面、新建生涯、保存和读取本次测试档；未覆盖旧用户存档、未经
 确认的对话选项、其他字体或平台。
 
+### v2 与临时 v3 键的离线追加和恢复（M2）
+
+[演练入口](../../para_tranz/temporary_scripts/rc8_cutover/rehearse.py)只读上述影子目录、两份 `legacy_audit` 报告和同一批 v2 快照。请使用仓库外的独占临时目录，报告源目录与结果目录分开；下例沿用上文的 `$shadow` 和 `$out`。所有输入在运行期间保持不变。
+
+```powershell
+$env:TEMP = $env:TMP = (New-Item -ItemType Directory -Path (Join-Path 'F:/temp/Starsector-Localization-CN' ([guid]::NewGuid().ToString('N')))).FullName
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc8_cutover.rehearse `
+    --shadow $shadow --snapshot para_tranz/output `
+    --api-report "$out/starfarer.api.report.json" --obf-report "$out/starfarer_obf.report.json" `
+    --output (Join-Path $env:TEMP 'audit')
+```
+
+输出目录必须不存在。成功仅交付 `rehearsal.json`，按 Jar 列出旧新文件名、逐键去向、旧状态、空译标记及默认写入校验的首个拒绝原因。**命令成功表示对账和拒绝行为符合预期，不表示允许切换。** 报告不含可导入的词条数组，临时快照和试写清单在交付前清理。没有调用平台、生成正式 ID 或写入游戏 Jar。
+
+| RC8 文件 | 旧键 | 临时新键 | 仅留旧历史 | 模拟保留旧状态（1 / 2 / 5） | 新键中的空译 | 默认校验拒绝行 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `starfarer.api.json` | 8,159 | 7,468 | 691 | 7,389 / 11 / 68 | 63 | 1,160 |
+| `starfarer_obf.json` | 5,513 | 5,050 | 463 | 4,855 / 0 / 195 | 21 | 399 |
+
+- **旧键均保留。** 1,154 条不追加新键：1,117 条缺旧槽加载、7 条特殊字段、10 条原译相同、3 条返航阶段 ID 和 17 条旧战役选项。两文件共 9 条隐藏旧键均未激活。严格检查旧 key、Jar、常量、同值序号、内容和状态；报告不含完整旧 context，不能证明其历史全文未变。新 context 独立核对参考版本、格式和中间名三行，只作展示。
+- **追加与恢复。** 先用 v3 导出器生成含旧稿的 `stage:0` 快照，两份回导均为零写入。另在隔离副本模拟原样沿用旧状态，按原文件只追加临时键，不改旧行。序列化后逆序读回 26,190 行，核对完整字段、类型及键集，重复追加不变。恢复前拒绝缺项、冲突和后续编辑，再从观察结果按原顺序选回 13,672 行，比较规范化 JSON，不要求原文件缩进相同。两轮报告字节一致；模拟改动混淆 Jar 最后一条新键的状态后，整批恢复拒绝且无报告交付。
+- **构建仍被阻断。** 原样沿用旧状态的两份完整新键快照均被 `v3_snapshot.import_snapshot` 拒绝，既有试写输出未变。逐条以默认规则统计 1,559 条首因：译文控制标记 1,310、原文控制标记 38、原文百分号形式 203、译文百分号形式 1、占位符序列不同 7。这是格式兼容性检查，不是错译总数；未应用 RC9 专属放行表，也不把其余条目视为已批准。
+
+| 重点复核的临时键 | 处置依据 |
+| --- | --- |
+| API `002422` 与 `002420`、`002421` | `LuddicCraftBarEvent` 连续拼接三段，旧译把最后一段单价 `%s` 移到前一段的 `{%s}`。须按拼接整体核对数量、单价、标记及顺序，不能只给末段补回参数。 |
+| API `007086` 至 `007091` | `CRPluginImpl.getCREffectDescription` 的六处 `String.format` 均传入动态称呼，旧译使用“该舰”省略 `%s`。复核是否应保留动态信息，并检查永久损伤与性能提升两条的含义。 |
+| 混淆 Jar `001696` | `marketinfo.OoO0` 把因别处价格更优而增加进口的说明传给 UI；旧译却沿用本地供应和库存满足需求的百分比说明。须重审含义，不能仅去掉 `%`。 |
+
+**待管理员复核：** 两份本地快照只有 key、原文、译文、状态和 context。正式切换前须在获批的独立测试环境验证同名文件安全追加、状态继承（特别是存疑、隐藏、空译）、重试和恢复；另行保全平台文件及词条 ID、评论、历史、贡献者和时间信息，按旧文件与旧 key 关联归档。不能确认可恢复时不切换、不删旧键。离线恢复只重建旧行视图，不证明平台能撤销新增键或迁移元数据。
+
 ## Windows RC9 普通词条预筛
 
 对 Windows `0.98.5a-RC9` 未打补丁的原版 Jar 做只读预筛。输入是 RC8 同版本影子验证已对账的
