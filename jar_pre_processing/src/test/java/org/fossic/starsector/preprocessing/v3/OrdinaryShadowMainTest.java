@@ -73,6 +73,15 @@ class OrdinaryShadowMainTest {
     }
 
     @Test
+    void translatesBothSharedLiteralOperandsIndependently() throws IOException {
+        Files.writeString(manifest, row("000001", "0", "Shared", "甲译文")
+                + row("000002", "2", "Shared", "乙译文"));
+        assertEquals(2, OrdinaryShadowMain.run(input, tiny, manifest, output));
+        assertEquals(List.of("Shared", "Shared"), strings(input));
+        assertEquals(List.of("甲译文", "乙译文"), strings(output));
+    }
+
+    @Test
     void rejectsDriftWrongOpcodeAndDuplicateTargetWithoutPublishing() throws IOException {
         for (var bad : List.of(row("000001", "2", "Other", "译文"), row("000001", "1", "Shared", "译文"),
                 row("000001", "2", "Shared", "译文") + row("000002", "2", "Shared", "别的译文"))) {
