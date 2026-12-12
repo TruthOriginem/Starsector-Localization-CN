@@ -312,13 +312,9 @@ def audit_jar(
     )
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--shadow', type=Path, required=True)
-    parser.add_argument('--formal', type=Path, required=True)
-    args = parser.parse_args()
-    history = ledger(args.formal / 'jar-all-dispositions.tsv', 'old_key')
-    additions = ledger(args.formal / 'rc9-new-keys.tsv', 'key')
+def load_ledgers(formal: Path) -> tuple[dict, dict]:
+    history = ledger(formal / 'jar-all-dispositions.tsv', 'old_key')
+    additions = ledger(formal / 'rc9-new-keys.tsv', 'key')
     verify_closed(history, DOCS / 'jar_v3_closed_without_ordinary.tsv')
     pending = (
         (DOCS / 'jar_v3_pending_locations.tsv')
@@ -337,6 +333,15 @@ def main() -> None:
         ),
         'Pending locations drift',
     )
+    return history, additions
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--shadow', type=Path, required=True)
+    parser.add_argument('--formal', type=Path, required=True)
+    args = parser.parse_args()
+    history, additions = load_ledgers(args.formal)
     with TemporaryDirectory() as tmp:
         results = {
             jar: audit_jar(args.shadow, args.formal, jar, history, additions, Path(tmp))

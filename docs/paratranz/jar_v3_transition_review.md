@@ -1,6 +1,6 @@
 # Windows RC8 → RC9：普通写入的迁移与用途复核
 
-**暂不批准按现有预览自动继承。** 两包的普通写入都能定位到预期的译文加载点，但混淆 Jar 的势力命名出现控制回归。以下是 [#113](https://github.com/TruthOriginem/Starsector-Localization-CN/issues/113) 的隔离演练，`formal` 指本地封存的演练目录，不代表发行版本。三个检查独立运行，不改变生产写入器、映射或 ParaTranz 状态。
+**暂不批准按现有预览自动继承。** 两包的普通写入都能定位到预期的译文加载点，但混淆 Jar 的势力命名出现控制回归。以下是 [#113](https://github.com/TruthOriginem/Starsector-Localization-CN/issues/113) 的隔离演练，`formal` 指本地封存的演练目录，不代表发行版本。各项检查可独立运行，不改变生产写入器、映射或 ParaTranz 状态。
 
 ## 先审势力命名
 
@@ -17,6 +17,20 @@
 **待决定：** 保护上述 9 处控制值；六个按钮标签（`#002045`–`#002050`）的旧稿只剩两种笼统答复，十个示例片段（`#002072`–`#002081`）又与语法选项联动，故对照试验将这 **25 项一起**降为 `stage:0`，不逐项猜译、不核销旧键。正式方案须确认显示层如何表达三组选择，以及如何兼容已有空值。审批前不要把本次临时快照用作发行输入。
 
 [重建脚本](../../para_tranz/temporary_scripts/replay_rc9_faction_name.py)从同一 Windows RC9 原版前向构建两套四 Jar，逐项核对解压内容。对照与封存层完全相同；候选 API 仍写 6,647 项，混淆包由 4,380 减至 4,355，仅该类发生变化。[Java 探针](../../jar_pre_processing/src/test/resources/v3/VerifyFactionNameControls.java)确认 25 处恢复原值，在内存中归一化这些字面量后整类一致。JDK 17、25 的 `-Xverify:all` 切片均通过。
+
+## 编号和译审状态分开验证
+
+[编号演练](../../para_tranz/temporary_scripts/rc9_id_lifecycle/rehearse.py)先运行相邻快照对账，再假设以 RC8 Windows 影子目录作为唯一前代，将每包新增临时键按完整 key 排序，连续分配演练号。**这些号只在本次进程中有效。** 不回写 `.sites.json`、稳定表、Jar 或平台。正式编号须先核对已审核 Windows 基准、历史分配和平台占用；若高号已计入正式历史，就不能按下表回退。混淆包未见 `#900001` 的分配或退役证据，不能据此补洞，也不能借用 API 包的记录。
+
+| Jar | 影子 `nextEntryId` → 模拟值 | 临时键 → 模拟键 | 历史身份含新增 | 未改源暂挂 / 改源复核 / 新建 |
+|---|---|---|---:|---:|
+| API | 7469 → 7472 | `#900001–3` → `#007469–71` | 7,471 | 7,065 / 28 / 3 |
+| 混淆包 | 5051 → 5053 | `#900002–3` → `#005051–52` | 5,052 | 4,511 / 9 / 2 |
+
+- **身份。** 12,518 个旧身份全部保留。未进入普通绑定的 905 个仍按原处置分类，不能把定位未决、保留原文、专用 ASM 和退役混为一类。多代夹具从当前代推进，过期代不得发号；退役号与计数器以下的空洞均不回收。`999999` 后计数器为耗尽哨兵 `1000000`，禁止继续发号。跨包夹具将原包目标标记为不存在，新包即使分到相同数字也以空译 `stage:0` 起步；任一侧校验失败，两边均不推进。
+- **换号对照。** 仅在临时副本中同步修改稳定表、绑定、审阅组、百分号例外和预览的键列。API、混淆包分别涉及 2、1 个审阅组成员。反向还原的清单和 11,027 条预览写入逐字节一致，保留每包分别 134、77 种同文异译原文。模拟后的普通绑定有 4,294 对跨包同号；只互换 `#005051`、`#005052` 的包名，四次均因未知键被拒且未覆盖旧输出。API `#005052` 有绑定但不在试写中。
+- **状态迁移。** 换号对照复现原预览，不能用作继承凭据。独立试验从 RC8 影子草稿出发，没有已批准的逐项安全清单，因此全部 11,618 个普通目标以空译 `stage:0` 回导，零写入。只有受控夹具验证同完整键、同用途、同原文且安全时保留译文和原 `stage`。普通目标中 37 个改源键仅保留身份供复核；旧译仍可从原快照查阅。`release_ready` 固定为 `false`。
+- **误匹配抽查。** [API `#004806–8`](jar_v3_api29_decisions.tsv) 的旧原文在 RC9 唯一同文点 `@177` 属于不可达的 `#004813`；[混淆包 `#002257`](jar_v3_obf_ship_detail4_reword.tsv) 的唯一同文点 `@455` 已属于紧凑属性块 `#002193`，完整块在 `@1707`。另有 [API `#000803`](jar_v3_reworded_api_evidence.tsv) 的 `%s` 从全体船员月薪改指后备船员月薪。以上是拒绝按文字或参数数量猜测身份、译文的依据，不表示当前绑定已经错配。
 
 ## 哪些证据能支持迁移
 
@@ -35,8 +49,8 @@
 $out = (New-Item -ItemType Directory -Path (Join-Path 'F:/temp/Starsector-Localization-CN' ([guid]::NewGuid().ToString('N')))).FullName
 $env:TEMP = $env:TMP = $out
 $env:JAVA_TOOL_OPTIONS = "-Djava.io.tmpdir=$out -Dfile.encoding=UTF-8"
-uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc9_jar_transition --shadow $shadow --formal $formal
-if ($LASTEXITCODE) { throw '快照对账失败' }
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc9_id_lifecycle.rehearse --shadow $shadow --formal $formal
+if ($LASTEXITCODE) { throw '快照对账或编号演练失败' }
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.replay_rc9_faction_name --stock-core $core --formal $formal
 if ($LASTEXITCODE) { throw '隔离重建失败' }
 
