@@ -1,0 +1,359 @@
+[
+  {
+    "index": 810,
+    "key": "rules.csv#marketPostOpenToOffPatrols$script",
+    "id": "marketPostOpenToOffPatrols",
+    "source": "$tradeMode = NONE 0\nAddText \"Your need to turn on your transponder to engage in legitimate trade, or to come in undetected to trade on the black market.\" bad\nFireBest MarketPostDock",
+    "translation": "$tradeMode = NONE 0\nAddText \"必须打开应答器才能进行合法贸易，否则只能隐入黑市交易。\" bad\nFireBest MarketPostDock"
+  },
+  {
+    "index": 1037,
+    "key": "rules.csv#LPTitheCheck$script",
+    "id": "LPTitheCheck",
+    "source": "$LP_titheConv = true 0\n$LP_titheAskedFor = true 7\nAddText \"You're being hailed by the $faction $otherShipOrFleet.\" $faction.baseColor\n$hailing = true 0",
+    "translation": "$LP_titheConv = true 0\n$LP_titheAskedFor = true 7\nAddText \"你被 $faction $otherShipOrFleet呼叫了。\" $faction.baseColor\n$hailing = true 0"
+  },
+  {
+    "index": 1045,
+    "key": "rules.csv#payMegaTitheConfirmSel$script",
+    "id": "payMegaTitheConfirmSel",
+    "source": "MakeNearbyFleetsNonHostile luddic_path LP_tithe 100000 100\nHA_CMD payMegaTithe\n$entity.LP_tithePaid = true 100\nMakeOtherFleetNonHostile LP_tithe true 100\nAddText \"The connection is cut before you have a chance to respond.\"\nShowDefaultVisual\nEndConversation",
+    "translation": "MakeNearbyFleetsNonHostile luddic_path LP_tithe 100000 100\nHA_CMD payMegaTithe\n$entity.LP_tithePaid = true 100\nMakeOtherFleetNonHostile LP_tithe true 100\nAddText \"通讯链接还没等你回应就被切断了。\"\nShowDefaultVisual\nEndConversation"
+  },
+  {
+    "index": 1048,
+    "key": "rules.csv#LPTithePay$script",
+    "id": "LPTithePay",
+    "source": "#AddText \"Lost $entity.LP_tithe credits\" textEnemyColor\nAddRemoveCommodity credits -$entity.LP_tithe true\n$entity.LP_tithePaid = true 30\nMakeOtherFleetNonHostile LP_tithe true 30\n$entity.makeNonHostileTakesPriority = true 30\nAddText \"The connection is cut before you have a chance to respond.\"\nShowDefaultVisual\nEndConversation",
+    "translation": "#AddText \"Lost $entity.LP_tithe credits\" textEnemyColor\nAddRemoveCommodity credits -$entity.LP_tithe true\n$entity.LP_tithePaid = true 30\nMakeOtherFleetNonHostile LP_tithe true 30\n$entity.makeNonHostileTakesPriority = true 30\nAddText \"通讯链接还没等你回应就被切断了。\"\nShowDefaultVisual\nEndConversation"
+  },
+  {
+    "index": 1203,
+    "key": "rules.csv#customsInspectionScan$script",
+    "id": "customsInspectionScan",
+    "source": "MakeOtherFleetHostile customs true\nMakeOtherFleetAggressive customs true\n$ignorePlayerCommRequests = false 0\n$customsInspectionStage = 0 4\nAddText \"You're being hailed by the $faction $otherShipOrFleet.\" $faction.baseColor",
+    "translation": "MakeOtherFleetHostile customs true\nMakeOtherFleetAggressive customs true\n$ignorePlayerCommRequests = false 0\n$customsInspectionStage = 0 4\nAddText \"你被 $faction $otherShipOrFleet呼叫了。\" $faction.baseColor"
+  },
+  {
+    "index": 1261,
+    "key": "rules.csv#convDefault$script",
+    "id": "convDefault",
+    "source": "AddText \"Establishing connection...\" buttonText\nFireBest PickGreeting",
+    "translation": "AddText \"正在建立连接...\" buttonText\nFireBest PickGreeting"
+  },
+  {
+    "index": 1314,
+    "key": "rules.csv#mpm_hasEnoughOptionSelected$script",
+    "id": "mpm_hasEnoughOptionSelected",
+    "source": "AddText \"\\\"Excellent. Thank you for your efforts.\\\"\"\nCallEvent $mpm_eventRef performDelivery\nCallEvent $mpm_eventRef endEvent\nFireAll PopulateOptions",
+    "translation": "AddText \"\\\"很好。感谢你的努力。\\\"\"\nCallEvent $mpm_eventRef performDelivery\nCallEvent $mpm_eventRef endEvent\nFireAll PopulateOptions"
+  },
+  {
+    "index": 1315,
+    "key": "rules.csv#mpm_hasEnoughOptionSelectedBonus$script",
+    "id": "mpm_hasEnoughOptionSelectedBonus",
+    "source": "AddText \"\\\"Excellent. Thank you for your efforts. As agreed, I'm also adding on a bonus for prompt delivery.\\\"\"\nCallEvent $mpm_eventRef performDelivery\nCallEvent $mpm_eventRef endEvent\nFireAll PopulateOptions",
+    "translation": "AddText \"\\\"很好。感谢你的努力。按照约定，我还会为你的加急运送额外给你一笔奖金。\\\"\"\nCallEvent $mpm_eventRef performDelivery\nCallEvent $mpm_eventRef endEvent\nFireAll PopulateOptions"
+  },
+  {
+    "index": 1316,
+    "key": "rules.csv#mpm_pirateEncounter$script",
+    "id": "mpm_pirateEncounter",
+    "source": "MakeOtherFleetHostile mpm_pirate true\nMakeOtherFleetAggressive mpm_pirate true\n$skipTInfo = true 0\n$sawPlayerTransponderOn = true 5\nAddText \"You're being hailed by the $faction $otherShipOrFleet.\" $faction.baseColor\n$hailing = true 0",
+    "translation": "MakeOtherFleetHostile mpm_pirate true\nMakeOtherFleetAggressive mpm_pirate true\n$skipTInfo = true 0\n$sawPlayerTransponderOn = true 5\nAddText \"你被 $faction $otherShipOrFleet呼叫了。\" $faction.baseColor\n$hailing = true 0"
+  },
+  {
+    "index": 1321,
+    "key": "rules.csv#mpm_handOverOptionSel$script",
+    "id": "mpm_handOverOptionSel",
+    "source": "CallEvent $mpm_eventRef handOver\nAddText \"Lost $mpm_quantity $mpm_commodityName\" textEnemyColor\nAddText \"\\\"Glad you could be made to see reason. Now, get out of here before I change my mind.\\\"\"\nMakeOtherFleetHostile mpm_pirate false\nMakeOtherFleetNonHostile mpm_pirate true 10\nFireAll PopulateOptions",
+    "translation": "CallEvent $mpm_eventRef handOver\nAddText \"失去 $mpm_quantity $mpm_commodityName\" textEnemyColor\nAddText \"\\\"不错，你还是挺识相的。在我改变主意之前赶紧滚吧。\\\"\"\nMakeOtherFleetHostile mpm_pirate false\nMakeOtherFleetNonHostile mpm_pirate true 10\nFireAll PopulateOptions"
+  },
+  {
+    "index": 1350,
+    "key": "rules.csv#tOffPatrolBegin$script",
+    "id": "tOffPatrolBegin",
+    "source": "$tOff_didAlready = true 0\n#MakeOtherFleetPreventDisengage tOff true\nMakeOtherFleetAggressive tOff false\nunset $ignorePlayerCommRequests\n$sawPlayerWithTOffCount++ 10\n$transponderOffConv = true 0\nAddText \"You're being hailed by the $faction $otherShipOrFleet.\" $faction.baseColor\nOpenComms",
+    "translation": "$tOff_didAlready = true 0\n#MakeOtherFleetPreventDisengage tOff true\nMakeOtherFleetAggressive tOff false\nunset $ignorePlayerCommRequests\n$sawPlayerWithTOffCount++ 10\n$transponderOffConv = true 0\nAddText \"你被 $faction $otherShipOrFleet呼叫了。\" $faction.baseColor\nOpenComms"
+  },
+  {
+    "index": 1364,
+    "key": "rules.csv#tOffCargoScan$script",
+    "id": "tOffCargoScan",
+    "source": "AddText \"After a brief wait, the $faction $otherFleetName transmits the scan results.\"\nCargoScan\nFireBest TOffScanResult",
+    "translation": "AddText \"经过短暂等待后，$faction $otherFleetName 向你发来了扫描结果。\"\nCargoScan\nFireBest TOffScanResult"
+  },
+  {
+    "index": 1378,
+    "key": "rules.csv#cargoScanInitial$script",
+    "id": "cargoScanInitial",
+    "source": "$cargoScan_didAlready = true 0\nMakeOtherFleetPreventDisengage cargoScan true\n#MakeOtherFleetAggressive cargoScan true\nMakeOtherFleetAggressive tOff false\nunset $ignorePlayerCommRequests\n$cargoScanConv = true 0\nAddText \"You're being hailed by the $faction $otherShipOrFleet.\" $faction.baseColor\nOpenComms",
+    "translation": "$cargoScan_didAlready = true 0\nMakeOtherFleetPreventDisengage cargoScan true\n#MakeOtherFleetAggressive cargoScan true\nMakeOtherFleetAggressive tOff false\nunset $ignorePlayerCommRequests\n$cargoScanConv = true 0\nAddText \"你被 $faction $otherShipOrFleet呼叫了。\" $faction.baseColor\nOpenComms"
+  },
+  {
+    "index": 1381,
+    "key": "rules.csv#cargoScanStart$script",
+    "id": "cargoScanStart",
+    "source": "AddText \"After a brief wait, the $faction $otherFleetName transmits the scan results.\"\nCargoScan\nFireBest CargoScanResult",
+    "translation": "AddText \"经过短暂等待后。$faction $otherFleetName 向你发来了扫描结果。\"\nCargoScan\nFireBest CargoScanResult"
+  },
+  {
+    "index": 1402,
+    "key": "rules.csv#ise_offerBribeAmountSel$script",
+    "id": "ise_offerBribeAmountSel",
+    "source": "AddText \"Lost $ise_bribeAmountDGS credits\" textEnemyColor\nAddText \"\\\"Thank you, citizen. I'm sure my investigation will reach a proper conclusion in due time.\\\"\"\nSubCredits $ise_bribeAmount\nCallEvent $ise_eventRef setBribePaid\nSetShortcut cutCommLink \"ESCAPE\"",
+    "translation": "AddText \"失去了 $ise_bribeAmountDGS 星币\" textEnemyColor\nAddText \"\\\"公民，非常感谢。我能肯定我的调查在限期内能获得一个令人满意的结论。\\\"\"\nSubCredits $ise_bribeAmount\nCallEvent $ise_eventRef setBribePaid\nSetShortcut cutCommLink \"ESCAPE\""
+  },
+  {
+    "index": 1418,
+    "key": "rules.csv#igr_offerBribeAmountSel$script",
+    "id": "igr_offerBribeAmountSel",
+    "source": "AddText \"Lost $igr_bribeAmountDGS credits\" textEnemyColor\nAddText \"\\\"Thank you, citizen. I'm sure my investigation will reach a proper conclusion in due time.\\\"\"\nSubCredits $igr_bribeAmount\nCallEvent $igr_eventRef setBribePaid\nFireBest IGRBribeEnd",
+    "translation": "AddText \"失去了 $igr_bribeAmountDGS 星币\" textEnemyColor\nAddText \"\\\"公民，非常感谢。我肯定我的调查在限期内能获得一个令人满意的结论。\\\"\"\nSubCredits $igr_bribeAmount\nCallEvent $igr_eventRef setBribePaid\nFireBest IGRBribeEnd"
+  },
+  {
+    "index": 1437,
+    "key": "rules.csv#sal_wreckDetailsFromGhost$script",
+    "id": "sal_wreckDetailsFromGhost",
+    "source": "unset $fromGhost\nShowDefaultVisual\nPrintWreckDescription\nAddText \"There is a bit of a stir on your bridge. Your tactical officer re-queries sensors about the derelict ship, \\\"Did we not observe this ship perform independent maneuvers mere hours ago?\\\"\"\nAddText \"Your sensors officer takes longer than usual to respond, speaking very carefully. \\\"With respect. Readings taken in hyperspace are intrinsically imprecise. Our euclidean display framework is only a... an interpretation by our best expert systems.\\\" They wave toward the current readings. \\\"It was clearly just a blip.\\\" They nod without making eye contact with tactical. \\\"A hyperspace blip. Yes.\\\"\"",
+    "translation": "unset $fromGhost\nShowDefaultVisual\nPrintWreckDescription\nAddText \"你的舰桥传来一些骚动。战术军官重新向传感器技官质问了那艘遗弃船的情况，\\\"我们之前一直都没发现这船已经自己动了几小时吗？\\\"\"\nAddText \"传感器技官迟迟才传来回应，并非常谨慎地做出答复。\\\"抱歉，在超空间获取的读数从本质上就蕴含了不准确性。而我们的欧几里德转显框架也只是...尽可能好地采用专业系统对它们进行了模拟。\\\" 传感器技官对着正在显示的读数摆手比划到，\\\"那一定只是个噪点。\\\" 技官边说边点头，还刻意避开与战术军官的目光。\\\"就是个超空间噪点，就是那样。\\\"\""
+  },
+  {
+    "index": 1574,
+    "key": "rules.csv#lppBeholderOpenDialog$script",
+    "id": "lppBeholderOpenDialog",
+    "source": "PrintDescription 1\nAddText \"The landing bay is filled with parties of Luddic pilgrims, many dressed in traditional handweave, meeting with subcurates. An attendant looks you over suspiciously and inquires about what business you have coming here.\"\nShowDefaultVisual\nFireAll BeholderShrineMainOptions\nShrineCMD addIntel",
+    "translation": "PrintDescription 1\nAddText \"登陆台里挤满了身着传统手织品的卢德朝圣者队伍，他们正在与助理祭司们会面。一名圣务侍用怀疑的眼光打量着你，询问你此行的目的。\"\nShowDefaultVisual\nFireAll BeholderShrineMainOptions\nShrineCMD addIntel"
+  },
+  {
+    "index": 1583,
+    "key": "rules.csv#lppBeholderShrineGiveOffering$script",
+    "id": "lppBeholderShrineGiveOffering",
+    "source": "AddText \"A subcurate accepts your offering with prayer and thanks.\"\nAddRemoveCommodity supplies -10 true\nAdjustRep luddic_church SHRINE_OFFERING\n$offeringMade = true 60\nFireBest BeholderShrineMainOptions",
+    "translation": "AddText \"一位助理祭司接受了你的捐赠，为你祈祷并表示感谢。\"\nAddRemoveCommodity supplies -10 true\nAdjustRep luddic_church SHRINE_OFFERING\n$offeringMade = true 60\nFireBest BeholderShrineMainOptions"
+  },
+  {
+    "index": 2344,
+    "key": "rules.csv#lkeChalcedonAskBarRespC$script",
+    "id": "lkeChalcedonAskBarRespC",
+    "source": "SetTextHighlights \"5,000\"\nAddText \"You have $player.creditsStrC available.\"\nSetTextHighlights $player.creditsStrC\nDoCanAffordCheck 5000 lke_chalcedonBarBribe5k\nDoCanAffordCheck 1000 lke_chalcedonBarBribe1kOffer",
+    "translation": "SetTextHighlights \"5,000\"\nAddText \"你有 $player.creditsStrC 可用。\"\nSetTextHighlights $player.creditsStrC\nDoCanAffordCheck 5000 lke_chalcedonBarBribe5k\nDoCanAffordCheck 1000 lke_chalcedonBarBribe1kOffer"
+  },
+  {
+    "index": 2347,
+    "key": "rules.csv#lkeChalcedonAskBarRespD$script",
+    "id": "lkeChalcedonAskBarRespD",
+    "source": "SetTextHighlights \"5,000\"\nAddText \"You have $player.creditsStrC available.\"\nSetTextHighlights $player.creditsStrC\nDoCanAffordCheck 5000 lke_chalcedonBarBribe5k\nDoCanAffordCheck 1000 lke_chalcedonBarBribe1kOffer",
+    "translation": "SetTextHighlights \"5,000\"\nAddText \"你有 $player.creditsStrC 可用。\"\nSetTextHighlights $player.creditsStrC\nDoCanAffordCheck 5000 lke_chalcedonBarBribe5k\nDoCanAffordCheck 1000 lke_chalcedonBarBribe1kOffer"
+  },
+  {
+    "index": 2654,
+    "key": "rules.csv#lkeMazBarAgentRespArchcurate$script",
+    "id": "lkeMazBarAgentRespArchcurate",
+    "source": "SetTextHighlights \"5,000\"\nAdjustRep persean SUSPICIOUS -2\n$player.ethosTruth++\nAddText \"You have $player.creditsStrC available.\"\nSetTextHighlights $player.creditsStrC\nFireAll LKEMazBarAgentFineResps",
+    "translation": "SetTextHighlights \"5,000\"\nAdjustRep persean SUSPICIOUS -2\n$player.ethosTruth++\nAddText \"你有 $player.creditsStrC 可用。\"\nSetTextHighlights $player.creditsStrC\nFireAll LKEMazBarAgentFineResps"
+  },
+  {
+    "index": 4588,
+    "key": "rules.csv#dstr_normalStart$script",
+    "id": "dstr_normalStart",
+    "source": "AddText \"You're being hailed.\" $faction.baseColor\n$hailing = true 0",
+    "translation": "AddText \"你被呼叫了。\" $faction.baseColor\n$hailing = true 0"
+  },
+  {
+    "index": 4589,
+    "key": "rules.csv#dstr_openComms$script",
+    "id": "dstr_openComms",
+    "source": "CallEvent $entity.ne_eventRef initDistress\nAddText \"\\\"Thank the stars you showed up!\"\nAddText \"Our tanker had an accident and we don't have enough fuel left to get back to the core worlds. We need $entity.distressFuel fuel and will gladly pay you $entity.distressCredits credits for it - a handsome markup, I might add.\\\"\"\nSetTextHighlights $entity.distressFuel $entity.distressCredits\n$distressTalkedToPlayerBefore = true\nFireBest DistressShowAidOptions",
+    "translation": "CallEvent $entity.ne_eventRef initDistress\nAddText \"\\\"感谢群星，您终于来了！\"\nAddText \"我们的燃料船遭遇了事故，导致我们没有足够的燃料返回核心世界。我们需要 $entity.distressFuel 单位的燃料，并乐意为此向您支付 $entity.distressCredits 星币。这是个很好的开价了，让我说的话。\\\"\"\nSetTextHighlights $entity.distressFuel $entity.distressCredits\n$distressTalkedToPlayerBefore = true\nFireBest DistressShowAidOptions"
+  },
+  {
+    "index": 4590,
+    "key": "rules.csv#dstr_openCommsLuddic$script",
+    "id": "dstr_openCommsLuddic",
+    "source": "CallEvent $entity.ne_eventRef initDistress\nAddText \"\\\"Praise to providence and Ludd! You have come for us!\"\nAddText \"Our tanker had an accident and we don't have enough fuel left to get back to the core worlds. We need $entity.distressFuel fuel and will gladly pay you $entity.distressCredits credits for it - a charitable markup, I might add.\\\"\"\nSetTextHighlights $entity.distressFuel $entity.distressCredits\n$distressTalkedToPlayerBefore = true\nFireBest DistressShowAidOptions",
+    "translation": "CallEvent $entity.ne_eventRef initDistress\nAddText \"\\\"赞美卢德和上天的意愿！将你送到了我们面前！\"\nAddText \"我们的燃料船遭遇了事故，导致我们没有足够的燃料返回核心世界。我们需要 $entity.distressFuel 单位的燃料，并乐意为此向您支付 $entity.distressCredits 星币。这是个宽厚的出价，就我而言。\\\"\"\nSetTextHighlights $entity.distressFuel $entity.distressCredits\n$distressTalkedToPlayerBefore = true\nFireBest DistressShowAidOptions"
+  },
+  {
+    "index": 4591,
+    "key": "rules.csv#dstr_openCommsRepeat$script",
+    "id": "dstr_openCommsRepeat",
+    "source": "CallEvent $entity.ne_eventRef initDistress\nAddText \"\\\"You're back!\"\nAddText \"You haven't come into more fuel, have you? We need $entity.distressFuel fuel and will gladly pay $entity.distressCredits credits for it.\\\"\"\nSetTextHighlights $entity.distressFuel $entity.distressCredits\nFireBest DistressShowAidOptions",
+    "translation": "CallEvent $entity.ne_eventRef initDistress\nAddText \"\\\"你回来啦！\"\nAddText \"你带来足够的燃料吗？我们需要 $entity.distressFuel 的燃料，并为此支付 $entity.distressCredits 星币。\\\"\"\nSetTextHighlights $entity.distressFuel $entity.distressCredits\nFireBest DistressShowAidOptions"
+  },
+  {
+    "index": 4596,
+    "key": "rules.csv#dstr_sellFuel$script",
+    "id": "dstr_sellFuel",
+    "source": "CallEvent $entity.ne_eventRef sellDistressFuel\nAddText \"\\\"Thank you! I owe you one.\\\"\"\nFireAll PopulateOptions",
+    "translation": "CallEvent $entity.ne_eventRef sellDistressFuel\nAddText \"\\\"非常感谢！算我欠你一次。\\\"\"\nFireAll PopulateOptions"
+  },
+  {
+    "index": 4597,
+    "key": "rules.csv#dstr_sellFuelLuddic$script",
+    "id": "dstr_sellFuelLuddic",
+    "source": "CallEvent $entity.ne_eventRef sellDistressFuel\nAddText \"\\\"My thanks, and blessing of Ludd be upon you!\\\"\"\nFireAll PopulateOptions",
+    "translation": "CallEvent $entity.ne_eventRef sellDistressFuel\nAddText \"\\\"衷心感谢，愿卢德保佑你！\\\"\"\nFireAll PopulateOptions"
+  },
+  {
+    "index": 4598,
+    "key": "rules.csv#dstr_sellFuelTookCrew$script",
+    "id": "dstr_sellFuelTookCrew",
+    "source": "CallEvent $entity.ne_eventRef sellDistressFuel\nAddText \"\\\"Don't get me wrong, we'll take the fuel. But taking some of my crew first was a dirty trick.\\\"\"\n$cutCommLinkPolite = false 0\nFireAll PopulateOptions",
+    "translation": "CallEvent $entity.ne_eventRef sellDistressFuel\nAddText \"\\\"别误会了，我们虽然会买下你的燃料，但你之前从我这里骗走船员的行径在我看来仍是个卑鄙的做法。\\\"\"\n$cutCommLinkPolite = false 0\nFireAll PopulateOptions"
+  },
+  {
+    "index": 4599,
+    "key": "rules.csv#dstr_giveFuel$script",
+    "id": "dstr_giveFuel",
+    "source": "CallEvent $entity.ne_eventRef giveDistressFuel\nAddText \"\\\"Thank you! I won't forget this, and I'll make sure others know you can be counted on.\\\"\"\nFireAll PopulateOptions",
+    "translation": "CallEvent $entity.ne_eventRef giveDistressFuel\nAddText \"\\\"谢谢你！我不会忘记这个恩情的，我以后保证会对别人说，你是个靠得住的人。\\\"\"\nFireAll PopulateOptions"
+  },
+  {
+    "index": 4600,
+    "key": "rules.csv#dstr_giveFuelTookCrew$script",
+    "id": "dstr_giveFuelTookCrew",
+    "source": "CallEvent $entity.ne_eventRef giveDistressFuel\nAddText \"\\\"First you take some of my crew, then you give me free fuel? It'd be a dirty trick if you *sold* the fuel, but you're giving it away for free. I'm not ashamed to admit, I don't understand your thought process - but... thank you? I guess?\\\"\"\n$cutCommLinkPolite = false 0\nFireAll PopulateOptions",
+    "translation": "CallEvent $entity.ne_eventRef giveDistressFuel\nAddText \"\\\"刚才你从我这里骗走了一些船员，现在你打算免费给我一些燃料？如果你现在打算把燃料卖给我的话，那还真是卑鄙无耻，但你却打算免费把燃料给我？我不得不承认，我完全搞不懂你到底是怎么想的，但...我该向你道声谢？\\\"\"\n$cutCommLinkPolite = false 0\nFireAll PopulateOptions"
+  },
+  {
+    "index": 4607,
+    "key": "rules.csv#dstr_acceptCrewSel$script",
+    "id": "dstr_acceptCrewSel",
+    "source": "CallEvent $entity.ne_eventRef takeDistressCrew\n$entity.playerTookDistressCrewRecently = true 7\nAddText \"\\\"Thanks for your help. We'll see what we can do over here.\\\"\"\n$entity.distressNoHail = true\nFireAll PopulateOptions",
+    "translation": "CallEvent $entity.ne_eventRef takeDistressCrew\n$entity.playerTookDistressCrewRecently = true 7\nAddText \"\\\"感谢你的帮助。接下来就看我们自己的努力了。\\\"\"\n$entity.distressNoHail = true\nFireAll PopulateOptions"
+  },
+  {
+    "index": 4611,
+    "key": "rules.csv#dstr_scaredSel$script",
+    "id": "dstr_scaredSel",
+    "source": "CallEvent $entity.ne_eventRef scaredDistressFuel\nAddText \"\\\"Glad you could see reason. Helping a fellow traveler is only what's right, after all.\\\"\"\nAddText \"The comm link is cut while you're still contemplating the audacity of that statement, and your own dwindling fuel reserves.\"\nEndConversation NO_CONTINUE",
+    "translation": "CallEvent $entity.ne_eventRef scaredDistressFuel\nAddText \"\\\"很高兴你能够通情达理。毕竟旅途中同伴相互帮助是天经地义的事。\\\"\"\nAddText \"没等你消化完这段厚颜无耻的 \\\"说教\\\" 和你的燃料储量正在下降的现实，通讯链接就被切断了。\"\nEndConversation NO_CONTINUE"
+  },
+  {
+    "index": 4613,
+    "key": "rules.csv#dcall_normalStart$script",
+    "id": "dcall_normalStart",
+    "source": "AddText \"You're being hailed.\" $faction.baseColor\n$hailing = true 0",
+    "translation": "AddText \"你被呼叫了。\" $faction.baseColor\n$hailing = true 0"
+  },
+  {
+    "index": 4628,
+    "key": "rules.csv#dcall_paymentOptions$script",
+    "id": "dcall_paymentOptions",
+    "source": "AddText \"You have $player.creditsStrC available.\"\nSetTextHighlights $player.creditsStrC\nFireBest DCallPaymentOptionsUpdate",
+    "translation": "AddText \"你有 $player.creditsStrC 可用。\"\nSetTextHighlights $player.creditsStrC\nFireBest DCallPaymentOptionsUpdate"
+  },
+  {
+    "index": 4657,
+    "key": "rules.csv#tut_mainContactReturnData$script",
+    "id": "tut_mainContactReturnData",
+    "source": "ShowPersonVisual\nAddRemoveCommodity credits 5000 true\nAdjustRep $personFaction.id COOPERATIVE 2\nAdjustRepActivePerson COOPERATIVE 4\nAddText \"There's a chime in the background, and $heOrShe looks concerned.\"",
+    "translation": "ShowPersonVisual\nAddRemoveCommodity credits 5000 true\nAdjustRep $personFaction.id COOPERATIVE 2\nAdjustRepActivePerson COOPERATIVE 4\nAddText \"背景中传来了系统的蜂鸣声，$heOrShe看起来忧心忡忡。\""
+  },
+  {
+    "index": 4740,
+    "key": "rules.csv#cob_disableActivateOnly$script",
+    "id": "cob_disableActivateOnly",
+    "source": "SetEnabled COB_takeControl false\nObjectives showRepairCostNoPrompt\nAddText \"You do not have the necessary resources to reactivate the $shortName.\"",
+    "translation": "SetEnabled COB_takeControl false\nObjectives showRepairCostNoPrompt\nAddText \"你没有必要的资源来重新激活 $shortName。\""
+  },
+  {
+    "index": 4814,
+    "key": "rules.csv#ttli_noRepaymentMessage$script",
+    "id": "ttli_noRepaymentMessage",
+    "source": "CallEvent $global.ttli_unpaidEventRef noPaymentMessage\nAddText \"You see the Tri-Tachyon investor, $hisOrHer face an emotionless mask. \\\"How unfortunate.\\\" $HeOrShe looks thoughtful for a moment, and continues, \\\"I won't waste time enumerating the reprisals you shall face.\\\" The recording cuts off.\"",
+    "translation": "CallEvent $global.ttli_unpaidEventRef noPaymentMessage\nAddText \"你看到了那位速子投资者，$hisOrHer的脸毫无表情如同一张面具。\\\"真是不幸。\\\" $HeOrShe看上去像是思索了一小会儿才继续开口，\\\"我懒得浪费时间来细数你之后要面临的报复行为。\\\" 记录到这里就戛然而止了。\""
+  },
+  {
+    "index": 4816,
+    "key": "rules.csv#ttli_noRepaymentMessageMajor$script",
+    "id": "ttli_noRepaymentMessageMajor",
+    "source": "CallEvent $global.ttli_unpaidEventRef noPaymentMessage\nAddText \"You recall the name immediately, as well as the ageless face of the Tri-Tachyon investor that appears on your screen. \\\"I'm disappointed\\\" is all $heOrShe says before the recording ends.\"",
+    "translation": "CallEvent $global.ttli_unpaidEventRef noPaymentMessage\nAddText \"你回想起了这个名字，还有出现在屏幕上的速子投资者这副简直不会衰老的面容。\\\"我很失望。\\\"在留言结束前，$heOrShe只说了这么一句。\""
+  },
+  {
+    "index": 4818,
+    "key": "rules.csv#ttli_bountyHunterHail$script",
+    "id": "ttli_bountyHunterHail",
+    "source": "AddText \"You're being hailed by the $faction $otherShipOrFleet.\" $faction.baseColor\n$hailing = true 0",
+    "translation": "AddText \"你被 $faction $otherShipOrFleet呼叫了。\" $faction.baseColor\n$hailing = true 0"
+  },
+  {
+    "index": 4855,
+    "key": "rules.csv#dmi_bountyHunterHail$script",
+    "id": "dmi_bountyHunterHail",
+    "source": "AddText \"You're being hailed by the $faction $otherShipOrFleet.\" $faction.baseColor\n$hailing = true 0",
+    "translation": "AddText \"你被 $faction $otherShipOrFleet呼叫了。\" $faction.baseColor\n$hailing = true 0"
+  },
+  {
+    "index": 7139,
+    "key": "rules.csv#gaATGmeetCottonStart$script",
+    "id": "gaATGmeetCottonStart",
+    "source": "FireBest BarShuttleDownPrintDesc\nFireBest BarPrintDesc\nBarCMD playAmbience\nAddText \"The proprietor catches your eye as you enter the bar, sets down a glass, and nervously approaches you.\"\nAddText \"\\\"Hear me, I beg,\\\" she says. \\\"I've nothing to do with him or his people. You... you can\\'t refuse them here, captain.\\\"\"\nAddText \"She glances unconsciously toward a table with some heavies wearing the uniform of one of the mining guilds. They're watching you both, very closely. \\\"The back room. He's waiting. I- I saw nothing today.\\\"\"",
+    "translation": "FireBest BarShuttleDownPrintDesc\nFireBest BarPrintDesc\nBarCMD playAmbience\nAddText \"当你走进茶馆时，店主吸引了你的目光，她放下一个玻璃杯，紧张地靠近你。\"\nAddText \"\\\"求你听我说，\\\" 她说。\\\"我和他以及他的人没有任何关系。你...你不能在这里拒绝他们，舰长。\\\"\"\nAddText \"她无意中朝着一个桌子瞥了一眼，那里坐着几个穿着某个采矿协会制服的打手。他们都密切关注着你。\\\"后面的房间，他在等着。我...我今天什么都没看见。\\\"\""
+  },
+  {
+    "index": 7438,
+    "key": "rules.csv#gaDataPirateFleetEncounter$script",
+    "id": "gaDataPirateFleetEncounter",
+    "source": "$gaData_pirateConv = true 0\nFleetDesc\nAddText \"You're being hailed by the $faction $otherShipOrFleet.\" $faction.baseColor\n$hailing = true 0",
+    "translation": "$gaData_pirateConv = true 0\nFleetDesc\nAddText \"你被 $faction $otherShipOrFleet呼叫了。\" $faction.baseColor\n$hailing = true 0"
+  },
+  {
+    "index": 8080,
+    "key": "rules.csv#gaIntro2surveyOpenAgainText$script",
+    "id": "gaIntro2surveyOpenAgainText",
+    "source": "$shownReminderText = true 0\nAddText \"Your sensors officer reminds you that you have previously discovered a Galatia Academy instrument package orbiting this planet. A transmission promises a cash reward for its return to the academy.\"",
+    "translation": "$shownReminderText = true 0\nAddText \"你的传感器技官提醒你，先前曾在这颗行星的轨道上发现过一个 Galatia 学院的仪器套件。若将其归还学院，学院承诺会提供现金奖励。\""
+  },
+  {
+    "index": 8081,
+    "key": "rules.csv#gaIntro2surveyOpenAgain2$script",
+    "id": "gaIntro2surveyOpenAgain2",
+    "source": "ShowDefaultVisual\nPrintDescription 3\nFireBest PrintHasSurveyDataTextIfSo\nFireBest OtherPlanetInteractionText\nFireAll PopulateOptions\nFireBest PrintNearbySurveyHostilesTextIfSo\nAddText \"An instrument package orbiting this planet is sending a weak transmission promising a cash reward for its return to the Galatia Academy.\"",
+    "translation": "ShowDefaultVisual\nPrintDescription 3\nFireBest PrintHasSurveyDataTextIfSo\nFireBest OtherPlanetInteractionText\nFireAll PopulateOptions\nFireBest PrintNearbySurveyHostilesTextIfSo\nAddText \"围绕这颗行星运行的一个仪器正在发送微弱的信号，Galatia 学院承诺将它回收会提供报酬。\""
+  },
+  {
+    "index": 8112,
+    "key": "rules.csv#gaIntro2returnElekReward$script",
+    "id": "gaIntro2returnElekReward",
+    "source": "Call $global.gaIntro2_ref updateData\nAddCredits $gaIntro2_credits\n$global.gaIntro2_completed = true 0\nCall $global.gaIntro2_ref updateStage\nFireAll PopulateOptions\nAddText \"\\\"Now, where were we...\\\" Elek says.\"",
+    "translation": "Call $global.gaIntro2_ref updateData\nAddCredits $gaIntro2_credits\n$global.gaIntro2_completed = true 0\nCall $global.gaIntro2_ref updateStage\nFireAll PopulateOptions\nAddText \"\\\"好吧，我们说到哪了...\\\" Elek 说。\""
+  },
+  {
+    "index": 8917,
+    "key": "rules.csv#LOCRLFmissionFound$script",
+    "id": "LOCRLFmissionFound",
+    "source": "$global.locrlf_foundHeretics = true\n$didLOCRLFmissionAcknowledgement = true\nAddText \"It appears that you have found the Church's lost heretics.\"\nCall $global.locrlf_ref updateStage",
+    "translation": "$global.locrlf_foundHeretics = true\n$didLOCRLFmissionAcknowledgement = true\nAddText \"看来你已经找到了教会迷失的异端。\"\nCall $global.locrlf_ref updateStage"
+  },
+  {
+    "index": 9696,
+    "key": "rules.csv#gaATGkantasDenHostileOverride1$script",
+    "id": "gaATGkantasDenHostileOverride1",
+    "source": "ClearText\nAddText \"Your $shipOrFleet maintains its position near $entityName.\"\nAddText \"The armored asteroid-station bristles with weapons, targeting arrays active and hungry. Small warships flit about like hornets, and the comms channels are flooded with the screech of electronic warfare.\"\nAddText \"Doing any kind of business here will not be possible until things calm down.\"",
+    "translation": "ClearText\nAddText \"你的$shipOrFleet保持在 $entityName 附近的位置。\"\nAddText \"装甲小行星站武器林立，瞄准阵列活跃且饥渴。小型战舰像黄蜂一样飞来飞去，通讯频道里充斥着电子战导致的尖啸声。\"\nAddText \"在事态平息之前，在这里做任何交易都是不现实的。\""
+  },
+  {
+    "index": 10209,
+    "key": "rules.csv#ZGRstartPitch9both3$script",
+    "id": "ZGRstartPitch9both3",
+    "source": "AddCredits 150000\n$didAsale = true 0\nAddText \"\\\"Interesting,\\\" she says, and releases a breath. \\\"Yes. This is what I am looking for... and more.\\\"\"",
+    "translation": "AddCredits 150000\n$didAsale = true 0\nAddText \"\\\"有意思，\\\" 她说道，一边轻吁一口气，\\\"没错，这正是我所寻求的...而且还有更多。\\\"\""
+  },
+  {
+    "index": 10212,
+    "key": "rules.csv#ZGRstartPitch9both3z$script",
+    "id": "ZGRstartPitch9both3z",
+    "source": "AddCredits 150000\n$didAsale = true 0\nAddText \"\\\"Interesting,\\\" she says, and releases a breath. \\\"Yes. This is what I am looking for... and more.\\\"\"",
+    "translation": "AddCredits 150000\n$didAsale = true 0\nAddText \"\\\"有意思，\\\" 她说道，一边轻吁一口气，\\\"没错，这正是我所寻求的...而且还有更多。\\\"\""
+  },
+  {
+    "index": 10756,
+    "key": "rules.csv#sdtuMacarioPostHyderGreeting$script",
+    "id": "sdtuMacarioPostHyderGreeting",
+    "source": "BeginConversation macario\n$option = sdtu_postHyderReportHub\nAddCredits 15000\nAddText \"He unfolds his hands in a show of magnanimity, \\\"Do go on.\\\"\"\nFireBest DialogOptionSelected",
+    "translation": "BeginConversation macario\n$option = sdtu_postHyderReportHub\nAddCredits 15000\nAddText \"他摊开手心摆出了一个大度的样子，\\\"请继续吧。\\\"\"\nFireBest DialogOptionSelected"
+  }
+]

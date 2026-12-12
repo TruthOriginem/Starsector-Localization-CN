@@ -9,14 +9,16 @@
 | 当前状态 | 条数 | 处理条件 |
 | --- | ---: | --- |
 | 已隔离试写非规则译文 | 5,088 | CSV 3,315、JSON 1,473、Java 281、TXT 19，按旧键计数；另扩展 23 格，新增 4 个装配覆盖文件 |
-| 已隔离试写规则译文 | 11,439 | 5,380 条旧选项、5,778 条旧正文、281 条脚本的显示参数；实际写入 5,387 个选项、5,781 个正文、284 个脚本字段 |
-| 规则同源候选待核对 | 981 | 保留逐条留审原因 |
-| 规则原文变化或旧锚点未命中 | 295 | 单独判断用途、改词与 ID 变化 |
+| 已隔离试写规则译文 | 11,626 | 5,380 条旧选项、5,779 条旧正文、467 条脚本的显示参数；实际写入 5,395 个选项、5,785 个正文、470 个脚本字段 |
+| 规则同源候选待核对 | 796 | 保留逐条留审原因 |
+| 规则原文变化或旧锚点未命中 | 293 | 单独判断用途、改词与 ID 变化 |
 | 非规则已核销，不重复写入 | 5 | 2 个旧 variant 路径由新版同 ID 的现有译文覆盖；1 个武器数值参数保留 RC9 原值；2 个画廊内景字段不再加载 |
 | 规则已核销，不重复写入 | 39 | 6 个旧 DevBar 字段、1 个 Siyavong 开场断通讯字段、1 个旧军官满编拒绝招募字段、8 个旧 Standfast 捐赠字段、6 个旧 Caden 字段、2 个辛达惩戒远征说谎独白和 1 个 Yaribay 旧等待提醒退出字段（`YaribayFollowupNotDone$options`）不再加载；3 个原规则仍在役但选项格全为 `#` 注释的字段及 4 个仅注释行有译文的脚本核销 `not_loaded`；1 个佣兵离开选项已由通用同译文覆盖；6 个 Umbra 字段随同译旧键合流 |
-| **合计** | **17,847** | **16,527 条旧译已试写，44 条已核销，1,276 条待核对** |
+| **合计** | **17,847** | **16,714 条旧译已试写，44 条已核销，1,089 条待核对** |
 
-用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 16,563 个写入回执对应 16,527 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。第四组 15 条正文的核对与复跑见[该批说明](data_migration_rule_text_fourth40_note.md)。同源 `AddTextSmall` 已写入八批共 72 条既有译文，只替换脚本显示参数。[首批 18 条](../../para_tranz/temporary_scripts/rc9_addtextsmall18/README.md)保留 `#488`、`#1010` 和 `#2307` 正文待审；[第二批 5 条](data_migration_rule_script_addtextsmall_batch2.md)保留 Nile Virens 相关七条待审；[第三批 9 条](data_migration_rule_script_addtextsmall_batch3.md)保留 `#4899` 待审，未放宽同行正文的脚本守卫；[第四批 9 条](data_migration_rule_script_addtextsmall_batch4.md)保留 `#6586` 待审（含 `Highlight` 改词且同行 `#6587` `$text` 仍为 `pending`）；[第五批 8 条](data_migration_rule_script_addtextsmall_batch5.md)保留 `#8734`（同时改写 `AddPopGrowth` 显示参数）待审；[第六批 9 条](data_migration_rule_script_addtextsmall_batch6.md)包含 10 处小字显示，`#9062` 的注释译文已核销；[第七批 9 条](data_migration_rule_script_addtextsmall_batch7.md)保留 `#11066` 与 `#11067` 待审，旧译同时改动高亮参数，同行正文仍为英文；[第八批 5 条](data_migration_rule_script_addtextsmall_batch8.md)包含 9 处小字显示，`#11823`、`#11853` 同时改动悬停提示及高亮，`#12782` 同时改动 `AddText`，三条均留审。同源小字脚本已筛查至清单末尾。[第五组](data_migration_rule_text_fifth40_note.md)仅写入 `#4997`，其余 39 条仍待审。待查均为规则：同源 614、同源但需核对动作或标记 367、改词 247、缺旧锚 48。[首遍逐条决策](../../para_tranz/temporary_scripts/rc9_firstpass/)首遍当时包含 2,039 个写入和 1,502 个留审原因；完整隔离层的 674 个文件中，673 个与基线逐字节相同。原生读取器核对 10,627 个规则 ID 及精确的 2,039 个显示字段差异。
+用 RC8 盘点与完整隔离层按旧 key 逐条对账。旧分支拆为多个新版显示目标时，要求所有目标有回执，旧译只计一次。多个旧键合流时，只有旧原文与旧译逐字相同、代表键的全部目标已验证，才以 `covered_alias` 核销。当前 16,761 个写入回执对应 16,714 条试写旧译。规则 `options`、`text`、`script` 的实际差分须和写入回执完全对应，拒绝孤立回执、迁位后双写、规则 ID 或非显示字段变化。`mapped-dispositions.json` 可按旧 key 查去向；`verified_write` 是隔离试写记录，不代表平台核审或实机验收。没有写入回执或核销证据的条目保留为 `pending`。第四组 15 条正文的核对与复跑见[该批说明](data_migration_rule_text_fourth40_note.md)。同源 `AddTextSmall` 已写入八批共 72 条既有译文，只替换脚本显示参数。[首批 18 条](../../para_tranz/temporary_scripts/rc9_addtextsmall18/README.md)保留 `#488`、`#1010` 和 `#2307` 正文待审；[第二批 5 条](data_migration_rule_script_addtextsmall_batch2.md)保留 Nile Virens 相关七条待审；[第三批 9 条](data_migration_rule_script_addtextsmall_batch3.md)保留 `#4899` 待审，未放宽同行正文的脚本守卫；[第四批 9 条](data_migration_rule_script_addtextsmall_batch4.md)保留 `#6586` 待审（含 `Highlight` 改词且同行 `#6587` `$text` 仍为 `pending`）；[第五批 8 条](data_migration_rule_script_addtextsmall_batch5.md)保留 `#8734`（同时改写 `AddPopGrowth` 显示参数）待审；[第六批 9 条](data_migration_rule_script_addtextsmall_batch6.md)包含 10 处小字显示，`#9062` 的注释译文已核销；[第七批 9 条](data_migration_rule_script_addtextsmall_batch7.md)保留 `#11066` 与 `#11067` 待审，旧译同时改动高亮参数，同行正文仍为英文；[第八批 5 条](data_migration_rule_script_addtextsmall_batch8.md)包含 9 处小字显示，`#11823`、`#11853` 同时改动悬停提示及高亮，`#12782` 同时改动 `AddText`，三条均留审。同源小字脚本已筛查至清单末尾。[第五组](data_migration_rule_text_fifth40_note.md)仅写入 `#4997`，其余 39 条仍待审。待查均为规则：同源 614、同源但需核对动作或标记 182、改词 245、缺旧锚 48。[首遍逐条决策](../../para_tranz/temporary_scripts/rc9_firstpass/)首遍当时包含 2,039 个写入和 1,502 个留审原因；完整隔离层的 674 个文件中，673 个与基线逐字节相同。原生读取器核对 10,627 个规则 ID 及精确的 2,039 个显示字段差异。
+
+[段落](../../para_tranz/temporary_scripts/rc9_addtext_paragraphs/README.md)、[地图](../../para_tranz/temporary_scripts/rc9_showmap_titles/README.md)、[故事选项](../../para_tranz/temporary_scripts/rc9_story_option_scripts/README.md)与[悬停提示](../../para_tranz/temporary_scripts/rc9_tooltip_scripts/README.md)分别复用 51、56、39、39 格旧译。同行正文和问候路由只接受原版或带回执的确切显示参数。[ANH 交付](../../para_tranz/temporary_scripts/rc9_anh_delivery/README.md)保留 RC9 的 `FireAll ANHcheckSDRupdate`；[残骸探索](../../para_tranz/temporary_scripts/rc9_mk1_interrupt/README.md)复用 `#12762` 正文和 `#12921` 的扩展选项；[Imoinu](../../para_tranz/temporary_scripts/rc9_imoinu_extensions/README.md)五个源键另扩展十格。合计 198 处新增差分，旧键只计 187 条。原生回读 10,627 个规则 ID，累计 11,650 处显示差分。
 
 [学院与左径对话八格核验](../../para_tranz/temporary_scripts/rc9_simple_text8/README.md)写入 `#4976、#7404、#7420、#7444、#7447、#7569、#7930` 七格正文。前六格原样沿用，`#7930` 仅将 `$HeOrShe` 对齐为 `$heOrShe`。核对原始非 UTF-8 字节及变量替换后，原生回读确认 10,627 条规则仅七格正文变化；`#10166` 旧译的时间关系有误，继续留审。
 
@@ -47,11 +49,15 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ## RC9 新增规则词条
 
-[规则草稿合并入口](../../para_tranz/temporary_scripts/export_rc9_rule_draft.py)接收 `--core`、`--layer`、`--audit` 和全新 TEMP `--output`。`draft/data/campaign/rules.json` 共 238 格（126 正文、64 选项、48 脚本），含下述 176 格与 [Imoinu 对话](../../para_tranz/temporary_scripts/rc9_imoinu_new_terms/README.md) 62 格。后者含 54 个新规则字段、3 格原纯控制改显脚本，以及 `#11252、#11317、#11362、#11370、#11371` 五格改源；`#11362` 的时间词须与同规则高亮一起审。11 个同源候选、4 个被更高分问候遮蔽的分支和 DEV 专用入口均未混入新增草稿。
+[Askonia Crisis 2 独立规则表](../../para_tranz/temporary_scripts/rc9_askonia_new_terms/README.md)与主表联合装载共 16,141 条规则。独立表的 5,514 条有效规则中排除 273 条开发测试规则，首轮筛出 6,410 格空译和 750 格整格复用候选。混合格仍整格交审，候选须另验来源。联合装载不等于逐条实机可达。
 
-`recheck/data/campaign/rules.json` 单列同源旧译复审 `#10166 ZGRstartPitch7$text`：旧译将 `Early Domain` 误作早于该时期。只供复核，不作为新增键上传。两份均为空译，合并时拒绝重键、已写回项及非零阶段。
+[奖学金](../../para_tranz/temporary_scripts/rc9_scholarship_credit/README.md)的 `$player.creditsStrC` 已带单位；机械替换后紧跟句号会丢失余额高亮，保留 RC9 脚本，两段正文交审。
 
-[新增规则导出](../../para_tranz/temporary_scripts/export_rc9_new_rule_terms.py)将 176 个 RC9 显示字段纳入待译或复核（94 格正文、48 格选项、34 格脚本）：阿喀琉斯势力关系与卢德左径 AI 核心交付共 13 段正文，扩展模式开局 8 个标签和悬停字段，舰队支援 18 个字段（8 段正文、6 格选项、4 格禁用提示），另有 1 条勘探完成后由 `CheckNoColonization` 显示的禁建殖民地提示，退役对话的 63 个显示字段，Arroyo 询问 Faro Inesis 分支的 11 个显示字段（6 段正文、5 格选项），Faro Inesis 本人对话的 26 个显示字段（20 格正文、6 格选项），ZGR 的 2 格正文，SDTU 辛达强权委任分支的 7 个字段（4 格正文、1 格选项、2 格悬停脚本），gaDHO 阵列调查的 3 格正文和 2 格选项，安德拉达赠书的 2 格脚本、Hannan 拒绝入盟分支的 6 格拆分和改源词条、返回对话的 11 格随机应答和三一速子委任的 3 格改源正文。
+[规则草稿合并入口](../../para_tranz/temporary_scripts/export_rc9_rule_draft.py)接收 `--core`、`--layer`、`--audit` 和全新 TEMP `--output`。`draft/data/campaign/rules.json` 共 244 格（130 正文、66 选项、48 脚本），含下述 179 格、奖学金两段改源正文与 [Imoinu 对话](../../para_tranz/temporary_scripts/rc9_imoinu_new_terms/README.md) 63 格。后者含 54 个新规则字段、3 格原纯控制改显脚本，以及 `#11252、#11317、#11362、#11370、#11371` 五格改源；`#11362` 的时间词须与同规则高亮一起审。另含 `imoinuARCofferBack$options` 拆分返回项，其旧菜单已清空，动作 ID 变化。其余 10 格同源候选已复用；4 个被高分问候遮蔽的分支及 DEV 专用入口均未导出。
+
+`recheck/data/campaign/rules.json` 单列 12 格同源旧译复审：`#10166` 误解 `Early Domain`，另 11 个脚本涉及称谓、金额单位、语义、引号和高亮顺序。四个原版提示错绑选项或缺少选项 ID 的脚本（`#3342、#7375、#7376、#7377`）另留控制核查，不交译者改控制参数。只供复核，不作为新增键上传。两份均为空译，合并时拒绝重键、已写回项及非零阶段。
+
+[新增规则导出](../../para_tranz/temporary_scripts/export_rc9_new_rule_terms.py)将 179 个 RC9 显示字段纳入待译或复核（96 格正文、49 格选项、34 格脚本）：[Elek 通讯](../../para_tranz/temporary_scripts/rc9_elek_comms/README.md)仅收录两段问候及拒邀后重访选项，其余七格无可达入口；阿喀琉斯势力关系与卢德左径 AI 核心交付共 13 段正文，扩展模式开局 8 个标签和悬停字段，舰队支援 18 个字段（8 段正文、6 格选项、4 格禁用提示），另有 1 条勘探完成后由 `CheckNoColonization` 显示的禁建殖民地提示，退役对话的 63 个显示字段，Arroyo 询问 Faro Inesis 分支的 11 个显示字段（6 段正文、5 格选项），Faro Inesis 本人对话的 26 个显示字段（20 格正文、6 格选项），ZGR 的 2 格正文，SDTU 辛达强权委任分支的 7 个字段（4 格正文、1 格选项、2 格悬停脚本），gaDHO 阵列调查的 3 格正文和 2 格选项，安德拉达赠书的 2 格脚本、Hannan 拒绝入盟分支的 6 格拆分和改源词条、返回对话的 11 格随机应答和三一速子委任的 3 格改源正文。
 
 [委任派发验证](../../para_tranz/temporary_scripts/VerifyCommissionRc9.java)在原版和隔离层各检查三个 `FireBest` 桶的五个势力与默认分支，共 18 次匹配。只导出三一速子 `#4540..#4542`：首段新增 `$hisOrHer` 动作及责任条款，第二段改为触碰通知并新增安全隐患描写，欢迎辞改为合同服务。原文 `will be be responsible` 保持不变；三格旧键仍为 `pending`，不回填旧译。
 

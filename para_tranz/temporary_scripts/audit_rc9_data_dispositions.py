@@ -25,6 +25,9 @@ from para_tranz.temporary_scripts.migrate_nonrule_followup import (
 from para_tranz.temporary_scripts.rc9_description_extensions import (
     guards as description_extensions,
 )
+from para_tranz.temporary_scripts.rc9_imoinu_extensions import (
+    guards as imoinu_extensions,
+)
 from para_tranz.temporary_scripts.rc9_rank_variant_extensions import (
     guards as rank_extensions,
 )
@@ -281,8 +284,12 @@ RELOCATED = {
 }
 
 EXTENDED: dict[Key, tuple[Key, ...]] = {
+    **imoinu_extensions.EXTENDED,
     **description_extensions.DESCRIPTION_EXTENDED,
     **rank_extensions.EXTENDED,
+    rule_key('gaDHO_mk1explore8interruptC', 'options'): (
+        rule_key('gaDHO_mk1explore8interruptD', 'options'),
+    ),
     rule_key('gaDHOjustFoundArray5', 'script'): (
         rule_key('gaDHOjustFoundArray5alt', 'script'),
         rule_key('gaDHOjustFoundArray5alt2', 'script'),
@@ -1181,6 +1188,40 @@ def main() -> None:
         )
 
         verify_simple_text8(inventory, stock, overlay, receipts)
+        from para_tranz.temporary_scripts.rc9_addtext_paragraphs.guards import (
+            verify_overlay as verify_paragraphs,
+        )
+        from para_tranz.temporary_scripts.rc9_anh_delivery.guards import (
+            verify_overlay as verify_anh_delivery,
+        )
+        from para_tranz.temporary_scripts.rc9_elek_comms.guards import (
+            verify_overlay as verify_elek_comms,
+        )
+        from para_tranz.temporary_scripts.rc9_mk1_interrupt.guards import (
+            verify_overlay as verify_mk1_interrupt,
+        )
+        from para_tranz.temporary_scripts.rc9_scholarship_credit.guards import (
+            verify_overlay as verify_scholarship,
+        )
+        from para_tranz.temporary_scripts.rc9_showmap_titles.guards import (
+            verify_overlay as verify_map_titles,
+        )
+        from para_tranz.temporary_scripts.rc9_story_option_scripts.guards import (
+            verify_inventory_and_overlay as verify_story_options,
+        )
+        from para_tranz.temporary_scripts.rc9_tooltip_scripts.guards import (
+            verify_audit_overlay as verify_tooltips,
+        )
+
+        verify_tooltips(inventory, stock, overlay, receipts)
+        verify_paragraphs(stock, overlay, receipts)
+        verify_map_titles(inventory, stock, overlay, receipts)
+        verify_story_options(inventory, stock, overlay, receipts)
+        verify_anh_delivery(inventory, stock, overlay, receipts, core_dir=core_dir)
+        verify_mk1_interrupt(inventory, stock, overlay, receipts)
+        verify_elek_comms(inventory, stock, overlay, receipts, core_dir=core_dir)
+        verify_scholarship(inventory, stock, overlay, receipts)
+        imoinu_extensions.verify_overlay(inventory, stock, overlay, receipts)
         from para_tranz.temporary_scripts.rc9_addtextsmall5.guards import (
             verify_overlay as verify_addtextsmall5,
         )

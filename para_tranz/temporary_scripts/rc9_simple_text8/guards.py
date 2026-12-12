@@ -650,12 +650,40 @@ def verify_overlay(
         f'7 格已核定正文回执必须同时存在或同时留空，实际：{sorted(present)}',
     )
 
+    # Three control witnesses also have independently reviewed display arguments.
+    # Accept only the sealed donor text, with its own receipt and the original control.
+    from para_tranz.temporary_scripts.rc9_showmap_titles.guards import load_specs
+    from para_tranz.temporary_scripts.rc9_story_option_scripts.guards import (
+        load_manifest,
+    )
+
+    approved_scripts = {
+        item.rule_id: item
+        for item in (*load_specs(), *load_manifest().approved)
+        if item.index in (7419, 7568, 7927)
+    }
     for rid, expected_ctrl in (RULE_CONTROLS | WITNESS_NEIGHBOR_CONTROLS).items():
         for label, rows in (('RC9 原版', stock), ('覆盖层', overlay)):
             row = rows.get(rid)
             require(row is not None, f'{label} 缺少控制见证规则：{rid}')
             assert row is not None
             for field, expected_val in expected_ctrl.items():
+                key = ('csv', RULES, f'rules.csv#{rid}$script')
+                if (
+                    rows is overlay
+                    and field == 'script'
+                    and rid in approved_scripts
+                    and key in receipts
+                ):
+                    approved = approved_scripts[rid]
+                    require(
+                        approved.source == expected_val
+                        and key in inventory
+                        and normalize(inventory[key].translation)
+                        == approved.translation,
+                        f'{rid}: 同行脚本旧译或控制见证漂移',
+                    )
+                    expected_val = approved.translation
                 require(
                     row.get(field) == expected_val,
                     f'{label} {rid}.{field} 控制发生漂移',

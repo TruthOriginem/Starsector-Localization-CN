@@ -5,6 +5,7 @@ import unittest
 from para_tranz.temporary_scripts.audit_rc9_data_dispositions import (
     COMMENT_ONLY_UNLOADED_OPTIONS,
     COMMENTED_SCRIPT_TRANSLATIONS,
+    EXTENDED,
     LIAR_POINT_CALLER,
     LIAR_POINT_IDS,
     LIAR_POINT_TRIGGER,
@@ -850,3 +851,26 @@ class ReynardJoinNoRelocationTest(unittest.TestCase):
             reconcile(
                 inventory, {old_no, new_no_more, new_no_more_dev}, subset_relocated, {}
             )
+
+
+class Mk1InterruptExtendedTest(unittest.TestCase):
+    def test_reconcile_attaches_interrupt_d_options_without_double_count(self) -> None:
+        c_opt = rule_key('gaDHO_mk1explore8interruptC', 'options')
+        d_opt = rule_key('gaDHO_mk1explore8interruptD', 'options')
+        self.assertEqual(EXTENDED[c_opt], (d_opt,))
+
+        inventory = {
+            c_opt: Candidate(
+                'csv',
+                'data/campaign/rules.csv',
+                c_opt[2],
+                'review_rule_action_or_markup',
+                'gaDHO_mk1continue8interruptOutB:Continue',
+                'gaDHO_mk1continue8interruptOutB:继续',
+                'gaDHO_mk1continue8interruptOutB:Continue',
+            )
+        }
+        res = reconcile(inventory, {c_opt, d_opt}, {}, {}, {c_opt: EXTENDED[c_opt]})
+        self.assertEqual(res[c_opt], Resolution('verified_write', c_opt, (d_opt,)))
+        with self.assertRaisesRegex(ValueError, '缺少原键回执'):
+            reconcile(inventory, {d_opt}, {}, {}, {c_opt: EXTENDED[c_opt]})

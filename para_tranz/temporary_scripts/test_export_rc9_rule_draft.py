@@ -33,7 +33,12 @@ class TestRuleDraft(unittest.TestCase):
             key = 'rules.csv#' + suffix
             changed = index in REVISIONS
             source = 'Previous wording' if changed else target
-            prior = dict(key=key, original=source, translation='旧译', stage=1)
+            prior = dict(
+                key=key,
+                original=source,
+                translation='旧译',
+                stage=5 if index == 7717 else 1,
+            )
             row = dict(
                 key=key,
                 kind='csv',
@@ -44,12 +49,15 @@ class TestRuleDraft(unittest.TestCase):
                 resolution={'status': 'pending'},
                 status='changed_source'
                 if changed
+                else 'review_rule_action_or_markup'
+                if suffix.endswith('$script')
                 else 'same_key_same_source_candidate',
             )
             args = prior, source, '旧译', target, target
             with self.subTest(index=index):
                 self.assertEqual(verify_review(row, *args, index=index), (key, note))
                 for bad in (
+                    dict(status='missing_key'),
                     dict(target='drift'),
                     dict(translation='drift'),
                     dict(resolution={'status': 'verified_write'}),

@@ -341,6 +341,22 @@ class SimpleText8Test(unittest.TestCase):
             )
         )
 
+    def test_display_sibling_needs_receipt_and_exact_control(self) -> None:
+        _, loc, stock, overlay = _build_tables()
+        inv = _inv_map(_make_inventory(stock, loc))
+        rid = 'gaDataMissionTextRemnants2'
+        key = rule_key(rid, 'script')
+        zh = 'Call $global.gaData_ref showMap "目标：$gaData_planetName "'
+        src = stock[rid]['script']
+        inv[key] = Candidate(*key, 'review_rule_action_or_markup', src, zh, src)
+        overlay[rid]['script'] = zh
+        guards.verify_overlay(inv, stock, overlay, {key})
+        with self.assertRaises(ReviewRequired):
+            guards.verify_overlay(inv, stock, overlay, set())
+        overlay[rid]['script'] += '\nFireBest PickGreeting'
+        with self.assertRaises(ReviewRequired):
+            guards.verify_overlay(inv, stock, overlay, {key})
+
     def test_guards_reject_relaxed_or_drifted_inputs(self) -> None:
         orig, loc, stock, base_ov = _build_tables()
         inv_raw = _make_inventory(stock, loc)

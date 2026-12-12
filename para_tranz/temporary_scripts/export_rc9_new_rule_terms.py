@@ -1398,7 +1398,31 @@ def export(stock: Path, layer: Path, output: Path) -> tuple[Path, int]:
     keys.update(book_keys)
     keys.update(verify_array_followup(old, stock_rows, current, existing))
     keys.update(verify_reynard_revisions(old, localized, stock_rows, current, prior))
+    from para_tranz.temporary_scripts.rc9_elek_comms.guards import (
+        verify_elek_comms_new_terms,
+    )
+
     receipts = json.loads((layer / 'verified-mapped.json').read_text(encoding='utf-8'))
+    try:
+        elek = verify_elek_comms_new_terms(
+            old,
+            localized,
+            stock_rows,
+            current,
+            prior,
+            connection_translated=[
+                'csv',
+                RULES,
+                'rules.csv#convDefault$script',
+                'verified_write',
+            ]
+            in receipts,
+        )
+    except ReviewRequired as exc:
+        raise ExportRejected(str(exc)) from exc
+    _require(not keys.intersection(elek), 'Elek 新词条重复')
+    keys.update(elek)
+
     commission = verify_commission_revisions(
         old,
         localized,

@@ -1,0 +1,394 @@
+[
+  {
+    "index": 7414,
+    "key": "rules.csv#gaDataMissionTextBasicOrPirates$script",
+    "id": "gaDataMissionTextBasicOrPirates",
+    "source": "$missionId = gaData\nSetTextHighlights $gaData_dist $gaData_reward\nCall $global.gaData_ref showMap \"Target: $gaData_planetName\"",
+    "translation": "$missionId = gaData\nSetTextHighlights $gaData_dist $gaData_reward\nCall $global.gaData_ref showMap \"目标：$gaData_planetName \""
+  },
+  {
+    "index": 7419,
+    "key": "rules.csv#gaDataMissionTextRemnants2$script",
+    "id": "gaDataMissionTextRemnants2",
+    "source": "Call $global.gaData_ref showMap \"Target: $gaData_planetName\"",
+    "translation": "Call $global.gaData_ref showMap \"目标：$gaData_planetName \""
+  },
+  {
+    "index": 7422,
+    "key": "rules.csv#gaDataMissionTextDeciv$script",
+    "id": "gaDataMissionTextDeciv",
+    "source": "$missionId = gaData\nSetTextHighlights $gaData_dist $gaData_marinesReq $gaData_reward\nCall $global.gaData_ref showMap \"Target: $gaData_planetName\"",
+    "translation": "$missionId = gaData\nSetTextHighlights $gaData_dist $gaData_marinesReq $gaData_reward\nCall $global.gaData_ref showMap \"目标：$gaData_planetName \""
+  },
+  {
+    "index": 7425,
+    "key": "rules.csv#gaDataMissionTextPulsar$script",
+    "id": "gaDataMissionTextPulsar",
+    "source": "$missionId = gaData\nSetTextHighlights $gaData_dist $gaData_reward\nCall $global.gaData_ref showMap \"Target: $gaData_planetName\"",
+    "translation": "$missionId = gaData\nSetTextHighlights $gaData_dist $gaData_reward\nCall $global.gaData_ref showMap \"目标：$gaData_planetName \""
+  },
+  {
+    "index": 7463,
+    "key": "rules.csv#gaDAMissionTextBasic$script",
+    "id": "gaDAMissionTextBasic",
+    "source": "$missionId = gaDA\nSetTextHighlights $gaDA_dist $gaDA_reward\n$aseb_givePlayerNeutrinoDetector = true 0\nCall $global.gaDA_ref showMap \"Target: $gaDA_systemName\"",
+    "translation": "$missionId = gaDA\nSetTextHighlights $gaDA_dist $gaDA_reward\n$aseb_givePlayerNeutrinoDetector = true 0\nCall $global.gaDA_ref showMap \"目标：$gaDA_systemName \""
+  },
+  {
+    "index": 7468,
+    "key": "rules.csv#gaDAMissionTextRemnants2$script",
+    "id": "gaDAMissionTextRemnants2",
+    "source": "SetTextHighlights $gaDA_reward\n$aseb_givePlayerNeutrinoDetector = true 0\nCall $global.gaDA_ref showMap \"Target: $gaDA_systemName\"",
+    "translation": "SetTextHighlights $gaDA_reward\n$aseb_givePlayerNeutrinoDetector = true 0\nCall $global.gaDA_ref showMap \"目标：$gaDA_systemName \""
+  },
+  {
+    "index": 7542,
+    "key": "rules.csv#gaCOMissionTextBasic$script",
+    "id": "gaCOMissionTextBasic",
+    "source": "$missionId = gaCO\nSetTextHighlights $gaCO_dist $gaCO_reward\nCall $global.gaCO_ref showMap \"Target: $gaCO_systemName\"",
+    "translation": "$missionId = gaCO\nSetTextHighlights $gaCO_dist $gaCO_reward\nCall $global.gaCO_ref showMap \"目标：$gaCO_systemName \""
+  },
+  {
+    "index": 7545,
+    "key": "rules.csv#gaCOMissionTextBasicSlipUp$script",
+    "id": "gaCOMissionTextBasicSlipUp",
+    "source": "$missionId = gaCO\nSetTextHighlights $gaCO_dist $gaCO_reward\nCall $global.gaCO_ref showMap \"Target: $gaCO_systemName\"",
+    "translation": "$missionId = gaCO\nSetTextHighlights $gaCO_dist $gaCO_reward\nCall $global.gaCO_ref showMap \"目标：$gaCO_systemName \""
+  },
+  {
+    "index": 7554,
+    "key": "rules.csv#gaCOMissionTextBasicHoloarts$script",
+    "id": "gaCOMissionTextBasicHoloarts",
+    "source": "$missionId = gaCO\nSetTextHighlights $gaCO_dist $gaCO_reward\nCall $global.gaCO_ref showMap \"Target: $gaCO_systemName\"",
+    "translation": "$missionId = gaCO\nSetTextHighlights $gaCO_dist $gaCO_reward\nCall $global.gaCO_ref showMap \"目标：$gaCO_systemName \""
+  },
+  {
+    "index": 7559,
+    "key": "rules.csv#gaCOMissionTextBasicPulsarCont$script",
+    "id": "gaCOMissionTextBasicPulsarCont",
+    "source": "SetTextHighlights $gaCO_reward\nCall $global.gaCO_ref showMap \"Target: $gaCO_systemName\"",
+    "translation": "SetTextHighlights $gaCO_reward\nCall $global.gaCO_ref showMap \"目标：$gaCO_systemName \""
+  },
+  {
+    "index": 7595,
+    "key": "rules.csv#gaProbeMissionTextBasic1$script",
+    "id": "gaProbeMissionTextBasic1",
+    "source": "$missionId = gaProbe\nSetTextHighlights $gaProbe_reward\n$aseb_givePlayerNeutrinoDetector = true 0\nCall $global.gaProbe_ref showMap \"Target: $gaProbe_systemName\"",
+    "translation": "$missionId = gaProbe\nSetTextHighlights $gaProbe_reward\n$aseb_givePlayerNeutrinoDetector = true 0\nCall $global.gaProbe_ref showMap \"目标：$gaProbe_systemName\""
+  },
+  {
+    "index": 7598,
+    "key": "rules.csv#gaProbeMissionTextBasic2$script",
+    "id": "gaProbeMissionTextBasic2",
+    "source": "$missionId = gaProbe\nSetTextHighlights $gaProbe_dist $gaProbe_reward\n$aseb_givePlayerNeutrinoDetector = true 0\nCall $global.gaProbe_ref showMap \"Target: $gaProbe_systemName\"",
+    "translation": "$missionId = gaProbe\nSetTextHighlights $gaProbe_dist $gaProbe_reward\n$aseb_givePlayerNeutrinoDetector = true 0\nCall $global.gaProbe_ref showMap \"目标：$gaProbe_systemName\""
+  },
+  {
+    "index": 7672,
+    "key": "rules.csv#gaVIPBlurbMissionTextBasic$script",
+    "id": "gaVIPBlurbMissionTextBasic",
+    "source": "$missionId = gaVIP\nSetTextHighlights $gaVIP_timeLimit $gaVIP_reward\nCall $global.gaVIP_ref showMap \"Destination: $gaVIP_marketName\"",
+    "translation": "$missionId = gaVIP\nSetTextHighlights $gaVIP_timeLimit $gaVIP_reward\nCall $global.gaVIP_ref showMap \"目的地：$gaVIP_marketName \""
+  },
+  {
+    "index": 7679,
+    "key": "rules.csv#gaVIPBlurbMissionTextKanta2$script",
+    "id": "gaVIPBlurbMissionTextKanta2",
+    "source": "SetTextHighlights $gaVIP_timeLimit $gaVIP_reward\nCall $global.gaVIP_ref showMap \"Destination: $gaVIP_marketName\"",
+    "translation": "SetTextHighlights $gaVIP_timeLimit $gaVIP_reward\nCall $global.gaVIP_ref showMap \"目的地：$gaVIP_marketName \""
+  },
+  {
+    "index": 7766,
+    "key": "rules.csv#gaOpMissionText$script",
+    "id": "gaOpMissionText",
+    "source": "$missionId = gaOp\nSetTextHighlights $gaOp_dist $gaOp_reward\nCall $global.gaOp_ref showMap \"Destination: $gaOp_planetName\"",
+    "translation": "$missionId = gaOp\nSetTextHighlights $gaOp_dist $gaOp_reward\nCall $global.gaOp_ref showMap \"目的地：$gaOp_planetName \""
+  },
+  {
+    "index": 7848,
+    "key": "rules.csv#gaBAMissionTextPirate1$script",
+    "id": "gaBAMissionTextPirate1",
+    "source": "SetTextHighlights $gaBA_costNormal $gaBA_reward\nCall $global.gaBA_ref showMap \"Target: $gaBA_marketName\"",
+    "translation": "SetTextHighlights $gaBA_costNormal $gaBA_reward\nCall $global.gaBA_ref showMap \"目标：$gaBA_marketName \""
+  },
+  {
+    "index": 7855,
+    "key": "rules.csv#gaBAMissionTextPather2$script",
+    "id": "gaBAMissionTextPather2",
+    "source": "SetTextHighlights $gaBA_reward\nCall $global.gaBA_ref showMap \"Target: $gaBA_marketName\"",
+    "translation": "SetTextHighlights $gaBA_reward\nCall $global.gaBA_ref showMap \"目标：$gaBA_marketName \""
+  },
+  {
+    "index": 7961,
+    "key": "rules.csv#gaRRMissionTextPirate3$script",
+    "id": "gaRRMissionTextPirate3",
+    "source": "Call $global.gaRR_ref showMap \"Target: $gaRR_marketName\"",
+    "translation": "Call $global.gaRR_ref showMap \"目标：$gaRR_marketName \""
+  },
+  {
+    "index": 7966,
+    "key": "rules.csv#gaRRMissionTextChurch1$script",
+    "id": "gaRRMissionTextChurch1",
+    "source": "SetTextHighlights $gaRR_costNormal $gaRR_reward\nCall $global.gaRR_ref showMap \"Target: $gaRR_marketName\"",
+    "translation": "SetTextHighlights $gaRR_costNormal $gaRR_reward\nCall $global.gaRR_ref showMap \"目标：$gaRR_marketName \""
+  },
+  {
+    "index": 8445,
+    "key": "rules.csv#cheapComTextRemote$script",
+    "id": "cheapComTextRemote",
+    "source": "SetTextHighlights $cheapCom_quantity $cheapCom_dist $cheapCom_pricePerUnit $cheapCom_totalPrice\nCall $cheapCom_ref showMap \"Destination: $cheapCom_marketName\"",
+    "translation": "SetTextHighlights $cheapCom_quantity $cheapCom_dist $cheapCom_pricePerUnit $cheapCom_totalPrice\nCall $cheapCom_ref showMap \"目的地：$cheapCom_marketName \""
+  },
+  {
+    "index": 8448,
+    "key": "rules.csv#cheapComTextRemoteBar$script",
+    "id": "cheapComTextRemoteBar",
+    "source": "SetTextHighlights $cheapCom_quantity $cheapCom_marketName $cheapCom_dist $cheapCom_pricePerUnit $cheapCom_totalPrice\nCall $cheapCom_ref showMap \"Destination: $cheapCom_marketName\"",
+    "translation": "SetTextHighlights $cheapCom_quantity $cheapCom_marketName $cheapCom_dist $cheapCom_pricePerUnit $cheapCom_totalPrice\nCall $cheapCom_ref showMap \"目的地：$cheapCom_marketName \""
+  },
+  {
+    "index": 8464,
+    "key": "rules.csv#proComTextRemote$script",
+    "id": "proComTextRemote",
+    "source": "SetTextHighlights $proCom_quantity $proCom_dist $proCom_pricePerUnit $proCom_totalPrice\nCall $proCom_ref showMap \"Destination: $proCom_marketName\"",
+    "translation": "SetTextHighlights $proCom_quantity $proCom_dist $proCom_pricePerUnit $proCom_totalPrice\nCall $proCom_ref showMap \"目的地：$proCom_marketName \""
+  },
+  {
+    "index": 8466,
+    "key": "rules.csv#proComTextRemoteUnderworld$script",
+    "id": "proComTextRemoteUnderworld",
+    "source": "SetTextHighlights $proCom_quantity $proCom_dist $proCom_pricePerUnit $proCom_totalPrice\nCall $proCom_ref showMap \"Destination: $proCom_marketName\"",
+    "translation": "SetTextHighlights $proCom_quantity $proCom_dist $proCom_pricePerUnit $proCom_totalPrice\nCall $proCom_ref showMap \"目的地：$proCom_marketName \""
+  },
+  {
+    "index": 8470,
+    "key": "rules.csv#proComTextRemoteBar$script",
+    "id": "proComTextRemoteBar",
+    "source": "SetTextHighlights $proCom_quantity $proCom_dist $proCom_pricePerUnit $proCom_totalPrice\nCall $proCom_ref showMap \"Destination: $proCom_marketName\"",
+    "translation": "SetTextHighlights $proCom_quantity $proCom_dist $proCom_pricePerUnit $proCom_totalPrice\nCall $proCom_ref showMap \"目的地：$proCom_marketName \""
+  },
+  {
+    "index": 8472,
+    "key": "rules.csv#proComTextRemoteBarUnderworld$script",
+    "id": "proComTextRemoteBarUnderworld",
+    "source": "SetTextHighlights $proCom_quantity $proCom_dist $proCom_pricePerUnit $proCom_totalPrice\nCall $proCom_ref showMap \"Destination: $proCom_marketName\"",
+    "translation": "SetTextHighlights $proCom_quantity $proCom_dist $proCom_pricePerUnit $proCom_totalPrice\nCall $proCom_ref showMap \"目的地：$proCom_marketName \""
+  },
+  {
+    "index": 8507,
+    "key": "rules.csv#dcomOfferTextBar2$script",
+    "id": "dcomOfferTextBar2",
+    "source": "$missionId = dcom\nSetTextHighlightColors h h h $dcom_factionColor\nSetTextHighlights $dcom_marketName $dcom_reward $dcom_marines $dcom_marketFaction\nCall $dcom_ref showMap \"Target: $dcom_marketName\"",
+    "translation": "$missionId = dcom\nSetTextHighlightColors h h h $dcom_factionColor\nSetTextHighlights $dcom_marketName $dcom_reward $dcom_marines $dcom_marketFaction\nCall $dcom_ref showMap \"目标：$dcom_marketName\""
+  },
+  {
+    "index": 8510,
+    "key": "rules.csv#dcomOfferTextContact$script",
+    "id": "dcomOfferTextContact",
+    "source": "$missionId = dcom\nSetTextHighlightColors h h $dcom_factionColor\nSetTextHighlights $dcom_reward $dcom_marines $dcom_marketFaction\nCall $dcom_ref showMap \"Target: $dcom_marketName\"",
+    "translation": "$missionId = dcom\nSetTextHighlightColors h h $dcom_factionColor\nSetTextHighlights $dcom_reward $dcom_marines $dcom_marketFaction\nCall $dcom_ref showMap \"目标：$dcom_marketName \""
+  },
+  {
+    "index": 8584,
+    "key": "rules.csv#psbOfferTextContact$script",
+    "id": "psbOfferTextContact",
+    "source": "$missionId = psb\nSetTextHighlights $psb_dist $psb_baseBounty $psb_days\nCall $psb_ref showMap \"Target: $psb_systemNameShort\"                        ",
+    "translation": "$missionId = psb\nSetTextHighlights $psb_dist $psb_baseBounty $psb_days\nCall $psb_ref showMap \"目标：$psb_systemNameShort \""
+  },
+  {
+    "index": 8589,
+    "key": "rules.csv#psbOfferTextBar2$script",
+    "id": "psbOfferTextBar2",
+    "source": "SetTextHighlights $psb_dist $psb_baseBounty $psb_days\nCall $psb_ref showMap \"Target: $psb_systemNameShort\"                        ",
+    "translation": "SetTextHighlights $psb_dist $psb_baseBounty $psb_days\nCall $psb_ref showMap \"目标：$psb_systemNameShort \""
+  },
+  {
+    "index": 8614,
+    "key": "rules.csv#ssatOfferTextBar2$script",
+    "id": "ssatOfferTextBar2",
+    "source": "Call $ssat_ref showMap \"Target: $ssat_marketName\"",
+    "translation": "Call $ssat_ref showMap \"目标：$ssat_marketName \""
+  },
+  {
+    "index": 8617,
+    "key": "rules.csv#ssatOfferTextContact$script",
+    "id": "ssatOfferTextContact",
+    "source": "$missionId = ssat\nSetTextHighlights $ssat_reward\nCall $ssat_ref showMap \"Target: $ssat_marketName\"",
+    "translation": "$missionId = ssat\nSetTextHighlights $ssat_reward\nCall $ssat_ref showMap \"目标：$ssat_marketName \""
+  },
+  {
+    "index": 8620,
+    "key": "rules.csv#ssatOfferTextBarUW$script",
+    "id": "ssatOfferTextBarUW",
+    "source": "$missionId = ssat\nSetTextHighlights $ssat_marketName $ssat_reward\nCall $ssat_ref showMap \"Target: $ssat_marketName\"                        ",
+    "translation": "$missionId = ssat\nSetTextHighlights $ssat_marketName $ssat_reward\nCall $ssat_ref showMap \"目标：$ssat_marketName \""
+  },
+  {
+    "index": 8623,
+    "key": "rules.csv#ssatOfferTextContactUW$script",
+    "id": "ssatOfferTextContactUW",
+    "source": "$missionId = ssat\nSetTextHighlights $ssat_reward\nCall $ssat_ref showMap \"Target: $ssat_marketName\"                        ",
+    "translation": "$missionId = ssat\nSetTextHighlights $ssat_reward\nCall $ssat_ref showMap \"目标：$ssat_marketName \""
+  },
+  {
+    "index": 8644,
+    "key": "rules.csv#extrOfferTextBar1$script",
+    "id": "extrOfferTextBar1",
+    "source": "$missionId = extr\nSetTextHighlightColors $extr_factionColor h h\nHighlight $extr_marketFaction $extr_reward $extr_marines\nCall $extr_ref showMap \"Target: $extr_marketName\"",
+    "translation": "$missionId = extr\nSetTextHighlightColors $extr_factionColor h h\nHighlight $extr_marketFaction $extr_reward $extr_marines\nCall $extr_ref showMap \"目标：$extr_marketName \""
+  },
+  {
+    "index": 8647,
+    "key": "rules.csv#extrOfferTextContact1$script",
+    "id": "extrOfferTextContact1",
+    "source": "$missionId = extr\nSetTextHighlightColors h $extr_factionColor h\nHighlight $extr_reward $extr_marketFaction $extr_marines\nCall $extr_ref showMap \"Target: $extr_marketName\"",
+    "translation": "$missionId = extr\nSetTextHighlightColors h $extr_factionColor h\nHighlight $extr_reward $extr_marketFaction $extr_marines\nCall $extr_ref showMap \"目标：$extr_marketName \""
+  },
+  {
+    "index": 8653,
+    "key": "rules.csv#extrOfferTextContact2$script",
+    "id": "extrOfferTextContact2",
+    "source": "$missionId = extr\nSetTextHighlightColors $extr_factionColor h h\nHighlight pirate $extr_reward $extr_marines\nCall $extr_ref showMap \"Target: $extr_marketName\"",
+    "translation": "$missionId = extr\nSetTextHighlightColors $extr_factionColor h h\nHighlight pirate $extr_reward $extr_marines\nCall $extr_ref showMap \"目标：$extr_marketName \""
+  },
+  {
+    "index": 8656,
+    "key": "rules.csv#extrOfferTextBar3$script",
+    "id": "extrOfferTextBar3",
+    "source": "$missionId = extr\nHighlight $extr_reward $extr_marines\nCall $extr_ref showMap \"Target: $extr_marketName\"",
+    "translation": "$missionId = extr\nHighlight $extr_reward $extr_marines\nCall $extr_ref showMap \"目标：$extr_marketName \""
+  },
+  {
+    "index": 9056,
+    "key": "rules.csv#lptOfferTextBarRich$script",
+    "id": "lptOfferTextBarRich",
+    "source": "$missionId = lpt\nSetTextHighlights $lpt_entityName $lpt_reward $lpt_dist \nCall $lpt_ref showMap \"Destination: $lpt_entityName\"",
+    "translation": "$missionId = lpt\nSetTextHighlights $lpt_entityName $lpt_reward $lpt_dist \nCall $lpt_ref showMap \"目的地：$lpt_entityName\""
+  },
+  {
+    "index": 9059,
+    "key": "rules.csv#lptOfferTextBarPoor$script",
+    "id": "lptOfferTextBarPoor",
+    "source": "$missionId = lpt\nSetTextHighlights $lpt_entityName\nCall $lpt_ref showMap \"Destination: $lpt_entityName\"",
+    "translation": "$missionId = lpt\nSetTextHighlights $lpt_entityName\nCall $lpt_ref showMap \"目的地：$lpt_entityName\""
+  },
+  {
+    "index": 9087,
+    "key": "rules.csv#AVIPTtextBar2$script",
+    "id": "AVIPTtextBar2",
+    "source": "$missionId = avipt\nSetTextHighlights $avipt_reward $avipt_reward $avipt_timelimit $avipt_marketName terrible\nCall $avipt_ref showMap \"Destination: $avipt_marketName\"",
+    "translation": "$missionId = avipt\nSetTextHighlights $avipt_reward $avipt_reward $avipt_timelimit $avipt_marketName terrible\nCall $avipt_ref showMap \"目的地：$avipt_marketName\""
+  },
+  {
+    "index": 9122,
+    "key": "rules.csv#rdsmOfferTextContact$script",
+    "id": "rdsmOfferTextContact",
+    "source": "$missionId = rdsm\nSetTextHighlights $rdsm_planetName $rdsm_systemName $rdsm_dist $rdsm_reward\nCall $global.rdsm_ref showMap \"Target: $rdsm_planetName\"",
+    "translation": "$missionId = rdsm\nSetTextHighlights $rdsm_planetName $rdsm_systemName $rdsm_dist $rdsm_reward\nCall $global.rdsm_ref showMap \"目标：$rdsm_planetName\""
+  },
+  {
+    "index": 9125,
+    "key": "rules.csv#rdsmOfferTextContactDeciv$script",
+    "id": "rdsmOfferTextContactDeciv",
+    "source": "$missionId = rdsm\nSetTextHighlights $rdsm_planetName $rdsm_systemName $rdsm_dist $rdsm_reward\nCall $global.rdsm_ref showMap \"Target: $rdsm_planetName\"",
+    "translation": "$missionId = rdsm\nSetTextHighlights $rdsm_planetName $rdsm_systemName $rdsm_dist $rdsm_reward\nCall $global.rdsm_ref showMap \"目标：$rdsm_planetName\""
+  },
+  {
+    "index": 9164,
+    "key": "rules.csv#RSOMofferTextContact$script",
+    "id": "RSOMofferTextContact",
+    "source": "$missionId = rsom\nSetTextHighlights $rsom_planetName $rsom_systemName $rsom_dist $rsom_marinesReq\nCall $global.rsom_ref showMap \"Target: $rsom_planetName\"",
+    "translation": "$missionId = rsom\nSetTextHighlights $rsom_planetName $rsom_systemName $rsom_dist $rsom_marinesReq\nCall $global.rsom_ref showMap \"目标：$rsom_planetName\""
+  },
+  {
+    "index": 9213,
+    "key": "rules.csv#smugOfferTextBar$script",
+    "id": "smugOfferTextBar",
+    "source": "$missionId = smug\nSetTextHighlights $smug_quantity $smug_dist $smug_reward\nShowRemainingCapacity $smug_commodityId\nCall $smug_ref showMap \"Destination: $smug_marketName\"",
+    "translation": "$missionId = smug\nSetTextHighlights $smug_quantity $smug_dist $smug_reward\nShowRemainingCapacity $smug_commodityId\nCall $smug_ref showMap \"目的地：$smug_marketName \""
+  },
+  {
+    "index": 9216,
+    "key": "rules.csv#smugOfferTextContact$script",
+    "id": "smugOfferTextContact",
+    "source": "$missionId = smug\nSetTextHighlights $smug_quantity $smug_dist $smug_reward\nShowRemainingCapacity $smug_commodityId\nCall $smug_ref showMap \"Destination: $smug_marketName\"",
+    "translation": "$missionId = smug\nSetTextHighlights $smug_quantity $smug_dist $smug_reward\nShowRemainingCapacity $smug_commodityId\nCall $smug_ref showMap \"目的地：$smug_marketName \""
+  },
+  {
+    "index": 9229,
+    "key": "rules.csv#dhiOfferTextBar$script",
+    "id": "dhiOfferTextBar",
+    "source": "$missionId = dhi\nHighlight $dhi_disruptDays $dhi_dist $dhi_reward $dhi_marines\nCall $dhi_ref showMap \"Target: $dhi_marketName\"",
+    "translation": "$missionId = dhi\nHighlight $dhi_disruptDays $dhi_dist $dhi_reward $dhi_marines\nCall $dhi_ref showMap \"目标：$dhi_marketName \""
+  },
+  {
+    "index": 9232,
+    "key": "rules.csv#dhiOfferTextBarPirate$script",
+    "id": "dhiOfferTextBarPirate",
+    "source": "$missionId = dhi\nHighlight $dhi_disruptDays $dhi_dist $dhi_reward $dhi_marines\nCall $dhi_ref showMap \"Target: $dhi_marketName\"",
+    "translation": "$missionId = dhi\nHighlight $dhi_disruptDays $dhi_dist $dhi_reward $dhi_marines\nCall $dhi_ref showMap \"目标：$dhi_marketName\""
+  },
+  {
+    "index": 9235,
+    "key": "rules.csv#dhiOfferTextContact$script",
+    "id": "dhiOfferTextContact",
+    "source": "$missionId = dhi\nHighlight $dhi_disruptDays $dhi_dist $dhi_reward $dhi_marines\nCall $dhi_ref showMap \"Target: $dhi_marketName\"",
+    "translation": "$missionId = dhi\nHighlight $dhi_disruptDays $dhi_dist $dhi_reward $dhi_marines\nCall $dhi_ref showMap \"目标：$dhi_marketName \""
+  },
+  {
+    "index": 9249,
+    "key": "rules.csv#dspOfferTextBar3$script",
+    "id": "dspOfferTextBar3",
+    "source": "Highlight $dsp_disruptDays $dsp_dist $dsp_reward $dsp_marines\nCall $dsp_ref showMap \"Target: $dsp_marketName\"",
+    "translation": "Highlight $dsp_disruptDays $dsp_dist $dsp_reward $dsp_marines\nCall $dsp_ref showMap \"目标：$dsp_marketName \""
+  },
+  {
+    "index": 9252,
+    "key": "rules.csv#dspOfferTextContact$script",
+    "id": "dspOfferTextContact",
+    "source": "$missionId = dsp\nHighlight $dsp_dist $dsp_disruptDays $dsp_reward $dsp_marines\nCall $dsp_ref showMap \"Target: $dsp_marketName\"",
+    "translation": "$missionId = dsp\nHighlight $dsp_dist $dsp_disruptDays $dsp_reward $dsp_marines\nCall $dsp_ref showMap \"目标：$dsp_marketName \""
+  },
+  {
+    "index": 9261,
+    "key": "rules.csv#taboOfferTextBar$script",
+    "id": "taboOfferTextBar",
+    "source": "$missionId = tabo\nHighlight $tabo_dist $tabo_reward $tabo_fuel\nCall $tabo_ref showMap \"Target: $tabo_marketName\"",
+    "translation": "$missionId = tabo\nHighlight $tabo_dist $tabo_reward $tabo_fuel\nCall $tabo_ref showMap \"目标：$tabo_marketName \""
+  },
+  {
+    "index": 9264,
+    "key": "rules.csv#taboOfferTextContact$script",
+    "id": "taboOfferTextContact",
+    "source": "$missionId = tabo\nHighlight $tabo_dist $tabo_reward $tabo_fuel\nCall $tabo_ref showMap \"Target: $tabo_marketName\"",
+    "translation": "$missionId = tabo\nHighlight $tabo_dist $tabo_reward $tabo_fuel\nCall $tabo_ref showMap \"目标：$tabo_marketName \""
+  },
+  {
+    "index": 9316,
+    "key": "rules.csv#jabrOfferTextBar1$script",
+    "id": "jabrOfferTextBar1",
+    "source": "$missionId = jabr\nSetTextHighlightColors h h h h $jabr_factionColor\nHighlight $jabr_marketName $jabr_dist $jabr_reward $jabr_marines $jabr_marketFaction\nCall $jabr_ref showMap \"Target: $jabr_marketName\"",
+    "translation": "$missionId = jabr\nSetTextHighlightColors h h h h $jabr_factionColor\nHighlight $jabr_marketName $jabr_dist $jabr_reward $jabr_marines $jabr_marketFaction\nCall $jabr_ref showMap \"目标：$jabr_marketName \""
+  },
+  {
+    "index": 9319,
+    "key": "rules.csv#jabrOfferTextContact1$script",
+    "id": "jabrOfferTextContact1",
+    "source": "$missionId = jabr\nSetTextHighlightColors h $jabr_factionColor h\nHighlight $jabr_dist $jabr_marketFaction $jabr_reward $jabr_marines\nCall $jabr_ref showMap \"Target: $jabr_marketName\"",
+    "translation": "$missionId = jabr\nSetTextHighlightColors h $jabr_factionColor h\nHighlight $jabr_dist $jabr_marketFaction $jabr_reward $jabr_marines\nCall $jabr_ref showMap \"目标：$jabr_marketName \""
+  },
+  {
+    "index": 9336,
+    "key": "rules.csv#ddroOfferTextBar1$script",
+    "id": "ddroOfferTextBar1",
+    "source": "$missionId = ddro\nHighlight $ddro_dist $ddro_reward\nCall $ddro_ref showMap \"Destination: $ddro_systemName\"",
+    "translation": "$missionId = ddro\nHighlight $ddro_dist $ddro_reward\nCall $ddro_ref showMap \"目的地：$ddro_systemName \""
+  },
+  {
+    "index": 11458,
+    "key": "rules.csv#KantaFavorCourierHail2$script",
+    "id": "KantaFavorCourierHail2",
+    "source": "Call $global.affk_ref showMap \"Target: $affk_marketName\"",
+    "translation": "Call $global.affk_ref showMap \"目标：$affk_marketName\""
+  }
+]

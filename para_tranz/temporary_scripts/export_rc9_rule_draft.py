@@ -18,7 +18,21 @@ from para_tranz.temporary_scripts.rc9_imoinu_new_terms.export import export_imoi
 from para_tranz.utils.util import String
 
 # Canonical index, target, required wording in RC9 and translator context.
+SCHOLARSHIP_NOTE = (
+    '余额变量 $player.creditsStrC 自带 ¢，勿重复单位。与 100,000 一并高亮，'
+    '紧接中文句号会丢失余额高亮。保留同行 RC9 脚本。'
+)
 REVISIONS = {
+    7370: (
+        'asebScholarshipPitch$text',
+        'You have $player.creditsStrC available.',
+        SCHOLARSHIP_NOTE,
+    ),
+    7373: (
+        'asebScholarshipPitchAgainSel$text',
+        'You have $player.creditsStrC available.',
+        SCHOLARSHIP_NOTE,
+    ),
     11252: (
         'ImoinuKatoUmbraSupported$options',
         'imoinuUmbra_offerHelp:"I\'d like to help your cause."',
@@ -46,6 +60,61 @@ REVISIONS = {
     ),
 }
 RECHECK = {
+    1338: (
+        'ome_askSkillsSelNoSkillAdmin$script',
+        'capable administrator',
+        '核对管理员称谓与 $heOrShe 次数。',
+    ),
+    1340: (
+        'ome_askHireSelMerc$script',
+        '$ome_salary credits',
+        '核对月薪单位、段首空格和高亮顺序，保留 ^n。',
+    ),
+    4864: (
+        'psi_disableIfCanNotPay$script',
+        '$psi_playerCredits on hand.',
+        '余额变量自带 ¢，留意重复单位和句末标点。',
+    ),
+    7717: (
+        'gaVIPMercOption6$script',
+        'looking to kidnap',
+        '核对意图绑架者和受骗者的关系。',
+    ),
+    8757: (
+        'LOCRMofferTransportCrewCheck$script',
+        '$player.crewRoomStr',
+        '保留斜线及人数先后顺序，核对两处高亮。',
+    ),
+    8945: (
+        'LOCRLjudgeOptionLast$script',
+        'The true Luddic Path',
+        '旧译引号导致提示截断，核对术语及高亮。',
+    ),
+    9339: (
+        'ddroOfferTextContact1$script',
+        'Destination:',
+        '核对地图前缀，与同任务 ddroOfferTextBar1 对照。',
+    ),
+    9382: (
+        'fwtOpenCommPirates$script',
+        'to keep $entity.fwt_thing',
+        '核对 keep 的含义及变量边界。',
+    ),
+    9391: (
+        'fwtOpenCommPatherAggroNoPay$script',
+        'Bluffed Pather',
+        '注意日志中动作、对象及物品归属。',
+    ),
+    11791: (
+        'lcSacredProtectorsGiveSuppliesFaith$script',
+        '$SP_supplies units',
+        '核对数量与单位末端的高亮词界。',
+    ),
+    12665: (
+        'bqfsAskForSuppliesOptAgainCheck$script',
+        '$daysLeft days',
+        '天数与势力依次匹配高亮和颜色，不可颠倒。',
+    ),
     10166: (
         'ZGRstartPitch7$text',
         'Early Domain.',
@@ -68,16 +137,28 @@ def verify_review(
     revised = index in REVISIONS
     suffix, phrase, note = (REVISIONS if revised else RECHECK)[index]
     key = 'rules.csv#' + suffix
+    script = suffix.endswith('$script')
+    if script:
+        source, translated, target, current = (
+            value.replace('\\n', '^n')
+            for value in (source, translated, target, current)
+        )
+    status = (
+        'changed_source'
+        if revised
+        else 'review_rule_action_or_markup'
+        if script
+        else 'same_key_same_source_candidate'
+    )
     _require(
         row['key'] == previous['key'] == key
         and row['kind'] == 'csv'
         and row['path'] == RULES
-        and row['status']
-        == ('changed_source' if revised else 'same_key_same_source_candidate')
+        and row['status'] == status
         and row['resolution']['status'] == 'pending'
         and row['source'] == previous['original'] == source
         and row['translation'] == previous['translation'] == translated
-        and previous['stage'] == 1
+        and previous['stage'] == (5 if index == 7717 else 1)
         and bool(translated)
         and row['target'] == current == target
         and phrase in target
@@ -104,8 +185,24 @@ def review_entries(
     _require(
         len(ledger) == 17847 and len(prior) == len(previous), '旧盘点或旧项目键异常'
     )
-    notes = {}
-    selected = set()
+    from para_tranz.temporary_scripts.rc9_imoinu_extensions.guards import (
+        HELD_REUSABLE_ITEM as back,
+    )
+
+    key = back.target_key[2]
+    source = ledger[back.inventory_index]
+    _require(
+        source['key'] == back.claimed_source_key[2]
+        and source['resolution']['status'] == 'pending'
+        and source['target'] == ''
+        and key not in prior
+        and stock[back.target_rule_id]['options']
+        == current[back.target_rule_id]['options']
+        == back.target_source,
+        'Imoinu 返回项拆分来源或动作漂移',
+    )
+    notes = {key: 'RC8 多行菜单拆出，动作 ID 已改，旧菜单未核销，须单独确认。'}
+    selected = {back.target_rule_id}
     for index, (suffix, _, _) in (REVISIONS | RECHECK).items():
         rid, field = suffix.split('$')
         selected.add(rid)
@@ -125,6 +222,14 @@ def review_entries(
             )
         notes[key] = note
     for table in (stock, current):
+        for rid in ('asebScholarshipPitch', 'asebScholarshipPitchAgainSel'):
+            _require(
+                table[rid]['script'] == stock[rid]['script']
+                and table[rid]['script'].endswith(
+                    'Highlight "100,000" "$player.creditsStrC"'
+                ),
+                f'{rid}: 余额高亮脚本变化',
+            )
         volturn = table['ImoinuUmbraGoVolturn']
         zgr = table['ZGRstartPitch7']
         _require(
@@ -140,7 +245,7 @@ def review_entries(
     loader = CsvFile(
         Path(RULES),
         'id',
-        {'text', 'options'},
+        {'text', 'options', 'script'},
         original_path=core / RULES,
         translation_path=work / 'no-translation.csv',
     )
@@ -152,16 +257,23 @@ def review_entries(
         if entry.key not in notes:
             continue
         rid, field = entry.key.removeprefix('rules.csv#').split('$')
-        _require(entry.original == stock[rid][field], f'{rid}: 复核原文回读变化')
+        _require(
+            entry.original == stock[rid][field].replace('\\n', '^n'),
+            f'{rid}: 复核原文回读变化',
+        )
         entry.context = (
             '版本：0.98.5a-RC9 '
             + entry.context.split(' ', 1)[1]
             + '\n'
             + notes[entry.key]
         )
-        (held if entry.original == old[rid][field] else revised).append(entry)
+        (
+            held
+            if rid in old and entry.original == old[rid][field].replace('\\n', '^n')
+            else revised
+        ).append(entry)
     _require(
-        len(revised) == len(REVISIONS) and len(held) == len(RECHECK),
+        len(revised) == len(REVISIONS) + 1 and len(held) == len(RECHECK),
         '改源或复审词条缺失',
     )
     return revised, held
