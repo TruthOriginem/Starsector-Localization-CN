@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import io
 import json
 import re
 import zipfile
@@ -323,6 +324,10 @@ CADEN_RETIRED_OPTIONS = (
     'defaultCadenGreetingPreSDTU',
     'defaultCadenGreetPostSDTUcommission',
 )
+LIAR_POINT_IDS = ('sdPunExCommsSDcomLiarPoint', 'sdPunExCommsSDcomLiarPointB')
+LIAR_POINT_TRIGGER = 'SDpunExCommsSDcomLiarPoint'
+LIAR_POINT_CALLER = 'sdPunExCommsSDcomSubmitLie'
+
 COMMENT_ONLY_UNLOADED_OPTIONS: dict[str, str] = {
     'gaIntro2returnSeb7': '# > "Want me to kill him for you?"',
     'sdtuCadenAgentMacarioLieB': (
@@ -423,6 +428,8 @@ def known_closures() -> dict[Key, Closure]:
             closures[rule_key(rid, field)] = Closure('not_loaded', 'missing_key')
     for rid in CADEN_RETIRED_OPTIONS:
         closures[rule_key(rid, 'options')] = Closure('not_loaded', 'missing_key')
+    for rid in LIAR_POINT_IDS:
+        closures[rule_key(rid, 'text')] = Closure('not_loaded', 'missing_key')
     for rid in COMMENTED_SCRIPT_TRANSLATIONS:
         closures[rule_key(rid, 'script')] = Closure(
             'not_loaded', 'review_rule_action_or_markup'
@@ -903,6 +910,62 @@ def verify_volturn_shrine_options(
         )
 
 
+def verify_retired_liar_points(
+    inventory: Mapping[Key, Candidate],
+    raw: str,
+    active: Mapping[str, Mapping[str, str]],
+    receipts: set[Key],
+) -> None:
+    """Verify both commented records and their disabled dispatch."""
+    caller = active.get(LIAR_POINT_CALLER, {})
+    require(
+        caller.get('trigger') == 'DialogOptionSelected'
+        and caller.get('conditions') == '$option == sdPunEx_sdComOptSubmitLie'
+        and caller.get('script') == f'#FireBest {LIAR_POINT_TRIGGER}',
+        '辛达惩戒远征说谎分支派发变化',
+    )
+    commented = [
+        r
+        for r in csv.DictReader(io.StringIO(raw, newline=None))
+        if r['id'] in {f'#{rid}' for rid in LIAR_POINT_IDS}
+    ]
+    require(
+        [r['id'] for r in commented] == [f'#{rid}' for rid in LIAR_POINT_IDS],
+        '两条说谎独白的注释记录缺失或重复',
+    )
+    for rid, row in zip(LIAR_POINT_IDS, commented, strict=True):
+        key = rule_key(rid, 'text')
+        old = inventory.get(key)
+        require(
+            old is not None
+            and old.status == 'missing_key'
+            and old.target is None
+            and key not in receipts
+            and rid not in active,
+            f'{rid}: 独白仍加载或已写入',
+        )
+        assert old is not None
+        source = old.source
+        if rid == LIAR_POINT_IDS[1]:
+            require(source.count('Macario? Hyder?') == 1, '说谎独白 B 旧人名变化')
+            source = source.replace('Macario? Hyder?', 'Macario? Caden?')
+        require(
+            row['trigger'] == LIAR_POINT_TRIGGER and row['text'] == source,
+            f'{rid}: 注释正文或触发器变化',
+        )
+    retired = re.compile(
+        r'sdPunEx(?:CommsSDcom|_sdCom)LiarPoint|liedToSDpunEx|venal farce', re.I
+    )
+    for rid, rule in active.items():
+        for field in ('id', 'trigger', 'conditions', 'script', 'text', 'options'):
+            value = rule.get(field, '')
+            if retired.search(value):
+                require(
+                    not any(retired.search(line) for line in _active_rule_lines(value)),
+                    f'{rid}.{field}: 仍有活跃的说谎独白或派发',
+                )
+
+
 def verify_commented_script_translations(
     inventory: Mapping[Key, Candidate],
     stock: Mapping[str, Mapping[str, str]],
@@ -1083,8 +1146,11 @@ def main() -> None:
         receipts = {(kind, path, key) for kind, path, key, _ in ledger}
         closures = known_closures()
         resolutions = reconcile(inventory, receipts, RELOCATED, closures, EXTENDED)
-        stock = rule_rows(read_rules_file(args.stock))
-        overlay = rule_rows(read_rules_file(args.layer / 'overlay' / RULES))
+        raw_stock = read_rules_file(args.stock)
+        raw_overlay = read_rules_file(args.layer / 'overlay' / RULES)
+        stock, overlay = rule_rows(raw_stock), rule_rows(raw_overlay)
+        verify_retired_liar_points(inventory, raw_stock, stock, receipts)
+        verify_retired_liar_points(inventory, raw_overlay, overlay, receipts)
         for rules in (stock, overlay):
             verify_stonewall_retirement(rules)
             verify_officer_retired_publishers(rules)

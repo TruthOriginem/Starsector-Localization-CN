@@ -5,6 +5,9 @@ import unittest
 from para_tranz.temporary_scripts.audit_rc9_data_dispositions import (
     COMMENT_ONLY_UNLOADED_OPTIONS,
     COMMENTED_SCRIPT_TRANSLATIONS,
+    LIAR_POINT_CALLER,
+    LIAR_POINT_IDS,
+    LIAR_POINT_TRIGGER,
     RELOCATED,
     VOLTURN_SHRINE_CONTROLS,
     VOLTURN_SHRINE_POST_LPP_RULE,
@@ -23,6 +26,7 @@ from para_tranz.temporary_scripts.audit_rc9_data_dispositions import (
     verify_comment_only_options_retirement,
     verify_commented_script_translations,
     verify_officer_retired_publishers,
+    verify_retired_liar_points,
     verify_rule_receipts,
     verify_stonewall_retirement,
     verify_volturn_shrine_options,
@@ -38,6 +42,54 @@ HELD = rule_key('pending_rule', 'text')
 RETIRED = ('csv', 'data/sample.csv', 'sample.csv#removed$text')
 ALIAS = ('json', 'data/old.variant', 'data/old.variant$.displayName')
 CANONICAL = ('json', 'data/new.variant', 'data/new.variant$.displayName')
+
+
+class RetiredLiarPointsTest(unittest.TestCase):
+    def test_only_retire_disabled_dispatch_and_two_commented_bodies(self) -> None:
+        keys = [rule_key(rid, 'text') for rid in LIAR_POINT_IDS]
+        old = {
+            k: Candidate(*k, 'missing_key', src, '旧译', None)
+            for k, src in zip(keys, ('First', 'Macario? Hyder?'), strict=True)
+        }
+        raw = (
+            'id,trigger,text\n'
+            f'#{LIAR_POINT_IDS[0]},{LIAR_POINT_TRIGGER},First\n'
+            f'#{LIAR_POINT_IDS[1]},{LIAR_POINT_TRIGGER},Macario? Caden?\n'
+        )
+        caller = dict(
+            trigger='DialogOptionSelected',
+            conditions='$option == sdPunEx_sdComOptSubmitLie',
+            script=f'#FireBest {LIAR_POINT_TRIGGER}',
+        )
+        active = {LIAR_POINT_CALLER: caller}
+        verify_retired_liar_points(old, raw, active, set())
+        for key in keys:
+            self.assertEqual(
+                known_closures()[key], Closure('not_loaded', 'missing_key')
+            )
+            with self.assertRaises(ValueError):
+                verify_retired_liar_points(old, raw, active, {key})
+        for drift in (
+            raw.replace('#', '', 1),
+            raw.replace('Caden', 'Hyder'),
+            raw + raw,
+        ):
+            with self.assertRaises(ValueError):
+                verify_retired_liar_points(old, drift, active, set())
+        for drift_row in (
+            dict(script=f'FireBest {LIAR_POINT_TRIGGER}'),
+            dict(trigger=LIAR_POINT_TRIGGER),
+            dict(text='venal farce'),
+            dict(conditions='$player.liedToSDpunEx'),
+        ):
+            with self.assertRaises(ValueError):
+                verify_retired_liar_points(
+                    old, raw, active | {'other': drift_row}, set()
+                )
+        with self.assertRaises(ValueError):
+            verify_retired_liar_points(
+                old, raw, {LIAR_POINT_CALLER: caller | {'script': ''}}, set()
+            )
 
 
 class CommentedScriptTranslationsTest(unittest.TestCase):
