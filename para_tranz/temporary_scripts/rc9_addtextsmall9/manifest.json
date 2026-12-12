@@ -1,0 +1,65 @@
+[
+  {
+    "index": 4174,
+    "key": "rules.csv#BFFIpsDestroyed6$script",
+    "id": "BFFIpsDestroyed6",
+    "source": "AddTextSmall \"Additional false relics destroyed\" highlight\nEndConversation\nShowDefaultVisual",
+    "translation": "AddTextSmall \"已销毁额外的伪造圣物\" highlight\nEndConversation\nShowDefaultVisual"
+  },
+  {
+    "index": 4272,
+    "key": "rules.csv#BFFIarrestShotBorn0$script",
+    "id": "BFFIarrestShotBorn0",
+    "source": "PauseMusic\nCall $global.bffi_ref shootEm\nAddTextSmall \"Bornanew is shot\" highlight\nHideSecondPerson\n$global.bornanewShotOnTartessus = true\n$global.bornanewShotDuringBFFI = true",
+    "translation": "PauseMusic\nCall $global.bffi_ref shootEm\nAddTextSmall \"Bornanew 中弹\" highlight\nHideSecondPerson\n$global.bornanewShotOnTartessus = true\n$global.bornanewShotDuringBFFI = true"
+  },
+  {
+    "index": 4295,
+    "key": "rules.csv#BFFIarrestShotShove0$script",
+    "id": "BFFIarrestShotShove0",
+    "source": "PauseMusic\nCall $global.bffi_ref shootEm\nAddTextSmall \"You are shot\" highlight",
+    "translation": "PauseMusic\nCall $global.bffi_ref shootEm\nAddTextSmall \"你中弹了\" highlight"
+  },
+  {
+    "index": 4413,
+    "key": "rules.csv#BFFIdeliverToOakBody2$script",
+    "id": "BFFIdeliverToOakBody2",
+    "source": "AddTextSmall \"Bornanew's body delivered to the Luddic Knights\" highlight\nAddStoryPoints 2",
+    "translation": "AddTextSmall \"Bornanew 的遗体已被移交至卢德骑士团\" highlight\nAddStoryPoints 2"
+  },
+  {
+    "index": 5107,
+    "key": "rules.csv#gaKAArroyoVisit4$script",
+    "id": "gaKAArroyoVisit4",
+    "source": "SetTextHighlights Gargoyle\nAddTextSmall \"Received comms ID for Gargoyle\" highlight\nFireAll GAKAArroyoHub1",
+    "translation": "SetTextHighlights Gargoyle\nAddTextSmall \"获得了 Gargoyle 的通讯 ID\" highlight\nFireAll GAKAArroyoHub1"
+  },
+  {
+    "index": 5379,
+    "key": "rules.csv#gaFCFikenhildBotherVIPoptA4yes$script",
+    "id": "gaFCFikenhildBotherVIPoptA4yes",
+    "source": "$global.gaFC_beingConspicuous++\n$global.gaFC_beingConspicuous++\n$global.gaFC_beingConspicuous++\n$global.gaFC_calledFavorFromVIP = true\nAddTextSmall \"Unofficially contacted an official about Scylla Coureuse\" highlight\nFireAll PopulateOptions",
+    "translation": "$global.gaFC_beingConspicuous++\n$global.gaFC_beingConspicuous++\n$global.gaFC_beingConspicuous++\n$global.gaFC_calledFavorFromVIP = true\nAddTextSmall \"已通过非正式渠道联系官员询问了 Scylla Coureuse 的下落\" highlight\nFireAll PopulateOptions"
+  },
+  {
+    "index": 5483,
+    "key": "rules.csv#gaFCFikenhildCavinB2$script",
+    "id": "gaFCFikenhildCavinB2",
+    "source": "$global.gaFC_knowElissasName = true\nAddTextSmall \"Received comms ID for Elissa Zal\" highlight\nSetPersonHidden zal false\nSetPersonPortrait zal \"zal2\"\n$global.gaFC_gotZalContactFromCavin = true",
+    "translation": "$global.gaFC_knowElissasName = true\nAddTextSmall \"获得了 Elissa Zal 的通讯 ID\" highlight\nSetPersonHidden zal false\nSetPersonPortrait zal \"zal2\"\n$global.gaFC_gotZalContactFromCavin = true"
+  },
+  {
+    "index": 5496,
+    "key": "rules.csv#gaFCFikenhildCavinD$script",
+    "id": "gaFCFikenhildCavinD",
+    "source": "$player.ethosLiar++\n$global.gaFC_knowElissasName = true\nAddTextSmall \"Received comms ID for Elissa Zal\" highlight\nSetPersonHidden zal false\nSetPersonPortrait zal \"zal2\"\n$global.gaFC_gotZalContactFromCavin = true",
+    "translation": "$player.ethosLiar++\n$global.gaFC_knowElissasName = true\nAddTextSmall \"收到了 Elissa Zal 的通讯 ID\" highlight\nSetPersonHidden zal false\nSetPersonPortrait zal \"zal2\"\n$global.gaFC_gotZalContactFromCavin = true"
+  },
+  {
+    "index": 5639,
+    "key": "rules.csv#gaFCProbe1Investigation3$script",
+    "id": "gaFCProbe1Investigation3",
+    "source": "AddTextSmall \"Found 1 of 3 probes\" highlight\n$global.gaFC_probesDone++\nDespawnEntity",
+    "translation": "AddTextSmall \"找到了 3 个探测器中的 1 个\" highlight\n$global.gaFC_probesDone++\nDespawnEntity"
+  }
+]
