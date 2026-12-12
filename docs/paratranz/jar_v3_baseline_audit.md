@@ -5,6 +5,8 @@
 在解耦前已打补丁 Jar 的使用点候选。后续在隔离目录验证 RC8 写入等价性，并演练迁往 0.98.5a-RC9。
 不分配正式 v3 ID，不改仓库中的 Jar，不访问 ParaTranz。
 
+[SD 事件与动荡来源增量](../../para_tranz/temporary_scripts/rc9_sd_event_terms/README.md)单独使用 RC9 v2 候选格式，不计入 v3 旧键总账。83 个新增类中 212 个可见常量分为 211 条空译和 1 条已核实的独立动作旧译。四个段落高亮词只供对照，仍与正文一起待译。`lion's guard`、`navigation` 的三处英文判等不导出，须另核对中文名称对分支的影响。
+
 ## 准备基线
 
 在仓库外的隔离目录复制 `game data/` 中的四个原版 Jar，以及 `jar_pre_processing/` 的 `pom.xml`、
