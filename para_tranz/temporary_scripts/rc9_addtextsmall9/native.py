@@ -1,4 +1,4 @@
-"""Run native readback, VerifyAddTextSmall, and batch3 script probe."""
+"""Run native readback, VerifyAddTextSmall, and AddTextSmall script probes."""
 
 import argparse
 import base64
@@ -7,6 +7,7 @@ import os
 import re
 import subprocess
 import tempfile
+from collections.abc import Sequence
 from pathlib import Path
 
 from para_tranz.temporary_scripts.migrate_data_batch import RULES, ReviewRequired
@@ -17,7 +18,10 @@ from para_tranz.temporary_scripts.rc9_rules_display_text40.replay import (
     write_sites_tsv,
 )
 from para_tranz.temporary_scripts.rule_data_guards import rule_rows
-from para_tranz.temporary_scripts.rule_options_first_batch import read_rules_file
+from para_tranz.temporary_scripts.rule_options_first_batch import (
+    Approval,
+    read_rules_file,
+)
 
 from .guards import HELD_RULE_ID, approvals
 
@@ -28,9 +32,10 @@ def _b64(text: str) -> str:
     return base64.b64encode(text.encode('utf-8')).decode('ascii')
 
 
-def _write_addtextsmall_tsv(path: Path) -> int:
+def write_addtextsmall_tsv(path: Path, entries: Sequence[Approval]) -> int:
+    """Serialize differing AddTextSmall lines as base64 TSV for VerifyAddTextSmall."""
     lines: list[str] = []
-    for entry in approvals():
+    for entry in entries:
         src_lines = entry.source.splitlines()
         zh_lines = entry.translation.splitlines()
         if len(src_lines) != len(zh_lines):
@@ -56,24 +61,33 @@ def _write_addtextsmall_tsv(path: Path) -> int:
     return len(lines)
 
 
-def main() -> None:
-    p = argparse.ArgumentParser()
-    p.add_argument('--base', required=True, type=Path)
-    p.add_argument('--candidate', required=True, type=Path)
-    p.add_argument('--stock', required=True, type=Path)
-    p.add_argument('--output', required=True, type=Path)
-    args = p.parse_args()
+def run_native_probe(
+    *,
+    base: Path,
+    candidate: Path,
+    stock: Path,
+    output: Path,
+    entries: Sequence[Approval],
+    held_rule_id: str,
+    probe_source: Path,
+    probe_class: str,
+    expected_cmd_count: int,
+    expected_probe_marker: str,
+    tsv_name: str,
+    probe_log_name: str,
+) -> None:
+    """Compile and execute VerifyAddTextSmall, full readback, and the batch probe."""
     temp = Path(tempfile.gettempdir()).resolve()
-    out = args.output.resolve()
+    out = output.resolve()
     if not out.is_relative_to(temp) or out.exists():
         raise ReviewRequired('原生验证输出必须是新的 TEMP 目录')
     ptr = temp / 'starsector-rc9-remaining-data-f531f795'
     use_ptr = temp / 'starsector-rc9-current-use-audit.txt'
     start = snapshot_anchors(ptr, use_ptr)
-    if Path(start['data']).resolve() != args.base.resolve():
+    if Path(start['data']).resolve() != base.resolve():
         raise ReviewRequired('基底与当前 DATA 指针不一致')
     formal = Path(start['formal']) / 'reviewed'
-    core = args.stock.resolve().parents[2]
+    core = stock.resolve().parents[2]
     java = core.parent / 'jre/bin/java.exe'
     jars = [formal / name for name in REVIEWED_JARS]
     jars += [p for p in core.glob('*.jar') if p.name not in REVIEWED_JARS]
@@ -85,13 +99,13 @@ def main() -> None:
     classes.mkdir()
     scripts = Path(__file__).resolve().parents[1]
     sources = [
-        Path(__file__).with_name('VerifyScript9Batch3Native.java'),
+        probe_source,
         scripts / 'VerifyRc9DisplayBodyReadback.java',
         scripts / 'VerifyAddTextSmall.java',
     ]
     cp = os.pathsep.join(map(str, jars))
 
-    def run(name, cmd, marker=None):
+    def run(name: str, cmd: Sequence[object], marker: str | None = None) -> None:
         proc = subprocess.run(
             [str(x) for x in cmd],
             stdout=subprocess.PIPE,
@@ -129,18 +143,20 @@ def main() -> None:
         '-cp',
         cp,
     ]
-    add_tsv = out / 'addtextsmall-batch3.tsv'
-    cmd_count = _write_addtextsmall_tsv(add_tsv)
-    if cmd_count != 9:
-        raise ReviewRequired(f'预期 9 条 AddTextSmall 命令，实际 {cmd_count}')
+    add_tsv = out / tsv_name
+    cmd_count = write_addtextsmall_tsv(add_tsv, entries)
+    if cmd_count != expected_cmd_count:
+        raise ReviewRequired(
+            f'预期 {expected_cmd_count} 条 AddTextSmall 命令，实际 {cmd_count}'
+        )
     run(
         'verify-add-text-small',
         [*prefix, 'VerifyAddTextSmall', add_tsv],
         f'Verified actual RC9 parser + literal display commands: {cmd_count} commands',
     )
 
-    base_overlay = args.base / 'overlay'
-    cand_overlay = args.candidate / 'overlay'
+    base_overlay = base / 'overlay'
+    cand_overlay = candidate / 'overlay'
     base_files = {
         p.relative_to(base_overlay).as_posix(): p
         for p in base_overlay.rglob('*')
@@ -156,17 +172,17 @@ def main() -> None:
     for rel, b_file in base_files.items():
         if rel != RULES and b_file.read_bytes() != cand_files[rel].read_bytes():
             raise ReviewRequired(f'非目标叠加文件发生变更：{rel}')
-    base = base_overlay / RULES
-    candidate = cand_overlay / RULES
+    base_rules = base_overlay / RULES
+    cand_rules = cand_overlay / RULES
     stock_rows, base_rows, candidate_rows = (
-        rule_rows(read_rules_file(path)) for path in (args.stock, base, candidate)
+        rule_rows(read_rules_file(path)) for path in (stock, base_rules, cand_rules)
     )
-    if candidate_rows[HELD_RULE_ID]['script'] != stock_rows[HELD_RULE_ID]['script']:
-        raise ReviewRequired(f'留审规则 {HELD_RULE_ID}$script 发生非预期修改')
+    if candidate_rows[held_rule_id]['script'] != stock_rows[held_rule_id]['script']:
+        raise ReviewRequired(f'留审规则 {held_rule_id}$script 发生非预期修改')
     stock_base = diff_sites(stock_rows, base_rows)
     base_candidate = diff_sites(base_rows, candidate_rows)
     stock_candidate = diff_sites(stock_rows, candidate_rows)
-    expected_new = {(entry.rule_id, 'script') for entry in approvals()}
+    expected_new = {(entry.rule_id, 'script') for entry in entries}
     if (
         set(base_candidate) != expected_new
         or set(stock_base) & expected_new
@@ -174,9 +190,9 @@ def main() -> None:
     ):
         raise ReviewRequired('三端差异不等于基底加清单规定的 AddTextSmall 脚本位点')
     for name, first, second, sites in [
-        ('stock-base', args.stock, base, stock_base),
-        ('base-candidate', base, candidate, base_candidate),
-        ('stock-candidate', args.stock, candidate, stock_candidate),
+        ('stock-base', stock, base_rules, stock_base),
+        ('base-candidate', base_rules, cand_rules, base_candidate),
+        ('stock-candidate', stock, cand_rules, stock_candidate),
     ]:
         path = out / (name + '-sites.tsv')
         write_sites_tsv(path, sites)
@@ -194,16 +210,16 @@ def main() -> None:
             f'exactly {len(sites)} display field changes.',
         )
     run(
-        'script9',
+        probe_log_name,
         [
             *prefix,
-            'VerifyScript9Batch3Native',
-            args.stock,
-            base,
-            candidate,
-            out / 'scratch-script9',
+            probe_class,
+            stock,
+            base_rules,
+            cand_rules,
+            out / f'scratch-{probe_log_name}',
         ],
-        'rules=9(+1 held), addTextSmall=9',
+        expected_probe_marker,
     )
     end = snapshot_anchors(ptr, use_ptr)
     (out / 'anchors-end.json').write_text(
@@ -215,6 +231,29 @@ def main() -> None:
         f'原生回读（stock->base={len(stock_base)}, base->cand={len(base_candidate)}, '
         f'stock->cand={len(stock_candidate)}）、AddTextSmall（{cmd_count}）、'
         f'AST、执行轨迹与 {len(base_files) - 1} 个非目标文件校验通过；起止指针一致'
+    )
+
+
+def main() -> None:
+    p = argparse.ArgumentParser()
+    p.add_argument('--base', required=True, type=Path)
+    p.add_argument('--candidate', required=True, type=Path)
+    p.add_argument('--stock', required=True, type=Path)
+    p.add_argument('--output', required=True, type=Path)
+    args = p.parse_args()
+    run_native_probe(
+        base=args.base,
+        candidate=args.candidate,
+        stock=args.stock,
+        output=args.output,
+        entries=approvals(),
+        held_rule_id=HELD_RULE_ID,
+        probe_source=Path(__file__).with_name('VerifyScript9Batch3Native.java'),
+        probe_class='VerifyScript9Batch3Native',
+        expected_cmd_count=9,
+        expected_probe_marker='rules=9(+1 held), addTextSmall=9',
+        tsv_name='addtextsmall-batch3.tsv',
+        probe_log_name='script9',
     )
 
 
