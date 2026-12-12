@@ -2,6 +2,8 @@ import unittest
 from copy import deepcopy
 
 from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
+    ARROYO_INESIS_DISPATCH,
+    ARROYO_INESIS_ENTRIES,
     FLEET_DISPATCH,
     FLEET_ENTRIES,
     OPENINGS,
@@ -152,14 +154,41 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
             options='retire_neverMind:Return',
             conditions='$fromHistorian',
         )
+        for rid, (trigger, cond, script) in ARROYO_INESIS_DISPATCH.items():
+            self.stock[rid] = dict(
+                trigger=trigger,
+                conditions=cond,
+                script=script,
+                text='',
+                options='',
+            )
+        for rid, (
+            trigger,
+            cond,
+            script,
+            columns,
+            option_ids,
+        ) in ARROYO_INESIS_ENTRIES.items():
+            col_set = set(columns.split())
+            self.stock[rid] = dict(
+                trigger=trigger,
+                conditions=cond,
+                script=script,
+                text=f'Display body for {rid}' if 'text' in col_set else '',
+                options='\n'.join(
+                    f'{opt}:"Unique option {rid} {opt}"' for opt in option_ids
+                )
+                if 'options' in col_set
+                else '',
+            )
         self.current = deepcopy(self.stock)
 
     def test_only_approved_fields(self) -> None:
         keys = verify_keys({}, self.stock, self.current, set())
-        self.assertEqual(103, len(keys))
-        self.assertEqual(42, sum(k.endswith('$text') for k in keys))
+        self.assertEqual(114, len(keys))
+        self.assertEqual(48, sum(k.endswith('$text') for k in keys))
         self.assertEqual(28, sum(k.endswith('$script') for k in keys))
-        self.assertEqual(33, sum(k.endswith('$options') for k in keys))
+        self.assertEqual(38, sum(k.endswith('$options') for k in keys))
         self.assertNotIn(f'rules.csv#{RELATIONSHIP[0]}$script', keys)
         self.assertNotIn('rules.csv#CallSupportFleetPickSize1$script', keys)
         self.assertNotIn('rules.csv#csf_supplyFleetSel$script', keys)
@@ -170,6 +199,10 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
         self.assertNotIn('rules.csv#retire_optionNo$script', keys)
         self.assertNotIn('rules.csv#retire_optionNoCydonia$script', keys)
         self.assertNotIn('rules.csv#BeginRetirementOptional$script', keys)
+        self.assertIn('rules.csv#ArroyoAskAboutInesis$options', keys)
+        self.assertNotIn('rules.csv#ArroyoAskAboutInesis1$script', keys)
+        self.assertNotIn('rules.csv#ArroyoAskAboutInesis2b2$script', keys)
+        self.assertNotIn('rules.csv#ArroyoAskAboutInesis3$script', keys)
 
     def test_refuses_legacy_or_existing_key(self) -> None:
         rid = RELATIONSHIP[0]
@@ -239,6 +272,47 @@ class TestExportRc9NewRuleTerms(unittest.TestCase):
                 stock[rid][field] = changed
                 with self.assertRaisesRegex(ExportRejected, '退役对话显示入口'):
                     verify_keys({}, stock, deepcopy(stock), set())
+
+    def test_arroyo_inesis_source_and_routes(self) -> None:
+        old = {
+            'legacy': dict(
+                text='Display body for ArroyoAskAboutInesis1',
+                script='',
+                options='',
+            )
+        }
+        with self.assertRaisesRegex(ExportRejected, 'RC8 同源文本'):
+            verify_keys(old, self.stock, self.current, set())
+        old = {
+            'legacy': dict(
+                text='',
+                script='',
+                options='old:"Unique option ArroyoAskAboutInesis '
+                'arroyo_askAboutInesis1"',
+            )
+        }
+        with self.assertRaisesRegex(ExportRejected, 'RC8 同源文本'):
+            verify_keys(old, self.stock, self.current, set())
+        for rid, field, changed in (
+            ('ArroyoAskAboutInesis1', 'script', '$askedAboutFaroInesis = false'),
+            ('ArroyoAskAboutInesis', 'options', 'other:"I would like to ask."'),
+            ('ArroyoAskAboutInesis3', 'conditions', '$option == other'),
+        ):
+            with self.subTest(rule=rid, field=field):
+                stock = deepcopy(self.stock)
+                stock[rid][field] = changed
+                with self.assertRaisesRegex(ExportRejected, 'Arroyo 询问 Inesis'):
+                    verify_keys({}, stock, deepcopy(stock), set())
+        stock = deepcopy(self.stock)
+        stock['RayanArroyoDefaultBack']['conditions'] = (
+            '!$option == defaultBackConv\n$id == arroyo score:1000'
+        )
+        with self.assertRaisesRegex(ExportRejected, '上游派发路由'):
+            verify_keys({}, stock, deepcopy(stock), set())
+        stock = deepcopy(self.stock)
+        stock['RayanArroyoDefaultGreeting']['script'] = 'ShowPersonVisual'
+        with self.assertRaisesRegex(ExportRejected, '上游派发路由'):
+            verify_keys({}, stock, deepcopy(stock), set())
 
 
 if __name__ == '__main__':

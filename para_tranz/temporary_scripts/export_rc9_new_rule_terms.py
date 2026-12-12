@@ -126,6 +126,78 @@ RETIRE_FIELDS.update(
         'retire_optionNoHistorian': ('options',),
     }
 )
+ARROYO_INESIS_DISPATCH = {
+    'RayanArroyoDefaultGreeting': (
+        'PickGreeting',
+        '$id == arroyo score:1000',
+        'FireAll PopulateOptions',
+    ),
+    'RayanArroyoDefaultBack': (
+        'DialogOptionSelected',
+        '$option == defaultBackConv\n$id == arroyo score:1000',
+        'FireAll PopulateOptions',
+    ),
+    'InesisGreetingDefault': (
+        'PickGreeting',
+        '$id == faro_inesis score:1000',
+        '$player.metFaroInesis = true',
+    ),
+}
+ARROYO_INESIS_ENTRIES: dict[str, tuple[str, str, str, str, tuple[str, ...]]] = {
+    'ArroyoAskAboutInesis': (
+        'PopulateOptions',
+        '$id == arroyo\n$player.metFaroInesis\n!$askedAboutFaroInesis',
+        '',
+        'options',
+        ('arroyo_askAboutInesis1',),
+    ),
+    'ArroyoAskAboutInesis1': (
+        'DialogOptionSelected',
+        '$option == arroyo_askAboutInesis1',
+        '$askedAboutFaroInesis = true',
+        'text options',
+        (
+            'arroyo_askAboutInesis2a',
+            'arroyo_askAboutInesis2b',
+            'arroyo_askAboutInesis2c',
+        ),
+    ),
+    'ArroyoAskAboutInesis2a': (
+        'DialogOptionSelected',
+        '$option == arroyo_askAboutInesis2a',
+        '',
+        'text options',
+        ('arroyo_askAboutInesis2b2',),
+    ),
+    'ArroyoAskAboutInesis2b': (
+        'DialogOptionSelected',
+        '$option == arroyo_askAboutInesis2b',
+        '',
+        'text options',
+        ('arroyo_askAboutInesis2b2',),
+    ),
+    'ArroyoAskAboutInesis2b2': (
+        'DialogOptionSelected',
+        '$option == arroyo_askAboutInesis2b2',
+        'FireAll PopulateOptions',
+        'text',
+        (),
+    ),
+    'ArroyoAskAboutInesis2c': (
+        'DialogOptionSelected',
+        '$option == arroyo_askAboutInesis2c',
+        '',
+        'text options',
+        ('arroyo_askAboutInesis3',),
+    ),
+    'ArroyoAskAboutInesis3': (
+        'DialogOptionSelected',
+        '$option == arroyo_askAboutInesis3',
+        'AdjustRepActivePerson 1\nFireAll PopulateOptions',
+        'text',
+        (),
+    ),
+}
 
 FIELDS: dict[str, tuple[str, ...]] = {
     rid: ('text',) for rid in (*RELATIONSHIP, *SUPPORT, *TURN_IN, SURVEY)
@@ -135,6 +207,12 @@ FIELDS.update(
     {rid: tuple(columns.split()) for rid, (_, columns) in FLEET_ENTRIES.items()}
 )
 FIELDS.update(RETIRE_FIELDS)
+FIELDS.update(
+    {
+        rid: tuple(columns.split())
+        for rid, (_, _, _, columns, _) in ARROYO_INESIS_ENTRIES.items()
+    }
+)
 OPTION_LINE = re.compile(r'^((?:[0-9]+:)?[A-Za-z0-9_]+):([^\r\n]+)$', re.M)
 TOOLTIP_LINE = re.compile(r'^SetTooltip [A-Za-z0-9_]+ "([^"\r\n]+)"$', re.M)
 
@@ -327,6 +405,61 @@ def _check_retirement_routes(
     )
 
 
+def _check_arroyo_inesis_routes(
+    stock: dict[str, dict[str, str]], current: dict[str, dict[str, str]]
+) -> None:
+    for rid, (trigger, cond_line, script_line) in ARROYO_INESIS_DISPATCH.items():
+        _require(
+            rid in stock and rid in current,
+            f'{rid}: Arroyo 询问 Inesis 上游派发缺失',
+        )
+        row = stock[rid]
+        _require(
+            row['trigger'] == trigger
+            and cond_line.splitlines() == row['conditions'].splitlines()
+            and script_line in row['script'].splitlines()
+            and all(
+                row[c] == current[rid][c] for c in ('trigger', 'conditions', 'script')
+            ),
+            f'{rid}: Arroyo 询问 Inesis 上游派发路由不匹配',
+        )
+    for rid, (
+        trigger,
+        conditions,
+        script,
+        columns,
+        option_ids,
+    ) in ARROYO_INESIS_ENTRIES.items():
+        row = stock[rid]
+        _require(
+            row['trigger'] == trigger
+            and row['conditions'] == conditions
+            and row['script'] == script
+            and all(
+                row[c] == current[rid][c]
+                for c in ('trigger', 'conditions', 'script', 'text', 'options')
+            ),
+            f'{rid}: Arroyo 询问 Inesis 显示入口或控制脚本不匹配',
+        )
+        col_set = set(columns.split())
+        _require(
+            bool(row['text'].strip()) == ('text' in col_set),
+            f'{rid}: Arroyo 询问 Inesis 正文范围不匹配',
+        )
+        if 'options' in col_set:
+            labels = OPTION_LINE.findall(row['options'])
+            _require(
+                len(labels) == len(row['options'].splitlines())
+                and tuple(opt for opt, _ in labels) == option_ids,
+                f'{rid}: Arroyo 询问 Inesis 选项路由不匹配',
+            )
+        else:
+            _require(
+                not row['options'].strip(),
+                f'{rid}: Arroyo 询问 Inesis 存在未纳入的选项',
+            )
+
+
 def _check_new_display_source(
     old: dict[str, dict[str, str]], stock: dict[str, dict[str, str]]
 ) -> None:
@@ -336,7 +469,7 @@ def _check_new_display_source(
         for column in ('text', 'options', 'script')
         for value in _display_parts(column, row[column])
     }
-    for rid in (*FLEET_ENTRIES, SURVEY, *RETIRE_FIELDS):
+    for rid in (*FLEET_ENTRIES, SURVEY, *RETIRE_FIELDS, *ARROYO_INESIS_ENTRIES):
         for column in FIELDS[rid]:
             parts = _display_parts(column, stock[rid][column])
             _require(
@@ -370,6 +503,7 @@ def verify_keys(
             keys.add(key)
     _check_fleet_routes(stock, current)
     _check_retirement_routes(stock, current)
+    _check_arroyo_inesis_routes(stock, current)
     _check_new_display_source(old, stock)
     entry = stock.get('surveyAddOptionPerformedAlready', {})
     live_entry = current.get('surveyAddOptionPerformedAlready', {})
