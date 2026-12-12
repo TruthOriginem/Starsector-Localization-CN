@@ -1233,6 +1233,9 @@ def main() -> None:
         from para_tranz.temporary_scripts.rc9_scholarship_credit.guards import (
             verify_overlay as verify_scholarship,
         )
+        from para_tranz.temporary_scripts.rc9_script_followup_reuse.guards import (
+            verify_audit_overlay as verify_followup_scripts,
+        )
         from para_tranz.temporary_scripts.rc9_showmap_titles.guards import (
             verify_overlay as verify_map_titles,
         )
@@ -1254,6 +1257,7 @@ def main() -> None:
         verify_assignments(inventory, stock, overlay, receipts)
         verify_revised_reuse(inventory, stock, overlay, receipts)
         verify_revised_scripts(inventory, stock, overlay, receipts)
+        verify_followup_scripts(inventory, stock, overlay, receipts)
         verify_withdrawal(inventory, stock, overlay, receipts)
         verify_paired(inventory, stock, overlay, receipts)
         verify_typo(inventory, stock, overlay, receipts)

@@ -8,6 +8,7 @@ from para_tranz.temporary_scripts.export_rc9_rule_draft import (
     REVISIONS,
     check_disjoint,
     check_elek_scope,
+    check_followup_scope,
     coverage,
     coverage_note,
     coverage_sites,
@@ -40,6 +41,25 @@ class TestRuleDraft(unittest.TestCase):
         self.assertIn(('DEVretirementTest', 'text'), groups[4])
         with self.assertRaises(ExportRejected):
             coverage_sites({'options': ['x', 'x']})
+
+    def test_followup_review_only(self) -> None:
+        keys = {
+            f'rules.csv#{rid}$script'
+            for rid in (
+                'tOffPatrolOpenCommNotFirstTime',
+                'gaDataPirateConvBeforeGotData',
+                'gaDataPirateConvAfterGotData',
+            )
+        }
+        check_followup_scope(set(), keys)
+        for key in keys:
+            with self.assertRaises(ExportRejected):
+                check_followup_scope(set(), keys - {key})
+            with self.assertRaises(ExportRejected):
+                check_followup_scope({key}, keys)
+        for rid in ('gaDataGiveCoordsSel', 'plArmadaComms'):
+            with self.assertRaises(ExportRejected):
+                check_followup_scope(set(), keys | {f'rules.csv#{rid}$script'})
 
     def test_elek_merged_scope(self) -> None:
         from para_tranz.temporary_scripts.rc9_elek_comms import guards as elek

@@ -243,8 +243,31 @@ OPTION_RECHECK = {
 }
 REVIEWED_STAGE_FIVE = {740, 804, 808, 1529, 4841, 5572, 7717, 8476, 9089, 9226}
 
+FOLLOWUP_RECHECK = {
+    1357: (
+        'tOffPatrolOpenCommNotFirstTime$script',
+        'I told you last time',
+        '再次被查时的警告，旧译漏掉 last time。保留首行 AddText '
+        '紧接引号的写法、转义引号、注释及全部控制行。',
+    ),
+    7440: (
+        'gaDataPirateConvBeforeGotData$script',
+        'Bluffed pirates into giving you supplies and fuel',
+        '取得数据前，$transmitNoun 指坐标。与取得数据后的日志联审：'
+        'gaDataBluff 是假借任务安排蒙骗海盗，旧译误作威胁。'
+        '保留赋值期限与故事选项参数。',
+    ),
+    7443: (
+        'gaDataPirateConvAfterGotData$script',
+        'Bluffed pirates into giving you supplies and fuel',
+        '取得数据后，$transmitNoun 指数据。与取得数据前的日志联审：'
+        'gaDataBluff 是假借任务安排蒙骗海盗，旧译误作威胁。'
+        '保留赋值期限与故事选项参数。',
+    ),
+}
 RECHECK = {
     **OPTION_RECHECK,
+    **FOLLOWUP_RECHECK,
     740: (
         'StrandedInDeepSpace2$script',
         'SetTextHighlights "Transverse Jump"',
@@ -1030,6 +1053,27 @@ def coverage_entries(
     return result
 
 
+def check_followup_scope(draft: set[str], recheck: set[str]) -> None:
+    from para_tranz.temporary_scripts.rc9_script_followup_reuse.guards import (
+        REVIEW_INDEXES,
+        SPECS,
+    )
+
+    scope = {s.key_str for s in SPECS}
+    approved_review = {
+        s.key_str
+        for s in SPECS
+        if s.disposition == 'held' and s.index in FOLLOWUP_RECHECK
+    }
+    _require(
+        FOLLOWUP_RECHECK.keys() == REVIEW_INDEXES
+        and len(approved_review) == 3
+        and draft.isdisjoint(scope)
+        and (recheck & scope) == approved_review,
+        '后续脚本仅允许三处旧译语义问题进入复审',
+    )
+
+
 def check_elek_scope(keys: set[str]) -> None:
     # 专题已核对可达性，补查不得重新带入不可达分支。
     scope = {
@@ -1096,6 +1140,7 @@ def build(core: Path, layer: Path, audit: Path, output: Path) -> None:
         )
         check_disjoint(entries + held, written)
         check_elek_scope({e.key for e in entries + held})
+        check_followup_scope({e.key for e in entries}, {e.key for e in held})
         for name, batch in [('draft', entries), ('recheck', held)]:
             dest = work / 'result' / name / rel
             CsvFile.write_json_strings(dest, batch)

@@ -1,0 +1,508 @@
+{
+  "source_decisions": "script-review_rule_action_or_markup_decisions.json (decision=reuse, 19 items)",
+  "approved_count": 15,
+  "held_count": 4,
+  "approved": [
+    {
+      "index": 1207,
+      "key": "rules.csv#customsInspectionAgree$script",
+      "rule_id": "customsInspectionAgree",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$entity.doingCustomsInspection score:100\n$option == ciAgree score:100",
+      "notes": "",
+      "same_row_text_state": "empty",
+      "same_row_options_state": "empty",
+      "paired_keys": [],
+      "rc8_source_script": "EndConversation DO_NOT_FIRE\nWait $global.ciWait 0.5 $global.ciFinished $global.ciInterrupted $global.ciInProgress \"Scanning...\"\nMakePlayerImmediatelyAttackable\nGiveOtherFleetAssignment HOLD 3 \"performing customs inspection\"\n$customsInspectionStage = 1 4",
+      "rc8_translation_script": "EndConversation DO_NOT_FIRE\nWait $global.ciWait 0.5 $global.ciFinished $global.ciInterrupted $global.ciInProgress \"扫描中...\"\nMakePlayerImmediatelyAttackable\nGiveOtherFleetAssignment HOLD 3 \"执行海关检查中\"\n$customsInspectionStage = 1 4",
+      "rc9_stock_script": "EndConversation DO_NOT_FIRE\nWait $global.ciWait 0.5 $global.ciFinished $global.ciInterrupted $global.ciInProgress \"Scanning...\"\nMakePlayerImmediatelyAttackable\nGiveOtherFleetAssignment HOLD 3 \"performing customs inspection\"\n$customsInspectionStage = 1 4",
+      "disposition": "approved",
+      "kind": "wait_assignment",
+      "command_families": [
+        "Wait",
+        "GiveOtherFleetAssignment"
+      ],
+      "dispatch_note": "由 customsInspectionConvStart（OpenCommLink）发布 0:ciAgree:允许扫描继续进行，选定后触发 DialogOptionSelected（$entity.doingCustomsInspection score:100、$option == ciAgree score:100），并驱动后续 customsInspectionWaitFinished。",
+      "visibility_note": "Wait 第 6 参 \"扫描中...\" 经 FactoryAPI.createProgressIndicator -> CampaignProgressIndicator 在星图进度条显示；GiveOtherFleetAssignment 第 3 参 \"执行海关检查中\" 经 CampaignFleetAIAPI.addAssignmentAtStart(HOLD) 在舰队当前行动栏显示。",
+      "semantic_note": "RC8 与 RC9 全字段及控制参数（EndConversation DO_NOT_FIRE、Wait 变量/0.5 天、MakePlayerImmediatelyAttackable、HOLD 3、$customsInspectionStage = 1 4）一致；两处显示文本忠实准确。",
+      "lock_note": "无既有守卫锁定；无 terms/{draft,recheck} 重叠。",
+      "proposed_script": "EndConversation DO_NOT_FIRE\nWait $global.ciWait 0.5 $global.ciFinished $global.ciInterrupted $global.ciInProgress \"扫描中...\"\nMakePlayerImmediatelyAttackable\nGiveOtherFleetAssignment HOLD 3 \"执行海关检查中\"\n$customsInspectionStage = 1 4"
+    },
+    {
+      "index": 1351,
+      "key": "rules.csv#tOffPatrolOpenComm$script",
+      "rule_id": "tOffPatrolOpenComm",
+      "trigger": "OpenCommLink",
+      "conditions": "!$entity.patrolAllowTOff\n$entity.transponderOffConv score:100",
+      "notes": "",
+      "same_row_text_state": "empty",
+      "same_row_options_state": "verified_write",
+      "paired_keys": [
+        "rules.csv#tOffPatrolOpenComm$options"
+      ],
+      "rc8_source_script": "AddText \"\\\"Running with the transponder off in $faction space is against the law. You're hereby ordered to turn your transponder on, identify yourself immediately, and submit to a cargo scan for contraband.\\\"\"\nAdjustRep $faction.id TRANSPONDER_OFF\nAdjustRepActivePerson TRANSPONDER_OFF\nSetStoryOption avoid_scan 1 avoidCargoScan ui_char_spent_story_point \"Talked your way out of a cargo scan\"",
+      "rc8_translation_script": "AddText \"\\\"在 $faction 疆域内关闭应答器航行属于违法行为。现特此命令你们打开应答器，立即表明身份，并接受货物扫描排查违禁品与走私行为。\\\"\"\nAdjustRep $faction.id TRANSPONDER_OFF\nAdjustRepActivePerson TRANSPONDER_OFF\nSetStoryOption avoid_scan 1 avoidCargoScan ui_char_spent_story_point \"说服对方以避免货物扫描\"",
+      "rc9_stock_script": "AddText \"\\\"Running with the transponder off in $faction space is against the law. You're hereby ordered to turn your transponder on, identify yourself immediately, and submit to a cargo scan for contraband.\\\"\"\nAdjustRep $faction.id TRANSPONDER_OFF\nAdjustRepActivePerson TRANSPONDER_OFF\nSetStoryOption avoid_scan 1 avoidCargoScan ui_char_spent_story_point \"Talked your way out of a cargo scan\"",
+      "disposition": "approved",
+      "kind": "addtext_story_option",
+      "command_families": [
+        "AddText",
+        "SetStoryOption"
+      ],
+      "dispatch_note": "由 tOffPatrolBegin（BeginFleetEncounter）置 $transponderOffConv = true 后 OpenComms 触发 OpenCommLink（!$entity.patrolAllowTOff、$entity.transponderOffConv score:100）；同行 $options（0:tOff_comply / 1:avoid_scan / 2:tOff_refuse）已 verified_write。",
+      "visibility_note": "AddText 在对话文本面板追加巡逻队喊话（保留转义内引号 \\\" 与 $faction）；SetStoryOption 为 avoid_scan 绑定故事点确认与日志 \"说服对方以避免货物扫描\"。",
+      "semantic_note": "RC8 与 RC9 全字段及 AdjustRep/AdjustRepActivePerson/SetStoryOption 非显示参数一致；对白及故事日志语义忠实。",
+      "lock_note": "无既有守卫锁定（rule_body_greetings_rc9 属历史预置重放脚本而非 audit_rc9_data_dispositions 活锁）；无 terms 重叠。",
+      "proposed_script": "AddText \"\\\"在 $faction 疆域内关闭应答器航行属于违法行为。现特此命令你们打开应答器，立即表明身份，并接受货物扫描排查违禁品与走私行为。\\\"\"\nAdjustRep $faction.id TRANSPONDER_OFF\nAdjustRepActivePerson TRANSPONDER_OFF\nSetStoryOption avoid_scan 1 avoidCargoScan ui_char_spent_story_point \"说服对方以避免货物扫描\""
+    },
+    {
+      "index": 1353,
+      "key": "rules.csv#tOffPatrolOpenCommUnknown$script",
+      "rule_id": "tOffPatrolOpenCommUnknown",
+      "trigger": "OpenCommLink",
+      "conditions": "!$entity.patrolAllowTOff\n$entity.transponderOffConv score:100\n!$entity.knowsWhoPlayerIs",
+      "notes": "",
+      "same_row_text_state": "empty",
+      "same_row_options_state": "verified_write",
+      "paired_keys": [
+        "rules.csv#tOffPatrolOpenCommUnknown$options"
+      ],
+      "rc8_source_script": "AddText \"\\\"Unknown $shipOrFleet, identify yourself! Running with the transponder off in $faction space is against the law. You're hereby ordered to turn your transponder on and submit to a cargo scan.\\\"\"\nAdjustRep $faction.id TRANSPONDER_OFF\nAdjustRepActivePerson TRANSPONDER_OFF\nSetStoryOption avoid_scan 1 avoidCargoScan ui_char_spent_story_point \"Talked your way out of a cargo scan\"",
+      "rc8_translation_script": "AddText \"\\\"不明$shipOrFleet，立即表明你们的身份！在 $faction 疆域内关闭应答器航行属于违法行为。现特此命令你们打开应答器并接受货物扫描。\\\"\"\nAdjustRep $faction.id TRANSPONDER_OFF\nAdjustRepActivePerson TRANSPONDER_OFF\nSetStoryOption avoid_scan 1 avoidCargoScan ui_char_spent_story_point \"说服对方以避免货物扫描\"",
+      "rc9_stock_script": "AddText \"\\\"Unknown $shipOrFleet, identify yourself! Running with the transponder off in $faction space is against the law. You're hereby ordered to turn your transponder on and submit to a cargo scan.\\\"\"\nAdjustRep $faction.id TRANSPONDER_OFF\nAdjustRepActivePerson TRANSPONDER_OFF\nSetStoryOption avoid_scan 1 avoidCargoScan ui_char_spent_story_point \"Talked your way out of a cargo scan\"",
+      "disposition": "approved",
+      "kind": "addtext_story_option",
+      "command_families": [
+        "AddText",
+        "SetStoryOption"
+      ],
+      "dispatch_note": "OpenCommLink（!$entity.patrolAllowTOff、$entity.transponderOffConv score:100、!$entity.knowsWhoPlayerIs），较 tOffPatrolOpenComm 多 1 条条件优先匹配未知玩家舰队；同行 $options 已 verified_write。",
+      "visibility_note": "AddText 保留 \\\" 与 $shipOrFleet、$faction；SetStoryOption 绑定 avoid_scan 故事点日志 \"说服对方以避免货物扫描\"。",
+      "semantic_note": "RC8 与 RC9 全字段及控制参数一致；语义准确完整。",
+      "lock_note": "无既有守卫锁定；无 terms 重叠。",
+      "proposed_script": "AddText \"\\\"不明$shipOrFleet，立即表明你们的身份！在 $faction 疆域内关闭应答器航行属于违法行为。现特此命令你们打开应答器并接受货物扫描。\\\"\"\nAdjustRep $faction.id TRANSPONDER_OFF\nAdjustRepActivePerson TRANSPONDER_OFF\nSetStoryOption avoid_scan 1 avoidCargoScan ui_char_spent_story_point \"说服对方以避免货物扫描\""
+    },
+    {
+      "index": 1355,
+      "key": "rules.csv#tOffPatrolOpenCommTOn$script",
+      "rule_id": "tOffPatrolOpenCommTOn",
+      "trigger": "OpenCommLink",
+      "conditions": "!$entity.patrolAllowTOff\n$entity.transponderOffConv score:100\n$player.transponderOn",
+      "notes": "",
+      "same_row_text_state": "empty",
+      "same_row_options_state": "verified_write",
+      "paired_keys": [
+        "rules.csv#tOffPatrolOpenCommTOn$options"
+      ],
+      "rc8_source_script": "AddText \"\\\"Running with the transponder off in $faction space is against the law. Don't think you can just turn it back on and avoid our attention - you're hereby ordered to submit to a cargo scan.\\\"\"\nAdjustRep $faction.id TRANSPONDER_OFF\nAdjustRepActivePerson TRANSPONDER_OFF\nSetStoryOption avoid_scan 1 avoidCargoScan ui_char_spent_story_point \"Talked your way out of a cargo scan\"",
+      "rc8_translation_script": "AddText \"\\\"在 $faction 疆域内关闭应答器航行属于违法行为。别以为你们可以就凭重新打开它来躲开我们的注意，现特此命令你们接受货物扫描。\\\"\"\nAdjustRep $faction.id TRANSPONDER_OFF\nAdjustRepActivePerson TRANSPONDER_OFF\nSetStoryOption avoid_scan 1 avoidCargoScan ui_char_spent_story_point \"说服对方以避免货物扫描\"",
+      "rc9_stock_script": "AddText \"\\\"Running with the transponder off in $faction space is against the law. Don't think you can just turn it back on and avoid our attention - you're hereby ordered to submit to a cargo scan.\\\"\"\nAdjustRep $faction.id TRANSPONDER_OFF\nAdjustRepActivePerson TRANSPONDER_OFF\nSetStoryOption avoid_scan 1 avoidCargoScan ui_char_spent_story_point \"Talked your way out of a cargo scan\"",
+      "disposition": "approved",
+      "kind": "addtext_story_option",
+      "command_families": [
+        "AddText",
+        "SetStoryOption"
+      ],
+      "dispatch_note": "OpenCommLink（!$entity.patrolAllowTOff、$entity.transponderOffConv score:100、$player.transponderOn），优先匹配被发现关闭应答器后临时打开的玩家舰队；同行 $options 已 verified_write。",
+      "visibility_note": "AddText 保留 \\\" 与 $faction；SetStoryOption 绑定 avoid_scan 故事点日志 \"说服对方以避免货物扫描\"。",
+      "semantic_note": "RC8 与 RC9 全字段及控制参数一致；语义准确完整。",
+      "lock_note": "无既有守卫锁定；无 terms 重叠。",
+      "proposed_script": "AddText \"\\\"在 $faction 疆域内关闭应答器航行属于违法行为。别以为你们可以就凭重新打开它来躲开我们的注意，现特此命令你们接受货物扫描。\\\"\"\nAdjustRep $faction.id TRANSPONDER_OFF\nAdjustRepActivePerson TRANSPONDER_OFF\nSetStoryOption avoid_scan 1 avoidCargoScan ui_char_spent_story_point \"说服对方以避免货物扫描\""
+    },
+    {
+      "index": 1379,
+      "key": "rules.csv#cargoScanFirstComms$script",
+      "rule_id": "cargoScanFirstComms",
+      "trigger": "OpenCommLink",
+      "conditions": "$entity.cargoScanConv score:100",
+      "notes": "",
+      "same_row_text_state": "empty",
+      "same_row_options_state": "verified_write",
+      "paired_keys": [
+        "rules.csv#cargoScanFirstComms$options"
+      ],
+      "rc8_source_script": "AddText \"\\\"Attention: your fleet matches the profile of a suspected smuggler posted by $marketName authorities. You're hereby ordered to submit to a cargo scan.\\\"\"\nSetStoryOption avoid_scan 1 avoidCargoScan ui_char_spent_story_point \"Talked your way out of a cargo scan\"",
+      "rc8_translation_script": "AddText \"\\\"注意：你的舰队特征与 $marketName 当局公布的走私嫌疑人资料相吻合。特此命令你接受货物扫描。\\\"\"\nSetStoryOption avoid_scan 1 avoidCargoScan ui_char_spent_story_point \"说服对方以避免货物扫描\"",
+      "rc9_stock_script": "AddText \"\\\"Attention: your fleet matches the profile of a suspected smuggler posted by $marketName authorities. You're hereby ordered to submit to a cargo scan.\\\"\"\nSetStoryOption avoid_scan 1 avoidCargoScan ui_char_spent_story_point \"Talked your way out of a cargo scan\"",
+      "disposition": "approved",
+      "kind": "addtext_story_option",
+      "command_families": [
+        "AddText",
+        "SetStoryOption"
+      ],
+      "dispatch_note": "由 cargoScanInitial（BeginFleetEncounter，$pursuePlayer_smugglingScan score:50）置 $cargoScanConv = true 后 OpenComms 触发 OpenCommLink（$entity.cargoScanConv score:100）；同行 $options 已 verified_write。",
+      "visibility_note": "AddText 保留 \\\" 与 $marketName；SetStoryOption 绑定 avoid_scan 故事点日志 \"说服对方以避免货物扫描\"。",
+      "semantic_note": "RC8 与 RC9 全字段及 SetStoryOption 参数一致；语义准确完整。",
+      "lock_note": "无既有守卫锁定；无 terms 重叠。",
+      "proposed_script": "AddText \"\\\"注意：你的舰队特征与 $marketName 当局公布的走私嫌疑人资料相吻合。特此命令你接受货物扫描。\\\"\"\nSetStoryOption avoid_scan 1 avoidCargoScan ui_char_spent_story_point \"说服对方以避免货物扫描\""
+    },
+    {
+      "index": 7353,
+      "key": "rules.csv#asebOpenMHOptionText$script",
+      "rule_id": "asebOpenMHOptionText",
+      "trigger": "UpdateMHOpenOptionText",
+      "conditions": "$id == sebestyen score:1000",
+      "notes": "",
+      "same_row_text_state": "empty",
+      "same_row_options_state": "empty",
+      "paired_keys": [],
+      "rc8_source_script": "SetOptionText mh_open \"Inquire about available jobs\"",
+      "rc8_translation_script": "SetOptionText mh_open \"询问可提供的任务\"",
+      "rc9_stock_script": "SetOptionText mh_open \"Inquire about available jobs\"",
+      "disposition": "approved",
+      "kind": "set_option_text",
+      "command_families": [
+        "SetOptionText"
+      ],
+      "dispatch_note": "addMHubOption（PopulateOptions）先向选项面板添加 5:mh_open:$mh_openOptionText，再经 FireBest UpdateMHOpenOptionText 命中学术院长助手规则 asebOpenMHOptionText（$id == sebestyen score:1000），最后执行 SetOptionText mh_open \"询问可提供的任务\"。",
+      "visibility_note": "SetOptionText.execute 直接调用 OptionPanelAPI.setOptionText(\"询问可提供的任务\", \"mh_open\") 覆盖 Sebestyen 处任务枢纽入口标签；选中后触发 asebMHOpenText 等规则。",
+      "semantic_note": "RC8 与 RC9 全字段同源，ParaTranz 现库已处于 stage:5，\"询问可提供的任务\" 忠实原义且不带口语引号（与英文无内引号一致）。",
+      "lock_note": "无既有守卫锁定；无 terms 重叠。",
+      "proposed_script": "SetOptionText mh_open \"询问可提供的任务\""
+    },
+    {
+      "index": 7454,
+      "key": "rules.csv#gaDataGiveDataNegotiateAcceptCoords$script",
+      "rule_id": "gaDataGiveDataNegotiateAcceptCoords",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == gaData_acceptOffer\n!$global.gaData_gotData",
+      "notes": "",
+      "same_row_text_state": "verified_write",
+      "same_row_options_state": "empty",
+      "paired_keys": [
+        "rules.csv#gaDataGiveDataNegotiateAcceptCoords$text"
+      ],
+      "rc8_source_script": "AddCredits $gaData_piratePayment\n$global.gaData_gaveCoordsToPirates = true\nCall $global.gaData_ref updateStage\nMakeOtherFleetNonHostile gaData true\nMakeOtherFleetDoThing $gaData_planetId 2 \"retrieving data from the ruins\" true\nMakeOtherFleetGoAway false\nEndConversation\nShowDefaultVisual",
+      "rc8_translation_script": "AddCredits $gaData_piratePayment\n$global.gaData_gaveCoordsToPirates = true\nCall $global.gaData_ref updateStage\nMakeOtherFleetNonHostile gaData true\nMakeOtherFleetDoThing $gaData_planetId 2 \"从残骸获取数据\" true\nMakeOtherFleetGoAway false\nEndConversation\nShowDefaultVisual",
+      "rc9_stock_script": "AddCredits $gaData_piratePayment\n$global.gaData_gaveCoordsToPirates = true\nCall $global.gaData_ref updateStage\nMakeOtherFleetNonHostile gaData true\nMakeOtherFleetDoThing $gaData_planetId 2 \"retrieving data from the ruins\" true\nMakeOtherFleetGoAway false\nEndConversation\nShowDefaultVisual",
+      "disposition": "approved",
+      "kind": "make_other_fleet_do_thing",
+      "command_families": [
+        "MakeOtherFleetDoThing"
+      ],
+      "dispatch_note": "由 gaDataGiveDataNegotiate2 发布 gaData_acceptOffer:接受，在 !$global.gaData_gotData 时经 DialogOptionSelected 触发；同行 $text 已于基线 verified_write。",
+      "visibility_note": "MakeOtherFleetDoThing.execute 调用 addAssignment(ORBIT_PASSIVE, $gaData_planetId, 2.0f, \"从残骸获取数据\") 在星图显示海盗舰队当前行动；其余 7 行控制与数值参数保持不变。",
+      "semantic_note": "RC8 与 RC9 全字段同源；\"从残骸获取数据\" 与同任务 gaDataOfferOption（\"$gaData_planetName 上残骸\"）术语一致。",
+      "lock_note": "无既有守卫锁定（rc9_simple_text8 仅锁 gaDataPirateConvBeforeGotData/AfterGotData 与 gaDataGiveCoordsSel，未锁本规则）；无 terms 重叠。",
+      "proposed_script": "AddCredits $gaData_piratePayment\n$global.gaData_gaveCoordsToPirates = true\nCall $global.gaData_ref updateStage\nMakeOtherFleetNonHostile gaData true\nMakeOtherFleetDoThing $gaData_planetId 2 \"从残骸获取数据\" true\nMakeOtherFleetGoAway false\nEndConversation\nShowDefaultVisual"
+    },
+    {
+      "index": 11176,
+      "key": "rules.csv#anhDiktatPatrolGreeting$script",
+      "rule_id": "anhDiktatPatrolGreeting",
+      "trigger": "OpenCommLink",
+      "conditions": "$entity.anh_diktatPatrol score:1000\nCall $global.anh_ref updateData",
+      "notes": "",
+      "same_row_text_state": "pending",
+      "same_row_options_state": "verified_write",
+      "paired_keys": [
+        "rules.csv#anhDiktatPatrolGreeting$text",
+        "rules.csv#anhDiktatPatrolGreeting$options"
+      ],
+      "rc8_source_script": "Call $entity.ahn_ref makeUnimportant\nSetStoryOption anh_diktatPatrolBluff general \"Bluffed Sindrian Diktat patrol about charitably transporting sand farmers from Asharu\"",
+      "rc8_translation_script": "Call $entity.ahn_ref makeUnimportant\nSetStoryOption anh_diktatPatrolBluff general \"用搭载 Asharu 沙漠农夫做慈善为借口糊弄 辛达强权 巡逻队。\"",
+      "rc9_stock_script": "Call $entity.ahn_ref makeUnimportant\nSetStoryOption anh_diktatPatrolBluff general \"Bluffed Sindrian Diktat patrol about charitably transporting sand farmers from Asharu\"",
+      "disposition": "approved",
+      "kind": "set_story_option",
+      "command_families": [
+        "SetStoryOption"
+      ],
+      "dispatch_note": "由 anhDiktatPatrolEncounter（BeginFleetEncounter）HailPlayer 后触发 OpenCommLink（$entity.anh_diktatPatrol score:1000、Call $global.anh_ref updateData）；同行 $options 已 verified_write（含 anh_diktatPatrolBluff）。",
+      "visibility_note": "SetStoryOption 为 anh_diktatPatrolBluff 绑定故事点日志 \"用搭载 Asharu 沙漠农夫做慈善为借口糊弄 辛达强权 巡逻队。\"；首行保留原版 Call $entity.ahn_ref makeUnimportant。",
+      "semantic_note": "不依赖同行尚在 5bd0041c draft 留审的 $text（#11177 仅 officers->officer 改词且脚本无高亮耦合）；下游 anhDiktatPatrolBluff* 确为伪造舱单蒙骗巡逻队，\"糊弄\" 语义忠实。",
+      "lock_note": "无 audit_rc9_data_dispositions 活锁（rc9_anh_delivery 仅见证 BothEnd/QuestEnd 等，未锁本规则；rule_options_state 属历史单批脚本，同类 GS_* 亦已由 rc9_display_assignments 独立复用）；无 terms 重叠。",
+      "proposed_script": "Call $entity.ahn_ref makeUnimportant\nSetStoryOption anh_diktatPatrolBluff general \"用搭载 Asharu 沙漠农夫做慈善为借口糊弄 辛达强权 巡逻队。\""
+    },
+    {
+      "index": 11195,
+      "key": "rules.csv#anhDiktatPatrolAgainOptionC$script",
+      "rule_id": "anhDiktatPatrolAgainOptionC",
+      "trigger": "ANHDiktatPatrolAgainOptions",
+      "conditions": "",
+      "notes": "",
+      "same_row_text_state": "empty",
+      "same_row_options_state": "verified_write",
+      "paired_keys": [
+        "rules.csv#anhDiktatPatrolAgainOptionC$options"
+      ],
+      "rc8_source_script": "SetStoryOption anh_diktatPatrolBluff general \"Bluffed Sindrian Diktat patrol about charitably transporting sand farmers from Asharu\"",
+      "rc8_translation_script": "SetStoryOption anh_diktatPatrolBluff general \"用搭载 Asharu 沙漠农夫做慈善为借口糊弄过了 辛达强权 巡逻队。\"",
+      "rc9_stock_script": "SetStoryOption anh_diktatPatrolBluff general \"Bluffed Sindrian Diktat patrol about charitably transporting sand farmers from Asharu\"",
+      "disposition": "approved",
+      "kind": "set_story_option",
+      "command_families": [
+        "SetStoryOption"
+      ],
+      "dispatch_note": "由 anhDiktatPatrolStall4 -> anhDiktatPatrolGreetingAgain 经 FireAll ANHDiktatPatrolAgainOptions 触发；同行 $options（anh_diktatPatrolBluff）已 verified_write。",
+      "visibility_note": "SetStoryOption 为 anh_diktatPatrolBluff 绑定故事点日志 \"用搭载 Asharu 沙漠农夫做慈善为借口糊弄过了 辛达强权 巡逻队。\"。",
+      "semantic_note": "RC8 与 RC9 全字段同源；下游确为伪造舱单蒙骗巡逻队，\"糊弄过了\" 语义准确。",
+      "lock_note": "无既有守卫锁定；无 terms 重叠。",
+      "proposed_script": "SetStoryOption anh_diktatPatrolBluff general \"用搭载 Asharu 沙漠农夫做慈善为借口糊弄过了 辛达强权 巡逻队。\""
+    },
+    {
+      "index": 11198,
+      "key": "rules.csv#anhDiktatPatrolRights$script",
+      "rule_id": "anhDiktatPatrolRights",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == anh_diktatPatrolRights",
+      "notes": "",
+      "same_row_text_state": "verified_write",
+      "same_row_options_state": "verified_write",
+      "paired_keys": [
+        "rules.csv#anhDiktatPatrolRights$text",
+        "rules.csv#anhDiktatPatrolRights$options"
+      ],
+      "rc8_source_script": "SetStoryOption anh_diktatPatrolBluff general \"Bluffed Sindrian Diktat patrol about charitably transporting sand farmers from Asharu\"",
+      "rc8_translation_script": "SetStoryOption anh_diktatPatrolBluff general \"糊弄 辛达强权 巡逻队，说你在为慈善事业帮忙运输 Asharu 的沙漠农夫们。\"",
+      "rc9_stock_script": "SetStoryOption anh_diktatPatrolBluff general \"Bluffed Sindrian Diktat patrol about charitably transporting sand farmers from Asharu\"",
+      "disposition": "approved",
+      "kind": "set_story_option",
+      "command_families": [
+        "SetStoryOption"
+      ],
+      "dispatch_note": "由 anhDiktatPatrolGreeting 或 anhDiktatPatrolAgainOptionD 发布 anh_diktatPatrolRights 后经 DialogOptionSelected 触发；同行 $text/$options 均已 verified_write。",
+      "visibility_note": "SetStoryOption 为本屏发布的 anh_diktatPatrolBluff 绑定故事点日志 \"糊弄 辛达强权 巡逻队，说你在为慈善事业帮忙运输 Asharu 的沙漠农夫们。\"。",
+      "semantic_note": "RC8 与 RC9 全字段同源；语义准确。",
+      "lock_note": "无 audit_rc9_data_dispositions 活锁（rule_options_state 属历史单批脚本）；无 terms 重叠。",
+      "proposed_script": "SetStoryOption anh_diktatPatrolBluff general \"糊弄 辛达强权 巡逻队，说你在为慈善事业帮忙运输 Asharu 的沙漠农夫们。\""
+    },
+    {
+      "index": 11201,
+      "key": "rules.csv#anhDiktatPatrolSearch$script",
+      "rule_id": "anhDiktatPatrolSearch",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == anh_diktatPatrolSearch",
+      "notes": "",
+      "same_row_text_state": "verified_write",
+      "same_row_options_state": "verified_write",
+      "paired_keys": [
+        "rules.csv#anhDiktatPatrolSearch$text",
+        "rules.csv#anhDiktatPatrolSearch$options"
+      ],
+      "rc8_source_script": "ApplyCRDamage $entity.fleetPoints 0.4 3 \"Vindictive search\"",
+      "rc8_translation_script": "ApplyCRDamage $entity.fleetPoints 0.4 3 \"报复性搜查\"",
+      "rc9_stock_script": "ApplyCRDamage $entity.fleetPoints 0.4 3 \"Vindictive search\"",
+      "disposition": "approved",
+      "kind": "apply_cr_damage",
+      "command_families": [
+        "ApplyCRDamage"
+      ],
+      "dispatch_note": "由 anhDiktatPatrolRights 发布 anh_diktatPatrolSearch:允许检查 后经 DialogOptionSelected 触发；同行 $text/$options 均已 verified_write。",
+      "visibility_note": "ApplyCRDamage.execute 调用 RepairTrackerAPI.applyCREvent(-crLoss, \"报复性搜查\")，在战备变动记录及提示中显示原因文本 \"报复性搜查\"；数值参数 ($entity.fleetPoints 0.4 3) 不变。",
+      "semantic_note": "RC8 与 RC9 全字段同源；\"报复性搜查\" 精确对应 \"Vindictive search\"。",
+      "lock_note": "无既有守卫锁定；无 terms 重叠。",
+      "proposed_script": "ApplyCRDamage $entity.fleetPoints 0.4 3 \"报复性搜查\""
+    },
+    {
+      "index": 11523,
+      "key": "rules.csv#plEnforcerComplySel$script",
+      "rule_id": "plEnforcerComplySel",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == plEnforcerComply",
+      "notes": "",
+      "same_row_text_state": "verified_write",
+      "same_row_options_state": "verified_write",
+      "paired_keys": [
+        "rules.csv#plEnforcerComplySel$text",
+        "rules.csv#plEnforcerComplySel$options"
+      ],
+      "rc8_source_script": "ShowImageVisual quartermaster\nMakeOtherFleetPreventDisengage hassle false\nApplyCRDamage $entity.fleetPoints 0.2 1 \"Persean League inspection\"",
+      "rc8_translation_script": "ShowImageVisual quartermaster\nMakeOtherFleetPreventDisengage hassle false\nApplyCRDamage $entity.fleetPoints 0.2 1 \"英仙座联盟 检查\"",
+      "rc9_stock_script": "ShowImageVisual quartermaster\nMakeOtherFleetPreventDisengage hassle false\nApplyCRDamage $entity.fleetPoints 0.2 1 \"Persean League inspection\"",
+      "disposition": "approved",
+      "kind": "apply_cr_damage",
+      "command_families": [
+        "ApplyCRDamage"
+      ],
+      "dispatch_note": "由 plEnforcerComms/Weaker -> PLEnforcerOptions 发布 plEnforcerComply:配合审查 后经 DialogOptionSelected 触发；同行 $text/$options 均已 verified_write。",
+      "visibility_note": "ApplyCRDamage.execute 记录战备损失事件原因 \"英仙座联盟 检查\"；ShowImageVisual 与 MakeOtherFleetPreventDisengage 及数值参数 (0.2 1) 不变。",
+      "semantic_note": "RC8 与 RC9 全字段同源；保留 RC8 原有势力空格格式 \"英仙座联盟 检查\"（与 rc9_revised_script_reuse #3338 一致），不自行改译。",
+      "lock_note": "无既有守卫锁定；无 terms 重叠。",
+      "proposed_script": "ShowImageVisual quartermaster\nMakeOtherFleetPreventDisengage hassle false\nApplyCRDamage $entity.fleetPoints 0.2 1 \"英仙座联盟 检查\""
+    },
+    {
+      "index": 11545,
+      "key": "rules.csv#plArmadaComms$script",
+      "rule_id": "plArmadaComms",
+      "trigger": "OpenCommLink",
+      "conditions": "$entity.PLB_isBlockading score:1000\n$entity.PLB_armada",
+      "notes": "",
+      "same_row_text_state": "verified_write",
+      "same_row_options_state": "verified_write",
+      "paired_keys": [
+        "rules.csv#plArmadaComms$text",
+        "rules.csv#plArmadaComms$options"
+      ],
+      "rc8_source_script": "$entity.ignorePlayerCommRequests = true 7\nShowPersonVisual\nShowMapMarker kazeron Kazeron \"You can go to Kazeron to negotiate League membership and an end to the blockade.\"",
+      "rc8_translation_script": "$entity.ignorePlayerCommRequests = true 7\nShowPersonVisual\nShowMapMarker kazeron Kazeron \"你可以去 Kazeron 与联盟谈判，商讨加入联盟以及解除封锁的事宜。\"",
+      "rc9_stock_script": "$entity.ignorePlayerCommRequests = true 7\nShowPersonVisual\nShowMapMarker kazeron Kazeron \"You can go to Kazeron to negotiate League membership and an end to the blockade.\"",
+      "disposition": "approved",
+      "kind": "show_map_marker",
+      "command_families": [
+        "ShowMapMarker"
+      ],
+      "dispatch_note": "由 PerseanLeagueBlockade 舰队（$PLB_isBlockading、$PLB_armada）在玩家打开通讯时触发 OpenCommLink；同行 $text/$options 均已 verified_write。",
+      "visibility_note": "ShowMapMarker.execute 解析实体 kazeron（见 data/campaign/econ/thule.json），调用 VisualPanelAPI.showMapMarker 展示标题 Kazeron 与说明 \"你可以去 Kazeron 与联盟谈判，商讨加入联盟以及解除封锁的事宜。\"。",
+      "semantic_note": "RC8 与 RC9 全字段同源；仅翻译第 3 参说明文本，实体 ID kazeron 与标题 Kazeron 保留原样。",
+      "lock_note": "无既有守卫锁定；无 terms 重叠。",
+      "proposed_script": "$entity.ignorePlayerCommRequests = true 7\nShowPersonVisual\nShowMapMarker kazeron Kazeron \"你可以去 Kazeron 与联盟谈判，商讨加入联盟以及解除封锁的事宜。\""
+    },
+    {
+      "index": 11980,
+      "key": "rules.csv#hegInvestigatorComplySelWk$script",
+      "rule_id": "hegInvestigatorComplySelWk",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == hegInvestigationComply\n$entity.relativeStrength < 0",
+      "notes": "# a weaker fleet will be less destructive, let's say.",
+      "same_row_text_state": "verified_write",
+      "same_row_options_state": "verified_write",
+      "paired_keys": [
+        "rules.csv#hegInvestigatorComplySelWk$text",
+        "rules.csv#hegInvestigatorComplySelWk$options"
+      ],
+      "rc8_source_script": "ShowImageVisual quartermaster\nMakeOtherFleetPreventDisengage hassle false\nApplyCRDamage $entity.fleetPoints 0.1 1 \"Hegemony investigation\"",
+      "rc8_translation_script": "ShowImageVisual quartermaster\nMakeOtherFleetPreventDisengage hassle false\nApplyCRDamage $entity.fleetPoints 0.1 1 \"霸主调查\"",
+      "rc9_stock_script": "ShowImageVisual quartermaster\nMakeOtherFleetPreventDisengage hassle false\nApplyCRDamage $entity.fleetPoints 0.1 1 \"Hegemony investigation\"",
+      "disposition": "approved",
+      "kind": "apply_cr_damage",
+      "command_families": [
+        "ApplyCRDamage"
+      ],
+      "dispatch_note": "由 hegInvestigatorCommsWeaker -> HegInvestigatorOptions 发布 hegInvestigationComply:配合审查 后在 $entity.relativeStrength < 0 时触发；同行 $text/$options 均已 verified_write。",
+      "visibility_note": "ApplyCRDamage.execute 记录战备损失事件原因 \"霸主调查\"；ShowImageVisual、MakeOtherFleetPreventDisengage 与数值参数 (0.1 1) 不变。",
+      "semantic_note": "RC8 与 RC9 全字段同源；\"霸主调查\" 精确对应 \"Hegemony investigation\"。",
+      "lock_note": "无既有守卫锁定；无 terms 重叠。",
+      "proposed_script": "ShowImageVisual quartermaster\nMakeOtherFleetPreventDisengage hassle false\nApplyCRDamage $entity.fleetPoints 0.1 1 \"霸主调查\""
+    },
+    {
+      "index": 11985,
+      "key": "rules.csv#hegInvestigatorComplySel$script",
+      "rule_id": "hegInvestigatorComplySel",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == hegInvestigationComply",
+      "notes": "",
+      "same_row_text_state": "verified_write",
+      "same_row_options_state": "verified_write",
+      "paired_keys": [
+        "rules.csv#hegInvestigatorComplySel$text",
+        "rules.csv#hegInvestigatorComplySel$options"
+      ],
+      "rc8_source_script": "ShowImageVisual quartermaster\nMakeOtherFleetPreventDisengage hassle false\nApplyCRDamage $entity.fleetPoints 0.2 1 \"Hegemony investigation\"",
+      "rc8_translation_script": "ShowImageVisual quartermaster\nMakeOtherFleetPreventDisengage hassle false\nApplyCRDamage $entity.fleetPoints 0.2 1 \"霸主调查\"",
+      "rc9_stock_script": "ShowImageVisual quartermaster\nMakeOtherFleetPreventDisengage hassle false\nApplyCRDamage $entity.fleetPoints 0.2 1 \"Hegemony investigation\"",
+      "disposition": "approved",
+      "kind": "apply_cr_damage",
+      "command_families": [
+        "ApplyCRDamage"
+      ],
+      "dispatch_note": "由 hegInvestigatorComms -> HegInvestigatorOptions 发布 hegInvestigationComply:配合审查 后在 $entity.relativeStrength >= 0 时触发；同行 $text/$options 均已 verified_write。",
+      "visibility_note": "ApplyCRDamage.execute 记录战备损失事件原因 \"霸主调查\"；ShowImageVisual、MakeOtherFleetPreventDisengage 与数值参数 (0.2 1) 不变。",
+      "semantic_note": "RC8 与 RC9 全字段同源；\"霸主调查\" 精确对应 \"Hegemony investigation\"。",
+      "lock_note": "无既有守卫锁定；无 terms 重叠。",
+      "proposed_script": "ShowImageVisual quartermaster\nMakeOtherFleetPreventDisengage hassle false\nApplyCRDamage $entity.fleetPoints 0.2 1 \"霸主调查\""
+    }
+  ],
+  "held": [
+    {
+      "index": 1357,
+      "key": "rules.csv#tOffPatrolOpenCommNotFirstTime$script",
+      "rule_id": "tOffPatrolOpenCommNotFirstTime",
+      "trigger": "OpenCommLink",
+      "conditions": "!$entity.patrolAllowTOff\n$entity.transponderOffConv score:100\n$entity.sawPlayerWithTOffCount == 2.0 score:10\n$entity.relativeStrength >= 0",
+      "notes": "",
+      "same_row_text_state": "empty",
+      "same_row_options_state": "verified_write",
+      "paired_keys": [
+        "rules.csv#tOffPatrolOpenCommNotFirstTime$options"
+      ],
+      "rc8_source_script": "AddText\"\\\"I told you last time to keep your transponder on.\\\"\"\nAdjustRep $faction.id TRANSPONDER_OFF\nAdjustRepActivePerson TRANSPONDER_OFF\nAddText \"The comm link is cut before you have a chance to respond.\"\n$entity.ignorePlayerCommRequests = true 0\nunset $entity.transponderOffConv\n#MakeHostileWhileTOff tOff true 7\nMakeOtherFleetHostile tOff true 7",
+      "rc8_translation_script": "AddText\"\\\"我和你说了要让你的应答器一直开着。\\\"\"\nAdjustRep $faction.id TRANSPONDER_OFF\nAdjustRepActivePerson TRANSPONDER_OFF\nAddText \"没等你做出回应，通讯链接就被切断了。\"\n$entity.ignorePlayerCommRequests = true 0\nunset $entity.transponderOffConv\n#MakeHostileWhileTOff tOff true 7\nMakeOtherFleetHostile tOff true 7",
+      "rc9_stock_script": "AddText\"\\\"I told you last time to keep your transponder on.\\\"\"\nAdjustRep $faction.id TRANSPONDER_OFF\nAdjustRepActivePerson TRANSPONDER_OFF\nAddText \"The comm link is cut before you have a chance to respond.\"\n$entity.ignorePlayerCommRequests = true 0\nunset $entity.transponderOffConv\n#MakeHostileWhileTOff tOff true 7\nMakeOtherFleetHostile tOff true 7",
+      "disposition": "held",
+      "hold_category": "hold_existing_lock",
+      "kind": "addtext_no_space",
+      "lock_note": "受 audit_rc9_data_dispositions.py 强制调用的 rc9_rule_options_review20/guards.py 锁定：因同规则 $options 属 review20 8 条核准项，CONTROL_FIELDS=(\"id\",\"trigger\",\"conditions\",\"script\") 要求 script 必须等于 RC9 stock。",
+      "semantic_note": "RC8 旧译首行保留 AddText\"...\" 无空格写法（Misc.tokenize 按未转义引号截断为 2 token），且漏译 \"last time\"（\"上次\"）；保留 #MakeHostileWhileTOff 注释。",
+      "dispatch_note": "OpenCommLink（!$entity.patrolAllowTOff、$entity.transponderOffConv score:100、$entity.sawPlayerWithTOffCount == 2.0 score:10、$entity.relativeStrength >= 0）可达；同行 $options 在 review20 中已写入 cutCommLinkNoText:继续。",
+      "visibility_note": "AddText 在对话面板显示两段文本；因现有守卫锁死而不得写入。",
+      "hold_reason": "已被 rc9_rule_options_review20/guards.py（verify_review20_options_overlay）锁定 script 须等于 RC9 原版，且首行存在无空格 AddText\"...\" 与漏译 \"last time\"（上次），保留 pending 不写入。"
+    },
+    {
+      "index": 7440,
+      "key": "rules.csv#gaDataPirateConvBeforeGotData$script",
+      "rule_id": "gaDataPirateConvBeforeGotData",
+      "trigger": "GADataPirateConvStart",
+      "conditions": "!$global.gaData_gotData",
+      "notes": "",
+      "same_row_text_state": "verified_write",
+      "same_row_options_state": "verified_write",
+      "paired_keys": [
+        "rules.csv#gaDataPirateConvBeforeGotData$text",
+        "rules.csv#gaDataPirateConvBeforeGotData$options",
+        "rules.csv#gaDataGiveDataNegotiate2$text"
+      ],
+      "rc8_source_script": "$transmitNoun = \"these coordinates\" 0\nSetStoryOption gaData_bluff 1 gaData_bluff general \"Bluffed pirates into giving you supplies and fuel\"",
+      "rc8_translation_script": "$transmitNoun = \"这些坐标\" 0\nSetStoryOption gaData_bluff 1 gaData_bluff general \"威胁海盗提供燃料和补给\"",
+      "rc9_stock_script": "$transmitNoun = \"these coordinates\" 0\nSetStoryOption gaData_bluff 1 gaData_bluff general \"Bluffed pirates into giving you supplies and fuel\"",
+      "disposition": "held",
+      "hold_category": "hold_existing_lock_and_semantic",
+      "kind": "var_and_story_option",
+      "lock_note": "受 audit_rc9_data_dispositions.py 强制调用的 rc9_simple_text8/guards.py（WITNESS_NEIGHBOR_CONTROLS）锁定 script 须等于 RC9 stock。",
+      "semantic_note": "SetStoryOption gaData_bluff 日志原文 \"Bluffed pirates into giving you supplies and fuel\" 被旧译作 \"威胁海盗提供燃料和补给\"；而下游 gaDataBluff/gaDataBluff1 实际为玩家假装 速子科技 后勤联系人并对海盗“误解计划变更”装出尴尬来蒙骗（bluff）海盗，并非“威胁”（与 rc9_raid_objective_scripts #7861/#7888/#7997 同类误译）。",
+      "dispatch_note": "GADataPirateConvStart（!$global.gaData_gotData）可达，绑定同规则 $options 中 gaData_bluff 故事点选项；$transmitNoun 供下游 gaDataGiveDataNegotiate2$text 消费。",
+      "visibility_note": "$transmitNoun（\"these coordinates\"）嵌入下游正文；SetStoryOption 日志仅在启用故事点确认与角色日志时显示。",
+      "hold_reason": "双重阻断：（1）被 rc9_simple_text8/guards.py WITNESS_NEIGHBOR_CONTROLS 锁定 script 须等于 RC9 原版；（2）SetStoryOption \"Bluffed pirates...\" 误译为 \"威胁海盗...\"，与下游 gaDataBluff 装腔蒙骗剧情语义不符，须重译后解除锁再审。"
+    },
+    {
+      "index": 7443,
+      "key": "rules.csv#gaDataPirateConvAfterGotData$script",
+      "rule_id": "gaDataPirateConvAfterGotData",
+      "trigger": "GADataPirateConvStart",
+      "conditions": "$global.gaData_gotData",
+      "notes": "",
+      "same_row_text_state": "verified_write",
+      "same_row_options_state": "verified_write",
+      "paired_keys": [
+        "rules.csv#gaDataPirateConvAfterGotData$text",
+        "rules.csv#gaDataPirateConvAfterGotData$options",
+        "rules.csv#gaDataGiveDataNegotiate2$text"
+      ],
+      "rc8_source_script": "$transmitNoun = \"this data\" 0\nSetStoryOption gaData_bluff 1 gaData_bluff general \"Bluffed pirates into giving you supplies and fuel\"",
+      "rc8_translation_script": "$transmitNoun = \"这些数据\" 0\nSetStoryOption gaData_bluff 1 gaData_bluff general \"威胁海盗提供燃料和补给\"",
+      "rc9_stock_script": "$transmitNoun = \"this data\" 0\nSetStoryOption gaData_bluff 1 gaData_bluff general \"Bluffed pirates into giving you supplies and fuel\"",
+      "disposition": "held",
+      "hold_category": "hold_existing_lock_and_semantic",
+      "kind": "var_and_story_option",
+      "lock_note": "受 audit_rc9_data_dispositions.py 强制调用的 rc9_simple_text8/guards.py（RULE_CONTROLS，且未列入 approved_scripts）锁定 script 须等于 RC9 stock。",
+      "semantic_note": "与 #7440 相同：SetStoryOption gaData_bluff 日志原文 \"Bluffed pirates into giving you supplies and fuel\" 被旧译误作 \"威胁海盗提供燃料和补给\"，与下游 gaDataBluff 蒙骗剧情不符。",
+      "dispatch_note": "GADataPirateConvStart（$global.gaData_gotData）可达，绑定同规则 $options 中 gaData_bluff 故事点选项；$transmitNoun 供下游 gaDataGiveDataNegotiate2$text 消费。",
+      "visibility_note": "$transmitNoun（\"this data\"）嵌入下游正文；SetStoryOption 日志仅在启用故事点确认与角色日志时显示。",
+      "hold_reason": "双重阻断：（1）被 rc9_simple_text8/guards.py RULE_CONTROLS 锁定 script 须等于 RC9 原版；（2）SetStoryOption \"Bluffed pirates...\" 误译为 \"威胁海盗...\"，与下游 gaDataBluff 蒙骗剧情语义不符。"
+    },
+    {
+      "index": 7446,
+      "key": "rules.csv#gaDataGiveCoordsSel$script",
+      "rule_id": "gaDataGiveCoordsSel",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == gaData_transmitCoords",
+      "notes": "",
+      "same_row_text_state": "verified_write",
+      "same_row_options_state": "verified_write",
+      "paired_keys": [
+        "rules.csv#gaDataGiveCoordsSel$text",
+        "rules.csv#gaDataGiveCoordsSel$options"
+      ],
+      "rc8_source_script": "$global.gaData_gaveCoordsToPirates = true\nCall $global.gaData_ref updateStage\nMakeOtherFleetNonHostile gaData true\nMakeOtherFleetDoThing $gaData_planetId 2 \"retrieving data from the ruins\" true\nMakeOtherFleetGoAway false",
+      "rc8_translation_script": "$global.gaData_gaveCoordsToPirates = true\nCall $global.gaData_ref updateStage\nMakeOtherFleetNonHostile gaData true\nMakeOtherFleetDoThing $gaData_planetId 2 \"从残骸中获取数据\" true\nMakeOtherFleetGoAway false",
+      "rc9_stock_script": "$global.gaData_gaveCoordsToPirates = true\nCall $global.gaData_ref updateStage\nMakeOtherFleetNonHostile gaData true\nMakeOtherFleetDoThing $gaData_planetId 2 \"retrieving data from the ruins\" true\nMakeOtherFleetGoAway false",
+      "disposition": "held",
+      "hold_category": "hold_existing_lock",
+      "kind": "make_other_fleet_do_thing",
+      "lock_note": "受 audit_rc9_data_dispositions.py 强制调用的 rc9_simple_text8/guards.py（RULE_CONTROLS，且未列入 approved_scripts）锁定 script 须等于 RC9 stock。",
+      "semantic_note": "MakeOtherFleetDoThing 行动文本 \"retrieving data from the ruins\" 旧译作 \"从残骸中获取数据\"，与 #7454 \"从残骸获取数据\" 及 gaDataOfferOption \"残骸\" 一致；但因现有锁而不能在本批旁路写入。",
+      "dispatch_note": "DialogOptionSelected（$option == gaData_transmitCoords）由 gaDataPirateConvBeforeGotData 发布并可达。",
+      "visibility_note": "MakeOtherFleetDoThing 第 3 参经 FleetAssignment.ORBIT_PASSIVE 作为海盗舰队星图行动描述显示。",
+      "hold_reason": "被 rc9_simple_text8/guards.py（RULE_CONTROLS）锁定 script 须等于 RC9 原版，不放宽既有守卫，保留 pending 待与简单正文锁协同处理。"
+    }
+  ]
+}
