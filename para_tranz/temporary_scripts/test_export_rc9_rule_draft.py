@@ -7,6 +7,7 @@ from para_tranz.temporary_scripts.export_rc9_rule_draft import (
     REVIEW_NOTES,
     REVISIONS,
     check_disjoint,
+    check_elek_scope,
     coverage,
     coverage_note,
     coverage_sites,
@@ -30,7 +31,7 @@ class TestRuleDraft(unittest.TestCase):
                 coverage.DEV,
             )
         ]
-        self.assertEqual([len(g) for g in groups], [561, 117, 19, 53, 176])
+        self.assertEqual([len(g) for g in groups], [558, 117, 19, 56, 176])
         self.assertEqual(len(set().union(*groups)), 926)
         self.assertIn(('SD7SyaribayDiscussStartGive2 ', 'text'), groups[0])
         self.assertNotIn(('SD7SyaribayDiscussStartGive2', 'text'), groups[0])
@@ -39,6 +40,22 @@ class TestRuleDraft(unittest.TestCase):
         self.assertIn(('DEVretirementTest', 'text'), groups[4])
         with self.assertRaises(ExportRejected):
             coverage_sites({'options': ['x', 'x']})
+
+    def test_elek_merged_scope(self) -> None:
+        from para_tranz.temporary_scripts.rc9_elek_comms import guards as elek
+
+        approved = set(elek.EXPORT_KEYS)
+        check_elek_scope(approved | {'rules.csv#unrelated$text'})
+        for key in approved:
+            with self.assertRaises(ExportRejected):
+                check_elek_scope(approved - {key})
+        for rid in elek.UNREACHABLE_RULE_IDS:
+            for field in ('text', 'options', 'script'):
+                with self.assertRaises(ExportRejected):
+                    check_elek_scope(approved | {f'rules.csv#{rid}${field}'})
+        self.assertTrue(
+            set(elek.UNREACHABLE_RULE_IDS).isdisjoint(coverage.DRAFT['options'])
+        )
 
     def test_coverage_source_and_route(self) -> None:
         row = dict(
@@ -132,7 +149,9 @@ class TestRuleDraft(unittest.TestCase):
                 key=key,
                 original=source,
                 translation='旧译',
-                stage=5 if index in (4841, 5572, 7717, 8476, 9089, 9226) else 1,
+                stage=5
+                if index in (740, 804, 808, 1529, 4841, 5572, 7717, 8476, 9089, 9226)
+                else 1,
             )
             row = dict(
                 key=key,
@@ -183,6 +202,10 @@ class TestRuleDraft(unittest.TestCase):
         for index in (10121, 11487, 12284, 12287, 12792):
             rule = RECHECK[index][0].removesuffix('$script')
             self.assertEqual(RECHECK[index + 1][0], rule + '$text')
+        reviews = RECHECK | REVISIONS | REVIEW_NOTES
+        for index in (740, 804, 808, 1529, 6586, 8063, 8650, 8659, 11750):
+            rid = RECHECK[index][0].removesuffix('$script')
+            self.assertEqual(reviews[index + 1][0], rid + '$text')
         self.assertTrue(RECHECK.keys().isdisjoint(REVISIONS))
 
     def test_review_note_guards_and_boundaries(self) -> None:

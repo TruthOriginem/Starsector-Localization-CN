@@ -17,6 +17,7 @@ from para_tranz.temporary_scripts.export_rc9_new_rule_terms import (
     read_rules_file,
     rule_rows,
 )
+from para_tranz.temporary_scripts.rc9_elek_comms import guards as elek
 from para_tranz.temporary_scripts.rc9_imoinu_new_terms.export import export_imoinu_terms
 from para_tranz.temporary_scripts.rc9_revised_text_terms.export import review_note
 from para_tranz.temporary_scripts.rc9_revised_text_terms.manifest import (
@@ -238,10 +239,77 @@ OPTION_RECHECK = {
         '保留产业、市场变量和动作 ID。',
     ),
 }
-REVIEWED_STAGE_FIVE = {4841, 5572, 7717, 8476, 9089, 9226}
+REVIEWED_STAGE_FIVE = {740, 804, 808, 1529, 4841, 5572, 7717, 8476, 9089, 9226}
 
 RECHECK = {
     **OPTION_RECHECK,
+    740: (
+        'StrandedInDeepSpace2$script',
+        'SetTextHighlights "Transverse Jump"',
+        '与改源正文联审跳跃能力名及高亮词界，勿带入旧正文残留的右花括号。',
+    ),
+    804: (
+        'marketPostOpenNoTrade$script',
+        'transponder turned off',
+        '与同行正文联审应答器高亮。保留命令后的双空格、交易模式和停靠派发。',
+    ),
+    808: (
+        'marketPostOpenNoTradeOffOpen$script',
+        'turning off your transponder',
+        '与同行正文联审应答器高亮，区分另一条拒绝停靠提示。保留双空格及控制行。',
+    ),
+    1424: (
+        'sal_tutorial_storyPointUse1$script',
+        'appropriate option',
+        '第二段旧译能命中高亮，但残留花括号。核对操作顺序、故事点颜色和词界。',
+    ),
+    1466: (
+        'pods_stabilizeSel$script',
+        'will destabilize the orbit',
+        '旧译第二处高亮紧贴汉字，未命中。核对 $stabilizeDays 与短语的顺序及词界，'
+        '保留成本检查。',
+    ),
+    1529: (
+        'lppHookCurateInfoDump$script',
+        "Pilgrim's Path",
+        '与同行正文两处同名短语联审。保留单个高亮参数，不增补参数。',
+    ),
+    6586: (
+        'gaATGgetScanner5$script',
+        'Highlight "Janus Device"',
+        '联审设备名称高亮及接收提示，区分正文称呼与小字，保留任务阶段和计数。',
+    ),
+    6587: (
+        'gaATGgetScanner5$text',
+        'Janus Device',
+        '旧译设备名后残留右花括号。核对引号、词界和同行高亮。',
+    ),
+    8063: (
+        'gaTJPlanetContactHaveTJ$script',
+        'SetTextHighlights "Transverse Jump"',
+        '与同行正文联审能力名高亮。保留舰队触发、注释与 AddAbility 参数。',
+    ),
+    8650: (
+        'extrOfferTextBar2$script',
+        'Highlight "pirates"',
+        '原版正文报酬在 pirates 之前，按脚本顺序会漏亮报酬。'
+        '联审词序和颜色，保留变量及地图调用。',
+    ),
+    8659: (
+        'extrOfferTextContact3$script',
+        'Highlight "Pathers"',
+        '联审正文与三处高亮的顺序及配色。地图标题旧译在 $extr_marketName 后多出空格。',
+    ),
+    10590: (
+        'sdtuPatrolOptionMutiny$script',
+        'without a fight',
+        '旧提示遗漏 without a fight，联审同行选项和故事点日志，保留两处动作 ID。',
+    ),
+    11750: (
+        'ttMakeDealOptSelContactArroyo2$script',
+        'increased accessibility',
+        '联审同行正文的市场属性短语及高亮词界。',
+    ),
     7471: (
         'gaDAMissionReturn$text',
         'He considers for a moment',
@@ -890,7 +958,7 @@ def coverage_entries(
     ]
     sites = set().union(*groups)
     _require(
-        len(sites) == 926 and list(map(len, groups)) == [561, 117, 19, 53, 176],
+        len(sites) == 926 and list(map(len, groups)) == [558, 117, 19, 56, 176],
         '补查分组重叠或数量不符',
     )
     old, stock, current = [
@@ -956,6 +1024,17 @@ def coverage_entries(
     return result
 
 
+def check_elek_scope(keys: set[str]) -> None:
+    # 专题已核对可达性，补查不得重新带入不可达分支。
+    scope = {
+        f'rules.csv#{rid}${field}'
+        for rid in elek.TARGET_RULE_IDS
+        for field in ('text', 'options', 'script')
+    }
+    drift = (keys & scope) ^ elek.EXPORT_KEYS
+    _require(not drift, f'Elek 通讯合并范围漂移：{sorted(drift)}')
+
+
 def check_disjoint(entries: list[String], receipts: set[str]) -> None:
     keys = {entry.key for entry in entries}
     _require(
@@ -1008,6 +1087,7 @@ def build(core: Path, layer: Path, audit: Path, output: Path) -> None:
             core, layer, work, written | {e.key for e in entries + held}
         )
         check_disjoint(entries + held, written)
+        check_elek_scope({e.key for e in entries + held})
         for name, batch in [('draft', entries), ('recheck', held)]:
             dest = work / 'result' / name / rel
             CsvFile.write_json_strings(dest, batch)

@@ -185,8 +185,7 @@ DRAFT = {
         SD7SmacarioFoundSonsOptsD SD7SmacarioFoundSonsOptsE SD7SmacarioFoundSonsOptsF
         sdtuMacrioIntroHubGalt sdtuMacrioIntroHubA3sd sdtuSafehouseWrapHubOpt0sd
         sdtuPostCadenInterruptionOptsB sdtuNewsEndOptionsSD kpLeonidas
-        ReynardLeavePLcheckSDSEb barPAA0b barPAA1b gaDHOvisitElekIntroMetComms
-        gaDHOabyssEndElekStartComms gaDHOabyssEndElekStartCommsB KOjoveSD7SpostAgent
+        ReynardLeavePLcheckSDSEb barPAA0b barPAA1b KOjoveSD7SpostAgent
         KOjoveSD7SpostAgentSD KOjoveOwe100kOptsPay KOjoveOwe100kOptsB
         KOjoveOwe100kOptsC KOjoveOwe100kOptsD KOjoveOwe100kOptsNeverSel
         BlancAskCryosanctum BlancCryoAccountsA BlancCryoAccountsB
@@ -336,6 +335,8 @@ EXCLUDE = {
     'options': (
         """
         lppVolturnVisitRazedNotSDagain lppVolturnVisitRazedLuddicFirstAgain2
+        gaDHOvisitElekIntroMetComms
+        gaDHOabyssEndElekStartComms gaDHOabyssEndElekStartCommsB
         gaKAFCreturnToAcademy1 gaKAFCreturnToAcademy2 gaKAFCreturnToAcademy3
         gaKAFCreturnToAcademy4 gaKAFCreturnToAcademy5 gaKAFCreturnToAcademy6
         GAKAFCBairdHubA GAKAFCBairdHubB GAKAFCBairdHubC GAKAFCBairdHubD

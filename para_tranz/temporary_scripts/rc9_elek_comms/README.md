@@ -13,7 +13,7 @@
    - `gaDHOvisitElekIntroRejected$options`：`gaDHO_visitElekIntro2y:"I'm $playerName, remember? I've found your sensor array on the Fringe."`（在拒绝邀请并先发现阵列选 `gaDHOjustFoundArrayEndElekB` 后，由 `$global.gaDHO_rejectedOfferChangedMind score:3` 于 `ARRAY_THEN_ELEK` 阶段胜出；相对 RC8 已撤下的 `gaDHOvisitElekIntroz$options` 新增 `remember?` 等改词，不可沿用旧译）。
    - `gaDHOelekGreeting$text`：`VISIT_ELEK` 阶段接受邀请并取消隐藏后，经星站通讯录首次呼叫 Elek 时由 `PickGreeting`（3 条件）胜过 `defaultElekGreeting`（2 条件），含两段 `\nOR\n` 随机变体。
    - `gaDHOelekGreetingAgain$text`：同次停靠/周期内再次经通讯录呼叫 Elek 时由 `PickGreeting`（`$contact_printedFirstReturnGreeting` + `$gaDHO_answerInvite`）胜过 `defaultElekGreetingAgain`。
-   - 精确清单 `EXPORT_FIELDS` 与校验函数 `verify_elek_comms_new_terms` 已在 `guards.py` 实现，待共享导出器 `export_rc9_new_rule_terms.py` 接入后统一导出 `stage:0` 待译词条。
+   - 精确清单 `EXPORT_FIELDS` 与校验函数 `verify_elek_comms_new_terms` 已在 `guards.py` 实现，共享导出器 `export_rc9_new_rule_terms.py` 校验后导出 `stage:0` 空译词条，`export_rc9_rule_draft.py` 在合并补查与复审清单后再次核对这三键。
 
 3. **原版不可达死分支（5 条规则，7 个字段，不导出、不写入）**：
    - `gaDHOabyssEndElekStartComms$options`（`PopulateOptions`）：同时要求 `$gaDHO_stage == ARRAY_THEN_ELEK` 与 `$gaDHO_arrayThenElekThenAbyss`，但后者仅在亲自进入 Elek 办公室后由 `gaDHOvisitElekIntroMetz` / `gaDHOvisitElekIntroArrayFirst` 写入，而该对话链中途无 `PopulateOptions` / `EndConversation` / `ESCAPE` 出口，结束时必定经 `gaDHOvisitElekAltEnd`（`$global.gaDHO_gotCoordinates = true` -> `GO_TO_LOCATION`）或 `gaDHOvisitElekAltIntroPiracyOutA`（`$global.gaDHO_playerMadeElekMad = true` -> `ABYSS_NO_ELEK`）离开 `ARRAY_THEN_ELEK`。
