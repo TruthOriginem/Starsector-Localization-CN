@@ -114,11 +114,22 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 ```powershell
 $env:TEMP = $env:TMP = (New-Item -ItemType Directory -Path (Join-Path 'F:/temp/Starsector-Localization-CN' ([guid]::NewGuid().ToString('N')))).FullName
+# 可选实包回读：JDK 17，使用项目已下载的 ASM 依赖，编译输出只放本次临时目录。
+$asm = 'asm','asm-tree','asm-analysis' | ForEach-Object { "$HOME/.m2/repository/org/ow2/asm/$_/9.7.1/$_-9.7.1.jar" }
+$src = 'jar_pre_processing/src'
+$classes = Join-Path $env:TEMP 'classes'
+javac -encoding UTF-8 --release 17 -cp ($asm -join ';') -d $classes `
+    "$src/main/java/org/fossic/starsector/preprocessing/LiteralUseEvidence.java" `
+    "$src/test/java/org/fossic/starsector/preprocessing/AuditRc8FormatUses.java"
+if ($LASTEXITCODE) { throw '探针编译失败' }
+$env:RC8_PROBE_CLASSPATH = (@($classes) + $asm) -join ';'
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc8_cutover.rehearse `
     --shadow $shadow --snapshot para_tranz/output `
     --api-report "$out/starfarer.api.report.json" --obf-report "$out/starfarer_obf.report.json" `
-    --output (Join-Path $env:TEMP 'audit')
+    --probe-classpath $env:RC8_PROBE_CLASSPATH --output (Join-Path $env:TEMP 'audit')
 ```
+
+只做静态分诊时跳过编译并省略 `--probe-classpath`，此时 `formatProbe` 为 `null`。启用时只读配套的 `$shadow/result` 两个影子 Jar，按物理类、方法、描述符和有效指令序号核对字符串 `ldc` 及其旧译，再追踪方法内的数据流。不要传入原版或 RC9 Jar。上述类路径也可让 `unittest discover -s para_tranz/temporary_scripts/rc8_cutover` 运行独立 JDK 夹具，验证中文判等、空串和译文不匹配时整批拒绝。
 
 输出目录必须不存在。成功仅交付 `rehearsal.json`，按 Jar 列出旧新文件名、逐键去向、旧状态、空译标记及默认写入校验的首个拒绝原因。**命令成功表示对账和拒绝行为符合预期，不表示允许切换。** 报告不含可导入的词条数组，临时快照和试写清单在交付前清理。没有调用平台、生成正式 ID 或写入游戏 Jar。
 
@@ -131,11 +142,30 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 - **追加与恢复。** 先用 v3 导出器生成含旧稿的 `stage:0` 快照，两份回导均为零写入。另在隔离副本模拟原样沿用旧状态，按原文件只追加临时键，不改旧行。序列化后逆序读回 26,190 行，核对完整字段、类型及键集，重复追加不变。恢复前拒绝缺项、冲突和后续编辑，再从观察结果按原顺序选回 13,672 行，比较规范化 JSON，不要求原文件缩进相同。两轮报告字节一致；模拟改动混淆 Jar 最后一条新键的状态后，整批恢复拒绝且无报告交付。
 - **构建仍被阻断。** 原样沿用旧状态的两份完整新键快照均被 `v3_snapshot.import_snapshot` 拒绝，既有试写输出未变。逐条以默认规则统计 1,559 条首因：译文控制标记 1,310、原文控制标记 38、原文百分号形式 203、译文百分号形式 1、占位符序列不同 7。这是格式兼容性检查，不是错译总数；未应用 RC9 专属放行表，也不把其余条目视为已批准。
 
-| 重点复核的临时键 | 处置依据 |
+每个被拒绝的键在 `formatReview` 中保留一项主队列和独立证据，其他键该字段为 `null`。`formatQueues` 与首因是对同一批键的两种统计，不能相加。比如占位序列变化共 11 项，除首因 7 项外，另有 4 项先被花括号拦截。**分诊不授予写入许可，不自动去标记、补参数或继承状态。**
+
+| 复核方向 | API | 混淆 Jar | 判断边界 |
+| --- | ---: | ---: | --- |
+| 单花括号包裹标准占位符 / 其他文字 | 810 / 53 | 308 / 8 | 旧版可用作高亮词界，单凭括号不能证明有高亮调用。 |
+| 花括号片段 / 双花括号 | 93 / 0 | 32 / 1 | 125 个片段包括仅开 68、仅闭 51、两端残段 6；须按拼接结果核对。双括号另查解析器。 |
+| 变量 / 教程标签 / 其他界面标记 | 14 / 0 / 0 | 0 / 12 / 13 | 保留变量和标签的出现顺序，另查命令语法、判等及改键。 |
+| 占位序列变化 / 特殊百分号语法 | 11 / 8 | 0 / 0 | 区分跨段移位、实参损失、宽度格式以及 `%s` 紧邻英文。 |
+| 显示百分号候选 / 记号变化 / 脚注变化 | 167 / 3 / 1 | 23 / 2 / 0 | 190 项仅通过显示百分号语法比对；不能据此排除格式化、日志或相邻段落风险。 |
+
+实包回读覆盖全部 1,559 项，两轮报告字节一致，原追加、拒绝与恢复字段不变。`uses.terminals` 是方法内追踪终点，可能只是返回、存字段或诊断。653 项经过 `StringBuilder`，136 项经过 `String.format`，85 项有来源合流，14 项有多个终点，3 项进入 `String.equals`，这些计数可重叠。288 项的 `sharedOperandWith` 列出同一 Jar 的被拒绝键中，共用同方法、同消费指令及同参数位置的其他键。分支可能互斥，构造器按分配点追踪，不能还原每次读取时的内容；`builder_multiple_reads` 提醒同一实例有多个读取点。不得据此自动合并键或推定玩家可见。`unknown` 表示未找到用途边，`no_terminal` 表示未找到终点，本批均为零。
+
+| 重点复核的临时键 | 处置依据与待审决策 |
 | --- | --- |
-| API `002422` 与 `002420`、`002421` | `LuddicCraftBarEvent` 连续拼接三段，旧译把最后一段单价 `%s` 移到前一段的 `{%s}`。须按拼接整体核对数量、单价、标记及顺序，不能只给末段补回参数。 |
-| API `007086` 至 `007091` | `CRPluginImpl.getCREffectDescription` 的六处 `String.format` 均传入动态称呼，旧译使用“该舰”省略 `%s`。复核是否应保留动态信息，并检查永久损伤与性能提升两条的含义。 |
-| 混淆 Jar `001696` | `marketinfo.OoO0` 把因别处价格更优而增加进口的说明传给 UI；旧译却沿用本地供应和库存满足需求的百分比说明。须重审含义，不能仅去掉 `%`。 |
+| API `002420` 至 `002422`、`002460` 与 `002461` | `LuddicCraftBarEvent` 把单价移到前段；`LuddicPathBaseBarEvent` 把成本移至代词之前。两组拼接后仍依次传数量与单价、成本与余额。按整组核对，不单补末段。 |
+| API `002329`、`002331` | `DeliveryBarEvent` 满载分支的 `%sYour` 仍消耗第 4 个空字符串，不能删除占位符，否则后面的报酬等实参会移位。 |
+| API `003099` | `BaseEventIntel$2.createTooltip` 分别传入阶段阈值 `progress` 和提前随机判定阈值 `progressToRollAt`。旧译只保留一个 `{%s}`，且把“可能发生”写成“会发生”，须重审。 |
+| API `007086` 至 `007091` | `CRPluginImpl.getCREffectDescription` 的六处 `String.format` 均传入动态称呼，旧译使用“该舰”省略 `%s`。复核动态信息及永久损伤、性能提升两条的含义。 |
+| API `006162` 至 `006164`、`006320`、`006437` | 三处新增正号与效果方向一致，仍需确认格式。`006320` 的“每个 D 插件”已移至 `006319`。`006437` 缺 `*`，须结合 `PolarizedArmor` 前段和无盾、无相位舰按 50% 硬幅能计算的脚注复核。 |
+| API `005476`、`005880`、`005926`、`005999` | `Wait` 异常提示将命令本身译成“等待”，需保留可照抄的语法。后三处打捞正文省略 `$aOrAn`，复核中文量词。 |
+| 混淆 Jar `001263`、`003010` 与 `003011`、`002645` | `{{Ctrl-S}}` 由 `addParaWithMarkup` 解析，不能按单括号清理。`003010` 与 `003011` 在同一 `addPara` 参数拼接。`002645` 属异常文本，不能套用正文高亮规则。 |
+| 混淆 Jar `001696`、`001703` | 前者错误套用本地供应和库存满足率，原意为其他市场价格更优导致额外进口。后者表示因出口而未满足的本地需求比例，旧译混入库存说明且缺 `%`，与另取的数字加百分号高亮不符。 |
+| 混淆 Jar `003865`、`003866`、`004003`、`004004` | 前两处以 `<none>` 判等，后两处在未映射键码 `-1`、`0` 时产生对应文字，经非空绑定的 `getName` 可流入比较。正常清除会清空修饰键，影子包四处均为 `<未指定>`。须成组留审，禁止只改单侧。`003828` 的空对象显示和 `003829` 的等待输入提示不在该链上。另一个判等点 `004710` 涉及价格显示缓存，不能据 `equals` 一概认定为控制键。 |
+| 混淆 Jar `004085`、`005042` 与 `005043` | 教程保留标签但把 `Direct Orders` 误作“直接撤退”；角色按钮新增 `[C]`，需在改键后核对。 |
 
 **待管理员复核：** 两份本地快照只有 key、原文、译文、状态和 context。正式切换前须在获批的独立测试环境验证同名文件安全追加、状态继承（特别是存疑、隐藏、空译）、重试和恢复；另行保全平台文件及词条 ID、评论、历史、贡献者和时间信息，按旧文件与旧 key 关联归档。不能确认可恢复时不切换、不删旧键。离线恢复只重建旧行视图，不证明平台能撤销新增键或迁移元数据。
 

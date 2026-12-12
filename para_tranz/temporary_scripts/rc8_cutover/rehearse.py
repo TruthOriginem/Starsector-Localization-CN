@@ -13,6 +13,8 @@ from para_tranz.jar_loader import v3_snapshot
 from para_tranz.temporary_scripts import audit_rc8_shadow_origins as origins
 from para_tranz.temporary_scripts.audit_rc8_shadow_origins import read_json, require
 
+from .format_audit import diagnose
+from .format_uses import trace
 from .legacy import read_legacy
 from .model import Snapshot, append_safe, restore, verify_after
 
@@ -103,6 +105,7 @@ def _prepare(
     links: dict[str, str],
     snapshot: Path,
     work: Path,
+    probe_classpath: str | None,
 ) -> tuple[list[dict], list[dict], dict]:
     legacy = read_legacy(snapshot, jar, report)
     resolved = origins.verify_jar(shadow, report, jar, links)
@@ -123,6 +126,7 @@ def _prepare(
     additions = read_json(draft)
     require({row['key'] for row in additions} == resolved.keys(), 'Draft key drift')
     errors = {}
+    reviews = {}
     mapping = {}
     for row in additions:
         key = row['key']
@@ -151,6 +155,7 @@ def _prepare(
         row['stage'] = old['stage']
         if message := _guard(row):
             errors[key] = message
+            reviews[key] = diagnose(row, resolved[key])
         mapping[old['key']] = key
     history = {
         r['oldKey']: _history(r)
@@ -159,6 +164,9 @@ def _prepare(
     }
     require(dict(Counter(history.values())) == HISTORY[jar], f'{jar}: history drift')
     _probe(manifest, work, additions, errors)
+    probe = None
+    if probe_classpath is not None:
+        probe = trace(probe_classpath, shadow / 'result' / jar, work, reviews, resolved)
     rows = []
     for old_key, old in legacy.items():
         key = mapping.get(old_key)
@@ -170,6 +178,7 @@ def _prepare(
                 'status': origins.STATUS if key else history[old_key],
                 'emptyTranslation': old['translation'] == '',
                 'guard': errors.get(key),
+                'formatReview': reviews.get(key),
             }
         )
     return (
@@ -184,6 +193,8 @@ def _prepare(
             'simulatedStages': dict(Counter(str(row['stage']) for row in additions)),
             'emptyTranslations': sum(row['translation'] == '' for row in additions),
             'defaultGuardFailures': dict(Counter(errors.values())),
+            'formatQueues': dict(Counter(r['queue'] for r in reviews.values())),
+            'formatProbe': probe,
             'inheritedImportRejected': bool(errors),
             'entries': rows,
         },
@@ -209,7 +220,13 @@ def _roundtrip(before: Snapshot, additions: Snapshot, work: Path) -> int:
 
 
 def rehearse(
-    shadow: Path, snapshot: Path, api_report: Path, obf_report: Path, output: Path
+    shadow: Path,
+    snapshot: Path,
+    api_report: Path,
+    obf_report: Path,
+    output: Path,
+    *,
+    probe_classpath: str | None = None,
 ) -> dict:
     """Publish one non-importable report outside the repository and input trees."""
     require(
@@ -240,7 +257,13 @@ def rehearse(
             work = area / jar
             work.mkdir()
             before[filename], additions[filename], files[jar] = _prepare(
-                jar, shadow, read_json(source), links, snapshot / filename, work
+                jar,
+                shadow,
+                read_json(source),
+                links,
+                snapshot / filename,
+                work,
+                probe_classpath,
             )
         count = _roundtrip(before, additions, area)
         report = {
@@ -265,6 +288,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ('shadow', 'snapshot', 'api-report', 'obf-report', 'output'):
         parser.add_argument('--' + flag, required=True, type=Path)
+    parser.add_argument(
+        '--probe-classpath',
+        help='Run compiled AuditRc8FormatUses against shadow/result',
+    )
     result = rehearse(**vars(parser.parse_args()))
     for jar, stats in result['files'].items():
         print(

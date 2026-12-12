@@ -103,13 +103,14 @@ class RehearsalTest(unittest.TestCase):
     def put(self, name, value):
         (self.inputs / name).write_text(json.dumps(value), encoding='utf-8')
 
-    def execute(self):
+    def execute(self, **kwargs):
         return run.rehearse(
             self.inputs,
             self.inputs,
             self.inputs / (run.API + '.report'),
             self.inputs / (run.OBF + '.report'),
             self.output,
+            **kwargs,
         )
 
     def test_two_jars_preserve_stages_and_reject_all_or_none(self):
@@ -123,6 +124,11 @@ class RehearsalTest(unittest.TestCase):
         self.assertEqual(api['simulatedStages'], {'2': 1})
         self.assertEqual(obf['simulatedStages'], {'5': 1})
         self.assertEqual(obf['emptyTranslations'], 1)
+        self.assertIsNone(api['formatProbe'])
+        self.assertEqual(api['formatQueues'], {'argument_change': 1})
+        self.assertEqual(api['entries'][0]['formatReview']['owner'], 'a/B')
+        self.assertEqual(obf['formatQueues'], {})
+        self.assertIsNone(obf['entries'][0]['formatReview'])
         self.assertTrue(api['inheritedImportRejected'])
         self.assertFalse(obf['inheritedImportRejected'])
         self.assertEqual(
@@ -134,6 +140,17 @@ class RehearsalTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.execute()
         self.assertEqual(result, run.read_json(self.output / 'rehearsal.json'))
+
+    def test_failed_probe_does_not_publish_partial_report(self):
+        with patch.object(
+            run, 'trace', side_effect=ValueError('probe failed')
+        ) as probe:
+            with self.assertRaisesRegex(ValueError, 'probe failed'):
+                self.execute(probe_classpath='classes')
+        self.assertEqual(
+            probe.call_args.args[:2], ('classes', self.inputs / 'result' / run.API)
+        )
+        self.assertEqual(list(self.root.iterdir()), [self.inputs])
 
     def test_context_cannot_be_silently_carried_over_from_v2(self):
         export = run.v3_snapshot.export_snapshot
