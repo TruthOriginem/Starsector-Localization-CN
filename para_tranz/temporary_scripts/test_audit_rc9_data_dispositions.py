@@ -716,3 +716,51 @@ class YaribayFollowupNotDoneRetirementTest(unittest.TestCase):
                     verify_yaribay_followup_not_done_retirement(
                         self.stock, bad_ctrl, self.receipts
                     )
+
+
+class ReynardJoinNoRelocationTest(unittest.TestCase):
+    def test_reconcile_resolves_reynard_join_no_option_relocations(self) -> None:
+        old_no = rule_key('plReynardHannanJoinSelNo', 'options')
+        old_dev = rule_key('plReynardHannanJoinSelNoDev', 'options')
+        new_no_more = rule_key('plReynardHannanJoinSelNoMore', 'options')
+        new_no_more_dev = rule_key('plReynardHannanJoinSelNoMoreDEV', 'options')
+        self.assertEqual(RELOCATED[old_no], (new_no_more,))
+        self.assertEqual(RELOCATED[old_dev], (new_no_more_dev,))
+
+        inventory = {
+            old_no: Candidate(
+                'csv',
+                'data/campaign/rules.csv',
+                old_no[2],
+                'changed_source',
+                'cutCommLinkNoText2:Slam the comms off\n'
+                'cutCommLinkNoText:Cut the comm link',
+                'cutCommLinkNoText2:猛然切断通讯\ncutCommLinkNoText:切断通讯链接',
+                'rh_joinLeagueNoMore:Continue',
+            ),
+            old_dev: Candidate(
+                'csv',
+                'data/campaign/rules.csv',
+                old_dev[2],
+                'missing_key',
+                'devReynardUseBrainWave:'
+                'DEV Use mind powers to make him let you into the League\n'
+                'cutCommLinkNoText2:Slam the comms off\n'
+                'cutCommLinkNoText:Cut the comm link',
+                'devReynardUseBrainWave:DEV 使用灵能操纵他允许你加入联盟\n'
+                'cutCommLinkNoText2:猛然切断通讯\ncutCommLinkNoText:切断通讯链接',
+                None,
+            ),
+        }
+        subset_relocated = {
+            old_no: RELOCATED[old_no],
+            old_dev: RELOCATED[old_dev],
+        }
+        res = reconcile(inventory, {new_no_more, new_no_more_dev}, subset_relocated, {})
+        self.assertEqual(res[old_no], Resolution('verified_write', new_no_more))
+        self.assertEqual(res[old_dev], Resolution('verified_write', new_no_more_dev))
+
+        with self.assertRaisesRegex(ValueError, '重复写入'):
+            reconcile(
+                inventory, {old_no, new_no_more, new_no_more_dev}, subset_relocated, {}
+            )

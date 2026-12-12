@@ -10,6 +10,7 @@ from para_tranz.csv_loader.csv_file import CsvFile
 from para_tranz.temporary_scripts.migrate_data_batch import RULES, ReviewRequired
 from para_tranz.temporary_scripts.rc9_andrada_office_book import guards as book
 from para_tranz.temporary_scripts.rc9_dho_array import guards as dho
+from para_tranz.temporary_scripts.rc9_reynard_join_no_options import guards as reynard
 from para_tranz.temporary_scripts.rule_data_guards import rule_rows
 from para_tranz.temporary_scripts.rule_options_first_batch import read_rules_file
 from para_tranz.utils.util import String
@@ -1054,6 +1055,58 @@ def verify_book_scripts(
     return {control_key, new_key}
 
 
+def verify_reynard_revisions(
+    old: dict[str, dict[str, str]],
+    localized: dict[str, dict[str, str]],
+    stock: dict[str, dict[str, str]],
+    current: dict[str, dict[str, str]],
+    previous: list[dict[str, object]],
+) -> set[str]:
+    """Admit only the six held display cells of this specific RC9 split."""
+    try:
+        reynard.verify_legacy_sources(old, localized, stock)
+    except ReviewRequired as exc:
+        raise ExportRejected(str(exc)) from exc
+    for rid, expected in reynard.WITNESS_CONTROLS.items():
+        _require(
+            expected.items() <= current.get(rid, {}).items(),
+            f'{rid}: 拒绝入盟派发或待译格变化',
+        )
+    _require(reynard.OLD_DEV_RULE not in current, 'RC9 不应存在已撤下的旧 DEV 分支')
+    for rows in (stock, current):
+        _require(
+            rows['plReynardHannanJoinLeague'].get('options', '').partition(':')[0]
+            == 'rh_joinLeague',
+            'Hannan 入盟选项入口变化',
+        )
+    # Two RC9 keys still use old IDs. Check their full RC8 history before
+    # admitting the revised originals, never the former translations.
+    first = reynard.OLD_NO_RULE
+    keys = {f'rules.csv#{first}${field}' for field in ('text', 'options')}
+    for choice in reynard.approvals():
+        rid = choice.rule_id
+        _require(
+            current[rid].get('options') == choice.translation,
+            f'{rid}: 需先核实退出选项已迁位',
+        )
+        keys.update(f'rules.csv#{rid}${field}' for field in ('text', 'script'))
+    prior = [row for row in previous if row['key'] in keys]
+    _require(
+        len(prior) == 2
+        and {row['key'] for row in prior}
+        == {f'rules.csv#{first}$text', reynard.OLD_NO_OPT_KEY_STR},
+        'Hannan 改源旧键缺失、重复或拆分目标已在项目中',
+    )
+    for row in prior:
+        field = str(row['key']).rsplit('$', 1)[1]
+        _require(
+            row.get('original') == old[first][field] != stock[first][field]
+            and row.get('translation') == localized[first][field],
+            f'{first}${field}: 旧项目原文或译文漂移',
+        )
+    return keys
+
+
 def export(stock: Path, layer: Path, output: Path) -> tuple[Path, int]:
     temp = Path(tempfile.gettempdir()).resolve(strict=True)
     output = output.resolve()
@@ -1071,6 +1124,7 @@ def export(stock: Path, layer: Path, output: Path) -> tuple[Path, int]:
     localized = rule_rows(read_rules_file(REPO / 'localization' / RULES))
     book_keys = verify_book_scripts(old, localized, stock_rows, current, prior)
     keys.update(book_keys)
+    keys.update(verify_reynard_revisions(old, localized, stock_rows, current, prior))
     selected_ids = {key.split('#', 1)[1].split('$', 1)[0] for key in keys}
     loader = CsvFile(
         Path(RULES),

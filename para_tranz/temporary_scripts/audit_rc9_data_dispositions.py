@@ -265,6 +265,12 @@ RELOCATED = {
         for old, new in STANDFAST_RELOCATED.items()
         for field in ('text', 'options')
     },
+    rule_key('plReynardHannanJoinSelNo', 'options'): (
+        rule_key('plReynardHannanJoinSelNoMore', 'options'),
+    ),
+    rule_key('plReynardHannanJoinSelNoDev', 'options'): (
+        rule_key('plReynardHannanJoinSelNoMoreDEV', 'options'),
+    ),
 }
 
 EXTENDED: dict[Key, tuple[Key, ...]] = {
@@ -1093,16 +1099,21 @@ def main() -> None:
         verify_yaribay_followup_not_done_retirement(
             stock, overlay, receipts, closures=closures
         )
-        from para_tranz.temporary_scripts.rc9_inesis_zgr_option.guards import (
-            verify_overlay as verify_inesis_zgr_hub_turn_in,
-        )
-
-        verify_inesis_zgr_hub_turn_in(inventory, stock, overlay, receipts)
         from para_tranz.temporary_scripts.rc9_andrada_office_book.guards import (
             verify_overlay as verify_andrada_office_book1sd,
         )
+        from para_tranz.temporary_scripts.rc9_inesis_zgr_option.guards import (
+            verify_overlay as verify_inesis_zgr_hub_turn_in,
+        )
+        from para_tranz.temporary_scripts.rc9_reynard_join_no_options.guards import (
+            verify_overlay as verify_reynard_join_no_options,
+        )
 
+        verify_inesis_zgr_hub_turn_in(inventory, stock, overlay, receipts)
         verify_andrada_office_book1sd(inventory, stock, overlay, receipts)
+        verify_reynard_join_no_options(
+            inventory, stock, overlay, receipts, core_dir=core_dir
+        )
     except (OSError, ValueError, csv.Error, KeyError) as exc:
         parser.error(str(exc))
     pending = Counter()
