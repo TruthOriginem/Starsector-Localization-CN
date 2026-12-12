@@ -1218,6 +1218,9 @@ def main() -> None:
         from para_tranz.temporary_scripts.rc9_raid_objective_scripts.guards import (
             verify_audit_overlay as verify_raid,
         )
+        from para_tranz.temporary_scripts.rc9_revised_reuse.guards import (
+            verify_audit_overlay as verify_revised_reuse,
+        )
         from para_tranz.temporary_scripts.rc9_scholarship_credit.guards import (
             verify_overlay as verify_scholarship,
         )
@@ -1240,6 +1243,7 @@ def main() -> None:
         verify_fire_text(inventory, stock, overlay, receipts)
         verify_raid(inventory, stock, overlay, receipts)
         verify_assignments(inventory, stock, overlay, receipts)
+        verify_revised_reuse(inventory, stock, overlay, receipts)
         verify_paired(inventory, stock, overlay, receipts)
         verify_typo(inventory, stock, overlay, receipts)
         verify_paragraphs(stock, overlay, receipts)

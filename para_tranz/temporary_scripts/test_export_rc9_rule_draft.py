@@ -4,9 +4,12 @@ from para_tranz.temporary_scripts.export_rc9_new_rule_terms import ExportRejecte
 from para_tranz.temporary_scripts.export_rc9_rule_draft import (
     APOSTROPHE_BYTES,
     RECHECK,
+    REVIEW_NOTES,
     REVISIONS,
     check_disjoint,
+    normalized_cell,
     verify_review,
+    verify_review_note,
 )
 from para_tranz.utils.util import String
 
@@ -71,3 +74,76 @@ class TestRuleDraft(unittest.TestCase):
                 ):
                     with self.assertRaises(ExportRejected):
                         verify_review(row | bad, *args, index=index)
+
+    def test_review_note_guards_and_boundaries(self) -> None:
+        self.assertEqual(normalized_cell('\udc93sample\udc94'), '"sample"')
+        self.assertEqual(len(REVIEW_NOTES), 98)
+        self.assertEqual(len({suffix for suffix, _ in REVIEW_NOTES.values()}), 98)
+        self.assertTrue(REVIEW_NOTES.keys().isdisjoint(REVISIONS | RECHECK))
+        for index, (suffix, note) in REVIEW_NOTES.items():
+            with self.subTest(index=index):
+                rid, field = suffix.split('$')
+                key = 'rules.csv#' + suffix
+                changed = field != 'text'
+                target = 'Revised' if changed else 'Same'
+                previous = dict(
+                    key=key,
+                    original='Same',
+                    translation='旧译',
+                    stage=5 if index == 809 else 1,
+                )
+                row = dict(
+                    key=key,
+                    kind='csv',
+                    path='data/campaign/rules.csv',
+                    source='Same',
+                    translation='旧译',
+                    target=target,
+                    status='changed_source'
+                    if changed
+                    else 'same_key_same_source_candidate',
+                    resolution=dict(
+                        status='pending', target=None, additional_targets=[]
+                    ),
+                )
+                stock = {
+                    'id': rid,
+                    field: target,
+                    'trigger': 'PickGreeting',
+                    'conditions': '',
+                }
+                args = index, row, previous, {field: 'Same'}, {field: '旧译'}, stock
+                self.assertEqual(verify_review_note(*args, stock), (key, note))
+                with self.assertRaises(ExportRejected):
+                    verify_review_note(
+                        index,
+                        row,
+                        previous | {'stage': 1 if index == 809 else 5},
+                        *args[3:],
+                        stock,
+                    )
+                if index in (4937, 7466):
+                    quoted = row | dict(source='Same"', target='Same"')
+                    prior = previous | dict(original='Same"')
+                    source = {field: 'Same\udc94'}
+                    target_row = stock | source
+                    params = index, quoted, prior, source, args[4]
+                    self.assertEqual(
+                        verify_review_note(*params, target_row, target_row), (key, note)
+                    )
+                    with self.assertRaises(ExportRejected):
+                        verify_review_note(*params, stock, stock)
+                for drift in (
+                    {field: 'Changed'},
+                    {'trigger': 'Other'},
+                    {'conditions': '$global.isDevMode'},
+                ):
+                    with self.assertRaises(ExportRejected):
+                        verify_review_note(*args, stock | drift)
+                for drift in (
+                    dict(translation='串改'),
+                    dict(source='Other'),
+                    dict(resolution=dict(status='verified_write')),
+                ):
+                    with self.assertRaises(ExportRejected):
+                        verify_review_note(index, row | drift, *args[2:], stock)

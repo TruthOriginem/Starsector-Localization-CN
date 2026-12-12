@@ -20,6 +20,7 @@ from para_tranz.temporary_scripts.rc9_revised_text_terms.manifest import (
     RETRANSLATE_ITEMS,
     validate_manifest,
 )
+from para_tranz.temporary_scripts.rc9_rule_review_notes import REVIEW_NOTES
 from para_tranz.utils.util import String, replace_weird_chars
 
 # Canonical index, target, required wording in RC9 and translator context.
@@ -301,8 +302,10 @@ APOSTROPHE_BYTES = {7351: 1, 7423: 2, 7464: 2, 7557: 1}
 
 
 def normalized_cell(value: str) -> str:
-    # CsvFile 转义发生在解析 CSV 之前；已拆列的 0x93 对应一个双引号。
-    return replace_weird_chars(value.replace('\udc93', '"')).replace('\\n', '^n')
+    # CsvFile 转义发生在解析 CSV 之前；已拆列的 0x93 和 0x94 各对应一个双引号。
+    return replace_weird_chars(
+        value.replace('\udc93', '"').replace('\udc94', '"')
+    ).replace('\\n', '^n')
 
 
 def verify_review(
@@ -353,6 +356,48 @@ def verify_review(
         and phrase in target
         and (target != source) == revised,
         f'{key}: 复核来源、回执状态或原文变化',
+    )
+    return key, note
+
+
+def verify_review_note(
+    index: int,
+    row: dict,
+    previous: dict,
+    old: dict,
+    loc: dict,
+    stock: dict,
+    current: dict,
+) -> tuple[str, str]:
+    """Verify the RC8 source and translation, RC9 target and unchanged pending cell."""
+    suffix, note = REVIEW_NOTES[index]
+    rid, field = suffix.split('$')
+    key = 'rules.csv#' + suffix
+    changed = field != 'text'
+    original = normalized_cell(old[field])
+    target = normalized_cell(stock[field])
+    _require(
+        row['key'] == previous['key'] == key
+        and row['kind'] == 'csv'
+        and row['path'] == RULES
+        and row['status']
+        == ('changed_source' if changed else 'same_key_same_source_candidate')
+        and row['resolution']
+        == {'status': 'pending', 'target': None, 'additional_targets': []}
+        and row['source'] == previous['original'] == original
+        and row['translation'] == previous['translation'] == normalized_cell(loc[field])
+        and previous['stage'] == (5 if index == 809 else 1)
+        and bool(row['translation'])
+        and bool(target.strip())
+        and row['target'] == target
+        and (original != target) == changed
+        and stock[field] == current[field]
+        and stock['id'] == current['id'] == rid
+        and stock['conditions'] == current['conditions']
+        and stock['trigger'] == current['trigger']
+        and 'isDevMode' not in stock['conditions']
+        and not rid.upper().startswith('DEV'),
+        f'#{index} {key}: 复审来源、入口、回执或目标漂移',
     )
     return key, note
 
@@ -409,6 +454,20 @@ def review_entries(
                 not any(entry.original == stock[rid][field] for entry in previous),
                 f'{rid}: 改源格找到旧词条',
             )
+        notes[key] = note
+    for index, (suffix, _) in REVIEW_NOTES.items():
+        rid, _ = suffix.split('$')
+        key, note = verify_review_note(
+            index,
+            ledger[index],
+            prior['rules.csv#' + suffix],
+            old[rid],
+            loc[rid],
+            stock[rid],
+            current[rid],
+        )
+        _require(key not in notes, f'{key}: 复核清单重键')
+        selected.add(rid)
         notes[key] = note
     validate_manifest()
     for item in RETRANSLATE_ITEMS:
@@ -491,8 +550,8 @@ def review_entries(
             else revised
         ).append(entry)
     _require(
-        len(revised) == len(REVISIONS) + 1 + len(RETRANSLATE_ITEMS)
-        and len(held) == len(RECHECK),
+        len(revised) == len(REVISIONS) + 1 + len(RETRANSLATE_ITEMS) + 14
+        and len(held) == len(RECHECK) + 84,
         '改源或复审词条缺失',
     )
     return revised, held
