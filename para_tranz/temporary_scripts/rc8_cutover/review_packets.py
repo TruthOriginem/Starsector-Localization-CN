@@ -28,6 +28,7 @@ _CANDIDATES = {
     'candidate_pending',
     'candidate_special',
     'candidate_held',
+    'candidate_drift',
     'candidate_other',
 }
 _REVIEW = _UNRESOLVED | _CANDIDATES
@@ -57,6 +58,14 @@ def _scope(
     if disposition != 'ordinary':
         return 'candidate_special'
     return 'candidate_held' if held else 'candidate_other'
+
+
+def _site_changed(source: v3_snapshot._Site, target: v3_snapshot._Site) -> bool:
+    # Use intermediary symbols. Physical obfuscation and draft edits are not site drift.
+    return any(
+        getattr(source, field) != getattr(target, field)
+        for field in ('owner', 'method', 'descriptor', 'ordinal', 'original')
+    )
 
 
 def _sealed(formal: Path, name: str) -> Path:
@@ -250,6 +259,8 @@ def build(
             task['dispositionEvidence'] = detail
             continue
         site = target[key]
+        if reason == 'candidate_other' and _site_changed(old, site):
+            task['reason'] = 'candidate_drift'
         requests[key] = _request(site, inverse)
         literals[key] = {'translation': site.original if key in held else site.draft}
         task.update(

@@ -186,6 +186,18 @@ class NoteTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'drift'):
             self.validate(rows, scope)
 
+    def test_drift_review_rejects_overload_change_and_equal_text_swap(self):
+        scope = 'candidate_drift'
+        self.data['windows'] = {
+            'entries': {key: {'outcome': 'window_candidate'} for key in self.rows}
+        }
+        self.set_up_consumers(scope)
+        for field, value in ((2, '(I)V'), (3, 8), (4, 'Changed')):
+            rows = deepcopy(self.rows)
+            rows[_A]['context']['rc9'][field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'drift'):
+                self.validate(rows, scope)
+
     def test_held_reason_and_special_disposition_cannot_be_reassigned(self):
         self.data['windows'] = {
             'entries': {key: {'outcome': 'window_candidate'} for key in self.rows}

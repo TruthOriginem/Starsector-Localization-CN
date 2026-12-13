@@ -158,6 +158,20 @@ class PacketTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Unknown window'):
             scope('strict_unique', [], True)
 
+    def test_site_drift_is_independent_of_translation_and_position_alone(self):
+        self.assertFalse(packets._site_changed(self.a, replace(self.a, draft='新译')))
+        for field, value in (
+            ('original', 'No'),
+            ('ordinal', 4),
+            ('owner', 'B'),
+            ('method', 'n'),
+            ('descriptor', '(I)V'),
+        ):
+            with self.subTest(field=field):
+                self.assertTrue(
+                    packets._site_changed(self.a, replace(self.a, **{field: value}))
+                )
+
     def test_observations_cannot_claim_a_bound_or_conflicting_location(self):
         task = dict(
             reason='candidate_pending',
@@ -272,7 +286,8 @@ class PacketTest(unittest.TestCase):
                 'candidate_pending': 52,
                 'candidate_special': 36,
                 'candidate_held': 92,
-                'candidate_other': 1430,
+                'candidate_drift': 171,
+                'candidate_other': 1259,
             },
         )
         self.assertEqual(sum(t['target'] is not None for t in tasks), 1899)
@@ -319,6 +334,24 @@ class PacketTest(unittest.TestCase):
         for t in held:
             self.assertEqual(t['disposition'], 'ordinary')
             self.assertNotEqual(t['reviewedLiteral'], t['target']['draft'])
+        drift = [t for t in tasks if t['reason'] == 'candidate_drift']
+        fields = ('owner', 'method', 'descriptor', 'ordinal', 'original')
+        self.assertEqual(
+            Counter(
+                tuple(f for f in fields if t['source'][f] != t['target'][f])
+                for t in drift
+            ),
+            {
+                ('ordinal',): 155,
+                ('method', 'descriptor', 'ordinal'): 8,
+                ('descriptor', 'ordinal'): 4,
+                ('ordinal', 'original'): 3,
+                ('original',): 1,
+            },
+        )
+        for t in drift:
+            self.assertFalse(t['hold'])
+            self.assertEqual(t['reviewedLiteral'], t['target']['draft'])
         logs = report['advisoryNotes']['candidate_log']
         obf = report['jars'][site_bulk.OBF]['review']['entries']
         self.assertEqual(
@@ -358,6 +391,7 @@ class PacketTest(unittest.TestCase):
             scopes.append(('candidate_pending', 'candidate_pending'))
             scopes.append(('candidate_special', 'candidate_special'))
             scopes.append(('candidate_held', 'candidate_held'))
+            scopes.append(('candidate_drift', 'candidate_drift'))
         patched, shadow, pairs, api, obf = [
             Path(os.environ['RC8_' + k])
             for k in ('PATCHED', 'SHADOW', 'PAIRS', 'API_REPORT', 'OBF_REPORT')
