@@ -125,9 +125,14 @@ def _rescan(pairs: Path, patched: Path, work: Path, cp: str) -> dict:
         audit[jar] = dict(
             scanned=len(loads),
             counts=dict(Counter(r.status for r in results.values())),
+            uniqueBy=dict(Counter(r.proof for r in results.values() if r.proof)),
             stageZeroChecked=_round_trip(work, jar, results),
             entries={
-                key: dict(status=r.status, ordinals=[s.ordinal for s in r.loads])
+                key: dict(
+                    status=r.status,
+                    proof=r.proof,
+                    ordinals=[s.ordinal for s in r.loads],
+                )
                 for key, r in results.items()
             },
         )

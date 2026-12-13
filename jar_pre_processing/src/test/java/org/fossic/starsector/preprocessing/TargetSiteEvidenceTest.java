@@ -42,6 +42,10 @@ final class TargetSiteEvidenceTest {
         m.visitInsn(RETURN);
         m.visitMaxs(1, 2);
         m.visitEnd();
+        return writeJar(name, cw);
+    }
+
+    private Path writeJar(String name, ClassWriter cw) throws Exception {
         cw.visitEnd();
         Path path = temp.resolve(name);
         try (var zip = new ZipOutputStream(Files.newOutputStream(path))) {
@@ -99,9 +103,40 @@ final class TargetSiteEvidenceTest {
             assertEquals(i == 0 ? 8 : 24, row.ordinal());
             assertEquals(row.ordinal() + 1, b.get(i).ordinal());
             assertEquals(row.anchor(), b.get(i).anchor());
-            assertEquals("{\"kind\":\"ldc-context\",\"before\":[0,0,0,0,0,0],"
-                    + "\"after\":[184,0,0,0,0,0],\"uses\":[\"184:0:false\"]}", row.anchor());
+            assertEquals("{\"kind\":\"ldc-flow\",\"before\":[0,0,0,0,0,0],"
+                    + "\"after\":[184,0,0,0,0,0],\"uses\":[\"184:0:false\"],"
+                    + "\"flow\":[\"D:184:0:false:(T)V\"]}", row.anchor());
         }
+    }
+
+    @Test void distinguishesForwardedArgumentShapesWithoutRecordingGameNames() throws Exception {
+        var cw = new ClassWriter(0);
+        cw.visit(V17, ACC_PUBLIC, "a/A", null, "java/lang/Object", null);
+        var m = cw.visitMethod(ACC_PUBLIC | ACC_STATIC, "a", "(La/B;[La/B;)V", null, null);
+        m.visitCode();
+        for (String arg : List.of("[La/Secret;", "[[Ljava/lang/String;")) {
+            for (int i = 0; i < 8; i++) m.visitInsn(NOP);
+            m.visitTypeInsn(NEW, "java/lang/StringBuilder");
+            m.visitInsn(DUP);
+            m.visitLdcInsn(TEXT);
+            m.visitMethodInsn(INVOKESPECIAL, "java/lang/StringBuilder", "<init>", "(Ljava/lang/String;)V", false);
+            m.visitMethodInsn(INVOKEVIRTUAL, "java/lang/StringBuilder", "toString", "()Ljava/lang/String;", false);
+            m.visitInsn(ACONST_NULL);
+            m.visitMethodInsn(INVOKESTATIC, "a/A", "sink", "(Ljava/lang/String;" + arg + ")V", false);
+            for (int i = 0; i < 8; i++) m.visitInsn(NOP);
+        }
+        m.visitInsn(RETURN);
+        m.visitMaxs(3, 2);
+        m.visitEnd();
+        Path output = temp.resolve("flow.tsv");
+        run(writeJar("flow.jar", cw), mappings(), output);
+        var rows = rows(output);
+        assertEquals(2, rows.size());
+        String first = rows.get(0).anchor();
+        assertTrue(first.contains("D:183:1:false:(T)V"), first);
+        assertTrue(first.contains("F:184:0:false:(T[R)V"), first);
+        assertFalse(first.contains("Secret"));
+        assertEquals(first.replace("(T[R)V", "(T[[T)V"), rows.get(1).anchor());
     }
 
     @Test void doesNotPublishAnUnmappedMethod() throws Exception {

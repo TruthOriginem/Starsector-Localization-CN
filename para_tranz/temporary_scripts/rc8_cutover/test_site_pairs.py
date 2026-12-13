@@ -82,11 +82,28 @@ class SitePairTest(unittest.TestCase):
             self.assertFalse(
                 first['releaseReady'] or first['writes'] or negative['writes']
             )
-            for jar, scanned, unique, shape, same, unused in (
-                (sp.API, 13470, 5936, 1032, 482, 18),
-                (sp.OBF, 8789, 3674, 1026, 306, 44),
+            for jar, scanned, unique, shape, same, unused, proofs in (
+                (
+                    sp.API,
+                    13470,
+                    5991,
+                    997,
+                    462,
+                    18,
+                    dict(context=5936, flow=36, enum=19),
+                ),
+                (
+                    sp.OBF,
+                    8789,
+                    3802,
+                    909,
+                    295,
+                    44,
+                    dict(context=3674, flow=17, enum=111),
+                ),
             ):
                 positive = first['jars'][jar]
+                self.assertEqual(positive['uniqueBy'], proofs)
                 self.assertEqual(positive['scanned'], scanned)
                 self.assertEqual(positive['stageZeroChecked'], unique)
                 self.assertEqual(
@@ -106,11 +123,20 @@ class SitePairTest(unittest.TestCase):
                             rejected['entries'][key]['status'], 'changed_source', key
                         )
             api_entries = first['jars'][sp.API]['entries']
-            for n in ('000011', '000012'):
+            for n, index in (('000011', 84), ('000012', 92)):
+                self.assertEqual(
+                    api_entries[f'{sp.API}#{n}'],
+                    dict(status='unique', ordinals=[index], proof='enum'),
+                )
+            for n in ('004806', '004807', '004808', '004813'):
                 self.assertEqual(
                     api_entries[f'{sp.API}#{n}']['status'], 'ambiguous_same_text'
                 )
             self.assertEqual(api_entries[sp.API + '#006958']['ordinals'], [5])
             obf_entries = first['jars'][sp.OBF]['entries']
+            self.assertEqual(
+                obf_entries[sp.OBF + '#003881'],
+                dict(status='unique', ordinals=[202], proof='enum'),
+            )
             for n, index in ((6, 8), (7, 13), (8, 24), (4217, 60), (4887, 340)):
                 self.assertEqual(obf_entries[f'{sp.OBF}#{n:06}']['ordinals'], [index])

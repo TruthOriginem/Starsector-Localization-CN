@@ -3,11 +3,51 @@
 import json
 import re
 from collections import defaultdict
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from pathlib import Path
 
 from .v3_catalog import _DESCRIPTOR, _KEY, _METHOD, _ORDINAL, _OWNER, _StableMethod
 from .v3_snapshot import _decode, _unique_members
+
+_USE = r'(?:[0-9]|[1-9][0-9]|1[0-9]{2}):[0-9]+:(?:true|false)'
+_TYPE = r'\[*[BCDFIJSZTR]'
+_CALL = re.compile(rf'\((?:{_TYPE})*\)(?:V|{_TYPE})')
+
+
+def _flow(values: list, uses: list[str]) -> tuple[str, ...]:
+    if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
+        raise ValueError('Invalid flow evidence')
+    direct = []
+    for token in values:
+        match = re.fullmatch(rf'([DF]):({_USE}):(.+)', token)
+        if not match:
+            raise ValueError('Malformed flow token')
+        role, use, shape = match.groups()
+        opcode = int(use.partition(':')[0])
+        if 182 <= opcode <= 186:
+            valid = _CALL.fullmatch(shape)
+        elif 178 <= opcode <= 181:
+            valid = re.fullmatch(_TYPE, shape)
+        else:
+            valid = shape == '-'
+        if not valid:
+            raise ValueError('Invalid consumer type shape')
+        if role == 'D':
+            direct.append(use)
+    if sorted(direct) != uses or values != sorted(values) or (values and not direct):
+        raise ValueError('Inconsistent direct and forwarded uses')
+    return tuple(values)
+
+
+def _enum_use(flow: tuple[str, ...] | None) -> bool:
+    if not flow or len(flow) != 1:
+        return False
+    match = re.fullmatch(r'D:183:([0-9]+):false:\((TI.*)\)V', flow[0])
+    if not match:
+        return False
+    position = int(match[1]) - 1  # Receiver is operand 0.
+    arguments = re.findall(_TYPE, match[2])
+    return 2 <= position < len(arguments) and arguments[position] == 'T'
 
 
 def _fields(value: object, names: str) -> dict:
@@ -44,25 +84,48 @@ class Anchor:
     before: tuple[int, ...]
     after: tuple[int, ...]
     uses: tuple[str, ...]
+    flow: tuple[str, ...] | None = None
+    enum_name: str | None = None
+
+    def context(self) -> Anchor:
+        return Anchor(self.before, self.after, self.uses)
+
+    def render(self) -> dict:
+        value = dict(
+            kind='ldc-context', before=self.before, after=self.after, uses=self.uses
+        )
+        if self.flow is not None:
+            value.update(kind='ldc-flow', flow=self.flow)
+        if self.enum_name is not None:
+            value['enumName'] = self.enum_name
+        return value
 
     @classmethod
     def parse(cls, raw: object) -> Anchor:
-        obj = _fields(raw, 'kind before after uses')
+        enriched = isinstance(raw, dict) and raw.get('kind') == 'ldc-flow'
+        fields = 'kind before after uses'
+        if enriched:
+            fields += ' flow enumName' if 'enumName' in raw else ' flow'
+        obj = _fields(raw, fields)
         uses = obj['uses']
         if not (
-            obj['kind'] == 'ldc-context'
+            (enriched or obj['kind'] == 'ldc-context')
             and isinstance(uses, list)
-            and all(
-                isinstance(u, str)
-                and re.fullmatch(
-                    r'(?:[0-9]|[1-9][0-9]|1[0-9]{2}):[0-9]+:(?:true|false)', u
-                )
-                for u in uses
-            )
+            and all(isinstance(u, str) and re.fullmatch(_USE, u) for u in uses)
             and uses == sorted(uses)
         ):
             raise ValueError('Invalid LDC use evidence')
-        return cls(_opcodes(obj['before']), _opcodes(obj['after']), tuple(uses))
+        flow = _flow(obj['flow'], uses) if enriched else None
+        name = obj.get('enumName')
+        if 'enumName' in obj and not (
+            isinstance(name, str)
+            and re.fullmatch('[A-Z][A-Z0-9_]*', name)
+            and _enum_use(flow)
+        ):
+            raise ValueError('Invalid enum witness')
+        return cls(
+            _opcodes(obj['before']), _opcodes(obj['after']), tuple(uses), flow, name
+        )
 
 
 @dataclass(frozen=True)
@@ -80,7 +143,7 @@ class Load:
             descriptor=descriptor,
             writer='ldc-string',
             expectedOriginal=self.original,
-            anchor=dict(kind='ldc-context', **asdict(self.anchor)),
+            anchor=self.anchor.render(),
         )
 
 
@@ -109,6 +172,7 @@ def read_evidence(path: Path) -> list[Load]:
 class Result:
     status: str
     loads: tuple[Load, ...] = ()
+    proof: str | None = None
 
 
 def _match(
@@ -120,7 +184,20 @@ def _match(
     if site['writer'] != 'ldc-string' or not isinstance(original, str):
         raise ValueError('Invalid LDC candidate')
     anchor = Anchor.parse(site['anchor'])
-    matches = index.get((method, anchor), [])
+    matches = index.get((method, anchor.context()), [])
+    proof = 'context'
+    # An earlier, less specific candidate must still see every competitor.
+    # A new witness is required even when the old context would be unique.
+    if anchor.flow is not None:
+        if len(matches) > 1:
+            proof = 'flow'
+        matches = [m for m in matches if m.anchor.flow == anchor.flow]
+    if anchor.enum_name is not None:
+        if method[1:] != ('<clinit>', '()V'):
+            raise ValueError('Enum witness outside class initializer')
+        if len(matches) > 1:
+            proof = 'enum'
+        matches = [m for m in matches if m.anchor.enum_name == anchor.enum_name]
     if not matches:
         return Result('missing_anchor')
     if not anchor.uses:
@@ -132,7 +209,7 @@ def _match(
     (load,) = matches
     if load.original != original:
         return Result('changed_source')
-    return Result('unique', (load,))
+    return Result('unique', (load,), proof)
 
 
 def resolve(
@@ -161,7 +238,7 @@ def resolve(
         raise ValueError('Invalid or mismatched provisional Windows baseline')
     index = defaultdict(list)
     for load in loads:
-        index[load.method, load.anchor].append(load)
+        index[load.method, load.anchor.context()].append(load)
     results = {}
     claimed = set()
     for number, entry in entries.items():
@@ -188,7 +265,10 @@ def resolve(
                 raise ValueError(f'Load claimed more than once: {key}')
             claimed.add(location)
         # Report a failed multi-site entry as a whole. Never expose partial bindings.
-        results[key] = next(
-            (m for m in matches if m.status != 'unique'), Result('unique', found)
-        )
+        if len(matches) == 1:
+            results[key] = matches[0]
+        else:
+            results[key] = next(
+                (m for m in matches if m.status != 'unique'), Result('unique', found)
+            )
     return results

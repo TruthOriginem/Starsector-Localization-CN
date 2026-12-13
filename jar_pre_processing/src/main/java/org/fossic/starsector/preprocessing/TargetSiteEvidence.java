@@ -18,10 +18,14 @@ import java.util.Map;
 import java.util.Set;
 import java.util.zip.ZipFile;
 import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.Type;
 import org.objectweb.asm.commons.Remapper;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.FieldInsnNode;
+import org.objectweb.asm.tree.InvokeDynamicInsnNode;
 import org.objectweb.asm.tree.LdcInsnNode;
+import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.analysis.AnalyzerException;
 
@@ -124,7 +128,7 @@ public final class TargetSiteEvidence {
             if (matches.size() != 1) {
                 throw new IllegalArgumentException("Missing or ambiguous method: " + mapping);
             }
-            emitMethod(writer, mapping, matches.get(0), mappings.remapper);
+            emitMethod(writer, mapping, currentClass, matches.get(0), mappings.remapper);
         }
     }
 
@@ -143,7 +147,8 @@ public final class TargetSiteEvidence {
         return node;
     }
 
-    private static void emitMethod(BufferedWriter writer, Method mapping, MethodNode method, Remapper remapper)
+    private static void emitMethod(BufferedWriter writer, Method mapping, ClassNode owner,
+            MethodNode method, Remapper remapper)
             throws IOException, AnalyzerException {
         List<AbstractInsnNode> real = new ArrayList<>();
         Set<Integer> sites = new LinkedHashSet<>();
@@ -159,17 +164,19 @@ public final class TargetSiteEvidence {
             return;
         }
         var evidence = LiteralUseEvidence.analyze(mapping.owner, method, sites);
+        var constants = EnumSiteWitness.collect(owner, method, real, evidence);
         String descriptor = remapper.mapMethodDesc(mapping.desc);
         for (int site : sites) {
             String original = (String) ((LdcInsnNode) real.get(site)).cst;
             writer.write(mapping.targetOwner + "\t" + mapping.targetName + "\t" + descriptor + "\t" + site + "\t"
-                    + encode(original) + "\t" + encode(anchor(real, site, evidence.get(site))));
+                    + encode(original) + "\t" + encode(anchor(real, site, evidence.get(site), constants.get(site))));
             writer.newLine();
         }
     }
 
-    private static String anchor(List<AbstractInsnNode> real, int site, List<LiteralUseEvidence.Edge> edges) {
-        StringBuilder result = new StringBuilder("{\"kind\":\"ldc-context\",\"before\":[");
+    private static String anchor(List<AbstractInsnNode> real, int site, List<LiteralUseEvidence.Edge> edges,
+            String enumName) {
+        StringBuilder result = new StringBuilder("{\"kind\":\"ldc-flow\",\"before\":[");
         appendOpcodes(result, real, Math.max(0, site - 6), site);
         result.append("],\"after\":[");
         appendOpcodes(result, real, site + 1, Math.min(real.size(), site + 7));
@@ -178,13 +185,45 @@ public final class TargetSiteEvidence {
         List<String> uses = edges.stream().filter(edge -> edge.from() == site)
                 .map(edge -> real.get(edge.instruction()).getOpcode() + ":" + edge.operand() + ":" + edge.merged())
                 .sorted().toList();
-        for (int i = 0; i < uses.size(); i++) {
-            if (i > 0) {
-                result.append(',');
-            }
-            result.append('"').append(uses.get(i)).append('"');
+        appendTokens(result, uses);
+        result.append("],\"flow\":[");
+        // A multiset of direct and forwarded uses, not the order in the method.
+        appendTokens(result, edges.stream().map(edge -> {
+            var insn = real.get(edge.instruction());
+            return (edge.from() == site ? "D:" : "F:") + insn.getOpcode() + ":" + edge.operand() + ":"
+                    + edge.merged() + ":" + shape(insn);
+        }).sorted().toList());
+        result.append(']');
+        if (enumName != null) {
+            result.append(",\"enumName\":\"").append(enumName).append('"');
         }
-        return result.append("]}").toString();
+        return result.append('}').toString();
+    }
+
+    private static void appendTokens(StringBuilder result, List<String> tokens) {
+        if (!tokens.isEmpty()) {
+            result.append('"').append(String.join("\",\"", tokens)).append('"');
+        }
+    }
+
+    // Keep primitive types, array rank and String vs other references. No physical game symbols.
+    private static String shape(AbstractInsnNode insn) {
+        if (insn instanceof FieldInsnNode f) return typeShape(Type.getType(f.desc));
+        String desc;
+        if (insn instanceof MethodInsnNode m) desc = m.desc;
+        else if (insn instanceof InvokeDynamicInsnNode i) desc = i.desc;
+        else return "-";
+        StringBuilder shape = new StringBuilder("(");
+        for (Type argument : Type.getArgumentTypes(desc)) shape.append(typeShape(argument));
+        return shape.append(')').append(typeShape(Type.getReturnType(desc))).toString();
+    }
+
+    private static String typeShape(Type type) {
+        return switch (type.getSort()) {
+            case Type.ARRAY -> "[".repeat(type.getDimensions()) + typeShape(type.getElementType());
+            case Type.OBJECT -> type.getInternalName().equals("java/lang/String") ? "T" : "R";
+            default -> type.getDescriptor();
+        };
     }
 
     private static void appendOpcodes(StringBuilder result, List<AbstractInsnNode> real, int start, int end) {

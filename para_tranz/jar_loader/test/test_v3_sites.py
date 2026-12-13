@@ -42,7 +42,7 @@ class SiteResolutionTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
 
-    def scan(self, rows):
+    def scan(self, rows, method='show'):
         path = self.root / 'scan.tsv'
         lines = []
         for ordinal, original, evidence in rows:
@@ -50,7 +50,7 @@ class SiteResolutionTests(unittest.TestCase):
                 '\t'.join(
                     (
                         'a/Owner',
-                        'show',
+                        method,
                         '()V',
                         str(ordinal),
                         encoded(original),
@@ -104,6 +104,95 @@ class SiteResolutionTests(unittest.TestCase):
                 )
                 self.assertEqual(result['one.jar#000001'].status, status)
                 self.assertEqual(result['one.jar#000001'].loads, ())
+
+    def test_flow_refines_only_explicit_candidates(self):
+        first = dict(
+            anchor(), kind='ldc-flow', flow=['D:182:0:false:()T', 'F:176:0:false:-']
+        )
+        second = dict(first, flow=['D:182:0:false:()T', 'F:184:0:false:(T[R)V'])
+        original = site(evidence=first)
+        requested = self.baseline({'000001': candidate(original)})
+        loads = self.scan([(43, '原文', second), (99, '原文', first)])
+        resolved = self.resolve(requested, loads)['one.jar#000001']
+        self.assertEqual(resolved.proof, 'flow')
+        self.assertEqual(resolved.loads, (loads[1],))
+        self.assertEqual(json.loads(json.dumps(loads[1].candidate())), original)
+        old = self.baseline({'000001': candidate(site())})
+        self.assertEqual(
+            self.resolve(old, loads)['one.jar#000001'].status, 'ambiguous_same_text'
+        )
+        self.assertEqual(
+            self.resolve(requested, loads[:1])['one.jar#000001'].status,
+            'missing_anchor',
+        )
+        changed = self.scan([(99, '改源', first), (43, '原文', second)])
+        self.assertEqual(
+            self.resolve(requested, changed)['one.jar#000001'].status, 'changed_source'
+        )
+
+    def test_enum_identity_ignores_order_and_rejects_missing_proof(self):
+        left = dict(
+            anchor(uses=['183:3:false']),
+            kind='ldc-flow',
+            flow=['D:183:3:false:(TIT[R)V'],
+            enumName='ORBIT_PASSIVE',
+        )
+        right = dict(left, enumName='ORBIT_AGGRESSIVE')
+        item = dict(site(evidence=left), method='<clinit>')
+        request = self.baseline({'000001': candidate(item)})
+        for a, b in ((5, 10), (10, 5)):
+            loads = self.scan([(a, '原文', left), (b, '原文', right)], '<clinit>')
+            match = self.resolve(request, loads)['one.jar#000001']
+            self.assertEqual(match.proof, 'enum')
+            self.assertEqual(match.loads[0].ordinal, a)
+        self.assertEqual(
+            self.resolve(request, loads[1:])['one.jar#000001'].status, 'missing_anchor'
+        )
+        changed = self.scan([(10, '改源', left), (5, '原文', right)], '<clinit>')
+        self.assertEqual(
+            self.resolve(request, changed)['one.jar#000001'].status, 'changed_source'
+        )
+        weak = {k: v for k, v in left.items() if k != 'enumName'}
+        unproven = self.scan([(10, '原文', weak), (5, '原文', weak)], '<clinit>')
+        self.assertEqual(
+            self.resolve(request, unproven)['one.jar#000001'].status, 'missing_anchor'
+        )
+        item = dict(site(evidence=weak), method='<clinit>')
+        request = self.baseline({'000001': candidate(item)})
+        self.assertEqual(
+            self.resolve(request, loads)['one.jar#000001'].status, 'ambiguous_same_text'
+        )
+
+    def test_bad_flow_evidence_is_rejected(self):
+        for flow in (
+            [],
+            ['D:182:0:false:()Lgame/Secret;'],
+            ['D:182:1:false:()T'],
+            ['F:182:0:false:()T'],
+            ['D:182:0:false:()T', 'F:176:0:false:()V'],
+        ):
+            with self.subTest(flow=flow), self.assertRaises(ValueError):
+                self.scan([(1, '原文', dict(anchor(), kind='ldc-flow', flow=flow))])
+        for name, token in (
+            ('UPPER', 'D:183:3:false:(TIR)V'),
+            ('UPPER', 'D:183:3:false:(TI[T)V'),
+            ('not-an-id', 'D:183:3:false:(TIT)V'),
+        ):
+            with self.subTest(name=name, token=token), self.assertRaises(ValueError):
+                self.scan(
+                    [
+                        (
+                            1,
+                            '原文',
+                            dict(
+                                anchor(uses=['183:3:false']),
+                                kind='ldc-flow',
+                                flow=[token],
+                                enumName=name,
+                            ),
+                        )
+                    ]
+                )
 
     def test_missing_changed_and_no_consumer(self):
         for evidence, original, expected in [
