@@ -5,7 +5,6 @@ import base64
 import os
 import tempfile
 from pathlib import Path
-from zipfile import ZipFile
 
 from para_tranz.config import PROJECT_DIRECTORY
 from para_tranz.jar_loader import v3_snapshot
@@ -17,8 +16,9 @@ from .format_audit import diagnose
 from .keyboard import _classpath, _java
 from .legacy import read_legacy
 from .rehearse import API, _encode, _guard, isolated_output, publish_report
+from .trial import build_trial
+from .trial import trial_plan as _trial
 
-_WRITER = 'org.fossic.starsector.preprocessing.v3.OrdinaryShadowMain'
 # Group boundaries follow the display call, not the placement of %s in the old draft.
 _IMPL = 'com/fs/starfarer/api/impl/'
 _BAR = _IMPL + 'campaign/intel/bar/events/'
@@ -152,63 +152,6 @@ def _select(resolved: dict, legacy: dict) -> dict:
     return reviews
 
 
-def _trial(manifest: Path, work: Path, reviews: dict) -> Path:
-    """Only the isolated trial activates rows in a complete snapshot."""
-    source = work / 'draft.json'
-    v3_snapshot.export_snapshot(
-        manifest, source, reference_version='0.98a-RC8', include_drafts=True
-    )
-    rows = read_json(source)
-    groups = work / 'groups.tsv'
-    groups.write_text(
-        'group\tkey\n' + ''.join(f'{s["group"]}\t{k}\n' for k, s in reviews.items()),
-        encoding='utf-8',
-    )
-    out = work / 'trial.tsv'
-
-    def run(active: set[str]) -> int:
-        data = [
-            r
-            | {
-                'translation': reviews[r['key']]['proposed'],
-                'stage': int(r['key'] in active),
-            }
-            if r['key'] in reviews
-            else r
-            for r in rows
-        ]
-        source.write_bytes(_encode(data))
-        return v3_snapshot.import_snapshot(manifest, source, out, review_groups=groups)
-
-    require(run(set()) == 0 and out.read_bytes() == b'', 'Draft must emit zero writes')
-    active = set(reviews)
-    require(run(active) == len(active), 'Incomplete trial')
-    expected = ''.join(
-        s.render_write(reviews[k]['proposed'])
-        for k, s in v3_snapshot._read_manifest(manifest).items()
-        if k in active
-    ).encode()
-    require(out.read_bytes() == expected, 'Unexpected argument trial writes')
-    for key, site in reviews.items():
-        group = site['group']
-        if len(_GROUPS[group][-1]) == 1:
-            continue
-        try:
-            run(active - {key})
-        except ValueError as exc:
-            require(
-                str(exc).endswith(
-                    f'review group {group!r} requires nonempty approved '
-                    f'rewrites for: {key}'
-                )
-                and out.read_bytes() == expected,
-                'Unexpected partial import result',
-            )
-        else:
-            raise ValueError(f'Partial group accepted without {key}')
-    return out
-
-
 def _masks(cp: str, shadow: Path, work: Path, reviews: dict) -> int:
     def word(n: int) -> str:
         return reviews[_key(n)]['proposed']
@@ -274,25 +217,7 @@ def _build(
     reviews: dict,
     resolved: dict,
 ) -> Path:
-    candidate = work / 'candidate' / API
-    candidate.parent.mkdir()
-    original = (patched / API).resolve(strict=True)
-    _java(
-        work,
-        cp,
-        _WRITER,
-        str(original),
-        str(shadow / f'{API}.tiny'),
-        str(plan),
-        str(candidate),
-    )
-    with ZipFile(original) as base, ZipFile(candidate) as result:
-        require(base.namelist() == result.namelist(), 'Jar entry drift')
-        changed = {n for n in base.namelist() if base.read(n) != result.read(n)}
-        require(
-            changed == {s['owner'] + '.class' for s in reviews.values()},
-            'Unexpected edited classes',
-        )
+    candidate = build_trial(cp, shadow, patched, work, plan, reviews, API)
     graphs = []
     for jar, values in (
         (shadow / 'result' / API, resolved),

@@ -220,9 +220,10 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 | API `005888`、`005924`、`005954`、`005993`、`006019` | 货物清单须核对“送往”修饰的对象，废墟分支重复“发现”。辐射清空存储器两处同文保留独立键。舰船回收默认描述与非行星后缀接成“位于附近位置 探测船”，还须核对自定义描述和单复数。发信器原文 `inside` 未明说“隐藏”。 |
 | 混淆 Jar `001263`、`003010` 与 `003011`、`002645` | `{{Ctrl-S}}` 由 `addParaWithMarkup` 解析，不能按单括号清理。`003010` 与 `003011` 在同一 `addPara` 参数拼接。`002645` 属异常文本，不能套用正文高亮规则。 |
 | 混淆 Jar `001696`、`001703` | 前者错误套用本地供应和库存满足率，原意为其他市场价格更优导致额外进口。后者表示因出口而未满足的本地需求比例，旧译混入库存说明且缺 `%`，与另取的数字加百分号高亮不符。 |
-| 混淆 Jar `003865`、`003866`、`004003`、`004004` | 前两处以 `<none>` 判等，后两处在未映射键码 `-1`、`0` 时产生对应文字，经非空绑定的 `getName` 可流入比较。封存影子包四处均为 `<未指定>`；候选成组恢复英文，只在显示处转换。空对象标签 `003828` 和等待输入提示 `003829` 保留旧译。另一个判等点 `004710` 涉及价格显示缓存，不能据 `equals` 一概认定为控制键。 |
+| 混淆 Jar `003865`、`003866`、`004003`、`004004` | 前两处以 `<none>` 判等，后两处在未映射键码 `-1`、`0` 时产生对应文字，经非空绑定的 `getName` 可流入比较。封存影子包四处均为 `<未指定>`；候选成组恢复英文，只在显示处转换。空对象标签 `003828` 和等待输入提示 `003829` 保留旧译。 |
 | 混淆 Jar `004060` 至 `004094` | 旧教程步骤，未见原版主菜单构造入口。建议整组保留英文并归档旧译，不与现行插件按同文互迁。 |
-| 混淆 Jar `005042` 与 `005043` | 角色按钮新增 `[C]`，需在改键后核对。 |
+| 混淆 Jar `004706` 至 `004711` | 出售、购买、基础价值各有一对前后缀。`004710` 的 `{` 原样显示，建议改为 `基础价值：每单位 `（末尾半角空格），与 `004711` 的 ` 。` 联审。判等只控制标签刷新。 |
+| 混淆 Jar `004994`、`005042`、`005043` | 构造时按绑定补键名，后两条逐帧覆盖整句。建议保留默认键提示“角色技能 [C] +”和“角色技能 [C]”供联审，不自动去括号或继承旧状态。 |
 
 **旧教程与现行插件。** [教程联审](../../para_tranz/temporary_scripts/rc8_cutover/tutorial_review.py)对照 Windows RC8 英文预处理底包和封存影子，每端检查四个 Jar 的 6,382 个类。`TitleScreenState.menuItemSelected` 调用 `tutorial/o0OO` 的三个静态工厂，分别由 `addPlugin` 挂载 `super`、`OoOO`、`void`，再交给 `missionAccepted`。旧控制器的实例构造器则注册 9 个战斗步骤和 7 个舰队步骤。未找到该构造器的引用，也未找到从控制器以外直接构造这些步骤的引用。另查影子 `starsector-core/data` 未发现控制器完整类名。这不能排除动态拼接类名、反序列化或外部模组入口。
 
@@ -305,6 +306,29 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 `arguments.json` 逐条列原文、旧译、候选和方法内消费点，不可直接导入。全量快照的 `stage:0` 草稿产生零写入；仅在临时副本模拟批准 12 条，默认守卫通过。三个多键组逐条撤销一项共 11 次，导入均整体拒绝，已有输出不变。以英文预处理底包生成候选时只改 API Jar 的四个类，逐点回读译文并与封存影子对照数据流。临时 Jar 和写入计划自动清理，不冲减 1,559 条继承阻断。
 
 事件探针在英文底包、封存影子、候选上各测可重复与不可重复两条路径，实参均为 `83`、`27`，并核对 `buttonShortcut` 颜色引用；旧译只消费第一项。战备探针用接口替身控制条件，实调候选的六个分支 × 五种称谓 × 三种舰队状态，90 组通过。酒吧事件依据字节码还原拼接，未运行战役。两端原生匹配器各核对 17 组模拟值（含相同金额、`¢` 和“星币”）的完整高亮位置；另有一组反例：`要花 %s。你目前有 %s 可用。` 两处同为 `10,000¢` 时，紧邻句号的成本漏亮，余额占用成本的颜色槽。仅核验匹配结果，排版、实际色彩和译文仍待审。
+
+**价格缓存与角色按钮。** [显示状态联审](../../para_tranz/temporary_scripts/rc8_cutover/display_state_review.py)沿用上文 M2 的 `AuditRc8FormatUses`、Tiny 写入器、ASM 和独占临时目录。RC8 仅输出 `display-state.json`，列出九个物理落点、旧译、拦截原因分类、试写内容和探针结果。角色三键只作对照。5,050 条草稿零写入；模拟激活六条价格片段只改 `StandardTooltipV2$15`，三个临时组逐条撤销任一成员均整批拒绝且保留已有计划。未改正式组表、平台状态或 1,559 项继承阻断统计。
+
+```powershell
+$env:RC8_OBF_REPORT = Join-Path $out 'starfarer_obf.report.json'
+$env:RC8_PROBE_DISPLAY_STATE = '1' # 启用对应的离线实包单测
+javac -encoding UTF-8 --release 17 -cp $env:RC8_PROBE_CLASSPATH -d $classes `
+    "$src/test/resources/v3/VerifyCharacterButton.java" "$src/test/resources/v3/VerifyPriceCache.java"
+if ($LASTEXITCODE) { throw '显示状态探针编译失败' }
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc8_cutover.display_state_review `
+    --shadow $shadow --patched $env:RC8_PATCHED --obf-report $env:RC8_OBF_REPORT `
+    --probe-classpath $env:RC8_PROBE_CLASSPATH --output (Join-Path $env:TEMP 'display-state')
+```
+
+- **价格。** 两版 `advance(F)V` 优先显示非法交易提示。否则，清单或交易对象为空、交易无成本时取基础价值；其余按清单身份取卖价或买价。`@164 equals` 比较整句，命中仍重新计价，但跳过文字、尺寸、高亮和颜色刷新。人为令警告与上帧价格同文可复现颜色不变，因此三种价格须保留不同前缀。金额由 `Misc.getDGSCredits` 另传单串高亮，无需 `{}`。RC8 影子显示 `基础价值：{1,234¢ 。`；RC9 控制键隔离快照只激活了基础价值的后缀，显示 `Base value: 1,234¢ 。`。仅在该快照副本补 `004710` 并联审前后缀，原版前向重建后 API 6,644、混淆 Jar 4,355 条写入，四包仅上述一类变化，得到 `基础价值：每单位 1,234¢ 。`。
+- **角色。** 两版 `CORE_CHARACTER` 默认 C，`UNCONFIGURABLE` 不进常规设置和保存。RC9 离屏实测手工注入 Ctrl-K 可生效，不能保证模组或外部配置仍为 C。`setShortcut` 会把“角色技能”补成“角色技能 [C]”，高亮下标 6。RC8 `thissuper`、RC9 `returnsuper` 的 `advanceImpl(F)V` 在有技能点且升级后未打开角色页时写 `@27 Character +`，否则写 `@46 Character`，均直接覆盖渲染文本，不再补键名。RC9 隔离快照构造已译、刷新仍为英文。单删 `[C]` 会丢提示；固定保留又可能与手工绑定不符，维持两条草稿，待决定是否按运行时绑定生成。
+
+[价格探针](../../jar_pre_processing/src/test/resources/v3/VerifyPriceCache.java)执行实际构造器、刷新和金额格式化，交易与渲染用替身。每种宽度测 12 帧、8 次刷新，另测空清单和空交易对象。[角色探针](../../jar_pre_processing/src/test/resources/v3/VerifyCharacterButton.java)执行刷新方法，记录八帧写入与闪烁，另测四种缺按钮组合。独立复跑时 `$libs` 指向同一版本的两个 Jar；价格末参依次可选 `en`（英文）、`legacy`（RC8 旧译）、`mixed`（RC9 隔离快照）、`zh`（六段完整候选）。角色参数按版本和实际普通标签填写。探针不验证窗口绘制或用户配置。
+
+```powershell
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp $env:RC8_PROBE_CLASSPATH VerifyPriceCache "$libs/starfarer_obf.jar" "$libs/starfarer.api.jar" mixed
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp $env:RC8_PROBE_CLASSPATH VerifyCharacterButton rc9 "$libs/starfarer_obf.jar" Character
+```
 
 **未绑定键位的显示与判等。** [RC8 键位演练](../../para_tranz/temporary_scripts/rc8_cutover/keyboard.py)只用于 Windows RC8。动机是防止只修改生产者或判等一侧时，未绑定动作被误报为有键名。`getName(null)` 返回空对象标签；非空绑定仍按原顺序拼接修饰键和原始键名。两个查询入口继续以完整英文 `<none>` 判等并返回 `null`，不改 API 和公开字段。
 
