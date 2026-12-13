@@ -17,6 +17,7 @@ _METHOD = re.compile(r'[\w$]+|<init>|<clinit>')
 _FIELD_TYPE = rf'\[*(?:[BCDFIJSZ]|L{_OWNER};)'
 _DESCRIPTOR = re.compile(rf'\((?:{_FIELD_TYPE})*\)(?:{_FIELD_TYPE}|V)')
 _REVIEW_GROUP = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]*')
+_DEPLOY_KEYS = {'starfarer_obf.jar#004217', 'starfarer_obf.jar#004887'}
 _GAME_VERSION = re.compile(r'[0-9]+(?:\.[0-9]+)+[a-z]?(?:-RC[0-9]+)?')
 _STAGES = {-1, 0, 1, 2, 3, 5, 9}
 # Default guard supports simple placeholders only.
@@ -157,6 +158,11 @@ def _read_review_groups(path: Path, sites: dict[str, _Site]) -> dict[str, list[s
             groups.setdefault(group, []).append(key)
     if not groups:
         raise ValueError(f'{path}: expected at least one review group member')
+    if 'tutorial-deploy' in groups or _DEPLOY_KEYS.intersection(membership):
+        if set(groups.get('tutorial-deploy', ())) != _DEPLOY_KEYS or any(
+            sites[key].original != 'Deploy' for key in _DEPLOY_KEYS
+        ):
+            raise ValueError(f'{path}: tutorial-deploy requires both Deploy sites')
     return groups
 
 
@@ -324,6 +330,14 @@ def import_snapshot(
                         f'{review_groups}: review group {group!r} requires nonempty '
                         f'approved rewrites for: {incomplete}'
                     )
+                if group == 'tutorial-deploy':
+                    # findButtonWithText compares the renderer text with String.equals.
+                    lookup, button = (translations[key] for key in members)
+                    if lookup != button or lookup.isspace():
+                        raise ValueError(
+                            f'{review_groups}: tutorial-deploy requires identical '
+                            'nonblank translations'
+                        )
     writes = ''.join(
         site.render_write(translations[key])
         for key, site in sites.items()

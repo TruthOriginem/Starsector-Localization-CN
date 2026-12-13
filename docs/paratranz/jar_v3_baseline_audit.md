@@ -230,9 +230,13 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 | --- | --- |
 | `004060` 至 `004080`、`004081` 至 `004094` | 旧战斗 21 条、旧舰队 14 条。隔离激活 35 条时导入器在 `004082` 拒绝整文件且未覆盖已有输出；只退回 12 条 `highlight_tags` 仍会生成其余 23 条计划。建议全组保持草稿。单独激活现行开场 `004159` 只生成该条，全部恢复草稿后零写入。 |
 | `004082` 至 `004085`、`004087` 至 `004094` | 12 条各有一对标签，10 条经过 `String.format`，`004088`、`004089` 直接返回。`004087`、`004090` 按地图、暂停填值；`004091` 按局部槽 3、5、4 填地图、自动驾驶、暂停；`004092` 只填地图。`004093` 的 `Escape` 为静态文字。 |
-| `004019` 至 `004059`、`004095` 至 `004158`、`004159` 至 `004217` | 对照三个插件及其内部类的 41、64、59 条。舰队插件 `void.createScript` 的 58 条追到数组写入；`void$1` 的 `004217` 把 `Deploy` 交给 `findButtonWithText`，需连同按钮实际标签核对，不作普通正文放行。类归属不证明每个分支都已实机显示。 |
+| `004019` 至 `004059`、`004095` 至 `004158`、`004159` 至 `004217` | 对照三个插件及其内部类的 41、64、59 条。舰队插件 `void.createScript` 的 58 条追到数组写入；`void$1` 的 `004217` 与按钮标签 `004887` 联审。类归属不证明每个分支都已实机显示。 |
 
 原版与预处理版 `fs.common_obf.jar` 各复测 40 个中英文样本，含不同键、同键和模拟未绑定的 `null`。解析器去掉标签，保留旧译 `{%s}` 格式化后的字面花括号；两对标签的对照只记录第一对区间。`004082`、`004085` 旧译各少一个换行；`004084` 把巡洋舰写成战斗巡洋舰，`004085` 把 `Direct Orders` 写成“直接撤退”，与 `002644`、`002670` 的“直接命令”不符。旧教程中的 `Sensor Array` 还需对照战斗目标“传感干扰器”。这些差异留作历史复审，不改现行教程或默认守卫。
+
+舰队教程的部署箭头依赖按钮标签。Windows RC8 `tutorial/void$1.super` 和 RC9 `tutorial/oOoO$1.super` 在 `@60` 把 `004217` 交给 `findButtonWithText`，结果传给 `showArrow`。两版 `ui/impl/oO0O` 分别在 `õ00000(Z)V`、`Object(Z)V` 的 `@340` 把 `004887` 作为按钮工厂首参，工厂交给文字渲染器，构造的按钮随后加入面板。查找谓词要求按钮和渲染器类型匹配，并以 `String.equals` 比较文字。`004218/004219` 的 `DEPLOY` 是舰船条目状态，`004890/004891` 的 `Deployed` 是进度控件，均不纳入[同文组](../../para_tranz/jar_v3/README.md)。查找失败会丢失箭头目标；`waitUntilDeployed` 另按 `getDeployed` 返回的舰船规格 ID 逐项核销四艘 `wolf_CS` 和一艘 `hammerhead_Balanced`，不能据此断言教程会卡住。
+
+RC8 的 5,050 条混淆 Jar 草稿全部保持 `stage:0` 时零写入。隔离试验仅激活这两条旧译“部署”，只改变上述两个类；单侧写入被拒绝。RC9 控制键隔离快照原已成对写入，启用组表后两份写入计划不变（API 6,644、混淆 Jar 4,354），按原构建参数（含 `javac -g`）从原版前向重建，四包条目逐字节一致。此验证不提升平台状态。
 
 沿用前文 M2 的 JDK 17、探针和独占临时目录。只对受信的 RC8 输入执行；解析探针在子进程内重映射带点的混淆成员名，用 `Unsafe` 创建无字体对象，核对去标签文本和高亮区间，不测试排版或绘制。输出仅 `tutorial.json`；设置 `RC8_PROBE_TUTORIAL=1` 并提供下列环境变量后，测试还会复核报告可重复、大小写错位不交付。
 
@@ -243,11 +247,19 @@ $env:RC8_PATCHED = Join-Path $baselineWork 'patched'
 $env:RC8_OBF_REPORT = Join-Path $out 'starfarer_obf.report.json'
 $env:RC8_PROBE_CLASSPATH += ";$HOME/.m2/repository/org/ow2/asm/asm-commons/9.7.1/asm-commons-9.7.1.jar"
 javac -encoding UTF-8 --release 17 -cp $env:RC8_PROBE_CLASSPATH -d $classes `
-    "$test/Rc8TutorialRoutes.java" "$test/Rc8TutorialBindings.java" "$src/test/resources/v3/VerifyRc8TutorialMarkup.java"
+    "$test/Rc8TutorialRoutes.java" "$test/Rc8TutorialBindings.java" "$src/test/resources/v3/VerifyRc8TutorialMarkup.java" `
+    "$src/test/resources/v3/VerifyTutorialDeployLookup.java"
 if ($LASTEXITCODE) { throw '教程探针编译失败' }
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc8_cutover.tutorial_review `
     --shadow $env:RC8_SHADOW --patched $env:RC8_PATCHED --obf-report $env:RC8_OBF_REPORT `
     --probe-classpath $env:RC8_PROBE_CLASSPATH --output (Join-Path $env:TEMP 'tutorial')
+```
+
+[部署查找探针](../../jar_pre_processing/src/test/resources/v3/VerifyTutorialDeployLookup.java)每端 11 例。读取实际两处常量与相邻调用，用面板夹具提供根节点，执行游戏的递归查找和谓词。单侧翻译、大小写、空格和子串均不命中；重名时深度优先取首个。未运行完整窗口、备用根节点或实机绘制。每次用独立进程，`$obfJar` 指定待查混淆 Jar，`$libs` 指向同版 API 和 common Jar 所在目录，`$gameCore` 提供同版依赖；RC9 用 `rc9`，英文底包把末参改为 `Deploy`。
+
+```powershell
+$probeCp = "$env:RC8_PROBE_CLASSPATH;$obfJar;$libs/starfarer.api.jar;$libs/fs.common_obf.jar;$gameCore/lwjgl_util.jar;$gameCore/log4j-1.2.9.jar"
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp $probeCp VerifyTutorialDeployLookup rc8 部署
 ```
 
 **变量与诊断。** [变量联审](../../para_tranz/temporary_scripts/rc8_cutover/variable_review.py)对照 Windows RC8 英文预处理底包和封存影子，逐点核对 14 条 `variables` 和 61 条关联常量的加载及方法内消费路径。只在受信的 Windows RC8 环境复跑，沿用前文 M2 探针类路径。JDK 17 子进程从影子环境的 `native/windows` 加载 LWJGL；`Unsafe.allocateInstance` 仅用于创建未初始化的引擎容器，编译时有内部 API 警告。
