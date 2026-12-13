@@ -19,9 +19,33 @@ from para_tranz.temporary_scripts.rc9_control_quarantine import (
 EXPECTED = {
     'starfarer.api.jar': frozenset(
         {
+            'starfarer.api.jar#000575',
             'starfarer.api.jar#000625',
             'starfarer.api.jar#000626',
             'starfarer.api.jar#000627',
+            'starfarer.api.jar#001018',
+            'starfarer.api.jar#001019',
+            'starfarer.api.jar#001020',
+            'starfarer.api.jar#001021',
+            'starfarer.api.jar#001022',
+            'starfarer.api.jar#001023',
+            'starfarer.api.jar#001853',
+            'starfarer.api.jar#001854',
+            'starfarer.api.jar#005855',
+            'starfarer.api.jar#005856',
+            'starfarer.api.jar#005857',
+            'starfarer.api.jar#005858',
+            'starfarer.api.jar#005859',
+            'starfarer.api.jar#005860',
+            'starfarer.api.jar#005861',
+            'starfarer.api.jar#005862',
+            'starfarer.api.jar#005863',
+            'starfarer.api.jar#005864',
+            'starfarer.api.jar#005865',
+            'starfarer.api.jar#005866',
+            'starfarer.api.jar#005867',
+            'starfarer.api.jar#005868',
+            'starfarer.api.jar#005869',
         }
     ),
     'starfarer_obf.jar': frozenset(
@@ -52,9 +76,22 @@ EXPECTED = {
             'starfarer_obf.jar#002079',
             'starfarer_obf.jar#002080',
             'starfarer_obf.jar#002081',
+            'starfarer_obf.jar#002169',
+            'starfarer_obf.jar#002170',
+            'starfarer_obf.jar#002171',
+            'starfarer_obf.jar#002172',
         }
     ),
 }
+
+
+def planets(index: int) -> bytes:
+    entries = {
+        k: {'name': pair[index], 'isStar': True}
+        for k, pair in quarantine.STAR_NAMES.items()
+    }
+    entries['black_hole'] = {'name': '黑洞'}
+    return json.dumps(entries, ensure_ascii=False, indent=2).encode('utf-8')
 
 
 class ControlQuarantineTest(unittest.TestCase):
@@ -85,6 +122,41 @@ class ControlQuarantineTest(unittest.TestCase):
                 )
             )
         return rows
+
+    def test_planets_preserve_non_targets_comments_and_newlines(self) -> None:
+        for newline in (b'\n', b'\r\n'):
+
+            def formatted(index: int) -> bytes:
+                return (b'# star names\n' + planets(index) + b'\n').replace(
+                    b'\n', newline
+                )
+
+            overlay = formatted(1).replace('黑洞'.encode(), b'untouched')
+            expected = formatted(0).replace('黑洞'.encode(), b'untouched')
+            self.assertEqual(
+                quarantine.quarantine_planets(planets(0), overlay), expected
+            )
+
+    def test_planets_reject_drift_and_duplicate_fields(self) -> None:
+        stock, translated = planets(0), planets(1)
+        for source, overlay in (
+            (stock, stock),
+            (stock, b'# empty'),
+            (stock, b'[]'),
+            (stock.replace(b'Neutron Star', b'Unknown'), translated),
+            (stock, translated.replace('蓝巨星'.encode(), b'Unknown')),
+            (stock, translated.replace(b'star_yellow', b'other')),
+            (stock, translated.replace(b'star_yellow', b'star_white')),
+            (stock, translated.replace(b'"isStar"', b'"name"', 1)),
+            (stock, translated.replace(b'true', b'false', 1)),
+            (stock, translated.replace(b'black_hole', b'star_extra')),
+            (stock, translated.replace(b'\n', b'\r\n', 1)),
+        ):
+            with (
+                self.subTest(source=source[:80], overlay=overlay[:80]),
+                self.assertRaises(ValueError),
+            ):
+                quarantine.quarantine_planets(source, overlay)
 
     def test_manifest_groups(self) -> None:
         self.assertEqual((API, OBF), ('starfarer.api.jar', 'starfarer_obf.jar'))
@@ -211,21 +283,30 @@ class PrepareJarTest(unittest.TestCase):
     def test_build_isolated_failure_and_destination_protection(self) -> None:
         sentinel = self.candidate / 'existing.txt'
         sentinel.write_bytes(b'keep')
-        for output in (self.candidate, self.formal / 'new', self.tmp / 'new'):
+        for output in (
+            self.candidate,
+            self.formal / 'new',
+            self.tmp / 'new',
+            self.v3 / 'new',
+        ):
             with (
                 self.subTest(output=output),
                 self.assertRaisesRegex(ValueError, 'isolated TEMP'),
             ):
-                quarantine.build(self.formal, self.tmp, output)
+                quarantine.build(self.formal, self.tmp, output, self.v3)
         self.assertEqual(sentinel.read_bytes(), b'keep')
         self.fixture(API)
         self.fixture(OBF)
+        for directory, index in ((self.tmp, 0), (self.v3, 1)):
+            file = directory / quarantine.PLANETS
+            file.parent.mkdir(parents=True)
+            file.write_bytes(planets(index))
         before = set(self.root.iterdir())
         with patch.object(
             quarantine, 'compile_builder', side_effect=RuntimeError('compile failed')
         ):
             with self.assertRaisesRegex(RuntimeError, 'compile failed'):
-                quarantine.build(self.formal, self.tmp, self.root / 'failed')
+                quarantine.build(self.formal, self.tmp, self.root / 'failed', self.v3)
         self.assertEqual(set(self.root.iterdir()), before)
 
     def fixture(self, jar: str) -> tuple[list[dict], Path, Path]:

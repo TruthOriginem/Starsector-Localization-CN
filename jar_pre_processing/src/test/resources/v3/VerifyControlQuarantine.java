@@ -27,6 +27,7 @@ public final class VerifyControlQuarantine {
     private record Site(String key, String method, String desc, int ordinal, String stock, String formal) {}
 
     private static final List<Site> API_SITES = List.of(
+        new Site("000575", "getApproximate", "(F)Ljava/lang/String;", 7, "no", "0"),
         new Site("000625", "setActiveMission", MISSION_DESC, 5, "mission", "任务"),
         new Site("000626", "setActiveMission", MISSION_DESC, 17, "mission", "任务"),
         new Site("000627", "setActiveMission", MISSION_DESC, 25, "mission", "任务")
@@ -146,6 +147,11 @@ public final class VerifyControlQuarantine {
             throw new IllegalStateException(formal.name + ": additional structural difference after normalization");
     }
 
+    private static void compareGroup(Path stock, Path formal, Path candidate, String jar, String owner,
+                                     Site... sites) throws IOException {
+        compare(read(stock, jar, owner), read(formal, jar, owner), read(candidate, jar, owner), List.of(sites));
+    }
+
     public static void main(String[] args) throws Exception {
         if (args.length != 3) throw new IllegalArgumentException("Expected: stock-core formal/reviewed candidate/reviewed");
         var stock = Path.of(args[0]);
@@ -168,9 +174,41 @@ public final class VerifyControlQuarantine {
             literal(marketFormal, site, site.formal, "formal");
             literal(marketCandidate, site, site.formal, "candidate");
         }
+        compareGroup(stock, formal, candidate, "starfarer.api.jar", "com/fs/starfarer/api/impl/campaign/fleets/PersonalFleetHoracioCaden",
+            new Site("001853", "spawnFleet", "()Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;", 41, "Lion's Guard Grand Armada", "狮心卫队大无敌舰队"));
+        compareGroup(stock, formal, candidate, "starfarer.api.jar", "com/fs/starfarer/api/impl/campaign/fleets/PersonalFleetOxanaHyder",
+            new Site("001854", "spawnFleet", "()Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;", 43, "Askonia System Defense Armada", "Askonia 星系防御无敌舰队"));
+        compareGroup(stock, formal, candidate, "starfarer_obf.jar", "com/fs/starfarer/campaign/ui/trade/o0OO",
+            new Site("002169", "updateTransactionWidgetItems", "(Lcom/fs/starfarer/campaign/ui/J;)V", 217, "sell:", "出售："),
+            new Site("002170", "updateTransactionWidgetItems", "(Lcom/fs/starfarer/campaign/ui/J;)V", 275, "buy:", "购买："),
+            new Site("002171", "updateTransactionWidgetItems", "(Lcom/fs/starfarer/campaign/ui/J;)V", 577, "buy:", "购买："),
+            new Site("002172", "updateTransactionWidgetItems", "(Lcom/fs/starfarer/campaign/ui/J;)V", 818, "sell:", "出售："));
+        compareGroup(stock, formal, candidate, "starfarer.api.jar", "com/fs/starfarer/api/impl/campaign/abilities/GenerateSlipsurgeAbility",
+            new Site("001018", "getStrengthForStellarObject", "(Lcom/fs/starfarer/api/campaign/SectorEntityToken;)F", 34, "neutron", "中子星"),
+            new Site("001019", "getStrengthForStellarObject", "(Lcom/fs/starfarer/api/campaign/SectorEntityToken;)F", 44, "dwarf", "矮星"),
+            new Site("001020", "getStrengthForStellarObject", "(Lcom/fs/starfarer/api/campaign/SectorEntityToken;)F", 51, "supergiant", "超巨星"),
+            new Site("001021", "getStrengthForStellarObject", "(Lcom/fs/starfarer/api/campaign/SectorEntityToken;)F", 58, "giant", "巨行星"),
+            new Site("001022", "getStrengthForStellarObject", "(Lcom/fs/starfarer/api/campaign/SectorEntityToken;)F", 65, " hole", "洞"),
+            new Site("001023", "getStrengthForStellarObject", "(Lcom/fs/starfarer/api/campaign/SectorEntityToken;)F", 72, "brown", "褐"));
+        compareGroup(stock, formal, candidate, "starfarer.api.jar", "com/fs/starfarer/api/impl/campaign/rulecmd/salvage/special/BreadcrumbSpecial",
+            new Site("005855", "getStarColorName", "(Lcom/fs/starfarer/api/campaign/PlanetAPI;)Ljava/lang/String;", 6, " dwarf", " 矮星"),
+            new Site("005856", "getStarColorName", "(Lcom/fs/starfarer/api/campaign/PlanetAPI;)Ljava/lang/String;", 10, " dwarf", " 矮星"),
+            new Site("005857", "getStarColorName", "(Lcom/fs/starfarer/api/campaign/PlanetAPI;)Ljava/lang/String;", 16, " star", " 恒星"),
+            new Site("005858", "getStarColorName", "(Lcom/fs/starfarer/api/campaign/PlanetAPI;)Ljava/lang/String;", 20, " star", " 恒星"),
+            new Site("005859", "getStarColorName", "(Lcom/fs/starfarer/api/campaign/PlanetAPI;)Ljava/lang/String;", 26, " giant", " 巨星"),
+            new Site("005860", "getStarColorName", "(Lcom/fs/starfarer/api/campaign/PlanetAPI;)Ljava/lang/String;", 30, " giant", " 巨星"),
+            new Site("005861", "getStarColorName", "(Lcom/fs/starfarer/api/campaign/PlanetAPI;)Ljava/lang/String;", 36, " supergiant", " 超巨星"),
+            new Site("005862", "getStarColorName", "(Lcom/fs/starfarer/api/campaign/PlanetAPI;)Ljava/lang/String;", 40, " supergiant", " 超巨星"),
+            new Site("005863", "getStarTypeName", "(Lcom/fs/starfarer/api/campaign/PlanetAPI;)Ljava/lang/String;", 6, " dwarf", " 矮星"),
+            new Site("005864", "getStarTypeName", "(Lcom/fs/starfarer/api/campaign/PlanetAPI;)Ljava/lang/String;", 9, "dwarf", "矮星"),
+            new Site("005865", "getStarTypeName", "(Lcom/fs/starfarer/api/campaign/PlanetAPI;)Ljava/lang/String;", 12, " star", " 恒星"),
+            new Site("005866", "getStarTypeName", "(Lcom/fs/starfarer/api/campaign/PlanetAPI;)Ljava/lang/String;", 18, " giant", " 巨星"),
+            new Site("005867", "getStarTypeName", "(Lcom/fs/starfarer/api/campaign/PlanetAPI;)Ljava/lang/String;", 21, "giant", "巨行星"),
+            new Site("005868", "getStarTypeName", "(Lcom/fs/starfarer/api/campaign/PlanetAPI;)Ljava/lang/String;", 24, " supergiant", " 超巨星"),
+            new Site("005869", "getStarTypeName", "(Lcom/fs/starfarer/api/campaign/PlanetAPI;)Ljava/lang/String;", 27, "supergiant", "超巨星"));
         compare(apiStock, apiFormal, apiCandidate, API_SITES);
         compare(obfStock, obfFormal, obfCandidate, OBF_SITES);
         compare(marketStock, marketFormal, marketCandidate, MARKET_SITES);
-        System.out.println("PASS: 3 API + 25 OBF + 1 market exact corrections; no other normalized class differences");
+        System.out.println("PASS: 27 API + 30 OBF exact corrections; no other normalized class differences");
     }
 }

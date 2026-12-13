@@ -14,6 +14,9 @@ from para_tranz.jar_loader.v3_snapshot import (
     _unique_members,
     import_snapshot,
 )
+from para_tranz.json_loader.alexson import AlexsonParser, Object, Root, String
+from para_tranz.json_loader.alexson.lexer import AlexsonLexicalError
+from para_tranz.json_loader.alexson.parser import AlexsonParserException
 from para_tranz.temporary_scripts.verify_jar_v3_obf_player_xp_bonus_max_mult import (
     JARS,
     ROOT,
@@ -26,23 +29,107 @@ V3 = ROOT / 'para_tranz/jar_v3'
 BINDINGS = V3 / 'bindings/0.98.5a-RC9/windows/post-display'
 PROBES = ('VerifyControlQuarantine', 'VerifyMissionMemoryControls')
 HOLDS = {
-    API: frozenset(f'{API}#{n:06d}' for n in (625, 626, 627)),
+    API: frozenset(
+        f'{API}#{n:06d}'
+        for n in (
+            575,
+            625,
+            626,
+            627,
+            *range(1018, 1024),
+            1853,
+            1854,
+            *range(5855, 5870),
+        )
+    ),
     OBF: frozenset(
-        f'{OBF}#{n:06d}' for n in (1951, *range(2045, 2054), *range(2066, 2082))
+        f'{OBF}#{n:06d}'
+        for n in (1951, *range(2045, 2054), *range(2066, 2082), *range(2169, 2173))
     ),
 }
 OWNERS = {
-    API: {'com/fs/starfarer/api/impl/campaign/FleetInteractionDialogPluginImpl.class'},
+    API: {
+        'com/fs/starfarer/api/impl/campaign/abilities/GenerateSlipsurgeAbility.class',
+        'com/fs/starfarer/api/impl/campaign/rulecmd/salvage/special/BreadcrumbSpecial.class',
+        'com/fs/starfarer/api/impl/campaign/fleets/PersonalFleetHoracioCaden.class',
+        'com/fs/starfarer/api/impl/campaign/FleetInteractionDialogPluginImpl.class',
+        'com/fs/starfarer/api/impl/campaign/fleets/PersonalFleetOxanaHyder.class',
+    },
     OBF: {
+        'com/fs/starfarer/campaign/ui/trade/o0OO.class',
         'com/fs/starfarer/campaign/ui/marketinfo/o0Oo.class',
         'com/fs/starfarer/campaign/ui/marketinfo/privatesuper.class',
     },
 }
+STAR_NAMES = {
+    'star_neutron': ('Neutron Star', '中子星'),
+    'star_yellow': ('Yellow Star', '黄矮星'),
+    'star_white': ('White Dwarf', '白矮星'),
+    'star_blue_giant': ('Blue Giant', '蓝巨星'),
+    'star_blue_supergiant': ('Blue Supergiant', '蓝超巨星'),
+    'star_orange': ('Orange Star', '橙矮星'),
+    'star_orange_giant': ('Orange Giant', '橙巨星'),
+    'star_red_supergiant': ('Red Supergiant', '红超巨星'),
+    'star_red_giant': ('Red Giant', '红巨星'),
+    'star_red_dwarf': ('Red Dwarf', '红矮星'),
+    'star_browndwarf': ('Brown Dwarf', '褐矮星'),
+}
+PLANETS = Path('data/config/planets.json')
 
 
 def require(condition: bool, message: str) -> None:
     if not condition:
         raise ValueError(message)
+
+
+def parse_planets(raw: bytes) -> tuple[Root, str]:
+    text = raw.decode('utf-8')
+    newline = '\r\n' if '\r\n' in text else '\n'
+    try:
+        tree = AlexsonParser(text.replace('\r\n', '\n')).parse()
+    except (AlexsonLexicalError, AlexsonParserException) as exc:
+        raise ValueError(f'Invalid planets: {exc}') from exc
+    if str(tree).replace('\n', newline) != text:
+        raise ValueError('Lossy planets parse')
+    roots = [child for child in tree.children if isinstance(child, Object)]
+    require(len(roots) == 1, 'Expected one planets object')
+    root = roots[0]
+    require(
+        {k for k in root.dict if k.startswith('star_')} == STAR_NAMES.keys(),
+        'Unexpected star IDs',
+    )
+    return tree, newline
+
+
+def quarantine_planets(stock: bytes, overlay: bytes) -> bytes:
+    """Restore only the names consumed by the stock English classifiers."""
+    original, _ = parse_planets(stock)
+    data, newline = parse_planets(overlay)
+    for key, (english, chinese) in STAR_NAMES.items():
+        base, item = original[key], data[key]
+        if not isinstance(base, Object) or not isinstance(item, Object):
+            raise ValueError(f'Not a star object: {key}')
+        require(
+            'name' in base.dict
+            and 'name' in item.dict
+            and str(base['name']) == json.dumps(english)
+            and str(item['name']) == json.dumps(chinese, ensure_ascii=False),
+            f'Unexpected star name: {key}',
+        )
+        item['name'] = String(english)
+        require(str(item) == str(base), f'Star specification drift: {key}')
+    # Check the inverse edit byte for byte, including original newlines.
+    result = str(data).replace('\n', newline).encode('utf-8')
+    recovered, _ = parse_planets(result)
+    for key, (_, chinese) in STAR_NAMES.items():
+        item = recovered[key]
+        assert isinstance(item, Object)
+        item['name'] = String(chinese)
+    require(
+        str(recovered).replace('\n', newline).encode('utf-8') == overlay,
+        'Irreversible star change',
+    )
+    return result
 
 
 def read_rows(path: Path) -> list[dict]:
@@ -194,13 +281,25 @@ def run_probes(cp: str, tmp: Path, core: Path, baseline: Path, candidate: Path) 
             classpath,
             '-d',
             str(tmp / 'classes'),
-            *[str(src / f'{name}.java') for name in PROBES],
+            *[str(src / f'{name}.java') for name in (*PROBES, 'VerifyStarControls')],
         ],
         cwd=tmp,
         check=True,
     )
     messages = []
-    for probe in PROBES:
+    cases: list[tuple[str, str, tuple[Path, ...]]] = [
+        (classpath, probe, (core, baseline, candidate)) for probe in PROBES
+    ]
+    for jars, config in ((core, core), (candidate, candidate.parent / 'overlay')):
+        api = jars / API
+        cases.append(
+            (
+                os.pathsep.join([str(api), classpath]),
+                'VerifyStarControls',
+                (api, config / PLANETS),
+            )
+        )
+    for paths, probe, args in cases:
         result = subprocess.run(
             [
                 'java',
@@ -209,11 +308,9 @@ def run_probes(cp: str, tmp: Path, core: Path, baseline: Path, candidate: Path) 
                 '-Dstderr.encoding=UTF-8',
                 '-Xverify:all',
                 '-cp',
-                classpath,
+                paths,
                 probe,
-                str(core),
-                str(baseline),
-                str(candidate),
+                *map(str, args),
             ],
             cwd=tmp,
             check=True,
@@ -224,13 +321,16 @@ def run_probes(cp: str, tmp: Path, core: Path, baseline: Path, candidate: Path) 
     return ''.join(messages)
 
 
-def build(formal: Path, core: Path, output: Path) -> dict:
+def build(formal: Path, core: Path, output: Path, overlay: Path) -> dict:
     formal, core = formal.resolve(strict=True), core.resolve(strict=True)
+    overlay = overlay.resolve(strict=True)
     parent = output.parent.resolve(strict=True)
     destination = parent / output.name
     require(
         parent.is_relative_to(Path(tempfile.gettempdir()).resolve())
-        and not any(destination.is_relative_to(p) for p in (formal, core, ROOT))
+        and not any(
+            destination.is_relative_to(p) for p in (formal, core, overlay, ROOT)
+        )
         and not os.path.lexists(destination),
         'Use a new isolated TEMP directory outside the inputs',
     )
@@ -241,6 +341,16 @@ def build(formal: Path, core: Path, output: Path) -> dict:
         (stage / 'writes').mkdir()
         (tmp / 'restored').mkdir()
         report = {jar: prepare_jar(jar, formal, tmp, stage) for jar in HOLDS}
+        source = (overlay / PLANETS).resolve(strict=True)
+        require(source.is_relative_to(overlay), 'Planet file outside overlay')
+        planets = stage / 'overlay' / PLANETS
+        planets.parent.mkdir(parents=True)
+        planets.write_bytes(
+            quarantine_planets((core / PLANETS).read_bytes(), source.read_bytes())
+        )
+        save(
+            stage / 'previous-star-names.json', {k: v[1] for k, v in STAR_NAMES.items()}
+        )
         cp = compile_builder(tmp)
         baseline = formal / 'reviewed'
         for root in (tmp, stage):
@@ -282,10 +392,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--formal', type=Path, required=True)
     parser.add_argument('--stock-core', type=Path, required=True)
+    parser.add_argument('--overlay', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     print(
-        json.dumps(build(args.formal, args.stock_core, args.output), ensure_ascii=False)
+        json.dumps(
+            build(args.formal, args.stock_core, args.output, args.overlay),
+            ensure_ascii=False,
+        )
     )
 
 
