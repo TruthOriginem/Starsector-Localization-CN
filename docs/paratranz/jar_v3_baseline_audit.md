@@ -200,7 +200,7 @@ API `004027` 留为 `unproven`。`SalvorsTallyIntel.addBulletPoints` 按 `ruins 
 
 **同版候选复核。** 默认任务只含上述 386 键。加 `--review-candidates` 后，另取 1,686 个 RC8 候选，按 RC8 消费标志依次划为 18 个控制、58 个日志和 1,610 个其他候选。合计 2,072 键、425 个方法（API 898 键、215 个方法；混淆包 1,174 键、210 个方法）。RC9 普通点中 1,789 个读回译文、110 个读回拦截后的原文，另 173 个只有处置依据。`sharedOperandWith` 仅统计本轮抽取的共用操作数；扩大范围时原任务有 30 个键补充了共用关系，不能据此推断字节码变化。两次重放应使用相同范围。
 
-[18 个控制候选](jar_v3_rc8_candidate_control_reviews.json)中，RC9 有 13 个普通点、4 个待定位、1 个内部控制点。以下建议与前三组共 404 键，不产生生产绑定：
+[18 个控制候选](jar_v3_rc8_candidate_control_reviews.json)中，RC9 有 13 个普通点、4 个待定位、1 个内部控制点。控制和日志建议与前三组合计 462 键，不产生生产绑定：
 
 - API `000564/000565` 的船员和陆战队损失相互独立。RC8 英文、影子的零值生产与比较分别同为 `no`、`0`，会清空相应高亮槽。RC9 `reviewed` 返回 `0` 却比较 `no`，传入高亮数组的仍是 `0`。两处保留待定位，需与生产端联审。`003670/003672` 还依赖星云和星系后缀的空格及去除顺序；`005110/005112` 所在方法将三个冠词判断都译为单空格，遇英文物品名时不能去掉冠词。`DeadDropMission` 确实传入任务物品名，但译包自带的中文物品名与旧存档输入须分开验证。
 - [API 控制探针](../../jar_pre_processing/src/test/resources/v3/VerifyApiControlStrings.java)在内存中提取三个实际方法和两次伤亡比较到高亮数组的指令片段。三包各验 12 个名称输入和 4 对伤亡数字，错配模式均拒绝。没有执行完整战斗或绘制，不能据此断言损失数值变化或零字符在 `10` 中误亮。
@@ -219,7 +219,10 @@ API `004027` 留为 `unproven`。`SalvorsTallyIntel.addBulletPoints` 按 `ruins 
 
 [舰队探针](../../jar_pre_processing/src/test/resources/v3/VerifyUsurpersFleetNames.java)检查两处 `spawnFleet` 传给 `triggerFleetSetName` 的常量及其后续建舰调用，以接口替身运行真实 `callAction` 和 `Misc`，每包 48 个场景，含已有/无标记、错误人物、无关名及生成名。名称不匹配时仍返回 `true`，但没有设置或清除 `$missionImportant_$sdtu_ref`，不能只检查返回值。没有启动完整游戏或读取存档。[名称探针](../../jar_pre_processing/src/test/resources/v3/VerifyNameOperands.java)使用真实 API 接口、过滤器与颜色提取方法，配置输入为仓库样本，不等于 RC9 部署结果。两项探针在三包上切换到错误模式均被拒绝。
 
-混淆包 `CampaignGameManager` 的 58 个 RC8 候选均直接传给 `Logger.info(Object)`。`method_000188` 的 6 处保存和 28 处异常清理已有[双版诊断保留记录](jar_v3_closed_without_ordinary.tsv)。`method_000192` 的 24 处加载进度（`000969–000976`、`000979–000986`、`000989–000996`）涉及八种原文。按各自 Tiny 反查 RC8 影子和 RC9 `reviewed`，两版这 24 处均读回中文，均仅见一条直接日志调用边，未见合流或转发。RC9 台账将它们列为 `ordinary`。保留英文以便对照日志还是沿用中文，交策略复核；不按重复原文合并或自行改动处置。
+**[58 个诊断日志候选](jar_v3_rc8_candidate_log_reviews.json)。** 按 `CampaignGameManager` 的异常表、清理动作和退出方式区分同文分支。独立读取 RC8 `patched`、影子、RC9 原版及 `reviewed` 共 232 个加载点，每处均只有一条直接到 `Logger.info(Object)` 的消息边。阶段号不能证明对应操作成功，例如线程为空会跳过整段，`join` 中断或 `makeCurrent` 抛错会跳过各自的成功日志。
+
+- `method_000188` 保存方法中 `000907–000912` 是保存阶段 10 至 15。另四组 `Loading stage … (exception)` 分别位于特定异常返回、一般异常返回、兜底重抛和正常保存收尾。`000941–000947` 可由 `Finished saving` 后的正常跳转进入，不宜按字面归为载入失败。34 处在影子包为中文，RC9 [诊断保留台账](jar_v3_closed_without_ordinary.tsv)列的是原版有效序号；`reviewed` 在这些位置的序号和偏移各大 1，逐处核实仍为英文。例如 `000907` 是原版 @506（偏移 1258）与 `reviewed` @507（偏移 1259），不可用原版序号直接读译包。
+- `method_000192` 载入方法的 `000969–000976`、`000979–000986`、`000989–000996` 分别对应捕获异常后清理、兜底重抛前清理和正常收尾。三组均报告阶段 12 至 19。24 处在影子与 `reviewed` 均为中文，RC9 台账仍列为普通点。是否为方便对照原版统一保留英文，交人工决定。未运行存读档，不以日志用途推定可以归档。
 
 **结构唯一不能证明用途或授权写入**。混淆包 `000007/000008` 的 `Hidden `（含尾空格）分别参与拼接和 `replaceFirst`，相邻 `000006` 的 `Hidden` 是 `startsWith` 比较输入，三者都能唯一定位。此样本没有验证跨版身份，不能替代控制用途审计、联审组或专用写入器。
 
@@ -298,8 +301,9 @@ $review = @('--window-evidence', '--store-evidence', '--review-formal', $formal)
 $review += @('--notes', 'no_consumer_review', 'docs/paratranz/jar_v3_rc8_store_reviews.json')
 $review += @('--notes', 'flow_review', 'docs/paratranz/jar_v3_rc8_flow_reviews.json')
 $review += @('--notes', 'window_tie', 'docs/paratranz/jar_v3_rc8_window_reviews.json')
-# 可选扩展；省略下一行则只审查 386 个疑难键。
+# 可选扩展；省略以下两行则只审查 386 个疑难键。
 $review += @('--review-candidates', '--notes', 'candidate_control', 'docs/paratranz/jar_v3_rc8_candidate_control_reviews.json')
+$review += @('--notes', 'candidate_log', 'docs/paratranz/jar_v3_rc8_candidate_log_reviews.json')
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs @review `
     --output "$env:TEMP/review" &&
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs @review `

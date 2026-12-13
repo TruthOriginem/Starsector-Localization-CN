@@ -188,6 +188,25 @@ class PacketTest(unittest.TestCase):
         self.assertEqual(sum(t['target'] is not None for t in tasks), 1899)
         self.assertEqual(sum(bool(t.get('hold')) for t in tasks), 110)
         self.assertEqual(len(report['advisoryNotes']['candidate_control']), 18)
+        logs = report['advisoryNotes']['candidate_log']
+        obf = report['jars'][site_bulk.OBF]['review']['entries']
+        self.assertEqual(
+            Counter(obf[k]['disposition'] for k in logs),
+            {'diagnostic_preserved': 34, 'ordinary': 24},
+        )
+        for key in logs:
+            task = obf[key]
+            if task['target'] is None:
+                self.assertNotIn('reviewedLiteral', task)
+            else:
+                self.assertFalse(task['hold'])
+                self.assertEqual(task['targetFlags'], ['log_only_candidate'])
+                (edge,) = task['targetUses']['edges']
+                self.assertEqual(
+                    edge['consumer'],
+                    'org/apache/log4j/Logger#info#(Ljava/lang/Object;)V',
+                )
+                self.assertEqual(edge['use'], task['physical']['ldc'] + 1)
         self.assertFalse(report['writes'] or report['releaseReady'])
         for task in tasks:
             self.assertFalse(task['inherit'] or task['authorizeWrite'])
@@ -204,6 +223,7 @@ class PacketTest(unittest.TestCase):
         ]
         if expanded:
             scopes.append(('candidate_control', 'candidate_control'))
+            scopes.append(('candidate_log', 'candidate_log'))
         patched, shadow, pairs, api, obf = [
             Path(os.environ['RC8_' + k])
             for k in ('PATCHED', 'SHADOW', 'PAIRS', 'API_REPORT', 'OBF_REPORT')
