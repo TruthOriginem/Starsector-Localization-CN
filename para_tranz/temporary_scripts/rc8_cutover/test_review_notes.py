@@ -173,9 +173,38 @@ class NoteTest(unittest.TestCase):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'drift'):
                 self.validate(rows, scope)
 
+    def test_candidate_window_is_not_a_binding(self):
+        scope = 'candidate_control'
+        self.data['windows'] = {
+            'entries': {
+                key: {'outcome': 'already_candidate', 'matches': 2} for key in (_A, _B)
+            }
+        }
+        self.set_up_consumers(scope)
+        rows = deepcopy(self.rows)
+        rows[_A]['context']['candidateWindow']['matches'] = 1
+        with self.assertRaisesRegex(ValueError, 'drift'):
+            self.validate(rows, scope)
+
     def test_cli_inputs_rejected_before_probe(self):
         root = self.path.parent
         arg = [_SCOPE, str(root)]
+        with self.assertRaisesRegex(ValueError, 'Missing formal input'):
+            site_bulk.replay(
+                root, root, root, root, root, root, 'cp', review_candidates=True
+            )
+        with self.assertRaisesRegex(ValueError, 'Candidate notes require'):
+            site_bulk.replay(
+                root,
+                root,
+                root,
+                root,
+                root,
+                root,
+                'cp',
+                review_formal=root,
+                notes=[['candidate_control', str(root)]],
+            )
         for formal, notes in (
             (None, [arg]),
             (root, [arg, arg]),

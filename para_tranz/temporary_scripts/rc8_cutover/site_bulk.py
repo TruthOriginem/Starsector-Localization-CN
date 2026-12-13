@@ -233,16 +233,22 @@ def replay(
     window_evidence: bool = False,
     store_evidence: bool = False,
     review_formal: Path | None = None,
+    review_candidates: bool = False,
     notes: list[list[str]] | None = None,
 ) -> dict:
     patched, shadow, pairs = (p.resolve(strict=True) for p in (patched, shadow, pairs))
     sources = [patched, shadow, pairs, api_report.parent, obf_report.parent]
+    require(not review_candidates or review_formal is not None, 'Missing formal input')
     scopes = {}
     for scope, filename in notes or []:
         require(scope in review_packets._REVIEW, f'Unknown review scope: {scope}')
         require(
             review_formal is not None and scope not in scopes,
             'Missing formal input or duplicate review scope',
+        )
+        require(
+            review_candidates or scope not in review_packets._CANDIDATES,
+            'Candidate notes require --review-candidates',
         )
         scopes[scope] = Path(filename).resolve(strict=True)
     if review_formal is not None:
@@ -285,7 +291,15 @@ def replay(
                 )
             if review_formal is not None:
                 data['review'] = review_packets.build(
-                    Path(tmp), cp, shadow, review_formal, jar, ledger, rows, data
+                    Path(tmp),
+                    cp,
+                    shadow,
+                    review_formal,
+                    jar,
+                    ledger,
+                    rows,
+                    data,
+                    include_candidates=review_candidates,
                 )
             jars[jar] = data
     audit = dict(
@@ -322,6 +336,7 @@ def main() -> None:
     ):
         parser.add_argument('--' + flag, type=Path, required=flag != 'reference')
     parser.add_argument('--review-formal', type=Path)
+    parser.add_argument('--review-candidates', action='store_true')
     parser.add_argument('--notes', action='append', nargs=2, metavar=('SCOPE', 'FILE'))
     parser.add_argument('--store-evidence', action='store_true')
     parser.add_argument('--window-evidence', action='store_true')

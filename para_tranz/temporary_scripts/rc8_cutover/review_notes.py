@@ -5,7 +5,7 @@ from pathlib import Path
 from para_tranz.temporary_scripts.audit_rc8_shadow_origins import read_json, require
 
 from .rehearse import _encode
-from .review_packets import _REVIEW
+from .review_packets import _CANDIDATES, _REVIEW
 
 _FIELDS = {
     'evidence8',
@@ -63,6 +63,8 @@ def context(data: dict, key: str) -> dict:
         )
         if task['target'] is not None:
             result['terminals9'] = _terminals(task['targetUses'])
+    if task['reason'] in _CANDIDATES:
+        result['candidateWindow'] = data['windows']['entries'][key]
     if task['reason'] == 'window_tie':
         result['competingLoads'] = data['windows']['entries'][key]['competingLoads']
     return result

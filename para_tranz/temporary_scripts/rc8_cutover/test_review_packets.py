@@ -129,6 +129,18 @@ class PacketTest(unittest.TestCase):
             self.assertFalse(held)
             self.assertEqual(groups[a.key]['members'], [a.key, b.key])
 
+    def test_candidate_scope_is_opt_in_and_never_replaces_unresolved(self):
+        flags = ['log_only_candidate', 'possible_control']
+        for outcome in packets._UNRESOLVED:
+            self.assertEqual(packets._scope(outcome, flags, True), outcome)
+        for outcome in ('window_candidate', 'already_candidate'):
+            self.assertIsNone(packets._scope(outcome, flags, False))
+            self.assertEqual(packets._scope(outcome, flags, True), 'candidate_control')
+            self.assertEqual(packets._scope(outcome, flags[:1], True), 'candidate_log')
+            self.assertEqual(packets._scope(outcome, [], True), 'candidate_other')
+        with self.assertRaisesRegex(ValueError, 'Unknown window'):
+            packets._scope('strict_unique', [], True)
+
     def test_requires_both_sources_of_evidence(self):
         for window, store in ((True, False), (False, True), (False, False)):
             with self.assertRaisesRegex(ValueError, 'window and store'):
@@ -149,11 +161,54 @@ class PacketTest(unittest.TestCase):
         os.getenv('RC8_REVIEW_FORMAL'), 'sealed Windows RC8 and RC9 inputs'
     )
     def test_real_scope_and_no_approval(self):
+        report = self.real_report(False)
+        self.check_unresolved(report)
+
+    @unittest.skipUnless(
+        os.getenv('RC8_REVIEW_FORMAL'), 'sealed Windows RC8 and RC9 inputs'
+    )
+    def test_real_candidate_review(self):
+        report = self.real_report(True)
+        tasks = [
+            t
+            for data in report['jars'].values()
+            for t in data['review']['entries'].values()
+        ]
+        self.assertEqual(
+            Counter(t['reason'] for t in tasks),
+            {
+                'window_tie': 175,
+                'flow_review': 149,
+                'no_consumer_review': 62,
+                'candidate_control': 18,
+                'candidate_log': 58,
+                'candidate_other': 1610,
+            },
+        )
+        self.assertEqual(sum(t['target'] is not None for t in tasks), 1899)
+        self.assertEqual(sum(bool(t.get('hold')) for t in tasks), 110)
+        self.assertEqual(len(report['advisoryNotes']['candidate_control']), 18)
+        self.assertFalse(report['writes'] or report['releaseReady'])
+        for task in tasks:
+            self.assertFalse(task['inherit'] or task['authorizeWrite'])
+            self.assertEqual(task['crossVersion'], 'unassessed')
+            if task['target'] is not None:
+                field = 'original' if task['hold'] else 'draft'
+                self.assertEqual(task['reviewedLiteral'], task['target'][field])
+
+    def real_report(self, expanded):
+        scopes = [
+            ('no_consumer_review', 'store'),
+            ('flow_review', 'flow'),
+            ('window_tie', 'window'),
+        ]
+        if expanded:
+            scopes.append(('candidate_control', 'candidate_control'))
         patched, shadow, pairs, api, obf = [
             Path(os.environ['RC8_' + k])
             for k in ('PATCHED', 'SHADOW', 'PAIRS', 'API_REPORT', 'OBF_REPORT')
         ]
-        report = site_bulk.replay(
+        return site_bulk.replay(
             patched,
             shadow,
             pairs,
@@ -164,6 +219,7 @@ class PacketTest(unittest.TestCase):
             window_evidence=True,
             store_evidence=True,
             review_formal=Path(os.environ['RC8_REVIEW_FORMAL']),
+            review_candidates=expanded,
             notes=[
                 [
                     scope,
@@ -172,13 +228,11 @@ class PacketTest(unittest.TestCase):
                         / f'docs/paratranz/jar_v3_rc8_{name}_reviews.json'
                     ),
                 ]
-                for scope, name in [
-                    ('no_consumer_review', 'store'),
-                    ('flow_review', 'flow'),
-                    ('window_tie', 'window'),
-                ]
+                for scope, name in scopes
             ],
         )
+
+    def check_unresolved(self, report):
         self.assertCountEqual(
             [key for notes in report['advisoryNotes'].values() for key in notes],
             [

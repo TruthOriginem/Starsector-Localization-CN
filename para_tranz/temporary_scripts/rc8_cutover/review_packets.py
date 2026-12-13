@@ -21,7 +21,24 @@ from .site_nonuse import usage_flags
 
 _ROOT = PROJECT_DIRECTORY / 'para_tranz/jar_v3'
 _TARGET = '0.98.5a-RC9/windows/post-display'
-_REVIEW = {'window_tie', 'flow_review', 'no_consumer_review'}
+_UNRESOLVED = {'window_tie', 'flow_review', 'no_consumer_review'}
+_CANDIDATES = {'candidate_control', 'candidate_log', 'candidate_other'}
+_REVIEW = _UNRESOLVED | _CANDIDATES
+
+
+def _scope(outcome: str, flags: list[str], include_candidates: bool) -> str | None:
+    if outcome in _UNRESOLVED:
+        return outcome
+    require(
+        outcome in {'already_candidate', 'window_candidate'}, 'Unknown window result'
+    )
+    if not include_candidates:
+        return None
+    if 'possible_control' in flags:
+        return 'candidate_control'
+    if 'log_only_candidate' in flags:
+        return 'candidate_log'
+    return 'candidate_other'
 
 
 def _sealed(formal: Path, name: str) -> Path:
@@ -172,6 +189,8 @@ def build(
     ledger_rows: dict,
     rows: dict,
     data: dict,
+    *,
+    include_candidates: bool = False,
 ) -> dict:
     source = v3_snapshot._read_manifest(shadow / f'{jar}.draft-writes.tsv')
     target, held, groups = _catalog(work, formal, jar, ledger_rows)
@@ -181,13 +200,16 @@ def build(
     methods = defaultdict(list)
     requests, literals = {}, {}
     for key, window in data['windows']['entries'].items():
-        if window['outcome'] not in _REVIEW:
+        reason = _scope(
+            window['outcome'], data['entries'][key]['flags'], include_candidates
+        )
+        if reason is None:
             continue
         old = source[key]
         kind, detail = ledger_rows[key]
         require((kind == 'ordinary') == (key in target), f'Wrong target scope: {key}')
         task = dict(
-            reason=window['outcome'],
+            reason=reason,
             legacy=rows[key]['oldKey'],
             source=asdict(old),
             sourcePhysical=dict(

@@ -198,7 +198,15 @@ API `004027` 留为 `unproven`。`SalvorsTallyIntel.addBulletPoints` 按 `ruins 
 - 混淆包 `001515–001533` 按经济事件枚举配对前后缀。贸易与走私指上月，生产与消耗指每月，库存不带周期。RC9 所查图标路径在数量小于经济单位的四分之一时跳过，悬停近似值却按五分之一取整。经济单位为 100 时，数量 25 可显示为约 20。`NON_CONSUMING` 在所查商品详情创建路径条件恒假，其他入口及贸易结算边界待查。
 - 混淆包 `004720–004723/004731/004733/004735` 的七个逗号按效果来源和百科模式分别核对，RC9 候选点仍为英文，不按序号差补绑。`004767/004768` 的严重度文字拼接后只存局部变量，未见显示；已归窗口冲突，不重复计入未追到消费组。
 
-可选的 [离线复核校验](../../para_tranz/temporary_scripts/rc8_cutover/review_notes.py)由调用方指定完整范围。`context.rc8` 和存在普通绑定时的 `rc9` 依次记录中间类、方法、描述符、有效指令序号、原文、草稿。窗口冲突键和消费合流键另附左右锚点和两版可用的消费终点 `[有效序号, 操作数位置, 消费者, 是否合流]`。窗口冲突键还须逐项匹配 `competingLoads`，即使数量不变也拒绝替换或重排。`oldOffset` 取自 `legacyOffset`。四包抽取中，386 个旧包加载点有 98 个与 RC8 `patched` 字节偏移不同，后者另有 85 个与影子包不同。例如混淆包 `004925` 的 v2 原包、预处理包、影子包和 RC9 `reviewed` 分别为 378、375、380、380。文字证据中的 `javap` 偏移须按具体构建读取，跨包对照以结构化坐标和实际分支为准。校验器将上下文、处置、拦截、联审和局部槽与重放逐项比对，拒绝漏项、跨包、重绑、重复证据对和额外字段。它仅将六个文字字段输出到 `advisoryNotes`，不改变任务或候选数，不判定文字结论真伪。日常构建不读取这些建议。
+**同版候选复核。** 默认任务只含上述 386 键。加 `--review-candidates` 后，另取 1,686 个 RC8 候选，按 RC8 消费标志依次划为 18 个控制、58 个日志和 1,610 个其他候选。合计 2,072 键、425 个方法（API 898 键、215 个方法；混淆包 1,174 键、210 个方法）。RC9 普通点中 1,789 个读回译文、110 个读回拦截后的原文，另 173 个只有处置依据。`sharedOperandWith` 仅统计本轮抽取的共用操作数；扩大范围时原任务有 30 个键补充了共用关系，不能据此推断字节码变化。两次重放应使用相同范围。
+
+[18 个控制候选](jar_v3_rc8_candidate_control_reviews.json)中，RC9 有 13 个普通点、4 个待定位、1 个内部控制点。以下建议与前三组共 404 键，不产生生产绑定：
+
+- API `000564/000565` 的船员和陆战队损失相互独立。RC8 英文、影子的零值生产与比较分别同为 `no`、`0`，会清空相应高亮槽。RC9 `reviewed` 返回 `0` 却比较 `no`，传入高亮数组的仍是 `0`。两处保留待定位，需与生产端联审。`003670/003672` 还依赖星云和星系后缀的空格及去除顺序；`005110/005112` 所在方法将三个冠词判断都译为单空格，遇英文物品名时不能去掉冠词。`DeadDropMission` 确实传入任务物品名，但译包自带的中文物品名与旧存档输入须分开验证。
+- [API 控制探针](../../jar_pre_processing/src/test/resources/v3/VerifyApiControlStrings.java)在内存中提取三个实际方法和两次伤亡比较到高亮数组的指令片段。三包各验 12 个名称输入和 4 对伤亡数字，错配模式均拒绝。没有执行完整战斗或绘制，不能据此断言损失数值变化或零字符在 `10` 中误亮。
+- 混淆包 `002052/002053` 在覆盖值非空引用时按前缀设置互斥选项，译包的空前缀会匹配任何字符串。`002419/002428/002431` 的 `common` 控制是否添加设计类型段，须分清舰船插件、武器和战机变体取厂商的路径。`003571–003577` 的页签判等与选择参数一致，但三包中仅证实改装页的实际注册值；标题界面的控制和游戏设置调用不能证明其余六页已注册。保留动态注册、运行时按键及确认保存的复核条件。
+
+可选的 [离线复核校验](../../para_tranz/temporary_scripts/rc8_cutover/review_notes.py)由调用方指定完整范围。`context.rc8` 和存在普通绑定时的 `rc9` 依次记录中间类、方法、描述符、有效指令序号、原文、草稿。同版候选另锁定 `candidateWindow`。同版候选、窗口冲突键和消费合流键另附左右锚点和两版可用的消费终点 `[有效序号, 操作数位置, 消费者, 是否合流]`。窗口冲突键还须逐项匹配 `competingLoads`，即使数量不变也拒绝替换或重排。`oldOffset` 取自 `legacyOffset`。四包抽取中，386 个旧包加载点有 98 个与 RC8 `patched` 字节偏移不同，后者另有 85 个与影子包不同。例如混淆包 `004925` 的 v2 原包、预处理包、影子包和 RC9 `reviewed` 分别为 378、375、380、380。文字证据中的 `javap` 偏移须按具体构建读取，跨包对照以结构化坐标和实际分支为准。校验器将上下文、处置、拦截、联审和局部槽与重放逐项比对，拒绝漏项、跨包、重绑、重复证据对和额外字段。它仅将六个文字字段输出到 `advisoryNotes`，不改变任务或候选数，不判定文字结论真伪。日常构建不读取这些建议。
 
 **名称控制项的双版反例。** 以下 12 个 API 键均有同窗竞争项。对照 RC8 预处理英文、RC8 旧译影子与 RC9 `reviewed`，分别追踪业务分支和调用方，再用真实方法离屏验证。下列结论只用于审核，不能接入普通写入。探针通过表示复现了指定快照的行为，包括已知不一致。
 
@@ -290,6 +298,8 @@ $review = @('--window-evidence', '--store-evidence', '--review-formal', $formal)
 $review += @('--notes', 'no_consumer_review', 'docs/paratranz/jar_v3_rc8_store_reviews.json')
 $review += @('--notes', 'flow_review', 'docs/paratranz/jar_v3_rc8_flow_reviews.json')
 $review += @('--notes', 'window_tie', 'docs/paratranz/jar_v3_rc8_window_reviews.json')
+# 可选扩展；省略下一行则只审查 386 个疑难键。
+$review += @('--review-candidates', '--notes', 'candidate_control', 'docs/paratranz/jar_v3_rc8_candidate_control_reviews.json')
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs @review `
     --output "$env:TEMP/review" &&
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs @review `
@@ -300,6 +310,11 @@ javac -encoding UTF-8 --release 17 -cp $cp -d $classes jar_pre_processing/src/te
 java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$classes;$cp" VerifyTradeRowIds "$patched/starfarer_obf.jar" rc8 en
 java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$classes;$cp" VerifyTradeRowIds "$shadow/result/starfarer_obf.jar" rc8 zh
 java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$classes;$cp" VerifyTradeRowIds "$formal/reviewed/starfarer_obf.jar" rc9 zh
+
+javac -encoding UTF-8 --release 17 -cp $cp -d $classes jar_pre_processing/src/test/resources/v3/VerifyApiControlStrings.java
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$classes;$cp" VerifyApiControlStrings "$patched/starfarer.api.jar" en
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$classes;$cp" VerifyApiControlStrings "$shadow/result/starfarer.api.jar" shadow
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$classes;$cp" VerifyApiControlStrings "$formal/reviewed/starfarer.api.jar" reviewed
 
 # 可选控制项复验。$deps 只含外部依赖，不含游戏四 Jar；每个模式用新 JVM 隔离静态状态。
 $probes = "$src/test/resources/v3"
