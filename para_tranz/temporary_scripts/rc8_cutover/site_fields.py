@@ -75,6 +75,8 @@ SITE_FIELDS = {
         'QUALITY_NO_DMODS': 66,
         'QUALITY_SOME_SDMODS': 67,
         'QUALITY_MANY_SMODS': 68,
+        'INTEGRATE_CORES_ID': 78,
+        'RANDOMIZE_VARIANTS_ID': 79,
     },
     'com/fs/starfarer/api/plugins/impl/CoreAutofitPlugin': {
         'USE_FROM_CARGO': 69,
@@ -137,5 +139,8 @@ def validate_site_fields(tiny: str, *, api: bool) -> None:
         for owner, fields in SITE_FIELDS.items()
         for field, number in fields.items()
     ]
-    if not api or sorted(found) != sorted(expected):
+    legacy = [
+        row for row in expected if not row[1].endswith(('field_000078', 'field_000079'))
+    ]
+    if not api or sorted(found) not in (sorted(legacy), sorted(expected)):
         raise ValueError('Unexpected RC8 field mappings')

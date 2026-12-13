@@ -86,9 +86,9 @@ class SitePairTest(unittest.TestCase):
                 (
                     sp.API,
                     13470,
-                    6379,
-                    691,
-                    380,
+                    6401,
+                    682,
+                    367,
                     18,
                     dict(
                         context=5936,
@@ -102,6 +102,7 @@ class SitePairTest(unittest.TestCase):
                         tutorial=27,
                         patrol=14,
                         pool=42,
+                        sim=22,
                     ),
                 ),
                 (
@@ -158,6 +159,30 @@ class SitePairTest(unittest.TestCase):
                     dict(status='unique', ordinals=[index], proof='enum'),
                 )
             sites = sp.read_json(pairs / f'{sp.API}.sites.json')['entries']
+            for field, roles, locations in (
+                (42, ('description',), ((282, 205),)),
+                (63, ('description',), ((342, 766),)),
+                (42, ('pattern', 'replacement'), ((279, 184), (280, 185))),
+                (43, ('pattern', 'replacement'), ((284, 226), (285, 227))),
+                (44, ('pattern', 'replacement'), ((287, 250), (288, 251))),
+                (45, ('pattern', 'replacement'), ((290, 274), (291, 275))),
+                (46, ('pattern', 'replacement'), ((293, 298), (294, 299))),
+                (60, ('description', 'punctuation'), ((333, 683), (334, 687))),
+                (61, ('description', 'punctuation'), ((336, 712), (337, 716))),
+                (62, ('description', 'punctuation'), ((339, 737), (340, 741))),
+                (78, ('title', 'description'), ((344, 795), (345, 798))),
+                (79, ('title', 'description'), ((358, 884), (359, 887))),
+            ):
+                for role, (number, ordinal) in zip(roles, locations, strict=True):
+                    n = f'{number:06}'
+                    self.assertEqual(
+                        sites[n]['sites'][0]['anchor']['simText'],
+                        f'field_{field:06}:{role}',
+                    )
+                    self.assertEqual(
+                        api_entries[f'{sp.API}#{n}'],
+                        dict(status='unique', ordinals=[ordinal], proof='sim'),
+                    )
             for faction, first_key, sizes, starts in (
                 ('all', 4635, (6, 7), (67, 95)),
                 ('luddic_church', 4648, (4, 12), (136, 156)),

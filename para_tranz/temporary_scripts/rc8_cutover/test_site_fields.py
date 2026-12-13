@@ -39,7 +39,7 @@ class SiteFieldsTest(unittest.TestCase):
                 numbers.append(number)
                 expected.append((field, f'field_{number:06d}'))
             self.assertEqual(found[owner], expected)
-        self.assertEqual(sorted(numbers), list(range(1, 78)))
+        self.assertEqual(sorted(numbers), list(range(1, 80)))
         self.assertEqual(found[self.owners[0]][0], ('ALL_TYPES', 'field_000001'))
         self.assertEqual(found[self.owners[0]][-1], ('STRUCTURES', 'field_000041'))
         self.assertEqual(found[self.owners[2]][-1], ('RANDOMIZE', 'field_000077'))
@@ -49,6 +49,10 @@ class SiteFieldsTest(unittest.TestCase):
         validate_site_fields(self.tiny, api=True)
         validate_site_fields(self.tiny, api=False)
         validate_site_fields(result, api=True)
+        integrate = '\tf\tLjava/lang/String;\tINTEGRATE_CORES_ID\tfield_000078\n'
+        randomize = '\tf\tLjava/lang/String;\tRANDOMIZE_VARIANTS_ID\tfield_000079\n'
+        legacy = result.replace(integrate, '').replace(randomize, '')
+        validate_site_fields(legacy, api=True)
         lines = result.splitlines()
         lines[2], lines[3] = lines[3], lines[2]
         validate_site_fields('\n'.join(lines), api=True)
@@ -61,7 +65,27 @@ class SiteFieldsTest(unittest.TestCase):
             '\tf\tLjava/lang/String;\tALL_TYPES\tfield_000001\n', ''
         )
         wrong_owner = result.replace(self.owners[0], 'unrelated/Owner')
+        swapped_new = (
+            result.replace('field_000078', 'tmp')
+            .replace('field_000079', 'field_000078')
+            .replace('tmp', 'field_000079')
+        )
+        misplaced_new = result.replace(integrate, '').replace(
+            'c\tother/Owner\tshadow/other\n',
+            'c\tother/Owner\tshadow/other\n' + integrate,
+        )
         for text, api in (
+            (result.replace(integrate, ''), True),
+            (result.replace(randomize, ''), True),
+            (swapped_new, True),
+            (misplaced_new, True),
+            (
+                legacy.replace(
+                    '\tf\tLjava/lang/String;\tALL_TYPES\tfield_000001\n', ''
+                ),
+                True,
+            ),
+            (legacy, False),
             (swapped, True),
             (partial, True),
             (wrong_owner, True),

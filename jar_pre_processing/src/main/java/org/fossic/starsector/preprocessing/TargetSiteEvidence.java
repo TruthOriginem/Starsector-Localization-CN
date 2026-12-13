@@ -205,7 +205,10 @@ public final class TargetSiteEvidence {
         var options = StaticOptionWitness.collect(owner.name, method, real, evidence, fields);
         Map<Integer, String> roles;
         String roleKey;
-        if (VipPoolWitness.supports(owner.name, method)) {
+        if (SimulatorTextWitness.supports(owner.name, method)) {
+            roles = SimulatorTextWitness.collect(owner.name, method, real, evidence, fields);
+            roleKey = "simText";
+        } else if (VipPoolWitness.supports(owner.name, method)) {
             roles = VipPoolWitness.collect(owner.name, method, real, evidence);
             roleKey = "vipPool";
         } else if (TutorialStageWitness.supports(owner.name, method)) {

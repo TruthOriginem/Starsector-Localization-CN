@@ -173,6 +173,78 @@ def _vip_use(
     )
 
 
+_SIM_DESCRIPTOR = (
+    '(Lcom/fs/starfarer/api/plugins/SimulatorPlugin$SimCategoryData;)Ljava/util/List;'
+)
+# A field can serve two different constructors: AGGRO_DEFAULT has both a
+# personality substitution and a separate faction-default description.
+_SIM_GROUPS = {
+    **{f'field_{i:06}:regex': {'pattern', 'replacement'} for i in range(42, 47)},
+    **{f'field_{i:06}': {'description'} for i in (42, 63)},
+    **{f'field_{i:06}': {'description', 'punctuation'} for i in (60, 61, 62)},
+    **{f'field_{i:06}': {'title', 'description'} for i in (78, 79)},
+}
+
+
+def _address(value: str) -> tuple[str, str]:
+    group, _, slot = value.rpartition(':')
+    if slot in ('pattern', 'replacement'):
+        group += ':regex'
+    return group, slot
+
+
+def _sim_use(
+    address: object,
+    flow: tuple[str, ...] | None,
+    before: tuple[int, ...],
+    after: tuple[int, ...],
+) -> bool:
+    if not isinstance(address, str):
+        return False
+    group, role = _address(address)
+    roles = _SIM_GROUPS.get(group, set())
+    if role not in roles:
+        return False
+    if role == 'pattern':
+        return (
+            before == (187, 89, 184, 18, 185, 185)
+            and after == (18, 182, 184, 183, 25, 182)
+            and flow == ('D:182:1:false:(TT)T',)
+        )
+    if role == 'replacement':
+        return (
+            before == (89, 184, 18, 185, 185, 18)
+            and after == (182, 184, 183, 25, 182, 182)
+            and flow == ('D:182:2:false:(TT)T',)
+        )
+    if role == 'title':
+        return (
+            before[-3:] == (187, 89, 178)
+            and after == (187, 89, 18, 183, 25, 182)
+            and flow == ('D:183:2:false:(TTT)V',)
+        )
+    if 'title' in roles:
+        ctor = '(TTT)V'
+    elif 'punctuation' in roles:
+        ctor = '(TTTZTT)V'
+    else:
+        ctor = '(TTTT)V'
+    if role == 'punctuation':
+        direct = 'D:182:1:false:(T)R'
+        window = before == (187, 89, 18, 183, 25, 182) and after == (
+            182,
+            25,
+            182,
+            25,
+            182,
+            182,
+        )
+    else:
+        direct = 'D:183:1:false:(T)V'
+        window = before == (187, 89, 178, 18, 187, 89) and after[:3] == (183, 25, 182)
+    return window and flow == (direct, 'F:182:0:false:()T', f'F:183:3:false:{ctor}')
+
+
 def _method(owner: str, name: str, descriptor: str) -> _StableMethod:
     if not (
         isinstance(owner, str)
@@ -211,6 +283,7 @@ class Anchor:
     tutorial_stage: str | None = None
     patrol_action: str | None = None
     vip_pool: str | None = None
+    sim_text: str | None = None
 
     def context(self) -> Anchor:
         return Anchor(self.before, self.after, self.uses)
@@ -239,6 +312,8 @@ class Anchor:
             value['patrolAction'] = self.patrol_action
         if self.vip_pool is not None:
             value['vipPool'] = self.vip_pool
+        if self.sim_text is not None:
+            value['simText'] = self.sim_text
         return value
 
     @classmethod
@@ -261,6 +336,8 @@ class Anchor:
                 fields += ' patrolAction'
             elif 'vipPool' in raw:
                 fields += ' vipPool'
+            elif 'simText' in raw:
+                fields += ' simText'
             elif 'argument' in raw:
                 fields += ' argument'
                 if 'isMale' in raw:
@@ -311,6 +388,9 @@ class Anchor:
         pool = obj.get('vipPool')
         if 'vipPool' in obj and not _vip_use(pool, flow, before, after):
             raise ValueError('Invalid VIP pool witness')
+        sim = obj.get('simText')
+        if 'simText' in obj and not _sim_use(sim, flow, before, after):
+            raise ValueError('Invalid simulator text witness')
         return cls(
             before,
             after,
@@ -325,6 +405,7 @@ class Anchor:
             tutorial,
             patrol,
             pool,
+            sim,
         )
 
 
@@ -386,6 +467,8 @@ def _match(
     anchor = Anchor.parse(site['anchor'])
     if anchor.vip_pool is not None and method[1:] != ('<clinit>', '()V'):
         raise ValueError('VIP pool witness outside class initializer')
+    if anchor.sim_text is not None and method[2] != _SIM_DESCRIPTOR:
+        raise ValueError('Simulator text witness outside option builder')
     matches = index.get((method, anchor.context()), [])
     proof = 'context'
     # An earlier, less specific candidate must still see every competitor.
@@ -420,6 +503,7 @@ def _match(
         ('tutorial', anchor.tutorial_stage, 'tutorial_stage'),
         ('patrol', anchor.patrol_action, 'patrol_action'),
         ('pool', anchor.vip_pool, 'vip_pool'),
+        ('sim', anchor.sim_text, 'sim_text'),
     ):
         if role is None:
             continue
@@ -443,23 +527,24 @@ def _match(
     return Result('unique', (load,), proof)
 
 
-def _check_vip_pools(
-    pools: dict[tuple[_StableMethod, str], list[tuple[str, str]]],
+def _check_groups(
+    groups: dict[tuple[_StableMethod, str], list[tuple[str, str]]],
     loads: list[Load],
     results: dict[str, Result],
 ) -> None:
     # A slot is a local address, not a stable name. Require a complete bijection
-    # and unchanged originals for the entire array before exposing any match.
-    if not pools:
+    # and unchanged originals for the entire array or expression.
+    if not groups:
         return
     observed = defaultdict(list)
     for load in loads:
-        if load.anchor.vip_pool is not None:
-            pool, _, slot = load.anchor.vip_pool.rpartition(':')
-            observed[load.method, pool].append(slot)
+        if address := load.anchor.vip_pool or load.anchor.sim_text:
+            group, slot = _address(address)
+            observed[load.method, group].append(slot)
     invalid = set()
-    for group, members in pools.items():
-        expected = sorted(_VIP_POOLS[group[1]])
+    required = _VIP_POOLS | _SIM_GROUPS
+    for group, members in groups.items():
+        expected = sorted(required[group[1]])
         if (
             sorted(slot for _, slot in members) != expected
             or sorted(observed[group]) != expected
@@ -468,8 +553,8 @@ def _check_vip_pools(
             invalid.add(group)
     for key, result in results.items():
         if any(
-            load.anchor.vip_pool is not None
-            and (load.method, load.anchor.vip_pool.rpartition(':')[0]) in invalid
+            (address := load.anchor.vip_pool or load.anchor.sim_text)
+            and (load.method, _address(address)[0]) in invalid
             for load in result.loads
         ):
             results[key] = Result('missing_anchor')
@@ -504,7 +589,7 @@ def resolve(
         index[load.method, load.anchor.context()].append(load)
     results = {}
     claimed = set()
-    pools = defaultdict(list)
+    groups = defaultdict(list)
     for number, entry in entries.items():
         key = f'{jar}#{number}'
         if not _KEY.fullmatch(key) or not 0 < int(number) < counter:
@@ -521,12 +606,13 @@ def resolve(
             raise ValueError(f'Invalid candidate sites: {key}')
         matches = [_match(site, index) for site in sites]
         for site in sites:
-            if 'vipPool' in site['anchor']:
+            anchor = site['anchor']
+            if address := anchor.get('vipPool') or anchor.get('simText'):
                 if len(sites) != 1:
-                    raise ValueError('VIP pool candidates require individual keys')
-                pool, _, slot = site['anchor']['vipPool'].rpartition(':')
+                    raise ValueError('Grouped candidates require individual keys')
+                group, slot = _address(address)
                 method = _method(site['owner'], site['method'], site['descriptor'])
-                pools[method, pool].append((key, slot))
+                groups[method, group].append((key, slot))
         if len({s['expectedOriginal'] for s in sites}) != 1:
             raise ValueError(f'Inconsistent originals: {key}')
         found = tuple(load for match in matches for load in match.loads)
@@ -542,7 +628,7 @@ def resolve(
             results[key] = next(
                 (m for m in matches if m.status != 'unique'), Result('unique', found)
             )
-    if pools and (jar, version) != ('starfarer.api.jar', '0.98a-RC8'):
-        raise ValueError('VIP pool addresses are local to the RC8 API Jar')
-    _check_vip_pools(pools, loads, results)
+    if groups and (jar, version) != ('starfarer.api.jar', '0.98a-RC8'):
+        raise ValueError('Grouped addresses are local to the RC8 API Jar')
+    _check_groups(groups, loads, results)
     return results

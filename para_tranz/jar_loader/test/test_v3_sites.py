@@ -42,7 +42,7 @@ class SiteResolutionTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
 
-    def scan(self, rows, method='show'):
+    def scan(self, rows, method='show', descriptor='()V'):
         path = self.root / 'scan.tsv'
         lines = []
         for ordinal, original, evidence in rows:
@@ -51,7 +51,7 @@ class SiteResolutionTests(unittest.TestCase):
                     (
                         'a/Owner',
                         method,
-                        '()V',
+                        descriptor,
                         str(ordinal),
                         encoded(original),
                         encoded(json.dumps(evidence, ensure_ascii=False)),
@@ -141,11 +141,122 @@ class SiteResolutionTests(unittest.TestCase):
             vipPool=f'{pool}:{slot}',
         )
 
-    def resolve_vip(self, data, loads, *, jar='starfarer.api.jar', version='0.98a-RC8'):
+    def resolve_rc8(self, data, loads, *, jar='starfarer.api.jar', version='0.98a-RC8'):
         path = self.root / (jar + '.sites.json')
         baseline = dict(data, jar=jar, version=version)
         path.write_text(json.dumps(baseline, ensure_ascii=False), encoding='utf-8')
         return resolve(path, loads, jar=jar, version=version, platform='windows')
+
+    @staticmethod
+    def sim(field, role):
+        pattern = role == 'pattern'
+        operand = 1 if pattern else 2
+        return dict(
+            kind='ldc-flow',
+            simText=f'field_{field:06}:{role}',
+            before=[187, 89, 184, 18, 185, 185]
+            if pattern
+            else [89, 184, 18, 185, 185, 18],
+            after=[18, 182, 184, 183, 25, 182]
+            if pattern
+            else [182, 184, 183, 25, 182, 182],
+            uses=[f'182:{operand}:false'],
+            flow=[f'D:182:{operand}:false:(TT)T'],
+        )
+
+    def sim_scan(self, rows):
+        return self.scan(
+            rows,
+            'options',
+            '(Lcom/fs/starfarer/api/plugins/SimulatorPlugin$SimCategoryData;)Ljava/util/List;',
+        )
+
+    def test_sim_regex_pairs_require_complete_unchanged_operands(self):
+        rows = [
+            (7, 'x', self.sim(42, 'pattern')),
+            (8, 'y', self.sim(42, 'replacement')),
+            (12, 'x', self.sim(44, 'pattern')),
+            (13, 'y', self.sim(44, 'replacement')),
+        ]
+        loads = self.sim_scan(rows)
+        data = self.baseline(
+            {f'{i:06}': candidate(load.candidate()) for i, load in enumerate(loads, 1)}
+        )
+        moved = self.sim_scan([(n + 20, text, a) for n, text, a in rows])
+        found = list(self.resolve_rc8(data, moved).values())
+        self.assertEqual([r.proof for r in found], ['sim'] * 4)
+        self.assertEqual([r.loads[0] for r in found], moved)
+        changed = self.sim_scan([(7, 'z', rows[0][2]), *rows[1:]])
+        self.assertEqual(
+            [r.status for r in self.resolve_rc8(data, changed).values()],
+            ['changed_source', 'missing_anchor', 'unique', 'unique'],
+        )
+        single = self.baseline({'000001': candidate(loads[0].candidate())})
+        self.assertEqual(
+            self.resolve_rc8(single, loads)['starfarer.api.jar#000001'].status,
+            'missing_anchor',
+        )
+        with self.assertRaisesRegex(ValueError, 'RC8 API Jar'):
+            self.resolve_rc8(data, loads, version='0.98.5a-RC9')
+        with self.assertRaisesRegex(ValueError, 'outside option builder'):
+            self.resolve_rc8(
+                self.baseline({'000001': candidate(self.scan(rows)[0].candidate())}),
+                loads,
+            )
+
+    def test_sim_unknown_competitors_and_legacy_sites(self):
+        rows = [
+            (7, 'x', self.sim(42, 'pattern')),
+            (8, 'y', self.sim(42, 'replacement')),
+        ]
+        old = self.sim(42, 'pattern')
+        del old['simText']
+        loads = self.sim_scan([*rows, (9, 'z', old)])
+        data = self.baseline(
+            {
+                '000001': candidate(loads[0].candidate()),
+                '000002': candidate(loads[1].candidate()),
+            }
+        )
+        self.assertEqual(
+            [r.status for r in self.resolve_rc8(data, loads).values()],
+            ['ambiguous_shape', 'missing_anchor'],
+        )
+        self.assertEqual(
+            [r.status for r in self.resolve_rc8(data, loads[1:]).values()],
+            ['missing_anchor'] * 2,
+        )
+        legacy = self.baseline({'000001': candidate(loads[2].candidate())})
+        both = self.sim_scan([*rows, (10, 'z', self.sim(44, 'pattern'))])
+        self.assertEqual(
+            self.resolve_rc8(legacy, both)['starfarer.api.jar#000001'].status,
+            'ambiguous_shape',
+        )
+
+    def test_sim_rejects_invalid_field_role_and_flow(self):
+        pattern = self.sim(42, 'pattern')
+        for value in (
+            None,
+            'AGGRO_DEFAULT:pattern',
+            'field_42:pattern',
+            'field_000047:pattern',
+            'field_000042:replacement',
+            'field_000060:pattern',
+            'field_000042:icon',
+            'field_000042:regex:pattern',
+        ):
+            with (
+                self.subTest(value=value),
+                self.assertRaisesRegex(ValueError, 'simulator text witness'),
+            ):
+                self.scan([(7, 'x', dict(pattern, simText=value))])
+        for shape in (
+            dict(pattern, before=[]),
+            dict(pattern, flow=['D:182:1:false:(T)T']),
+            dict(pattern, field='field_000042'),
+        ):
+            with self.assertRaises(ValueError):
+                self.scan([(7, 'x', shape)])
 
     def test_vip_addresses_do_not_travel_between_targets(self):
         loads = self.scan([(7, '甲', self.vip(0, 'persean:subjects:1'))], '<clinit>')
@@ -155,7 +266,7 @@ class SiteResolutionTests(unittest.TestCase):
                 self.subTest(target=target),
                 self.assertRaisesRegex(ValueError, 'RC8 API Jar'),
             ):
-                self.resolve_vip(data, loads, **target)
+                self.resolve_rc8(data, loads, **target)
 
     def test_vip_slots_are_addresses_not_load_order_or_text(self):
         rows = [
@@ -168,11 +279,11 @@ class SiteResolutionTests(unittest.TestCase):
             {f'{i:06}': candidate(load.candidate()) for i, load in enumerate(loads, 1)}
         )
         moved = self.scan([(2, *rows[1][1:]), (6, *rows[0][1:]), rows[2]], '<clinit>')
-        found = list(self.resolve_vip(data, moved).values())
+        found = list(self.resolve_rc8(data, moved).values())
         self.assertEqual([r.loads[0].ordinal for r in found], [6, 2, 12])
         self.assertEqual([r.proof for r in found], ['pool'] * 3)
         changed = self.scan([(7, '乙', self.vip(0)), *rows[1:]], '<clinit>')
-        rejected = list(self.resolve_vip(data, changed).values())
+        rejected = list(self.resolve_rc8(data, changed).values())
         self.assertEqual(
             [r.status for r in rejected], ['changed_source', 'missing_anchor', 'unique']
         )
@@ -181,7 +292,7 @@ class SiteResolutionTests(unittest.TestCase):
             [(7, '乙', self.vip(0)), (9, '甲', self.vip(1)), rows[2]], '<clinit>'
         )
         self.assertEqual(
-            [r.status for r in self.resolve_vip(data, swapped).values()],
+            [r.status for r in self.resolve_rc8(data, swapped).values()],
             ['changed_source', 'changed_source', 'unique'],
         )
 
@@ -192,34 +303,34 @@ class SiteResolutionTests(unittest.TestCase):
         data = self.baseline({'000001': candidate(one), '000002': candidate(two)})
         single = self.baseline({'000001': candidate(one)})
         self.assertEqual(
-            self.resolve_vip(single, loads)['starfarer.api.jar#000001'].status,
+            self.resolve_rc8(single, loads)['starfarer.api.jar#000001'].status,
             'missing_anchor',
         )
         self.assertEqual(
-            [r.status for r in self.resolve_vip(data, loads[:1]).values()],
+            [r.status for r in self.resolve_rc8(data, loads[:1]).values()],
             ['missing_anchor'] * 2,
         )
         duplicate = self.scan(
             [*rows, (15, '乙', dict(self.vip(0), before=[89, 17]))], '<clinit>'
         )
         self.assertEqual(
-            [r.status for r in self.resolve_vip(data, duplicate).values()],
+            [r.status for r in self.resolve_rc8(data, duplicate).values()],
             ['missing_anchor'] * 2,
         )
         old = copy.deepcopy(one)
         del old['anchor']['vipPool']
         extra = self.scan([*rows, (15, '乙', old['anchor'])], '<clinit>')
         self.assertEqual(
-            [r.status for r in self.resolve_vip(data, extra).values()],
+            [r.status for r in self.resolve_rc8(data, extra).values()],
             ['ambiguous_shape'] * 2,
         )
         legacy = self.baseline({'000001': candidate(old)})
         self.assertEqual(
-            self.resolve_vip(legacy, loads)['starfarer.api.jar#000001'].status,
+            self.resolve_rc8(legacy, loads)['starfarer.api.jar#000001'].status,
             'ambiguous_same_text',
         )
         with self.assertRaisesRegex(ValueError, 'individual keys'):
-            self.resolve_vip(self.baseline({'000001': candidate(one, two)}), loads)
+            self.resolve_rc8(self.baseline({'000001': candidate(one, two)}), loads)
 
     def test_vip_rejects_malformed_addresses_and_non_array_uses(self):
         for bad in (
