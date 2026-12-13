@@ -108,6 +108,19 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 启动器、主菜单、中文技能及战略界面、新建生涯、保存和读取本次测试档；未覆盖旧用户存档、未经
 确认的对话选项、其他字体或平台。
 
+### Windows RC8 的 Tiny 与使用点候选（M2b）
+
+[离线演练](../../para_tranz/temporary_scripts/rc8_cutover/site_pairs.py)先核对上文的旧键来源，仅在生成候选时用同版旧序号选取样本。`mappings/0.98a-RC8/windows/` 每包只有 `<jar>.tiny` 和 `<jar>.sites.json`。后者沿用临时局部编号，保存中间方法、`ldc-string`、预期原文和结构证据，不含旧键、序号、译文或审核状态。`candidate` 只表示有待核对的定位条件；`retain_original`、`absent`、`unresolved` 分别表示保留原文、目标不存在和未决。当前样本全为 `candidate`，不分配或冻结编号。
+
+[扫描器](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/TargetSiteEvidence.java)只接受本次 Tiny v2 的类和方法记录。它枚举映射方法内**全部**字符串加载点，包括未选作词条的竞争者。`ldc-context` 记录前后各最多六条有效操作码及直接消费者的「操作码:操作数位置:是否合流」，保留重复消费者，不用字面值、行号、局部变量槽或加载顺序打破平局。[定位器](../../para_tranz/jar_loader/v3_sites.py)先要求同一中间方法内结构唯一且有消费者，再逐字核对原文。多点键要整组匹配，旧单点快照接口拒绝多点输入。
+
+| Jar | 映射方法内扫描 | 结构唯一且原文一致 | 同结构且同文多处 | 同结构、仅一处同文 | 未追到直接消费者 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| API | 13,470 | 5,936 | 482 | 1,032 | 18 |
+| 混淆包 | 8,789 | 3,674 | 306 | 1,026 | 44 |
+
+9,610 个唯一点与历史清单逐键核对中间方法、描述符、位置和原文一致，空译 `stage:0` 往返产生零写入。独立重扫无需旧对照，结果一致。换用已汉化影子包作负控，这些点全部报 `changed_source`，零命中。其余 2,908 个键留审，例如 API `000011/000012` 的 `Orbiting` 不按出现顺序分配。混淆包 `000007/000008` 的 `Hidden `（含尾空格）各自定位成功，但相邻 `000006` 的 `Hidden` 是 `startsWith` 比较输入，同样能唯一定位。**结构唯一不能证明用途或授权写入**；此样本没有验证跨版身份，不能替代控制用途审计、联审组或专用写入器。
+
 ### v2 与临时 v3 键的离线追加和恢复（M2）
 
 [演练入口](../../para_tranz/temporary_scripts/rc8_cutover/rehearse.py)只读上述影子目录、两份 `legacy_audit` 报告和同一批 v2 快照。请使用仓库外的独占临时目录，报告源目录与结果目录分开；下例沿用上文的 `$shadow` 和 `$out`。所有输入在运行期间保持不变。
@@ -115,11 +128,12 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 ```powershell
 $env:TEMP = $env:TMP = (New-Item -ItemType Directory -Path (Join-Path 'F:/temp/Starsector-Localization-CN' ([guid]::NewGuid().ToString('N')))).FullName
 # 可选实包回读：JDK 17，使用项目已下载的 ASM 依赖，编译输出只放本次临时目录。
-$asm = 'asm','asm-tree','asm-analysis' | ForEach-Object { "$HOME/.m2/repository/org/ow2/asm/$_/9.7.1/$_-9.7.1.jar" }
+$asm = 'asm','asm-tree','asm-analysis','asm-commons' | ForEach-Object { "$HOME/.m2/repository/org/ow2/asm/$_/9.7.1/$_-9.7.1.jar" }
 $src = 'jar_pre_processing/src'
 $classes = Join-Path $env:TEMP 'classes'
 javac -encoding UTF-8 --release 17 -cp ($asm -join ';') -d $classes `
     "$src/main/java/org/fossic/starsector/preprocessing/LiteralUseEvidence.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/TargetSiteEvidence.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/AuditRc8FormatUses.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/Rc8TooltipArguments.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/Rc8HighlightProbe.java" `
@@ -131,6 +145,15 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
     --shadow $shadow --snapshot para_tranz/output `
     --api-report "$out/starfarer.api.report.json" --obf-report "$out/starfarer_obf.report.json" `
     --probe-classpath $env:RC8_PROBE_CLASSPATH --output (Join-Path $env:TEMP 'audit')
+
+# 可选：生成上述两包候选，再只用两个映射对和英文补丁后底包重扫。
+$module = 'para_tranz.temporary_scripts.rc8_cutover.site_pairs'
+$argsBase = @('--patched', "$baselineWork/patched", '--probe-classpath', $env:RC8_PROBE_CLASSPATH)
+uv run --project para_tranz --locked python -X utf8 -m $module @argsBase `
+    --shadow $shadow --api-report "$out/starfarer.api.report.json" --obf-report "$out/starfarer_obf.report.json" `
+    --output "$env:TEMP/pilot" &&
+uv run --project para_tranz --locked python -X utf8 -m $module @argsBase `
+    --pairs "$env:TEMP/pilot/mappings/0.98a-RC8/windows" --output "$env:TEMP/rescan"
 ```
 
 只做静态分诊时跳过编译并省略 `--probe-classpath`，此时 `formatProbe` 为 `null`。启用时只读配套的 `$shadow/result` 两个影子 Jar，按物理类、方法、描述符和有效指令序号核对字符串 `ldc` 及其旧译，再追踪方法内的数据流。不要用原版或 RC9 Jar 替代影子 Jar。上述类路径也可让 `unittest discover -s para_tranz/temporary_scripts/rc8_cutover` 运行独立 JDK 夹具，验证中文判等、空串、提示文本的实参数组及译文不匹配时整批拒绝。

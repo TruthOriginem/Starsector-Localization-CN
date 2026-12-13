@@ -1,0 +1,116 @@
+"""The offline RC8 bridge must neither seed from drafts nor publish partial pairs."""
+
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from para_tranz.jar_loader import v3_sites
+from para_tranz.temporary_scripts.rc8_cutover import site_pairs as sp
+
+
+class SitePairTest(unittest.TestCase):
+    def test_second_scan_failure_leaves_no_partial_pair(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            source = root / 'input'
+            source.mkdir()
+            output = root / 'output'
+            with (
+                patch.object(sp, '_bootstrap', return_value={}),
+                patch.object(sp, '_rescan', side_effect=ValueError('bad scan')),
+                self.assertRaisesRegex(ValueError, 'bad scan'),
+            ):
+                sp.replay(
+                    source,
+                    output,
+                    str(source),
+                    shadow=source,
+                    api_report=source / 'a',
+                    obf_report=source / 'b',
+                )
+            self.assertEqual(list(root.iterdir()), [source])
+            with self.assertRaisesRegex(ValueError, 'Rescan takes only'):
+                sp.replay(source, output, str(source), pairs=source, shadow=source)
+
+    def test_no_partial_snapshot_for_multiple_sites(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            anchor = v3_sites.Anchor((), (176,), ('176:0:false',))
+            loads = tuple(
+                v3_sites.Load(('A', name, '()Ljava/lang/String;'), 0, 'text', anchor)
+                for name in ('show', 'other')
+            )
+            with self.assertRaisesRegex(ValueError, 'single-site bridge'):
+                sp._round_trip(
+                    root, sp.API, {sp.API + '#000001': v3_sites.Result('unique', loads)}
+                )
+            self.assertEqual(list(root.iterdir()), [])
+
+    @unittest.skipUnless(
+        os.getenv('RC8_PROBE_SITE_PAIRS') == '1',
+        'requires sealed RC8 inputs and TargetSiteEvidence',
+    )
+    def test_offline_pairs_without_legacy_and_with_translated_negative(self):
+        shadow, patched, api, obf = (
+            Path(os.environ['RC8_' + name])
+            for name in ('SHADOW', 'PATCHED', 'API_REPORT', 'OBF_REPORT')
+        )
+        cp = os.environ['RC8_PROBE_CLASSPATH']
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            output = root / 'first'
+            first = sp.replay(
+                patched, output, cp, shadow=shadow, api_report=api, obf_report=obf
+            )
+            pairs = output / 'mappings' / '0.98a-RC8' / 'windows'
+            self.assertEqual(
+                {p.name for p in pairs.iterdir()},
+                {
+                    jar + suffix
+                    for jar in (sp.API, sp.OBF)
+                    for suffix in ('.tiny', '.sites.json')
+                },
+            )
+            with patch.object(sp, '_bootstrap', side_effect=AssertionError):
+                again = sp.replay(patched, root / 'again', cp, pairs=pairs)
+                negative = sp.replay(
+                    shadow / 'result', root / 'negative', cp, pairs=pairs
+                )
+            self.assertEqual(first, again)
+            self.assertFalse(
+                first['releaseReady'] or first['writes'] or negative['writes']
+            )
+            for jar, scanned, unique, shape, same, unused in (
+                (sp.API, 13470, 5936, 1032, 482, 18),
+                (sp.OBF, 8789, 3674, 1026, 306, 44),
+            ):
+                positive = first['jars'][jar]
+                self.assertEqual(positive['scanned'], scanned)
+                self.assertEqual(positive['stageZeroChecked'], unique)
+                self.assertEqual(
+                    positive['counts'],
+                    dict(
+                        unique=unique,
+                        ambiguous_shape=shape,
+                        ambiguous_same_text=same,
+                        no_consumer=unused,
+                    ),
+                )
+                rejected = negative['jars'][jar]
+                self.assertEqual(rejected['stageZeroChecked'], 0)
+                for key, row in positive['entries'].items():
+                    if row['status'] == 'unique':
+                        self.assertEqual(
+                            rejected['entries'][key]['status'], 'changed_source', key
+                        )
+            api_entries = first['jars'][sp.API]['entries']
+            for n in ('000011', '000012'):
+                self.assertEqual(
+                    api_entries[f'{sp.API}#{n}']['status'], 'ambiguous_same_text'
+                )
+            self.assertEqual(api_entries[sp.API + '#006958']['ordinals'], [5])
+            obf_entries = first['jars'][sp.OBF]['entries']
+            for n, index in ((6, 8), (7, 13), (8, 24), (4217, 60), (4887, 340)):
+                self.assertEqual(obf_entries[f'{sp.OBF}#{n:06}']['ordinals'], [index])
