@@ -47,6 +47,7 @@ final class Rc9WriteDependencies {
     private Rc9WriteDependencies() {}
 
     static void validate(WritePlan api, WritePlan obf) {
+        validateTutorialDeploy(obf);
         validatePlanetHazard(obf);
         validateMarketTooltipFactory8(obf);
         validatePlayerXpBonusMaxMult(obf);
@@ -75,6 +76,7 @@ final class Rc9WriteDependencies {
     }
 
     static void requireStandalone(WritePlan plan) {
+        validateTutorialDeploy(plan);
         validatePlanetHazard(plan);
         validateMarketTooltipFactory8(plan);
         validatePlayerXpBonusMaxMult(plan);
@@ -85,6 +87,16 @@ final class Rc9WriteDependencies {
         for (var group : GROUPS) {
             require(!group.selected(plan), "write dependency " + group.name() + " requires Rc9BuildMain");
         }
+    }
+
+    // The fleet tutorial locates the arrow target by exact button text, not by ID.
+    private static void validateTutorialDeploy(WritePlan plan) {
+        var lookup = plan.change(obf("004217"));
+        var button = plan.change(obf("004887"));
+        if (lookup == null && button == null) return;
+        require(lookup != null && lookup.equals(button) && lookup.expected().equals("Deploy")
+                        && lookup.translated().codePoints().anyMatch(c -> !Character.isWhitespace(c) && !Character.isSpaceChar(c)),
+                "write dependency tutorial-deploy: #004217 and #004887 require identical nonblank rewrites of Deploy");
     }
 
     private record TokenBranch(String id, String expected) {}

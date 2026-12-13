@@ -74,7 +74,7 @@ key 保留在 v2 历史里，不单独编号。
 | --- | --- |
 | 6 条同文异译（包含在上述 1,102 条内） | 六组各有两个活位置。活译文比残留译文多一个必要的 `{` 或 `}` 高亮分隔符，应保留活位置自己的译文。`BaseHubMission` 超空间分支的重复逗号另列译文修订，不混入基线迁移。 |
 | 7 条 `needs_special`（不计入 1,117 条） | 全部是 `ConstantValue` 字段初始值，无引导参数。旧字段 key 保留历史，v3 保留字段原值。原版四个 Jar 未找到直接访问这些字段的指令或字段句柄；静态证据不排除反射和外部 Mod。 |
-| `Base value for colony size`、`<none>` | 分别有两个显示用加载点，按各自使用点走通用写入，不修改公开字段。 |
+| `Base value for colony size`、`<none>` | 前者有两个独立显示点。后者在 RC8 混淆 Jar 中有五处加载，仅空对象标签可单独处理；其余四处参与键位查询，见下方 M2 演练。公开字段不改。 |
 | 巡逻返航阶段 `d` | 字段及三个加载点均用于阶段标识，保留英文 `d`；显示文案 `returning to` 按原显示词条处理。 |
 | `Cut comm link`、`Persuade`、`Surrender`、`Threaten` | 归入同一个战役对话专用补丁待办，普通迁移中保留原文。详见下方专用处理队列。 |
 
@@ -87,6 +87,15 @@ key 保留在 v2 历史里，不单独编号。
 使用对账得到的同版本有效指令序号与精确原文；该序号以及这批临时编号不用于跨版本匹配，也不供
 ParaTranz 导入。复核通过也不代表每条译文已经确认了显示用途。
 
+[旧键溯源检查](../../para_tranz/temporary_scripts/audit_rc8_shadow_origins.py)只读核对这次影子演练。`$shadow` 指向保留的 `shadow-baseline` 目录，内含 `paratranz-v3-keys.provisional.json` 和每个 Jar 的 `.tiny`、`.sites.json`、`.draft-writes.tsv`；`$out` 中两份报告须按上文用同版输入重新生成。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.audit_rc8_shadow_origins `
+    --shadow $shadow --api-report "$out/starfarer.api.report.json" --obf-report "$out/starfarer_obf.report.json"
+```
+
+12,518 个影子键均已从完整旧键追溯至唯一的旧 UTF-8 常量加载点，核对解耦前后方法等价性、Tiny 中间名、描述符、同版指令序号、原文和旧稿。这里的“唯一”指每个旧键各有一个加载点，不排除一个加载点流向多个用途。两 Jar 的局部编号各自起算，历史 `nextEntryId` 分别为 7,469 和 5,051。只检查这份历史快照，不分配正式编号，也不证明未来删除后的编号永不复用。同号同文跨 Jar 互换绑定或快照须拒绝；同一方法两个独立 `ldc` 可分别写入不同译文。两项均有隔离回归。
+
 | Jar | 总加载点 | 复现现有译文 | 相比旧汉化的预期加载点差异 | 改动类 |
 | --- | ---: | ---: | --- | ---: |
 | `starfarer.api.jar` | 28,754 | 7,468 | 3 处返航阶段 ID 恢复 `d` | 993 |
@@ -98,6 +107,254 @@ ParaTranz 导入。复核通过也不代表每条译文已经确认了显示用�
 原版自带的 Zulu 17 在游戏原有验证设置下加载及读取方法签名。兰亭黑体的隔离 Windows 实机通过
 启动器、主菜单、中文技能及战略界面、新建生涯、保存和读取本次测试档；未覆盖旧用户存档、未经
 确认的对话选项、其他字体或平台。
+
+### v2 与临时 v3 键的离线追加和恢复（M2）
+
+[演练入口](../../para_tranz/temporary_scripts/rc8_cutover/rehearse.py)只读上述影子目录、两份 `legacy_audit` 报告和同一批 v2 快照。请使用仓库外的独占临时目录，报告源目录与结果目录分开；下例沿用上文的 `$shadow` 和 `$out`。所有输入在运行期间保持不变。
+
+```powershell
+$env:TEMP = $env:TMP = (New-Item -ItemType Directory -Path (Join-Path 'F:/temp/Starsector-Localization-CN' ([guid]::NewGuid().ToString('N')))).FullName
+# 可选实包回读：JDK 17，使用项目已下载的 ASM 依赖，编译输出只放本次临时目录。
+$asm = 'asm','asm-tree','asm-analysis' | ForEach-Object { "$HOME/.m2/repository/org/ow2/asm/$_/9.7.1/$_-9.7.1.jar" }
+$src = 'jar_pre_processing/src'
+$classes = Join-Path $env:TEMP 'classes'
+javac -encoding UTF-8 --release 17 -cp ($asm -join ';') -d $classes `
+    "$src/main/java/org/fossic/starsector/preprocessing/LiteralUseEvidence.java" `
+    "$src/test/java/org/fossic/starsector/preprocessing/AuditRc8FormatUses.java" `
+    "$src/test/java/org/fossic/starsector/preprocessing/Rc8TooltipArguments.java" `
+    "$src/test/java/org/fossic/starsector/preprocessing/Rc8HighlightProbe.java" `
+    "$src/test/java/org/fossic/starsector/preprocessing/Rc8WrapRecovery.java" `
+    "$src/test/java/org/fossic/starsector/preprocessing/Rc8PercentPrefix.java"
+if ($LASTEXITCODE) { throw '探针编译失败' }
+$env:RC8_PROBE_CLASSPATH = (@($classes) + $asm) -join ';'
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc8_cutover.rehearse `
+    --shadow $shadow --snapshot para_tranz/output `
+    --api-report "$out/starfarer.api.report.json" --obf-report "$out/starfarer_obf.report.json" `
+    --probe-classpath $env:RC8_PROBE_CLASSPATH --output (Join-Path $env:TEMP 'audit')
+```
+
+只做静态分诊时跳过编译并省略 `--probe-classpath`，此时 `formatProbe` 为 `null`。启用时只读配套的 `$shadow/result` 两个影子 Jar，按物理类、方法、描述符和有效指令序号核对字符串 `ldc` 及其旧译，再追踪方法内的数据流。不要用原版或 RC9 Jar 替代影子 Jar。上述类路径也可让 `unittest discover -s para_tranz/temporary_scripts/rc8_cutover` 运行独立 JDK 夹具，验证中文判等、空串、提示文本的实参数组及译文不匹配时整批拒绝。
+
+只在受信的 Windows RC8 环境中，给上述命令加 `--probe-highlights` 并换用全新输出目录，可对照 `game data/` 和 `$shadow/game-rc8/starsector-core/` 的 `fs.common_obf.jar`。后者须含预处理补丁，且同目录须有 `lwjgl.jar`、`lwjgl_util.jar` 和 `log4j-1.2.9.jar`。仅运行匹配器的独立 JDK 17 子进程使用 `-Xverify:none`，因为 `while.new` 等带点成员名无法通过标准校验。探针核对类来源、补丁标识、正负控及两端逐字符结果，任一冲突均不交付报告。这不计入开启验证的 JVM 验收。运行对应的实包单测还需设置 `$env:RC8_SHADOW = $shadow` 和 `$env:RC8_PROBE_HIGHLIGHTS = '1'`。
+
+需要核对折行时，在 `--probe-highlights` 基础上加 `--probe-layout $env:RC8_M1_MANIFEST`。先将该环境变量设为独立输入目录中已验证的 Windows RC8 M1 `baseline-preview-only` 清单文件路径，运行三字体实包单测时也使用它。本地 Git 须有 `audit.commits` 对应的三个提交。[字体准备](../../para_tranz/temporary_scripts/rc8_cutover/fonts.py)只读这三份提交的 `localization/graphics/fonts/insignia15LTaa.fnt`，与清单逐份核对归属、内容摘要、字体名和关键字形，不切换分支。字体描述文件的临时副本随演练清理。
+
+输出目录必须不存在。成功仅交付 `rehearsal.json`，按 Jar 列出旧新文件名、逐键去向、旧状态、空译标记及默认写入校验的首个拒绝原因。**命令成功表示对账和拒绝行为符合预期，不表示允许切换。** 报告不含可导入的词条数组，临时快照和试写清单在交付前清理。没有调用平台、生成正式 ID 或写入游戏 Jar。
+
+| RC8 文件 | 旧键 | 临时新键 | 仅留旧历史 | 模拟保留旧状态（1 / 2 / 5） | 新键中的空译 | 默认校验拒绝行 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `starfarer.api.json` | 8,159 | 7,468 | 691 | 7,389 / 11 / 68 | 63 | 1,160 |
+| `starfarer_obf.json` | 5,513 | 5,050 | 463 | 4,855 / 0 / 195 | 21 | 399 |
+
+- **旧键均保留。** 1,154 条不追加新键：1,117 条缺旧槽加载、7 条特殊字段、10 条原译相同、3 条返航阶段 ID 和 17 条旧战役选项。两文件共 9 条隐藏旧键均未激活。严格检查旧 key、Jar、常量、同值序号、内容和状态；报告不含完整旧 context，不能证明其历史全文未变。新 context 独立核对参考版本、格式和中间名三行，只作展示。
+- **追加与恢复。** 先用 v3 导出器生成含旧稿的 `stage:0` 快照，两份回导均为零写入。另在隔离副本模拟原样沿用旧状态，按原文件只追加临时键，不改旧行。序列化后逆序读回 26,190 行，核对完整字段、类型及键集，重复追加不变。恢复前拒绝缺项、冲突和后续编辑，再从观察结果按原顺序选回 13,672 行，比较规范化 JSON，不要求原文件缩进相同。两轮报告字节一致；模拟改动混淆 Jar 最后一条新键的状态后，整批恢复拒绝且无报告交付。
+- **构建仍被阻断。** 原样沿用旧状态的两份完整新键快照均被 `v3_snapshot.import_snapshot` 拒绝，既有试写输出未变。逐条以默认规则统计 1,559 条首因：译文控制标记 1,310、原文控制标记 38、原文百分号形式 203、译文百分号形式 1、占位符序列不同 7。这是格式兼容性检查，不是错译总数；未应用 RC9 专属放行表，也不把其余条目视为已批准。
+
+每个被拒绝的键在 `formatReview` 中保留一项主队列和独立证据，其他键该字段为 `null`。`formatQueues` 与首因是对同一批键的两种统计，不能相加。比如占位序列变化共 11 项，除首因 7 项外，另有 4 项先被花括号拦截。**分诊不授予写入许可，不自动去标记、补参数或继承状态。**
+
+| 复核方向 | API | 混淆 Jar | 判断边界 |
+| --- | ---: | ---: | --- |
+| 单花括号包裹标准占位符 / 其他文字 | 810 / 53 | 308 / 8 | 旧版可用作高亮词界，单凭括号不能证明有高亮调用。 |
+| 花括号片段 / 双花括号 | 93 / 0 | 32 / 1 | 125 个片段包括仅开 68、仅闭 51、两端残段 6；须按拼接结果核对。双括号另查解析器。 |
+| 变量 / 教程标签 / 其他界面标记 | 14 / 0 / 0 | 0 / 12 / 13 | 保留变量和标签的出现顺序，另查命令语法、判等及改键。 |
+| 占位序列变化 / 特殊百分号语法 | 11 / 8 | 0 / 0 | 区分跨段移位、实参损失、宽度格式以及 `%s` 紧邻英文。 |
+| 显示百分号候选 / 记号变化 / 脚注变化 | 167 / 3 / 1 | 23 / 2 / 0 | 190 项仅通过显示百分号语法比对；不能据此排除格式化、日志或相邻段落风险。 |
+
+实包回读覆盖全部 1,559 项，两轮报告字节一致，原追加、拒绝与恢复字段不变。`uses.terminals` 是方法内追踪终点，可能只是返回、存字段或诊断。653 项经过 `StringBuilder`，136 项经过 `String.format`，85 项有来源合流，14 项有多个终点，3 项进入 `String.equals`，这些计数可重叠。288 项的 `sharedOperandWith` 列出同一 Jar 的被拒绝键中，共用同方法、同消费指令及同参数位置的其他键。分支可能互斥，构造器按分配点追踪，不能还原每次读取时的内容；`builder_multiple_reads` 提醒同一实例有多个读取点。不得据此自动合并键或推定玩家可见。`unknown` 表示未找到用途边，`no_terminal` 表示未找到终点，本批均为零。
+
+**百分号按原文写法和实际调用分开判断。** `uses.percentUse` 仅覆盖首因是原文百分号的 203 条，`formatProbe.percentUses` 按 Jar 汇总。固定数值看原文；动态后缀另查影子 Jar 中同一 `StringBuilder` 的前一项和旧译是否仍以 `%` 起头。格式宽度必须有直接传给 `String.format` 格式参数的证据。跳转入口、非相邻调用或类型不明时不推定整数，后续合流与共用参数仍看 `uses`。190 条显示语法比对通过（后缀 117、固定 73），不能用这个结果生成写入许可。
+
+| 原文与消费方式 | API | 混淆 Jar | 字节码与复审边界 |
+| --- | ---: | ---: | --- |
+| 动态后缀 | 108 | 11 | 109 条紧接 `append(int)`，7 条由 `String.valueOf(int)` 构造前缀。另 3 条不能只按整数处理：API `006230` 追加局部字符串，来自 `round` 后的十进制文本；混淆 `001782`、`001783` 用 `valueOf(Object)`，局部值还可能是 `<1`。混合固定 `0%` 的 `006320` 只计一次。 |
+| 固定百分比 | 63 | 13 | 按顺序保留数值、符号和区间。59 条的追踪止于返回，另有数组写入、构造器和 UI 调用；数值相同不能证明效果方向或适用条件相同。 |
+| 格式宽度 | 6 | 0 | API `000385` 至 `000389` 用 `%40s` 排列舰船型号和船体名，`report` 开启时只打印，旧译花括号会照印，`disabled` 指战斗失能。`005282` 的 `%4d` 接收装箱后的程序生成星系数，`print` 写入文本面板及标准输出。 |
+| 紧邻英文的 `%s` | 2 | 0 | `ambiguous_append` 仅标识拼接位置，见下表 `DeliveryBarEvent`，不能将片段当作孤立格式串。 |
+
+进一步静态核对：90 条动态后缀来自 83 个类的 `getEffectDescription(float)`。两份影子 Jar 中，五个直接调用均在 `StandardTooltipV2$3.createImpl`（有效指令 818、1019、1710、1987、2271），返回值进入 UI 标签；同方法 2588 的 `String.format` 用于另一条百科快捷键提示。`006267`、`006425`、`006523` 的自定义描述可绕过普通标签路径，不能依此断言每条都可达。该结论不覆盖外部实现、反射或实际屏幕效果。
+
+**提示文本的格式参数与高亮词须分开核对。** 在 1,118 条 `wrapped_placeholders` 中，仅对无风险标志、不与其他被拒键共用参数、唯一终点是 `TooltipMakerAPI.addPara` 单色或双色重载首个文本参数的 417 条追加 `uses.tooltipArguments`，按 Jar 汇总到 `formatProbe.tooltipArguments`。其余 701 条不外推。探针用字节码核对直接加载、内联 `String[]` 长度和每个槽位的写入指令，再以不同样本值调用 `String.format`。遇到间接来源、无法证明的数组或分支，单列未决；缺行、重复、位置或签名冲突则拒绝交付。
+
+`StandardTooltipV2Expandable` 的单色重载转调双色重载。数组非 `null` 时先格式化正文，再将**原数组**交给高亮逻辑；`null` 跳过两步。普通 `addPara` 的单花括号可作词界，匹配时仍留在文本里。`addParaWithMarkup` 另行解析双花括号，不能互推。
+
+| 样本结果 | API | 混淆 Jar | 复核重点 |
+| --- | ---: | ---: | --- |
+| 按序替换且全部带花括号 | 399 | 10 | 仍须核对变量含义、数值方向和适用条件。 |
+| 首项未包裹 | 6 | 0 | `001189` 至 `001191` 首项在句首；`006168`、`006328`、`006354` 的首项紧邻负号。带符号、百分比及上限的样本均按预期命中，模板中的负号不属于高亮范围。 |
+| 末项为固定高亮词 | 2 | 0 | `003464` 的“单一商品”来自 `003466`，`006946` 的“一半”来自 `006947`。按第三槽实际加载点核对同类、同方法、描述符、指令及译文，均命中正文中唯一的固定词。保留两个 `%s`，不要补第三个。 |
+
+`--probe-highlights` 将 `String.format` 的实测文本交给原版、预处理版匹配器的文本 setter 和高亮方法，按模板插入位置独立计算 UTF-16 预期范围，对照掩码和槽号。两端各 1,870 组结果一致，逐键见 `uses.tooltipArguments.highlights`，汇总见 `formatProbe.highlights`。417 条分别测试不同值和首项空串，97 条多占位模板另测相同值及数字前缀（`1`、`10` 等），表中 8 个例外再测代表值，均符合预期。空串不占高亮槽；同值从上次命中末尾继续找。负控 `10 {10}` 只传一个 `10` 会先亮正文里的数字，不能仅凭命中次数判定位置正确。
+
+**保留原有分隔符交译审。** 不折行时，直接去掉 `{%s}` 的括号会使 182 条至少漏亮一处（API 180、混淆 Jar 2）；换成两侧空格时 417 条均命中。但兰亭黑体、宋体、综艺体三份默认正文字体中，`{`、`}` 的宽、高、水平步进均为 0，空格的水平步进为 4。改空格会改变断行，也不能消除漏亮。
+
+[折行探针](../../para_tranz/temporary_scripts/rc8_cutover/layout.py)使用 RC8 自带的无纹理模式、字体解析器和渲染器，显式开启 CJK。按 `StandardTooltipV2Expandable.addPara` 的顺序先格式化，再模拟 `Label.autoSizeToWidth` 调用原生折行方法，最后传入原高亮数组。每端各测 11,331 组（每个样本分别用三套字体与 200、300、400 像素三种正文宽度）。两端的折行文本、掩码、槽号、最大行宽和缺字记录一致。下表的键数按每行去重，行间可重复。
+
+| 样本 | 每端组数 | 漏亮组数（键数） | 最大行宽超出设定值的组数 |
+| --- | ---: | ---: | ---: |
+| 保留原模板，`样本0星` 等不同值 | 3,753 | 258（108） | 187 |
+| 保留原模板，`New 星系0` 等带空格短语 | 3,753 | 374（113） | 191 |
+| 8 个例外的代表值 | 72 | 4（1，API `003464`） | 2 |
+| 仅将占位符两侧花括号换成空格，使用第一行的值 | 3,753 | 281（100） | 152 |
+
+四组样本在折行前全部命中。折行后，917 组漏亮的槽号都与词内新增空白的槽号吻合，未发现错位、错槽或缺字。原生匹配器查找时把 LF 替换成一个空格，`多\n词` 能匹配“多 词”却不能匹配“多词”；若原空格仍在，`多 \n词` 连“多 词”也匹配不到。`003464` 的代表值“将生产能力降低”跨行时会漏亮。换空格对照有 841 组（225 键）改变了断行位置。
+
+**候选决策：只重试搜索词，不改显示文本。** `--probe-layout` 同时执行[隔离重试](../../jar_pre_processing/src/test/java/org/fossic/starsector/preprocessing/Rc8WrapRecovery.java)。按折行前原生命中的 UTF-16 位置和槽号对齐文字，允许折行时插入 LF 或在断点消耗空格。仅对整个漏掉、词内因 LF 增加间隔的槽，在参数副本中用折行后的对应片段替换搜索词（每个 LF 换一个空格）。原文自带换行、原命中不完整、部分漏亮或既有命中错位时跳过。用独立渲染器重放，核对折行文本和每行宽度，再用模板插入位置独立复核完整掩码，含词内空格、LF 和其他槽。负控 `{多 词} {多\n词}` 中，重试“多 词”会命中第一处，必须拒绝。
+
+原版和预处理版每端都恢复了原模板 636 组（149 键、657 槽）及换空格对照 281 组（290 槽），其余 10,414 组未重试。`formatProbe.layout.profiles` 各字体的 `wrapRetry` 按样本分别统计恢复、拒绝、跳过及原本完整的组数；漏亮明细另列重试结论，原 `status` 仍记漏亮。此结果仅验证测试探针内的搜索策略。生产接入前还需核对实际动态值、重复词、重排后重新匹配及绘制颜色，不据此改译文、放宽格式守卫或继承旧状态。
+
+逐键见 `uses.tooltipArguments.layout`，各字体仅列异常和断行变化；汇总见 `formatProbe.layout`。`wrongUnits` 按去掉 ASCII 空格和 LF 的 UTF-16 下标从 0 计，`breaks` 及 `originalBreaks` 另排除花括号以便比较两种模板。宽度是测试输入，超宽只表示原生逐行复测值较大，不能据此判定画面裁切。未覆盖实际调用方的自定义字体、项目符号、宽度覆盖和全部动态值，未绘制画面或验收颜色。
+
+| 重点复核的临时键 | 处置依据与待审决策 |
+| --- | --- |
+| API `000897`、`001244`、`001186` 至 `001191` | 前两条分别指近期动荡至少达到阈值、稳定性惩罚每三个月减轻，旧译改成稳定性低于阈值、稳定性每三个月降低。`FreeMarket` 六条将达到上限所需天数误作持续天数。 |
+| API `001047`、`003434`、`007360` | 分别核对深渊例外、多座殖民地中至少一座达到规模、传感器强度相同的舰船。旧译遗漏例外，把一座扩大为全部，或将强度相同写作同型。 |
+| API `002420` 至 `002422`、`002460` 与 `002461` | 工艺行会旧译把单价移至中段。候选按“他/她 + 解释与数量 + 仓库 + 单价”拼接。左径旧译把成本移至代词之前，候选按“你估计，满足 + 他/她 + 的要求要花 … 左右。你目前有 … 可用。”拼接，两个金额都在末段。保留参数两侧空格，费用不足时只有成本应为负面色。 |
+| API `002329`、`002331` | `DeliveryBarEvent` 满载分支的 `%sYour` 仍消耗第 4 个空字符串，不能删除占位符，否则后面的报酬等实参会移位。 |
+| API `003099` | `BaseEventIntel$2.createTooltip` 先说事件可能发生的进展值 `progress`，再说较早确定结果的 `progressToRollAt`。旧译只有一个 `{%s}`，且断言必然发生。候选恢复两个 `%s` 和不确定语气，不改后续可重复性提示。 |
+| API `007086` 至 `007091` | `CRPluginImpl.getCREffectDescription` 六条均恢复“该%s”，区分永久损坏、战斗中武器和引擎故障及性能变化，不添加系统超载。RC8 封存混淆包 `N$1.ÔO0000` 的 `004547` 至 `004549` 分别提供“舰船”“战机联队”“战机”，这些词还供其他调用使用，不改共享词根，不假定 RC9 或 Mod 也传中文。 |
+| API `006137`、`006265`、`006274` | 战机补充速度提高 20% / 15%、维修速度提高 25%，旧译保留数字但省略“提高”。`006498` 和 `006535` 调用 `getAutofireAimAccuracy`，应复核目标预判瞄准与“投弹精度”的区别。 |
+| 混淆 Jar `003656`、`003659`、`003661`、`004036` | 启动器的 `003659` 和相邻片段建议在缩放不为 100%、200%、300% 时使用足够高的抗锯齿采样，旧译反向建议改用非整数缩放。不要把三个明确值扩展为任意整数。教程 `004036` 的基础 DPS 遗漏“每秒”。 |
+| API `006162` 至 `006164`、`006320`、`006437` | 三处新增正号与效果方向一致，仍需确认格式。`006320` 的“每个 D 插件”已移至 `006319`。`006437` 缺 `*`，须结合 `PolarizedArmor` 前段和无盾、无相位舰按 50% 硬幅能计算的脚注复核。 |
+| API `005476` | 四个 `$` 参数都在，旧诊断却把命令译为“等待”。建议 `Wait 用法：Wait $handle duration $finished $interrupted $inProgress <text>`。`duration` 表示要填入的时长数值。 |
+| API `005876`、`005880`、`005925`、`005926`、`005932`、`005934`、`005995`、`005999` | `$shortName`、`$nameInText` 来自当前交互对象，注意与发现的目标区分。`005880`、`005926`、`005999` 把 `$aOrAn $nameInText` 改为“一处$nameInText”，量词未必适用。对照情报和对话，连同“该$shortName在最后一次发现它时”后接的位置一起审。 |
+| API `005888`、`005924`、`005954`、`005993`、`006019` | 货物清单须核对“送往”修饰的对象，废墟分支重复“发现”。辐射清空存储器两处同文保留独立键。舰船回收默认描述与非行星后缀接成“位于附近位置 探测船”，还须核对自定义描述和单复数。发信器原文 `inside` 未明说“隐藏”。 |
+| 混淆 Jar `001263`、`003010` 与 `003011`、`002645` | `{{Ctrl-S}}` 由 `addParaWithMarkup` 解析，不能按单括号清理。`003010` 与 `003011` 在同一 `addPara` 参数拼接。`002645` 属异常文本，不能套用正文高亮规则。 |
+| 混淆 Jar `001696`、`001703` | 前者错误套用本地供应和库存满足率，原意为其他市场价格更优导致额外进口。后者表示因出口而未满足的本地需求比例，旧译混入库存说明且缺 `%`，与另取的数字加百分号高亮不符。 |
+| 混淆 Jar `003865`、`003866`、`004003`、`004004` | 前两处以 `<none>` 判等，后两处在未映射键码 `-1`、`0` 时产生对应文字，经非空绑定的 `getName` 可流入比较。封存影子包四处均为 `<未指定>`；候选成组恢复英文，只在显示处转换。空对象标签 `003828` 和等待输入提示 `003829` 保留旧译。 |
+| 混淆 Jar `004060` 至 `004094` | 旧教程步骤，未见原版主菜单构造入口。建议整组保留英文并归档旧译，不与现行插件按同文互迁。 |
+| 混淆 Jar `004706` 至 `004711` | 出售、购买、基础价值各有一对前后缀。`004710` 的 `{` 原样显示，建议改为 `基础价值：每单位 `（末尾半角空格），与 `004711` 的 ` 。` 联审。判等只控制标签刷新。 |
+| 混淆 Jar `004994`、`005042`、`005043` | 构造时按绑定补键名，后两条逐帧覆盖整句。建议保留默认键提示“角色技能 [C] +”和“角色技能 [C]”供联审，不自动去括号或继承旧状态。 |
+
+**旧教程与现行插件。** [教程联审](../../para_tranz/temporary_scripts/rc8_cutover/tutorial_review.py)对照 Windows RC8 英文预处理底包和封存影子，每端检查四个 Jar 的 6,382 个类。`TitleScreenState.menuItemSelected` 调用 `tutorial/o0OO` 的三个静态工厂，分别由 `addPlugin` 挂载 `super`、`OoOO`、`void`，再交给 `missionAccepted`。旧控制器的实例构造器则注册 9 个战斗步骤和 7 个舰队步骤。未找到该构造器的引用，也未找到从控制器以外直接构造这些步骤的引用。另查影子 `starsector-core/data` 未发现控制器完整类名。这不能排除动态拼接类名、反序列化或外部模组入口。
+
+| 混淆 Jar 临时键 | 依据与候选处置 |
+| --- | --- |
+| `004060` 至 `004080`、`004081` 至 `004094` | 旧战斗 21 条、旧舰队 14 条。隔离激活 35 条时导入器在 `004082` 拒绝整文件且未覆盖已有输出；只退回 12 条 `highlight_tags` 仍会生成其余 23 条计划。建议全组保持草稿。单独激活现行开场 `004159` 只生成该条，全部恢复草稿后零写入。 |
+| `004082` 至 `004085`、`004087` 至 `004094` | 12 条各有一对标签，10 条经过 `String.format`，`004088`、`004089` 直接返回。`004087`、`004090` 按地图、暂停填值；`004091` 按局部槽 3、5、4 填地图、自动驾驶、暂停；`004092` 只填地图。`004093` 的 `Escape` 为静态文字。 |
+| `004019` 至 `004059`、`004095` 至 `004158`、`004159` 至 `004217` | 对照三个插件及其内部类的 41、64、59 条。舰队插件 `void.createScript` 的 58 条追到数组写入；`void$1` 的 `004217` 与按钮标签 `004887` 联审。类归属不证明每个分支都已实机显示。 |
+
+原版与预处理版 `fs.common_obf.jar` 各复测 40 个中英文样本，含不同键、同键和模拟未绑定的 `null`。解析器去掉标签，保留旧译 `{%s}` 格式化后的字面花括号；两对标签的对照只记录第一对区间。`004082`、`004085` 旧译各少一个换行；`004084` 把巡洋舰写成战斗巡洋舰，`004085` 把 `Direct Orders` 写成“直接撤退”，与 `002644`、`002670` 的“直接命令”不符。旧教程中的 `Sensor Array` 还需对照战斗目标“传感干扰器”。这些差异留作历史复审，不改现行教程或默认守卫。
+
+舰队教程的部署箭头依赖按钮标签。Windows RC8 `tutorial/void$1.super` 和 RC9 `tutorial/oOoO$1.super` 在 `@60` 把 `004217` 交给 `findButtonWithText`，结果传给 `showArrow`。两版 `ui/impl/oO0O` 分别在 `õ00000(Z)V`、`Object(Z)V` 的 `@340` 把 `004887` 作为按钮工厂首参，工厂交给文字渲染器，构造的按钮随后加入面板。查找谓词要求按钮和渲染器类型匹配，并以 `String.equals` 比较文字。`004218/004219` 的 `DEPLOY` 是舰船条目状态，`004890/004891` 的 `Deployed` 是进度控件，均不纳入[同文组](../../para_tranz/jar_v3/README.md)。查找失败会丢失箭头目标；`waitUntilDeployed` 另按 `getDeployed` 返回的舰船规格 ID 逐项核销四艘 `wolf_CS` 和一艘 `hammerhead_Balanced`，不能据此断言教程会卡住。
+
+RC8 的 5,050 条混淆 Jar 草稿全部保持 `stage:0` 时零写入。隔离试验仅激活这两条旧译“部署”，只改变上述两个类；单侧写入被拒绝。RC9 控制键隔离快照原已成对写入，启用组表后两份写入计划不变（API 6,644、混淆 Jar 4,354），按原构建参数（含 `javac -g`）从原版前向重建，四包条目逐字节一致。此验证不提升平台状态。
+
+沿用前文 M2 的 JDK 17、探针和独占临时目录。只对受信的 RC8 输入执行；解析探针在子进程内重映射带点的混淆成员名，用 `Unsafe` 创建无字体对象，核对去标签文本和高亮区间，不测试排版或绘制。输出仅 `tutorial.json`；设置 `RC8_PROBE_TUTORIAL=1` 并提供下列环境变量后，测试还会复核报告可重复、大小写错位不交付。
+
+```powershell
+$test = "$src/test/java/org/fossic/starsector/preprocessing"
+$env:RC8_SHADOW = $shadow
+$env:RC8_PATCHED = Join-Path $baselineWork 'patched'
+$env:RC8_OBF_REPORT = Join-Path $out 'starfarer_obf.report.json'
+$env:RC8_PROBE_CLASSPATH += ";$HOME/.m2/repository/org/ow2/asm/asm-commons/9.7.1/asm-commons-9.7.1.jar"
+javac -encoding UTF-8 --release 17 -cp $env:RC8_PROBE_CLASSPATH -d $classes `
+    "$test/Rc8TutorialRoutes.java" "$test/Rc8TutorialBindings.java" "$src/test/resources/v3/VerifyRc8TutorialMarkup.java" `
+    "$src/test/resources/v3/VerifyTutorialDeployLookup.java"
+if ($LASTEXITCODE) { throw '教程探针编译失败' }
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc8_cutover.tutorial_review `
+    --shadow $env:RC8_SHADOW --patched $env:RC8_PATCHED --obf-report $env:RC8_OBF_REPORT `
+    --probe-classpath $env:RC8_PROBE_CLASSPATH --output (Join-Path $env:TEMP 'tutorial')
+```
+
+[部署查找探针](../../jar_pre_processing/src/test/resources/v3/VerifyTutorialDeployLookup.java)每端 11 例。读取实际两处常量与相邻调用，用面板夹具提供根节点，执行游戏的递归查找和谓词。单侧翻译、大小写、空格和子串均不命中；重名时深度优先取首个。未运行完整窗口、备用根节点或实机绘制。每次用独立进程，`$obfJar` 指定待查混淆 Jar，`$libs` 指向同版 API 和 common Jar 所在目录，`$gameCore` 提供同版依赖；RC9 用 `rc9`，英文底包把末参改为 `Deploy`。
+
+```powershell
+$probeCp = "$env:RC8_PROBE_CLASSPATH;$obfJar;$libs/starfarer.api.jar;$libs/fs.common_obf.jar;$gameCore/lwjgl_util.jar;$gameCore/log4j-1.2.9.jar"
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp $probeCp VerifyTutorialDeployLookup rc8 部署
+```
+
+**变量与诊断。** [变量联审](../../para_tranz/temporary_scripts/rc8_cutover/variable_review.py)对照 Windows RC8 英文预处理底包和封存影子，逐点核对 14 条 `variables` 和 61 条关联常量的加载及方法内消费路径。只在受信的 Windows RC8 环境复跑，沿用前文 M2 探针类路径。JDK 17 子进程从影子环境的 `native/windows` 加载 LWJGL；`Unsafe.allocateInstance` 仅用于创建未初始化的引擎容器，编译时有内部 API 警告。
+
+```powershell
+$env:RC8_SHADOW = $shadow
+$env:RC8_PATCHED = Join-Path $baselineWork 'patched'
+$env:RC8_API_REPORT = Join-Path $out 'starfarer.api.report.json'
+javac -encoding UTF-8 --release 17 -cp "$env:RC8_PATCHED/starfarer.api.jar;$shadow/game-rc8/starsector-core/*" -d $classes `
+    "$src/test/resources/v3/VerifyRc8WaitUsage.java" "$src/test/resources/v3/VerifyRc8CargoManifest.java" `
+    "$src/test/resources/v3/VerifyRc8SalvageTokens.java"
+if ($LASTEXITCODE) { throw '变量探针编译失败' }
+$env:RC8_PROBE_VARIABLES = '1' # 启用对应的离线实包单测
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc8_cutover.variable_review `
+    --shadow $shadow --patched $env:RC8_PATCHED --api-report $env:RC8_API_REPORT `
+    --probe-classpath $env:RC8_PROBE_CLASSPATH --output (Join-Path $env:TEMP 'variables')
+```
+
+`variables.json` 只供复审：1 条命令诊断、3 条省略冠词、10 条保留 `$shortName`。两包分别实调 `Wait.execute` 的 0 至 7 个参数，只有 6 个时到达首参读取，随即停止。货物清单用接口替身触发默认、废墟和行星三种分支，截取完整 `addText` 入参。其余 14 组拼接按字节码模拟，行星类型另模拟空冠词后接空格。17 组文本均交影子包 `CampaignEngine$3` 用固定示例值替换，未运行战役或验证排版。四项对照确认中文可紧邻变量、空冠词留下空格、大小写敏感、`$shortNameSuffix` 会被部分替换，仍须校验完整变量名。
+
+`005994` 是 `String.replaceFirst` 的匹配参数，英文 `located ` 在影子包中变为“正”。取 `005816` 至 `005836` 中 15 个位置前缀各接“正阳”，两种语言共 30 例均保留名称。`005816`、`005821`、`005823` 的英文 `orbiting` 分支原本不匹配，中文却会删首字，跳跃点片段变成“在沿轨道运行在跳跃点附近”。若没有带“正”的前缀，“位于正阳星系”会变成“位于阳星系”；这是反例，未证明当前游戏会这样拼接。匹配串与位置文案须联审，不能独立当作普通显示词放行。
+
+**占位符移位与缺参。** [参数联审](../../para_tranz/temporary_scripts/rc8_cutover/argument_review.py)覆盖 Windows RC8 的 11 条 `argument_change` 和相邻的 `002420`，分工艺行会、左径、事件、战备四组。沿用上文已编译的 M2 探针和 `$baselineWork`，另编译同版 Tiny 写入器及实参探针。`--probe-highlights` 仅在上述受信环境使用，省略时不检查匹配器。
+
+```powershell
+$env:RC8_SHADOW = $shadow
+$env:RC8_PATCHED = Join-Path $baselineWork 'patched'
+$env:RC8_API_REPORT = Join-Path $out 'starfarer.api.report.json'
+$env:RC8_PROBE_CLASSPATH += ";$HOME/.m2/repository/org/ow2/asm/asm-commons/9.7.1/asm-commons-9.7.1.jar"
+$env:RC8_PROBE_CLASSPATH += ";$HOME/.m2/repository/net/fabricmc/mapping-io/0.6.1/mapping-io-0.6.1.jar"
+javac -encoding UTF-8 --release 17 -cp $env:RC8_PROBE_CLASSPATH -sourcepath "$src/main/java" -d $classes `
+    "$src/main/java/org/fossic/starsector/preprocessing/v3/OrdinaryShadowMain.java"
+if ($LASTEXITCODE) { throw '写入器编译失败' }
+javac -encoding UTF-8 --release 17 -cp "$env:RC8_PATCHED/starfarer.api.jar;$shadow/game-rc8/starsector-core/*" -d $classes `
+    "$src/test/resources/v3/VerifyRc8EventArguments.java" "$src/test/resources/v3/VerifyRc8CrArguments.java"
+if ($LASTEXITCODE) { throw '实参探针编译失败' }
+$env:RC8_PROBE_ARGUMENTS = '1' # 启用对应的离线实包单测
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc8_cutover.argument_review `
+    --shadow $shadow --patched $env:RC8_PATCHED --api-report $env:RC8_API_REPORT `
+    --probe-classpath $env:RC8_PROBE_CLASSPATH --probe-highlights --output (Join-Path $env:TEMP 'arguments')
+```
+
+`arguments.json` 逐条列原文、旧译、候选和方法内消费点，不可直接导入。全量快照的 `stage:0` 草稿产生零写入；仅在临时副本模拟批准 12 条，默认守卫通过。三个多键组逐条撤销一项共 11 次，导入均整体拒绝，已有输出不变。以英文预处理底包生成候选时只改 API Jar 的四个类，逐点回读译文并与封存影子对照数据流。临时 Jar 和写入计划自动清理，不冲减 1,559 条继承阻断。
+
+事件探针在英文底包、封存影子、候选上各测可重复与不可重复两条路径，实参均为 `83`、`27`，并核对 `buttonShortcut` 颜色引用；旧译只消费第一项。战备探针用接口替身控制条件，实调候选的六个分支 × 五种称谓 × 三种舰队状态，90 组通过。酒吧事件依据字节码还原拼接，未运行战役。两端原生匹配器各核对 17 组模拟值（含相同金额、`¢` 和“星币”）的完整高亮位置；另有一组反例：`要花 %s。你目前有 %s 可用。` 两处同为 `10,000¢` 时，紧邻句号的成本漏亮，余额占用成本的颜色槽。仅核验匹配结果，排版、实际色彩和译文仍待审。
+
+**价格缓存与角色按钮。** [显示状态联审](../../para_tranz/temporary_scripts/rc8_cutover/display_state_review.py)沿用上文 M2 的 `AuditRc8FormatUses`、Tiny 写入器、ASM 和独占临时目录。RC8 仅输出 `display-state.json`，列出九个物理落点、旧译、拦截原因分类、试写内容和探针结果。角色三键只作对照。5,050 条草稿零写入；模拟激活六条价格片段只改 `StandardTooltipV2$15`，三个临时组逐条撤销任一成员均整批拒绝且保留已有计划。未改正式组表、平台状态或 1,559 项继承阻断统计。
+
+```powershell
+$env:RC8_OBF_REPORT = Join-Path $out 'starfarer_obf.report.json'
+$env:RC8_PROBE_DISPLAY_STATE = '1' # 启用对应的离线实包单测
+javac -encoding UTF-8 --release 17 -cp $env:RC8_PROBE_CLASSPATH -d $classes `
+    "$src/test/resources/v3/VerifyCharacterButton.java" "$src/test/resources/v3/VerifyPriceCache.java"
+if ($LASTEXITCODE) { throw '显示状态探针编译失败' }
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc8_cutover.display_state_review `
+    --shadow $shadow --patched $env:RC8_PATCHED --obf-report $env:RC8_OBF_REPORT `
+    --probe-classpath $env:RC8_PROBE_CLASSPATH --output (Join-Path $env:TEMP 'display-state')
+```
+
+- **价格。** 两版 `advance(F)V` 优先显示非法交易提示。否则，清单或交易对象为空、交易无成本时取基础价值；其余按清单身份取卖价或买价。`@164 equals` 比较整句，命中仍重新计价，但跳过文字、尺寸、高亮和颜色刷新。人为令警告与上帧价格同文可复现颜色不变，因此三种价格须保留不同前缀。金额由 `Misc.getDGSCredits` 另传单串高亮，无需 `{}`。RC8 影子显示 `基础价值：{1,234¢ 。`；RC9 控制键隔离快照只激活了基础价值的后缀，显示 `Base value: 1,234¢ 。`。仅在该快照副本补 `004710` 并联审前后缀，原版前向重建后 API 6,644、混淆 Jar 4,355 条写入，四包仅上述一类变化，得到 `基础价值：每单位 1,234¢ 。`。
+- **角色。** 两版 `CORE_CHARACTER` 默认 C，`UNCONFIGURABLE` 不进常规设置和保存。RC9 离屏实测手工注入 Ctrl-K 可生效，不能保证模组或外部配置仍为 C。`setShortcut` 会把“角色技能”补成“角色技能 [C]”，高亮下标 6。RC8 `thissuper`、RC9 `returnsuper` 的 `advanceImpl(F)V` 在有技能点且升级后未打开角色页时写 `@27 Character +`，否则写 `@46 Character`，均直接覆盖渲染文本，不再补键名。RC9 隔离快照构造已译、刷新仍为英文。单删 `[C]` 会丢提示；固定保留又可能与手工绑定不符，维持两条草稿，待决定是否按运行时绑定生成。
+
+[价格探针](../../jar_pre_processing/src/test/resources/v3/VerifyPriceCache.java)执行实际构造器、刷新和金额格式化，交易与渲染用替身。每种宽度测 12 帧、8 次刷新，另测空清单和空交易对象。[角色探针](../../jar_pre_processing/src/test/resources/v3/VerifyCharacterButton.java)执行刷新方法，记录八帧写入与闪烁，另测四种缺按钮组合。独立复跑时 `$libs` 指向同一版本的两个 Jar；价格末参依次可选 `en`（英文）、`legacy`（RC8 旧译）、`mixed`（RC9 隔离快照）、`zh`（六段完整候选）。角色参数按版本和实际普通标签填写。探针不验证窗口绘制或用户配置。
+
+```powershell
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp $env:RC8_PROBE_CLASSPATH VerifyPriceCache "$libs/starfarer_obf.jar" "$libs/starfarer.api.jar" mixed
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp $env:RC8_PROBE_CLASSPATH VerifyCharacterButton rc9 "$libs/starfarer_obf.jar" Character
+```
+
+**未绑定键位的显示与判等。** [RC8 键位演练](../../para_tranz/temporary_scripts/rc8_cutover/keyboard.py)只用于 Windows RC8。动机是防止只修改生产者或判等一侧时，未绑定动作被误报为有键名。`getName(null)` 返回空对象标签；非空绑定仍按原顺序拼接修饰键和原始键名。两个查询入口继续以完整英文 `<none>` 判等并返回 `null`，不改 API 和公开字段。
+
+- 四个 Jar 共扫描 6,382 个类。`getName` 的 66 个直接调用均在混淆 Jar。设置页主、副按钮的初建和刷新共 4 处，三个教程 `OoOO`、`super`、`void` 分别有 3、16、2 处调用结果实际被读取。只在这 25 处改调各自类内的私有方法，完整匹配 `<none>` 时复用 `getName(null)` 的译文。教程正文、高亮参数和 `super$8` 回调沿用同一局部值。教程其余 39 处只存不读，另 2 处用于判等，均保持原调用。
+- 从 `patched` 重新执行 5,050 条历史写入，每个解压条目先与 `result` 对齐，再生成候选。候选比封存影子只变 6 个类：键名生产类、管理类、设置行和三个教程。撤销 4 个私有方法和 25 处调用变更后，回读原有 20,590 个字符串加载点，其中 5,046 处保留历史写入（含 21 处显式空译），4 处恢复英文。新增方法中的判等常量不计旧键。还原其余译文后比较 ASM 结构，写入类另做 ASM 校验。
+- 原版、封存影子和候选分进程实测空对象、主副键、键码 `-1`、`0`、`3` 和清除操作。候选四个显示方法均将裸哨兵显示为 `<未指定>`；正常清除会重置修饰键。人为构造的 `Ctrl-Alt-Shift-<none>` 等带修饰键的组合按原样返回，不作后缀替换。只在内存中单改生产者时，两处查询均返回错误标记，验证了单侧修改风险。混淆成员名需要子进程使用 `-Xverify:none`，不等同于完整 JVM 验证或游戏窗口测试。
+
+沿用上文的 JDK 17、`$src`、`$classes`、`$asm` 和独占临时目录。`$shadow/game-rc8/starsector-core` 仅提供 LWJGL、Log4j、JSON 及 LWJGL Util 依赖，原版对照来自仓库 `game data/`。不要用已装汉化的游戏副本替代原版。
+
+```powershell
+$test = "$src/test/java/org/fossic/starsector/preprocessing"
+javac -encoding UTF-8 --release 17 -cp ($asm -join ';') -sourcepath "$src/main/java" -d $classes `
+    "$test/Rc8KeyboardDisplay.java" "$test/Rc8KeyboardTutorial.java" "$test/ReplayRc8Keyboard.java" `
+    "$src/test/resources/v3/VerifyRc8KeyboardSentinels.java"
+if ($LASTEXITCODE) { throw '键位探针编译失败' }
+$env:RC8_SHADOW = $shadow
+$env:RC8_PATCHED = Join-Path $baselineWork 'patched'
+$env:RC8_OBF_REPORT = Join-Path $out 'starfarer_obf.report.json'
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc8_cutover.keyboard `
+    --shadow $env:RC8_SHADOW --patched $env:RC8_PATCHED --obf-report $env:RC8_OBF_REPORT `
+    --probe-classpath $env:RC8_PROBE_CLASSPATH --output (Join-Path $env:TEMP 'keyboard')
+```
+
+成功仅交付 `keyboard.json`。上述三个输入变量和 `RC8_PROBE_CLASSPATH` 同时存在时，离线测试还验证缺键、位置漂移、标签错误及误用未翻译 Jar 作封存对照均拒绝交付。候选和计划在临时目录自动清理。此结论不改变 1,559 项拒绝统计，不批准旧状态继承，也不直接移植到 RC9。
+
+**待管理员复核：** 两份本地快照只有 key、原文、译文、状态和 context。正式切换前须在获批的独立测试环境验证同名文件安全追加、状态继承（特别是存疑、隐藏、空译）、重试和恢复；另行保全平台文件及词条 ID、评论、历史、贡献者和时间信息，按旧文件与旧 key 关联归档。不能确认可恢复时不切换、不删旧键。离线恢复只重建旧行视图，不证明平台能撤销新增键或迁移元数据。
 
 ## Windows RC9 普通词条预筛
 
@@ -284,7 +541,17 @@ ParaTranz 导入。复核通过也不代表每条译文已经确认了显示用�
 
 - **舰队和任务对话、技能说明。** [22 个 API 显示点](jar_v3_api_dialog_skill22_evidence.tsv)包括两句失败提示、八段虫洞对话、四处 Bornanew 任务提示、七条技能及一条教程。任务提示按阶段分支区分重复正文；联队伤害的槽位跟随实际伤害系数，未写入 RC9 新增的导弹耐久槽。仅补三个技能类及各自的说明方法映射。[另外七处](jar_v3_api_dialog_skill22_holds.tsv)因第三方替换插件会接收整段英文或新版高亮需配套定位，继续待查。
 - **指挥和战地维修的技能说明。** [5 个 API 普通点](jar_v3_api_skill_percent5_evidence.tsv)已从格式待审转为写入。原版技能定义加载对应效果类，说明方法直接返回字面正文，`StandardTooltipV2` 将它交给描述标签和高亮。保留 50%、5% 及 30-40% 的两个端点，并补足 RC9 原版的战备上限说明。只对精确登记的显示位点支持无符号百分比范围，不放行普通格式串。两版随附 JRE 分别在原版、基底和新层调用五个内置效果各四次；四 Jar 前向重建只改五个类的 5 个 LDC，逆向校验指令和帧相同。未检查实机换行。
-- **技能悬停。** [十个显示点](jar_v3_obf_skill_tooltip_evidence.tsv)覆盖单项及双项作用范围、正常和 Codex 的两类解锁标签、数据百科快捷键及永久技能说明。四个原子组的九条撤票均被拒绝；两侧各跑 14 个代码切片与 10 个真实标签离屏对照。作用范围的全角冒号后保留半角空格，永久高亮词两侧也保留半角空格。[五键结案台账](jar_v3_obf_skill_tooltip_5keys_evidence.tsv)接入 `SkillTooltipHeaderDisplayPatch`，仅在 `StandardTooltipV2$3#createImpl(Z)V` 的相等默认显示支路（`@655` 与 Codex `@669` 后插入无栈帧干扰的 `cn$skillGroupHeader`）将 `Level <整数>` 与 `Mastery` 投影为「等级 <整数>」「精通」，保持原值与定制分支；`#004715`、`#004717` 归入 `asm`，`#004716`（`@562 equals`）与 `#004726`、`#004729`（`HULLMOD_UNLOCK` / `ABILITY_UNLOCK` `@1395` / `@1560 endsWith(".")` 裁剪谓词）保留原版控制字面量归入 `internal_control`。`post-display/starfarer_obf.jar.tsv` 八处下游普通绑定（`#004724`–`#004725`、`#004727`–`#004728`、`#004740`–`#004743`）随两条注入指令同步后移 `+2`，全部 10 个普通写（该 Release 525 批次时点为 OBF 总计 4,345、API 总计 6,627、草稿回导 0）与[其余 16 个暂挂点](jar_v3_obf_skill_tooltip_holds.tsv)（技能／天赋后缀、逗号拼接与前置条件）保持 `pending_locations` 原样，未升级或核销。按 RC8／RC9 原版与重编译产物对照，16 处原版序号（`686`–`2511`，`ops=2948`）在 `formal` 均同步后移 `+2`（`688`–`2513`，`ops=2950`）：`#004718`–`#004719` 写入 `local 34` 后进入 5 条可达 `isLevelBased()` 支路共 8 处 `ALOAD 34`（旧记「六处」未区分 `@1901 CHARACTER_STATS` 已被 `@1628`/`@1897 -> @2462` 跳过，且 `SHIP` 在 `Codex` 存在省略 `local 34` 的非对称支路）；10 个逗号（`#004720`–`#004723`、`#004730`–`#004735`）均为正文标签前缀 `", " + desc + " "` 且偶数位点为 `CODEX_TOOLTIP_MODE` 替换标签，其中 `@935/@1136/@1812/@2091/@2373 appendLabel` 先于 `renderer.Ø00000` 高亮、4/5 条 Codex 支路未再调用 `ø00000(true)`，且 RC8 输出 `para_tranz/output/starfarer_obf.json` 含 11 条 `", "`（多出解耦旧常量 `#0585`），这 10 个旧键与字节码序号的逐键对应仅继承旧暂挂表、尚未独立证明，不能假称定位完成；`#004736`–`#004739` 仅在 Codex 且 `reqPoints>0` 时拼接前置条件并将原数字作为单一高亮目标，存在与天赋名重数字碰撞及折行布局缺口，16 项均尚未运行离屏或实机正反例。由 `Rc9BuildMain` 从同一 Windows RC9 原版完整前向重建四 Jar，对照上一版正式产物：`starfarer.api.jar`（3,688 项）、`fs.common_obf.jar`（124 项）与 `fs.sound_obf.jar`（26 项）全部条目逐字节一致，`starfarer_obf.jar`（2,957 项）仅 `StandardTooltipV2$3.class` 变更；静态 `BytecodeVerifier` 与 [Release 525 审计探针](../../jar_pre_processing/src/test/resources/v3/VerifyRelease525.java)通过（`ops=2950`，5 键与 16 hold 与 10 普通写一致），随附 JRE 在 `-Xverify:none` 下通过[标准与 Codex 离屏探针](../../jar_pre_processing/src/test/resources/v3/SkillTooltip5KeysReplayProbe.java)（含匹配／错级自定义分支、永久技能及中英文句点裁剪），尚未实机游玩；技能前置条件与 API `#001342` 不在本批范围。
+- **技能悬停。** [十个显示点](jar_v3_obf_skill_tooltip_evidence.tsv)覆盖单项及双项作用范围、正常和 Codex 的两类解锁标签、数据百科快捷键及永久技能说明。四个原子组的九条撤票均被拒绝；两侧各跑 14 个代码切片与 10 个真实标签离屏对照。作用范围的全角冒号后保留半角空格，永久高亮词两侧也保留半角空格。
+
+  [五键结案台账](jar_v3_obf_skill_tooltip_5keys_evidence.tsv)接入 `SkillTooltipHeaderDisplayPatch`，仅在 `StandardTooltipV2$3#createImpl(Z)V` 的相等默认显示支路（`@655` 与 Codex `@669` 后插入无栈帧干扰的 `cn$skillGroupHeader`）将 `Level <整数>` 与 `Mastery` 投影为「等级 <整数>」「精通」，保持原值与定制分支；`#004715`、`#004717` 归入 `asm`，`#004716`（`@562 equals`）与 `#004726`、`#004729`（`HULLMOD_UNLOCK` / `ABILITY_UNLOCK` `@1395` / `@1560 endsWith(".")` 裁剪谓词）保留原版控制字面量归入 `internal_control`。`post-display/starfarer_obf.jar.tsv` 八处下游普通绑定（`#004724`–`#004725`、`#004727`–`#004728`、`#004740`–`#004743`）随两条注入指令同步后移 `+2`，10 个普通显示点均已写入（该批次 OBF 总计 4,345、API 总计 6,627、草稿回导 0）。
+
+  [其余 16 个暂挂点](jar_v3_obf_skill_tooltip_holds.tsv)保持 `pending_locations`。按 RC8／RC9 原版与重编译产物对照，16 处原版序号（`686`–`2511`，`ops=2948`）在 `formal` 均同步后移 `+2`（`688`–`2513`，`ops=2950`）：`#004718`–`#004719` 写入 `local 34` 后进入 5 条可达 `isLevelBased()` 支路共 8 处 `ALOAD 34`（旧记「六处」未区分 `@1901 CHARACTER_STATS` 已被 `@1628`/`@1897 -> @2462` 跳过，且 `SHIP` 在 `Codex` 存在省略 `local 34` 的非对称支路）。
+
+  10 个逗号（`#004720`–`#004723`、`#004730`–`#004735`）均为正文标签前缀 `", " + desc + " "` 且每对的第二处为 `CODEX_TOOLTIP_MODE` 替换标签，其中 `@935/@1136/@1812/@2091/@2373 appendLabel` 先于 `renderer.Ø00000` 高亮、4/5 条 Codex 支路未再调用 `ø00000(true)`。`LiteralUseEvidence` 在 RC8 原版、RC9 原版与 RC9 预处理后各追到 5 处普通构造器和 5 处 `createSmallInsigniaLabel`，每处均经 `StringBuilder` 到达标签。RC8 该类的 11 条 `", "` 中，同值序号 0 的 `Utf8 #0585` 已无加载点；序号 1–10 的旧常量与影子键已逐一核实，详见暂挂表。例如 `#004720` 对应序号 1、`Utf8 #0976`、同版 `@899`，旧汉化 Jar 实际加载 `，`。这只证明 RC8 来源，不按同序号把普通标签与 Codex 替换标签自动绑定到 RC9。
+
+  `#004736`–`#004739` 仅在 Codex 且 `reqPoints>0` 时拼接前置条件并将原数字作为单一高亮目标，存在与天赋名重数字碰撞及折行布局缺口，16 项均尚未运行离屏或实机正反例。
+
+  由 `Rc9BuildMain` 从同一 Windows RC9 原版完整前向重建四 Jar，对照上一版正式产物：`starfarer.api.jar`（3,688 项）、`fs.common_obf.jar`（124 项）与 `fs.sound_obf.jar`（26 项）全部条目逐字节一致，`starfarer_obf.jar`（2,957 项）仅 `StandardTooltipV2$3.class` 变更；静态 `BytecodeVerifier` 与 [Release 525 审计探针](../../jar_pre_processing/src/test/resources/v3/VerifyRelease525.java)通过（`ops=2950`，5 键与 16 hold 与 10 普通写一致），随附 JRE 在 `-Xverify:none` 下通过[标准与 Codex 离屏探针](../../jar_pre_processing/src/test/resources/v3/SkillTooltip5KeysReplayProbe.java)（含匹配／错级自定义分支、永久技能及中英文句点裁剪），尚未实机游玩；技能前置条件与 API `#001342` 不在本批范围。
 - **中继站 Alpha 核心说明。** [四个显示点](jar_v3_api_waystation_evidence.tsv)分别绑定已指派与短前缀、父提示和图标子容器的同文库存后缀；[两个维护费显示点](jar_v3_api_waystation_upkeep_evidence.tsv)（`#001607`、`#001609`）在 `%s` 与中文句号间补充半角空格（`维护成本降低 %s 。`），保留原句号、前后缀、图标布局路径、颜色与实参来源，不改全局渲染器及其他位点。四 Jar 从同一原版前向重建只改变 `Waystation.addAlphaCoreDescription` 的两条对应 LDC（指令 34、72），其余条目与三包字节一致。正式层与候选层各 32 组原生离屏对照（4 种模式、230/480 px、25%/63%/5%/100% 四个倍率）确认正式层无高亮而候选层均精准高亮百分比；候选层 120–500 px（步长 4 px）横跨扫描通过 766/768（140 px 及以上全数通过，仅 136 px 图标窄栏因 `25%` / `63%` 跨行折断漏亮）。[同簇暂挂与未收录位点](jar_v3_api_waystation_upkeep_cluster_holds.tsv)（`BaseIndustry` 11 项暂挂、17 项待核及 `Waystation` Beta/Gamma 未映射字面量）按键保留，未作核销；待实机验收。
 - **API 能力消耗提示。** [14 个待格式显示点](jar_v3_api_ability_cost14_evidence.tsv)（`DurationAbilityWithCost2.createTooltip` 6 个、`ToggleAbilityWithCost.addCostTooltipSection` 8 个）移除 `{}` 并为句末与低战备负高亮补充半角空格，新增 5 个审阅原子组，5 个缺成员反例均被 `v3_snapshot` 拒绝；API 写入由 6,597 增至 6,611、混淆 Jar 保持 4,345、API 待格式由 471 减至 457，草稿回导写入 0。`Rc9BuildMain` 从同一 RC9 Windows 原版完整前向生成四 Jar，三包逐字节不变，`starfarer.api.jar` 的 3,688 个 ZIP 条目仅 `DurationAbilityWithCost2.class`（6 个 `LDC`）与 `ToggleAbilityWithCost.class`（8 个 `LDC`）变更，其余指令与 `StackMapTable` 帧一致；[3 个逐键待人工项](jar_v3_api_ability_cost_holds.tsv)继续保留英文原样并留在待审：`#000934`、`#000935` 为 `fuelCostMult>0 || crCostMult>0` 下的不可达死分支，`#001118` 因原版单 `%s` 实参数组错传 `[fuelCostMult, crPercent]` 且相邻 `#001117` 无标点，不修改旧原版逻辑。RC9 随附 JRE 配合兰亭黑体与 `StandardTooltipV2Expandable` 在 230 px 与 480 px 下完成 40 组离屏对照（含 `GenerateSlipsurgeAbility`、`ReversePolarityToggle`、等值与低战备警告），尚未实机游玩。
 - **基础工业设施提示（`BaseIndustry.createTooltip`）。** [16 个待定位显示点](jar_v3_api_base_industry_create_tooltip_evidence.tsv)按实际字节码与消费点接入普通目录并从待定位清单移除：`isIndustry` / `isStructure` 标题后缀 2 处（`#001312`–`#001313`）、`QUEUED` 分支 4 处（`#001323`–`#001326`，修正「 建造时常。」为「完成建造。」）、建造中分支 4 处（`#001328`–`#001331`，补全 `more` 为「还需 %s 」），以及 `UPGRADE` / `ADD_INDUSTRY` 费用与工期分支 6 处（`#001332`–`#001337`，移除 `{}` 并将「建成完毕」修为「完成建造」）。上述 16 项同步兑现了[中继站同簇台账](jar_v3_api_waystation_upkeep_cluster_holds.tsv)中的 16 条 `PENDING` 位点（同簇 11 项 `HELD` 与 Waystation Beta/Gamma 未映射字面量维持不变）。新增 3 个审阅原子组（`industry-queued-build`、`industry-under-construction`、`industry-build-cost`），7 个缺成员反例均被 `v3_snapshot` 拒绝；API 写入由 6,611 增至 6,627，待格式保持 API 457 / 混淆 142，草稿回导写入 0。随后接入 `BaseIndustryShortageDisplayPatch` 结案 `#001342`（详见[短缺谓词记录](jar_v3_api_base_industry_create_tooltip_holds.tsv)），在 `createTooltip@907–908` 插入 `cn$isShortageDesc(String)Z`（保留空值分支与英文 `contains("shortage")` 语义，同时匹配 `#001360`「全面短缺」与 `#001361` 后缀「 短缺」），`#001342` 保持禁用普通写并由 `Rc9WriteDependencies` 锁定 `#001360` / `#001361` 两个中文模板；同方法下游普通位点 `#001343`（`977 -> 976`）与 `#001344`（`1109 -> 1108`）各 `-1` 重绑，不扩大至无关说明且 `PopulationAndInfrastructure` 原样保留。`Rc9BuildMain` 从同一 RC9 Windows 原版完整前向生成四 Jar，对照第 3 批正式产物：`starfarer_obf.jar`（含 `StandardTooltipV2$3.class` 与 `CargoTooltipFactory.class`）、`fs.common_obf.jar` 与 `fs.sound_obf.jar` 全部条目逐字节一致，`starfarer.api.jar` 仅 `BaseIndustry.class` 变更（`createTooltip` 1,139 → 1,138 条指令，仅 `@907–908` 替换且尾部 `-1` 一致）；静态 `BytecodeVerifier`、5 项 `BaseIndustryShortageDisplayPatchTest`（含 `URLClassLoader` 链接）、`VerifyRelease525` 与随附 JRE 56 组原生离屏对照（含 20 项 `DIM_RED` 图标正反例与 36 项既有布局回归）全部通过，尚未实机游玩。
@@ -367,7 +634,7 @@ ParaTranz 导入。复核通过也不代表每条译文已经确认了显示用�
 - **缺原文或目标符号。** 87 个候选均已分类：37 处试写、36 个旧点对应改词、12 个旧用途移除或变更、
   1 个内部哨兵和 1 个已覆盖的合流点。改词和新用途不继承旧译或审核状态；片段合并和目标合流不在此阶段处置正式 ID。
 - **快捷键行为。** 两个 Jar 中查到 5 个相关加载点。撤回 3 处共享哨兵写入，另 1 处比较字面量始终保留
-  `<none>`。仅空绑定显示标签使用 `<未指定>`。在最终试写包复跑，键码 `0`、`-1` 的普通动作查询恢复
+  `<none>`。早期试写仅空对象标签使用 `<未指定>`；封存的 RC9 `reviewed` 中，`003828`、`003829` 均因控制标记暂挂，仍为英文。早期试写复跑时，键码 `0`、`-1` 的普通动作查询恢复
   返回 `null`，Codex 查询恢复返回 `UNBOUND`，有效键码 `3` 的对照返回值也与基底一致。这些内部用途不进入普通写入。
 
 逐点重读两个 Jar 的 52,905 个字符串加载点，仅清单内位置发生变化。改动 class 回填原文后 ASM 结构一致，
@@ -614,7 +881,7 @@ mvn -q -f jar_pre_processing/pom.xml '-Dfile.encoding=UTF-8' compile exec:java `
 | Codex 快捷键显示专用 ASM | 商品提示为可展开图例设置 Codex 条目。`#001461–001462`、`#004633–004634`、`#004636` 由专用补丁在单键和双键的显示边界转换；`#004672` 的双键后缀局部汉化。`#004635` 的 `contains("Codex")` 与 `#004671` 的 `replaceAll("Press ", "")` 保留原值。 |
 | 已有结构补丁 | 现有[预处理补丁目录](../../jar_pre_processing/README.md)作为迁移清单，按 RC9 原版验证其目标和前置条件，独立于普通词条对齐；`Hostilities` 仅作守卫，词条仍走通用路径。 |
 | 需确认后才新增专用补丁 | 单一加载值流向显示和逻辑，或 UI 直接使用字段、动态拼接、引导常量而无法绑定独立 `ldc`。先确认玩家可见入口和内部值，再决定是否做窄范围补丁；不按字节码形态直接列为必做项。 |
-| 不需要补丁 | 旧槽、元数据、内部阶段 ID `d` 保留原值；`ConstantValue` 字段也保持原样。已有独立显示加载点的 `Base value for colony size` 和空绑定标签走普通写入；快捷键内部哨兵 `<none>` 不翻译。 |
+| 不需要补丁 | 旧槽、元数据、内部阶段 ID `d` 保留原值；`ConstantValue` 字段也保持原样。`Base value for colony size` 和空对象标签有独立显示加载点，仍须通过普通写入守卫。快捷键内部哨兵 `<none>` 不翻译；非空绑定的显示转换需另验。 |
 
 技能树说明另有「story点」：API Jar 的 `AptitudeDesc$Level0.getString` 在已试写的 `#006030–006031` 之间读取 `Misc.STORY`，`getHighlights` 同样拼接该字段与已试写的后缀 `#006029`。另用 RC9 影子 Tiny 的 `class_000598`、`method_001563`、`method_001564` 解析两个实参生成点，只将各自读取的 `STORY` 改为局部「故事」，保留后缀「点」，并修整旧译「精英化」后的孤立 `}`。ASM 单类通过，两个方法指令数不变；随附 JRE 的真实匹配器回归确认六行正文、「4」「1」「2」三个数字槽及故事色槽保持，槽 3 从「story点」改为「故事点」，全局字段仍为 `story`。此三处原已计入普通试写，不重复计数，也不属于上述 14 项。
 
