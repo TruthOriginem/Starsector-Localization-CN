@@ -171,7 +171,94 @@ API 两类任务提示的 183 个歧义点中，阶段证据区分了 93 处直�
 
 API `004027` 留为 `unproven`。`SalvorsTallyIntel.addBulletPoints` 按 `ruins > 1` 选择 `s` 或空串，汇入槽 11 后被 `004028` 覆盖，之后才取槽拼接遗迹提示。RC8 英文和 RC9 `reviewed` 的两次存储分别在字节偏移 112/116 和 113/117；后者两处译文均为空串。按值或按最近的读取反推都会混淆两处。单独核对 RC9 普通写入清单、绑定、Tiny 和 `reviewed` 包，42 个同键普通写点中 41 个直接赋值未见读取、1 个仍为上述合流。另 20 个旧键不在普通写点中，不据此推断新版不存在。
 
-混淆包 `CampaignGameManager` 的 58 个 RC8 候选均直接传给 `Logger.info(Object)`。`method_000188` 的 6 处保存和 28 处异常清理已有[双版诊断保留记录](jar_v3_closed_without_ordinary.tsv)。`method_000192` 的 24 处加载进度（`000969–000976`、`000979–000986`、`000989–000996`）涉及八种原文。按各自 Tiny 反查 RC8 影子和 RC9 `reviewed`，两版这 24 处均读回中文，均仅见一条直接日志调用边，未见合流或转发。RC9 台账将它们列为 `ordinary`。保留英文以便对照日志还是沿用中文，交策略复核；不按重复原文合并或自行改动处置。
+[62 项逐键复核](jar_v3_rc8_store_reviews.json)记录两版方法、赋值、覆盖或退出路径、竞争位置、建议处置和译审条件。按 RC9 离线台账分为 42 个普通点、10 个待定位点、10 个覆盖或未使用点。该分类描述现有清单，不是对写入或归档的批准。复核时尤其要区分三种情况：
+
+- API `000481` 的第二组赋值与实际替换 `$otherShipOrFleet` 所取的槽不同。`005663` 的默认文案被覆盖，两个同文显示分支仍须分别保留。
+- 混淆包 `003753` 的空目标路径跳过 `setText`，有目标时初值被 `TARGET: %s` 覆盖。译出初值不代表目标标签已译。
+- 混淆包 `004593–004597` 的详情方法中，五个舰级名在 RC8 槽 33 和 RC9 对应候选槽 32 均未见读取。RC9 的 `prototype.Utils` 却在字节偏移 68、75、82、89、96 独立加载英文并用于标签。交易界面的 `002202–002206` 不覆盖这里。须另查普通舰船与空间站的显示路径，不能将这五个旧键直接重绑到工具方法。
+
+**双版审查任务包。** [任务包生成器](../../para_tranz/temporary_scripts/rc8_cutover/review_packets.py)将 386 个待查键按 RC8 中间类、方法和描述符分成 102 组，便于按方法复核分支。`review.methods` 索引指向 `review.entries`。同键的 `entries`、`windows.entries`、`stores.entries` 分别提供 RC8 消费边和相邻锚点、窗口竞争位置、未见消费的局部槽证据。`sourcePhysical.instruction` 和 `physical.ldc` 是各版有效指令序号；`legacyOffset` 对应 v2 `original/` 旧包的字节偏移，不能直接查预处理包或译包。窗口并列时 `competingLoads` 包含同方法的其他同窗位置，包括未管理和异文位置，不代表同文位置全集。
+
+| RC8 范围 | 方法 | 待查键 | RC9 普通点：已写 / 留原文 | 待定位 | 覆盖或未用 | 专用补丁 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| API | 50 | 181 | 153 / 10 | 13 | 5 | 0 |
+| 混淆包 | 52 | 205 | 169 / 8 | 20 | 6 | 2 |
+
+以独立留存的 Windows RC9 `post-display` 离线快照为观察对象，按原 `sealed.json` 核对所用文件，不重签。先将 12,518 个旧键与新增键分账，对照仓库稳定表和绑定重建全部 11,618 个普通点，核对位置、原文、写入与拦截分区、联审组完整性及 Tiny 反查。旧台账中的草稿不能覆盖现表，任务内 API `002265/002267/002269` 以 `ledgerDraftDiffers` 提醒差异。再从 `reviewed` 实包逐点检查 340 个普通点的读值和消费边，其中 18 个拦截点按原文检查，15 个点列有联审成员。其余 46 键仅附处置依据，不能从缺少普通绑定推断新版不存在。`possible_control` 标出 23 个目标，只是审查线索，跨方法传递的内部 ID 等仍需追踪。所有任务都保留 `crossVersion=unassessed`、`inherit=false`、`authorizeWrite=false`；实读到译文不表示译文或用途已获批准。
+
+[149 个消费合流键](jar_v3_rc8_flow_reviews.json)包含 API 95 个、混淆包 54 个。RC9 的 138 个普通点中 133 个实读译文、5 个按拦截原因保留英文；另有 9 个待定位和 2 个专用补丁点。合流只说明多个输入可能到达同一消费者。逐项复核须检查条件、覆盖顺序和参数位置：
+
+- `RaidIntel` 的地面预测中，启用地面比较且摘要仍为空时，`004238` 在偏移 320 使用参数 7 预测结果不定，`004241` 在偏移 359 使用参数 6 预测成功。偏移 272 是弱势击退预测。三处均从 `The ` 起句，不能按原文或共同的 `addPara` 匹配。
+- `005469/005471/005473` 的容量提示因花括号留原文，切勿与酒吧事件中已去括号的另一组混用；`007087/007088` 的旧译遗漏 `%s`，还混同了永久损坏与战斗中故障。`003692/003693` 的饱和轰炸提示漏掉灾难性破坏，句子与高亮须联审。
+- 混淆包 `002169–002172` 生成交易行 ID，分别是卖、买、买、卖。前两处属于合流组，后两处属于窗口冲突组。[交易行探针](../../jar_pre_processing/src/test/resources/v3/VerifyTradeRowIds.java)从实包读取四处前缀，在内存中执行 `J.addOrUpdateItem` 的实际查找、比较和插入片段，替换行构造与容器，止于界面更新前。RC8 英文、影子和 RC9 `reviewed` 均能在同方向复用同一行；只改一路会分裂行，强制买卖同名会合并。未验证拖放、撤销、清空或第三方依赖，四点须成组审核，不单改一个前缀。
+
+[175 个窗口冲突键](jar_v3_rc8_window_reviews.json)包含 API 68 个、混淆包 107 个。RC9 的 160 个普通点中 147 个实读译文、13 个被拦截；另有 14 个待定位和 1 个覆盖或未使用点。三份建议合计覆盖 386 个待查键，各键只归一组。建议尚待人工审核，不计入同版唯一点或跨版获批数。
+
+- API `004593` 在拾荒者分支设置巡逻文本 `observing`。同窗有效序号 560 是海盗巡逻的 `loitering`，相邻同文 `004594` 设置旅行文本。混淆包 `002513` 恰好相反：同窗的撤退提示指向地图顶端，另一个窗口里的同文提示才同指底端，仍须按战役状态区分。
+- 混淆包 `001515–001533` 按经济事件枚举配对前后缀。贸易与走私指上月，生产与消耗指每月，库存不带周期。RC9 所查图标路径在数量小于经济单位的四分之一时跳过，悬停近似值却按五分之一取整。经济单位为 100 时，数量 25 可显示为约 20。`NON_CONSUMING` 在所查商品详情创建路径条件恒假，其他入口及贸易结算边界待查。
+- 混淆包 `004720–004723/004731/004733/004735` 的七个逗号按效果来源和百科模式分别核对，RC9 候选点仍为英文，不按序号差补绑。`004767/004768` 的严重度文字拼接后只存局部变量，未见显示；已归窗口冲突，不重复计入未追到消费组。
+
+**同版候选复核。** 默认任务只含上述 386 键。加 `--review-candidates` 后，另取 1,686 个 RC8 候选，先按 RC8 消费标志区分 18 个控制和 58 个日志候选，再按 RC9 处置分出 52 个待定位点和 36 个其他特殊处置，再从普通点分出 92 个拦截项、171 个位置或原文变化项、29 个联审项和 73 个组外草稿变化项，余下 1,157 个候选。合计 2,072 键、425 个方法（API 898 键、215 个方法；混淆包 1,174 键、210 个方法）。RC9 普通点中 1,789 个读回译文、110 个读回拦截后的原文，另 173 个只有处置依据。`sharedOperandWith` 仅统计本轮抽取的共用操作数；扩大范围时原任务有 30 个键补充了共用关系，不能据此推断字节码变化。两次重放应使用相同范围。
+
+[18 个控制候选](jar_v3_rc8_candidate_control_reviews.json)中，RC9 有 13 个普通点、4 个待定位、1 个内部控制点。十一组建议合计 915 键，不产生生产绑定：
+
+- API `000564/000565` 的船员和陆战队损失相互独立。RC8 英文、影子的零值生产与比较分别同为 `no`、`0`，会清空相应高亮槽。RC9 `reviewed` 返回 `0` 却比较 `no`，传入高亮数组的仍是 `0`。两处保留待定位，需与生产端联审。`003670/003672` 还依赖星云和星系后缀的空格及去除顺序；`005110/005112` 所在方法将三个冠词判断都译为单空格，遇英文物品名时不能去掉冠词。`DeadDropMission` 确实传入任务物品名，但译包自带的中文物品名与旧存档输入须分开验证。
+- [API 控制探针](../../jar_pre_processing/src/test/resources/v3/VerifyApiControlStrings.java)在内存中提取三个实际方法和两次伤亡比较到高亮数组的指令片段。三包各验 12 个名称输入和 4 对伤亡数字，错配模式均拒绝。没有执行完整战斗或绘制，不能据此断言损失数值变化或零字符在 `10` 中误亮。
+- 混淆包 `002052/002053` 在覆盖值非空引用时按前缀设置互斥选项，译包的空前缀会匹配任何字符串。`002419/002428/002431` 的 `common` 控制是否添加设计类型段，须分清舰船插件、武器和战机变体取厂商的路径。`003571–003577` 的页签判等与选择参数一致，但三包中仅证实改装页的实际注册值；标题界面的控制和游戏设置调用不能证明其余六页已注册。保留动态注册、运行时按键及确认保存的复核条件。
+
+**[52 个待定位候选](jar_v3_rc8_candidate_pending_reviews.json)。** 这组只含同版候选扣除控制与日志后仍为 `pending_locations` 的键（API 29、混淆包 23），并非全部待定位点。结合两版分支逐键选出待复核位置，再独立从 v2 原包、RC8 预处理和影子、RC9 原版和 `reviewed` 回读。52 个位置在后两包均为原文，消费终点的调用、参数与合流标志相同，但两包间有 5 个字节偏移、4 个有效指令序号发生变化。32 个可由 RC9 Tiny 反查到相同方法；另 20 个缺该方法对应，不能据位置核对补齐映射。
+
+传入 `--notes candidate_pending` 才会重放提议的 `observed9.physical`（`reviewed` 物理类、方法、描述符、有效序号）。仅取这四项作为输入，按封存的 Jar、Tiny 与目录拒绝已知方法冲突、批内重用、占用普通点、原文不符或缺消费终点。实测结果单列于 `review.observations`，复核时比对 `tinyMethod` 和 `terminals`。`target` 仍为空，不生成普通回执。RC9 游戏原版的偏移是独立核对记录，不由这条命令复现。即使提议位置和消费证据一起改动，语义仍须独立复核，使用既有 `--reference` 才能锁定整份报告。
+
+- API `000549` 两版均属撤退成员列表，预处理偏移 442 对应 RC9 原版 636；普通部署循环 327 对应 462，属于 `000547`。两个旧键在 RC9 共用常量池项，不是一个键拆成两个。仅把撤退候选换为部署位置会触发消费终点漂移；另测错位一条指令、占用普通点和重复占位，全部拒绝。
+- API `006938` 在 `reviewed` 偏移 294 仍为英文，305 另传 `click on empty space`。需要合审正文和新增高亮参数。混淆包 `000170/000171` 与 `004673–004676` 是 `replace` 或 `replaceFirst` 的匹配输入，原先的控制标签没有覆盖这类用途，不能按可见文本处理。
+- 混淆包 `002414/002429/002432` 区分舰体、武器和战机的价格说明。RC9 增加舰体价格乘数，武器处的 `no_sell` 结果被丢弃；字面对应不能证明计算或显示条件不变。`003317/003322` 修复确认在费用等于余额时仍允许修复。`004730/004732/004734` 普通标签在图鉴模式下会被另一组标签覆盖，须分别定位。
+
+**[36 个特殊处置](jar_v3_rc8_candidate_special_reviews.json)。** API 23 键、混淆包 13 键。13 个显示专补、7 个诊断、7 个旧档相关点、4 个隐藏表头、2 个覆盖或未用点、2 个旧用途退出点、1 个句段合并点都不生成普通目标。显示专补须另查实际显示端，不得直接翻译控制字段。
+
+- API `000520` 的月报节点从全体船员改为在役船员，后备工资另列，旧月报仍有历史名称。`003089/003090/003093/003094` 分属两张表，表头透明度为零，列名还参与构造列 ID；相邻可见标题和空表提示另审。
+- API `002776` 与 `002777` 合流，后者承接新句尾。`004813/004816` 再次判断同一阶段时，前一次命中已返回。`006139` 原航速上限 10% 与新战机承伤减免上限 40% 使用近似提示结构，须另查新文本，不继承旧键。混淆包中仅见旧档类族内部引用的结论不覆盖反射或第三方调用。
+
+**[92 个普通拦截项](jar_v3_rc8_candidate_held_reviews.json)。** API 68 键、混淆包 24 键，78 个译文控制标记、3 个原文控制标记、11 个原文百分号序列。`reviewed` 全部读回英文。独立复查 RC9 游戏原版时，20 个字节偏移与 `reviewed` 不同，其中混淆包 `001486/001488/001489/001494` 的有效序号后移 3 条；按各自出口条件核对后，消费边起点、使用点和转发位置同步平移，其余 88 键的消费边不变。这里的原版比对不属于 `--notes` 自动校验。
+
+- API `000427` 的人物全名与势力名高亮实参不一致。`005048/005050` 的四参入口改为向五参重载传空颜色，两处逗号分属超空间和星系分支。`004054/004057` 须连读模拟器更新的单复数后缀，避免重复“势力”或把装配方案按艘计数。
+- 混淆包 `001837` 在 `cancelUpgrade` 后退款，不能与两个 `removeIndustry` 的同文点交换。`001694/001702/001703` 被固定局部值跳过，`002293/002294` 的修正值在判空前被置空，均待可达性复核。`004027/004036/004038` 教程正文仍为英文，高亮实参已为中文。须按实际消费者联审格式、分支和高亮，不统一删除花括号或放宽百分号校验。
+
+**[171 个位置或原文变化项](jar_v3_rc8_candidate_drift_reviews.json)。** API 53 键、混淆包 118 键。按中间类、方法、描述符、有效序号与原文比对，不按物理混淆名、字节偏移或草稿分组。155 项仅序号变化，8 项同时换方法、描述符和序号，4 项换描述符和序号，3 项改原文和序号，1 项只改原文。草稿变化和涉及联审组各有 36 项，范围有交集。证据只支持逐项复核，不据此批准迁移。
+
+- API `002777` 承接 `002776` 合并后的句尾。`004806` 的首次 `GO_TO_LOCATION` 已改写，唯一保留旧原文的是后置不可达分支 `004813`。`006271` 相邻的精度与伤害提示之间新增导弹生命值，不能套用统一序号差。混淆包 `001136` 新增禁用自动存档，旧译还漏掉读档限制；`003093` 指把已有技能升为精英级。
+- 独立核对 RC9 原版与 `reviewed` 时，149 项的有效序号、原文和消费边一致。对其余 22 项，枚举同方法同文加载并平移消费边，17 项唯一匹配，5 项仍各有两个解。混淆包 `002221/002222` 与 `002224/002225` 分属修正后每秒战备损失大于零和不大于零两条路径，分别显示非战机战备消耗与部署点。`002262` 取局部槽 17 指定列的第 7 行，同一取值调用还出现在固定列 1 的第 6 行。五项只能结合分支和行列区分，不以位置或消费边相同作身份证明。
+- `BlackMarketPlugin.getTooltipAppendix` 离屏探针保留实际分支、阈值比较和拼接，用测试值替代外部状态及计算结果。对 0.05、0.1、0.2、0.3、0.5 各测本值和相邻两个浮点值，交叉 128 种开关、自由港、应答器、潜入、核心和费率组合。RC8 预处理、影子、RC9 原版与 `reviewed` 各 1,920 例通过。RC9 试译包的两种贿赂前缀仍为英文，后面接中文嫌疑等级；静态核对高亮参数为整串。没有验证实际数值来源或画面。上述原版比对和离屏探针不由 `--notes` 执行。
+
+**[29 个联审项](jar_v3_rc8_candidate_group_reviews.json)。** API 9 键、混淆包 20 键，先按组归类，其中 12 键的草稿也有变化。19 组共 49 个成员，另 20 键中 API `000087/000089` 已属窗口冲突任务，其余 18 键（API 12、混淆包 6）在任务外。只对这 18 键单独探测封存 `reviewed` 的实际译文，在 `review.groupCompanions` 保存坐标和文本，避免改变原任务的 `sharedOperandWith`。每条建议用 `companions9` 锁定所有同组其他成员的 RC9 坐标、原文和草稿。成员缺失、移位或换译均拒绝；补读不计作新增审核。
+
+API 跃迁提示 `000755` 对应燃料足够；不足时，`000758` 判断燃料转整数后为零（含 0.9），`000761` 对应转整数后非零。混淆包 `004844/004845` 取玩家分支的槽 7，v2 偏移 676/715 对应 `patched` 的 673/712。组内各点须联审，不能只凭片段相同或旧偏移继承。
+
+**[73 个组外草稿变化项](jar_v3_rc8_candidate_draft_reviews.json)。** API 44 键、混淆包 29 键。方法身份、有效序号和原文均相同仍需译审。例如 API `000938/000939` 漏译“最多”；`003197/003198` 涉及稳定度 1 和流通性 0.1，当前先命中双项分支，单项分支不可达。混淆包 `004496–004498` 的数值是超额容量产生的每日补给成本；`004510/004511` 漏掉舰队平均的限定，恢复分支也包含零值。
+
+**[1,157 个剩余普通点的风险筛查](../../para_tranz/temporary_scripts/rc8_cutover/candidate_risk.py)。** 在同一次完整重放中，另给 Windows RC9 原版核心和隔离重建目录。以封存写入为上限，核对候选撤回清单、全部字符串加载及其指令窗口，按物理方法、描述符和有效指令序号核实原版原文、候选读值与消费边。检查原版同方法同文的所有位置，含未受管点。295 个键有同文竞争，除自身外按键合计 501 个位置，不作跨键去重。所有选中点和竞争点均通过两包消费边核对。此检查限定在现有构建和被扫描的方法；不能证明原版来源、其他类的非字符串逻辑或第三方行为。
+
+- 仅将无竞争、无共用操作数、无格式或用途标记、两版完整消费边相同且直接传给列明的正文或标题接口第一参数的项纳入抽样。按 Jar 取向下取整的 10%，依用途和方法轮转，同层按完整键排序。API 485 项中 29 项入池，取 2 项；混淆包 672 项中 12 项入池，取 1 项。其余 1,116 项按 `risks` 保留升级原因，含 162 个数组写入、82 个返回、62 个字段使用及 409 个消费者符号或路径差异（包括正常混淆改名）。标签可重叠，不能把这个总数当成已发现的缺陷数，也不把抽查结论推广到这些项。
+- API `000124` 是军官失去技能列表前的正文，`000215` 是气态巨行星筛选标题。两版实包分别在有效序号 21 加载，传给 23 的 `addPara` 和 22 的 `addTitle`，未发现错位。混淆包 `000450` 虽准确落在舰队规模说明，却漏译“更多小舰或更少大舰”的取舍。升级同方法全部 12 个入池项后，另有 `000455` 漏掉大型舰为主并把小型护航舰限定为护卫舰，`000464/000470/000476` 将“占主导”强化为近乎排他，`000482` 夸大训练程度。六项均需译审；同方法另 20 个竞争项不据此放行。
+- 6 个 `String.contains` 实参是控制用途，不能因消费边未变而继承。API `001020–001022` 属于激流强度的未知类型回退，`005857/005859/005861` 属于线索星体颜色解析。与对应方法内其他操作数及星体名称联验，见下方控制复核。候选回读的 `withdrawn` 列出整包撤回项，`quarantine` 标示本范围的交集；两者均不改变原审核状态或授予写入许可。
+
+可选的 [离线复核校验](../../para_tranz/temporary_scripts/rc8_cutover/review_notes.py)由调用方指定完整范围。`context.rc8` 和存在普通绑定时的 `rc9` 依次记录中间类、方法、描述符、有效指令序号、原文、草稿。同版候选另锁定 `candidateWindow`。同版候选、窗口冲突键和消费合流键另附左右锚点和两版可用的消费终点 `[有效序号, 操作数位置, 消费者, 是否合流]`。窗口冲突键还须逐项匹配 `competingLoads`，即使数量不变也拒绝替换或重排。`oldOffset` 取自 `legacyOffset`。四包抽取中，386 个旧包加载点有 98 个与 RC8 `patched` 字节偏移不同，后者另有 85 个与影子包不同。例如混淆包 `004925` 的 v2 原包、预处理包、影子包和 RC9 `reviewed` 分别为 378、375、380、380。文字证据中的 `javap` 偏移须按具体构建读取，跨包对照以结构化坐标和实际分支为准。校验器将上下文、处置、拦截、联审和局部槽与重放逐项比对，拒绝漏项、跨包、重绑、重复证据对和额外字段。它仅将六个文字字段输出到 `advisoryNotes`，不改变任务或候选数，不判定文字结论真伪。日常构建不读取这些建议。
+
+**名称控制项的双版反例。** 以下 12 个 API 键均有同窗竞争项。对照 RC8 预处理英文、RC8 旧译影子与 RC9 `reviewed`，分别追踪业务分支和调用方，再用真实方法离屏验证。下列结论只用于审核，不能接入普通写入。探针通过表示复现了指定快照的行为，包括已知不一致。
+
+| 键与业务用途 | 实测证据 | 拟处置与待审条件 |
+| --- | --- | --- |
+| `004969/004970` Hyder、`004971/004972` Caden | `TheUsurpers.callAction` 中 RC8 有效指令 342/370、398/426 各是设置/清除舰队重要性的名称比较。RC8 英文生成与查找均为英文，影子均为中文；RC9 `001854/001853` 生成中文，四处查找仍为英文。 | 四键保留 `pending_locations`，与两个生成点联审。修复须兼顾英文旧存档和中文新舰队，并测试改名、同名、阶段切换与清理；不据此改动人名或任务情报。 |
+| `005259/005260` 生成名屏蔽词 | `MarkovNames.blocked` 的 `him`、`his` 都译成“他”，集合从 42 项缩至 41 项。两份译包的 `sanityCheck` 均放行 `him`、`His`、`him-the`，英文包拒绝。`him star` 与 `Jahim` 在三包均放行。 | 建议两处按控制值保留英文，复核独立词与混合词；不改其他姓名或全局过滤规则。 |
+| `005261–005264` 生成名样本 | `createNames()` 第 105、106、112、732 项（从零计）为 Ring System、Accretion Disk、Asteroid Belt、Abandon。二阶单样本训练总权重从 12/0/0/8 变为 4/4/5/3，中文绕过了 `disk`、`asteroid` 的整词排除。 | 建议保留原样本。`main` 使用此列表，正常 `loadIfNeeded` 则按 `NameGenData` 配置训练。三包在设置替身下均只取一次配置并生成 Abandon。不能由单样本差异推断实际星区生成受影响。 |
+| `005858/005860` 星体颜色提取 | `BreadcrumbSpecial.getStarColorName` 的 `replace` 分别与 `005857/005859` 的 `contains` 配套。用仓库 `planets.json` 的 11 对 `star_*` 名称调用真实方法，英文包匹配全部英文样本，两个译包均不匹配这 11 对中的任何名称。`红 巨星` 可返回 `红`，`红巨星` 返回 `null`。 | 需将 `005855–005862` 四对操作数与实际配置联审。只改替换端会与检测端失配；去空格还可能将超巨星误分为巨星。RC9 原版配原数据可从 11 个星体名称提取颜色，中文试译配候选配置为 0/11，仅恢复八个英文操作数仍为 0/11。隔离试验将 `005855–005869` 的颜色、类型判断及返回值与 11 个配置名称一起保留英文，11 组真实方法的颜色、类型与计数、混合计数、跳过星云及双星的结果均与原版一致。但合成场景显示“拥有a blue主星”，须单独处理显示；未验证实际装载顺序或模组覆盖。 |
+
+[舰队探针](../../jar_pre_processing/src/test/resources/v3/VerifyUsurpersFleetNames.java)检查两处 `spawnFleet` 传给 `triggerFleetSetName` 的常量及其后续建舰调用，以接口替身运行真实 `callAction` 和 `Misc`，每包 48 个场景，含已有/无标记、错误人物、无关名及生成名。名称不匹配时仍返回 `true`，但没有设置或清除 `$missionImportant_$sdtu_ref`，不能只检查返回值。没有启动完整游戏或读取存档。[名称探针](../../jar_pre_processing/src/test/resources/v3/VerifyNameOperands.java)使用真实 API 接口、过滤器与颜色提取方法，配置输入为仓库样本，不等于 RC9 部署结果。两项探针在三包上切换到错误模式均被拒绝。
+
+**[58 个诊断日志候选](jar_v3_rc8_candidate_log_reviews.json)。** 按 `CampaignGameManager` 的异常表、清理动作和退出方式区分同文分支。独立读取 RC8 `patched`、影子、RC9 原版及 `reviewed` 共 232 个加载点，每处均只有一条直接到 `Logger.info(Object)` 的消息边。阶段号不能证明对应操作成功，例如线程为空会跳过整段，`join` 中断或 `makeCurrent` 抛错会跳过各自的成功日志。
+
+- `method_000188` 保存方法中 `000907–000912` 是保存阶段 10 至 15。另四组 `Loading stage … (exception)` 分别位于特定异常返回、一般异常返回、兜底重抛和正常保存收尾。`000941–000947` 可由 `Finished saving` 后的正常跳转进入，不宜按字面归为载入失败。34 处在影子包为中文，RC9 [诊断保留台账](jar_v3_closed_without_ordinary.tsv)列的是原版有效序号；`reviewed` 在这些位置的序号和偏移各大 1，逐处核实仍为英文。例如 `000907` 是原版 @506（偏移 1258）与 `reviewed` @507（偏移 1259），不可用原版序号直接读译包。
+- `method_000192` 载入方法的 `000969–000976`、`000979–000986`、`000989–000996` 分别对应捕获异常后清理、兜底重抛前清理和正常收尾。三组均报告阶段 12 至 19。24 处在影子与 `reviewed` 均为中文，RC9 台账仍列为普通点。是否为方便对照原版统一保留英文，交人工决定。未运行存读档，不以日志用途推定可以归档。
 
 **结构唯一不能证明用途或授权写入**。混淆包 `000007/000008` 的 `Hidden `（含尾空格）分别参与拼接和 `replaceFirst`，相邻 `000006` 的 `Hidden` 是 `startsWith` 比较输入，三者都能唯一定位。此样本没有验证跨版身份，不能替代控制用途审计、联审组或专用写入器。
 
@@ -244,6 +331,54 @@ uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs `
 # 窗口与局部槽可分别开启。复验时两次须使用相同开关。
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs `
     --window-evidence --store-evidence --output "$env:TEMP/bulk-windows"
+# $formal 为既有离线包的 formal 目录，上一级有原 sealed.json。输出须为独立新目录。
+$review = @('--window-evidence', '--store-evidence', '--review-formal', $formal)
+# 可分别省略 --notes；全部省略则只生成任务包。
+$review += @('--notes', 'no_consumer_review', 'docs/paratranz/jar_v3_rc8_store_reviews.json')
+$review += @('--notes', 'flow_review', 'docs/paratranz/jar_v3_rc8_flow_reviews.json')
+$review += @('--notes', 'window_tie', 'docs/paratranz/jar_v3_rc8_window_reviews.json')
+# 可选扩展；省略以下八行则只审查 386 个疑难键。
+$review += @('--review-candidates', '--notes', 'candidate_control', 'docs/paratranz/jar_v3_rc8_candidate_control_reviews.json')
+$review += @('--notes', 'candidate_log', 'docs/paratranz/jar_v3_rc8_candidate_log_reviews.json')
+$review += @('--notes', 'candidate_pending', 'docs/paratranz/jar_v3_rc8_candidate_pending_reviews.json')
+$review += @('--notes', 'candidate_special', 'docs/paratranz/jar_v3_rc8_candidate_special_reviews.json')
+$review += @('--notes', 'candidate_held', 'docs/paratranz/jar_v3_rc8_candidate_held_reviews.json')
+$review += @('--notes', 'candidate_drift', 'docs/paratranz/jar_v3_rc8_candidate_drift_reviews.json')
+$review += @('--notes', 'candidate_group', 'docs/paratranz/jar_v3_rc8_candidate_group_reviews.json')
+$review += @('--notes', 'candidate_draft', 'docs/paratranz/jar_v3_rc8_candidate_draft_reviews.json')
+# 可选风险复核（需上述 --review-candidates）：$riskStock 是 RC9 原版核心，
+# $riskCandidate 含 reviewed/ 四包和 writes/ 实际写入清单。两次重放须使用同一组输入。
+# $review += @('--risk-stock', $riskStock, '--risk-candidate', $riskCandidate)
+uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs @review `
+    --output "$env:TEMP/review" &&
+uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs @review `
+    --reference "$env:TEMP/review/report.json" --output "$env:TEMP/review-recheck"
+
+# $classes 是本次临时编译目录，$cp 含 ASM、asm-tree、asm-commons。
+javac -encoding UTF-8 --release 17 -cp $cp -d $classes jar_pre_processing/src/test/resources/v3/VerifyTradeRowIds.java
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$classes;$cp" VerifyTradeRowIds "$patched/starfarer_obf.jar" rc8 en
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$classes;$cp" VerifyTradeRowIds "$shadow/result/starfarer_obf.jar" rc8 zh
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$classes;$cp" VerifyTradeRowIds "$formal/reviewed/starfarer_obf.jar" rc9 zh
+
+javac -encoding UTF-8 --release 17 -cp $cp -d $classes jar_pre_processing/src/test/resources/v3/VerifyApiControlStrings.java
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$classes;$cp" VerifyApiControlStrings "$patched/starfarer.api.jar" en
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$classes;$cp" VerifyApiControlStrings "$shadow/result/starfarer.api.jar" shadow
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$classes;$cp" VerifyApiControlStrings "$formal/reviewed/starfarer.api.jar" reviewed
+
+# 可选控制项复验。$deps 只含外部依赖，不含游戏四 Jar；每个模式用新 JVM 隔离静态状态。
+$probes = "$src/test/resources/v3"
+javac -encoding UTF-8 --release 17 -cp "$env:RC8_PROBE_CLASSPATH;$baselineWork/patched/*;$deps" `
+    -d $classes "$probes/VerifyUsurpersFleetNames.java" "$probes/VerifyNameOperands.java"
+if ($LASTEXITCODE) { throw '名称探针编译失败' }
+foreach ($case in @(@("$baselineWork/patched",'en-en','en'), @("$shadow/result",'zh-zh','zh'), @("$formal/reviewed",'zh-en','zh'))) {
+    $dir, $fleetMode, $nameMode = $case
+    $cp = "$dir/*;$deps;$env:RC8_PROBE_CLASSPATH"
+    java "-Dfile.encoding=UTF-8" -Xverify:all -cp $cp VerifyUsurpersFleetNames "$dir/starfarer.api.jar" $fleetMode
+    if ($LASTEXITCODE) { throw '舰队查找与预期不同' }
+    java "-Dfile.encoding=UTF-8" -Xverify:all -cp $cp VerifyNameOperands "$dir/starfarer.api.jar" $nameMode `
+        original/data/config/planets.json localization/data/config/planets.json
+    if ($LASTEXITCODE) { throw '名称控制项与预期不同' }
+}
 ```
 
 [巡逻探针](../../jar_pre_processing/src/test/resources/v3/VerifyPatrolActions.java)在内存中分别执行英文和影子包的原方法，用接口替身提供任务及目标。每包 40 例，覆盖自定义实体默认名替换、标签顺序、两类舰队的市场文案、空值和未知状态。超空间目标在 `b` 返回概括文案，在 `d` 仍拼入目标名；`d` 本身保持原值。将第二个输入换成英文包时，首例即拒绝。未运行实际舰队调度或界面绘制。
@@ -526,6 +661,43 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 成功仅交付 `keyboard.json`。上述三个输入变量和 `RC8_PROBE_CLASSPATH` 同时存在时，离线测试还验证缺键、位置漂移、标签错误及误用未翻译 Jar 作封存对照均拒绝交付。候选和计划在临时目录自动清理。此结论不改变 1,559 项拒绝统计，不批准旧状态继承，也不直接移植到 RC9。
 
 **待管理员复核：** 两份本地快照只有 key、原文、译文、状态和 context。正式切换前须在获批的独立测试环境验证同名文件安全追加、状态继承（特别是存疑、隐藏、空译）、重试和恢复；另行保全平台文件及词条 ID、评论、历史、贡献者和时间信息，按旧文件与旧 key 关联归档。不能确认可恢复时不切换、不删旧键。离线恢复只重建旧行视图，不证明平台能撤销新增键或迁移元数据。
+
+### RC8 冻结候选与 Windows RC9 例外清单
+
+[冻结核对器](../../para_tranz/temporary_scripts/rc8_cutover/freeze.py)只生成 `freeze.json`，不生成写入映射。`entries` 按完整 v2 旧键索引，可查旧状态、旧槽与加载证据、临时键、两版位置、首要处置和并存风险。`newKeys` 另列 5 个新增键。`candidateWrite` 仅说明隔离预览实际包含该点，10,970 个点中 10,965 个来自旧键；身份、译审、继承、写入许可均未批准。**同版定位可复现不证明跨版同用途，预览已写入也不能作为批准依据。**
+
+13,672 个旧键按首要处置互斥计数。先查特殊用途和隔离，再查格式、控制、身份、用途与译文；`reasons`、`advisory`、`group` 和 `hold9` 保留并行审查条件。下列数量不再加上前述分批复核数。
+
+| 首要处置 | 数量 | 冻结前的审查条件 |
+| --- | ---: | --- |
+| `inheritance_candidate` | 4,903 | 4,868 个同版严格唯一点、35 个筛查后普通点未见当前风险标记，仍需确认跨版用途和译文 |
+| `use_review` / `identity_review` | 3,453 / 1,762 | 复核消费路径、竞争位置、改源和方法漂移，排除同文异用 |
+| `translation_review` / `control_review` | 706 / 141 | 逐组校对草稿、参数与上下文，控制值另证判等和行为不变；抽查扩展发现的 6 项译审已在内 |
+| `format_hold` / `location_review` | 591 / 658 | 格式须通过默认校验，位置须有唯一用途证据；已审的 92 和 52 项分别包含在内 |
+| `keep_original` / `display_patch` | 185 / 85 | 前者含 57 个隔离点，保留内部值；后者分 68 个已有专补及 17 个待处理对话点，分别验显示与控制 |
+| `retire` / `merged` | 51 / 3 | 确认用途终止或承接键，不重复绑定 |
+| `history_only` / `preserve_field` / `no_existing_write` | 1,117 / 7 / 10 | 归档旧槽、保护字段或保留原译相同记录，均不新增写入点 |
+
+[来源追溯](../../para_tranz/temporary_scripts/rc8_cutover/freeze_origins.py)将解耦前的加载与解耦后同版等价方法中的使用点相连。1,117 个历史槽对应 2,771 个加载，其中 2,768 个临时键已计入 12,518 个映射，另有 3 个空串。7 个字段槽对应的 24 处加载中，4 个有临时键，3 个为内部 ID，17 个属对话控制。引用关系不授权改字段，也不产生新的平台键。该步骤信任独立留存的解耦前证据，不能用解耦后常量池替代。
+
+复跑前按上文生成两包报告、`pilot` 和含全部 11 份建议、`--risk-stock`、`--risk-candidate` 的 `review`。`$pre` 内的 `starfarer.api.pre.evidence.json`、`starfarer_obf.pre.evidence.json` 用上文 `LegacySiteEvidence` 生成，前三个参数均使用同版解耦前 `patched` 输入的独立等字节副本。`$shadow` 须为离线追加所用的原封存 `sites`，`--pairs` 才读取新版 `entries` 和锚点；不要改写旧快照来适配新格式。`$riskCandidate` 还须有 57 点隔离后的 `snapshots/` 和 `quarantine.json`。
+
+```powershell
+$proof = (New-Item -ItemType Directory -Path "$env:TEMP/freeze-proof").FullName
+Copy-Item -LiteralPath "$out/starfarer.api.report.json" -Destination "$proof/api-report.json"
+Copy-Item -LiteralPath "$out/starfarer_obf.report.json" -Destination "$proof/report.json"
+$freeze = 'para_tranz.temporary_scripts.rc8_cutover.freeze'
+$check = $argsBase + @('--pairs', "$env:TEMP/pilot/mappings/0.98a-RC8/windows", '--shadow', $shadow,
+    '--snapshot', "$PWD/para_tranz/output", '--proof', $proof, '--pre', $pre,
+    '--bulk', "$env:TEMP/review/report.json", '--formal', $formal, '--stock', $riskStock, '--candidate', $riskCandidate)
+uv run --project para_tranz --locked python -X utf8 -m $freeze @check --output "$env:TEMP/freeze" &&
+uv run --project para_tranz --locked python -X utf8 -m $freeze @check --reference "$env:TEMP/freeze/freeze.json" --output "$env:TEMP/freeze-check"
+```
+
+每次从实包重建整份批量证据并与 `--bulk` 逐字节对照，再演练追加和恢复。候选快照相对封存预览只允许指定 27 个 API、30 个混淆包键的状态降至 0，回退状态须逐键一致。拒绝拆组、其他字段变动、竞争位置或消费边替换。回滚限于离线文件，不证明平台元数据或游戏存档可恢复。
+
+**验收顺序（#113）：** `0.985` 上的 RC8 来源、离线恢复、#152 至 #166 证据链先按祖先顺序复验，再用独立 #118 → #167 的隔离产物核对冻结候选。Windows 字体基线、隔离预览、恢复演练为另一条依赖链。#116 迁移审计和 `rc9/guard-shared-predicates` 也不随隔离链自动接入。管理员须确认目标基线、隔离取舍及例外后再合载，随后从源码完整重建，复验同一快照的三字体安装、启动和回滚。跨分支读取候选文件不表示已合并、已冻结或已完成实机验收。
+
 
 ## Windows RC9 普通词条预筛
 
