@@ -221,7 +221,34 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 | 混淆 Jar `001263`、`003010` 与 `003011`、`002645` | `{{Ctrl-S}}` 由 `addParaWithMarkup` 解析，不能按单括号清理。`003010` 与 `003011` 在同一 `addPara` 参数拼接。`002645` 属异常文本，不能套用正文高亮规则。 |
 | 混淆 Jar `001696`、`001703` | 前者错误套用本地供应和库存满足率，原意为其他市场价格更优导致额外进口。后者表示因出口而未满足的本地需求比例，旧译混入库存说明且缺 `%`，与另取的数字加百分号高亮不符。 |
 | 混淆 Jar `003865`、`003866`、`004003`、`004004` | 前两处以 `<none>` 判等，后两处在未映射键码 `-1`、`0` 时产生对应文字，经非空绑定的 `getName` 可流入比较。封存影子包四处均为 `<未指定>`；候选成组恢复英文，只在显示处转换。空对象标签 `003828` 和等待输入提示 `003829` 保留旧译。另一个判等点 `004710` 涉及价格显示缓存，不能据 `equals` 一概认定为控制键。 |
-| 混淆 Jar `004085`、`005042` 与 `005043` | 教程保留标签但把 `Direct Orders` 误作“直接撤退”；角色按钮新增 `[C]`，需在改键后核对。 |
+| 混淆 Jar `004060` 至 `004094` | 旧教程步骤，未见原版主菜单构造入口。建议整组保留英文并归档旧译，不与现行插件按同文互迁。 |
+| 混淆 Jar `005042` 与 `005043` | 角色按钮新增 `[C]`，需在改键后核对。 |
+
+**旧教程与现行插件。** [教程联审](../../para_tranz/temporary_scripts/rc8_cutover/tutorial_review.py)对照 Windows RC8 英文预处理底包和封存影子，每端检查四个 Jar 的 6,382 个类。`TitleScreenState.menuItemSelected` 调用 `tutorial/o0OO` 的三个静态工厂，分别由 `addPlugin` 挂载 `super`、`OoOO`、`void`，再交给 `missionAccepted`。旧控制器的实例构造器则注册 9 个战斗步骤和 7 个舰队步骤。未找到该构造器的引用，也未找到从控制器以外直接构造这些步骤的引用。另查影子 `starsector-core/data` 未发现控制器完整类名。这不能排除动态拼接类名、反序列化或外部模组入口。
+
+| 混淆 Jar 临时键 | 依据与候选处置 |
+| --- | --- |
+| `004060` 至 `004080`、`004081` 至 `004094` | 旧战斗 21 条、旧舰队 14 条。隔离激活 35 条时导入器在 `004082` 拒绝整文件且未覆盖已有输出；只退回 12 条 `highlight_tags` 仍会生成其余 23 条计划。建议全组保持草稿。单独激活现行开场 `004159` 只生成该条，全部恢复草稿后零写入。 |
+| `004082` 至 `004085`、`004087` 至 `004094` | 12 条各有一对标签，10 条经过 `String.format`，`004088`、`004089` 直接返回。`004087`、`004090` 按地图、暂停填值；`004091` 按局部槽 3、5、4 填地图、自动驾驶、暂停；`004092` 只填地图。`004093` 的 `Escape` 为静态文字。 |
+| `004019` 至 `004059`、`004095` 至 `004158`、`004159` 至 `004217` | 对照三个插件及其内部类的 41、64、59 条。舰队插件 `void.createScript` 的 58 条追到数组写入；`void$1` 的 `004217` 把 `Deploy` 交给 `findButtonWithText`，需连同按钮实际标签核对，不作普通正文放行。类归属不证明每个分支都已实机显示。 |
+
+原版与预处理版 `fs.common_obf.jar` 各复测 40 个中英文样本，含不同键、同键和模拟未绑定的 `null`。解析器去掉标签，保留旧译 `{%s}` 格式化后的字面花括号；两对标签的对照只记录第一对区间。`004082`、`004085` 旧译各少一个换行；`004084` 把巡洋舰写成战斗巡洋舰，`004085` 把 `Direct Orders` 写成“直接撤退”，与 `002644`、`002670` 的“直接命令”不符。旧教程中的 `Sensor Array` 还需对照战斗目标“传感干扰器”。这些差异留作历史复审，不改现行教程或默认守卫。
+
+沿用前文 M2 的 JDK 17、探针和独占临时目录。只对受信的 RC8 输入执行；解析探针在子进程内重映射带点的混淆成员名，用 `Unsafe` 创建无字体对象，核对去标签文本和高亮区间，不测试排版或绘制。输出仅 `tutorial.json`；设置 `RC8_PROBE_TUTORIAL=1` 并提供下列环境变量后，测试还会复核报告可重复、大小写错位不交付。
+
+```powershell
+$test = "$src/test/java/org/fossic/starsector/preprocessing"
+$env:RC8_SHADOW = $shadow
+$env:RC8_PATCHED = Join-Path $baselineWork 'patched'
+$env:RC8_OBF_REPORT = Join-Path $out 'starfarer_obf.report.json'
+$env:RC8_PROBE_CLASSPATH += ";$HOME/.m2/repository/org/ow2/asm/asm-commons/9.7.1/asm-commons-9.7.1.jar"
+javac -encoding UTF-8 --release 17 -cp $env:RC8_PROBE_CLASSPATH -d $classes `
+    "$test/Rc8TutorialRoutes.java" "$test/Rc8TutorialBindings.java" "$src/test/resources/v3/VerifyRc8TutorialMarkup.java"
+if ($LASTEXITCODE) { throw '教程探针编译失败' }
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc8_cutover.tutorial_review `
+    --shadow $env:RC8_SHADOW --patched $env:RC8_PATCHED --obf-report $env:RC8_OBF_REPORT `
+    --probe-classpath $env:RC8_PROBE_CLASSPATH --output (Join-Path $env:TEMP 'tutorial')
+```
 
 **变量与诊断。** [变量联审](../../para_tranz/temporary_scripts/rc8_cutover/variable_review.py)对照 Windows RC8 英文预处理底包和封存影子，逐点核对 14 条 `variables` 和 61 条关联常量的加载及方法内消费路径。只在受信的 Windows RC8 环境复跑，沿用前文 M2 探针类路径。JDK 17 子进程从影子环境的 `native/windows` 加载 LWJGL；`Unsafe.allocateInstance` 仅用于创建未初始化的引擎容器，编译时有内部 API 警告。
 
