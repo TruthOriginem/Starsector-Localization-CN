@@ -24,6 +24,17 @@
 
 [突袭目标与混合脚本](../../para_tranz/temporary_scripts/rc9_raid_objective_scripts/README.md)复用 14 格，[打捞退出与奇异计划](../../para_tranz/temporary_scripts/rc9_display_assignments/README.md)复用 16 格。`#10830` 仅替换任务目标，`#10831` 正文仍留审。[改源正文核验](../../para_tranz/temporary_scripts/rc9_revised_reuse/README.md)另复用 7 格，`#4551` 的方括号仍留审。[Mk.I 残骸](../../para_tranz/temporary_scripts/rc9_mk1_interrupt/README.md)的 `#12920` 与新增 D 正文成对复用，Calt 仍不可达。[Elek 三处拼写勘误](../../para_tranz/temporary_scripts/rc9_copyedit_typo/elek.py)原样复用 `#12916、#13141、#13142`，保留赞助人线索分流及两种放弃报酬的不同性格计数。阵列出口 `#13038` 的旧译已对应 `that ivory torus` 与 `You may simply`，用同一模块的 `--array-end` 单独重放；三路入口均指向该选项，原生派发后进入 `ARRAY_THEN_ABYSS`，保留 `#13039` 的退出选项。[改源脚本](../../para_tranz/temporary_scripts/rc9_revised_script_reuse/README.md)复用 15 格显示参数，保留新版指令、派发及变量高亮。[同源脚本复核](../../para_tranz/temporary_scripts/rc9_script_followup_reuse/README.md)另原样复用 15 格，`#7446` 仍受既有控制锁保护。原生回读 10,627 个规则 ID，累计 11,835 处显示差分。RC9 原版另有 5 条规则同段调用多次高亮命令，仍会阻断 `CsvFile` 全表保存；原生回读通过不代表正式导入通过。
 
+**首次导出必须使用全新空目录。** 当前非 Jar 词条的 v2 上下文仍标 RC8，已有导出会按键沿用历史状态，不能用前缀或键数判断是否混入旧审核结果。在 `para_tranz/` 下执行以下只读核对，三个目录必须彼此独立：
+
+```powershell
+uv run --locked python -B -X utf8 -m para_tranz.temporary_scripts.audit_rc9_clean_snapshot `
+  --core $rc9Core --candidate $mappedFiles --snapshot $firstExport
+```
+
+`$rc9Core` 是已另行确认来源的 Windows 原版核心目录。`$mappedFiles` 仅放当前映射命中的 746 个候选文件，保留原版相对路径，未改项也要放入；`$firstExport` 仅放来自同批输入的 100 个非 Jar 导出 JSON。工具从原版展开映射并直接提取候选，不读取旧导出作为参照。按文件和键核对原文、译文、状态、上下文，拒绝重复项、提取告警及有效 CSV 行 ID 错位。另从仓库 `original/` 读取 RC8 规则，检查两版同 ID 的 199 个改源脚本，拒绝候选原样退回旧脚本（含空值）。返回 0 表示一致，1 表示存在差异，2 表示输入或提取失败。范围检查不能鉴别原包真伪，或排除其他脚本逻辑变化；一致也不代表平台审核、正式导入或写入许可。
+
+隔离对照使用未更改高亮的规则表、合成的 settings 和 16 个试验增量文件，含未批准的 24 条附加词条。按 CSV、JSON、TXT、Java 分别读取 16、644、20、66 个文件，其中 53 个文件没有可导出项。首次导出 25,324 键；在输出目录预置 RC8 旧快照后，同一输入的 26 份文件共 11,769 键仅 `stage` 不同，其中 6,471 键从 0 变为正值。此处按目标快照全量计数，与上表的旧译去向口径不同。不得用旧快照覆盖，也不得通过改状态消除差异。
+
 CSV 交接要同时检查原始字段与游戏读值。[保存器](../../para_tranz/csv_loader/csv_preserve.py)在整表校验后，
 只对已定位且内容变化的映射列编码，原样保留其余字段、引号和行尾。目标列缺失、重名、记录错位、回读不符或文件已变时停止，
 不回退到整表重写。单文件在同目录暂存后替换，不提供多文件事务。用 `python -X utf8 -m unittest csv_loader.test_preserve`

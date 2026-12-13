@@ -57,8 +57,10 @@ jobs:
       - name: Sync locked environment
         run: uv sync --locked
 
-      - name: CSV preservation tests
-        run: uv run --locked python -X utf8 -m unittest csv_loader.test_preserve
+      - name: Non-Jar snapshot and CSV preservation tests
+        run: >-
+          uv run --locked python -X utf8 -m unittest
+          csv_loader.test_preserve temporary_scripts.test_audit_rc9_clean_snapshot
 
       - name: Lint
         run: uv run --locked ruff check .
