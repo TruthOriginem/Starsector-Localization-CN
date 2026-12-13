@@ -148,7 +148,20 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 交付委托由 `BaseGetCommodityBarEvent.init` 展示。数量、目的地、阵营、容量、报酬、期限、托管金依次传入；满载文本仍以空串占第四槽，只有托管报价使用第七槽。`002332/002335/002341` 的旧译「看着」弱化了再次核对的含义，须与代词及相邻的 TriPad 文案联审。此处只核对调用路径，未实机遍历委托。
 
-其余 2,072 个键留审。API 两类任务提示的 183 个歧义点中，阶段证据区分了 93 处直接正文和 34 处拼接片段，56 处仍未决。例：`004807/004808` 分别对应 `ARRAY_THEN_ABYSS` 和 `ABYSS_NO_ELEK`，但 `004806/004813` 都判断 `GO_TO_LOCATION`，即使其中一处在实际流程中不可达，也不能据此分配两个键。对未追到消费者的 62 个加载点另按来源复查 ASM 帧，均有分析帧，仅见 `ASTORE`、未见后续读取；这只描述本版方法内的这些位置，不能排除其他同文点或直接核销词条。
+**同一构建的批量复核。** [批量审计](../../para_tranz/temporary_scripts/rc8_cutover/site_bulk.py)只生成独立报告，不改变以上结构定位器、映射或写入器。信任输入是独立保存的 Windows RC8 影子包、旧报告和清单。先核对 v2 实际加载点、中间类、方法、描述符、Tiny 与旧译，再由[内存探针](../../jar_pre_processing/src/test/java/org/fossic/starsector/preprocessing/VerifyRc8BulkShadow.java)从补丁后、解耦前英文包复现影子包。两包共 49,344 处字符串加载，逐一比对 6,468 个 ZIP 条目的解压字节，回读 12,518 处译文，恢复原文后对照规范化类字节。英文与影子还须逐键具有相同的消费边。仅比较包名或字符串总数不能证明输入正确。不可同时用待验证输入重建参照物。
+
+旧端按已核对的加载顺序确定最近的严格唯一邻键；目标端独立重扫，用同一方法内全部加载点[分段](../../para_tranz/temporary_scripts/rc8_cutover/site_segments.py)，包括未管理项。原文在方法内唯一时至少要一侧邻键，重复时要求两侧邻键相同且开区间内仅一处同文。候选不能递推为锚点；不以旧序号解平局。位置、原文或结构与旧证据冲突时整批拒绝。未追到消费、合流或缺少终点均不出具本批候选。
+
+| 严格定位未决 | 方法内唯一候选 | 双锚点重复候选 | 无锚点 | 重复且缺一侧 | 区间仍重复 | 消费链待核 | 未追到消费 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| API 898 | 408 | 149 | 80 | 121 | 49 | 73 | 18 |
+| 混淆包 1,174 | 729 | 160 | 18 | 66 | 84 | 73 | 44 |
+
+2,072 个结构未决键中有 1,446 个同版候选，剩余 626 个。1,388 个同形位置仅一处同文的键中，101 个在方法其他位置仍有同文，按重复组处理。1,137 个方法内唯一候选中，875 个双边有锚点，262 个只有一侧。309 个双边重复候选中，49 个来自这 101 个键。146 个消费链待核项中 144 个合流、2 个未追到终点。
+
+[用途标记](../../para_tranz/temporary_scripts/rc8_cutover/site_nonuse.py)可重叠，独立于定位结果。1,446 个候选含 58 个直接日志和 16 个疑似控制点，如混淆包 `002419` 的 `common` 判等。RC8 同版候选中，API `004806` 在 RC9 的唯一旧同文落在不可达分支，`002776` 又与改源的 `002777` 合并，见[阶段核查](jar_v3_api29_decisions.tsv)与[历史学家核查](jar_v3_historian_evidence.tsv)。不可用同版结果继承跨版身份、审核状态或写入许可。
+
+API 两类任务提示的 183 个歧义点中，阶段证据区分了 93 处直接正文和 34 处拼接片段，56 处仍未决。例：`004807/004808` 分别对应 `ARRAY_THEN_ABYSS` 和 `ABYSS_NO_ELEK`，但 `004806/004813` 都判断 `GO_TO_LOCATION`，即使其中一处在实际流程中不可达，也不能据此分配两个键。对未追到消费者的 62 个加载点另按来源复查 ASM 帧，均有分析帧，仅见 `ASTORE`、未见后续读取；这只描述本版方法内的这些位置，不能排除其他同文点或直接核销词条。
 
 混淆包 `CampaignGameManager` 的存读档阶段日志仍有 58 处未决。`method_000188` 为 6 处保存进度和 28 处异常清理进度，`method_000192` 为 24 处加载进度。英文包中这些字符串均直接传给 `Logger.info(Object)`，不据此认定为界面文案。重复清理路径只有块位置差异时，不用基本块序号或日志文字消歧，也不自动核销旧键。
 
@@ -189,6 +202,7 @@ javac -encoding UTF-8 --release 17 -cp ($asm -join ';') -d $classes `
     "$src/test/resources/v3/VerifyPatrolActions.java" `
     "$src/test/resources/v3/VerifyVipPools.java" `
     "$src/test/resources/v3/VerifySimDescriptions.java" `
+    "$src/test/java/org/fossic/starsector/preprocessing/VerifyRc8BulkShadow.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/AuditRc8FormatUses.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/Rc8TooltipArguments.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/Rc8HighlightProbe.java" `
@@ -209,6 +223,14 @@ uv run --project para_tranz --locked python -X utf8 -m $module @argsBase `
     --output "$env:TEMP/pilot" &&
 uv run --project para_tranz --locked python -X utf8 -m $module @argsBase `
     --pairs "$env:TEMP/pilot/mappings/0.98a-RC8/windows" --output "$env:TEMP/rescan"
+
+# 同版独立报告，复验要求逐字节一致；每次指定新的输出目录。
+$bulk = 'para_tranz.temporary_scripts.rc8_cutover.site_bulk'
+$inputs = $argsBase + @('--pairs', "$env:TEMP/pilot/mappings/0.98a-RC8/windows", '--shadow', $shadow,
+    '--api-report', "$out/starfarer.api.report.json", '--obf-report', "$out/starfarer_obf.report.json")
+uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs --output "$env:TEMP/bulk" &&
+uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs `
+    --reference "$env:TEMP/bulk/report.json" --output "$env:TEMP/bulk-recheck"
 ```
 
 [巡逻探针](../../jar_pre_processing/src/test/resources/v3/VerifyPatrolActions.java)在内存中分别执行英文和影子包的原方法，用接口替身提供任务及目标。每包 40 例，覆盖自定义实体默认名替换、标签顺序、两类舰队的市场文案、空值和未知状态。超空间目标在 `b` 返回概括文案，在 `d` 仍拼入目标名；`d` 本身保持原值。将第二个输入换成英文包时，首例即拒绝。未运行实际舰队调度或界面绘制。
