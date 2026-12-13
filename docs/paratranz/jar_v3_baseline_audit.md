@@ -120,7 +120,8 @@ $src = 'jar_pre_processing/src'
 $classes = Join-Path $env:TEMP 'classes'
 javac -encoding UTF-8 --release 17 -cp ($asm -join ';') -d $classes `
     "$src/main/java/org/fossic/starsector/preprocessing/LiteralUseEvidence.java" `
-    "$src/test/java/org/fossic/starsector/preprocessing/AuditRc8FormatUses.java"
+    "$src/test/java/org/fossic/starsector/preprocessing/AuditRc8FormatUses.java" `
+    "$src/test/java/org/fossic/starsector/preprocessing/Rc8TooltipArguments.java"
 if ($LASTEXITCODE) { throw '探针编译失败' }
 $env:RC8_PROBE_CLASSPATH = (@($classes) + $asm) -join ';'
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc8_cutover.rehearse `
@@ -129,7 +130,7 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
     --probe-classpath $env:RC8_PROBE_CLASSPATH --output (Join-Path $env:TEMP 'audit')
 ```
 
-只做静态分诊时跳过编译并省略 `--probe-classpath`，此时 `formatProbe` 为 `null`。启用时只读配套的 `$shadow/result` 两个影子 Jar，按物理类、方法、描述符和有效指令序号核对字符串 `ldc` 及其旧译，再追踪方法内的数据流。不要传入原版或 RC9 Jar。上述类路径也可让 `unittest discover -s para_tranz/temporary_scripts/rc8_cutover` 运行独立 JDK 夹具，验证中文判等、空串和译文不匹配时整批拒绝。
+只做静态分诊时跳过编译并省略 `--probe-classpath`，此时 `formatProbe` 为 `null`。启用时只读配套的 `$shadow/result` 两个影子 Jar，按物理类、方法、描述符和有效指令序号核对字符串 `ldc` 及其旧译，再追踪方法内的数据流。不要传入原版或 RC9 Jar。上述类路径也可让 `unittest discover -s para_tranz/temporary_scripts/rc8_cutover` 运行独立 JDK 夹具，验证中文判等、空串、提示文本的实参数组及译文不匹配时整批拒绝。
 
 输出目录必须不存在。成功仅交付 `rehearsal.json`，按 Jar 列出旧新文件名、逐键去向、旧状态、空译标记及默认写入校验的首个拒绝原因。**命令成功表示对账和拒绝行为符合预期，不表示允许切换。** 报告不含可导入的词条数组，临时快照和试写清单在交付前清理。没有调用平台、生成正式 ID 或写入游戏 Jar。
 
@@ -154,8 +155,20 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 实包回读覆盖全部 1,559 项，两轮报告字节一致，原追加、拒绝与恢复字段不变。`uses.terminals` 是方法内追踪终点，可能只是返回、存字段或诊断。653 项经过 `StringBuilder`，136 项经过 `String.format`，85 项有来源合流，14 项有多个终点，3 项进入 `String.equals`，这些计数可重叠。288 项的 `sharedOperandWith` 列出同一 Jar 的被拒绝键中，共用同方法、同消费指令及同参数位置的其他键。分支可能互斥，构造器按分配点追踪，不能还原每次读取时的内容；`builder_multiple_reads` 提醒同一实例有多个读取点。不得据此自动合并键或推定玩家可见。`unknown` 表示未找到用途边，`no_terminal` 表示未找到终点，本批均为零。
 
+**提示文本的格式参数与高亮词须分开核对。** 在 1,118 条 `wrapped_placeholders` 中，仅对无风险标志、不与其他被拒键共用参数、唯一终点是 `TooltipMakerAPI.addPara` 单色或双色重载首个文本参数的 417 条追加 `uses.tooltipArguments`，按 Jar 汇总到 `formatProbe.tooltipArguments`。其余 701 条不外推。探针用字节码核对直接加载、内联 `String[]` 长度和每个槽位的写入指令，再以不同样本值调用 `String.format`。遇到间接来源、无法证明的数组或分支，单列未决；缺行、重复、位置或签名冲突则拒绝交付。
+
+两份 RC8 影子 Jar 中，`StandardTooltipV2Expandable` 的单色重载转调双色重载。数组非 `null` 时先格式化正文，再将**原数组**交给高亮逻辑；`null` 跳过两步。高亮匹配接受花括号作词界，该步骤不剥除花括号。下表只核对长度为 1 至 5 的数组及样本替换结果，未验证实际动态值相同、为空或重复时的命中位置，也未验证屏幕上的括号和换行。不得据此增删括号、参数或恢复旧审核状态。
+
+| 样本结果 | API | 混淆 Jar | 复核重点 |
+| --- | ---: | ---: | --- |
+| 按序替换且全部带花括号 | 399 | 10 | 仍须核对变量含义、数值方向和适用条件。 |
+| 首项未包裹 | 6 | 0 | `001189` 至 `001191` 首项在句首；`006168`、`006328`、`006354` 的首项紧邻负号，须核实实际高亮边界。 |
+| 末项为固定高亮词候选 | 2 | 0 | `003464` 的“单一商品”和 `006946` 的“一半”均为第 3 项。正文只有两个 `%s`，固定词在模板中唯一且两侧留空格，不能当作漏掉第 3 个占位符。 |
+
 | 重点复核的临时键 | 处置依据与待审决策 |
 | --- | --- |
+| API `000897`、`001244`、`001186` 至 `001191` | 前两条分别指近期动荡至少达到阈值、稳定性惩罚每三个月减轻，旧译改成稳定性低于阈值、稳定性每三个月降低。`FreeMarket` 六条将达到上限所需天数误作持续天数。 |
+| API `001047`、`003434`、`007360` | 分别核对深渊例外、多座殖民地中至少一座达到规模、传感器强度相同的舰船。旧译遗漏例外，把一座扩大为全部，或将强度相同写作同型。 |
 | API `002420` 至 `002422`、`002460` 与 `002461` | `LuddicCraftBarEvent` 把单价移到前段；`LuddicPathBaseBarEvent` 把成本移至代词之前。两组拼接后仍依次传数量与单价、成本与余额。按整组核对，不单补末段。 |
 | API `002329`、`002331` | `DeliveryBarEvent` 满载分支的 `%sYour` 仍消耗第 4 个空字符串，不能删除占位符，否则后面的报酬等实参会移位。 |
 | API `003099` | `BaseEventIntel$2.createTooltip` 分别传入阶段阈值 `progress` 和提前随机判定阈值 `progressToRollAt`。旧译只保留一个 `{%s}`，且把“可能发生”写成“会发生”，须重审。 |

@@ -7,6 +7,8 @@ from pathlib import Path
 
 from para_tranz.temporary_scripts.audit_rc8_shadow_origins import require
 
+from . import tooltip_arguments
+
 _HEADER = 'key\tldc\tfrom\tuse\toperand\tconsumer\tforward_to\tmerged'
 _MAIN = 'org.fossic.starsector.preprocessing.AuditRc8FormatUses'
 
@@ -123,7 +125,40 @@ def trace(
 ) -> dict:
     if not reviews:
         return {'verifiedLoads': 0}
-    request = work / 'format-sites.tsv'
+    uses = parse_uses(_probe(classpath, jar, work, reviews, resolved), reviews)
+    targets = tooltip_arguments.select(reviews, uses)
+    extra = {}
+    if targets:
+        selected = {key: reviews[key] for key in targets}
+        text = _probe(classpath, jar, work, selected, resolved, tooltip=True)
+        evidence = tooltip_arguments.parse_arguments(text, targets)
+        for key, detail in evidence.items():
+            uses[key]['tooltipArguments'] = detail
+        extra['tooltipArguments'] = dict(
+            Counter(
+                detail.get('sample', detail['status']) for detail in evidence.values()
+            )
+        )
+    for key, use in uses.items():
+        reviews[key]['uses'] = use
+    return dict(
+        verifiedLoads=len(uses),
+        flags=dict(Counter(f for u in uses.values() for f in u['flags'])),
+        **extra,
+        sharedOperand=sum('sharedOperandWith' in u for u in uses.values()),
+    )
+
+
+def _probe(
+    classpath: str,
+    jar: Path,
+    work: Path,
+    reviews: dict[str, dict],
+    resolved: dict,
+    *,
+    tooltip: bool = False,
+) -> str:
+    request = work / ('tooltip-sites.tsv' if tooltip else 'format-sites.tsv')
     with request.open('w', encoding='utf-8', newline='\n') as out:
         for key, site in sorted(reviews.items()):
             payload = base64.b64encode(resolved[key]['translation'].encode()).decode(
@@ -152,16 +187,10 @@ def trace(
             _MAIN,
             str(jar),
             str(request),
+            *(['--tooltip-arguments'] if tooltip else []),
         ],
         stdout=subprocess.PIPE,
         check=True,
         timeout=180,
     )
-    uses = parse_uses(run.stdout.decode('utf-8'), reviews)
-    for key, evidence in uses.items():
-        reviews[key]['uses'] = evidence
-    return dict(
-        verifiedLoads=len(uses),
-        flags=dict(Counter(f for u in uses.values() for f in u['flags'])),
-        sharedOperand=sum('sharedOperandWith' in u for u in uses.values()),
-    )
+    return run.stdout.decode('utf-8')
