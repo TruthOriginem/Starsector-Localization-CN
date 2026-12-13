@@ -12,6 +12,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+import rc9_handoff
 from preview_inno import build_exe
 from preview_manifest import encode, isolated
 from preview_zip import _check_ancestors, build_zip
@@ -618,6 +619,7 @@ def build(
         victor10 = _read_glyphs(core, 'victor10')
         profiles = {}
         font_review = {}
+        artifacts = {}
         for name, folder in locations.items():
             fonts_for_profile = _check_fonts(folder, name)
             font_review[name] = _font_review(fonts_for_profile, victor10, translations)
@@ -631,6 +633,7 @@ def build(
             assert_tree(expected, tree(overlay))
             package = ready / (name + '.zip')
             build_zip(work, package)
+            artifacts[package.name] = rc9_handoff.file_digest(package)
             unpack(package, temp / name, expected)
             profiles[name] = {
                 k: {'sha256': v} for k, v in expected.items() if v != 'dir'
@@ -642,7 +645,7 @@ def build(
         )
         report = dict(
             mode='isolated-files-only',
-            target='0.98.5a-RC9/windows/x86_64',
+            target=rc9_handoff.TARGET,
             release_ready=False,
             installer_run=False,
             game_run=False,
@@ -657,8 +660,16 @@ def build(
             report['installer_compile'] = _compile_installers(
                 temp, ready, iscc, shared, layers
             )
+            for item in report['installer_compile']['profiles'].values():
+                artifacts[item['file']] = item['sha256']
         assert_tree(stock, tree(core))
-        (ready / 'report.json').write_bytes(encode(report))
+        raw = encode(report)
+        artifacts['report.json'] = hashlib.sha256(raw).hexdigest()
+        (ready / 'report.json').write_bytes(raw)
+        kind = 'zip-exe' if iscc is not None else 'zip'
+        digest = rc9_handoff.check_staged(ready, kind, artifacts)
+    # 只有整个暂存目录成功交付后才输出，摘要须在交付目录外独立保存。
+    print('handoff-sha256', report['target'], kind, digest)
     return report
 
 
