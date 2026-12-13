@@ -4,7 +4,9 @@
 
 ## 三字体隔离验收
 
-在独立的项目临时目录中设置当前进程的 `TEMP`、`TMP`，从仓库根运行。所有输入均用不重叠的绝对目录，输出必须是临时目录下尚不存在的新路径。`$core` 只指向未修改的 Windows RC9 `starsector-core`，不提供存档或 Mod。`$baseline` 是非 Jar 逐项对账的 678 文件原始 overlay，`$data` 只允许变更设置与星体配置。`$fonts` 下分别准备 `lanting/overlay`、`simsong/overlay`、`zongyi/overlay`。`$preview` 是隔离前的离线预览目录，须保留 `*.guard-pass-preview.json` 和 `writes/*.writes.tsv`，不得从交付候选倒推。`$a` 和 `$b` 须来自两次独立的控制值隔离重建，保留各自的编译和探针日志。
+在独立的项目临时目录中设置当前进程的 `TEMP`、`TMP`，确保 Java 的 `java.io.tmpdir` 指向同一目录，从仓库根运行。打包机须能离线调用 JDK 17 或 25 的 `javac` 和 `java`，本地 `~/.m2/repository` 已备好 ASM 9.7.1（asm、asm-analysis、asm-tree、asm-commons）和 mapping-io 0.6.1。玩家无需安装这些工具。
+
+真实演练使用包含本批控制保护、联审配置和非 Jar 变更的组合检出。不能只更新打包脚本，再借用其他检出的 Java 类或临时映射。所有输入均用不重叠的绝对目录，输出必须是临时目录下尚不存在的新路径。`$core` 只指向未修改的 Windows RC9 `starsector-core`，不提供存档或 Mod。`$baseline` 是非 Jar 逐项对账的 678 文件原始 overlay，`$data` 只允许变更设置与星体配置。`$fonts` 下分别准备 `lanting/overlay`、`simsong/overlay`、`zongyi/overlay`。`$preview` 是隔离前的离线预览目录，须保留 `*.guard-pass-preview.json` 和 `writes/*.writes.tsv`，不得从交付候选倒推。`$a` 和 `$b` 须来自两次独立的控制值隔离重建，保留各自的编译和探针日志。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 packaging/rc9_delivery.py `
@@ -12,7 +14,9 @@ uv run --project para_tranz --locked python -X utf8 packaging/rc9_delivery.py `
   --candidate $a --reference $b --preview $preview --output $out
 ```
 
-打包前用同一检出的 `para_tranz/jar_loader` 和 `para_tranz/jar_v3` 重放隔离前、后两套快照，按 Windows RC9 绑定、百分号例外和联审组逐字节比对写入清单。11,618 项只允许指定的 27 个 API 键和 30 个混淆包键由 3 撤回到 0，普通写入从 11,027 降至 10,970，另有 648 项保持原文。上下文用于复核，不作为定位依据。两轮重建的快照、写入清单、回执及四包解压内容须一致。此检查不能证明输入来源独立、平台已批准或 Jar 中每处实际文本正确，仍须核验上游源码重建和逐点回读记录。
+打包前用同一检出的 `para_tranz/jar_loader` 和 `para_tranz/jar_v3` 重放隔离前、后两套快照，按 Windows RC9 绑定、百分号例外和联审组逐字节比对写入清单。11,618 项只允许指定的 27 个 API 键和 30 个混淆包键由 3 撤回到 0，普通写入从 11,027 降至 10,970，另有 648 项保持原文。上下文用于复核，不作为定位依据。两轮重建的快照、写入清单、回执及四包解压内容须一致。
+
+为拦截两轮同时误用旧包，打包脚本还会从同一检出的 Java 源码编译 `Rc9BuildMain`，以 `$core`、仓库结构映射、Windows display Tiny 和本次重放生成的两份写入清单在临时目录完整重建。须与候选四包的全部 6,795 个条目名称和解压内容一致，三份 TSV 回执逐字节一致；仅压缩或条目顺序差异可接受。失败不生成交付目录，不用新包自动替换错误输入。`report.json` 的 `source_rebuild` 记录各包条目数和回执名。此检查不证明原版来源、两轮来源独立、平台批准或构建逻辑本身正确，仍须核验上游逐点回读和控制行为记录。
 
 验收 `report.json` 和三个 ZIP。每体 702 个文件，安装演练替换 701 个并新增一个图集。六向切换每次仅改六个字体文件，同体重复写入为零；安装和切换中断后均恢复初始树，玩家二次编辑时拒绝覆盖。演练须独占副本。恢复替换受阻或操作成功后回读失败时，可排除故障后在同一 `ChangeSet` 实例重试；备份或待恢复文件漂移则停止。不支持并发编辑、跨进程续跑或断电恢复。
 

@@ -252,9 +252,11 @@ class WriteTest(unittest.TestCase):
         )
 
     def test_replay_allows_empty_active_translation_outside_group(self):
+        texts, plan = self.check()
         self.assertEqual(
-            self.check(), {self.keys[0]: 'b', self.keys[1]: 'b', self.keys[4]: ''}
+            texts, {self.keys[0]: 'b', self.keys[1]: 'b', self.keys[4]: ''}
         )
+        self.assertEqual(plan, self.text.encode())
 
     def test_rejects_same_text_wrong_site_and_bad_manifest(self):
         first = self.lines[0]
@@ -338,6 +340,125 @@ class WriteTest(unittest.TestCase):
             ):
                 self.holds = original | change
                 self.check()
+
+
+class RebuildTest(unittest.TestCase):
+    def setUp(self):
+        folder = self.enterContext(tempfile.TemporaryDirectory())
+        self.root = Path(folder)
+        self.a, self.b = self.root / 'a', self.root / 'b'
+        self.core = self.root / 'core'
+        self.core.mkdir()
+        self.jars = rc9_delivery.JARS
+        self.plans = {jar: jar.encode() for jar in self.jars[:2]}
+        self.receipts = {
+            'ordinary-writes.tsv': b'jar\twrites\nstarfarer.api.jar\t6620\nstarfarer_obf.jar\t4350\n',
+            'ordinary-site-delta.tsv': b'sites',
+            'structure-patches.tsv': b'patches',
+        }
+        for root in (self.a, self.b):
+            self.emit(root / 'reviewed', zipfile.ZIP_STORED)
+            planets = root / 'overlay' / rc9_delivery.PLANETS
+            planets.parent.mkdir(parents=True)
+            planets.write_bytes(b'planets')
+            (root / 'quarantine.json').write_bytes(
+                json.dumps(dict.fromkeys(self.plans)).encode()
+            )
+            for sub, suffix in [('writes', '.writes.tsv'), ('snapshots', '.json')]:
+                (root / sub).mkdir()
+                for jar in self.plans:
+                    (root / sub / (jar + suffix)).write_bytes(b'external')
+        self.enterContext(mock.patch.object(rc9_delivery, 'EXPECTED_JAR_ENTRIES', 4))
+        self.enterContext(
+            mock.patch.object(
+                rc9_delivery,
+                '_check_writes',
+                side_effect=lambda root, jar, *_: ({}, self.plans[jar]),
+            )
+        )
+        self.compile = self.enterContext(
+            mock.patch.object(
+                rc9_delivery.builder, 'compile_builder', return_value='classes'
+            )
+        )
+        self.run = self.enterContext(
+            mock.patch.object(
+                rc9_delivery.builder, 'run_rc9_build', side_effect=self.rebuild
+            )
+        )
+
+    def emit(self, folder, compression, wrong=None):
+        folder.mkdir(parents=True, exist_ok=True)
+        for jar in self.jars:
+            with zipfile.ZipFile(folder / jar, 'w', compression) as z:
+                z.writestr('resource', 'wrong' if wrong == jar else jar)
+        for name, data in self.receipts.items():
+            (folder / name).write_bytes(data)
+
+    def rebuild(self, cp, core, api, obf, writes, out, log):
+        self.assertEqual((cp, core), ('classes', self.core))
+        maps = (
+            rc9_delivery.ROOT
+            / 'jar_pre_processing/mappings/0.98.5a-RC9/windows/display'
+        )
+        self.assertEqual([api, obf], [maps / (jar + '.tiny') for jar in self.plans])
+        self.assertEqual(
+            {p.name: p.read_bytes() for p in writes.iterdir()},
+            {jar + '.writes.tsv': plan for jar, plan in self.plans.items()},
+        )
+        self.emit(out, zipfile.ZIP_DEFLATED)
+
+    def check(self):
+        return rc9_delivery._verify_candidates(
+            self.a,
+            self.b,
+            rehearsal_audit.tree(self.a / 'overlay'),
+            self.root,
+            self.core,
+        )
+
+    def test_rebuild_uses_replayed_plans_and_allows_compression_changes(self):
+        _, _, report = self.check()
+        self.assertEqual(report['entries'], dict.fromkeys(self.jars, 1))
+        self.assertEqual(report['receipts'], sorted(self.receipts))
+        self.assertFalse(self.compile.call_args.args[0].exists())
+
+    def test_both_candidates_contain_same_wrong_jar(self):
+        for jar in self.jars:
+            for root in (self.a, self.b):
+                self.emit(root / 'reviewed', zipfile.ZIP_STORED, wrong=jar)
+            with (
+                self.subTest(jar=jar),
+                self.assertRaisesRegex(ValueError, '解压内容不同'),
+            ):
+                self.check()
+            self.assertFalse(self.compile.call_args.args[0].exists())
+
+    def test_both_candidates_contain_same_wrong_receipt(self):
+        for name, data in self.receipts.items():
+            for root in (self.a, self.b):
+                (root / 'reviewed' / name).write_bytes(
+                    data.replace(b'\n', b'\r\n') if b'\n' in data else data + b'!'
+                )
+            with (
+                self.subTest(name=name),
+                self.assertRaisesRegex(ValueError, '源码重建回执不同'),
+            ):
+                self.check()
+            for root in (self.a, self.b):
+                (root / 'reviewed' / name).write_bytes(data)
+
+    def test_failed_build_preserves_diagnostic_and_cleans_partial_output(self):
+        def fail(*args):
+            out, log = args[-2:]
+            out.mkdir()
+            log.write_text('版本不符', encoding='utf-8')
+            raise RuntimeError('see log')
+
+        self.run.side_effect = fail
+        with self.assertRaisesRegex(RuntimeError, '源码重建失败：版本不符'):
+            self.check()
+        self.assertFalse(self.compile.call_args.args[0].exists())
 
 
 class LayersTest(unittest.TestCase):

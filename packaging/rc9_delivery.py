@@ -26,6 +26,9 @@ from windows_rehearsal import _exercise
 sys.path.insert(0, str(ROOT))
 try:
     from para_tranz.jar_loader import v3_catalog, v3_snapshot
+    from para_tranz.temporary_scripts import (
+        verify_jar_v3_obf_player_xp_bonus_max_mult as builder,
+    )
 finally:
     sys.path.pop(0)
 
@@ -51,6 +54,7 @@ FONTS = {f'graphics/fonts/{stem}{ext}' for stem in STEMS for ext in ('.fnt', '_0
 DIFFERENCES = {name for name in FONTS if name.startswith('graphics/fonts/insignia')}
 ADDED = {'graphics/fonts/orbitron12condensed_0.png'}
 PLANETS = 'data/config/planets.json'
+EXPECTED_JAR_ENTRIES = 6795
 RECEIPTS = {'ordinary-site-delta.tsv', 'ordinary-writes.tsv', 'structure-patches.tsv'}
 
 
@@ -171,7 +175,7 @@ def _check_data(baseline, common):
 
 def _check_writes(
     root: Path, jar: str, counts: int, holds: dict, preview: Path
-) -> dict[str, str]:
+) -> tuple[dict[str, str], bytes]:
     """从隔离前预览和当前版本绑定重放，不让两份相同的候选清单互证。"""
     for module in (v3_catalog, v3_snapshot):
         require(
@@ -192,7 +196,9 @@ def _check_writes(
         v3_catalog.merge_manifest(stable, bindings / name, manifest)
         sites = v3_snapshot._read_manifest(manifest)
 
-        def replay(source: Path, filename: str, expected_count: int) -> list[dict]:
+        def replay(
+            source: Path, filename: str, expected_count: int
+        ) -> tuple[list[dict], bytes]:
             snapshot = source / filename
             writes = source / 'writes' / (jar + '.writes.tsv')
             _check_ancestors(snapshot)
@@ -208,17 +214,18 @@ def _check_writes(
                 review_groups=groups,
                 literal_percent_sites=percent,
             )
+            plan = emitted.read_bytes()
             require(
-                actual == expected_count
-                and emitted.read_bytes() == writes.read_bytes(),
+                actual == expected_count and plan == writes.read_bytes(),
                 f'写入清单与版本绑定、快照不符：{snapshot}',
             )
-            return json.loads(raw, object_pairs_hook=v3_snapshot._unique_members)
+            return json.loads(raw, object_pairs_hook=v3_snapshot._unique_members), plan
 
-        before = replay(
+        before, _ = replay(
             preview, jar + '.guard-pass-preview.json', counts + len(withdrawn)
         )
-        rows = replay(root, 'snapshots/' + jar + '.json', counts)
+        # 交给 Java 的是本次重放结果，不再从外部候选目录读取清单。
+        rows, writes = replay(root, 'snapshots/' + jar + '.json', counts)
 
     # 上游预览的原文、草稿、上下文和行序不变；只允许指定控制键从 3 撤回到 0。
     stages = {}
@@ -257,12 +264,48 @@ def _check_writes(
         ),
         f'撤回键或状态不符：{jar}',
     )
-    return {r['key']: r['translation'] for r in rows if r['stage']}
+    return {r['key']: r['translation'] for r in rows if r['stage']}, writes
+
+
+def _verify_rebuild(core: Path, reviewed: Path, plans: dict[str, bytes]) -> dict:
+    """两轮可能同时拿错包。用本次检出的源码、映射和重放清单做第三次对照。"""
+    require(builder.ROOT == ROOT, 'Jar 构建器来自不同检出')
+    require(set(plans) == set(JARS[:2]), '重建清单跨包或缺失')
+    maps = ROOT / 'jar_pre_processing/mappings/0.98.5a-RC9'
+    tiny = [maps / 'windows/display' / (jar + '.tiny') for jar in JARS[:2]]
+    for path in [maps / 'structure', *tiny]:
+        _check_ancestors(path)
+    with tempfile.TemporaryDirectory(prefix='rc9-rebuild-') as folder:
+        work = Path(folder)
+        writes = work / 'writes'
+        writes.mkdir()
+        for jar, plan in plans.items():
+            (writes / (jar + '.writes.tsv')).write_bytes(plan)
+        cp = builder.compile_builder(work)
+        rebuilt = work / 'rebuilt'
+        log = work / 'build.log'
+        try:
+            builder.run_rc9_build(cp, core, *tiny, writes, rebuilt, log)
+        except RuntimeError as exc:
+            detail = (
+                log.read_text(encoding='utf-8')[-2000:] if log.is_file() else str(exc)
+            )
+            raise RuntimeError(f'RC9 源码重建失败：{detail}') from exc
+        require(tree(rebuilt).keys() == set(JARS) | RECEIPTS, '源码重建产物不完整')
+        for name in sorted(RECEIPTS):
+            require(
+                (rebuilt / name).read_bytes() == (reviewed / name).read_bytes(),
+                f'源码重建回执不同：{name}',
+            )
+        entries = {
+            jar: compare_jar(rebuilt / jar, reviewed / jar)['entries'] for jar in JARS
+        }
+        return {'entries': entries, 'receipts': sorted(RECEIPTS)}
 
 
 def _verify_candidates(
-    candidate: Path, reference: Path, common: dict, preview: Path
-) -> tuple[dict, dict[str, str]]:
+    candidate: Path, reference: Path, common: dict, preview: Path, core: Path
+) -> tuple[dict, dict[str, str], dict]:
     for root in (candidate, reference):
         require(
             tree(root / 'reviewed').keys() == set(JARS) | RECEIPTS, '四包或回执不完整'
@@ -302,17 +345,22 @@ def _verify_candidates(
         '隔离清单跨包',
     )
     translations = {}
+    plans = {}
     for jar, count in zip(JARS[:2], (6620, 4350), strict=True):
-        translations.update(
-            _check_writes(candidate, jar, count, quarantine[jar], preview)
+        texts, plans[jar] = _check_writes(
+            candidate, jar, count, quarantine[jar], preview
         )
+        translations.update(texts)
     results = {}
     for jar in JARS:
         a, b = (root / 'reviewed' / jar for root in (candidate, reference))
         require(not a.samefile(b), '两轮重建必须提供独立文件')
         results[jar] = compare_jar(a, b)
-    require(sum(r['entries'] for r in results.values()) == 6795, '重建包规模不符')
-    return results, translations
+    require(
+        sum(r['entries'] for r in results.values()) == EXPECTED_JAR_ENTRIES,
+        '重建包规模不符',
+    )
+    return results, translations, _verify_rebuild(core, candidate / 'reviewed', plans)
 
 
 def _sources(core, data, baseline_data, fonts, candidate, reference, preview, output):
@@ -363,11 +411,13 @@ def build(
         patch_settings((core / SETTINGS).read_bytes(), translated) == translated,
         '开关、配色或无关设置漂移',
     )
-    comparisons, translations = _verify_candidates(
-        candidate, reference, common, preview
-    )
     jars = candidate / 'reviewed'
-    shared = common | {k: v for k, v in tree(jars).items() if k in JARS}
+    reviewed = tree(jars)
+    comparisons, translations, rebuild = _verify_candidates(
+        candidate, reference, common, preview, core
+    )
+    assert_tree(reviewed, tree(jars))
+    shared = common | {k: reviewed[k] for k in JARS}
     locations = {
         n: fonts / ('lanting' if n == 'lantinghei' else n) / 'overlay' for n in FACES
     }
@@ -417,6 +467,7 @@ def build(
             game_run=False,
             payload_files=len(profiles['lantinghei']),
             jar_comparison=comparisons,
+            source_rebuild=rebuild,
             font_review=font_review,
             profiles=profiles,
             **results,
