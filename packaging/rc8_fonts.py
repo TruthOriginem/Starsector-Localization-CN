@@ -121,7 +121,10 @@ def _png(data: bytes, path: Path) -> tuple[int, int]:
     return width, height
 
 
-def _font(data: bytes, path: Path, png_size: tuple[int, int], page_name: str) -> dict:
+def glyph_sizes(
+    data: bytes, path: Path, png_size: tuple[int, int], page_name: str
+) -> dict[int, tuple[int, int]]:
+    """校验单页 BMFont 描述，返回码点到裁框尺寸的映射。"""
     try:
         lines = data.decode('utf-8-sig').splitlines()
     except UnicodeError as exc:
@@ -163,21 +166,21 @@ def _font(data: bytes, path: Path, png_size: tuple[int, int], page_name: str) ->
     glyphs = records.get('char', [])
     if number(chars, 'count') != len(glyphs) or not glyphs:
         raise ValueError(f'字体字形数量不匹配：{path}')
-    seen = set()
+    sizes = {}
     for glyph in glyphs:
         ident, x, y, width, height, page_id = (
             number(glyph, key) for key in ('id', 'x', 'y', 'width', 'height', 'page')
         )
         if (
-            ident in seen
+            ident in sizes
             or ident > 0x10FFFF
             or page_id != 0
             or x + width > png_size[0]
             or y + height > png_size[1]
         ):
             raise ValueError(f'字体字形重复、页面错误或超出图集：{path} id={ident}')
-        seen.add(ident)
-    return {'width': png_size[0], 'height': png_size[1], 'glyphs': len(glyphs)}
+        sizes[ident] = (width, height)
+    return sizes
 
 
 def compare_fonts(default: Path, other: Path, profile: str) -> dict:
@@ -207,7 +210,9 @@ def compare_fonts(default: Path, other: Path, profile: str) -> dict:
             folder = root / 'graphics' / 'fonts'
             fnt_path, png_path = folder / f'{name}.fnt', folder / f'{name}_0.png'
             fnt, png = _read(fnt_path), _read(png_path)
-            results.append(_font(fnt, fnt_path, _png(png, png_path), png_path.name))
+            size = _png(png, png_path)
+            glyphs = glyph_sizes(fnt, fnt_path, size, png_path.name)
+            results.append({'width': size[0], 'height': size[1], 'glyphs': len(glyphs)})
             contents.append((fnt, png))
         if any(a == b for a, b in zip(*contents)):
             raise ValueError(f'字体差异文件未覆盖：{name}')

@@ -148,6 +148,38 @@ class DataTest(unittest.TestCase):
                 rc9_delivery._check_data(baseline, bad)
 
 
+class FontReviewTest(unittest.TestCase):
+    def test_stock_font_is_not_a_fallback_for_the_layer(self):
+        key = 'starfarer_obf.jar#003331'
+        other = 'starfarer.api.jar#003331'
+        layer = {'body': {ord('按'): (15, 15)}, 'heading': {ord('住'): (20, 20)}}
+        stock = {ord('A'): (5, 7)}
+        texts = {key: '按住 按', other: '按住A／／\n', 'empty': ''}
+        review = rc9_delivery._font_review(layer, stock, texts)
+        self.assertEqual(review['active_jar_translations'], 3)
+        self.assertEqual(review['victor10_checked_keys'], [key])
+        self.assertEqual(review['missing_from_layer_union'], {other: 'A／'})
+        self.assertEqual(review['missing_from_victor10'], {key: '住按'})
+        self.assertEqual(review['small_cjk_rectangles'], {})
+
+    def test_small_rectangles_are_distinct_from_missing_glyphs(self):
+        sizes = {
+            ord(c): (w, h)
+            for c, w, h in [
+                ('黑', 2, 4),
+                ('，', 1, 3),
+                ('中', 2, 5),
+                ('{', 0, 0),
+                (' ', 1, 1),
+            ]
+        }
+        review = rc9_delivery._font_review({'large': sizes}, {}, {'text': '黑，中{'})
+        self.assertEqual(review['missing_from_layer_union'], {})
+        self.assertEqual(review['small_cjk_rectangles'], {'large': '黑，'})
+        self.assertEqual(review['victor10_checked_keys'], [])
+        self.assertEqual(review['missing_from_victor10'], {})
+
+
 class WriteTest(unittest.TestCase):
     jar = 'sample.jar'
 
@@ -215,10 +247,14 @@ class WriteTest(unittest.TestCase):
         )
 
     def check(self):
-        rc9_delivery._check_writes(self.root, self.jar, 3, self.holds, self.preview)
+        return rc9_delivery._check_writes(
+            self.root, self.jar, 3, self.holds, self.preview
+        )
 
     def test_replay_allows_empty_active_translation_outside_group(self):
-        self.check()
+        self.assertEqual(
+            self.check(), {self.keys[0]: 'b', self.keys[1]: 'b', self.keys[4]: ''}
+        )
 
     def test_rejects_same_text_wrong_site_and_bad_manifest(self):
         first = self.lines[0]

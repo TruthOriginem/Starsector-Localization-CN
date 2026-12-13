@@ -15,7 +15,7 @@ from preview_manifest import encode, isolated
 from preview_zip import _check_ancestors, build_zip
 from rc8_archives import compare_jar
 from rc8_baseline import JARS, ROOT, require
-from rc8_fonts import FONT_NAMES, _font, _png
+from rc8_fonts import FONT_NAMES, _png, glyph_sizes
 from rehearsal_audit import _index, assert_tree, managed_parts, tree
 from rehearsal_settings import patch_settings
 from rehearsal_transaction import SETTINGS
@@ -71,17 +71,58 @@ def check_layers(layers: dict) -> None:
         require(diff == DIFFERENCES, f'字体差异不符：{a} / {b}')
 
 
-def _check_fonts(root: Path, profile: str) -> None:
-    for stem in STEMS:
-        descriptor = root / 'graphics/fonts' / (stem + '.fnt')
-        atlas = descriptor.with_name(stem + '_0.png')
-        raw = descriptor.read_bytes()
-        if stem in FONT_NAMES:
-            require(
-                FACES[profile].encode() in raw.splitlines()[0],
-                f'字体身份不符：{descriptor}',
-            )
-        _font(raw, descriptor, _png(atlas.read_bytes(), atlas), atlas.name)
+def _read_glyphs(root: Path, stem: str, face: str | None = None) -> dict:
+    descriptor = root / 'graphics/fonts' / (stem + '.fnt')
+    atlas = descriptor.with_name(stem + '_0.png')
+    raw = descriptor.read_bytes()
+    if face is not None:
+        require(
+            face.encode() in raw.splitlines()[0],
+            f'字体身份不符：{descriptor}',
+        )
+    return glyph_sizes(raw, descriptor, _png(atlas.read_bytes(), atlas), atlas.name)
+
+
+def _font_review(fonts: dict, victor10: dict, translations: dict[str, str]) -> dict:
+    """只列静态复核线索。字形存在不证明可读，字体并集也不是运行时回退链。"""
+
+    def missing(available, texts):
+        result = {}
+        for key, text in texts.items():
+            absent = {c for c in text if not c.isspace() and ord(c) not in available}
+            if absent:
+                result[key] = ''.join(sorted(absent))
+        return result
+
+    # RC9 WeaponGroupDialog 两行提示指定原版 victor10，不使用字体层默认字体。
+    hints = {f'{JARS[1]}#{i:06d}' for i in (3331, 3332)}
+    checked = {k: translations[k] for k in sorted(hints & translations.keys())}
+    available = set().union(*fonts.values())
+    small = {}
+    for stem, sizes in fonts.items():
+        # 本批宋体大字号有 2×4 汉字及 1×3 全角标点。勿将空格、花括号列为缺字。
+        chars = sorted(
+            chr(code)
+            for code, (width, height) in sizes.items()
+            if (0x4E00 <= code <= 0x9FFF or 0xFF01 <= code <= 0xFF60)
+            and width * height <= 9
+        )
+        if chars:
+            small[stem] = ''.join(chars)
+    return {
+        'active_jar_translations': len(translations),
+        'missing_from_layer_union': missing(available, translations),
+        'victor10_checked_keys': list(checked),
+        'missing_from_victor10': missing(victor10, checked),
+        'small_cjk_rectangles': small,
+    }
+
+
+def _check_fonts(root: Path, profile: str) -> dict:
+    return {
+        stem: _read_glyphs(root, stem, FACES[profile] if stem in FONT_NAMES else None)
+        for stem in STEMS
+    }
 
 
 def unpack(package: Path, destination: Path, expected: dict[str, str]) -> None:
@@ -130,7 +171,7 @@ def _check_data(baseline, common):
 
 def _check_writes(
     root: Path, jar: str, counts: int, holds: dict, preview: Path
-) -> None:
+) -> dict[str, str]:
     """从隔离前预览和当前版本绑定重放，不让两份相同的候选清单互证。"""
     for module in (v3_catalog, v3_snapshot):
         require(
@@ -216,11 +257,12 @@ def _check_writes(
         ),
         f'撤回键或状态不符：{jar}',
     )
+    return {r['key']: r['translation'] for r in rows if r['stage']}
 
 
 def _verify_candidates(
     candidate: Path, reference: Path, common: dict, preview: Path
-) -> dict:
+) -> tuple[dict, dict[str, str]]:
     for root in (candidate, reference):
         require(
             tree(root / 'reviewed').keys() == set(JARS) | RECEIPTS, '四包或回执不完整'
@@ -259,15 +301,18 @@ def _verify_candidates(
         isinstance(quarantine, dict) and set(quarantine) == set(JARS[:2]),
         '隔离清单跨包',
     )
+    translations = {}
     for jar, count in zip(JARS[:2], (6620, 4350), strict=True):
-        _check_writes(candidate, jar, count, quarantine[jar], preview)
+        translations.update(
+            _check_writes(candidate, jar, count, quarantine[jar], preview)
+        )
     results = {}
     for jar in JARS:
         a, b = (root / 'reviewed' / jar for root in (candidate, reference))
         require(not a.samefile(b), '两轮重建必须提供独立文件')
         results[jar] = compare_jar(a, b)
     require(sum(r['entries'] for r in results.values()) == 6795, '重建包规模不符')
-    return results
+    return results, translations
 
 
 def _sources(core, data, baseline_data, fonts, candidate, reference, preview, output):
@@ -318,7 +363,9 @@ def build(
         patch_settings((core / SETTINGS).read_bytes(), translated) == translated,
         '开关、配色或无关设置漂移',
     )
-    comparisons = _verify_candidates(candidate, reference, common, preview)
+    comparisons, translations = _verify_candidates(
+        candidate, reference, common, preview
+    )
     jars = candidate / 'reviewed'
     shared = common | {k: v for k, v in tree(jars).items() if k in JARS}
     locations = {
@@ -336,9 +383,12 @@ def build(
     ):
         require(f'graphics/fonts/{name}' in _files(stock), '缺少原版共享字体')
     with staging(output) as (temp, ready):
+        victor10 = _read_glyphs(core, 'victor10')
         profiles = {}
+        font_review = {}
         for name, folder in locations.items():
-            _check_fonts(folder, name)
+            fonts_for_profile = _check_fonts(folder, name)
+            font_review[name] = _font_review(fonts_for_profile, victor10, translations)
             expected = shared | layers[name]
             work = temp / 'pack' / name
             overlay = work / 'localization'
@@ -367,6 +417,7 @@ def build(
             game_run=False,
             payload_files=len(profiles['lantinghei']),
             jar_comparison=comparisons,
+            font_review=font_review,
             profiles=profiles,
             **results,
         )
