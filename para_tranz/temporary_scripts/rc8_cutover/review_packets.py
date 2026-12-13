@@ -29,6 +29,8 @@ _CANDIDATES = {
     'candidate_special',
     'candidate_held',
     'candidate_drift',
+    'candidate_group',
+    'candidate_draft',
     'candidate_other',
 }
 _REVIEW = _UNRESOLVED | _CANDIDATES
@@ -66,6 +68,16 @@ def _site_changed(source: v3_snapshot._Site, target: v3_snapshot._Site) -> bool:
         getattr(source, field) != getattr(target, field)
         for field in ('owner', 'method', 'descriptor', 'ordinal', 'original')
     )
+
+
+def _ordinary_scope(source, target, grouped: bool) -> str:
+    if _site_changed(source, target):
+        return 'candidate_drift'
+    if grouped:
+        return 'candidate_group'
+    if source.draft != target.draft:
+        return 'candidate_draft'
+    return 'candidate_other'
 
 
 def _sealed(formal: Path, name: str) -> Path:
@@ -224,7 +236,7 @@ def build(
     target, held, groups = _catalog(work, formal, jar, ledger_rows)
     inverse = _inverse(work, _sealed(formal, f'{jar}.tiny'))
     archive = _sealed(formal, 'reviewed/' + jar)
-    tasks = {}
+    tasks: dict[str, dict] = {}
     methods = defaultdict(list)
     requests, literals = {}, {}
     for key, window in data['windows']['entries'].items():
@@ -259,8 +271,8 @@ def build(
             task['dispositionEvidence'] = detail
             continue
         site = target[key]
-        if reason == 'candidate_other' and _site_changed(old, site):
-            task['reason'] = 'candidate_drift'
+        if reason == 'candidate_other':
+            task['reason'] = _ordinary_scope(old, site, key in groups)
         requests[key] = _request(site, inverse)
         literals[key] = {'translation': site.original if key in held else site.draft}
         task.update(
@@ -293,6 +305,21 @@ def build(
         ],
         entries=tasks,
     )
+    # Read out-of-scope group members separately: their presence must not
+    # change the shared-operand set of the original review tasks.
+    extra = {
+        member
+        for task in tasks.values()
+        if task['reason'] == 'candidate_group'
+        for member in task['group']['members']
+        if member not in tasks
+    }
+    if extra:
+        peers = {k: _request(target[k], inverse) for k in sorted(extra)}
+        drafts = {k: {'translation': target[k].draft} for k in peers}
+        trace = format_uses._probe(cp, archive, work, peers, drafts)
+        format_uses.parse_uses(trace, peers)
+        review['groupCompanions'] = {k: asdict(target[k]) for k in peers}
     if proposals is not None:
         review['observations'] = _observe_pending(
             work, cp, archive, tasks, proposals, inverse, target

@@ -198,6 +198,33 @@ class NoteTest(unittest.TestCase):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'drift'):
                 self.validate(rows, scope)
 
+    def test_group_pins_both_in_scope_and_external_companions(self):
+        scope = 'candidate_group'
+        other = 'a.jar#000003'
+        self.data['windows'] = {
+            'entries': {key: {'outcome': 'window_candidate'} for key in self.rows}
+        }
+        review = self.data['review']
+        for task in review['entries'].values():
+            task['group'] = dict(group='test', members=[_A, _B, other])
+        review['groupCompanions'] = {
+            other: dict(review['entries'][_B]['target'], ordinal=12)
+        }
+        self.set_up_consumers(scope)
+        for member in (_B, other):
+            for index, value in ((3, 99), (5, '改译')):
+                rows = deepcopy(self.rows)
+                rows[_A]['context']['companions9'][member][index] = value
+                with (
+                    self.subTest(member=member, index=index),
+                    self.assertRaisesRegex(ValueError, 'drift'),
+                ):
+                    self.validate(rows, scope)
+        rows = deepcopy(self.rows)
+        del rows[_A]['context']['companions9'][other]
+        with self.assertRaisesRegex(ValueError, 'drift'):
+            self.validate(rows, scope)
+
     def test_held_reason_and_special_disposition_cannot_be_reassigned(self):
         self.data['windows'] = {
             'entries': {key: {'outcome': 'window_candidate'} for key in self.rows}

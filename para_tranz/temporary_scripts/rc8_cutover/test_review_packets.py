@@ -172,6 +172,22 @@ class PacketTest(unittest.TestCase):
                     packets._site_changed(self.a, replace(self.a, **{field: value}))
                 )
 
+    def test_ordinary_priority_preserves_site_drift_before_group_and_draft(self):
+        edited = replace(self.a, draft='购入')
+        self.assertEqual(
+            packets._ordinary_scope(self.a, self.a, False), 'candidate_other'
+        )
+        self.assertEqual(
+            packets._ordinary_scope(self.a, edited, False), 'candidate_draft'
+        )
+        self.assertEqual(
+            packets._ordinary_scope(self.a, edited, True), 'candidate_group'
+        )
+        self.assertEqual(
+            packets._ordinary_scope(self.a, replace(edited, ordinal=7), True),
+            'candidate_drift',
+        )
+
     def test_observations_cannot_claim_a_bound_or_conflicting_location(self):
         task = dict(
             reason='candidate_pending',
@@ -287,7 +303,9 @@ class PacketTest(unittest.TestCase):
                 'candidate_special': 36,
                 'candidate_held': 92,
                 'candidate_drift': 171,
-                'candidate_other': 1259,
+                'candidate_group': 29,
+                'candidate_draft': 73,
+                'candidate_other': 1157,
             },
         )
         self.assertEqual(sum(t['target'] is not None for t in tasks), 1899)
@@ -352,6 +370,33 @@ class PacketTest(unittest.TestCase):
         for t in drift:
             self.assertFalse(t['hold'])
             self.assertEqual(t['reviewedLiteral'], t['target']['draft'])
+        grouped = [t for t in tasks if t['reason'] == 'candidate_group']
+        self.assertEqual(len({t['group']['group'] for t in grouped}), 19)
+        self.assertEqual(
+            sum(t['source']['draft'] != t['target']['draft'] for t in grouped), 12
+        )
+        for jar, count in ((site_bulk.API, 12), (site_bulk.OBF, 6)):
+            review = report['jars'][jar]['review']
+            peers = review['groupCompanions']
+            self.assertEqual(len(peers), count)
+            self.assertFalse(peers.keys() & review['entries'].keys())
+            self.assertEqual(
+                peers.keys(),
+                {
+                    member
+                    for t in review['entries'].values()
+                    if t['reason'] == 'candidate_group'
+                    for member in t['group']['members']
+                    if member not in review['entries']
+                },
+            )
+        for t in tasks:
+            if t['reason'] in {'candidate_draft', 'candidate_other'}:
+                self.assertIsNone(t['group'])
+                self.assertEqual(
+                    t['source']['draft'] != t['target']['draft'],
+                    t['reason'] == 'candidate_draft',
+                )
         logs = report['advisoryNotes']['candidate_log']
         obf = report['jars'][site_bulk.OBF]['review']['entries']
         self.assertEqual(
@@ -392,6 +437,8 @@ class PacketTest(unittest.TestCase):
             scopes.append(('candidate_special', 'candidate_special'))
             scopes.append(('candidate_held', 'candidate_held'))
             scopes.append(('candidate_drift', 'candidate_drift'))
+            scopes.append(('candidate_group', 'candidate_group'))
+            scopes.append(('candidate_draft', 'candidate_draft'))
         patched, shadow, pairs, api, obf = [
             Path(os.environ['RC8_' + k])
             for k in ('PATCHED', 'SHADOW', 'PAIRS', 'API_REPORT', 'OBF_REPORT')

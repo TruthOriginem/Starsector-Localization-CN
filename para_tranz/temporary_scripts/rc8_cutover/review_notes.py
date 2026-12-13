@@ -65,6 +65,18 @@ def context(data: dict, key: str) -> dict:
             result['terminals9'] = _terminals(task['targetUses'])
     if task['reason'] in _CANDIDATES:
         result['candidateWindow'] = data['windows']['entries'][key]
+    if task['reason'] == 'candidate_group':
+        review = data['review']
+        entries = review['entries']
+        result['companions9'] = {
+            member: _site(
+                entries[member]['target']
+                if member in entries
+                else review['groupCompanions'][member]
+            )
+            for member in task['group']['members']
+            if member != key
+        }
     if task['reason'] == 'candidate_pending':
         result['observed9'] = data['review']['observations'][key]
     if task['reason'] == 'window_tie':
