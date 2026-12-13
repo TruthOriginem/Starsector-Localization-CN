@@ -131,15 +131,20 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 14. `postfix`：[基地名称后缀](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/BasePostfixWitness.java)只认 `LuddicPathBaseIntel` 和 `PirateBaseIntel` 的完整 `pickPostfix()`。先核对本包 `WeightedRandomPicker` 的构造和两个 `add` 重载，确认对象和单位权重分别追加到新建的两个列表。再核对每个字符串仅传给同一实例的 `add`，末尾只取一次 `pick()` 并返回。`basePostfix` 保存本版阵营、池容量和列表槽，不能当作跨版身份。卢德左径 `002840` 至 `002861`、海盗 `002969` 至 `003020` 各自要求全池一一对应、原文不变，缺项、重排导致的改源或未知竞争均阻止该池部分通过。两池首尾各两项由上下文区分，其余各 18、48 项由列表槽区分。
 15. `faction`：玩家势力名称后缀来自混淆包 `marketinfo/o0Oo.OÖ0000()`。`TargetSiteEvidence` 扫描该包时以第四参数传入同目录 `starfarer.api.jar`，仅借用其 `WeightedRandomPicker` 核对追加语义，不引入 API 键或映射。缺少第四参数时不产生 `factionPostfix`；传错配套路径、选择器重复或追加契约不符时拒绝扫描。完整方法必须向同一选择器追加 78 项。零基槽 52 `Inc`、56 `MC` 在 v2 中无键，影子包保留英文；两槽仍参与竞争和原文核对，不分配候选，也不据此认定应当保留英文。其余 76 槽与 `001967` 至 `002042` 一一对应，首尾各两项由上下文区分，另 72 项由本版列表槽区分。缺槽、重复、改源或未知竞争均阻止该池部分通过。
 16. `slipsurge`：[激流能力提示表](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/SlipsurgeTableWitness.java)按 `GenerateSlipsurgeAbility.addInitialDescription` 的实际表头和 `REQUIRE_GIANT_STARS_OR_STRONGER` 两臂构造 `slipsurgeCell`。核对同一提示框、列宽、对齐、颜色来源、对象数组下标、直接写入及 `beginTable → addRow → addTable` 的控制流。地址区分表头、四行 `giant` 或六行 `all` 的零基行及天体类型或强度列，仅在本版有效。22 个位置中 `giant.3.strength` 的 `---` 无旧键，须保留并参与核对。其余 21 个位置与 `000991` 至 `001011` 一一对应，缺项、改源或同形未知竞争阻止整表通过。两个表头和末行 `Very low` 已由上下文区分，另 18 处由表格地址区分。
+17. `monthly`：[月报提示](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/MonthlyReportWitness.java)以 `MonthlyReport` 初始化的节点 ID 和 `FDNode.custom` 的实际判等分支区分 17 处 `monthlyReport`。`000789` 至 `000808` 中，`000794`、`000801`、`000802` 已由上下文区分，不入组。其余 11 段正文、6 个分节标题须整组唯一且原文一致。分类、条件跳转、工资实参、标题与列表内容或直接消费边不符时不出具该组证据；未知同形竞争者仍阻止匹配。
 
-| Jar | 映射方法内扫描 | 唯一且原文一致（context / flow / enum / argument / branch / field / stage / event / tutorial / patrol / pool / sim / department / postfix / faction / slipsurge） | 同结构且同文多处 | 同结构、仅一处同文 | 未追到直接消费者 |
+| Jar | 映射方法内扫描 | 唯一且原文一致（context / flow / enum / argument / branch / field / stage / event / tutorial / patrol / pool / sim / department / postfix / faction / slipsurge / monthly） | 同结构且同文多处 | 同结构、仅一处同文 | 未追到直接消费者 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| API | 13,470 | 6,516（5,936 / 36 / 19 / 18 / 56 / 92 / 127 / 12 / 27 / 14 / 42 / 22 / 31 / 66 / 0 / 18） | 355 | 579 | 18 |
-| 混淆包 | 8,789 | 3,876（3,674 / 17 / 111 / 2 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 72 / 0） | 295 | 835 | 44 |
+| API | 13,470 | 6,533（5,936 / 36 / 19 / 18 / 56 / 92 / 127 / 12 / 27 / 14 / 42 / 22 / 31 / 66 / 0 / 18 / 17） | 350 | 567 | 18 |
+| 混淆包 | 8,789 | 3,876（3,674 / 17 / 111 / 2 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 72 / 0 / 0） | 295 | 835 | 44 |
 
-10,392 个唯一点与历史清单逐键核对中间方法、描述符、位置和原文一致，空译 `stage:0` 往返产生零写入。独立重扫无需旧对照，结果一致。换用已汉化影子包作负控，这些点全部报 `changed_source`，零命中。
+10,409 个唯一点与历史清单逐键核对中间方法、描述符、位置和原文一致，空译 `stage:0` 往返产生零写入。独立重扫无需旧对照，结果一致。换用已汉化影子包作负控，这些点全部报 `changed_source`，零命中。
 
-其余 2,126 个键留审。API 两类任务提示的 183 个歧义点中，阶段证据区分了 93 处直接正文和 34 处拼接片段，56 处仍未决。例：`004807/004808` 分别对应 `ARRAY_THEN_ABYSS` 和 `ABYSS_NO_ELEK`，但 `004806/004813` 都判断 `GO_TO_LOCATION`，即使其中一处在实际流程中不可达，也不能据此分配两个键。对未追到消费者的 62 个加载点另按来源复查 ASM 帧，均有分析帧，仅见 `ASTORE`、未见后续读取；这只描述本版方法内的这些位置，不能排除其他同文点或直接核销词条。
+**月报同文与改源边界。** `Ships`、`Resources` 的 v2 `:0` 都没有加载点。`Ships` 对应生产、动用库存、补足库存三处 `showShips`，`Resources` 对应后两类的 `showCargo`。按货物和封存舰船列表各自的非空条件确定标题用途，再对照旧加载点，不靠同文出现顺序分配。`000803/000804` 分别从 `crewSalary`、`marineSalary` 取值，经 `getWithDGS` 传入 `addPara`。RC9 `000803` 的参数改指后备船员月薪，仍须[按改源复核](jar_v3_reworded_api_evidence.tsv)。两套 RC8 包中 15 个分类字段的初值各不相同，扫描英文四包和影子 API、混淆包只见初始化器直接写入；字段可变，不能排除外部修改。
+
+其余 2,109 个键留审。API 两类任务提示的 183 个歧义点中，阶段证据区分了 93 处直接正文和 34 处拼接片段，56 处仍未决。例：`004807/004808` 分别对应 `ARRAY_THEN_ABYSS` 和 `ABYSS_NO_ELEK`，但 `004806/004813` 都判断 `GO_TO_LOCATION`，即使其中一处在实际流程中不可达，也不能据此分配两个键。对未追到消费者的 62 个加载点另按来源复查 ASM 帧，均有分析帧，仅见 `ASTORE`、未见后续读取；这只描述本版方法内的这些位置，不能排除其他同文点或直接核销词条。
+
+混淆包 `CampaignGameManager` 的存读档阶段日志仍有 58 处未决。`method_000188` 为 6 处保存进度和 28 处异常清理进度，`method_000192` 为 24 处加载进度。英文包中这些字符串均直接传给 `Logger.info(Object)`，不据此认定为界面文案。重复清理路径只有块位置差异时，不用基本块序号或日志文字消歧，也不自动核销旧键。
 
 **结构唯一不能证明用途或授权写入**。混淆包 `000007/000008` 的 `Hidden `（含尾空格）分别参与拼接和 `replaceFirst`，相邻 `000006` 的 `Hidden` 是 `startsWith` 比较输入，三者都能唯一定位。此样本没有验证跨版身份，不能替代控制用途审计、联审组或专用写入器。
 
@@ -170,6 +175,7 @@ javac -encoding UTF-8 --release 17 -cp ($asm -join ';') -d $classes `
     "$src/main/java/org/fossic/starsector/preprocessing/AcademyDepartmentWitness.java" `
     "$src/main/java/org/fossic/starsector/preprocessing/BasePostfixWitness.java" `
     "$src/main/java/org/fossic/starsector/preprocessing/SlipsurgeTableWitness.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/MonthlyReportWitness.java" `
     "$src/main/java/org/fossic/starsector/preprocessing/TargetSiteEvidence.java" `
     "$src/test/resources/v3/VerifyPatrolActions.java" `
     "$src/test/resources/v3/VerifyVipPools.java" `

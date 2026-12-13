@@ -190,6 +190,57 @@ _SLIPSURGE_CELLS = {
 }
 
 
+_MONTHLY_ROLES = {
+    'FLEET',
+    'OUTPOSTS',
+    'PRODUCTION_WEAPONS',
+    'STOCKPILING',
+    'RESTOCKING',
+    'CREW',
+    'MARINES',
+    'LAST_MONTH_DEBT',
+    'INDUSTRIES',
+    'INCENTIVES',
+    'EXPORTS',
+} | {
+    f'{node}.{section}'
+    for node in ('PRODUCTION', 'STOCKPILING', 'RESTOCKING')
+    for section in ('cargo', 'ships')
+}
+
+
+def _monthly_use(
+    address: object,
+    flow: tuple[str, ...] | None,
+    before: tuple[int, ...],
+    after: tuple[int, ...],
+) -> bool:
+    if not isinstance(address, str):
+        return False
+    group, _, role = address.partition(':')
+    if group != 'monthly' or role not in _MONTHLY_ROLES:
+        return False
+    if '.' in role:
+        # The showCargo and showShips headings follow different isEmpty guards.
+        prefix = (192, 58) if role.endswith('.cargo') else (185, 87)
+        return (
+            before == (*prefix, 25, 185, 154, 25)
+            and after == (25, 25, 178, 23, 185, 87)
+            and flow == ('D:185:1:false:(TRRRF)R',)
+        )
+    if role in ('STOCKPILING', 'RESTOCKING'):
+        return (
+            before == (153, 25, 180, 193, 153, 25)
+            and after == (11, 185, 87, 25, 180, 192)
+            and flow == ('D:185:1:false:(TF)R',)
+        )
+    if before != (178, 25, 180, 182, 153, 25):
+        return False
+    if role in ('CREW', 'MARINES'):
+        return after == (11, 25, 4, 189, 89, 3) and flow == ('D:185:1:false:(TFR[T)R',)
+    return after == (11, 185, 87, 167, 178, 25) and flow == ('D:185:1:false:(TF)R',)
+
+
 def _slipsurge_use(
     address: object,
     flow: tuple[str, ...] | None,
@@ -412,6 +463,7 @@ class Anchor:
     base_postfix: str | None = None
     faction_postfix: str | None = None
     slipsurge_cell: str | None = None
+    monthly_report: str | None = None
 
     def group_address(self) -> str | None:
         return (
@@ -420,6 +472,7 @@ class Anchor:
             or self.base_postfix
             or self.faction_postfix
             or self.slipsurge_cell
+            or self.monthly_report
         )
 
     def context(self) -> Anchor:
@@ -459,6 +512,8 @@ class Anchor:
             value['factionPostfix'] = self.faction_postfix
         if self.slipsurge_cell is not None:
             value['slipsurgeCell'] = self.slipsurge_cell
+        if self.monthly_report is not None:
+            value['monthlyReport'] = self.monthly_report
         return value
 
     @classmethod
@@ -491,6 +546,8 @@ class Anchor:
                 fields += ' factionPostfix'
             elif 'slipsurgeCell' in raw:
                 fields += ' slipsurgeCell'
+            elif 'monthlyReport' in raw:
+                fields += ' monthlyReport'
             elif 'argument' in raw:
                 fields += ' argument'
                 if 'isMale' in raw:
@@ -560,6 +617,9 @@ class Anchor:
         cell = obj.get('slipsurgeCell')
         if 'slipsurgeCell' in obj and not _slipsurge_use(cell, flow, before, after):
             raise ValueError('Invalid slipsurge cell witness')
+        monthly = obj.get('monthlyReport')
+        if 'monthlyReport' in obj and not _monthly_use(monthly, flow, before, after):
+            raise ValueError('Invalid monthly report witness')
         return cls(
             before,
             after,
@@ -579,6 +639,7 @@ class Anchor:
             postfix,
             faction,
             cell,
+            monthly,
         )
 
 
@@ -653,6 +714,11 @@ def _match(
         or method[1].startswith('<')
     ):
         raise ValueError('Slipsurge cell outside tooltip method')
+    if anchor.monthly_report and (
+        method[2] != '(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V'
+        or method[1].startswith('<')
+    ):
+        raise ValueError('Monthly report outside tooltip method')
     matches = index.get((method, anchor.context()), [])
     proof = 'context'
     # An earlier, less specific candidate must still see every competitor.
@@ -692,6 +758,7 @@ def _match(
         ('postfix', anchor.base_postfix, 'base_postfix'),
         ('faction', anchor.faction_postfix, 'faction_postfix'),
         ('slipsurge', anchor.slipsurge_cell, 'slipsurge_cell'),
+        ('monthly', anchor.monthly_report, 'monthly_report'),
     ):
         if role is None:
             continue
@@ -739,7 +806,10 @@ def _check_groups(
             if fixed is not None and load.original != fixed:
                 invalid.add((load.method, group))
     required = (
-        _VIP_POOLS | _SIM_GROUPS | _POSTFIX_POOLS | {'slipsurge': _SLIPSURGE_CELLS}
+        _VIP_POOLS
+        | _SIM_GROUPS
+        | _POSTFIX_POOLS
+        | {'slipsurge': _SLIPSURGE_CELLS, 'monthly': _MONTHLY_ROLES}
     )
     for group, members in groups.items():
         expected = required[group[1]]
@@ -817,6 +887,7 @@ def resolve(
                 or anchor.get('basePostfix')
                 or anchor.get('factionPostfix')
                 or anchor.get('slipsurgeCell')
+                or anchor.get('monthlyReport')
             ):
                 if len(sites) != 1:
                     raise ValueError('Grouped candidates require individual keys')

@@ -86,9 +86,9 @@ class SitePairTest(unittest.TestCase):
                 (
                     sp.API,
                     13470,
-                    6516,
-                    579,
-                    355,
+                    6533,
+                    567,
+                    350,
                     18,
                     dict(
                         context=5936,
@@ -106,6 +106,7 @@ class SitePairTest(unittest.TestCase):
                         department=31,
                         postfix=66,
                         slipsurge=18,
+                        monthly=17,
                     ),
                 ),
                 (
@@ -169,6 +170,48 @@ class SitePairTest(unittest.TestCase):
                 for r in sp.read_json(shadow / 'paratranz-v3-keys.provisional.json')
             }
             legacy = {r['oldKey']: r for r in sp.read_json(api)['entries']}
+            for number, index, role in (
+                (789, 50, 'FLEET'),
+                (790, 61, 'OUTPOSTS'),
+                (791, 72, 'PRODUCTION_WEAPONS'),
+                (792, 96, 'PRODUCTION.cargo'),
+                (793, 125, 'PRODUCTION.ships'),
+                (795, 179, 'STOCKPILING'),
+                (796, 191, 'STOCKPILING.cargo'),
+                (797, 218, 'STOCKPILING.ships'),
+                (798, 242, 'RESTOCKING'),
+                (799, 254, 'RESTOCKING.cargo'),
+                (800, 281, 'RESTOCKING.ships'),
+                (803, 359, 'CREW'),
+                (804, 379, 'MARINES'),
+                (805, 399, 'LAST_MONTH_DEBT'),
+                (806, 410, 'INDUSTRIES'),
+                (807, 421, 'INCENTIVES'),
+                (808, 432, 'EXPORTS'),
+            ):
+                n = f'{number:06}'
+                key = f'{sp.API}#{n}'
+                self.assertEqual(
+                    sites[n]['sites'][0]['anchor']['monthlyReport'], f'monthly:{role}'
+                )
+                self.assertEqual(
+                    api_entries[key],
+                    dict(status='unique', ordinals=[index], proof='monthly'),
+                )
+                self.assertEqual(
+                    [load['instruction'] for load in legacy[old_keys[key]]['loads']],
+                    [index],
+                )
+            for heading, ids in (('Ships', (793, 797, 800)), ('Resources', (796, 799))):
+                prefix = old_keys[f'{sp.API}#{ids[0]:06}'].rsplit(':', 1)[0]
+                self.assertTrue(prefix.endswith(f'#"{heading}"'))
+                self.assertEqual(legacy[prefix + ':0']['loads'], [])
+                for occurrence, number in enumerate(ids, 1):
+                    self.assertEqual(
+                        old_keys[f'{sp.API}#{number:06}'], f'{prefix}:{occurrence}'
+                    )
+            for n in ('000794', '000801', '000802', '000809'):
+                self.assertNotIn('monthlyReport', sites[n]['sites'][0]['anchor'])
             for giant, unrestricted in (
                 (993, 1000),
                 (994, 1001),

@@ -256,6 +256,137 @@ class SiteResolutionTests(unittest.TestCase):
                 self.baseline({'000001': candidate(loads[0].candidate())}), loads
             )
 
+    @staticmethod
+    def monthly_cells():
+        # Contexts and flows from RC8 Windows API sites 789-808, excluding
+        # 794, 801 and 802. Repeated text and shapes remain distinct roles.
+        roles = (
+            'FLEET',
+            'OUTPOSTS',
+            'PRODUCTION_WEAPONS',
+            'PRODUCTION.cargo',
+            'PRODUCTION.ships',
+            'STOCKPILING',
+            'STOCKPILING.cargo',
+            'STOCKPILING.ships',
+            'RESTOCKING',
+            'RESTOCKING.cargo',
+            'RESTOCKING.ships',
+            'CREW',
+            'MARINES',
+            'LAST_MONTH_DEBT',
+            'INDUSTRIES',
+            'INCENTIVES',
+            'EXPORTS',
+        )
+        cells = []
+        for role in roles:
+            if role.endswith('.cargo'):
+                before = [192, 58, 25, 185, 154, 25]
+            elif role.endswith('.ships'):
+                before = [185, 87, 25, 185, 154, 25]
+            elif role in ('STOCKPILING', 'RESTOCKING'):
+                before = [153, 25, 180, 193, 153, 25]
+            else:
+                before = [178, 25, 180, 182, 153, 25]
+            if '.' in role:
+                after = [25, 25, 178, 23, 185, 87]
+                flow = 'D:185:1:false:(TRRRF)R'
+            elif role in ('CREW', 'MARINES'):
+                after = [11, 25, 4, 189, 89, 3]
+                flow = 'D:185:1:false:(TFR[T)R'
+            elif role in ('STOCKPILING', 'RESTOCKING'):
+                after = [11, 185, 87, 25, 180, 192]
+                flow = 'D:185:1:false:(TF)R'
+            else:
+                after = [11, 185, 87, 167, 178, 25]
+                flow = 'D:185:1:false:(TF)R'
+            cells.append(
+                dict(
+                    kind='ldc-flow',
+                    before=before,
+                    after=after,
+                    uses=['185:1:false'],
+                    flow=[flow],
+                    monthlyReport='monthly:' + role,
+                )
+            )
+        return cells
+
+    def test_monthly_report_requires_the_complete_unchanged_group(self):
+        desc = '(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V'
+        cells = self.monthly_cells()
+        # Identical strings ensure matching cannot use text to distinguish roles.
+        rows = [(100 - i, '同文', cell) for i, cell in enumerate(cells)]
+        loads = self.scan(rows, descriptor=desc)
+        self.assertEqual(loads[0].anchor.monthly_report, 'monthly:FLEET')
+        self.assertEqual(
+            json.loads(json.dumps(loads[0].candidate()['anchor'])), cells[0]
+        )
+        entries = {
+            f'{i:06}': candidate(load.candidate()) for i, load in enumerate(loads, 1)
+        }
+        data = dict(self.baseline(entries), nextEntryId=18)
+        results = self.resolve_rc8(data, loads[::-1])
+        self.assertEqual([r.loads[0] for r in results.values()], loads)
+        self.assertGreater(sum(r.proof == 'monthly' for r in results.values()), 0)
+        for options in ({'jar': 'starfarer_obf.jar'}, {'version': '0.98.5a-RC9'}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                self.resolve_rc8(data, loads, **options)
+        path = self.root / 'starfarer.api.jar.sites.json'
+        linux = dict(
+            data, jar='starfarer.api.jar', version='0.98a-RC8', platform='linux'
+        )
+        path.write_text(json.dumps(linux, ensure_ascii=False), encoding='utf-8')
+        with self.assertRaises(ValueError):
+            resolve(
+                path,
+                loads,
+                jar='starfarer.api.jar',
+                version='0.98a-RC8',
+                platform='linux',
+            )
+
+        unknown = dict(cells[1])
+        del unknown['monthlyReport']
+        for scan in (
+            loads[1:],
+            self.scan([*rows[:1], (99, '改源', cells[1]), *rows[2:]], descriptor=desc),
+            self.scan([*rows, (101, '同文', cells[1])], descriptor=desc),
+            self.scan([*rows, (101, '未知', unknown)], descriptor=desc),
+        ):
+            with self.subTest(scan=scan):
+                self.assertFalse(
+                    any(r.loads for r in self.resolve_rc8(data, scan).values())
+                )
+        partial = dict(
+            data, entries={k: v for k, v in entries.items() if k != '000001'}
+        )
+        self.assertFalse(
+            any(r.loads for r in self.resolve_rc8(partial, loads).values())
+        )
+
+    def test_monthly_report_rejects_invalid_witnesses_and_methods(self):
+        body, title = self.monthly_cells()[0], self.monthly_cells()[3]
+        for bad in (
+            dict(body, monthlyReport=None),
+            dict(body, monthlyReport='monthly:UNKNOWN'),
+            dict(body, monthlyReport='other:FLEET'),
+            dict(body, monthlyReport='monthly:PRODUCTION.cargo'),
+            dict(title, monthlyReport='monthly:FLEET'),
+            dict(body, before=[178, 25, 180, 182, 154, 25]),
+            dict(title, after=[25, 25, 178, 23, 185]),
+            dict(body, uses=['185:2:false'], flow=['D:185:2:false:(TF)R']),
+            dict(body, missionStage='FLEET'),
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.scan([(1, 'x', bad)])
+        loads = self.scan([(1, 'x', body)])
+        with self.assertRaises(ValueError):
+            self.resolve_rc8(
+                self.baseline({'000001': candidate(loads[0].candidate())}), loads
+            )
+
     def test_faction_pool_preserves_both_unmanaged_competitors(self):
         jar = 'starfarer_obf.jar'
         desc = '()Ljava/lang/String;'

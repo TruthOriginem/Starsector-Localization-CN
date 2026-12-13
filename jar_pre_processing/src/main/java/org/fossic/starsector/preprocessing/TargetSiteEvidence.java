@@ -197,7 +197,10 @@ public final class TargetSiteEvidence {
                 pickerAppends = entries.contains(BasePostfixWitness.PICKER + ".class")
                         && BasePostfixWitness.appendsInOrder(readClass(jar, BasePostfixWitness.PICKER));
             }
-            emitMethod(writer, mapping, currentClass, method, mappings.remapper,
+            boolean monthly = MonthlyReportWitness.supports(currentOwner, method)
+                    && entries.contains(MonthlyReportWitness.REPORT + ".class")
+                    && MonthlyReportWitness.hasNodeIds(readClass(jar, MonthlyReportWitness.REPORT));
+            emitMethod(writer, mapping, currentClass, method, mappings.remapper, monthly,
                     faction ? factionPicker : Boolean.TRUE.equals(pickerAppends),
                     mappings.fields.getOrDefault(currentOwner, Map.of()), stages == null ? Set.of() : stages, tutorial);
         }
@@ -219,7 +222,7 @@ public final class TargetSiteEvidence {
     }
 
     private static void emitMethod(BufferedWriter writer, Method mapping, ClassNode owner,
-            MethodNode method, Remapper remapper, boolean pickerAppends, Map<String, String> fields,
+            MethodNode method, Remapper remapper, boolean monthly, boolean pickerAppends, Map<String, String> fields,
             Set<String> stages, Map<Integer, String> tutorial)
             throws IOException, AnalyzerException {
         List<AbstractInsnNode> real = new ArrayList<>();
@@ -245,6 +248,9 @@ public final class TargetSiteEvidence {
         if (pickerAppends && BasePostfixWitness.supports(owner.name, method)) {
             roles = BasePostfixWitness.collect(owner.name, method, real, evidence);
             roleKey = BasePostfixWitness.FACTION.equals(owner.name) ? "factionPostfix" : "basePostfix";
+        } else if (monthly) {
+            roles = MonthlyReportWitness.collect(owner.name, method, real, evidence);
+            roleKey = "monthlyReport";
         } else if (SlipsurgeTableWitness.supports(owner.name, method)) {
             roles = SlipsurgeTableWitness.collect(owner.name, method, real, evidence);
             roleKey = "slipsurgeCell";
