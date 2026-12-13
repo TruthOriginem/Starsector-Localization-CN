@@ -166,25 +166,36 @@ class PacketTest(unittest.TestCase):
             review_formal=Path(os.environ['RC8_REVIEW_FORMAL']),
             notes=[
                 [
-                    'no_consumer_review',
+                    scope,
                     str(
                         PROJECT_DIRECTORY
-                        / 'docs/paratranz/jar_v3_rc8_store_reviews.json'
+                        / f'docs/paratranz/jar_v3_rc8_{name}_reviews.json'
                     ),
+                ]
+                for scope, name in [
+                    ('no_consumer_review', 'store'),
+                    ('flow_review', 'flow'),
                 ]
             ],
         )
-        notes = report['advisoryNotes']['no_consumer_review']
-        self.assertEqual(len(notes), 62)
-        self.assertEqual(
-            Counter(
-                entry['disposition']
-                for data in report['jars'].values()
-                for key, entry in data['review']['entries'].items()
-                if key in notes
+        for scope, counts in (
+            (
+                'no_consumer_review',
+                {'ordinary': 42, 'pending_locations': 10, 'overwritten_or_unused': 10},
             ),
-            {'ordinary': 42, 'pending_locations': 10, 'overwritten_or_unused': 10},
-        )
+            ('flow_review', {'ordinary': 138, 'pending_locations': 9, 'asm': 2}),
+        ):
+            notes = report['advisoryNotes'][scope]
+            self.assertEqual(len(notes), sum(counts.values()))
+            self.assertEqual(
+                Counter(
+                    entry['disposition']
+                    for data in report['jars'].values()
+                    for key, entry in data['review']['entries'].items()
+                    if key in notes
+                ),
+                counts,
+            )
         self.assertFalse(report['writes'] or report['releaseReady'])
         for jar, total, methods, ordinary, held, slots in (
             (site_bulk.API, 181, 50, 163, 10, 13),

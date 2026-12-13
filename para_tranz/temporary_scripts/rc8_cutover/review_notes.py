@@ -24,6 +24,14 @@ def _site(site: dict) -> list:
     ]
 
 
+def _terminals(evidence: dict) -> list:
+    return [
+        [edge['use'], edge['operand'], edge['consumer'], edge['merged']]
+        for edge in evidence['edges']
+        if edge['forward_to'] is None
+    ]
+
+
 def context(data: dict, key: str) -> dict:
     """Pin both builds without duplicating call graphs or authorizing a site."""
     task = data['review']['entries'][key]
@@ -46,6 +54,15 @@ def context(data: dict, key: str) -> dict:
         result.update(
             store8=data['stores']['entries'][key], store9=task.get('targetStore')
         )
+    if task['reason'] != 'no_consumer_review':
+        source = data['entries'][key]
+        result.update(
+            anchors=[source['left'], source['right']],
+            flags8=source['flags'],
+            terminals8=_terminals(source['evidence']),
+        )
+        if task['target'] is not None:
+            result['terminals9'] = _terminals(task['targetUses'])
     return result
 
 

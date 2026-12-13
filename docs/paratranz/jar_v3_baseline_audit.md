@@ -186,7 +186,13 @@ API `004027` 留为 `unproven`。`SalvorsTallyIntel.addBulletPoints` 按 `ruins 
 
 以独立留存的 Windows RC9 `post-display` 离线快照为观察对象，按原 `sealed.json` 核对所用文件，不重签。先将 12,518 个旧键与新增键分账，对照仓库稳定表和绑定重建全部 11,618 个普通点，核对位置、原文、写入与拦截分区、联审组完整性及 Tiny 反查。旧台账中的草稿不能覆盖现表，任务内 API `002265/002267/002269` 以 `ledgerDraftDiffers` 提醒差异。再从 `reviewed` 实包逐点检查 340 个普通点的读值和消费边，其中 18 个拦截点按原文检查，15 个点列有联审成员。其余 46 键仅附处置依据，不能从缺少普通绑定推断新版不存在。`possible_control` 标出 23 个目标，只是审查线索，跨方法传递的内部 ID 等仍需追踪。所有任务都保留 `crossVersion=unassessed`、`inherit=false`、`authorizeWrite=false`；实读到译文不表示译文或用途已获批准。
 
-可选的 [离线复核校验](../../para_tranz/temporary_scripts/rc8_cutover/review_notes.py)由调用方指定完整范围。`context.rc8` 和存在普通绑定时的 `rc9` 依次记录中间类、方法、描述符、有效指令序号、原文、草稿。`oldOffset` 是旧映射的字节偏移，文字证据中的反汇编偏移须按具体构建读取。校验器将上下文、处置、拦截、联审和局部槽与重放逐项比对，拒绝漏项、跨包、重绑、重复证据对和额外字段。它仅将六个文字字段输出到 `advisoryNotes`，不改变任务或候选数，不判定文字结论真伪。日常构建不读取这些建议。
+[149 个消费合流键](jar_v3_rc8_flow_reviews.json)包含 API 95 个、混淆包 54 个。RC9 的 138 个普通点中 133 个实读译文、5 个按拦截原因保留英文；另有 9 个待定位和 2 个专用补丁点。合流只说明多个输入可能到达同一消费者。逐项复核须检查条件、覆盖顺序和参数位置：
+
+- `RaidIntel` 的地面预测中，启用地面比较且摘要仍为空时，`004238` 在偏移 320 使用参数 7 预测结果不定，`004241` 在偏移 359 使用参数 6 预测成功。偏移 272 是弱势击退预测。三处均从 `The ` 起句，不能按原文或共同的 `addPara` 匹配。
+- `005469/005471/005473` 的容量提示因花括号留原文，切勿与酒吧事件中已去括号的另一组混用；`007087/007088` 的旧译遗漏 `%s`，还混同了永久损坏与战斗中故障。`003692/003693` 的饱和轰炸提示漏掉灾难性破坏，句子与高亮须联审。
+- 混淆包 `002169–002172` 生成交易行 ID，分别是卖、买、买、卖。前两处属于合流组，后两处属于窗口冲突组。[交易行探针](../../jar_pre_processing/src/test/resources/v3/VerifyTradeRowIds.java)从实包读取四处前缀，在内存中执行 `J.addOrUpdateItem` 的实际查找、比较和插入片段，替换行构造与容器，止于界面更新前。RC8 英文、影子和 RC9 `reviewed` 均能在同方向复用同一行；只改一路会分裂行，强制买卖同名会合并。未验证拖放、撤销、清空或第三方依赖，四点须成组审核，不单改一个前缀。
+
+可选的 [离线复核校验](../../para_tranz/temporary_scripts/rc8_cutover/review_notes.py)由调用方指定完整范围。`context.rc8` 和存在普通绑定时的 `rc9` 依次记录中间类、方法、描述符、有效指令序号、原文、草稿。消费合流键另附左右锚点和两版可用的消费终点 `[有效序号, 操作数位置, 消费者, 是否合流]`。`oldOffset` 是旧映射的字节偏移，文字证据中的反汇编偏移须按具体构建读取。校验器将上下文、处置、拦截、联审和局部槽与重放逐项比对，拒绝漏项、跨包、重绑、重复证据对和额外字段。它仅将六个文字字段输出到 `advisoryNotes`，不改变任务或候选数，不判定文字结论真伪。日常构建不读取这些建议。
 
 **名称控制项的双版反例。** 以下 12 个 API 键均有同窗竞争项。对照 RC8 预处理英文、RC8 旧译影子与 RC9 `reviewed`，分别追踪业务分支和调用方，再用真实方法离屏验证。下列结论只用于审核，不能接入普通写入。探针通过表示复现了指定快照的行为，包括已知不一致。
 
@@ -274,12 +280,19 @@ uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs `
     --window-evidence --store-evidence --output "$env:TEMP/bulk-windows"
 # $formal 为既有离线包的 formal 目录，上一级有原 sealed.json。输出须为独立新目录。
 $review = @('--window-evidence', '--store-evidence', '--review-formal', $formal)
-# 省略下行则只生成任务包，不附带复核意见。
+# 可分别省略 --notes；全部省略则只生成任务包。
 $review += @('--notes', 'no_consumer_review', 'docs/paratranz/jar_v3_rc8_store_reviews.json')
+$review += @('--notes', 'flow_review', 'docs/paratranz/jar_v3_rc8_flow_reviews.json')
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs @review `
     --output "$env:TEMP/review" &&
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs @review `
     --reference "$env:TEMP/review/report.json" --output "$env:TEMP/review-recheck"
+
+# $classes 是本次临时编译目录，$cp 含 ASM、asm-tree、asm-commons。
+javac -encoding UTF-8 --release 17 -cp $cp -d $classes jar_pre_processing/src/test/resources/v3/VerifyTradeRowIds.java
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$classes;$cp" VerifyTradeRowIds "$patched/starfarer_obf.jar" rc8 en
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$classes;$cp" VerifyTradeRowIds "$shadow/result/starfarer_obf.jar" rc8 zh
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$classes;$cp" VerifyTradeRowIds "$formal/reviewed/starfarer_obf.jar" rc9 zh
 
 # 可选控制项复验。$deps 只含外部依赖，不含游戏四 Jar；每个模式用新 JVM 隔离静态状态。
 $probes = "$src/test/resources/v3"

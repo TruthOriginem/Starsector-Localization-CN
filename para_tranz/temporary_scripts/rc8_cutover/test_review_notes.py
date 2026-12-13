@@ -122,6 +122,36 @@ class NoteTest(unittest.TestCase):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'drift'):
                 self.validate(rows)
 
+    def test_changed_branch_anchor_or_consumer(self):
+        entries = self.data['entries'] = {}
+        scope = 'flow_review'
+        self.data['stores']['entries'].clear()
+        for key, task in self.data['review']['entries'].items():
+            edge = dict(
+                use=30,
+                operand=1,
+                consumer='Panel#text#(S)V',
+                merged=True,
+                forward_to=None,
+            )
+            entries[key] = dict(
+                left=None, right='next', flags=['merged'], evidence={'edges': [edge]}
+            )
+            task.update(reason=scope, targetUses={'edges': [dict(edge, use=35)]})
+            self.rows[key]['context'] = review_notes.context(self.data, key)
+        self.validate(self.rows, scope)
+        for field, value in (
+            ('anchors', ['previous', None]),
+            ('flags8', ['possible_control']),
+            ('terminals8', [[30, 2, 'Panel#text#(S)V', True]]),
+            ('terminals9', [[35, 1, 'Panel#id#(S)V', True]]),
+            ('terminals9', [[35, 1, 'Panel#text#(S)V', False]]),
+        ):
+            rows = deepcopy(self.rows)
+            rows[_A]['context'][field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'drift'):
+                self.validate(rows, scope)
+
     def test_cli_inputs_rejected_before_probe(self):
         root = self.path.parent
         arg = [_SCOPE, str(root)]
