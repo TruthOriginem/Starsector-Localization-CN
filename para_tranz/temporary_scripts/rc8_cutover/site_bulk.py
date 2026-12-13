@@ -13,6 +13,7 @@ from para_tranz.temporary_scripts.audit_rc8_shadow_origins import read_json, req
 from . import (
     format_uses,
     keyboard,
+    review_notes,
     review_packets,
     site_pairs,
     site_stores,
@@ -232,9 +233,18 @@ def replay(
     window_evidence: bool = False,
     store_evidence: bool = False,
     review_formal: Path | None = None,
+    notes: list[list[str]] | None = None,
 ) -> dict:
     patched, shadow, pairs = (p.resolve(strict=True) for p in (patched, shadow, pairs))
     sources = [patched, shadow, pairs, api_report.parent, obf_report.parent]
+    scopes = {}
+    for scope, filename in notes or []:
+        require(scope in review_packets._REVIEW, f'Unknown review scope: {scope}')
+        require(
+            review_formal is not None and scope not in scopes,
+            'Missing formal input or duplicate review scope',
+        )
+        scopes[scope] = Path(filename).resolve(strict=True)
     if review_formal is not None:
         require(
             window_evidence and store_evidence,
@@ -287,6 +297,11 @@ def replay(
         writes=0,
         jars=jars,
     )
+    if scopes:
+        audit['advisoryNotes'] = {
+            scope: review_notes.validate(jars, scope, path)
+            for scope, path in scopes.items()
+        }
     raw = _encode(audit)
     if reference is not None:
         require(reference.read_bytes() == raw, 'Bulk evidence drift')
@@ -307,6 +322,7 @@ def main() -> None:
     ):
         parser.add_argument('--' + flag, type=Path, required=flag != 'reference')
     parser.add_argument('--review-formal', type=Path)
+    parser.add_argument('--notes', action='append', nargs=2, metavar=('SCOPE', 'FILE'))
     parser.add_argument('--store-evidence', action='store_true')
     parser.add_argument('--window-evidence', action='store_true')
     parser.add_argument('--probe-classpath', required=True)

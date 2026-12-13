@@ -10,6 +10,7 @@ from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
+from para_tranz.config import PROJECT_DIRECTORY
 from para_tranz.jar_loader import v3_snapshot
 from para_tranz.temporary_scripts.rc8_cutover import review_packets as packets
 from para_tranz.temporary_scripts.rc8_cutover import site_bulk
@@ -163,6 +164,26 @@ class PacketTest(unittest.TestCase):
             window_evidence=True,
             store_evidence=True,
             review_formal=Path(os.environ['RC8_REVIEW_FORMAL']),
+            notes=[
+                [
+                    'no_consumer_review',
+                    str(
+                        PROJECT_DIRECTORY
+                        / 'docs/paratranz/jar_v3_rc8_store_reviews.json'
+                    ),
+                ]
+            ],
+        )
+        notes = report['advisoryNotes']['no_consumer_review']
+        self.assertEqual(len(notes), 62)
+        self.assertEqual(
+            Counter(
+                entry['disposition']
+                for data in report['jars'].values()
+                for key, entry in data['review']['entries'].items()
+                if key in notes
+            ),
+            {'ordinary': 42, 'pending_locations': 10, 'overwritten_or_unused': 10},
         )
         self.assertFalse(report['writes'] or report['releaseReady'])
         for jar, total, methods, ordinary, held, slots in (

@@ -171,6 +171,12 @@ API 两类任务提示的 183 个歧义点中，阶段证据区分了 93 处直�
 
 API `004027` 留为 `unproven`。`SalvorsTallyIntel.addBulletPoints` 按 `ruins > 1` 选择 `s` 或空串，汇入槽 11 后被 `004028` 覆盖，之后才取槽拼接遗迹提示。RC8 英文和 RC9 `reviewed` 的两次存储分别在字节偏移 112/116 和 113/117；后者两处译文均为空串。按值或按最近的读取反推都会混淆两处。单独核对 RC9 普通写入清单、绑定、Tiny 和 `reviewed` 包，42 个同键普通写点中 41 个直接赋值未见读取、1 个仍为上述合流。另 20 个旧键不在普通写点中，不据此推断新版不存在。
 
+[62 项逐键复核](jar_v3_rc8_store_reviews.json)记录两版方法、赋值、覆盖或退出路径、竞争位置、建议处置和译审条件。按 RC9 离线台账分为 42 个普通点、10 个待定位点、10 个覆盖或未使用点。该分类描述现有清单，不是对写入或归档的批准。复核时尤其要区分三种情况：
+
+- API `000481` 的第二组赋值与实际替换 `$otherShipOrFleet` 所取的槽不同。`005663` 的默认文案被覆盖，两个同文显示分支仍须分别保留。
+- 混淆包 `003753` 的空目标路径跳过 `setText`，有目标时初值被 `TARGET: %s` 覆盖。译出初值不代表目标标签已译。
+- 混淆包 `004593–004597` 的详情方法中，五个舰级名在 RC8 槽 33 和 RC9 对应候选槽 32 均未见读取。RC9 的 `prototype.Utils` 却在字节偏移 68、75、82、89、96 独立加载英文并用于标签。交易界面的 `002202–002206` 不覆盖这里。须另查普通舰船与空间站的显示路径，不能将这五个旧键直接重绑到工具方法。
+
 **双版审查任务包。** [任务包生成器](../../para_tranz/temporary_scripts/rc8_cutover/review_packets.py)将 386 个待查键按 RC8 中间类、方法和描述符分成 102 组，便于按方法复核分支。`review.methods` 索引指向 `review.entries`。同键的 `entries`、`windows.entries`、`stores.entries` 分别提供 RC8 消费边和相邻锚点、窗口竞争位置、未见消费的局部槽证据。`sourcePhysical.instruction` 和 `physical.ldc` 是各版有效指令序号；`legacyOffset` 是旧版字节偏移，不能混用。窗口并列时 `competingLoads` 包含同方法的其他同窗位置，包括未管理和异文位置。
 
 | RC8 范围 | 方法 | 待查键 | RC9 普通点：已写 / 留原文 | 待定位 | 覆盖或未用 | 专用补丁 |
@@ -179,6 +185,8 @@ API `004027` 留为 `unproven`。`SalvorsTallyIntel.addBulletPoints` 按 `ruins 
 | 混淆包 | 52 | 205 | 169 / 8 | 20 | 6 | 2 |
 
 以独立留存的 Windows RC9 `post-display` 离线快照为观察对象，按原 `sealed.json` 核对所用文件，不重签。先将 12,518 个旧键与新增键分账，对照仓库稳定表和绑定重建全部 11,618 个普通点，核对位置、原文、写入与拦截分区、联审组完整性及 Tiny 反查。旧台账中的草稿不能覆盖现表，任务内 API `002265/002267/002269` 以 `ledgerDraftDiffers` 提醒差异。再从 `reviewed` 实包逐点检查 340 个普通点的读值和消费边，其中 18 个拦截点按原文检查，15 个点列有联审成员。其余 46 键仅附处置依据，不能从缺少普通绑定推断新版不存在。`possible_control` 标出 23 个目标，只是审查线索，跨方法传递的内部 ID 等仍需追踪。所有任务都保留 `crossVersion=unassessed`、`inherit=false`、`authorizeWrite=false`；实读到译文不表示译文或用途已获批准。
+
+可选的 [离线复核校验](../../para_tranz/temporary_scripts/rc8_cutover/review_notes.py)由调用方指定完整范围。`context.rc8` 和存在普通绑定时的 `rc9` 依次记录中间类、方法、描述符、有效指令序号、原文、草稿。`oldOffset` 是旧映射的字节偏移，文字证据中的反汇编偏移须按具体构建读取。校验器将上下文、处置、拦截、联审和局部槽与重放逐项比对，拒绝漏项、跨包、重绑、重复证据对和额外字段。它仅将六个文字字段输出到 `advisoryNotes`，不改变任务或候选数，不判定文字结论真伪。日常构建不读取这些建议。
 
 **名称控制项的双版反例。** 以下 12 个 API 键均有同窗竞争项。对照 RC8 预处理英文、RC8 旧译影子与 RC9 `reviewed`，分别追踪业务分支和调用方，再用真实方法离屏验证。下列结论只用于审核，不能接入普通写入。探针通过表示复现了指定快照的行为，包括已知不一致。
 
@@ -266,6 +274,8 @@ uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs `
     --window-evidence --store-evidence --output "$env:TEMP/bulk-windows"
 # $formal 为既有离线包的 formal 目录，上一级有原 sealed.json。输出须为独立新目录。
 $review = @('--window-evidence', '--store-evidence', '--review-formal', $formal)
+# 省略下行则只生成任务包，不附带复核意见。
+$review += @('--notes', 'no_consumer_review', 'docs/paratranz/jar_v3_rc8_store_reviews.json')
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs @review `
     --output "$env:TEMP/review" &&
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs @review `

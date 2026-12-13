@@ -1,0 +1,144 @@
+"""Offline notes cannot change the scope, bind a different site, or grant access."""
+
+import json
+import tempfile
+import unittest
+from copy import deepcopy
+from pathlib import Path
+
+from para_tranz.temporary_scripts.rc8_cutover import review_notes, site_bulk
+
+_SCOPE = 'no_consumer_review'
+_A, _B = 'a.jar#000001', 'a.jar#000002'
+
+
+class NoteTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.path = Path(tmp.name) / 'notes.json'
+        entries, stores = {}, {}
+        self.data = {'review': {'entries': entries}, 'stores': {'entries': stores}}
+        self.jars = {'a.jar': self.data}
+        self.rows: dict[str, dict] = {}
+        for key, ordinal in ((_A, 3), (_B, 7)):
+            source = dict(
+                owner='A',
+                method='m',
+                descriptor='()V',
+                ordinal=ordinal,
+                original='Yes',
+                draft='是',
+            )
+            store = dict(slot=2, status='unread', reads=[], kills=[20])
+            stores[key] = store
+            entries[key] = dict(
+                reason=_SCOPE,
+                source=source,
+                sourcePhysical={'legacyOffset': ordinal * 2},
+                target=dict(source, ordinal=ordinal + 1),
+                disposition='ordinary',
+                hold=None,
+                group=None,
+                targetFlags=[],
+                ledgerDraftDiffers=False,
+                targetStore=deepcopy(store),
+            )
+            self.rows[key] = dict(
+                context=review_notes.context(self.data, key),
+                evidence8=f'旧分支 {ordinal}',
+                evidence9=f'新分支 {ordinal + 1}',
+                counterexample='另一个同文分支',
+                recommendation='保留原文',
+                translation_review='区分是否可见',
+                missing='复查异常边',
+            )
+
+    def validate(self, rows, scope=_SCOPE):
+        self.path.write_text(json.dumps(rows), encoding='utf-8')
+        return review_notes.validate(self.jars, scope, self.path)
+
+    def test_advice_only_and_unbound(self):
+        task = self.data['review']['entries'][_B]
+        task.update(
+            target=None,
+            disposition='pending_locations',
+            dispositionEvidence=['A', 'm', '()V', 'ambiguous', '2'],
+        )
+        del task['targetStore']
+        context = review_notes.context(self.data, _B)
+        self.assertNotIn('rc9', context)
+        self.assertIsNone(context['store9'])
+        self.rows[_B]['context'] = context
+        before = deepcopy(self.jars)
+        notes = self.validate(self.rows)
+        self.assertEqual(self.jars, before)
+        self.assertEqual(set(notes[_B]), review_notes._FIELDS)
+        task['dispositionEvidence'] = ['removed']
+        with self.assertRaisesRegex(ValueError, 'context drift'):
+            self.validate(self.rows)
+
+    def test_inventory_scope_and_cross_jar(self):
+        for scope in ('other', 'window_tie'):
+            with self.assertRaisesRegex(ValueError, 'scope|inventory'):
+                self.validate(self.rows, scope)
+        for rows in ({_A: self.rows[_A]}, {**self.rows, 'b.jar#000001': self.rows[_A]}):
+            with self.assertRaisesRegex(ValueError, 'inventory'):
+                self.validate(rows)
+        self.jars = {'b.jar': self.data}
+        with self.assertRaisesRegex(ValueError, 'Wrong review Jar'):
+            self.validate(self.rows)
+
+    def test_no_extra_fields_or_empty_or_copied_evidence(self):
+        for change in (
+            dict(authorizeWrite=True),
+            dict(inherit=False),
+            dict(missing='  '),
+            dict(evidence9=True),
+            dict(counterexample=None),
+            {k: self.rows[_B][k] for k in ('evidence8', 'evidence9')},
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.validate({_A: {**self.rows[_A], **change}, _B: self.rows[_B]})
+        self.path.write_text('{"a": {"b": 1, "b": 2}}', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'duplicate JSON'):
+            review_notes.validate(self.jars, _SCOPE, self.path)
+
+    def test_same_text_wrong_branch_and_changed_context(self):
+        for field, value in (
+            ('rc8', self.rows[_B]['context']['rc8']),
+            ('rc9', self.rows[_B]['context']['rc9']),
+            ('rc9', ['A', 'm', '()V', 4, 'No', '否']),
+            ('oldOffset', 9),
+            ('hold', 'format'),
+            ('group', {'members': [_A, _B]}),
+            ('ledgerDraftDiffers', 0),
+            ('flags', ['possible_control']),
+            ('store8', dict(self.rows[_A]['context']['store8'], slot=4)),
+            ('store9', dict(self.rows[_A]['context']['store9'], reads=[8])),
+        ):
+            rows = deepcopy(self.rows)
+            rows[_A]['context'][field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'drift'):
+                self.validate(rows)
+
+    def test_cli_inputs_rejected_before_probe(self):
+        root = self.path.parent
+        arg = [_SCOPE, str(root)]
+        for formal, notes in (
+            (None, [arg]),
+            (root, [arg, arg]),
+            (root, [['bad', str(root)]]),
+        ):
+            with self.assertRaisesRegex(ValueError, 'formal input|review scope'):
+                site_bulk.replay(
+                    root,
+                    root,
+                    root,
+                    root,
+                    root,
+                    root,
+                    'cp',
+                    review_formal=formal,
+                    notes=notes,
+                )
