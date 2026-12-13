@@ -1194,6 +1194,9 @@ def main() -> None:
         from para_tranz.temporary_scripts.rc9_addtext_paragraphs.guards import (
             verify_overlay as verify_paragraphs,
         )
+        from para_tranz.temporary_scripts.rc9_anh_amounts.guards import (
+            verify_audit_overlay as verify_anh_amounts,
+        )
         from para_tranz.temporary_scripts.rc9_anh_delivery.guards import (
             verify_overlay as verify_anh_delivery,
         )
@@ -1263,6 +1266,7 @@ def main() -> None:
         verify_assignments(inventory, stock, overlay, receipts)
         verify_revised_reuse(inventory, stock, overlay, receipts)
         verify_revised_scripts(inventory, stock, overlay, receipts)
+        verify_anh_amounts(inventory, stock, overlay, receipts)
         verify_followup_scripts(inventory, stock, overlay, receipts)
         verify_withdrawal(inventory, stock, overlay, receipts)
         verify_paired(inventory, stock, overlay, receipts)

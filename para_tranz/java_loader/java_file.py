@@ -68,9 +68,12 @@ class JavaSourceFile(DataFile):
         path: Union[str, Path],
         include_strings: Optional[List[Union[str, dict]]] = None,
         type: str = 'java',
+        *,
+        original_path: Path | None = None,
+        translation_path: Path | None = None,
         **kwargs,
     ):
-        super().__init__(path, type)
+        super().__init__(path, type, original_path, translation_path)
         self.map_item = JavaMapItem(
             type=type, path=str(path), include_strings=include_strings or []
         )

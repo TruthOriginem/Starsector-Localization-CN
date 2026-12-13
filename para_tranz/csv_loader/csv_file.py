@@ -1,7 +1,5 @@
 import re
-from _csv import reader, writer
 from ast import literal_eval
-from csv import DictReader
 from dataclasses import asdict
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Set, Tuple, Union
@@ -12,6 +10,7 @@ from para_tranz.config import (
     IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS,
     REMOVE_TRANSLATION_WHEN_ORIGINAL_IS_EMPTY,
 )
+from para_tranz.csv_loader import csv_preserve
 from para_tranz.csv_loader.csv_util import (
     rules_csv_count_highlight_commands,
     rules_csv_extract_highlight_targets_from_script,
@@ -28,7 +27,6 @@ from para_tranz.utils.util import (
     contains_english,
     make_logger,
     relative_path,
-    replace_weird_chars,
     should_write_translation,
 )
 
@@ -301,34 +299,16 @@ class CsvFile(DataFile):
     def save_file(self) -> None:
         self.validate_before_save()
 
-        with open(
-            self.translation_path,
-            'r',
-            errors='surrogateescape',
-            newline='',
-            encoding='utf-8',
-        ) as f:
-            csv = reader(f, strict=True)
-            real_column_names = csv.__next__()
-
-        # 部分csv的空列会被DictReader丢弃；为与源文件保持一致，根据原文件重新添加。
-        real_column_index = {
-            col: real_column_names.index(col) for col in self.column_names if col
-        }
-
-        rows = [real_column_names]
-
-        for dict_row in self.translation_data:
-            row = ['' for _ in range(len(real_column_names))]
-            for col, value in dict_row.items():
-                if col:
-                    # 将csv行内的\n替换为\r\n，避免写入时整个文件变成LF换行。
-                    # 将读取csv时使用的^n替换回\\n
-                    value = value.replace('^n', '\\n').replace('\n', '\r\n')
-                    row[real_column_index[col]] = value
-            rows.append(row)
-        with open(self.translation_path, 'w', newline='', encoding='utf-8') as f:
-            writer(f, strict=True).writerows(rows)
+        ids = self.id_column_name
+        result = csv_preserve.render(
+            self._source,
+            self.translation_data,
+            self.translation_id_data,
+            [ids] if isinstance(ids, str) else ids,
+            set(self.text_column_names),
+        )
+        csv_preserve.save(self.translation_path, self._source, result)
+        self._source = result
 
     # 检查当前数据的有效性，在读取完数据后调用
     def validate_after_load(self):
@@ -379,9 +359,11 @@ class CsvFile(DataFile):
             f'{len(self.original_data)} 行原文数据，其中未被注释且不为空的行数为 '
             f'{len(self.original_id_data)}'
         )
+        self._source = b''
         if self.translation_path.exists():
-            _, self.translation_data, self.translation_id_data = self.load_csv(
-                self.translation_path, self.id_column_name
+            self._source = self.translation_path.read_bytes()
+            _, self.translation_data, self.translation_id_data = self._parse_csv(
+                self.translation_path, self.id_column_name, self._source
             )
             self.logger.info(
                 f'从 {relative_path(self.translation_path)} 中加载了 '
@@ -401,42 +383,43 @@ class CsvFile(DataFile):
         :param id_column_name: id列名称，只有一列的话传入列名，有多列传入列名list
         :return: (列名列表, 数据list, id列内容到数据的映射dict)
         """
+        return cls._parse_csv(path, id_column_name, path.read_bytes())
+
+    @classmethod
+    def _parse_csv(
+        cls, path: Path, id_column_name: Union[str, List[str]], source: bytes
+    ) -> Tuple[List[str], List[Dict], Dict[Tuple, Dict]]:
         data = []
         id_data = {}
-        with open(path, 'r', errors='surrogateescape', encoding='utf-8') as csv_file:
-            # 替换不可识别的字符，并将原文中的 \n 转换为 ^n，以与csv中的直接换行进行区分
-            csv_lines = [
-                replace_weird_chars(line).replace('\\n', '^n') for line in csv_file
-            ]
-            rows: List[Dict[str, str]] = list(DictReader(csv_lines))
-            if not rows:
-                raise ValueError(f'文件 {path} 为空或缺少数据行')
-            columns = list(rows[0].keys())
-            for i, row in enumerate(rows):
-                if isinstance(id_column_name, str):
-                    row_id = tuple([row[id_column_name]])
-                else:  # 存在多个 id column
-                    row_id = tuple([row[id] for id in id_column_name])
+        rows = list(csv_preserve.projected_rows(source, missing=None))
+        if not rows:
+            raise ValueError(f'文件 {path} 为空或缺少数据行')
+        columns = list(rows[0].keys())
+        for i, row in enumerate(rows):
+            if isinstance(id_column_name, str):
+                row_id = tuple([row[id_column_name]])
+            else:  # 存在多个 id column
+                row_id = tuple([row[id] for id in id_column_name])
 
-                # 检查行内数据长度是否与文件一致
-                for col in row:
-                    if row[col] is None:
-                        row[col] = ''
-                        cls.logger.warning(
-                            f'文件 {path} 第 {i} 行 {id_column_name}="{row_id}" 内的值'
-                            f'数量不够，可能是缺少逗号'
-                        )
+            # 检查行内数据长度是否与文件一致
+            for col in row:
+                if row[col] is None:
+                    row[col] = ''
+                    cls.logger.warning(
+                        f'文件 {path} 第 {i} 行 {id_column_name}="{row_id}" 内的值'
+                        f'数量不够，可能是缺少逗号'
+                    )
 
-                first_column = row[columns[0]]
-                # 只在 id-row mapping 中存储没有被注释, 且不为空的行
-                if not first_column.startswith('#') and any(row_id):
-                    if row_id in id_data:
-                        raise ValueError(
-                            f'文件 {path} 第 {i} 行 {id_column_name}="{row_id}" 的值在'
-                            f'文件中不唯一'
-                        )
-                    id_data[row_id] = row
-                data.append(row)
+            first_column = row[columns[0]]
+            # 只在 id-row mapping 中存储没有被注释, 且不为空的行
+            if not first_column.startswith('#') and any(row_id):
+                if row_id in id_data:
+                    raise ValueError(
+                        f'文件 {path} 第 {i} 行 {id_column_name}="{row_id}" 的值在'
+                        f'文件中不唯一'
+                    )
+                id_data[row_id] = row
+            data.append(row)
         return columns, data, id_data
 
     @classmethod
