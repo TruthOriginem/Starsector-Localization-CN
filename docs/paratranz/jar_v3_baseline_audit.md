@@ -122,6 +122,7 @@ javac -encoding UTF-8 --release 17 -cp ($asm -join ';') -d $classes `
     "$src/main/java/org/fossic/starsector/preprocessing/LiteralUseEvidence.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/AuditRc8FormatUses.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/Rc8TooltipArguments.java" `
+    "$src/test/java/org/fossic/starsector/preprocessing/Rc8HighlightProbe.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/Rc8PercentPrefix.java"
 if ($LASTEXITCODE) { throw '探针编译失败' }
 $env:RC8_PROBE_CLASSPATH = (@($classes) + $asm) -join ';'
@@ -131,7 +132,9 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
     --probe-classpath $env:RC8_PROBE_CLASSPATH --output (Join-Path $env:TEMP 'audit')
 ```
 
-只做静态分诊时跳过编译并省略 `--probe-classpath`，此时 `formatProbe` 为 `null`。启用时只读配套的 `$shadow/result` 两个影子 Jar，按物理类、方法、描述符和有效指令序号核对字符串 `ldc` 及其旧译，再追踪方法内的数据流。不要传入原版或 RC9 Jar。上述类路径也可让 `unittest discover -s para_tranz/temporary_scripts/rc8_cutover` 运行独立 JDK 夹具，验证中文判等、空串、提示文本的实参数组及译文不匹配时整批拒绝。
+只做静态分诊时跳过编译并省略 `--probe-classpath`，此时 `formatProbe` 为 `null`。启用时只读配套的 `$shadow/result` 两个影子 Jar，按物理类、方法、描述符和有效指令序号核对字符串 `ldc` 及其旧译，再追踪方法内的数据流。不要用原版或 RC9 Jar 替代影子 Jar。上述类路径也可让 `unittest discover -s para_tranz/temporary_scripts/rc8_cutover` 运行独立 JDK 夹具，验证中文判等、空串、提示文本的实参数组及译文不匹配时整批拒绝。
+
+只在受信的 Windows RC8 环境中，给上述命令加 `--probe-highlights` 并换用全新输出目录，可对照 `game data/` 和 `$shadow/game-rc8/starsector-core/` 的 `fs.common_obf.jar`。后者须含预处理补丁，且同目录须有 `lwjgl.jar`、`lwjgl_util.jar` 和 `log4j-1.2.9.jar`。仅运行匹配器的独立 JDK 17 子进程使用 `-Xverify:none`，因为 `while.new` 等带点成员名无法通过标准校验。探针核对类来源、补丁标识、正负控及两端逐字符结果，任一冲突均不交付报告。这不计入开启验证的 JVM 验收。运行对应的实包单测还需设置 `$env:RC8_SHADOW = $shadow` 和 `$env:RC8_PROBE_HIGHLIGHTS = '1'`。
 
 输出目录必须不存在。成功仅交付 `rehearsal.json`，按 Jar 列出旧新文件名、逐键去向、旧状态、空译标记及默认写入校验的首个拒绝原因。**命令成功表示对账和拒绝行为符合预期，不表示允许切换。** 报告不含可导入的词条数组，临时快照和试写清单在交付前清理。没有调用平台、生成正式 ID 或写入游戏 Jar。
 
@@ -169,13 +172,17 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 **提示文本的格式参数与高亮词须分开核对。** 在 1,118 条 `wrapped_placeholders` 中，仅对无风险标志、不与其他被拒键共用参数、唯一终点是 `TooltipMakerAPI.addPara` 单色或双色重载首个文本参数的 417 条追加 `uses.tooltipArguments`，按 Jar 汇总到 `formatProbe.tooltipArguments`。其余 701 条不外推。探针用字节码核对直接加载、内联 `String[]` 长度和每个槽位的写入指令，再以不同样本值调用 `String.format`。遇到间接来源、无法证明的数组或分支，单列未决；缺行、重复、位置或签名冲突则拒绝交付。
 
-两份 RC8 影子 Jar 中，`StandardTooltipV2Expandable` 的单色重载转调双色重载。数组非 `null` 时先格式化正文，再将**原数组**交给高亮逻辑；`null` 跳过两步。高亮匹配接受花括号作词界，该步骤不剥除花括号。下表只核对长度为 1 至 5 的数组及样本替换结果，未验证实际动态值相同、为空或重复时的命中位置，也未验证屏幕上的括号和换行。不得据此增删括号、参数或恢复旧审核状态。
+`StandardTooltipV2Expandable` 的单色重载转调双色重载。数组非 `null` 时先格式化正文，再将**原数组**交给高亮逻辑；`null` 跳过两步。普通 `addPara` 的单花括号可作词界，匹配时仍留在文本里。`addParaWithMarkup` 另行解析双花括号，不能互推。
 
 | 样本结果 | API | 混淆 Jar | 复核重点 |
 | --- | ---: | ---: | --- |
 | 按序替换且全部带花括号 | 399 | 10 | 仍须核对变量含义、数值方向和适用条件。 |
-| 首项未包裹 | 6 | 0 | `001189` 至 `001191` 首项在句首；`006168`、`006328`、`006354` 的首项紧邻负号，须核实实际高亮边界。 |
-| 末项为固定高亮词候选 | 2 | 0 | `003464` 的“单一商品”和 `006946` 的“一半”均为第 3 项。正文只有两个 `%s`，固定词在模板中唯一且两侧留空格，不能当作漏掉第 3 个占位符。 |
+| 首项未包裹 | 6 | 0 | `001189` 至 `001191` 首项在句首；`006168`、`006328`、`006354` 的首项紧邻负号。带符号、百分比及上限的样本均按预期命中，模板中的负号不属于高亮范围。 |
+| 末项为固定高亮词 | 2 | 0 | `003464` 的“单一商品”来自 `003466`，`006946` 的“一半”来自 `006947`。按第三槽实际加载点核对同类、同方法、描述符、指令及译文，均命中正文中唯一的固定词。保留两个 `%s`，不要补第三个。 |
+
+`--probe-highlights` 将 `String.format` 的实测文本交给原版、预处理版匹配器的文本 setter 和高亮方法，按模板插入位置独立计算 UTF-16 预期范围，对照掩码和槽号。两端各 1,870 组结果一致，逐键见 `uses.tooltipArguments.highlights`，汇总见 `formatProbe.highlights`。417 条分别测试不同值和首项空串，97 条多占位模板另测相同值及数字前缀（`1`、`10` 等），表中 8 个例外再测代表值，均符合预期。空串不占高亮槽；同值从上次命中末尾继续找。负控 `10 {10}` 只传一个 `10` 会先亮正文里的数字，不能仅凭命中次数判定位置正确。
+
+**保留原有分隔符交译审。** 在仅用于对照的样本中，直接去掉 `{%s}` 的括号会使 182 条至少漏亮一处（API 180、混淆 Jar 2）；换成两侧空格时 417 条均命中。空格会改变排版，不能据此批量替换。以上未运行完整界面、加载字体或绘制画面，不能证明括号不可见、换行正确或实际颜色有区分，也不覆盖全部动态值。格式守卫和旧状态继承限制均不变。
 
 | 重点复核的临时键 | 处置依据与待审决策 |
 | --- | --- |

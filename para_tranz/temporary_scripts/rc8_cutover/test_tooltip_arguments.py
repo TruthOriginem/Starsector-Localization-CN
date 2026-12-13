@@ -85,6 +85,12 @@ class TooltipTest(unittest.TestCase):
             HEADER + ROW.replace('10,14', '11,14'),
             HEADER + ROW.replace('6\t2\t10,14', '5\t2\t9,13'),
             HEADER
+            + ROW.replace('wrapped_in_order', 'literal_highlight_candidate:12:QQ=='),
+            HEADER
+            + ROW.replace('wrapped_in_order', 'literal_highlight_candidate:14:QQ=='),
+            HEADER + ROW.replace('wrapped_in_order', 'literal_highlight_candidate:13:'),
+            HEADER + ROW.replace('wrapped_in_order', 'wrapped_in_order:13:QQ=='),
+            HEADER
             + ROW.replace(
                 '2\t10,14\twrapped_in_order', '1\t14\tliteral_highlight_candidate'
             ),
@@ -190,3 +196,4 @@ class TooltipTest(unittest.TestCase):
                 result['tooltipArguments'], {'literal_highlight_candidate': 1}
             )
             self.assertEqual(review['uses']['tooltipArguments']['length'], 2)
+            self.assertEqual(review['uses']['tooltipArguments']['literal'], '一半')

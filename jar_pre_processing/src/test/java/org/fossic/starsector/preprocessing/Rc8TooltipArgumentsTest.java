@@ -162,7 +162,7 @@ final class Rc8TooltipArgumentsTest {
         for (var row : List.of(
                 new Object[] {"{%s}{%s}", 2, "wrapped_in_order"},
                 new Object[] {"{%s}", 2, "unused_argument"},
-                new Object[] {"{%s} value1 ", 2, "literal_highlight_candidate"},
+                new Object[] {"{%s} value1 ", 2, "literal_highlight_candidate:12:dmFsdWUx"},
                 new Object[] {"{%s} value1 value1 ", 2, "unused_argument"},
                 new Object[] {"{%s}{%s}", 1, "format_error"},
                 new Object[] {"%s", 1, "unwrapped"},

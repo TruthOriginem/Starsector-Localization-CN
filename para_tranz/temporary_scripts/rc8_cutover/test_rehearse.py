@@ -152,6 +152,17 @@ class RehearsalTest(unittest.TestCase):
         )
         self.assertEqual(list(self.root.iterdir()), [self.inputs])
 
+    def test_highlight_probe_requires_verified_sites_and_both_renderers(self):
+        with self.assertRaisesRegex(ValueError, 'probe-classpath'):
+            self.execute(probe_highlights=True)
+        with (
+            patch.object(run, 'trace', return_value={}),
+            patch.object(run.highlights, 'probe', side_effect=ValueError('renderer')),
+            self.assertRaisesRegex(ValueError, 'renderer'),
+        ):
+            self.execute(probe_classpath='classes', probe_highlights=True)
+        self.assertEqual(list(self.root.iterdir()), [self.inputs])
+
     def test_context_cannot_be_silently_carried_over_from_v2(self):
         export = run.v3_snapshot.export_snapshot
 

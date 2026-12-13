@@ -132,7 +132,8 @@ final class Rc8TooltipArguments {
                 if (i > 0 && i == length - 1 && input instanceof LdcInsnNode literal
                         && literal.cst instanceof String word && !word.isBlank()
                         && text.contains(" " + word + " ") && text.indexOf(word) == text.lastIndexOf(word))
-                    return "literal_highlight_candidate";
+                    return "literal_highlight_candidate:" + ops.indexOf(input) + ":" + Base64.getEncoder().encodeToString(
+                            word.getBytes(java.nio.charset.StandardCharsets.UTF_8));
                 return "unused_argument";
             }
             if (hit < pos || hit != rendered.lastIndexOf(value)) return "reordered_or_repeated";

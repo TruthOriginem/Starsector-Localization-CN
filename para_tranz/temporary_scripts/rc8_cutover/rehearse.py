@@ -13,6 +13,7 @@ from para_tranz.jar_loader import v3_snapshot
 from para_tranz.temporary_scripts import audit_rc8_shadow_origins as origins
 from para_tranz.temporary_scripts.audit_rc8_shadow_origins import read_json, require
 
+from . import highlights
 from .format_audit import diagnose
 from .format_uses import trace
 from .legacy import read_legacy
@@ -106,6 +107,7 @@ def _prepare(
     snapshot: Path,
     work: Path,
     probe_classpath: str | None,
+    probe_highlights: bool = False,
 ) -> tuple[list[dict], list[dict], dict]:
     legacy = read_legacy(snapshot, jar, report)
     resolved = origins.verify_jar(shadow, report, jar, links)
@@ -167,6 +169,16 @@ def _prepare(
     probe = None
     if probe_classpath is not None:
         probe = trace(probe_classpath, shadow / 'result' / jar, work, reviews, resolved)
+        if probe_highlights:
+            probe['highlights'] = highlights.probe(
+                probe_classpath, shadow, work, reviews, resolved
+            )
+            cases = probe['highlights']['cases']
+            require(
+                sum(cases['distinct'].values()) == {API: 407, OBF: 10}[jar]
+                and sum(cases.get('example', {}).values()) == (8 if jar == API else 0),
+                f'{jar}: RC8 renderer coverage drift',
+            )
     rows = []
     for old_key, old in legacy.items():
         key = mapping.get(old_key)
@@ -257,8 +269,10 @@ def rehearse(
     output: Path,
     *,
     probe_classpath: str | None = None,
+    probe_highlights: bool = False,
 ) -> dict:
     """Publish one non-importable report outside the repository and input trees."""
+    require(not probe_highlights or bool(probe_classpath), 'Missing --probe-classpath')
     output = isolated_output(
         output, shadow, snapshot, api_report.parent, obf_report.parent
     )
@@ -281,6 +295,7 @@ def rehearse(
                 snapshot / filename,
                 work,
                 probe_classpath,
+                probe_highlights,
             )
         count = _roundtrip(before, additions, area)
         report = {
@@ -304,6 +319,11 @@ def main() -> None:
     parser.add_argument(
         '--probe-classpath',
         help='Run compiled AuditRc8FormatUses against shadow/result',
+    )
+    parser.add_argument(
+        '--probe-highlights',
+        action='store_true',
+        help='Run trusted RC8 matchers in isolated JDK 17 children (-Xverify:none)',
     )
     result = rehearse(**vars(parser.parse_args()))
     for jar, stats in result['files'].items():

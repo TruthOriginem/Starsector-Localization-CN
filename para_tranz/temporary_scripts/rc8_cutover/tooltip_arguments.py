@@ -1,5 +1,7 @@
 """Narrow read-only diagnostics for plain RC8 TooltipMakerAPI format arguments."""
 
+import base64
+
 from para_tranz.temporary_scripts.audit_rc8_shadow_origins import require
 
 _HEADER = 'key\tldc\tcall\tcolors\tstatus\tarray\tlength\tstores\tformat'
@@ -68,6 +70,20 @@ def parse_arguments(
         if status == 'inline':
             array, count = _natural(start), _natural(length)
             indexes = [_natural(i) for i in stores.split(',')] if stores else []
+            sample, separator, payload = sample.partition(':')
+            if sample == 'literal_highlight_candidate':
+                position, payload = payload.split(':')
+                ordinal = _natural(position)
+                word = base64.b64decode(payload, validate=True).decode('utf-8')
+                require(
+                    bool(word.strip())
+                    and len(indexes) >= 2
+                    and indexes[-2] + 2 < ordinal < indexes[-1],
+                    f'Invalid tooltip literal: {key}',
+                )
+                info.update(literal=word, literalLdc=ordinal)
+            else:
+                require(not separator, f'Unexpected tooltip literal: {key}')
             require(
                 expected[0] < array < expected[1]
                 and count == len(indexes)
