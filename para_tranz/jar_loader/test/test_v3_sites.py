@@ -163,6 +163,68 @@ class SiteResolutionTests(unittest.TestCase):
             self.resolve(request, loads)['one.jar#000001'].status, 'ambiguous_same_text'
         )
 
+    def test_argument_and_predicate_are_independent_required_evidence(self):
+        basic = dict(
+            anchor(uses=['185:2:false']), kind='ldc-flow', flow=['D:185:2:false:(RR)R']
+        )
+        keyed = dict(basic, argument='$PlayerSirOrMadam')
+        yes, no = dict(keyed, isMale=True), dict(keyed, isMale=False)
+        other = dict(no, argument='$playerSirOrMadam')
+        loads = self.scan([(48, '原文', yes), (37, '原文', no), (1, '原文', other)])
+
+        def lookup(witness, scan):
+            request = self.baseline({'000001': candidate(site(evidence=witness))})
+            return self.resolve(request, scan)['one.jar#000001']
+
+        for weak in basic, keyed:
+            self.assertEqual(lookup(weak, loads).status, 'ambiguous_same_text')
+        self.assertEqual(lookup(other, loads).proof, 'argument')
+        self.assertEqual(lookup(no, loads).proof, 'branch')
+        self.assertEqual(lookup(no, loads).loads, (loads[1],))
+        self.assertEqual(json.loads(json.dumps(loads[1].anchor.render())), no)
+        self.assertEqual(lookup(no, loads[::2]).status, 'missing_anchor')
+        self.assertEqual(
+            lookup(no, self.scan([(37, '原文', keyed)])).status, 'missing_anchor'
+        )
+        changed = self.scan([(37, '改源', no), (48, '原文', yes)])
+        self.assertEqual(lookup(no, changed).status, 'changed_source')
+        duplicate = self.scan([(37, '改源', no), (48, '原文', no)])
+        self.assertEqual(lookup(no, duplicate).status, 'ambiguous_shape')
+
+    def test_argument_schema_checks_origin_and_branch_type(self):
+        token = dict(
+            anchor(uses=['185:2:false']), kind='ldc-flow', flow=['D:185:2:false:(TRF)V']
+        )
+        resource = dict(
+            anchor(uses=['183:2:false']),
+            kind='ldc-flow',
+            flow=['D:183:2:false:(TT)V'],
+            argument='deposit:ore',
+        )
+        sim = dict(
+            resource, flow=['D:183:2:false:(TTTZTT)V'], argument='sim:AGGRO_DEFAULT'
+        )
+        for good in (dict(token, argument='$name', isMale=False), resource, sim):
+            self.assertEqual(
+                self.scan([(1, '原文', good)])[0].anchor.argument, good['argument']
+            )
+        for bad in (
+            dict(token, isMale=True),
+            dict(token, argument='$'),
+            dict(token, argument=None),
+            dict(token, argument='$name', isMale=0),
+            dict(token, argument='$name', isMale=None),
+            dict(token, argument='$name', enumName='X'),
+            dict(token, argument='deposit:ore'),
+            dict(resource, isMale=False),
+            dict(resource, argument='deposit:Rare Ore'),
+            dict(resource, argument='$name'),
+            dict(sim, argument='sim:lower'),
+            dict(sim, uses=['183:1:false'], flow=['D:183:1:false:(TTTZTT)V']),
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.scan([(1, '原文', bad)])
+
     def test_bad_flow_evidence_is_rejected(self):
         for flow in (
             [],

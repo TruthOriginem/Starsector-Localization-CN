@@ -50,6 +50,23 @@ def _enum_use(flow: tuple[str, ...] | None) -> bool:
     return 2 <= position < len(arguments) and arguments[position] == 'T'
 
 
+def _argument_use(
+    argument: object, flow: tuple[str, ...] | None, branch: object
+) -> bool:
+    if not isinstance(argument, str) or not flow or len(flow) != 1:
+        return False
+    if re.fullmatch(r'\$[A-Za-z][A-Za-z0-9_]*', argument):
+        return flow[0] in ('D:185:2:false:(RR)R', 'D:185:2:false:(TRF)V')
+    if branch is not None:
+        return False
+    if re.fullmatch('sim:[A-Z][A-Z0-9_]*', argument):
+        return bool(re.fullmatch(r'D:183:[23]:false:\(TTT(?:T|ZTT)\)V', flow[0]))
+    return (
+        bool(re.fullmatch('deposit:[a-z][a-z0-9_]*', argument))
+        and flow[0] == 'D:183:2:false:(TT)V'
+    )
+
+
 def _fields(value: object, names: str) -> dict:
     if not isinstance(value, dict) or value.keys() != set(names.split()):
         raise ValueError(f'Expected exactly these site fields: {names}')
@@ -86,18 +103,24 @@ class Anchor:
     uses: tuple[str, ...]
     flow: tuple[str, ...] | None = None
     enum_name: str | None = None
+    argument: str | None = None
+    is_male: bool | None = None
 
     def context(self) -> Anchor:
         return Anchor(self.before, self.after, self.uses)
 
     def render(self) -> dict:
-        value = dict(
+        value: dict[str, object] = dict(
             kind='ldc-context', before=self.before, after=self.after, uses=self.uses
         )
         if self.flow is not None:
             value.update(kind='ldc-flow', flow=self.flow)
         if self.enum_name is not None:
             value['enumName'] = self.enum_name
+        if self.argument is not None:
+            value['argument'] = self.argument
+        if self.is_male is not None:
+            value['isMale'] = self.is_male
         return value
 
     @classmethod
@@ -105,7 +128,13 @@ class Anchor:
         enriched = isinstance(raw, dict) and raw.get('kind') == 'ldc-flow'
         fields = 'kind before after uses'
         if enriched:
-            fields += ' flow enumName' if 'enumName' in raw else ' flow'
+            fields += ' flow'
+            if 'enumName' in raw:
+                fields += ' enumName'
+            elif 'argument' in raw:
+                fields += ' argument'
+                if 'isMale' in raw:
+                    fields += ' isMale'
         obj = _fields(raw, fields)
         uses = obj['uses']
         if not (
@@ -123,8 +152,20 @@ class Anchor:
             and _enum_use(flow)
         ):
             raise ValueError('Invalid enum witness')
+        argument = obj.get('argument')
+        branch = obj.get('isMale')
+        if 'isMale' in obj and type(branch) is not bool:
+            raise ValueError('Invalid token branch')
+        if 'argument' in obj and not _argument_use(argument, flow, branch):
+            raise ValueError('Invalid argument witness')
         return cls(
-            _opcodes(obj['before']), _opcodes(obj['after']), tuple(uses), flow, name
+            _opcodes(obj['before']),
+            _opcodes(obj['after']),
+            tuple(uses),
+            flow,
+            name,
+            argument,
+            branch,
         )
 
 
@@ -198,6 +239,14 @@ def _match(
         if len(matches) > 1:
             proof = 'enum'
         matches = [m for m in matches if m.anchor.enum_name == anchor.enum_name]
+    if anchor.argument is not None:
+        if len(matches) > 1:
+            proof = 'argument'
+        matches = [m for m in matches if m.anchor.argument == anchor.argument]
+    if anchor.is_male is not None:
+        if len(matches) > 1:
+            proof = 'branch'
+        matches = [m for m in matches if m.anchor.is_male is anchor.is_male]
     if not matches:
         return Result('missing_anchor')
     if not anchor.uses:

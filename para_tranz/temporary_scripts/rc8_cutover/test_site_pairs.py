@@ -86,20 +86,20 @@ class SitePairTest(unittest.TestCase):
                 (
                     sp.API,
                     13470,
-                    5991,
-                    997,
-                    462,
+                    6065,
+                    950,
+                    435,
                     18,
-                    dict(context=5936, flow=36, enum=19),
+                    dict(context=5936, flow=36, enum=19, argument=18, branch=56),
                 ),
                 (
                     sp.OBF,
                     8789,
-                    3802,
-                    909,
+                    3804,
+                    907,
                     295,
                     44,
-                    dict(context=3674, flow=17, enum=111),
+                    dict(context=3674, flow=17, enum=111, argument=2),
                 ),
             ):
                 positive = first['jars'][jar]
@@ -123,6 +123,17 @@ class SitePairTest(unittest.TestCase):
                             rejected['entries'][key]['status'], 'changed_source', key
                         )
             api_entries = first['jars'][sp.API]['entries']
+            for n, index, proof in (
+                ('000201', 171, 'argument'),
+                ('000456', 158, 'branch'),
+                ('000466', 209, 'branch'),
+                ('005115', 16, 'branch'),
+                ('005125', 67, 'branch'),
+            ):
+                self.assertEqual(
+                    api_entries[f'{sp.API}#{n}'],
+                    dict(status='unique', ordinals=[index], proof=proof),
+                )
             for n, index in (('000011', 84), ('000012', 92)):
                 self.assertEqual(
                     api_entries[f'{sp.API}#{n}'],
@@ -131,6 +142,11 @@ class SitePairTest(unittest.TestCase):
             for n in ('004806', '004807', '004808', '004813'):
                 self.assertEqual(
                     api_entries[f'{sp.API}#{n}']['status'], 'ambiguous_same_text'
+                )
+            # Simulator and autofit IDs come from fields, not literal arguments.
+            for n in ('000283', '000315', '007369'):
+                self.assertEqual(
+                    api_entries[f'{sp.API}#{n}']['status'], 'ambiguous_shape'
                 )
             self.assertEqual(api_entries[sp.API + '#006958']['ordinals'], [5])
             obf_entries = first['jars'][sp.OBF]['entries']

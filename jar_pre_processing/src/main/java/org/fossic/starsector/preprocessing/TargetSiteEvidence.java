@@ -165,17 +165,20 @@ public final class TargetSiteEvidence {
         }
         var evidence = LiteralUseEvidence.analyze(mapping.owner, method, sites);
         var constants = EnumSiteWitness.collect(owner, method, real, evidence);
+        var arguments = ArgumentWitness.collect(real, evidence);
+        var branches = TokenBranchWitness.collect(method, real, evidence, arguments);
         String descriptor = remapper.mapMethodDesc(mapping.desc);
         for (int site : sites) {
             String original = (String) ((LdcInsnNode) real.get(site)).cst;
             writer.write(mapping.targetOwner + "\t" + mapping.targetName + "\t" + descriptor + "\t" + site + "\t"
-                    + encode(original) + "\t" + encode(anchor(real, site, evidence.get(site), constants.get(site))));
+                    + encode(original) + "\t" + encode(anchor(real, site, evidence.get(site), constants.get(site),
+                            arguments.get(site), branches.get(site))));
             writer.newLine();
         }
     }
 
     private static String anchor(List<AbstractInsnNode> real, int site, List<LiteralUseEvidence.Edge> edges,
-            String enumName) {
+            String enumName, String argument, Boolean isMale) {
         StringBuilder result = new StringBuilder("{\"kind\":\"ldc-flow\",\"before\":[");
         appendOpcodes(result, real, Math.max(0, site - 6), site);
         result.append("],\"after\":[");
@@ -196,6 +199,12 @@ public final class TargetSiteEvidence {
         result.append(']');
         if (enumName != null) {
             result.append(",\"enumName\":\"").append(enumName).append('"');
+        }
+        if (argument != null) {
+            result.append(",\"argument\":\"").append(argument).append('"');
+        }
+        if (isMale != null) {
+            result.append(",\"isMale\":").append(isMale);
         }
         return result.append('}').toString();
     }
