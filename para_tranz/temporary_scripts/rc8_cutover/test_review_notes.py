@@ -122,9 +122,8 @@ class NoteTest(unittest.TestCase):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'drift'):
                 self.validate(rows)
 
-    def test_changed_branch_anchor_or_consumer(self):
+    def set_up_consumers(self, scope):
         entries = self.data['entries'] = {}
-        scope = 'flow_review'
         self.data['stores']['entries'].clear()
         for key, task in self.data['review']['entries'].items():
             edge = dict(
@@ -140,6 +139,28 @@ class NoteTest(unittest.TestCase):
             task.update(reason=scope, targetUses={'edges': [dict(edge, use=35)]})
             self.rows[key]['context'] = review_notes.context(self.data, key)
         self.validate(self.rows, scope)
+
+    def test_competitor_substitution_insertion_reordering_or_loss(self):
+        scope = 'window_tie'
+        self.data['windows'] = {
+            'entries': {
+                _A: {'competingLoads': [7, 11]},
+                _B: {'competingLoads': [3, 11]},
+            }
+        }
+        self.set_up_consumers(scope)
+        for positions in ([7, 12], [7, 9, 11], [11, 7], [7], [7, 7]):
+            rows = deepcopy(self.rows)
+            rows[_A]['context']['competingLoads'] = positions
+            with (
+                self.subTest(positions=positions),
+                self.assertRaisesRegex(ValueError, 'drift'),
+            ):
+                self.validate(rows, scope)
+
+    def test_changed_branch_anchor_or_consumer(self):
+        scope = 'flow_review'
+        self.set_up_consumers(scope)
         for field, value in (
             ('anchors', ['previous', None]),
             ('flags8', ['possible_control']),

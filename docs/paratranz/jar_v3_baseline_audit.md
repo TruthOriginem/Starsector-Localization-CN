@@ -177,7 +177,7 @@ API `004027` 留为 `unproven`。`SalvorsTallyIntel.addBulletPoints` 按 `ruins 
 - 混淆包 `003753` 的空目标路径跳过 `setText`，有目标时初值被 `TARGET: %s` 覆盖。译出初值不代表目标标签已译。
 - 混淆包 `004593–004597` 的详情方法中，五个舰级名在 RC8 槽 33 和 RC9 对应候选槽 32 均未见读取。RC9 的 `prototype.Utils` 却在字节偏移 68、75、82、89、96 独立加载英文并用于标签。交易界面的 `002202–002206` 不覆盖这里。须另查普通舰船与空间站的显示路径，不能将这五个旧键直接重绑到工具方法。
 
-**双版审查任务包。** [任务包生成器](../../para_tranz/temporary_scripts/rc8_cutover/review_packets.py)将 386 个待查键按 RC8 中间类、方法和描述符分成 102 组，便于按方法复核分支。`review.methods` 索引指向 `review.entries`。同键的 `entries`、`windows.entries`、`stores.entries` 分别提供 RC8 消费边和相邻锚点、窗口竞争位置、未见消费的局部槽证据。`sourcePhysical.instruction` 和 `physical.ldc` 是各版有效指令序号；`legacyOffset` 是旧版字节偏移，不能混用。窗口并列时 `competingLoads` 包含同方法的其他同窗位置，包括未管理和异文位置。
+**双版审查任务包。** [任务包生成器](../../para_tranz/temporary_scripts/rc8_cutover/review_packets.py)将 386 个待查键按 RC8 中间类、方法和描述符分成 102 组，便于按方法复核分支。`review.methods` 索引指向 `review.entries`。同键的 `entries`、`windows.entries`、`stores.entries` 分别提供 RC8 消费边和相邻锚点、窗口竞争位置、未见消费的局部槽证据。`sourcePhysical.instruction` 和 `physical.ldc` 是各版有效指令序号；`legacyOffset` 对应 v2 `original/` 旧包的字节偏移，不能直接查预处理包或译包。窗口并列时 `competingLoads` 包含同方法的其他同窗位置，包括未管理和异文位置，不代表同文位置全集。
 
 | RC8 范围 | 方法 | 待查键 | RC9 普通点：已写 / 留原文 | 待定位 | 覆盖或未用 | 专用补丁 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -192,7 +192,13 @@ API `004027` 留为 `unproven`。`SalvorsTallyIntel.addBulletPoints` 按 `ruins 
 - `005469/005471/005473` 的容量提示因花括号留原文，切勿与酒吧事件中已去括号的另一组混用；`007087/007088` 的旧译遗漏 `%s`，还混同了永久损坏与战斗中故障。`003692/003693` 的饱和轰炸提示漏掉灾难性破坏，句子与高亮须联审。
 - 混淆包 `002169–002172` 生成交易行 ID，分别是卖、买、买、卖。前两处属于合流组，后两处属于窗口冲突组。[交易行探针](../../jar_pre_processing/src/test/resources/v3/VerifyTradeRowIds.java)从实包读取四处前缀，在内存中执行 `J.addOrUpdateItem` 的实际查找、比较和插入片段，替换行构造与容器，止于界面更新前。RC8 英文、影子和 RC9 `reviewed` 均能在同方向复用同一行；只改一路会分裂行，强制买卖同名会合并。未验证拖放、撤销、清空或第三方依赖，四点须成组审核，不单改一个前缀。
 
-可选的 [离线复核校验](../../para_tranz/temporary_scripts/rc8_cutover/review_notes.py)由调用方指定完整范围。`context.rc8` 和存在普通绑定时的 `rc9` 依次记录中间类、方法、描述符、有效指令序号、原文、草稿。消费合流键另附左右锚点和两版可用的消费终点 `[有效序号, 操作数位置, 消费者, 是否合流]`。`oldOffset` 是旧映射的字节偏移，文字证据中的反汇编偏移须按具体构建读取。校验器将上下文、处置、拦截、联审和局部槽与重放逐项比对，拒绝漏项、跨包、重绑、重复证据对和额外字段。它仅将六个文字字段输出到 `advisoryNotes`，不改变任务或候选数，不判定文字结论真伪。日常构建不读取这些建议。
+[175 个窗口冲突键](jar_v3_rc8_window_reviews.json)包含 API 68 个、混淆包 107 个。RC9 的 160 个普通点中 147 个实读译文、13 个被拦截；另有 14 个待定位和 1 个覆盖或未使用点。三份建议合计覆盖 386 个待查键，各键只归一组。建议尚待人工审核，不计入同版唯一点或跨版获批数。
+
+- API `004593` 在拾荒者分支设置巡逻文本 `observing`。同窗有效序号 560 是海盗巡逻的 `loitering`，相邻同文 `004594` 设置旅行文本。混淆包 `002513` 恰好相反：同窗的撤退提示指向地图顶端，另一个窗口里的同文提示才同指底端，仍须按战役状态区分。
+- 混淆包 `001515–001533` 按经济事件枚举配对前后缀。贸易与走私指上月，生产与消耗指每月，库存不带周期。RC9 所查图标路径在数量小于经济单位的四分之一时跳过，悬停近似值却按五分之一取整。经济单位为 100 时，数量 25 可显示为约 20。`NON_CONSUMING` 在所查商品详情创建路径条件恒假，其他入口及贸易结算边界待查。
+- 混淆包 `004720–004723/004731/004733/004735` 的七个逗号按效果来源和百科模式分别核对，RC9 候选点仍为英文，不按序号差补绑。`004767/004768` 的严重度文字拼接后只存局部变量，未见显示；已归窗口冲突，不重复计入未追到消费组。
+
+可选的 [离线复核校验](../../para_tranz/temporary_scripts/rc8_cutover/review_notes.py)由调用方指定完整范围。`context.rc8` 和存在普通绑定时的 `rc9` 依次记录中间类、方法、描述符、有效指令序号、原文、草稿。窗口冲突键和消费合流键另附左右锚点和两版可用的消费终点 `[有效序号, 操作数位置, 消费者, 是否合流]`。窗口冲突键还须逐项匹配 `competingLoads`，即使数量不变也拒绝替换或重排。`oldOffset` 取自 `legacyOffset`。四包抽取中，386 个旧包加载点有 98 个与 RC8 `patched` 字节偏移不同，后者另有 85 个与影子包不同。例如混淆包 `004925` 的 v2 原包、预处理包、影子包和 RC9 `reviewed` 分别为 378、375、380、380。文字证据中的 `javap` 偏移须按具体构建读取，跨包对照以结构化坐标和实际分支为准。校验器将上下文、处置、拦截、联审和局部槽与重放逐项比对，拒绝漏项、跨包、重绑、重复证据对和额外字段。它仅将六个文字字段输出到 `advisoryNotes`，不改变任务或候选数，不判定文字结论真伪。日常构建不读取这些建议。
 
 **名称控制项的双版反例。** 以下 12 个 API 键均有同窗竞争项。对照 RC8 预处理英文、RC8 旧译影子与 RC9 `reviewed`，分别追踪业务分支和调用方，再用真实方法离屏验证。下列结论只用于审核，不能接入普通写入。探针通过表示复现了指定快照的行为，包括已知不一致。
 
@@ -283,6 +289,7 @@ $review = @('--window-evidence', '--store-evidence', '--review-formal', $formal)
 # 可分别省略 --notes；全部省略则只生成任务包。
 $review += @('--notes', 'no_consumer_review', 'docs/paratranz/jar_v3_rc8_store_reviews.json')
 $review += @('--notes', 'flow_review', 'docs/paratranz/jar_v3_rc8_flow_reviews.json')
+$review += @('--notes', 'window_tie', 'docs/paratranz/jar_v3_rc8_window_reviews.json')
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs @review `
     --output "$env:TEMP/review" &&
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs @review `

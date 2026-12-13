@@ -175,7 +175,16 @@ class PacketTest(unittest.TestCase):
                 for scope, name in [
                     ('no_consumer_review', 'store'),
                     ('flow_review', 'flow'),
+                    ('window_tie', 'window'),
                 ]
+            ],
+        )
+        self.assertCountEqual(
+            [key for notes in report['advisoryNotes'].values() for key in notes],
+            [
+                key
+                for data in report['jars'].values()
+                for key in data['review']['entries']
             ],
         )
         for scope, counts in (
@@ -184,6 +193,10 @@ class PacketTest(unittest.TestCase):
                 {'ordinary': 42, 'pending_locations': 10, 'overwritten_or_unused': 10},
             ),
             ('flow_review', {'ordinary': 138, 'pending_locations': 9, 'asm': 2}),
+            (
+                'window_tie',
+                {'ordinary': 160, 'pending_locations': 14, 'overwritten_or_unused': 1},
+            ),
         ):
             notes = report['advisoryNotes'][scope]
             self.assertEqual(len(notes), sum(counts.values()))

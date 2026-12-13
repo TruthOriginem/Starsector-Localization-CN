@@ -63,6 +63,8 @@ def context(data: dict, key: str) -> dict:
         )
         if task['target'] is not None:
             result['terminals9'] = _terminals(task['targetUses'])
+    if task['reason'] == 'window_tie':
+        result['competingLoads'] = data['windows']['entries'][key]['competingLoads']
     return result
 
 
