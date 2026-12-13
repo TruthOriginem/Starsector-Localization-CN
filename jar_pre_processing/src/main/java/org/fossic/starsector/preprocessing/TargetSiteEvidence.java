@@ -203,10 +203,18 @@ public final class TargetSiteEvidence {
         var arguments = ArgumentWitness.collect(real, evidence);
         var branches = TokenBranchWitness.collect(method, real, evidence, arguments);
         var options = StaticOptionWitness.collect(owner.name, method, real, evidence, fields);
-        boolean isTutorial = TutorialStageWitness.supports(owner.name, method);
-        var stageNames = isTutorial ? TutorialStageWitness.collect(owner.name, method, real, evidence, tutorial)
-                : StageBranchWitness.collect(owner.name, method, real, evidence, stages);
-        String stageKey = isTutorial ? "tutorialStage" : EventStageWitness.supports(owner.name, method) ? "eventStage" : "missionStage";
+        Map<Integer, String> roles;
+        String roleKey;
+        if (TutorialStageWitness.supports(owner.name, method)) {
+            roles = TutorialStageWitness.collect(owner.name, method, real, evidence, tutorial);
+            roleKey = "tutorialStage";
+        } else if (StageBranchWitness.supports(owner.name, method)) {
+            roles = StageBranchWitness.collect(owner.name, method, real, evidence, stages);
+            roleKey = EventStageWitness.supports(owner.name, method) ? "eventStage" : "missionStage";
+        } else {
+            roles = PatrolActionWitness.collect(owner.name, method, real, evidence);
+            roleKey = "patrolAction";
+        }
         String descriptor = remapper.mapMethodDesc(mapping.desc);
         for (int site : sites) {
             String original = (String) ((LdcInsnNode) real.get(site)).cst;
@@ -215,7 +223,7 @@ public final class TargetSiteEvidence {
             if (field == null) field = storedField(mapping, fields, real, site, edges);
             writer.write(mapping.targetOwner + "\t" + mapping.targetName + "\t" + descriptor + "\t" + site + "\t"
                     + encode(original) + "\t" + encode(anchor(real, site, edges, constants.get(site),
-                            arguments.get(site), branches.get(site), field, stageNames.get(site), stageKey)));
+                            arguments.get(site), branches.get(site), field, roles.get(site), roleKey)));
             writer.newLine();
         }
     }
@@ -233,7 +241,7 @@ public final class TargetSiteEvidence {
     }
 
     private static String anchor(List<AbstractInsnNode> real, int site, List<LiteralUseEvidence.Edge> edges,
-            String enumName, String argument, Boolean isMale, String field, String stage, String stageKey) {
+            String enumName, String argument, Boolean isMale, String field, String role, String roleKey) {
         StringBuilder result = new StringBuilder("{\"kind\":\"ldc-flow\",\"before\":[");
         appendOpcodes(result, real, Math.max(0, site - 6), site);
         result.append("],\"after\":[");
@@ -264,8 +272,8 @@ public final class TargetSiteEvidence {
         if (field != null) {
             result.append(",\"field\":\"").append(field).append('"');
         }
-        if (stage != null) {
-            result.append(",\"").append(stageKey).append("\":\"").append(stage).append('"');
+        if (role != null) {
+            result.append(",\"").append(roleKey).append("\":\"").append(role).append('"');
         }
         return result.append('}').toString();
     }

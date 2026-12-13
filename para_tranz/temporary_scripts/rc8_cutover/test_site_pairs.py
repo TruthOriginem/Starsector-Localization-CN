@@ -86,9 +86,9 @@ class SitePairTest(unittest.TestCase):
                 (
                     sp.API,
                     13470,
-                    6323,
-                    735,
-                    392,
+                    6337,
+                    733,
+                    380,
                     18,
                     dict(
                         context=5936,
@@ -100,6 +100,7 @@ class SitePairTest(unittest.TestCase):
                         stage=127,
                         event=12,
                         tutorial=27,
+                        patrol=14,
                     ),
                 ),
                 (
@@ -156,6 +157,33 @@ class SitePairTest(unittest.TestCase):
                     dict(status='unique', ordinals=[index], proof='enum'),
                 )
             sites = sp.read_json(pairs / f'{sp.API}.sites.json')['entries']
+            for side, first_key, ordinals in (
+                ('pirate', 1835, (47, 63, 73, 87, 99, 110, 116, 129, 139)),
+                ('regular', 1844, (145, 161, 171, 185, 197, 208, 214, 227, 237)),
+            ):
+                roles = (
+                    'prepare',
+                    'travelTo',
+                    'travel',
+                    'objective',
+                    'jumpPoint',
+                    'market',
+                    'patrol',
+                    'returnTo',
+                    'standDown',
+                )
+                for num, (role, index) in enumerate(
+                    zip(roles, ordinals, strict=True), first_key
+                ):
+                    n = f'{num:06}'
+                    self.assertEqual(
+                        sites[n]['sites'][0]['anchor']['patrolAction'], f'{side}:{role}'
+                    )
+                    proof = 'context' if role in ('prepare', 'standDown') else 'patrol'
+                    self.assertEqual(
+                        api_entries[f'{sp.API}#{n}'],
+                        dict(status='unique', ordinals=[index], proof=proof),
+                    )
             for stage, locations in (
                 ('INIT', [(6834, 38), (6859, 31)]),
                 ('GOT_DATA', [(6838, 80), (6839, 85), (6867, 80), (6868, 85)]),

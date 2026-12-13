@@ -130,6 +130,77 @@ class SiteResolutionTests(unittest.TestCase):
             self.resolve(requested, changed)['one.jar#000001'].status, 'changed_source'
         )
 
+    def test_patrol_requires_both_fleet_side_and_target_role(self):
+        shape = dict(
+            anchor(before=[25, 18, 185, 153, 187, 89], uses=['183:1:false']),
+            kind='ldc-flow',
+            after=[183, 25, 182, 182, 176, 25],
+            flow=['D:183:1:false:(T)V', 'F:176:0:false:-', 'F:182:0:false:()T'],
+        )
+        roles = [
+            dict(shape, patrolAction=f'{side}:{role}')
+            for side in ('regular', 'pirate')
+            for role in ('objective', 'jumpPoint')
+        ]
+        key = 'one.jar#000001'
+        desired = roles[-1]
+        requested = self.baseline({'000001': candidate(site(evidence=desired))})
+        old = self.baseline({'000001': candidate(site(evidence=shape))})
+        loads = self.scan(
+            [(i, '原文', role) for i, role in enumerate(reversed(roles), 1)]
+        )
+        result = self.resolve(requested, loads)[key]
+        self.assertEqual((result.proof, result.loads), ('patrol', (loads[0],)))
+        self.assertEqual(
+            json.loads(json.dumps(loads[0].candidate())), site(evidence=desired)
+        )
+        self.assertEqual(self.resolve(old, loads)[key].status, 'ambiguous_same_text')
+        for rows, status in (
+            ([(1, '原文', roles[0]), (2, '原文', shape)], 'missing_anchor'),
+            ([(1, '原文', desired), (2, '其他', shape)], 'ambiguous_shape'),
+            ([(1, '原文', desired), (2, '原文', desired)], 'ambiguous_same_text'),
+            ([(1, '原文', roles[2]), (2, '改源', desired)], 'changed_source'),
+        ):
+            rejected = self.resolve(requested, self.scan(rows))[key]
+            self.assertEqual((rejected.status, rejected.loads), (status, ()))
+
+    def test_patrol_rejects_control_keys_and_wrong_return_shapes(self):
+        plain = dict(
+            anchor(uses=['176:0:false']),
+            kind='ldc-flow',
+            after=[176],
+            flow=['D:176:0:false:-'],
+            patrolAction='regular:travel',
+        )
+        self.assertEqual(
+            self.scan([(2, '原文', plain)])[0].anchor.patrol_action, 'regular:travel'
+        )
+        for name in (
+            None,
+            1,
+            'pirate',
+            'regular:d',
+            'regular:travelTo',
+            'pirate:$isPirate',
+            'other:travel',
+        ):
+            with self.assertRaisesRegex(ValueError, 'patrol action witness'):
+                self.scan([(2, '原文', dict(plain, patrolAction=name))])
+        for bad in (
+            dict(plain, after=[182]),
+            dict(plain, missionStage='TRAVEL'),
+            dict(plain, uses=['182:0:false'], flow=['D:182:0:false:(R)Z']),
+            dict(plain, uses=['176:0:true'], flow=['D:176:0:true:-']),
+            dict(
+                plain,
+                patrolAction='pirate:market',
+                uses=['183:1:false'],
+                flow=['D:183:1:false:(T)V', 'F:176:0:false:-', 'F:182:0:false:()T'],
+            ),
+        ):
+            with self.assertRaises(ValueError):
+                self.scan([(2, '原文', bad)])
+
     def test_mission_stage_only_excludes_proven_other_stages(self):
         shape = dict(
             anchor(uses=['185:1:false']), kind='ldc-flow', flow=['D:185:1:false:(TRF)R']

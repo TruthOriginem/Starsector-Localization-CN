@@ -119,6 +119,27 @@ def _event_use(
     return flow in (('D:185:1:false:(TFR[T)R',), ('D:185:1:false:(TFRR[T)R',))
 
 
+def _patrol_use(
+    action: object,
+    flow: tuple[str, ...] | None,
+    before: tuple[int, ...],
+    after: tuple[int, ...],
+) -> bool:
+    if not isinstance(action, str):
+        return False
+    side, _, role = action.partition(':')
+    if side not in ('pirate', 'regular'):
+        return False
+    if role in ('prepare', 'travel', 'patrol', 'standDown'):
+        return flow == ('D:176:0:false:-',) and after[:1] == (176,)
+    return (
+        role in ('travelTo', 'objective', 'jumpPoint', 'market', 'returnTo')
+        and before[-2:] == (187, 89)
+        and after[:5] == (183, 25, 182, 182, 176)
+        and flow == ('D:183:1:false:(T)V', 'F:176:0:false:-', 'F:182:0:false:()T')
+    )
+
+
 def _method(owner: str, name: str, descriptor: str) -> _StableMethod:
     if not (
         isinstance(owner, str)
@@ -155,6 +176,7 @@ class Anchor:
     mission_stage: str | None = None
     event_stage: str | None = None
     tutorial_stage: str | None = None
+    patrol_action: str | None = None
 
     def context(self) -> Anchor:
         return Anchor(self.before, self.after, self.uses)
@@ -179,6 +201,8 @@ class Anchor:
             value['eventStage'] = self.event_stage
         if self.tutorial_stage is not None:
             value['tutorialStage'] = self.tutorial_stage
+        if self.patrol_action is not None:
+            value['patrolAction'] = self.patrol_action
         return value
 
     @classmethod
@@ -197,6 +221,8 @@ class Anchor:
                 fields += ' eventStage'
             elif 'tutorialStage' in raw:
                 fields += ' tutorialStage'
+            elif 'patrolAction' in raw:
+                fields += ' patrolAction'
             elif 'argument' in raw:
                 fields += ' argument'
                 if 'isMale' in raw:
@@ -241,6 +267,9 @@ class Anchor:
         tutorial = obj.get('tutorialStage')
         if 'tutorialStage' in obj and not _stage_use(tutorial, flow, tutorial=True):
             raise ValueError('Invalid tutorial stage witness')
+        patrol = obj.get('patrolAction')
+        if 'patrolAction' in obj and not _patrol_use(patrol, flow, before, after):
+            raise ValueError('Invalid patrol action witness')
         return cls(
             before,
             after,
@@ -253,6 +282,7 @@ class Anchor:
             stage,
             event,
             tutorial,
+            patrol,
         )
 
 
@@ -340,20 +370,20 @@ def _match(
         if len(matches) > 1:
             proof = 'field'
         matches = [m for m in matches if m.anchor.field == anchor.field]
-    for label, stage, attr in (
+    for label, role, attr in (
         ('stage', anchor.mission_stage, 'mission_stage'),
         ('event', anchor.event_stage, 'event_stage'),
         ('tutorial', anchor.tutorial_stage, 'tutorial_stage'),
+        ('patrol', anchor.patrol_action, 'patrol_action'),
     ):
-        if stage is None:
+        if role is None:
             continue
         if len(matches) > 1:
             proof = label
-        # An unsupported arm could also be for this stage. It can block a
-        # binding, but cannot itself satisfy the requested stage.
-        if not any(getattr(m.anchor, attr) == stage for m in matches):
+        # An unsupported arm can block a binding, but cannot satisfy the requested role.
+        if not any(getattr(m.anchor, attr) == role for m in matches):
             return Result('missing_anchor')
-        matches = [m for m in matches if getattr(m.anchor, attr) in (None, stage)]
+        matches = [m for m in matches if getattr(m.anchor, attr) in (None, role)]
     if not matches:
         return Result('missing_anchor')
     if not anchor.uses:
