@@ -86,8 +86,8 @@ class SitePairTest(unittest.TestCase):
                 (
                     sp.API,
                     13470,
-                    6432,
-                    651,
+                    6498,
+                    585,
                     367,
                     18,
                     dict(
@@ -104,6 +104,7 @@ class SitePairTest(unittest.TestCase):
                         pool=42,
                         sim=22,
                         department=31,
+                        postfix=66,
                     ),
                 ),
                 (
@@ -160,6 +161,21 @@ class SitePairTest(unittest.TestCase):
                     dict(status='unique', ordinals=[index], proof='enum'),
                 )
             sites = sp.read_json(pairs / f'{sp.API}.sites.json')['entries']
+            for faction, first_key, size in (
+                ('luddic_path', 2840, 22),
+                ('pirates', 2969, 52),
+            ):
+                for slot in range(size):
+                    n = f'{first_key + slot:06}'
+                    self.assertEqual(
+                        sites[n]['sites'][0]['anchor']['basePostfix'],
+                        f'{faction}:{size}:{slot}',
+                    )
+                    proof = 'postfix' if 2 <= slot < size - 2 else 'context'
+                    self.assertEqual(
+                        api_entries[f'{sp.API}#{n}'],
+                        dict(status='unique', ordinals=[5 + 3 * slot], proof=proof),
+                    )
             # Independent transcription of registration tags, not display names.
             tags = dict(
                 s='social', i='industrial', m='military', c='science', w='weird'

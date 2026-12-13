@@ -148,6 +148,86 @@ class SiteResolutionTests(unittest.TestCase):
         return resolve(path, loads, jar=jar, version=version, platform='windows')
 
     @staticmethod
+    def postfix(slot):
+        before = [187, 89, 183, 58] + [25, 18, 182] * slot + [25]
+        after = [182] + [25, 18, 182] * (21 - slot) + [25, 182, 192, 176]
+        return dict(
+            kind='ldc-flow',
+            before=before[-6:],
+            after=after[:6],
+            uses=['182:1:false'],
+            flow=['D:182:1:false:(R)V'],
+            basePostfix=f'luddic_path:22:{slot}',
+        )
+
+    def test_postfix_slots_bind_only_as_one_complete_unchanged_pool(self):
+        rows = [
+            (100 - i, '同文' if i in (4, 5) else str(i), self.postfix(i))
+            for i in range(22)
+        ]
+        desc = '()Ljava/lang/String;'
+        loads = self.scan(rows, descriptor=desc)
+        entries = {
+            f'{i:06}': candidate(load.candidate()) for i, load in enumerate(loads, 1)
+        }
+        data = dict(self.baseline(entries), nextEntryId=23)
+        found = list(self.resolve_rc8(data, loads[::-1]).values())
+        self.assertEqual([r.loads[0] for r in found], loads)
+        self.assertEqual(
+            [r.proof for r in found],
+            ['context'] * 2 + ['postfix'] * 18 + ['context'] * 2,
+        )
+        for target in ({'version': '0.98.5a-RC9'}, {'jar': 'starfarer_obf.jar'}):
+            with self.assertRaisesRegex(ValueError, 'RC8 API Jar'):
+                self.resolve_rc8(data, loads, **target)
+        changed = self.scan(
+            [(100, '改源', self.postfix(0)), *rows[1:]], descriptor=desc
+        )
+        rejected = list(self.resolve_rc8(data, changed).values())
+        self.assertEqual(
+            [r.status for r in rejected], ['changed_source'] + ['missing_anchor'] * 21
+        )
+        partial = dict(
+            data, entries={k: v for k, v in entries.items() if k != '000001'}
+        )
+        old = dict(self.postfix(4))
+        del old['basePostfix']
+        for baseline, scan in (
+            (partial, loads),
+            (data, loads[1:]),
+            (data, self.scan([*rows, (101, '其他', self.postfix(4))], descriptor=desc)),
+            (data, self.scan([*rows, (101, '其他', old)], descriptor=desc)),
+        ):
+            self.assertFalse(
+                any(r.loads for r in self.resolve_rc8(baseline, scan).values())
+            )
+        legacy = self.baseline(
+            {'000001': candidate(dict(site('同文', old), descriptor=desc))}
+        )
+        self.assertEqual(
+            next(iter(self.resolve_rc8(legacy, loads).values())).status,
+            'ambiguous_same_text',
+        )
+
+    def test_postfix_rejects_wrong_pool_window_consumer_and_method(self):
+        shape = self.postfix(5)
+        for override in (
+            {'basePostfix': None},
+            {'basePostfix': 'pirates:22:5'},
+            {'basePostfix': 'luddic_path:22:05'},
+            {'basePostfix': 'luddic_path:22:22'},
+            {'basePostfix': 'luddic_path:22:0'},
+            {'basePostfix': 'luddic_path:22:21'},
+            {'flow': ['D:182:1:false:(T)V']},
+            {'departmentTags': 'social'},
+        ):
+            with self.subTest(override=override), self.assertRaises(ValueError):
+                self.scan([(7, 'x', shape | override)])
+        data = self.baseline({'000001': candidate(site('x', shape))})
+        with self.assertRaisesRegex(ValueError, 'outside string picker'):
+            self.resolve_rc8(data, self.scan([(7, 'x', shape)]))
+
+    @staticmethod
     def department(tags='science/social/science/science+weird/industrial'):
         return dict(
             kind='ldc-flow',

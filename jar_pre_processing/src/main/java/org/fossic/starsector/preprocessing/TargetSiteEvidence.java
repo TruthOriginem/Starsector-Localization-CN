@@ -132,6 +132,7 @@ public final class TargetSiteEvidence {
         ClassNode currentClass = null;
         Set<String> stages = null;
         Map<Integer, String> tutorial = Map.of();
+        Boolean pickerAppends = null;
         // Validate even records on classes without a mapped method. Never infer a field by its value.
         for (var entry : mappings.fields.entrySet()) {
             var node = readClass(jar, entry.getKey());
@@ -162,7 +163,11 @@ public final class TargetSiteEvidence {
                 String stage = currentOwner + "$Stage";
                 stages = entries.contains(stage + ".class") ? StageEnumNames.collect(readClass(jar, stage)) : Set.of();
             }
-            emitMethod(writer, mapping, currentClass, method, mappings.remapper,
+            if (pickerAppends == null && BasePostfixWitness.supports(currentOwner, method)) {
+                pickerAppends = entries.contains(BasePostfixWitness.PICKER + ".class")
+                        && BasePostfixWitness.appendsInOrder(readClass(jar, BasePostfixWitness.PICKER));
+            }
+            emitMethod(writer, mapping, currentClass, method, mappings.remapper, Boolean.TRUE.equals(pickerAppends),
                     mappings.fields.getOrDefault(currentOwner, Map.of()), stages == null ? Set.of() : stages, tutorial);
         }
     }
@@ -183,7 +188,8 @@ public final class TargetSiteEvidence {
     }
 
     private static void emitMethod(BufferedWriter writer, Method mapping, ClassNode owner,
-            MethodNode method, Remapper remapper, Map<String, String> fields, Set<String> stages, Map<Integer, String> tutorial)
+            MethodNode method, Remapper remapper, boolean pickerAppends, Map<String, String> fields,
+            Set<String> stages, Map<Integer, String> tutorial)
             throws IOException, AnalyzerException {
         List<AbstractInsnNode> real = new ArrayList<>();
         Set<Integer> sites = new LinkedHashSet<>();
@@ -205,7 +211,10 @@ public final class TargetSiteEvidence {
         var options = StaticOptionWitness.collect(owner.name, method, real, evidence, fields);
         Map<Integer, String> roles;
         String roleKey;
-        if (AcademyDepartmentWitness.supports(owner.name, method)) {
+        if (pickerAppends && BasePostfixWitness.supports(owner.name, method)) {
+            roles = BasePostfixWitness.collect(owner.name, method, real, evidence);
+            roleKey = "basePostfix";
+        } else if (AcademyDepartmentWitness.supports(owner.name, method)) {
             roles = AcademyDepartmentWitness.collect(owner.name, method, real, evidence);
             roleKey = "departmentTags";
         } else if (SimulatorTextWitness.supports(owner.name, method)) {

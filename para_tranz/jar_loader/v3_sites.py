@@ -173,6 +173,32 @@ def _vip_use(
     )
 
 
+_POSTFIX_POOLS = {
+    f'{faction}:{size}': {str(i) for i in range(size)}
+    for faction, size in (('pirates', 52), ('luddic_path', 22))
+}
+
+
+def _postfix_use(
+    address: object,
+    flow: tuple[str, ...] | None,
+    before: tuple[int, ...],
+    after: tuple[int, ...],
+) -> bool:
+    if not isinstance(address, str) or flow != ('D:182:1:false:(R)V',):
+        return False
+    pool, _, slot = address.rpartition(':')
+    if slot not in _POSTFIX_POOLS.get(pool, set()):
+        return False
+    # Only the first and last two slots see construction or the final pick.
+    left = {0: (187, 89, 183, 58, 25), 1: (183, 58, 25, 18, 182, 25)}
+    right = {0: (182, 25, 182, 192, 176), 1: (182, 25, 18, 182, 25, 182)}
+    remaining = len(_POSTFIX_POOLS[pool]) - 1 - int(slot)
+    return before == left.get(
+        int(slot), (18, 182, 25, 18, 182, 25)
+    ) and after == right.get(remaining, (182, 25, 18, 182, 25, 18))
+
+
 _DEPARTMENT_TAGS = {'social', 'industrial', 'military', 'science', 'weird'}
 
 
@@ -334,6 +360,10 @@ class Anchor:
     vip_pool: str | None = None
     sim_text: str | None = None
     department_tags: str | None = None
+    base_postfix: str | None = None
+
+    def group_address(self) -> str | None:
+        return self.vip_pool or self.sim_text or self.base_postfix
 
     def context(self) -> Anchor:
         return Anchor(self.before, self.after, self.uses)
@@ -366,6 +396,8 @@ class Anchor:
             value['simText'] = self.sim_text
         if self.department_tags is not None:
             value['departmentTags'] = self.department_tags
+        if self.base_postfix is not None:
+            value['basePostfix'] = self.base_postfix
         return value
 
     @classmethod
@@ -392,6 +424,8 @@ class Anchor:
                 fields += ' simText'
             elif 'departmentTags' in raw:
                 fields += ' departmentTags'
+            elif 'basePostfix' in raw:
+                fields += ' basePostfix'
             elif 'argument' in raw:
                 fields += ' argument'
                 if 'isMale' in raw:
@@ -450,6 +484,9 @@ class Anchor:
             department, flow, before, after
         ):
             raise ValueError('Invalid department tag witness')
+        postfix = obj.get('basePostfix')
+        if 'basePostfix' in obj and not _postfix_use(postfix, flow, before, after):
+            raise ValueError('Invalid base postfix witness')
         return cls(
             before,
             after,
@@ -466,6 +503,7 @@ class Anchor:
             pool,
             sim,
             department,
+            postfix,
         )
 
 
@@ -531,6 +569,10 @@ def _match(
         raise ValueError('Simulator text witness outside option builder')
     if anchor.department_tags is not None and method[1:] != ('<clinit>', '()V'):
         raise ValueError('Department tags outside class initializer')
+    if anchor.base_postfix is not None and (
+        method[2] != '()Ljava/lang/String;' or method[1].startswith('<')
+    ):
+        raise ValueError('Base postfix outside string picker')
     matches = index.get((method, anchor.context()), [])
     proof = 'context'
     # An earlier, less specific candidate must still see every competitor.
@@ -567,6 +609,7 @@ def _match(
         ('pool', anchor.vip_pool, 'vip_pool'),
         ('sim', anchor.sim_text, 'sim_text'),
         ('department', anchor.department_tags, 'department_tags'),
+        ('postfix', anchor.base_postfix, 'base_postfix'),
     ):
         if role is None:
             continue
@@ -596,16 +639,16 @@ def _check_groups(
     results: dict[str, Result],
 ) -> None:
     # A slot is a local address, not a stable name. Require a complete bijection
-    # and unchanged originals for the entire array or expression.
+    # and unchanged originals for the entire pool or expression.
     if not groups:
         return
     observed = defaultdict(list)
     for load in loads:
-        if address := load.anchor.vip_pool or load.anchor.sim_text:
+        if address := load.anchor.group_address():
             group, slot = _address(address)
             observed[load.method, group].append(slot)
     invalid = set()
-    required = _VIP_POOLS | _SIM_GROUPS
+    required = _VIP_POOLS | _SIM_GROUPS | _POSTFIX_POOLS
     for group, members in groups.items():
         expected = sorted(required[group[1]])
         if (
@@ -616,7 +659,7 @@ def _check_groups(
             invalid.add(group)
     for key, result in results.items():
         if any(
-            (address := load.anchor.vip_pool or load.anchor.sim_text)
+            (address := load.anchor.group_address())
             and (load.method, _address(address)[0]) in invalid
             for load in result.loads
         ):
@@ -675,7 +718,11 @@ def resolve(
                 '0.98a-RC8',
             ):
                 raise ValueError('Department tags are local to the RC8 API Jar')
-            if address := anchor.get('vipPool') or anchor.get('simText'):
+            if (
+                address := anchor.get('vipPool')
+                or anchor.get('simText')
+                or anchor.get('basePostfix')
+            ):
                 if len(sites) != 1:
                     raise ValueError('Grouped candidates require individual keys')
                 group, slot = _address(address)
