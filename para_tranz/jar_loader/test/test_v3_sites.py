@@ -130,6 +130,66 @@ class SiteResolutionTests(unittest.TestCase):
             self.resolve(requested, changed)['one.jar#000001'].status, 'changed_source'
         )
 
+    def test_field_requires_the_same_use_and_does_not_break_a_repeated_field_tie(self):
+        shape = dict(
+            anchor(uses=['183:2:false']),
+            kind='ldc-flow',
+            flow=['D:183:2:false:(TTTT)V'],
+        )
+        first = dict(shape, field='field_000042')
+        other = dict(shape, field='field_000043')
+
+        def lookup(evidence, rows):
+            data = self.baseline({'000001': candidate(site(evidence=evidence))})
+            return self.resolve(data, self.scan(rows))['one.jar#000001']
+
+        rows = [(111, '原文', other), (4, '原文', first)]
+        self.assertEqual(lookup(shape, rows).status, 'ambiguous_same_text')
+        result = lookup(first, rows)
+        self.assertEqual((result.proof, result.loads[0].ordinal), ('field', 4))
+        self.assertEqual(lookup(first, rows[:1]).status, 'missing_anchor')
+        self.assertEqual(lookup(first, [(4, '原文', shape)]).status, 'missing_anchor')
+        rows[1] = (4, '改源', first)
+        self.assertEqual(lookup(first, rows).status, 'changed_source')
+        self.assertEqual(
+            lookup(first, rows + [(5, '原文', first)]).status, 'ambiguous_shape'
+        )
+
+    def test_field_schema_rejects_invalid_ids_and_non_display_arguments(self):
+        store = dict(
+            anchor(uses=['179:0:false']),
+            kind='ldc-flow',
+            flow=['D:179:0:false:T'],
+            field='field_000001',
+        )
+        data = self.baseline({'000001': candidate(site(evidence=store))})
+        with self.assertRaisesRegex(ValueError, 'outside class initializer'):
+            self.resolve(data, self.scan([(2, '原文', store)]))
+        for invalid in (
+            None,
+            1,
+            'field_000000',
+            'field_1',
+            'AGGRO_DEFAULT',
+            'field_１２３４５６',
+        ):
+            with self.assertRaisesRegex(ValueError, 'field witness'):
+                self.scan([(2, '原文', dict(store, field=invalid))])
+        for use, shape in (
+            ('179:0:true', 'T'),
+            ('181:1:false', 'T'),
+            ('179:0:false', 'R'),
+            ('183:1:false', '(TTTT)V'),
+            ('183:4:false', '(TTTT)V'),
+            ('183:5:false', '(TTTZTT)V'),
+            ('183:3:false', '(TTZT)V'),
+        ):
+            bad = dict(store, uses=[use], flow=[f'D:{use}:{shape}'])
+            with self.assertRaisesRegex(ValueError, 'field witness'):
+                self.scan([(2, '原文', bad)])
+        with self.assertRaisesRegex(ValueError, 'exactly'):
+            self.scan([(2, '原文', dict(store, argument='$token'))])
+
     def test_enum_identity_ignores_order_and_rejects_missing_proof(self):
         left = dict(
             anchor(uses=['183:3:false']),

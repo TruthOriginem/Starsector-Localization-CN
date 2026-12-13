@@ -73,6 +73,20 @@ def _fields(value: object, names: str) -> dict:
     return value
 
 
+def _field_use(field: object, flow: tuple[str, ...] | None) -> bool:
+    if not isinstance(field, str) or not re.fullmatch(
+        r'field_(?!000000)[0-9]{6}', field
+    ):
+        return False
+    if not flow or len(flow) != 1:
+        return False
+    return (
+        flow[0] == 'D:179:0:false:T'
+        or bool(re.fullmatch(r'D:183:[23]:false:\(TTT(?:T|ZTT)\)V', flow[0]))
+        or bool(re.fullmatch(r'D:183:[24]:false:\(TTZT\)V', flow[0]))
+    )
+
+
 def _method(owner: str, name: str, descriptor: str) -> _StableMethod:
     if not (
         isinstance(owner, str)
@@ -105,6 +119,7 @@ class Anchor:
     enum_name: str | None = None
     argument: str | None = None
     is_male: bool | None = None
+    field: str | None = None
 
     def context(self) -> Anchor:
         return Anchor(self.before, self.after, self.uses)
@@ -121,6 +136,8 @@ class Anchor:
             value['argument'] = self.argument
         if self.is_male is not None:
             value['isMale'] = self.is_male
+        if self.field is not None:
+            value['field'] = self.field
         return value
 
     @classmethod
@@ -131,6 +148,8 @@ class Anchor:
             fields += ' flow'
             if 'enumName' in raw:
                 fields += ' enumName'
+            elif 'field' in raw:
+                fields += ' field'
             elif 'argument' in raw:
                 fields += ' argument'
                 if 'isMale' in raw:
@@ -158,6 +177,9 @@ class Anchor:
             raise ValueError('Invalid token branch')
         if 'argument' in obj and not _argument_use(argument, flow, branch):
             raise ValueError('Invalid argument witness')
+        field = obj.get('field')
+        if 'field' in obj and not _field_use(field, flow):
+            raise ValueError('Invalid field witness')
         return cls(
             _opcodes(obj['before']),
             _opcodes(obj['after']),
@@ -166,6 +188,7 @@ class Anchor:
             name,
             argument,
             branch,
+            field,
         )
 
 
@@ -247,6 +270,12 @@ def _match(
         if len(matches) > 1:
             proof = 'branch'
         matches = [m for m in matches if m.anchor.is_male is anchor.is_male]
+    if anchor.field is not None:
+        if anchor.flow == ('D:179:0:false:T',) and method[1:] != ('<clinit>', '()V'):
+            raise ValueError('Static store witness outside class initializer')
+        if len(matches) > 1:
+            proof = 'field'
+        matches = [m for m in matches if m.anchor.field == anchor.field]
     if not matches:
         return Result('missing_anchor')
     if not anchor.uses:

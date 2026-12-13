@@ -86,11 +86,13 @@ class SitePairTest(unittest.TestCase):
                 (
                     sp.API,
                     13470,
-                    6065,
-                    950,
-                    435,
+                    6157,
+                    863,
+                    430,
                     18,
-                    dict(context=5936, flow=36, enum=19, argument=18, branch=56),
+                    dict(
+                        context=5936, flow=36, enum=19, argument=18, branch=56, field=92
+                    ),
                 ),
                 (
                     sp.OBF,
@@ -125,6 +127,12 @@ class SitePairTest(unittest.TestCase):
             api_entries = first['jars'][sp.API]['entries']
             for n, index, proof in (
                 ('000201', 171, 'argument'),
+                ('000283', 219, 'field'),
+                ('000315', 458, 'field'),
+                ('000330', 659, 'field'),
+                ('006965', 152, 'field'),
+                ('007005', 232, 'field'),
+                ('007369', 76, 'field'),
                 ('000456', 158, 'branch'),
                 ('000466', 209, 'branch'),
                 ('005115', 16, 'branch'),
@@ -143,11 +151,18 @@ class SitePairTest(unittest.TestCase):
                 self.assertEqual(
                     api_entries[f'{sp.API}#{n}']['status'], 'ambiguous_same_text'
                 )
-            # Simulator and autofit IDs come from fields, not literal arguments.
-            for n in ('000283', '000315', '007369'):
+            sites = sp.read_json(pairs / f'{sp.API}.sites.json')['entries']
+            # Both AGGRO_DEFAULT options already differ by context.
+            for n in ('000278', '000281'):
                 self.assertEqual(
-                    api_entries[f'{sp.API}#{n}']['status'], 'ambiguous_shape'
+                    sites[n]['sites'][0]['anchor']['field'], 'field_000042'
                 )
+                self.assertEqual(api_entries[f'{sp.API}#{n}']['proof'], 'context')
+            # OFFICERS_NONE and AI_CORES_NONE both hold "none" but are different fields.
+            self.assertNotEqual(
+                sites['000313']['sites'][0]['anchor']['field'],
+                sites['000320']['sites'][0]['anchor']['field'],
+            )
             self.assertEqual(api_entries[sp.API + '#006958']['ordinals'], [5])
             obf_entries = first['jars'][sp.OBF]['entries']
             self.assertEqual(

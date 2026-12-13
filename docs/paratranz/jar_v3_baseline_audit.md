@@ -112,22 +112,23 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 [离线演练](../../para_tranz/temporary_scripts/rc8_cutover/site_pairs.py)先核对上文的旧键来源，仅在生成候选时用同版旧序号选取样本。`mappings/0.98a-RC8/windows/` 每包只有 `<jar>.tiny` 和 `<jar>.sites.json`。后者沿用临时局部编号，保存中间方法、`ldc-string`、预期原文和结构证据，不含旧键、序号、译文或审核状态。`candidate` 只表示有待核对的定位条件；`retain_original`、`absent`、`unresolved` 分别表示保留原文、目标不存在和未决。当前样本全为 `candidate`，不分配或冻结编号。
 
-[扫描器](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/TargetSiteEvidence.java)只接受本次 Tiny v2 的类和方法记录。它枚举映射方法内**全部**字符串加载点，包括未选作词条的竞争者。[定位器](../../para_tranz/jar_loader/v3_sites.py)要求同一中间方法内结构唯一且有消费者，再逐字核对原文。多点键要整组匹配，旧单点快照接口拒绝多点输入。报告的 `proof` 标出首次消除歧义的证据层；候选声明的后续证据也必须匹配，缺失时不降级。
+[扫描器](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/TargetSiteEvidence.java)接受 Tiny v2 的类、方法和限定的静态 `String` 字段记录。它枚举映射方法内**全部**字符串加载点，包括未选作词条的竞争者。[定位器](../../para_tranz/jar_loader/v3_sites.py)要求同一中间方法内结构唯一且有消费者，再逐字核对原文。多点键要整组匹配，旧单点快照接口拒绝多点输入。报告的 `proof` 标出首次消除歧义的证据层；候选声明的后续证据也必须匹配，缺失时不降级。
 
 1. `context`：前后各最多六条有效操作码及直接消费者的「操作码:操作数位置:是否合流」。旧 `ldc-context` 候选只用这一层，仍与所有同形点竞争。复跑旧映射，逐键状态与位置相同。
 2. `flow`：`ldc-flow` 另存直接和方法内可追踪的转发用途，排序但保留重复项。调用和字段保留原始类型、数组维数及 `String` 与其他引用的区别，不存物理符号。操作数位置用于区分同次调用的不同参数，不靠指令顺序消歧。
 3. `enum`：[枚举证据](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/EnumSiteWitness.java)仅用于无分支和异常处理的枚举静态初始化。核对构造器接收对象与静态枚举字段写入对象同源，枚举名唯一、字段只写一次，且名称和目标字符串分别直接传入不同参数。`enumName` 取业务枚举名，不取字段名或序号。API `000011/000012` 的 `Orbiting` 分别对应 `ORBIT_PASSIVE` 和 `ORBIT_AGGRESSIVE`；混淆包 `003881` 的 `GENERAL_CODEX` 带额外的上下文数组参数。
-4. `argument`：[同次调用的参数](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/ArgumentWitness.java)要求键与显示值均来自独立、未合流且无其他用途的字符串加载。`Map.put`、`MemoryAPI.set` 使用区分大小写的 `$` 变量名；资源筛选项使用构造器的 `deposit:` ID。模拟器 `sim:` 仅有直接字面量夹具通过，实包 `000283/000315` 及自动装配 `007369` 的 ID 来自静态字段，不能用图标、邻近文本或字段物理名代替。
+4. `argument`：[同次调用的参数](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/ArgumentWitness.java)要求键与显示值均来自独立、未合流且无其他用途的字符串加载。`Map.put`、`MemoryAPI.set` 使用区分大小写的 `$` 变量名；资源筛选项使用构造器的 `deposit:` ID。模拟器 `sim:` 仅适用于直接字面量夹具，实包选项另查字段。
 5. `branch`：[称谓分支](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/TokenBranchWitness.java)只记录 `PersonAPI.isMale()` 的布尔结果。仅在两臂无额外入口、内部跳转或提前返回，且同一调用类型和变量名在两臂各有一处直接配对时使用。API `000456/000466` 都给 `$PlayerSirOrMadam` 赋值，按实际条件方向区分，不能将 `false` 推断为某一特定性别或用英文大小写反推分支。
+6. `field`：Windows RC8 API 的[字段清单](../../para_tranz/temporary_scripts/rc8_cutover/site_fields.py)限定 77 个本类静态 `String` 字段。旧 Tiny 可不含 `f`；含 `f` 时核对完整的所属类、描述符和名称映射，拒绝缺项、重号和互换，行序不影响身份。扫描器核对声明，锚点只存临时中间名。百科 41 处取 `<clinit>` 内唯一、未合流的直接 `PUTSTATIC` 去向。[选项构造](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/StaticOptionWitness.java)要求同次调用的首参来自唯一 `GETSTATIC`，显示值只有这一处直接用途。模拟器取第 2、3 参数，自动装配取第 2、4 参数，分别消歧 36、15 处。`000313/000320` 的字段初值都为 `none`，不能按值合并；`000278/000281` 共用 `AGGRO_DEFAULT`，靠上下文区分，若结构仍相同则留审。
 
-| Jar | 映射方法内扫描 | 唯一且原文一致（context / flow / enum / argument / branch） | 同结构且同文多处 | 同结构、仅一处同文 | 未追到直接消费者 |
+| Jar | 映射方法内扫描 | 唯一且原文一致（context / flow / enum / argument / branch / field） | 同结构且同文多处 | 同结构、仅一处同文 | 未追到直接消费者 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| API | 13,470 | 6,065（5,936 / 36 / 19 / 18 / 56） | 435 | 950 | 18 |
-| 混淆包 | 8,789 | 3,804（3,674 / 17 / 111 / 2 / 0） | 295 | 907 | 44 |
+| API | 13,470 | 6,157（5,936 / 36 / 19 / 18 / 56 / 92） | 430 | 863 | 18 |
+| 混淆包 | 8,789 | 3,804（3,674 / 17 / 111 / 2 / 0 / 0） | 295 | 907 | 44 |
 
-9,869 个唯一点与历史清单逐键核对中间方法、描述符、位置和原文一致，空译 `stage:0` 往返产生零写入。独立重扫无需旧对照，结果一致。换用已汉化影子包作负控，这些点全部报 `changed_source`，零命中。
+9,961 个唯一点与历史清单逐键核对中间方法、描述符、位置和原文一致，空译 `stage:0` 往返产生零写入。独立重扫无需旧对照，结果一致。换用已汉化影子包作负控，这些点全部报 `changed_source`，零命中。
 
-其余 2,649 个键留审。API `004806/004807/004808/004813` 分属不同的任务分支，其中两处甚至判断同一阶段；扩大线性窗口会引入相邻分支的指令，不能据此认领。对未追到消费者的 62 个加载点另按来源复查 ASM 帧，均有分析帧，仅见 `ASTORE`、未见后续读取；这只描述本版方法内的这些位置，不能排除其他同文点或直接核销词条。
+其余 2,557 个键留审。API `004806/004807/004808/004813` 分属不同的任务分支，其中两处甚至判断同一阶段；扩大线性窗口会引入相邻分支的指令，不能据此认领。对未追到消费者的 62 个加载点另按来源复查 ASM 帧，均有分析帧，仅见 `ASTORE`、未见后续读取；这只描述本版方法内的这些位置，不能排除其他同文点或直接核销词条。
 
 **结构唯一不能证明用途或授权写入**。混淆包 `000007/000008` 的 `Hidden `（含尾空格）分别参与拼接和 `replaceFirst`，相邻 `000006` 的 `Hidden` 是 `startsWith` 比较输入，三者都能唯一定位。此样本没有验证跨版身份，不能替代控制用途审计、联审组或专用写入器。
 
@@ -146,6 +147,7 @@ javac -encoding UTF-8 --release 17 -cp ($asm -join ';') -d $classes `
     "$src/main/java/org/fossic/starsector/preprocessing/EnumSiteWitness.java" `
     "$src/main/java/org/fossic/starsector/preprocessing/ArgumentWitness.java" `
     "$src/main/java/org/fossic/starsector/preprocessing/TokenBranchWitness.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/StaticOptionWitness.java" `
     "$src/main/java/org/fossic/starsector/preprocessing/TargetSiteEvidence.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/AuditRc8FormatUses.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/Rc8TooltipArguments.java" `

@@ -14,6 +14,7 @@ from para_tranz.temporary_scripts.audit_rc8_shadow_origins import read_json, req
 
 from .keyboard import _classpath, _java
 from .rehearse import API, OBF, _encode, isolated_output
+from .site_fields import validate_site_fields, with_site_fields
 
 _VERSION = '0.98a-RC8'
 _SCANNER = 'org.fossic.starsector.preprocessing.TargetSiteEvidence'
@@ -31,6 +32,7 @@ def _scan(
         and tiny.name == f'{jar}.tiny',
         f'Wrong inputs: {jar}',
     )
+    validate_site_fields(tiny.read_text(encoding='utf-8'), api=jar == API)
     path = work / f'{jar}.tsv'
     _java(work, cp, _SCANNER, str(archive), str(tiny), str(path))
     return v3_sites.read_evidence(path)
@@ -52,7 +54,11 @@ def _bootstrap(
         sites = v3_snapshot._read_manifest(shadow / f'{jar}.draft-writes.tsv')
         baseline[jar] = sites
         tiny = f'{jar}.tiny'
-        shutil.copyfile(shadow / tiny, pairs / tiny)
+        if jar == API:
+            text = (shadow / tiny).read_bytes().decode('utf-8')
+            (pairs / tiny).write_bytes(with_site_fields(text).encode('utf-8'))
+        else:
+            shutil.copyfile(shadow / tiny, pairs / tiny)
         by_location = {
             (load.method, load.ordinal): load
             for load in _scan(work, cp, patched, pairs, jar)

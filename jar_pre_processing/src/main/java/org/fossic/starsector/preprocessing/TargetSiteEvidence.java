@@ -18,6 +18,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.zip.ZipFile;
 import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.commons.Remapper;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -34,7 +35,8 @@ public final class TargetSiteEvidence {
     private TargetSiteEvidence() {}
 
     private record Method(String owner, String name, String desc, String targetOwner, String targetName) {}
-    private record Mappings(List<Method> methods, Remapper remapper) {}
+    private static final String STRING = "Ljava/lang/String;";
+    private record Mappings(List<Method> methods, Remapper remapper, Map<String, Map<String, String>> fields) {}
 
     public static void main(String[] args) throws Exception {
         if (args.length != 3) {
@@ -57,7 +59,7 @@ public final class TargetSiteEvidence {
         }
     }
 
-    /** Accept only the RC8 Tiny v2 class and method records, without extensions. */
+    /** The RC8 subset admits only String fields with provisional intermediary names. */
     private static Mappings readMappings(Path tiny) throws IOException {
         List<String> lines = Files.readAllLines(tiny, StandardCharsets.UTF_8);
         if (lines.isEmpty() || !lines.get(0).equals("tiny\t2\t0\tobf\tintermediary")) {
@@ -66,6 +68,8 @@ public final class TargetSiteEvidence {
         Map<String, String> classes = new HashMap<>();
         Set<String> targetClasses = new HashSet<>();
         Set<String> sourceMethods = new HashSet<>();
+        Map<String, Map<String, String>> byOwner = new HashMap<>();
+        Set<String> targetFields = new HashSet<>();
         List<Method> methods = new ArrayList<>();
         String owner = null;
         String target = null;
@@ -78,6 +82,14 @@ public final class TargetSiteEvidence {
                 }
                 owner = fields[1];
                 target = fields[2];
+            } else if (fields.length == 5 && fields[0].isEmpty() && fields[1].equals("f")) {
+                if (owner == null || !fields[2].equals(STRING) || fields[3].isEmpty()
+                        || !fields[4].matches("field_[0-9]{6}") || fields[4].equals("field_000000")
+                        || !targetFields.add(fields[4])
+                        || byOwner.computeIfAbsent(owner, k -> new HashMap<>())
+                                .putIfAbsent(fields[3], fields[4]) != null) {
+                    throw new IllegalArgumentException("Invalid or duplicate field on line " + (i + 1));
+                }
             } else if (fields.length == 5 && fields[0].isEmpty() && fields[1].equals("m")) {
                 if (owner == null || fields[2].isEmpty() || fields[3].isEmpty() || fields[4].isEmpty()
                         || !sourceMethods.add(owner + "\t" + fields[3] + "\t" + fields[2])) {
@@ -104,7 +116,7 @@ public final class TargetSiteEvidence {
                 throw new IllegalArgumentException("Duplicate intermediary method: " + key);
             }
         }
-        return new Mappings(methods, remapper);
+        return new Mappings(methods, remapper, byOwner);
     }
 
     private static void emitJar(ZipFile jar, BufferedWriter writer, Mappings mappings)
@@ -118,6 +130,16 @@ public final class TargetSiteEvidence {
         }
         String currentOwner = null;
         ClassNode currentClass = null;
+        // Validate even records on classes without a mapped method. Never infer a field by its value.
+        for (var entry : mappings.fields.entrySet()) {
+            var node = readClass(jar, entry.getKey());
+            for (var name : entry.getValue().keySet()) {
+                var matches = node.fields.stream().filter(f -> f.name.equals(name) && f.desc.equals(STRING)).toList();
+                if (matches.size() != 1 || (matches.get(0).access & Opcodes.ACC_STATIC) == 0) {
+                    throw new IllegalArgumentException("Missing or ambiguous static String: " + node.name + "." + name);
+                }
+            }
+        }
         for (Method mapping : mappings.methods) {
             if (!mapping.owner.equals(currentOwner)) {
                 currentOwner = mapping.owner;
@@ -128,7 +150,8 @@ public final class TargetSiteEvidence {
             if (matches.size() != 1) {
                 throw new IllegalArgumentException("Missing or ambiguous method: " + mapping);
             }
-            emitMethod(writer, mapping, currentClass, matches.get(0), mappings.remapper);
+            emitMethod(writer, mapping, currentClass, matches.get(0), mappings.remapper,
+                    mappings.fields.getOrDefault(currentOwner, Map.of()));
         }
     }
 
@@ -148,7 +171,7 @@ public final class TargetSiteEvidence {
     }
 
     private static void emitMethod(BufferedWriter writer, Method mapping, ClassNode owner,
-            MethodNode method, Remapper remapper)
+            MethodNode method, Remapper remapper, Map<String, String> fields)
             throws IOException, AnalyzerException {
         List<AbstractInsnNode> real = new ArrayList<>();
         Set<Integer> sites = new LinkedHashSet<>();
@@ -167,18 +190,34 @@ public final class TargetSiteEvidence {
         var constants = EnumSiteWitness.collect(owner, method, real, evidence);
         var arguments = ArgumentWitness.collect(real, evidence);
         var branches = TokenBranchWitness.collect(method, real, evidence, arguments);
+        var options = StaticOptionWitness.collect(owner.name, method, real, evidence, fields);
         String descriptor = remapper.mapMethodDesc(mapping.desc);
         for (int site : sites) {
             String original = (String) ((LdcInsnNode) real.get(site)).cst;
+            var edges = evidence.get(site);
+            String field = options.get(site);
+            if (field == null) field = storedField(mapping, fields, real, site, edges);
             writer.write(mapping.targetOwner + "\t" + mapping.targetName + "\t" + descriptor + "\t" + site + "\t"
-                    + encode(original) + "\t" + encode(anchor(real, site, evidence.get(site), constants.get(site),
-                            arguments.get(site), branches.get(site))));
+                    + encode(original) + "\t" + encode(anchor(real, site, edges, constants.get(site),
+                            arguments.get(site), branches.get(site), field)));
             writer.newLine();
         }
     }
 
+    private static String storedField(Method mapping, Map<String, String> fields, List<AbstractInsnNode> real,
+            int site, List<LiteralUseEvidence.Edge> edges) {
+        if (fields.isEmpty() || !mapping.name.equals("<clinit>") || !mapping.desc.equals("()V")
+                || edges.size() != 1) return null;
+        var edge = edges.get(0);
+        if (edge.from() != site || edge.merged() || edge.operand() != 0 || edge.forwardTo() != null
+                || !(real.get(edge.instruction()) instanceof FieldInsnNode store)
+                || store.getOpcode() != Opcodes.PUTSTATIC || !store.owner.equals(mapping.owner)
+                || !store.desc.equals(STRING)) return null;
+        return fields.get(store.name);
+    }
+
     private static String anchor(List<AbstractInsnNode> real, int site, List<LiteralUseEvidence.Edge> edges,
-            String enumName, String argument, Boolean isMale) {
+            String enumName, String argument, Boolean isMale, String field) {
         StringBuilder result = new StringBuilder("{\"kind\":\"ldc-flow\",\"before\":[");
         appendOpcodes(result, real, Math.max(0, site - 6), site);
         result.append("],\"after\":[");
@@ -205,6 +244,9 @@ public final class TargetSiteEvidence {
         }
         if (isMale != null) {
             result.append(",\"isMale\":").append(isMale);
+        }
+        if (field != null) {
+            result.append(",\"field\":\"").append(field).append('"');
         }
         return result.append('}').toString();
     }

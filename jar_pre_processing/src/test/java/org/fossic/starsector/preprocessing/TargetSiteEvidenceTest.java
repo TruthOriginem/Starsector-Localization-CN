@@ -139,6 +139,69 @@ final class TargetSiteEvidenceTest {
         assertEquals(first.replace("(T[R)V", "(T[[T)V"), rows.get(1).anchor());
     }
 
+    private static final String STORE_TINY = "tiny\t2\t0\tobf\tintermediary\nc\ta/A\tstable/Owner\n"
+            + "\tm\t()V\t<clinit>\t<clinit>\n";
+    private static final String FIELD = "\tf\tLjava/lang/String;\tPRIVATE_NAME\tfield_000001\n";
+
+    private Path stores() throws Exception {
+        var cw = new ClassWriter(0);
+        String desc = "Ljava/lang/String;";
+        cw.visit(V17, ACC_PUBLIC, "a/A", null, "java/lang/Object", null);
+        cw.visitField(ACC_STATIC, "PRIVATE_NAME", desc, null, null).visitEnd();
+        cw.visitField(ACC_STATIC, "OTHER", desc, null, null).visitEnd();
+        cw.visitField(ACC_PUBLIC, "INSTANCE", desc, null, null).visitEnd();
+        cw.visitField(ACC_STATIC, "NUMBER", "I", null, null).visitEnd();
+        var m = cw.visitMethod(ACC_STATIC, "<clinit>", "()V", null, null);
+        m.visitCode();
+        m.visitLdcInsn(TEXT);
+        m.visitFieldInsn(PUTSTATIC, "a/A", "PRIVATE_NAME", desc);
+        m.visitLdcInsn(TEXT);
+        m.visitFieldInsn(PUTSTATIC, "a/B", "PRIVATE_NAME", desc);
+        m.visitLdcInsn(TEXT);
+        m.visitFieldInsn(PUTSTATIC, "a/A", "OTHER", desc);
+        m.visitLdcInsn(TEXT);
+        m.visitInsn(DUP);
+        m.visitFieldInsn(PUTSTATIC, "a/A", "PRIVATE_NAME", desc);
+        m.visitFieldInsn(PUTSTATIC, "a/A", "OTHER", desc);
+        m.visitInsn(RETURN);
+        m.visitMaxs(2, 0);
+        m.visitEnd();
+        return writeJar("stores.jar", cw);
+    }
+
+    @Test void emitsOnlyAnUnsharedLocalStaticStoreAndHidesThePhysicalName() throws Exception {
+        Path input = stores();
+        Path tiny = temp.resolve("store.tiny");
+        Path output = temp.resolve("stores.tsv");
+        Files.writeString(tiny, STORE_TINY + FIELD, StandardCharsets.UTF_8);
+        run(input, tiny, output);
+        var mapped = rows(output);
+        assertEquals(4, mapped.size());
+        assertTrue(mapped.get(0).anchor().contains("\"field\":\"field_000001\""));
+        assertFalse(mapped.get(0).anchor().contains("PRIVATE_NAME"));
+        Files.writeString(tiny, STORE_TINY, StandardCharsets.UTF_8);
+        Path legacy = temp.resolve("legacy.tsv");
+        run(input, tiny, legacy);
+        var old = rows(legacy);
+        assertFalse(old.get(0).anchor().contains("\"field\""));
+        assertEquals(old.subList(1, 4), mapped.subList(1, 4));
+    }
+
+    @Test void refusesUnverifiedOrCollidingTinyFieldsBeforePublishing() throws Exception {
+        Path input = stores();
+        Path tiny = temp.resolve("bad.tiny");
+        Path output = temp.resolve("bad.tsv");
+        for (String fields : List.of(FIELD.replace("PRIVATE_NAME", "MISSING"),
+                FIELD.replace("PRIVATE_NAME", "INSTANCE"), FIELD.replace("PRIVATE_NAME", "NUMBER"),
+                FIELD.replace("Ljava/lang/String;", "I"), FIELD.replace("field_000001", "field_000000"),
+                FIELD.replace("field_000001", "x"), FIELD + FIELD.replace("PRIVATE_NAME", "OTHER"),
+                FIELD + FIELD.replace("field_000001", "field_000002"))) {
+            Files.writeString(tiny, STORE_TINY + fields, StandardCharsets.UTF_8);
+            assertThrows(IllegalArgumentException.class, () -> run(input, tiny, output), fields);
+            assertFalse(Files.exists(output));
+        }
+    }
+
     @Test void doesNotPublishAnUnmappedMethod() throws Exception {
         Path output = temp.resolve("unmapped.tsv");
         Path input = jar("unmapped.jar", false, true);
