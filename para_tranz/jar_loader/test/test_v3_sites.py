@@ -387,6 +387,363 @@ class SiteResolutionTests(unittest.TestCase):
                 self.baseline({'000001': candidate(loads[0].candidate())}), loads
             )
 
+    @staticmethod
+    def cost_cells():
+        # RC8 Windows API sites 001110-22 and 001124-34, in instruction order.
+        groups = (
+            'codex.both',
+            'codex.cr',
+            'codex.fuel',
+            'fleet.both',
+            'fleet.cr',
+            'fleet.fuel',
+        )
+        parts = ('initial', 'joined', 'body', 'tail', 'deployment')
+        before_body = [25, 187, 89, 25, 184, 183]
+        before_tail = [89, 25, 184, 183, 18, 182]
+        end = [182, 25, 182, 182, 23, 25]
+        shapes = (
+            (
+                [182, 25, 182, 18, 182, 18],
+                [184, 183, 18, 182, 25, 182],
+                [182, 18, 182, 25, 182, 182],
+            ),
+            ([182, 18, 182, 25, 182, 182], before_tail, end),
+            ([182, 25, 182, 18, 182, 25], [184, 183, 18, 182, 25, 182], end),
+            ([182, 18, 182, 25, 182, 182], before_tail, end),
+            ([182, 18, 182, 25, 182, 182], before_tail, end),
+            (end, None, None),
+        )
+        initial_flow = [
+            'D:184:0:true:(R)T',
+            'F:182:0:false:()T',
+            'F:183:1:false:(T)V',
+            'F:185:1:false:(TFR[T)R',
+        ]
+        joined_flow = [
+            'D:182:1:false:(T)R',
+            'F:182:0:false:()T',
+            'F:182:0:false:()T',
+            'F:183:1:false:(T)V',
+            'F:184:0:true:(R)T',
+            'F:185:1:false:(TFR[T)R',
+        ]
+        body_flow = [
+            'D:182:1:false:(T)R',
+            'F:182:0:false:()T',
+            'F:185:1:false:(TFR[T)R',
+        ]
+        result = []
+        for group, name in enumerate(groups):
+            body_after, tail_before, tail_after = shapes[group]
+            contexts = [
+                (
+                    [182 if group < 3 else 23, 11, 149, 158, 25, 199],
+                    [58, 167, 187, 89, 25, 184],
+                    ['184:0:true'],
+                    initial_flow,
+                ),
+                (
+                    [167, 187, 89, 25, 184, 183],
+                    [182, 182, 58, 25, 187, 89],
+                    ['182:1:false'],
+                    joined_flow,
+                ),
+                (before_body, body_after, ['182:1:false'], body_flow),
+            ]
+            if tail_before is not None and tail_after is not None:
+                contexts.append((tail_before, tail_after, ['182:1:false'], body_flow))
+            if group == 0:
+                contexts.append(
+                    ([18, 182, 25, 182, 18, 182], end, ['182:1:false'], body_flow)
+                )
+            for part, (before, after, uses, flow) in zip(parts, contexts):
+                result.append(
+                    dict(
+                        kind='ldc-flow',
+                        before=before[:],
+                        after=after[:],
+                        uses=uses[:],
+                        flow=flow[:],
+                        sentencePart=f'cost:{name}.{part}',
+                    )
+                )
+        return result
+
+    def sentence_fixture(self, desc, cells):
+        # Matching text and reversed scan order must not disambiguate roles.
+        rows = [(100 - i, '同文', cell) for i, cell in enumerate(cells)]
+        loads = self.scan(rows, descriptor=desc)
+        entries = {
+            f'{i:06}': candidate(load.candidate()) for i, load in enumerate(loads, 1)
+        }
+        data = dict(self.baseline(entries), nextEntryId=len(cells) + 1)
+        return desc, cells, rows, loads, data
+
+    def cost_fixture(self):
+        desc = '(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/String;)V'
+        return self.sentence_fixture(desc, self.cost_cells())
+
+    def delivery_fixture(self):
+        return self.sentence_fixture('()Ljava/lang/String;', self.delivery_cells())
+
+    def test_cost_requires_complete_declared_group(self):
+        fixture = self.cost_fixture()
+        self.assertEqual(len(fixture[1]), 24)
+        self.check_sentence_group(fixture, 'cost', 18, (0, 1, 2, 23))
+
+    def test_delivery_requires_complete_declared_group(self):
+        fixture = self.delivery_fixture()
+        self.assertEqual(len(fixture[1]), 19)
+        self.check_sentence_group(fixture, 'delivery', 19, (0, 6, 14, 16))
+
+    def check_sentence_group(self, fixture, label, expected, competitors):
+        desc, cells, rows, loads, data = fixture
+        for load, cell in zip(loads, cells):
+            self.assertEqual(load.anchor.sentence_part, cell['sentencePart'])
+            self.assertEqual(json.loads(json.dumps(load.candidate()['anchor'])), cell)
+        results = self.resolve_rc8(data, loads[::-1])
+        self.assertEqual([r.loads[0] for r in results.values()], loads)
+        self.assertEqual(sum(r.proof == label for r in results.values()), expected)
+
+        for options in ({'jar': 'starfarer_obf.jar'}, {'version': '0.98.5a-RC9'}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                self.resolve_rc8(data, loads, **options)
+        path = self.root / 'starfarer.api.jar.sites.json'
+        linux = dict(
+            data, jar='starfarer.api.jar', version='0.98a-RC8', platform='linux'
+        )
+        path.write_text(json.dumps(linux, ensure_ascii=False), encoding='utf-8')
+        with self.assertRaises(ValueError):
+            resolve(
+                path,
+                loads,
+                jar='starfarer.api.jar',
+                version='0.98a-RC8',
+                platform='linux',
+            )
+
+        for index in range(len(cells)):
+            with self.subTest(missing_scan=index):
+                self.assertFalse(
+                    any(
+                        r.loads
+                        for r in self.resolve_rc8(
+                            data, loads[:index] + loads[index + 1 :]
+                        ).values()
+                    )
+                )
+            partial = dict(
+                data,
+                entries={
+                    k: v for k, v in data['entries'].items() if k != f'{index + 1:06}'
+                },
+            )
+            with self.subTest(missing_declaration=index):
+                self.assertFalse(
+                    any(r.loads for r in self.resolve_rc8(partial, loads).values())
+                )
+            changed = self.scan(
+                [
+                    *rows[:index],
+                    (100 - index, '改源', cells[index]),
+                    *rows[index + 1 :],
+                ],
+                descriptor=desc,
+            )
+            with self.subTest(changed_source=index):
+                self.assertFalse(
+                    any(r.loads for r in self.resolve_rc8(data, changed).values())
+                )
+
+        for index in competitors:
+            unknown = dict(cells[index])
+            del unknown['sentencePart']
+            for text, shape in (
+                ('同文', cells[index]),
+                ('同文', unknown),
+                ('未知', unknown),
+            ):
+                scan = self.scan([*rows, (101, text, shape)], descriptor=desc)
+                with self.subTest(competitor=index, text=text, shape=shape):
+                    self.assertFalse(
+                        any(r.loads for r in self.resolve_rc8(data, scan).values())
+                    )
+            old = copy.deepcopy(data)
+            del old['entries'][f'{index + 1:06}']['sites'][0]['anchor']['sentencePart']
+            with self.subTest(old_candidate=index):
+                self.assertFalse(
+                    any(r.loads for r in self.resolve_rc8(old, loads).values())
+                )
+
+    def test_cost_rejects_invalid_role_context_flow_and_method(self):
+        desc, cells, rows, loads, data = self.cost_fixture()
+        initial, joined, body, tail = cells[:4]
+        bad_cases = (
+            dict(initial, sentencePart=None),
+            dict(initial, sentencePart='cost:unknown.both.initial'),
+            dict(initial, sentencePart='cost:codex.both.unknown'),
+            dict(initial, sentencePart='cost:fleet.fuel.tail'),
+            dict(initial, sentencePart='cost:codex.cr.deployment'),
+            dict(initial, sentencePart='other:codex.both.initial'),
+            dict(initial, sentencePart='cost:codex.both.body'),
+            dict(body, sentencePart='cost:codex.both.initial'),
+            dict(body, before=[25, 187, 89, 25, 184, 182]),
+            dict(tail, after=tail['after'][:-1]),
+            dict(body, uses=['182:0:false'], flow=['D:182:0:false:(T)R']),
+            dict(body, flow=body['flow'][:-1]),
+            dict(body, flow=[*body['flow'][:-1], 'F:185:1:true:(TFR[T)R']),
+            dict(
+                initial,
+                uses=['184:0:false'],
+                flow=['D:184:0:false:(R)T', *initial['flow'][1:]],
+            ),
+            dict(joined, flow=joined['flow'][:-1]),
+            dict(body, monthlyReport='monthly:FLEET'),
+        )
+        self.check_bad_sentences(desc, rows, data, bad_cases)
+
+    @staticmethod
+    def delivery_cells():
+        # RC8 Windows API sites 2301-02, 2306-11, 2316-21, 2328, 2330,
+        # 2332, 2335 and 2341. Repeated flow tokens are distinct real edges.
+        base = [182, 18, 182, 25, 182, 182]
+        urgent = [25, 180, 180, 185, 185, 182]
+        destination = [180, 185, 185, 182, 18, 182]
+        location = [185, 182, 18, 182, 18, 182]
+        risk = [153, 187, 89, 25, 184, 183]
+        capacity = [164, 187, 89, 25, 184, 183]
+        offer = [18, 182, 25, 182, 184, 182]
+        a = [182, 25, 182, 182, 18, 182]
+        b = [182, 18, 182, 18, 182, 25]
+        c = [182, 18, 182, 25, 180, 180]
+        e = [182, 25, 180, 180, 185, 185]
+        f = [182, 182, 58, 25, 180, 180]
+        g = [182, 182, 58, 167, 25, 180]
+        h = [182, 182, 58, 167, 187, 89]
+        context = (
+            (base, a),
+            (base, a),
+            (urgent, b),
+            (destination, c),
+            (location, e),
+            (urgent, f),
+            (risk, g),
+            (risk, h),
+            (urgent, b),
+            (destination, c),
+            (location, e),
+            (urgent, f),
+            (risk, g),
+            (risk, h),
+            (capacity, h),
+            (capacity, h),
+            (offer, a),
+            (offer, a),
+            (offer, a),
+        )
+        roles = (
+            'owned.exclaims',
+            'owned.composure',
+            'owned.urgent',
+            'owned.destination',
+            'owned.location',
+            'owned.period',
+            'owned.pirates',
+            'owned.cells',
+            'other.urgent',
+            'other.destination',
+            'other.location',
+            'other.period',
+            'other.pirates',
+            'other.cells',
+            'capacity.fuel.spaceAvailable',
+            'capacity.cargo.spaceAvailable',
+            'offer.playerOwned.checksPad',
+            'offer.escrow.checksPad',
+            'offer.noEscrow.checksPad',
+        )
+
+        def flow(returns, tostring, constructors, plain, merged):
+            return (
+                ['D:182:1:false:(T)R']
+                + ['F:176:0:true:-'] * returns
+                + ['F:182:0:false:()T'] * tostring
+                + ['F:183:1:false:(T)V'] * constructors
+                + ['F:184:0:false:(R)T'] * plain
+                + ['F:184:0:true:(R)T'] * merged
+            )
+
+        long = flow(3, 12, 11, 7, 15)
+        risk_flow = flow(3, 9, 8, 4, 13)
+        capacity_flow = flow(3, 4, 3, 0, 3)
+        offer_flow = flow(1, 1, 0, 0, 0)
+        flows = (
+            [long] * 6
+            + [risk_flow] * 2
+            + [long] * 4
+            + [risk_flow] * 2
+            + [capacity_flow] * 2
+            + [offer_flow] * 3
+        )
+        return [
+            dict(
+                kind='ldc-flow',
+                before=before[:],
+                after=after[:],
+                uses=['182:1:false'],
+                flow=edges[:],
+                sentencePart='delivery:' + role,
+            )
+            for role, (before, after), edges in zip(roles, context, flows)
+        ]
+
+    def test_delivery_rejects_invalid_role_context_flow_and_method(self):
+        desc, cells, rows, loads, data = self.delivery_fixture()
+        body, risk, capacity, offer = cells[0], cells[6], cells[14], cells[16]
+        bad_cases = (
+            dict(body, sentencePart=None),
+            dict(body, sentencePart='delivery:owned.unknown'),
+            dict(body, sentencePart='other:owned.exclaims'),
+            dict(body, sentencePart='delivery:capacity.fuel.spaceAvailable'),
+            dict(capacity, sentencePart='delivery:owned.exclaims'),
+            dict(body, before=[182, 18, 182, 25, 182, 183]),
+            dict(risk, after=risk['after'][:-1]),
+            dict(offer, uses=['182:0:false'], flow=['D:182:0:false:(T)R']),
+            dict(body, flow=body['flow'][:-1]),
+            dict(risk, flow=risk['flow'][:1] + risk['flow'][2:]),
+            dict(capacity, flow=[*capacity['flow'][:-1], 'F:184:0:false:(R)T']),
+            dict(offer, flow=[offer['flow'][0], 'F:176:0:false:-', offer['flow'][2]]),
+            dict(body, monthlyReport='monthly:FLEET'),
+        )
+        self.check_bad_sentences(desc, rows, data, bad_cases)
+
+    def check_bad_sentences(self, desc, rows, data, bad_cases):
+        for bad in bad_cases:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.scan([(1, 'x', bad)], descriptor=desc)
+        other = self.scan(rows, method='other', descriptor=desc)
+        self.assertTrue(
+            all(
+                r.status == 'missing_anchor'
+                for r in self.resolve_rc8(data, other).values()
+            )
+        )
+        for options in (
+            {'method': '<init>', 'descriptor': desc},
+            {'descriptor': '()V'},
+        ):
+            wrong = self.scan(rows, **options)
+            wrong_data = dict(
+                data,
+                entries={
+                    f'{i:06}': candidate(load.candidate())
+                    for i, load in enumerate(wrong, 1)
+                },
+            )
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                self.resolve_rc8(wrong_data, wrong)
+
     def test_faction_pool_preserves_both_unmanaged_competitors(self):
         jar = 'starfarer_obf.jar'
         desc = '()Ljava/lang/String;'

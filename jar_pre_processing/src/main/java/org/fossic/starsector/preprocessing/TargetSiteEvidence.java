@@ -248,6 +248,12 @@ public final class TargetSiteEvidence {
         if (pickerAppends && BasePostfixWitness.supports(owner.name, method)) {
             roles = BasePostfixWitness.collect(owner.name, method, real, evidence);
             roleKey = BasePostfixWitness.FACTION.equals(owner.name) ? "factionPostfix" : "basePostfix";
+        } else if (AbilityCostWitness.supports(owner.name, method)) {
+            roles = AbilityCostWitness.collect(owner.name, method, real, evidence);
+            roleKey = "sentencePart";
+        } else if (DeliveryTextWitness.supports(owner.name, method)) {
+            roles = DeliveryTextWitness.collect(owner.name, method, real, evidence);
+            roleKey = "sentencePart";
         } else if (monthly) {
             roles = MonthlyReportWitness.collect(owner.name, method, real, evidence);
             roleKey = "monthlyReport";

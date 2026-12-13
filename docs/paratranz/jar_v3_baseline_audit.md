@@ -132,17 +132,23 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 15. `faction`：玩家势力名称后缀来自混淆包 `marketinfo/o0Oo.OÖ0000()`。`TargetSiteEvidence` 扫描该包时以第四参数传入同目录 `starfarer.api.jar`，仅借用其 `WeightedRandomPicker` 核对追加语义，不引入 API 键或映射。缺少第四参数时不产生 `factionPostfix`；传错配套路径、选择器重复或追加契约不符时拒绝扫描。完整方法必须向同一选择器追加 78 项。零基槽 52 `Inc`、56 `MC` 在 v2 中无键，影子包保留英文；两槽仍参与竞争和原文核对，不分配候选，也不据此认定应当保留英文。其余 76 槽与 `001967` 至 `002042` 一一对应，首尾各两项由上下文区分，另 72 项由本版列表槽区分。缺槽、重复、改源或未知竞争均阻止该池部分通过。
 16. `slipsurge`：[激流能力提示表](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/SlipsurgeTableWitness.java)按 `GenerateSlipsurgeAbility.addInitialDescription` 的实际表头和 `REQUIRE_GIANT_STARS_OR_STRONGER` 两臂构造 `slipsurgeCell`。核对同一提示框、列宽、对齐、颜色来源、对象数组下标、直接写入及 `beginTable → addRow → addTable` 的控制流。地址区分表头、四行 `giant` 或六行 `all` 的零基行及天体类型或强度列，仅在本版有效。22 个位置中 `giant.3.strength` 的 `---` 无旧键，须保留并参与核对。其余 21 个位置与 `000991` 至 `001011` 一一对应，缺项、改源或同形未知竞争阻止整表通过。两个表头和末行 `Very low` 已由上下文区分，另 18 处由表格地址区分。
 17. `monthly`：[月报提示](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/MonthlyReportWitness.java)以 `MonthlyReport` 初始化的节点 ID 和 `FDNode.custom` 的实际判等分支区分 17 处 `monthlyReport`。`000789` 至 `000808` 中，`000794`、`000801`、`000802` 已由上下文区分，不入组。其余 11 段正文、6 个分节标题须整组唯一且原文一致。分类、条件跳转、工资实参、标题与列表内容或直接消费边不符时不出具该组证据；未知同形竞争者仍阻止匹配。
+18. `cost`：[能力费用](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/AbilityCostWitness.java)按图鉴或舰队、双费用或单费用、前缀是否为空引用区分六套拼句。`sentencePart` 记录句首、接续、正文和尾句等用途。检查倍率或实际消耗量、前缀合流、单位、附加说明及 `addPara` 的参数来源和顺序。`001110` 至 `001134` 除独立警告 `001123` 共 24 处，6 处上下文已唯一，另 18 处由此区分。
+19. `delivery`：[酒吧交付委托](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/DeliveryTextWitness.java)按市场归属、代词、货物和目的地、海盗优先于左径的两端风险、燃料舱或货舱余量大于 1、报价和托管金条件区分 19 处 `sentencePart`。逐段核对构造器、拼接、合流及返回的完整消费链。两组同文交付片段和三处查看平板分别对应旧键 `:1/:2`、`:1/:2/:3`，`:0` 均无加载点。两类 `sentencePart` 各自整组核对，缺项、改源或未知同形竞争均阻止组内部分通过。
 
-| Jar | 映射方法内扫描 | 唯一且原文一致（context / flow / enum / argument / branch / field / stage / event / tutorial / patrol / pool / sim / department / postfix / faction / slipsurge / monthly） | 同结构且同文多处 | 同结构、仅一处同文 | 未追到直接消费者 |
+| Jar | 映射方法内扫描 | 唯一且原文一致（context / flow / enum / argument / branch / field / stage / event / tutorial / patrol / pool / sim / department / postfix / faction / slipsurge / monthly / cost / delivery） | 同结构且同文多处 | 同结构、仅一处同文 | 未追到直接消费者 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| API | 13,470 | 6,533（5,936 / 36 / 19 / 18 / 56 / 92 / 127 / 12 / 27 / 14 / 42 / 22 / 31 / 66 / 0 / 18 / 17） | 350 | 567 | 18 |
-| 混淆包 | 8,789 | 3,876（3,674 / 17 / 111 / 2 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 72 / 0 / 0） | 295 | 835 | 44 |
+| API | 13,470 | 6,570（5,936 / 36 / 19 / 18 / 56 / 92 / 127 / 12 / 27 / 14 / 42 / 22 / 31 / 66 / 0 / 18 / 17 / 18 / 19） | 327 | 553 | 18 |
+| 混淆包 | 8,789 | 3,876（3,674 / 17 / 111 / 2 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 72 / 0 / 0 / 0 / 0） | 295 | 835 | 44 |
 
-10,409 个唯一点与历史清单逐键核对中间方法、描述符、位置和原文一致，空译 `stage:0` 往返产生零写入。独立重扫无需旧对照，结果一致。换用已汉化影子包作负控，这些点全部报 `changed_source`，零命中。
+10,446 个唯一点与历史清单逐键核对中间方法、描述符、位置和原文一致，空译 `stage:0` 往返产生零写入。独立重扫无需旧对照，结果一致。换用已汉化影子包作负控，这些点全部报 `changed_source`，零命中。
 
 **月报同文与改源边界。** `Ships`、`Resources` 的 v2 `:0` 都没有加载点。`Ships` 对应生产、动用库存、补足库存三处 `showShips`，`Resources` 对应后两类的 `showCargo`。按货物和封存舰船列表各自的非空条件确定标题用途，再对照旧加载点，不靠同文出现顺序分配。`000803/000804` 分别从 `crewSalary`、`marineSalary` 取值，经 `getWithDGS` 传入 `addPara`。RC9 `000803` 的参数改指后备船员月薪，仍须[按改源复核](jar_v3_reworded_api_evidence.tsv)。两套 RC8 包中 15 个分类字段的初值各不相同，扫描英文四包和影子 API、混淆包只见初始化器直接写入；字段可变，不能排除外部修改。
 
-其余 2,109 个键留审。API 两类任务提示的 183 个歧义点中，阶段证据区分了 93 处直接正文和 34 处拼接片段，56 处仍未决。例：`004807/004808` 分别对应 `ARRAY_THEN_ABYSS` 和 `ABYSS_NO_ELEK`，但 `004806/004813` 都判断 `GO_TO_LOCATION`，即使其中一处在实际流程中不可达，也不能据此分配两个键。对未追到消费者的 62 个加载点另按来源复查 ASM 帧，均有分析帧，仅见 `ASTORE`、未见后续读取；这只描述本版方法内的这些位置，不能排除其他同文点或直接核销词条。
+**拼句定位与译审边界。** RC8 英文四包只查到 `ReversePolarityToggle.createTooltip` 直接调用费用提示，传入非空前缀。默认图鉴倍率为燃料 `1.0`、战备 `0.25`，双费用旧译 `001113/001114` 拼出两次「所有舰船」。[离屏探针](../../jar_pre_processing/src/test/resources/v3/VerifyAbilityCost.java)另以可控倍率覆盖仅战备分支：`001118` 单个 `%s` 收到 `[0, 37%]`，原版 `String.format` 取首项 `0`。这不代表默认能力会走到该分支，也未验证屏幕高亮。保留[原版参数问题](jar_v3_api_ability_cost_holds.tsv)和旧译花括号待审，不在定位器修文或改调用。
+
+交付委托由 `BaseGetCommodityBarEvent.init` 展示。数量、目的地、阵营、容量、报酬、期限、托管金依次传入；满载文本仍以空串占第四槽，只有托管报价使用第七槽。`002332/002335/002341` 的旧译「看着」弱化了再次核对的含义，须与代词及相邻的 TriPad 文案联审。此处只核对调用路径，未实机遍历委托。
+
+其余 2,072 个键留审。API 两类任务提示的 183 个歧义点中，阶段证据区分了 93 处直接正文和 34 处拼接片段，56 处仍未决。例：`004807/004808` 分别对应 `ARRAY_THEN_ABYSS` 和 `ABYSS_NO_ELEK`，但 `004806/004813` 都判断 `GO_TO_LOCATION`，即使其中一处在实际流程中不可达，也不能据此分配两个键。对未追到消费者的 62 个加载点另按来源复查 ASM 帧，均有分析帧，仅见 `ASTORE`、未见后续读取；这只描述本版方法内的这些位置，不能排除其他同文点或直接核销词条。
 
 混淆包 `CampaignGameManager` 的存读档阶段日志仍有 58 处未决。`method_000188` 为 6 处保存进度和 28 处异常清理进度，`method_000192` 为 24 处加载进度。英文包中这些字符串均直接传给 `Logger.info(Object)`，不据此认定为界面文案。重复清理路径只有块位置差异时，不用基本块序号或日志文字消歧，也不自动核销旧键。
 
@@ -176,6 +182,9 @@ javac -encoding UTF-8 --release 17 -cp ($asm -join ';') -d $classes `
     "$src/main/java/org/fossic/starsector/preprocessing/BasePostfixWitness.java" `
     "$src/main/java/org/fossic/starsector/preprocessing/SlipsurgeTableWitness.java" `
     "$src/main/java/org/fossic/starsector/preprocessing/MonthlyReportWitness.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/AbilityCostWitness.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/DeliveryTextWitness.java" `
+    "$src/test/resources/v3/VerifyAbilityCost.java" `
     "$src/main/java/org/fossic/starsector/preprocessing/TargetSiteEvidence.java" `
     "$src/test/resources/v3/VerifyPatrolActions.java" `
     "$src/test/resources/v3/VerifyVipPools.java" `
@@ -244,6 +253,8 @@ if ($LASTEXITCODE) { throw '名称后缀探针失败' }
 $core = "$shadow/game-rc8/starsector-core"
 $english = "$baselineWork/patched/starfarer.api.jar"
 $translated = "$shadow/result/starfarer.api.jar"
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp $env:RC8_PROBE_CLASSPATH VerifyAbilityCost $english $translated
+if ($LASTEXITCODE) { throw '能力费用拼句核对失败' }
 javac -encoding UTF-8 --release 17 -cp "$env:RC8_PROBE_CLASSPATH;$jsonJar;$english;$core/*" -d $classes `
     "$src/test/resources/v3/VerifySlipsurgeTable.java" "$src/test/resources/v3/VerifySlipsurgeLookup.java"
 if ($LASTEXITCODE) { throw '激流探针编译失败' }

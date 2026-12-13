@@ -86,9 +86,9 @@ class SitePairTest(unittest.TestCase):
                 (
                     sp.API,
                     13470,
-                    6533,
-                    567,
-                    350,
+                    6570,
+                    553,
+                    327,
                     18,
                     dict(
                         context=5936,
@@ -107,6 +107,8 @@ class SitePairTest(unittest.TestCase):
                         postfix=66,
                         slipsurge=18,
                         monthly=17,
+                        cost=18,
+                        delivery=19,
                     ),
                 ),
                 (
@@ -170,6 +172,242 @@ class SitePairTest(unittest.TestCase):
                 for r in sp.read_json(shadow / 'paratranz-v3-keys.provisional.json')
             }
             legacy = {r['oldKey']: r for r in sp.read_json(api)['entries']}
+            # Independent RC8 instruction positions and v2 keys from the two
+            # real-jar witnesses. Some prefix translations intentionally are empty.
+            cost_owner = (
+                'com/fs/starfarer/api/impl/campaign/abilities/'
+                'ToggleAbilityWithCost.class'
+            )
+            delivery_owner = (
+                'com/fs/starfarer/api/impl/campaign/intel/bar/events/'
+                'DeliveryBarEvent.class'
+            )
+            cost = (
+                (1110, 63, 'codex.both.initial', 'C', 1),
+                (1111, 71, 'codex.both.joined', ' c', 1),
+                (1112, 81, 'codex.both.body', 'onsumes %s light ', 1),
+                (
+                    1113,
+                    85,
+                    'codex.both.tail',
+                    ' worth of fuel and reduces the combat readiness ',
+                    None,
+                ),
+                (
+                    1114,
+                    87,
+                    'codex.both.deployment',
+                    'of all ships by %s of a combat deployment.',
+                    1,
+                ),
+                (1115, 135, 'codex.cr.initial', 'R', 1),
+                (1116, 143, 'codex.cr.joined', ' r', 1),
+                (1117, 153, 'codex.cr.body', 'educes the combat readiness ', None),
+                (
+                    1118,
+                    155,
+                    'codex.cr.tail',
+                    'of all ships by %s of a combat deployment.',
+                    2,
+                ),
+                (1119, 203, 'codex.fuel.initial', 'C', 2),
+                (1120, 211, 'codex.fuel.joined', ' c', 2),
+                (1121, 221, 'codex.fuel.body', 'onsumes %s light ', 2),
+                (1122, 225, 'codex.fuel.tail', ' worth of fuel.', None),
+                (1124, 278, 'fleet.both.initial', 'C', 3),
+                (1125, 286, 'fleet.both.joined', ' c', 3),
+                (
+                    1126,
+                    296,
+                    'fleet.both.body',
+                    'onsumes %s fuel and reduces the combat readiness',
+                    None,
+                ),
+                (
+                    1127,
+                    298,
+                    'fleet.both.tail',
+                    ' of all ships, costing up to %s supplies to recover.',
+                    1,
+                ),
+                (1128, 326, 'fleet.cr.initial', 'R', 2),
+                (1129, 334, 'fleet.cr.joined', ' r', 2),
+                (1130, 344, 'fleet.cr.body', 'educes the combat readiness', None),
+                (
+                    1131,
+                    346,
+                    'fleet.cr.tail',
+                    ' of all ships, costing up to %s supplies to recover.',
+                    2,
+                ),
+                (1132, 369, 'fleet.fuel.initial', 'C', 4),
+                (1133, 377, 'fleet.fuel.joined', ' c', 4),
+                (1134, 387, 'fleet.fuel.body', 'onsumes %s fuel.', None),
+            )
+            delivery = (
+                (
+                    2301,
+                    25,
+                    'owned.exclaims',
+                    ' exclaims. Taking a moment to recover ',
+                    None,
+                ),
+                (2302, 30, 'owned.composure', ' composure, ', None),
+                (2306, 47, 'owned.urgent', ' that urgently need to be delivered ', 1),
+                (2307, 49, 'owned.destination', ' to %s', 1),
+                (2308, 51, 'owned.location', ', in the ', 1),
+                (2309, 59, 'owned.period', '. ', 1),
+                (
+                    2310,
+                    76,
+                    'owned.pirates',
+                    (
+                        'However, recent pirate activity has been making '
+                        'that difficult, '
+                        'and the regular trade fleets aren\'t quite up to the task."'
+                    ),
+                    None,
+                ),
+                (
+                    2311,
+                    94,
+                    'owned.cells',
+                    (
+                        'However, recent Pather cell activity has been making '
+                        'that difficult, '
+                        'and the regular trade fleets aren\'t quite up to the task."'
+                    ),
+                    None,
+                ),
+                (2316, 126, 'other.urgent', ' that urgently need to be delivered ', 2),
+                (2317, 128, 'other.destination', ' to %s', 2),
+                (2318, 130, 'other.location', ', in the ', 2),
+                (2319, 138, 'other.period', '. ', 2),
+                (
+                    2320,
+                    155,
+                    'other.pirates',
+                    (
+                        'Recent pirate activity has been making that difficult, '
+                        'but you look like someone that could get the job done."'
+                    ),
+                    None,
+                ),
+                (
+                    2321,
+                    173,
+                    'other.cells',
+                    (
+                        'Recent Pather cell activity has been making that difficult, '
+                        'but I\'m sure you can handle any trouble."'
+                    ),
+                    None,
+                ),
+                (
+                    2328,
+                    246,
+                    'capacity.fuel.spaceAvailable',
+                    " Your fleet's fuel tanks can hold an additional %s units of fuel.",
+                    None,
+                ),
+                (
+                    2330,
+                    273,
+                    'capacity.cargo.spaceAvailable',
+                    (
+                        " Your fleet's holds can accommodate an additional "
+                        '%s units of cargo.'
+                    ),
+                    None,
+                ),
+                (
+                    2332,
+                    302,
+                    'offer.playerOwned.checksPad',
+                    ' double-checks something on ',
+                    1,
+                ),
+                (
+                    2335,
+                    328,
+                    'offer.escrow.checksPad',
+                    ' double-checks something on ',
+                    2,
+                ),
+                (
+                    2341,
+                    357,
+                    'offer.noEscrow.checksPad',
+                    ' double-checks something on ',
+                    3,
+                ),
+            )
+            context_cost = {1112, 1113, 1114, 1121, 1122, 1134}
+            for group, owner, method, label in (
+                (cost, cost_owner, 'addCostTooltipSection', 'cost'),
+                (delivery, delivery_owner, 'getMainText', 'delivery'),
+            ):
+                for number, index, role, original, occurrence in group:
+                    n = f'{number:06}'
+                    key = f'{sp.API}#{n}'
+                    location = sites[n]['sites'][0]
+                    self.assertEqual(
+                        location['anchor']['sentencePart'], f'{label}:{role}', key
+                    )
+                    self.assertEqual(location['expectedOriginal'], original, key)
+                    proof = 'context' if number in context_cost else label
+                    self.assertEqual(
+                        api_entries[key],
+                        dict(status='unique', ordinals=[index], proof=proof),
+                        key,
+                    )
+                    old = legacy[old_keys[key]]
+                    self.assertEqual(old['class'], owner, key)
+                    self.assertEqual(old['original'], original, key)
+                    self.assertEqual(old['occurrence'], occurrence, key)
+                    self.assertEqual(
+                        [
+                            (load['method'], load['instruction'])
+                            for load in old['loads']
+                        ],
+                        [(method, index)],
+                        key,
+                    )
+                    prefix = f'{sp.API}:{owner}#"{original}"'
+                    self.assertEqual(
+                        old_keys[key],
+                        prefix if occurrence is None else f'{prefix}:{occurrence}',
+                        key,
+                    )
+
+            # Decoupled :0 pool entries have no load; later occurrence numbers
+            # refer to distinct instructions even where v2 translations are equal.
+            for group, ids in (
+                (cost, (1110, 1119, 1124, 1132)),
+                (cost, (1111, 1120, 1125, 1133)),
+                (cost, (1115, 1128)),
+                (cost, (1116, 1129)),
+                (cost, (1112, 1121)),
+                (cost, (1114, 1118)),
+                (cost, (1127, 1131)),
+                (delivery, (2306, 2316)),
+                (delivery, (2307, 2317)),
+                (delivery, (2308, 2318)),
+                (delivery, (2309, 2319)),
+                (delivery, (2332, 2335, 2341)),
+            ):
+                rows = {row[0]: row for row in group}
+                first_key = old_keys[f'{sp.API}#{ids[0]:06}']
+                prefix = first_key.rsplit(':', 1)[0]
+                self.assertEqual(legacy[prefix + ':0']['loads'], [])
+                translations = set()
+                for occurrence, number in enumerate(ids, 1):
+                    key = f'{sp.API}#{number:06}'
+                    self.assertEqual(old_keys[key], f'{prefix}:{occurrence}')
+                    self.assertEqual(rows[number][4], occurrence)
+                    translations.add(legacy[old_keys[key]]['translation'])
+                self.assertEqual(len(translations), 1, prefix)
+
             for number, index, role in (
                 (789, 50, 'FLEET'),
                 (790, 61, 'OUTPOSTS'),

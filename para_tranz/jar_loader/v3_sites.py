@@ -209,6 +209,127 @@ _MONTHLY_ROLES = {
 }
 
 
+_SENTENCE_DESCRIPTORS = {
+    'cost': '(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/String;)V',
+    'delivery': '()Ljava/lang/String;',
+}
+_SENTENCE_GROUPS = {
+    'cost': {
+        f'{mode}.{kind}.{part}'
+        for mode in ('codex', 'fleet')
+        for kind in ('both', 'cr', 'fuel')
+        for part in ('initial', 'joined', 'body', 'tail')
+    }
+    - {'fleet.fuel.tail'}
+    | {'codex.both.deployment'},
+    'delivery': {
+        f'{owner}.{part}'
+        for owner in ('owned', 'other')
+        for part in ('urgent', 'destination', 'location', 'period', 'pirates', 'cells')
+    }
+    | {
+        'owned.exclaims',
+        'owned.composure',
+        'capacity.fuel.spaceAvailable',
+        'capacity.cargo.spaceAvailable',
+        'offer.playerOwned.checksPad',
+        'offer.escrow.checksPad',
+        'offer.noEscrow.checksPad',
+    },
+}
+_APPEND = 'D:182:1:false:(T)R'
+_STRINGIFY = 'F:182:0:false:()T'
+_SEED = 'F:183:1:false:(T)V'
+_MERGED_VALUE = 'F:184:0:true:(R)T'
+_SHOW_COST = 'F:185:1:false:(TFR[T)R'
+
+
+def _cost_shape(role: str):
+    mode, kind, part = role.split('.')
+    if part == 'initial':
+        return (
+            (182 if mode == 'codex' else 23, 11, 149, 158, 25, 199),
+            (58, 167, 187, 89, 25, 184),
+            ('D:184:0:true:(R)T', _STRINGIFY, _SEED, _SHOW_COST),
+        )
+    if part == 'joined':
+        return (
+            (167, 187, 89, 25, 184, 183),
+            (182, 182, 58, 25, 187, 89),
+            (_APPEND, _STRINGIFY, _STRINGIFY, _SEED, _MERGED_VALUE, _SHOW_COST),
+        )
+    end = (182, 25, 182, 182, 23, 25)
+    continuation = (182, 18, 182, 25, 182, 182)
+    after = end
+    if part == 'body':
+        before = (25, 187, 89, 25, 184, 183)
+        if mode == 'codex' and kind != 'cr':
+            after = (182, 25, 182, 18, 182, 18 if kind == 'both' else 25)
+        elif kind != 'fuel':
+            after = continuation
+    elif part == 'tail':
+        if mode == 'codex' and kind != 'cr':
+            before = (184, 183, 18, 182, 25, 182)
+            if kind == 'both':
+                after = continuation
+        else:
+            before = (89, 25, 184, 183, 18, 182)
+    else:  # deployment
+        before = (18, 182, 25, 182, 18, 182)
+    return before, after, (_APPEND, _STRINGIFY, _SHOW_COST)
+
+
+def _delivery_flow(returns: int, builders: int, plain: int, merged: int):
+    # One constructor per subsequent builder; valueOf may have several producers.
+    return (
+        (_APPEND,)
+        + ('F:176:0:true:-',) * returns
+        + (_STRINGIFY,) * builders
+        + (_SEED,) * (builders - 1)
+        + ('F:184:0:false:(R)T',) * plain
+        + (_MERGED_VALUE,) * merged
+    )
+
+
+def _delivery_shape(role: str):
+    part = role.rsplit('.', 1)[1]
+    pronoun = (182, 25, 182, 182, 18, 182)
+    branch = (182, 182, 58, 167, 187, 89)
+    if part == 'checksPad':
+        return (18, 182, 25, 182, 184, 182), pronoun, _delivery_flow(1, 1, 0, 0)
+    if part == 'spaceAvailable':
+        return (164, 187, 89, 25, 184, 183), branch, _delivery_flow(3, 4, 0, 3)
+    if part in ('pirates', 'cells'):
+        after = branch if part == 'cells' else (182, 182, 58, 167, 25, 180)
+        return (153, 187, 89, 25, 184, 183), after, _delivery_flow(3, 9, 4, 13)
+    name = (25, 180, 180, 185, 185, 182)
+    person = (182, 18, 182, 25, 182, 182)
+    before, after = {
+        'exclaims': (person, pronoun),
+        'composure': (person, pronoun),
+        'urgent': (name, (182, 18, 182, 18, 182, 25)),
+        'destination': ((180, 185, 185, 182, 18, 182), (182, 18, 182, 25, 180, 180)),
+        'location': ((185, 182, 18, 182, 18, 182), (182, 25, 180, 180, 185, 185)),
+        'period': (name, (182, 182, 58, 25, 180, 180)),
+    }[part]
+    return before, after, _delivery_flow(3, 12, 7, 15)
+
+
+def _sentence_use(
+    address: object,
+    flow: tuple[str, ...] | None,
+    before: tuple[int, ...],
+    after: tuple[int, ...],
+) -> bool:
+    if not isinstance(address, str):
+        return False
+    group, _, role = address.partition(':')
+    if role not in _SENTENCE_GROUPS.get(group, set()):
+        return False
+    shape = _cost_shape(role) if group == 'cost' else _delivery_shape(role)
+    return (before, after, flow) == shape
+
+
 def _monthly_use(
     address: object,
     flow: tuple[str, ...] | None,
@@ -464,6 +585,7 @@ class Anchor:
     faction_postfix: str | None = None
     slipsurge_cell: str | None = None
     monthly_report: str | None = None
+    sentence_part: str | None = None
 
     def group_address(self) -> str | None:
         return (
@@ -473,6 +595,7 @@ class Anchor:
             or self.faction_postfix
             or self.slipsurge_cell
             or self.monthly_report
+            or self.sentence_part
         )
 
     def context(self) -> Anchor:
@@ -514,6 +637,8 @@ class Anchor:
             value['slipsurgeCell'] = self.slipsurge_cell
         if self.monthly_report is not None:
             value['monthlyReport'] = self.monthly_report
+        if self.sentence_part is not None:
+            value['sentencePart'] = self.sentence_part
         return value
 
     @classmethod
@@ -548,6 +673,8 @@ class Anchor:
                 fields += ' slipsurgeCell'
             elif 'monthlyReport' in raw:
                 fields += ' monthlyReport'
+            elif 'sentencePart' in raw:
+                fields += ' sentencePart'
             elif 'argument' in raw:
                 fields += ' argument'
                 if 'isMale' in raw:
@@ -620,6 +747,9 @@ class Anchor:
         monthly = obj.get('monthlyReport')
         if 'monthlyReport' in obj and not _monthly_use(monthly, flow, before, after):
             raise ValueError('Invalid monthly report witness')
+        sentence = obj.get('sentencePart')
+        if 'sentencePart' in obj and not _sentence_use(sentence, flow, before, after):
+            raise ValueError('Invalid sentence part witness')
         return cls(
             before,
             after,
@@ -640,6 +770,7 @@ class Anchor:
             faction,
             cell,
             monthly,
+            sentence,
         )
 
 
@@ -719,6 +850,11 @@ def _match(
         or method[1].startswith('<')
     ):
         raise ValueError('Monthly report outside tooltip method')
+    sentence_group = (anchor.sentence_part or '').partition(':')[0]
+    if anchor.sentence_part and (
+        method[2] != _SENTENCE_DESCRIPTORS[sentence_group] or method[1].startswith('<')
+    ):
+        raise ValueError('Sentence part outside expected method')
     matches = index.get((method, anchor.context()), [])
     proof = 'context'
     # An earlier, less specific candidate must still see every competitor.
@@ -759,6 +895,7 @@ def _match(
         ('faction', anchor.faction_postfix, 'faction_postfix'),
         ('slipsurge', anchor.slipsurge_cell, 'slipsurge_cell'),
         ('monthly', anchor.monthly_report, 'monthly_report'),
+        (sentence_group, anchor.sentence_part, 'sentence_part'),
     ):
         if role is None:
             continue
@@ -810,6 +947,7 @@ def _check_groups(
         | _SIM_GROUPS
         | _POSTFIX_POOLS
         | {'slipsurge': _SLIPSURGE_CELLS, 'monthly': _MONTHLY_ROLES}
+        | _SENTENCE_GROUPS
     )
     for group, members in groups.items():
         expected = required[group[1]]
@@ -888,6 +1026,7 @@ def resolve(
                 or anchor.get('factionPostfix')
                 or anchor.get('slipsurgeCell')
                 or anchor.get('monthlyReport')
+                or anchor.get('sentencePart')
             ):
                 if len(sites) != 1:
                     raise ValueError('Grouped candidates require individual keys')
