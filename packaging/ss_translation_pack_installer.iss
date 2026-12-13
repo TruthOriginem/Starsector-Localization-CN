@@ -65,288 +65,286 @@ chinesesimplified.BrowseDialogLabel = 在下列列表中选择 {#GameBaseName} �
 ; settings.json 不整体覆盖——玩家可能改过分辨率、音量、mod 相关等设置，直接覆盖会丢失。
 ; 改为安装后由 PatchSettingsJson 就地打补丁（见 [Code]），只动汉化必需的三处。
 Source: "{#TranslationProjectFolder}\localization\*"; Excludes:"rules分段,data\config\settings.json"; DestDir: "{app}\{#TargetInstallFolder}"; Flags: ignoreversion recursesubdirs createallsubdirs
-; 中文设计类型颜色片段（UTF-8）。放 {tmp} 供脚本读取原始字节后插入——
-; 若在脚本里直接写中文字面量，AnsiString 赋值会经系统代码页转换而乱码。
+; 中文设计类型颜色片段，仅补入玩家尚未配置的颜色键。
 Source: "settings_patch\designTypeColors_zh.txt"; DestDir: "{tmp}"; Flags: deleteafterinstall
 
 [Code]
-{ ── settings.json 就地打补丁 ────────────────────────────────────────────────
-  汉化相对原版只需三处改动：
-    1. cjkMode                 中日韩断行支持，不开则中文不换行
-    2. showCNTranslationCredits 汉化组署名
-    3. designTypeColors        追加中文 key；缺失不会崩溃，但设计类型标签会退回默认色
-
-  全程使用 AnsiString：Inno 的 LoadStringFromFile / SaveStringToFile 按原始字节
-  读写，UTF-8 内容得以透传；若改用 String（Unicode）会在转换时损坏中文。
-  任何一步失败都只警告并跳过，不阻断安装——设置没打上顶多显示异常，
-  而写坏玩家的 settings.json 会导致游戏起不来。 }
-
-const
-  { 首尾标记须与 make_exe.py 中的常量一致 }
-  PatchMarker = '# CN-DESIGN-TYPE-COLORS';
-  PatchEndMarker = '# CN-DESIGN-TYPE-COLORS-END';
-  DesignTypeKey = '"designTypeColors"';
-
-{ 在单行内把 "key" 的值由 OldVal 改为 NewVal，容忍冒号前后任意空白
-  （"k":v / "k" : v / "k":  v 均可）。该行不含此键、或值不是 OldVal
-  （玩家改过、或已是目标值）时返回 False 且不改动。
-
-  只在单行范围内做偏移计算——每行都很短且这两个键所在行为纯 ASCII，
-  不会踩到整串操作在中文处错位的坑。 }
-function ReplaceJsonValueInLine(var Line: String;
-                                const Key, OldVal, NewVal: String): Boolean;
-var
-  P: Integer;
-begin
-  Result := False;
-  P := Pos(Key, Line);
-  if P = 0 then
-    Exit;
-  P := P + Length(Key);
-  while (P <= Length(Line)) and ((Line[P] = ' ') or (Line[P] = #9)) do
-    Inc(P);
-  if (P > Length(Line)) or (Line[P] <> ':') then
-    Exit;
-  Inc(P);
-  while (P <= Length(Line)) and ((Line[P] = ' ') or (Line[P] = #9)) do
-    Inc(P);
-  if Copy(Line, P, Length(OldVal)) <> OldVal then
-    Exit;
-  Line := Copy(Line, 1, P - 1) + NewVal + Copy(Line, P + Length(OldVal), Length(Line));
-  Result := True;
-end;
-
-{ 从形如 <TAB><TAB>"键名":[...] 的行中取出含引号的键名（"键名"），
-  取不到返回空串。用于判断该条目是否已存在。 }
-function ExtractQuotedKey(const Line: String): String;
-var
-  A, B: Integer;
-begin
-  Result := '';
-  A := Pos('"', Line);
-  if A = 0 then
-    Exit;
-  B := A + 1;
-  while (B <= Length(Line)) and (Line[B] <> '"') do
-    Inc(B);
-  if B > Length(Line) then
-    Exit;
-  Result := Copy(Line, A, B - A + 1);
-end;
-
-{ 判断 Key 是否已作为条目出现在 Lines 中（在 designTypeColors 块内外都算——
-  同名键重复会让游戏只认其一，宁可漏插也不能插重）。 }
-function KeyPresent(const Lines: TArrayOfString; const Key: String): Boolean;
+{ 只接受原版的逐行设置格式。所有修改先在内存完成，无法确定作用域时整份跳过。 }
+function SameBytes(const A, B: AnsiString): Boolean;
 var
   I: Integer;
 begin
-  Result := True;
-  for I := 0 to GetArrayLength(Lines) - 1 do
-    if Pos(Key + ':', Lines[I]) > 0 then
-      Exit;
   Result := False;
+  if Length(A) <> Length(B) then Exit;
+  for I := 1 to Length(A) do
+    if Ord(A[I]) <> Ord(B[I]) then Exit;
+  Result := True;
 end;
 
-{ 在 Lines 的 InsertAt 处插入 Extra 中的各行，返回新数组。 }
-function InsertLines(const Lines, Extra: TArrayOfString;
-                     InsertAt: Integer): TArrayOfString;
+function MatchesFile(const Path: String; const Expected: AnsiString): Boolean;
 var
-  N, M, I: Integer;
-  Res: TArrayOfString;
-begin
-  N := GetArrayLength(Lines);
-  M := GetArrayLength(Extra);
-  SetArrayLength(Res, N + M);
-  for I := 0 to InsertAt - 1 do
-    Res[I] := Lines[I];
-  for I := 0 to M - 1 do
-    Res[InsertAt + I] := Extra[I];
-  for I := InsertAt to N - 1 do
-    Res[M + I] := Lines[I];
-  Result := Res;
-end;
-
-{ 把行数组以 CRLF 拼接后写为「无 BOM 的 UTF-8」。
-
-  SaveStringsToUTF8File 会写 BOM，而游戏的 JSON 解析器不接受——实测加 BOM 后
-  启动即 JSONException。故先让它写到临时文件，再按字节读回、去掉开头 3 字节
-  BOM，最后以 AnsiString 落盘。去 BOM 用的是文件开头的固定偏移，前面没有中文，
-  不受 AnsiString 索引语义的影响。 }
-function SaveLinesAsUtf8NoBom(const Path: String;
-                              const Lines: TArrayOfString): Boolean;
-var
-  TmpPath: String;
   Raw: AnsiString;
 begin
-  Result := False;
-  TmpPath := ExpandConstant('{tmp}\settings_new.json');
-  DeleteFile(TmpPath);
-  if not SaveStringsToUTF8File(TmpPath, Lines, False) then
-    Exit;
-  if not LoadStringFromFile(TmpPath, Raw) then
-    Exit;
-  { 逐字节比 Ord，不能写成 Copy(Raw,1,3) = #$EF+#$BB+#$BF —— 左侧是 AnsiString
-    的原始字节，右侧那串拼出来是 Unicode String（U+00EF/U+00BB/U+00BF），跨类型
-    比较永不相等，BOM 会留在文件里，游戏读 settings.json 时直接 JSONException。 }
-  if (Length(Raw) >= 3) and (Ord(Raw[1]) = $EF) and (Ord(Raw[2]) = $BB)
-     and (Ord(Raw[3]) = $BF) then
-    Raw := Copy(Raw, 4, Length(Raw));
-  Result := SaveStringToFile(Path, Raw, False);
-  DeleteFile(TmpPath);
+  Result := LoadStringFromFile(Path, Raw) and SameBytes(Raw, Expected);
 end;
 
-{ 只在影响中文排版时才打扰玩家：cjkMode 没设上会导致中文不换行，必须告知；
-  署名开关与颜色条目失败都不影响可读性，仅记日志。 }
+function ReadLines(const Raw: AnsiString; var Lines: TArrayOfString;
+                   var Eol: String): Boolean;
+var
+  Text: String;
+  I: Integer;
+begin
+  Result := False;
+  Text := UTF8Decode(Raw);
+  if (Text = '') or (Text[1] = #$FEFF) or not SameBytes(UTF8Encode(Text), Raw) then Exit;
+  Eol := #10;
+  if Pos(#13#10, Text) > 0 then Eol := #13#10;
+  Lines := StringSplit(Text, [Eol], stAll);
+  for I := 0 to GetArrayLength(Lines) - 1 do
+    if (Pos(#13, Lines[I]) > 0) or (Pos(#10, Lines[I]) > 0) or
+       (Pos(#0, Lines[I]) > 0) then Exit;
+  Result := StringJoin(Eol, Lines) = Text;
+end;
+
+{ 跳过字符串和 # 注释；拒绝一行多个根字段，包括从内层返回根层后追加的字段。 }
+function ScanLine(const Line: String; var Stack, Code: String): Boolean;
+var
+  I, Colons: Integer;
+  Quoted, Escaped: Boolean;
+  C: Char;
+begin
+  Result := False;
+  Quoted := False;
+  Escaped := False;
+  Colons := 0;
+  if Stack = '{' then Colons := 1;
+  Code := Line;
+  for I := 1 to Length(Line) do begin
+    C := Line[I];
+    if Quoted then begin
+      if Escaped then Escaped := False
+      else if C = '\' then Escaped := True
+      else if C = '"' then Quoted := False;
+    end else if C = '#' then begin
+      Code := Copy(Line, 1, I - 1);
+      Break;
+    end else if C = '"' then Quoted := True
+    else if (C = ':') and (Stack = '{') then begin
+      if Colons = 0 then Exit;
+      Dec(Colons);
+    end else if (C = '{') or (C = '[') then Stack := Stack + C
+    else if (C = '}') or (C = ']') then begin
+      if (Stack = '') or ((C = '}') <> (Stack[Length(Stack)] = '{')) then Exit;
+      Delete(Stack, Length(Stack), 1);
+      if (C = '}') and (Stack = '') and (Trim(Copy(Line, 1, I)) <> '}') then Exit;
+    end else if (C = '/') or (C = '''') then Exit;
+  end;
+  Result := not Quoted;
+end;
+
+function ReadField(const Code: String; var Key, Value: String; var P: Integer): Boolean;
+var
+  Start: Integer;
+begin
+  Result := False;
+  P := 1;
+  while (P <= Length(Code)) and (Code[P] <= ' ') do Inc(P);
+  if (P > Length(Code)) or (Code[P] <> '"') then Exit;
+  Inc(P);
+  Start := P;
+  while (P <= Length(Code)) and (Code[P] <> '"') do begin
+    if Code[P] = '\' then Exit;
+    Inc(P);
+  end;
+  if (P > Length(Code)) or (P = Start) then Exit;
+  Key := Copy(Code, Start, P - Start);
+  Inc(P);
+  while (P <= Length(Code)) and (Code[P] <= ' ') do Inc(P);
+  if (P > Length(Code)) or (Code[P] <> ':') then Exit;
+  Inc(P);
+  while (P <= Length(Code)) and (Code[P] <= ' ') do Inc(P);
+  Value := Trim(Copy(Code, P, Length(Code)));
+  Result := True;
+end;
+
+function ValidColor(Value: String): Boolean;
+var
+  Components: TArrayOfString;
+  I, J, N: Integer;
+  Part: String;
+begin
+  Result := False;
+  if (Length(Value) < 3) or (Value[1] <> '[') or (Value[Length(Value)] <> ',') then Exit;
+  Value := Trim(Copy(Value, 1, Length(Value) - 1));
+  if Value[Length(Value)] <> ']' then Exit;
+  Components := StringSplit(Copy(Value, 2, Length(Value) - 2), [','], stAll);
+  N := GetArrayLength(Components);
+  if N <> 4 then Exit;
+  for I := 0 to N - 1 do begin
+    Part := Trim(Components[I]);
+    if (Length(Part) = 0) or (Length(Part) > 3) then Exit;
+    for J := 1 to Length(Part) do
+      if (Part[J] < '0') or (Part[J] > '9') then Exit;
+    if StrToInt(Part) > 255 then Exit;
+  end;
+  Result := True;
+end;
+
+function EnableSwitch(var Line: String; const Value: String; P: Integer;
+                      var Seen: Boolean): Boolean;
+var
+  Token: String;
+begin
+  Result := False;
+  if Seen or (Length(Value) < 1) or (Value[Length(Value)] <> ',') then Exit;
+  Token := Trim(Copy(Value, 1, Length(Value) - 1));
+  if Token = 'false' then begin
+    Delete(Line, P, 5);
+    Insert('true', Line, P);
+  end else if Token <> 'true' then Exit;
+  Seen := True;
+  Result := True;
+end;
+
+function BuildSettings(var Lines: TArrayOfString; const Fragment: TArrayOfString;
+                       const Eol: String; var Expected: AnsiString): Boolean;
+var
+  Stack, Before, Code, Key, Value, Extra: String;
+  I, P, Palette: Integer;
+  RootSeen, CjkSeen, CreditsSeen, InPalette: Boolean;
+  Colors, SourceKeys: TStringList;
+begin
+  Result := False;
+  if GetArrayLength(Lines) < 100 then Exit;
+  Stack := '';
+  RootSeen := False;
+  CjkSeen := False;
+  CreditsSeen := False;
+  InPalette := False;
+  Palette := -1;
+  Colors := TStringList.Create;
+  SourceKeys := TStringList.Create;
+  try
+    Colors.CaseSensitive := True;
+    SourceKeys.CaseSensitive := True;
+    for I := 0 to GetArrayLength(Lines) - 1 do begin
+      Before := Stack;
+      if not ScanLine(Lines[I], Stack, Code) then Exit;
+      if Trim(Code) = '' then Continue;
+      if Before = '' then begin
+        if RootSeen or (Trim(Code) <> '{') then Exit;
+        RootSeen := True;
+      end else if Before = '{' then begin
+        if Trim(Code) = '}' then Continue;
+        if not ReadField(Code, Key, Value, P) then Exit;
+        if Key = 'cjkMode' then begin
+          if not EnableSwitch(Lines[I], Value, P, CjkSeen) then Exit;
+        end else if Key = 'showCNTranslationCredits' then begin
+          if not EnableSwitch(Lines[I], Value, P, CreditsSeen) then Exit;
+        end else if Key = 'designTypeColors' then begin
+          if (Palette >= 0) or (Value <> '{') then Exit;
+          Palette := I;
+          InPalette := True;
+        end;
+      end else if InPalette then begin
+        if Trim(Code) = '},' then InPalette := False
+        else begin
+          if not ReadField(Code, Key, Value, P) or not ValidColor(Value) then Exit;
+          if Colors.IndexOf(Key) >= 0 then Exit;
+          Colors.Add(Key);
+        end;
+      end;
+    end;
+    if (Stack <> '') or not CjkSeen or not CreditsSeen or InPalette or
+       (Palette < 0) or (Colors.Count = 0) then Exit;
+    Extra := '';
+    for I := 0 to GetArrayLength(Fragment) - 1 do begin
+      if not ScanLine(Fragment[I], Stack, Code) or (Stack <> '') then Exit;
+      if Trim(Code) = '' then Continue;
+      if not ReadField(Code, Key, Value, P) or not ValidColor(Value) then Exit;
+      if SourceKeys.IndexOf(Key) >= 0 then Exit;
+      SourceKeys.Add(Key);
+      if Colors.IndexOf(Key) < 0 then Extra := Extra + Eol + Fragment[I];
+    end;
+    if SourceKeys.Count = 0 then Exit;
+    Lines[Palette] := Lines[Palette] + Extra;
+    Expected := UTF8Encode(StringJoin(Eol, Lines));
+    Result := True;
+  finally
+    SourceKeys.Free;
+    Colors.Free;
+  end;
+end;
+
+{ 在同一卷的独占目录准备候选。由 Windows 在替换时保存当时的原件，
+  不截断玩家文件，也不复用或删除玩家已有的 .bak。 }
+function NewWorkDir(Path: String; Security: Integer): Boolean;
+  external 'CreateDirectoryW@kernel32.dll stdcall';
+function ReplaceWithBackup(Path, Stage, Backup: String; Flags: Cardinal;
+                           Exclude, Reserved: Integer): Boolean;
+  external 'ReplaceFileW@kernel32.dll stdcall';
+
 procedure WarnPatchFailed(const Reason: String);
 begin
-  Log('[settings.json] 补丁未应用：' + Reason);
-  MsgBox('汉化安装成功。' + #13#10#13#10
-    + '更新 游戏目录\{#TargetInstallFolder}\data\config\settings.json 失败：'
-    + #13#10 + Reason + #13#10#13#10
-    + '建议手动在文件中设置 "cjkMode":true，否则可能会影响中文排版。',
-    mbInformation, MB_OK);
+  Log('[settings.json] ' + Reason);
+  MsgBox('汉化文件已安装，但无法确认游戏配置。' + #13#10 + Reason + #13#10#13#10
+    + '请先核对 {#TargetInstallFolder}\data\config\settings.json，确保文件完整且 '
+    + '"cjkMode":true，再启动游戏。', mbError, MB_OK);
+end;
+
+procedure ApplySettings(const Path: String; const Original, Expected: AnsiString);
+var
+  Work, Stage, Backup: String;
+begin
+  Work := Path + '.cn-patch';
+  Stage := Work + '\new.json';
+  Backup := Work + '\original.json';
+  if not NewWorkDir(Work, 0) then begin
+    WarnPatchFailed('无法新建 settings.json.cn-patch，请检查权限或上次安装留下的恢复文件。');
+    Exit;
+  end;
+  if FileExists(Stage) or not SaveStringToFile(Stage, Expected, False)
+     or not MatchesFile(Stage, Expected)
+     or FileExists(Backup) or not MatchesFile(Path, Original) then begin
+    WarnPatchFailed('候选写入失败或原文件已变化，未替换配置。请检查 ' + Work);
+    Exit;
+  end;
+  if ReplaceWithBackup(Path, Stage, Backup, 0, 0, 0) and
+     MatchesFile(Backup, Original) and MatchesFile(Path, Expected) then begin
+    if not DeleteFile(Backup) or not RemoveDir(Work) then
+      Log('[settings.json] 请核对残留恢复目录：' + Work);
+    Log('[settings.json] 配置已更新并通过逐字节回读');
+    Exit;
+  end;
+  { 替换失败时原件可能已移入备份。只在目标缺失时排他复制，
+    绝不覆盖可能被玩家再次编辑的文件，异常现场留给人工检查。 }
+  if MatchesFile(Path, Original) then
+    WarnPatchFailed('替换未完成，原文件内容未变。请检查 ' + Work)
+  else if MatchesFile(Backup, Original) and CopyFile(Backup, Path, True)
+          and MatchesFile(Path, Original) then
+    WarnPatchFailed('替换中断，原文件已从备份恢复并核对。请检查 ' + Work)
+  else
+    WarnPatchFailed('配置或备份无法确认，未强制覆盖。请核对当前文件与以下目录中的原件 original.json（如有）：' + Work);
 end;
 
 procedure PatchSettingsJson();
 var
-  Path, BakPath, FragPath, Key: String;
-  Lines, FragLines, Missing: TArrayOfString;
-  Probe: AnsiString;
-  I, DtcIdx, NumMissing, OrigCount: Integer;
-  Changed, Restored: Boolean;
+  Path, Eol, FragmentEol: String;
+  Original, FragmentRaw, Expected: AnsiString;
+  Lines, Fragment: TArrayOfString;
 begin
   Path := ExpandConstant('{app}\{#TargetInstallFolder}\data\config\settings.json');
-  if not FileExists(Path) then begin
-    WarnPatchFailed('未找到该文件，游戏目录可能不完整。');
+  if not LoadStringFromFile(Path, Original) or not ReadLines(Original, Lines, Eol)
+     or not LoadStringFromFile(ExpandConstant('{tmp}\designTypeColors_zh.txt'), FragmentRaw)
+     or not ReadLines(FragmentRaw, Fragment, FragmentEol)
+     or not BuildSettings(Lines, Fragment, Eol, Expected) then begin
+    WarnPatchFailed('配置或颜色片段不可读、格式不支持或字段有歧义，已跳过修改。');
     Exit;
   end;
-  { 行级读写而非整串操作：文件含大量中文，AnsiString 上的位置算术会错位
-    （实测切在条目中间），而按行处理只做字符串比较与数组拼接，不涉及偏移。
-    LoadStringsFromFile 原生识别 UTF-8。 }
-  if not LoadStringsFromFile(Path, Lines) then begin
-    WarnPatchFailed('读取失败，可能是权限不足或文件被占用（请关闭游戏后重装）。');
-    Exit;
-  end;
-  OrigCount := GetArrayLength(Lines);
-  if OrigCount < 100 then begin
-    WarnPatchFailed('文件内容异常（仅 ' + IntToStr(OrigCount) + ' 行），已跳过以免损坏。');
-    Exit;
-  end;
-
-  Changed := False;
-  DtcIdx := -1;
-  for I := 0 to OrigCount - 1 do begin
-    if ReplaceJsonValueInLine(Lines[I], '"cjkMode"', 'false', 'true') then begin
-      Changed := True;
-      Log('[settings.json] cjkMode 已设为 true');
-    end;
-    if ReplaceJsonValueInLine(Lines[I], '"showCNTranslationCredits"',
-                              'false', 'true') then begin
-      Changed := True;
-      Log('[settings.json] showCNTranslationCredits 已设为 true');
-    end;
-    if (DtcIdx < 0) and (Pos(DesignTypeKey, Lines[I]) > 0) then
-      DtcIdx := I;
-  end;
-
-  { 颜色条目只增不减：逐条比对键名，缺哪条补哪条，已有的一律不动。
-    译文改动（改名、新增势力）会作为新键补入；旧键留着不影响——游戏按键取色，
-    多余的键取不到就用不上。这样无需定位并删除旧块，规避了整串偏移问题。 }
-  FragPath := ExpandConstant('{tmp}\designTypeColors_zh.txt');
-  if DtcIdx < 0 then begin
-    Log('[settings.json] 未找到 designTypeColors，跳过颜色条目');
-  end else if not LoadStringsFromFile(FragPath, FragLines) then begin
-    Log('[settings.json] 颜色片段读取失败，跳过');
-  end else begin
-    NumMissing := 0;
-    SetArrayLength(Missing, GetArrayLength(FragLines));
-    for I := 0 to GetArrayLength(FragLines) - 1 do begin
-      Key := ExtractQuotedKey(FragLines[I]);
-      { 只补形如 "键":[...] 的条目行；片段里的注释与空行不进目标文件 }
-      if (Key <> '') and (Pos('[', FragLines[I]) > 0)
-         and (not KeyPresent(Lines, Key)) then begin
-        Missing[NumMissing] := FragLines[I];
-        NumMissing := NumMissing + 1;
-      end;
-    end;
-    SetArrayLength(Missing, NumMissing);
-    if NumMissing = 0 then
-      Log('[settings.json] 颜色条目已齐备，无需补充')
-    else begin
-      Lines := InsertLines(Lines, Missing, DtcIdx + 1);
-      Changed := True;
-      Log('[settings.json] 补充了 ' + IntToStr(NumMissing) + ' 条颜色条目');
-    end;
-  end;
-
-  if not Changed then begin
-    Log('[settings.json] 无需改动（已是汉化配置）');
-    Exit;
-  end;
-  { 行数只应增不减 }
-  if GetArrayLength(Lines) < OrigCount then begin
-    WarnPatchFailed('改写结果异常（' + IntToStr(OrigCount) + ' → '
-      + IntToStr(GetArrayLength(Lines)) + ' 行），已跳过以免损坏。');
-    Exit;
-  end;
-
-  { 先探测可写性再动手：只读或被占用时若照常建备份，CopyFile 会连只读属性一起
-    复制，事后 DeleteFile 删不掉，白白在玩家目录里留个 .bak。追加空串不改变
-    文件内容，是无副作用的探针。 }
-  if not SaveStringToFile(Path, '', True) then begin
-    WarnPatchFailed('文件不可写，可能是权限不足、只读或正被占用（请关闭游戏后重装）。'
-      + '原文件未被改动。');
-    Exit;
-  end;
-
-  { SaveStringToFile 是先截断再写，中途失败（磁盘满、杀软拦截、断电）会留下残缺
-    文件，游戏直接起不来。故先备份，写完立即回读校验，不符即回滚。 }
-  BakPath := Path + '.bak';
-  DeleteFile(BakPath);
-  if not CopyFile(Path, BakPath, False) then begin
-    WarnPatchFailed('无法创建备份文件，已跳过修改以免损坏原文件。');
-    Exit;
-  end;
-
-  if not SaveLinesAsUtf8NoBom(Path, Lines) then begin
-    Restored := CopyFile(BakPath, Path, False);
-    if Restored then begin
-      DeleteFile(BakPath);
-      WarnPatchFailed('写入中断，原文件已从备份恢复。');
-    end else
-      WarnPatchFailed('写入中断且自动恢复失败。原文件的完整副本在同目录下的'
-        + ' settings.json.bak，请手动改名为 settings.json。');
-    Exit;
-  end;
-
-  { 回读校验：行数一致 + 首字节不是 BOM。游戏的 JSON 解析器不接受 BOM，读到就
-    直接 JSONException、进不去游戏；而写回链路里 SaveStringsToUTF8File 恰恰强制
-    写 BOM，靠 SaveLinesAsUtf8NoBom 剥掉，故此处兜底确认它确实被剥干净了。 }
-  if not LoadStringFromFile(Path, Probe) then
-    Probe := '';
-  if (Length(Probe) >= 3) and (Ord(Probe[1]) = $EF) and (Ord(Probe[2]) = $BB)
-     and (Ord(Probe[3]) = $BF) then begin
-    Restored := CopyFile(BakPath, Path, False);
-    if Restored then
-      DeleteFile(BakPath);
-    WarnPatchFailed('写入结果带 BOM，游戏将无法读取，已恢复原文件。');
-    Exit;
-  end;
-  if (not LoadStringsFromFile(Path, FragLines))
-     or (GetArrayLength(FragLines) < GetArrayLength(Lines)) then begin
-    Restored := CopyFile(BakPath, Path, False);
-    if Restored then begin
-      DeleteFile(BakPath);
-      WarnPatchFailed('写入结果校验未通过，原文件已从备份恢复。');
-    end else
-      WarnPatchFailed('写入结果校验未通过且自动恢复失败。原文件的完整副本在同目录下的'
-        + ' settings.json.bak，请手动改名为 settings.json。');
-    Exit;
-  end;
-
-  DeleteFile(BakPath);
-  Log('[settings.json] 补丁已应用（' + IntToStr(OrigCount) + ' → '
-    + IntToStr(GetArrayLength(Lines)) + ' 行）');
+  if SameBytes(Original, Expected) then
+    Log('[settings.json] 无需改动')
+  else
+    ApplySettings(Path, Original, Expected);
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);

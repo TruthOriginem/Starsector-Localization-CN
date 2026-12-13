@@ -2,13 +2,13 @@
 		# CN-DESIGN-TYPE-COLORS  以下为汉化包安装时插入，请勿手动编辑此段
 		# 
 		# 本段由 packaging/make_exe.py 从 localization/data/config/settings.json
-		# 的 designTypeColors 中自动提取（取其中含非 ASCII 字符的行），每次打包
+		# 的 designTypeColors 中自动提取非 ASCII 键的颜色条目，每次打包
 		# 重新生成。译文源自 ParaTranz，改动请在平台上进行，勿改此处或片段文件
 		# packaging/settings_patch/designTypeColors_zh.txt —— 两者都会被覆盖。
 		# 
 		# 安装器不整体覆盖 settings.json（会丢玩家自定义设置），只就地补三处：
 		# cjkMode、showCNTranslationCredits，以及这段中文设计类型颜色映射。
-		# 重装或升级汉化包时，首尾标记之间的内容会被整段替换。
+		# 独立包重装或升级时只增补缺失的颜色，已有颜色保持不变。
 
 		"普通":[190,200,200,255],
 		"低端技术":[209,110,91,255],
