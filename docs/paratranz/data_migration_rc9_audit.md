@@ -24,6 +24,12 @@
 
 [突袭目标与混合脚本](../../para_tranz/temporary_scripts/rc9_raid_objective_scripts/README.md)复用 14 格，[打捞退出与奇异计划](../../para_tranz/temporary_scripts/rc9_display_assignments/README.md)复用 16 格。`#10830` 仅替换任务目标，`#10831` 正文仍留审。[改源正文核验](../../para_tranz/temporary_scripts/rc9_revised_reuse/README.md)另复用 7 格，`#4551` 的方括号仍留审。[Mk.I 残骸](../../para_tranz/temporary_scripts/rc9_mk1_interrupt/README.md)的 `#12920` 与新增 D 正文成对复用，Calt 仍不可达。[Elek 三处拼写勘误](../../para_tranz/temporary_scripts/rc9_copyedit_typo/elek.py)原样复用 `#12916、#13141、#13142`，保留赞助人线索分流及两种放弃报酬的不同性格计数。阵列出口 `#13038` 的旧译已对应 `that ivory torus` 与 `You may simply`，用同一模块的 `--array-end` 单独重放；三路入口均指向该选项，原生派发后进入 `ARRAY_THEN_ABYSS`，保留 `#13039` 的退出选项。[改源脚本](../../para_tranz/temporary_scripts/rc9_revised_script_reuse/README.md)复用 15 格显示参数，保留新版指令、派发及变量高亮。[同源脚本复核](../../para_tranz/temporary_scripts/rc9_script_followup_reuse/README.md)另原样复用 15 格，`#7446` 仍受既有控制锁保护。原生回读 10,627 个规则 ID，累计 11,835 处显示差分。RC9 原版另有 5 条规则同段调用多次高亮命令，仍会阻断 `CsvFile` 全表保存；原生回读通过不代表正式导入通过。
 
+CSV 交接要同时检查原始字段与游戏读值。[保存器](../../para_tranz/csv_loader/csv_preserve.py)在整表校验后，
+只对已定位且内容变化的映射列编码，原样保留其余字段、引号和行尾。目标列缺失、重名、记录错位、回读不符或文件已变时停止，
+不回退到整表重写。单文件在同目录暂存后替换，不提供多文件事务。用 `python -X utf8 -m unittest csv_loader.test_preserve`
+在 `para_tranz/` 下复核。Windows RC9 隔离夹具中，9 个待审正文含非 UTF-8 字节，按规范化视图重写会改变其中 3 处游戏引号；
+从同一夹具重放 16 个显示赋值后，9 格原样保留，10,627 条规则回读与夹具一致。该试验未批准高亮改动或草稿写入。
+
 [学院与左径对话八格核验](../../para_tranz/temporary_scripts/rc9_simple_text8/README.md)写入 `#4976、#7404、#7420、#7444、#7447、#7569、#7930` 七格正文。前六格原样沿用，`#7930` 仅将 `$HeOrShe` 对齐为 `$heOrShe`。核对原始非 UTF-8 字节及变量替换后，原生回读确认 10,627 条规则仅七格正文变化；`#10166` 旧译的时间关系有误，继续留审。
 
 [脚本注释核验](../../para_tranz/temporary_scripts/VerifyCommentedRuleScripts.java)覆盖 `#7221`、`#7233`、`#8407`、`#9062`。RC8 译文只改动 5 行注释，RC9 原版和隔离层仍执行 `zalCommHack` 与 `KantaCMD loseProtection`，后两格无可执行表达式。仅在临时副本删除 5 个注释符后，原生解析才增加 5 条命令。核销仅针对未加载的译文，不删除规则、不生成回执或新词条。
