@@ -11,6 +11,7 @@ from para_tranz.temporary_scripts import audit_rc8_shadow_origins as origins
 from para_tranz.temporary_scripts.audit_rc8_shadow_origins import read_json, require
 
 from . import (
+    candidate_risk,
     format_uses,
     keyboard,
     review_notes,
@@ -235,10 +236,23 @@ def replay(
     review_formal: Path | None = None,
     review_candidates: bool = False,
     notes: list[list[str]] | None = None,
+    risk_stock: Path | None = None,
+    risk_candidate: Path | None = None,
 ) -> dict:
     patched, shadow, pairs = (p.resolve(strict=True) for p in (patched, shadow, pairs))
     sources = [patched, shadow, pairs, api_report.parent, obf_report.parent]
     require(not review_candidates or review_formal is not None, 'Missing formal input')
+    if risk_stock is not None or risk_candidate is not None:
+        require(
+            review_candidates and risk_stock is not None and risk_candidate is not None,
+            'Risk screening needs both RC9 inputs and candidate review',
+        )
+        assert risk_stock is not None and risk_candidate is not None
+        risk_stock, risk_candidate = (
+            risk_stock.resolve(strict=True),
+            risk_candidate.resolve(strict=True),
+        )
+        sources.extend([risk_stock, risk_candidate])
     scopes = {}
     for scope, filename in notes or []:
         require(scope in review_packets._REVIEW, f'Unknown review scope: {scope}')
@@ -307,6 +321,16 @@ def replay(
                     include_candidates=review_candidates,
                     proposals=proposals,
                 )
+                if risk_stock is not None and risk_candidate is not None:
+                    data['risk'] = candidate_risk.build(
+                        Path(tmp),
+                        cp,
+                        review_formal,
+                        risk_stock,
+                        risk_candidate,
+                        jar,
+                        data,
+                    )
             jars[jar] = data
     audit = dict(
         mode='same_build_evidence_only',
@@ -341,6 +365,8 @@ def main() -> None:
         'reference',
     ):
         parser.add_argument('--' + flag, type=Path, required=flag != 'reference')
+    parser.add_argument('--risk-stock', type=Path)
+    parser.add_argument('--risk-candidate', type=Path)
     parser.add_argument('--review-formal', type=Path)
     parser.add_argument('--review-candidates', action='store_true')
     parser.add_argument('--notes', action='append', nargs=2, metavar=('SCOPE', 'FILE'))
