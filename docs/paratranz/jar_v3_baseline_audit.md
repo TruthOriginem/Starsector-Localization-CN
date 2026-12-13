@@ -165,7 +165,11 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 [用途标记](../../para_tranz/temporary_scripts/rc8_cutover/site_nonuse.py)可重叠，独立于定位结果。1,686 个同版候选含 58 个直接日志和 18 个疑似控制点，如混淆包 `002419` 的 `common` 判等。RC8 同版候选中，API `004806` 在 RC9 的唯一旧同文落在不可达分支，`002776` 又与改源的 `002777` 合并，见[阶段核查](jar_v3_api29_decisions.tsv)与[历史学家核查](jar_v3_historian_evidence.tsv)。不可用同版结果继承跨版身份、审核状态或写入许可。
 
-API 两类任务提示的 183 个歧义点中，阶段证据区分了 93 处直接正文和 34 处拼接片段，56 处仍未决。例：`004807/004808` 分别对应 `ARRAY_THEN_ABYSS` 和 `ABYSS_NO_ELEK`，但 `004806/004813` 都判断 `GO_TO_LOCATION`，即使其中一处在实际流程中不可达，也不能据此分配两个键。对未追到消费者的 62 个加载点另按来源复查 ASM 帧，均有分析帧，仅见 `ASTORE`、未见后续读取；这只描述本版方法内的这些位置，不能排除其他同文点或直接核销词条。
+API 两类任务提示的 183 个歧义点中，阶段证据区分了 93 处直接正文和 34 处拼接片段，56 处仍未决。例：`004807/004808` 分别对应 `ARRAY_THEN_ABYSS` 和 `ABYSS_NO_ELEK`，但 `004806/004813` 都判断 `GO_TO_LOCATION`，即使其中一处在实际流程中不可达，也不能据此分配两个键。
+
+**未追到消费的 62 个加载点。** [局部槽探针](../../jar_pre_processing/src/test/java/org/fossic/starsector/preprocessing/TraceRc8Stores.java)仅接受可达、直接、单一来源的 `LDC → ASTORE`。从赋值的正常后继遍历控制流，遇槽覆盖截断正常路径，保留异常边，检查回跳及双槽覆盖。[复核器](../../para_tranz/temporary_scripts/rc8_cutover/site_stores.py)要求英文包和影子包的加载、存储、局部槽、读取与覆盖位置逐键一致。61 个赋值在覆盖或退出前未见读取（API 17、混淆包 44）；其中 34 个存在可达覆盖点，27 个未见覆盖。覆盖点存在不表示所有路径都经过它。结果仅附在 `stores` 中，不减少 386 个待查键，不核销同文活点。
+
+API `004027` 留为 `unproven`。`SalvorsTallyIntel.addBulletPoints` 按 `ruins > 1` 选择 `s` 或空串，汇入槽 11 后被 `004028` 覆盖，之后才取槽拼接遗迹提示。RC8 英文和 RC9 `reviewed` 的两次存储分别在字节偏移 112/116 和 113/117；后者两处译文均为空串。按值或按最近的读取反推都会混淆两处。单独核对 RC9 普通写入清单、绑定、Tiny 和 `reviewed` 包，42 个同键普通写点中 41 个直接赋值未见读取、1 个仍为上述合流。另 20 个旧键不在普通写点中，不据此推断新版不存在。
 
 混淆包 `CampaignGameManager` 的 58 个 RC8 候选均直接传给 `Logger.info(Object)`。`method_000188` 的 6 处保存和 28 处异常清理已有[双版诊断保留记录](jar_v3_closed_without_ordinary.tsv)。`method_000192` 的 24 处加载进度（`000969–000976`、`000979–000986`、`000989–000996`）涉及八种原文。按各自 Tiny 反查 RC8 影子和 RC9 `reviewed`，两版这 24 处均读回中文，均仅见一条直接日志调用边，未见合流或转发。RC9 台账将它们列为 `ordinary`。保留英文以便对照日志还是沿用中文，交策略复核；不按重复原文合并或自行改动处置。
 
@@ -208,6 +212,7 @@ javac -encoding UTF-8 --release 17 -cp ($asm -join ';') -d $classes `
     "$src/test/resources/v3/VerifySimDescriptions.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/VerifyRc8BulkShadow.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/ScanRc8Windows.java" `
+    "$src/test/java/org/fossic/starsector/preprocessing/TraceRc8Stores.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/AuditRc8FormatUses.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/Rc8TooltipArguments.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/Rc8HighlightProbe.java" `
@@ -236,9 +241,9 @@ $inputs = $argsBase + @('--pairs', "$env:TEMP/pilot/mappings/0.98a-RC8/windows",
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs --output "$env:TEMP/bulk" &&
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs `
     --reference "$env:TEMP/bulk/report.json" --output "$env:TEMP/bulk-recheck"
-# 加入窗口证据，原有字段不变。复验时两次均须指定 --window-evidence。
+# 窗口与局部槽可分别开启。复验时两次须使用相同开关。
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs `
-    --window-evidence --output "$env:TEMP/bulk-windows"
+    --window-evidence --store-evidence --output "$env:TEMP/bulk-windows"
 ```
 
 [巡逻探针](../../jar_pre_processing/src/test/resources/v3/VerifyPatrolActions.java)在内存中分别执行英文和影子包的原方法，用接口替身提供任务及目标。每包 40 例，覆盖自定义实体默认名替换、标签顺序、两类舰队的市场文案、空值和未知状态。超空间目标在 `b` 返回概括文案，在 `d` 仍拼入目标名；`d` 本身保持原值。将第二个输入换成英文包时，首例即拒绝。未运行实际舰队调度或界面绘制。

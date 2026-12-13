@@ -190,6 +190,7 @@ def _probe(
     resolved: dict,
     *,
     mode: str = '',
+    probe_class: str = _MAIN,
 ) -> str:
     name = mode.partition('-')[0] or 'format'
     request = work / f'{name}-sites.tsv'
@@ -218,7 +219,7 @@ def _probe(
             f'-Djava.io.tmpdir={work}',
             '-cp',
             classpath,
-            _MAIN,
+            probe_class,
             str(jar),
             str(request),
             *(['--' + mode] if mode else []),

@@ -10,7 +10,7 @@ from para_tranz.jar_loader import v3_sites, v3_snapshot
 from para_tranz.temporary_scripts import audit_rc8_shadow_origins as origins
 from para_tranz.temporary_scripts.audit_rc8_shadow_origins import read_json, require
 
-from . import format_uses, keyboard, site_pairs, site_windows
+from . import format_uses, keyboard, site_pairs, site_stores, site_windows
 from .rehearse import API, OBF, _encode, isolated_output, publish_report
 from .site_fields import with_site_fields
 from .site_nonuse import usage_flags
@@ -22,7 +22,7 @@ _TOTALS = {API: (28754, 3540, 13470), OBF: (20590, 2928, 8789)}
 _AMBIGUOUS = {'ambiguous_shape', 'ambiguous_same_text'}
 
 
-def _uses(work: Path, cp: str, patched: Path, translated: Path, rows: dict) -> dict:
+def _requests(rows: dict) -> dict:
     requests = {}
     for key, row in rows.items():
         (load,) = row['loads']
@@ -32,6 +32,11 @@ def _uses(work: Path, cp: str, patched: Path, translated: Path, rows: dict) -> d
             descriptor=load['descriptor'],
             ldc=load['instruction'],
         )
+    return requests
+
+
+def _uses(work: Path, cp: str, patched: Path, translated: Path, rows: dict) -> dict:
+    requests = _requests(rows)
     english = {key: {'translation': row['original']} for key, row in rows.items()}
 
     def trace(archive: Path, literals: dict) -> dict:
@@ -218,6 +223,7 @@ def replay(
     reference: Path | None = None,
     *,
     window_evidence: bool = False,
+    store_evidence: bool = False,
 ) -> dict:
     patched, shadow, pairs = (p.resolve(strict=True) for p in (patched, shadow, pairs))
     sources = [patched, shadow, pairs, api_report.parent, obf_report.parent]
@@ -234,6 +240,16 @@ def replay(
             if window_evidence:
                 data['windows'] = site_windows.compare(
                     Path(tmp), cp, patched / jar, shadow / 'result' / jar, rows, data
+                )
+            if store_evidence:
+                subset = site_stores.select(rows, data['entries'])
+                data['stores'] = site_stores.compare(
+                    Path(tmp),
+                    cp,
+                    patched / jar,
+                    shadow / 'result' / jar,
+                    _requests(subset),
+                    subset,
                 )
             jars[jar] = data
     audit = dict(
@@ -264,11 +280,14 @@ def main() -> None:
         'reference',
     ):
         parser.add_argument('--' + flag, type=Path, required=flag != 'reference')
+    parser.add_argument('--store-evidence', action='store_true')
     parser.add_argument('--window-evidence', action='store_true')
     parser.add_argument('--probe-classpath', required=True)
     audit = replay(**vars(parser.parse_args()))
     for jar, data in audit['jars'].items():
         print(jar, data['decisions'], data['candidates'], data['pendingFlags'])
+        if 'stores' in data:
+            print(jar, data['stores']['counts'])
         if 'windows' in data:
             print(jar, data['windows']['counts'])
 
