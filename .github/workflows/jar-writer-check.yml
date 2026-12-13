@@ -1,0 +1,37 @@
+name: Jar writer checks
+
+on:
+  push:
+    branches-ignore: [legacy-097-miko, legacy-097-miko-j23]
+    paths: ['jar_pre_processing/**', '.github/workflows/jar-writer-check.yml']
+  pull_request:
+    branches-ignore: [legacy-097-miko, legacy-097-miko-j23]
+    paths: ['jar_pre_processing/**', '.github/workflows/jar-writer-check.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jar-writer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  writer:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        java: [17, 25]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: jar_pre_processing
+      - name: Test ASM write guards without game files
+        shell: pwsh
+        working-directory: jar_pre_processing
+        run: |
+          $env:JAVA_HOME = $env:JAVA_HOME_${{ matrix.java }}_X64
+          $env:JAVA_TOOL_OPTIONS = '-Dfile.encoding=UTF-8'
+          .\mvnw.cmd --batch-mode --no-transfer-progress '-Dtest=LiteralUseEvidenceTest,OrdinaryShadowMainTest,OrdinarySiteEvidenceTest,SharedPredicate*Test,FleetSuffixGuardTest,Rc9WriteDependencies*Test' test

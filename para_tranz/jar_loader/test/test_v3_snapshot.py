@@ -340,6 +340,68 @@ class SnapshotTest(unittest.TestCase):
             )
         self.assertEqual(percent.read_text(encoding='utf-8'), binding)
 
+    def test_tutorial_deploy_requires_exact_button_text_before_publish(self) -> None:
+        lookup, button = f'{_JAR}#004217', f'{_JAR}#004887'
+        table = (
+            Path(__file__).resolve().parents[2] / 'jar_v3/review_groups' / f'{_JAR}.tsv'
+        )
+        rows = [
+            line
+            for line in table.read_text(encoding='utf-8').splitlines()
+            if line.startswith('tutorial-deploy\t')
+        ]
+        self.assertCountEqual(rows, [f'tutorial-deploy\t{k}' for k in (lookup, button)])
+        self.groups.write_text(_GROUP_HEADER + '\n'.join(rows), encoding='utf-8')
+        self.put_manifest(
+            _tsv('Deploy', key=lookup) + _tsv('Deploy', key=button, ordinal=340)
+        )
+
+        def run() -> int:
+            return import_snapshot(
+                self.manifest, self.snapshot, self.writes, review_groups=self.groups
+            )
+
+        for stage, count in ((0, 0), (1, 2)):
+            self.put_snapshot(
+                [_row('Deploy', '出击', stage, key=k) for k in (lookup, button)]
+            )
+            self.assertEqual(run(), count)
+        saved = self.writes.read_bytes()
+        for left, right in (
+            ('部署', '出击'),
+            ('部署', '部署 '),
+            ('deploy', 'DEPLOY'),
+            ('\u3000', '\u3000'),
+            ('', ''),
+            ('Deploy', '部署'),
+            ('部署', 'Deploy'),
+        ):
+            with self.subTest(left=left, right=right):
+                self.put_snapshot(
+                    [
+                        _row('Deploy', left, key=lookup),
+                        _row('Deploy', right, key=button),
+                    ]
+                )
+                with self.assertRaisesRegex(ValueError, 'tutorial-deploy'):
+                    run()
+                self.assertEqual(self.writes.read_bytes(), saved)
+
+        self.put_snapshot([_row('Deploy', '部署', key=k) for k in (lookup, button)])
+        self.groups.write_text(_GROUP_HEADER + rows[0], encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'tutorial-deploy'):
+            run()
+        self.groups.write_text(_GROUP_HEADER + '\n'.join(rows), encoding='utf-8')
+        self.put_manifest(
+            _tsv('Deploy', key=lookup) + _tsv('DEPLOY', key=button, ordinal=340)
+        )
+        self.put_snapshot(
+            [_row('Deploy', '部署', key=lookup), _row('DEPLOY', '部署', key=button)]
+        )
+        with self.assertRaisesRegex(ValueError, 'tutorial-deploy'):
+            run()
+        self.assertEqual(self.writes.read_bytes(), saved)
+
     def put_review_group(self) -> None:
         self.groups.write_text(
             f'{_GROUP_HEADER}body-highlight\t{_KEY}\nbody-highlight\t{_OTHER}\n',

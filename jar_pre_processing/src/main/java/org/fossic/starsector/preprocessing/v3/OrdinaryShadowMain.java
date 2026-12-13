@@ -26,6 +26,7 @@ import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.LdcInsnNode;
+import org.objectweb.asm.tree.MethodNode;
 
 /** Isolated RC9 pilot: writes approved String LDC operands on an already patched Jar. */
 public final class OrdinaryShadowMain {
@@ -178,10 +179,21 @@ public final class OrdinaryShadowMain {
         var node = parse(reader);
         require(node.name.equals(writes.get(0).site().owner()), "resolved class identity mismatch");
         var canonical = emit(node, new ClassWriter(0));
-        for (var write : writes) locate(node, write, write.expected()).cst = write.translated();
+        // Inspect the unmodified method once, even for a batch of co-located writes.
+        var grouped = new LinkedHashMap<MethodNode, Map<Integer, SharedPredicateGuard.Change>>();
+        var edits = new LinkedHashMap<LdcInsnNode, String>();
+        for (var write : writes) {
+            var method = resolve(node, write);
+            var literal = locate(method, write, write.expected());
+            grouped.computeIfAbsent(method, ignored -> new LinkedHashMap<>()).put(write.site().ordinal(),
+                    new SharedPredicateGuard.Change(write.key(), write.expected(), write.translated()));
+            edits.put(literal, write.translated());
+        }
+        grouped.forEach((method, batch) -> SharedPredicateGuard.check(node.name, method, batch));
+        edits.forEach((literal, translated) -> literal.cst = translated);
         var output = emit(node, new ClassWriter(reader, 0));
         var observed = parse(new ClassReader(output));
-        for (var write : writes) locate(observed, write, write.translated()).cst = write.expected();
+        for (var write : writes) locate(resolve(observed, write), write, write.translated()).cst = write.expected();
         require(Arrays.equals(canonical, emit(observed, new ClassWriter(0))), "unexpected class change: " + node.name);
         BytecodeVerifier.verify(output);
         return output;
@@ -198,12 +210,17 @@ public final class OrdinaryShadowMain {
         return writer.toByteArray();
     }
 
-    private static LdcInsnNode locate(ClassNode node, Write write, String expected) {
+    private static MethodNode resolve(ClassNode node, Write write) {
         var site = write.site();
         var methods = node.methods.stream().filter(m -> m.name.equals(site.method()) && m.desc.equals(site.desc())).toList();
         require(methods.size() == 1, "resolved method missing or ambiguous: " + write.key());
+        return methods.get(0);
+    }
+
+    private static LdcInsnNode locate(MethodNode method, Write write, String expected) {
+        var site = write.site();
         int count = 0;
-        for (var op : methods.get(0).instructions) {
+        for (var op : method.instructions) {
             if (op.getOpcode() < 0 || count++ != site.ordinal()) continue;
             if (op instanceof LdcInsnNode literal && expected.equals(literal.cst)) return literal;
             break;

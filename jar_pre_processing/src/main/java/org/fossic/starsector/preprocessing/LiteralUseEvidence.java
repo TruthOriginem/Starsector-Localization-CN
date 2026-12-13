@@ -42,7 +42,7 @@ public final class LiteralUseEvidence {
 
     private LiteralUseEvidence() {}
 
-    record Edge(int from, int instruction, int operand, String consumer, Integer forwardTo, boolean merged) {}
+    public record Edge(int from, int instruction, int operand, String consumer, Integer forwardTo, boolean merged) {}
     private record MethodId(String owner, String name, String desc) {}
     private record Request(String key, int instruction) {}
 
@@ -192,7 +192,7 @@ public final class LiteralUseEvidence {
                 || (m.name.equals("valueOf") && m.desc.equals("(Ljava/lang/Object;)" + STRING));
     }
 
-    static Map<Integer, List<Edge>> analyze(String owner, MethodNode method, Set<Integer> sites)
+    public static Map<Integer, List<Edge>> analyze(String owner, MethodNode method, Set<Integer> sites)
             throws AnalyzerException {
         var ranks = new IdentityHashMap<AbstractInsnNode, Integer>();
         var real = new ArrayList<AbstractInsnNode>();

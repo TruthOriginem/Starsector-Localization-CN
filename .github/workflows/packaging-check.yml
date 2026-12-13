@@ -1,0 +1,41 @@
+name: Packaging checks
+
+on:
+  push:
+    branches-ignore: [legacy-097-miko, legacy-097-miko-j23]
+    paths:
+      - 'packaging/**/*.py'
+      - '.github/workflows/packaging-check.yml'
+  pull_request:
+    branches-ignore: [legacy-097-miko, legacy-097-miko-j23]
+    paths:
+      - 'packaging/**/*.py'
+      - '.github/workflows/packaging-check.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packaging-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: '1'
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+
+      - name: Unit tests
+        run: uv run --no-project --python 3.14 python -X utf8 -m unittest discover -s packaging/tests
