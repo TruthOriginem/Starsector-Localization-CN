@@ -180,6 +180,17 @@ API `004027` 留为 `unproven`。`SalvorsTallyIntel.addBulletPoints` 按 `ruins 
 
 以独立留存的 Windows RC9 `post-display` 离线快照为观察对象，按原 `sealed.json` 核对所用文件，不重签。先将 12,518 个旧键与新增键分账，对照仓库稳定表和绑定重建全部 11,618 个普通点，核对位置、原文、写入与拦截分区、联审组完整性及 Tiny 反查。旧台账中的草稿不能覆盖现表，任务内 API `002265/002267/002269` 以 `ledgerDraftDiffers` 提醒差异。再从 `reviewed` 实包逐点检查 340 个普通点的读值和消费边，其中 18 个拦截点按原文检查，15 个点列有联审成员。其余 46 键仅附处置依据，不能从缺少普通绑定推断新版不存在。`possible_control` 标出 23 个目标，只是审查线索，跨方法传递的内部 ID 等仍需追踪。所有任务都保留 `crossVersion=unassessed`、`inherit=false`、`authorizeWrite=false`；实读到译文不表示译文或用途已获批准。
 
+**名称控制项的双版反例。** 以下 12 个 API 键均有同窗竞争项。对照 RC8 预处理英文、RC8 旧译影子与 RC9 `reviewed`，分别追踪业务分支和调用方，再用真实方法离屏验证。下列结论只用于审核，不能接入普通写入。探针通过表示复现了指定快照的行为，包括已知不一致。
+
+| 键与业务用途 | 实测证据 | 拟处置与待审条件 |
+| --- | --- | --- |
+| `004969/004970` Hyder、`004971/004972` Caden | `TheUsurpers.callAction` 中 RC8 有效指令 342/370、398/426 各是设置/清除舰队重要性的名称比较。RC8 英文生成与查找均为英文，影子均为中文；RC9 `001854/001853` 生成中文，四处查找仍为英文。 | 四键保留 `pending_locations`，与两个生成点联审。修复须兼顾英文旧存档和中文新舰队，并测试改名、同名、阶段切换与清理；不据此改动人名或任务情报。 |
+| `005259/005260` 生成名屏蔽词 | `MarkovNames.blocked` 的 `him`、`his` 都译成“他”，集合从 42 项缩至 41 项。两份译包的 `sanityCheck` 均放行 `him`、`His`、`him-the`，英文包拒绝。`him star` 与 `Jahim` 在三包均放行。 | 建议两处按控制值保留英文，复核独立词与混合词；不改其他姓名或全局过滤规则。 |
+| `005261–005264` 生成名样本 | `createNames()` 第 105、106、112、732 项（从零计）为 Ring System、Accretion Disk、Asteroid Belt、Abandon。二阶单样本训练总权重从 12/0/0/8 变为 4/4/5/3，中文绕过了 `disk`、`asteroid` 的整词排除。 | 建议保留原样本。`main` 使用此列表，正常 `loadIfNeeded` 则按 `NameGenData` 配置训练。三包在设置替身下均只取一次配置并生成 Abandon。不能由单样本差异推断实际星区生成受影响。 |
+| `005858/005860` 星体颜色提取 | `BreadcrumbSpecial.getStarColorName` 的 `replace` 分别与 `005857/005859` 的 `contains` 配套。用仓库 `planets.json` 的 11 对 `star_*` 名称调用真实方法，英文包匹配全部英文样本，两个译包均不匹配这 11 对中的任何名称。`红 巨星` 可返回 `红`，`红巨星` 返回 `null`。 | 需将 `005855–005862` 四对操作数与实际配置联审。只改替换端会与检测端失配；去空格还可能将超巨星误分为巨星。未证实 RC9 实际加载的配置及模组覆盖，须复查颜色计数与定位描述回退。 |
+
+[舰队探针](../../jar_pre_processing/src/test/resources/v3/VerifyUsurpersFleetNames.java)检查两处 `spawnFleet` 传给 `triggerFleetSetName` 的常量及其后续建舰调用，以接口替身运行真实 `callAction` 和 `Misc`，每包 48 个场景，含已有/无标记、错误人物、无关名及生成名。名称不匹配时仍返回 `true`，但没有设置或清除 `$missionImportant_$sdtu_ref`，不能只检查返回值。没有启动完整游戏或读取存档。[名称探针](../../jar_pre_processing/src/test/resources/v3/VerifyNameOperands.java)使用真实 API 接口、过滤器与颜色提取方法，配置输入为仓库样本，不等于 RC9 部署结果。两项探针在三包上切换到错误模式均被拒绝。
+
 混淆包 `CampaignGameManager` 的 58 个 RC8 候选均直接传给 `Logger.info(Object)`。`method_000188` 的 6 处保存和 28 处异常清理已有[双版诊断保留记录](jar_v3_closed_without_ordinary.tsv)。`method_000192` 的 24 处加载进度（`000969–000976`、`000979–000986`、`000989–000996`）涉及八种原文。按各自 Tiny 反查 RC8 影子和 RC9 `reviewed`，两版这 24 处均读回中文，均仅见一条直接日志调用边，未见合流或转发。RC9 台账将它们列为 `ordinary`。保留英文以便对照日志还是沿用中文，交策略复核；不按重复原文合并或自行改动处置。
 
 **结构唯一不能证明用途或授权写入**。混淆包 `000007/000008` 的 `Hidden `（含尾空格）分别参与拼接和 `replaceFirst`，相邻 `000006` 的 `Hidden` 是 `startsWith` 比较输入，三者都能唯一定位。此样本没有验证跨版身份，不能替代控制用途审计、联审组或专用写入器。
@@ -259,6 +270,21 @@ uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs @review `
     --output "$env:TEMP/review" &&
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs @review `
     --reference "$env:TEMP/review/report.json" --output "$env:TEMP/review-recheck"
+
+# 可选控制项复验。$deps 只含外部依赖，不含游戏四 Jar；每个模式用新 JVM 隔离静态状态。
+$probes = "$src/test/resources/v3"
+javac -encoding UTF-8 --release 17 -cp "$env:RC8_PROBE_CLASSPATH;$baselineWork/patched/*;$deps" `
+    -d $classes "$probes/VerifyUsurpersFleetNames.java" "$probes/VerifyNameOperands.java"
+if ($LASTEXITCODE) { throw '名称探针编译失败' }
+foreach ($case in @(@("$baselineWork/patched",'en-en','en'), @("$shadow/result",'zh-zh','zh'), @("$formal/reviewed",'zh-en','zh'))) {
+    $dir, $fleetMode, $nameMode = $case
+    $cp = "$dir/*;$deps;$env:RC8_PROBE_CLASSPATH"
+    java "-Dfile.encoding=UTF-8" -Xverify:all -cp $cp VerifyUsurpersFleetNames "$dir/starfarer.api.jar" $fleetMode
+    if ($LASTEXITCODE) { throw '舰队查找与预期不同' }
+    java "-Dfile.encoding=UTF-8" -Xverify:all -cp $cp VerifyNameOperands "$dir/starfarer.api.jar" $nameMode `
+        original/data/config/planets.json localization/data/config/planets.json
+    if ($LASTEXITCODE) { throw '名称控制项与预期不同' }
+}
 ```
 
 [巡逻探针](../../jar_pre_processing/src/test/resources/v3/VerifyPatrolActions.java)在内存中分别执行英文和影子包的原方法，用接口替身提供任务及目标。每包 40 例，覆盖自定义实体默认名替换、标签顺序、两类舰队的市场文案、空值和未知状态。超空间目标在 `b` 返回概括文案，在 `d` 仍拼入目标名；`d` 本身保持原值。将第二个输入换成英文包时，首例即拒绝。未运行实际舰队调度或界面绘制。
