@@ -74,7 +74,7 @@ key 保留在 v2 历史里，不单独编号。
 | --- | --- |
 | 6 条同文异译（包含在上述 1,102 条内） | 六组各有两个活位置。活译文比残留译文多一个必要的 `{` 或 `}` 高亮分隔符，应保留活位置自己的译文。`BaseHubMission` 超空间分支的重复逗号另列译文修订，不混入基线迁移。 |
 | 7 条 `needs_special`（不计入 1,117 条） | 全部是 `ConstantValue` 字段初始值，无引导参数。旧字段 key 保留历史，v3 保留字段原值。原版四个 Jar 未找到直接访问这些字段的指令或字段句柄；静态证据不排除反射和外部 Mod。 |
-| `Base value for colony size`、`<none>` | 分别有两个显示用加载点，按各自使用点走通用写入，不修改公开字段。 |
+| `Base value for colony size`、`<none>` | 前者有两个独立显示点。后者在 RC8 混淆 Jar 中有五处加载，仅空对象标签可单独处理；其余四处参与键位查询，见下方 M2 演练。公开字段不改。 |
 | 巡逻返航阶段 `d` | 字段及三个加载点均用于阶段标识，保留英文 `d`；显示文案 `returning to` 按原显示词条处理。 |
 | `Cut comm link`、`Persuade`、`Surrender`、`Threaten` | 归入同一个战役对话专用补丁待办，普通迁移中保留原文。详见下方专用处理队列。 |
 
@@ -164,8 +164,32 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 | API `005476`、`005880`、`005926`、`005999` | `Wait` 异常提示将命令本身译成“等待”，需保留可照抄的语法。后三处打捞正文省略 `$aOrAn`，复核中文量词。 |
 | 混淆 Jar `001263`、`003010` 与 `003011`、`002645` | `{{Ctrl-S}}` 由 `addParaWithMarkup` 解析，不能按单括号清理。`003010` 与 `003011` 在同一 `addPara` 参数拼接。`002645` 属异常文本，不能套用正文高亮规则。 |
 | 混淆 Jar `001696`、`001703` | 前者错误套用本地供应和库存满足率，原意为其他市场价格更优导致额外进口。后者表示因出口而未满足的本地需求比例，旧译混入库存说明且缺 `%`，与另取的数字加百分号高亮不符。 |
-| 混淆 Jar `003865`、`003866`、`004003`、`004004` | 前两处以 `<none>` 判等，后两处在未映射键码 `-1`、`0` 时产生对应文字，经非空绑定的 `getName` 可流入比较。正常清除会清空修饰键，影子包四处均为 `<未指定>`。须成组留审，禁止只改单侧。`003828` 的空对象显示和 `003829` 的等待输入提示不在该链上。另一个判等点 `004710` 涉及价格显示缓存，不能据 `equals` 一概认定为控制键。 |
+| 混淆 Jar `003865`、`003866`、`004003`、`004004` | 前两处以 `<none>` 判等，后两处在未映射键码 `-1`、`0` 时产生对应文字，经非空绑定的 `getName` 可流入比较。封存影子包四处均为 `<未指定>`；候选成组恢复英文，只在显示处转换。空对象标签 `003828` 和等待输入提示 `003829` 保留旧译。另一个判等点 `004710` 涉及价格显示缓存，不能据 `equals` 一概认定为控制键。 |
 | 混淆 Jar `004085`、`005042` 与 `005043` | 教程保留标签但把 `Direct Orders` 误作“直接撤退”；角色按钮新增 `[C]`，需在改键后核对。 |
+
+**未绑定键位的显示与判等。** [RC8 键位演练](../../para_tranz/temporary_scripts/rc8_cutover/keyboard.py)只用于 Windows RC8。动机是防止只修改生产者或判等一侧时，未绑定动作被误报为有键名。`getName(null)` 返回空对象标签；非空绑定仍按原顺序拼接修饰键和原始键名。两个查询入口继续以完整英文 `<none>` 判等并返回 `null`，不改 API 和公开字段。
+
+- 四个 Jar 共扫描 6,382 个类。`getName` 的 66 个直接调用均在混淆 Jar。设置页主、副按钮的初建和刷新共 4 处，三个教程 `OoOO`、`super`、`void` 分别有 3、16、2 处调用结果实际被读取。只在这 25 处改调各自类内的私有方法，完整匹配 `<none>` 时复用 `getName(null)` 的译文。教程正文、高亮参数和 `super$8` 回调沿用同一局部值。教程其余 39 处只存不读，另 2 处用于判等，均保持原调用。
+- 从 `patched` 重新执行 5,050 条历史写入，每个解压条目先与 `result` 对齐，再生成候选。候选比封存影子只变 6 个类：键名生产类、管理类、设置行和三个教程。撤销 4 个私有方法和 25 处调用变更后，回读原有 20,590 个字符串加载点，其中 5,046 处保留历史写入（含 21 处显式空译），4 处恢复英文。新增方法中的判等常量不计旧键。还原其余译文后比较 ASM 结构，写入类另做 ASM 校验。
+- 原版、封存影子和候选分进程实测空对象、主副键、键码 `-1`、`0`、`3` 和清除操作。候选四个显示方法均将裸哨兵显示为 `<未指定>`；正常清除会重置修饰键。人为构造的 `Ctrl-Alt-Shift-<none>` 等带修饰键的组合按原样返回，不作后缀替换。只在内存中单改生产者时，两处查询均返回错误标记，验证了单侧修改风险。混淆成员名需要子进程使用 `-Xverify:none`，不等同于完整 JVM 验证或游戏窗口测试。
+
+沿用上文的 JDK 17、`$src`、`$classes`、`$asm` 和独占临时目录。`$shadow/game-rc8/starsector-core` 仅提供 LWJGL、Log4j、JSON 及 LWJGL Util 依赖，原版对照来自仓库 `game data/`。不要用已装汉化的游戏副本替代原版。
+
+```powershell
+$test = "$src/test/java/org/fossic/starsector/preprocessing"
+javac -encoding UTF-8 --release 17 -cp ($asm -join ';') -sourcepath "$src/main/java" -d $classes `
+    "$test/Rc8KeyboardDisplay.java" "$test/Rc8KeyboardTutorial.java" "$test/ReplayRc8Keyboard.java" `
+    "$src/test/resources/v3/VerifyRc8KeyboardSentinels.java"
+if ($LASTEXITCODE) { throw '键位探针编译失败' }
+$env:RC8_SHADOW = $shadow
+$env:RC8_PATCHED = Join-Path $baselineWork 'patched'
+$env:RC8_OBF_REPORT = Join-Path $out 'starfarer_obf.report.json'
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc8_cutover.keyboard `
+    --shadow $env:RC8_SHADOW --patched $env:RC8_PATCHED --obf-report $env:RC8_OBF_REPORT `
+    --probe-classpath $env:RC8_PROBE_CLASSPATH --output (Join-Path $env:TEMP 'keyboard')
+```
+
+成功仅交付 `keyboard.json`。上述三个输入变量和 `RC8_PROBE_CLASSPATH` 同时存在时，离线测试还验证缺键、位置漂移、标签错误及误用未翻译 Jar 作封存对照均拒绝交付。候选和计划在临时目录自动清理。此结论不改变 1,559 项拒绝统计，不批准旧状态继承，也不直接移植到 RC9。
 
 **待管理员复核：** 两份本地快照只有 key、原文、译文、状态和 context。正式切换前须在获批的独立测试环境验证同名文件安全追加、状态继承（特别是存疑、隐藏、空译）、重试和恢复；另行保全平台文件及词条 ID、评论、历史、贡献者和时间信息，按旧文件与旧 key 关联归档。不能确认可恢复时不切换、不删旧键。离线恢复只重建旧行视图，不证明平台能撤销新增键或迁移元数据。
 
@@ -447,7 +471,7 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 - **缺原文或目标符号。** 87 个候选均已分类：37 处试写、36 个旧点对应改词、12 个旧用途移除或变更、
   1 个内部哨兵和 1 个已覆盖的合流点。改词和新用途不继承旧译或审核状态；片段合并和目标合流不在此阶段处置正式 ID。
 - **快捷键行为。** 两个 Jar 中查到 5 个相关加载点。撤回 3 处共享哨兵写入，另 1 处比较字面量始终保留
-  `<none>`。仅空绑定显示标签使用 `<未指定>`。在最终试写包复跑，键码 `0`、`-1` 的普通动作查询恢复
+  `<none>`。早期试写仅空对象标签使用 `<未指定>`；封存的 RC9 `reviewed` 中，`003828`、`003829` 均因控制标记暂挂，仍为英文。早期试写复跑时，键码 `0`、`-1` 的普通动作查询恢复
   返回 `null`，Codex 查询恢复返回 `UNBOUND`，有效键码 `3` 的对照返回值也与基底一致。这些内部用途不进入普通写入。
 
 逐点重读两个 Jar 的 52,905 个字符串加载点，仅清单内位置发生变化。改动 class 回填原文后 ASM 结构一致，
@@ -694,7 +718,7 @@ mvn -q -f jar_pre_processing/pom.xml '-Dfile.encoding=UTF-8' compile exec:java `
 | Codex 快捷键显示专用 ASM | 商品提示为可展开图例设置 Codex 条目。`#001461–001462`、`#004633–004634`、`#004636` 由专用补丁在单键和双键的显示边界转换；`#004672` 的双键后缀局部汉化。`#004635` 的 `contains("Codex")` 与 `#004671` 的 `replaceAll("Press ", "")` 保留原值。 |
 | 已有结构补丁 | 现有[预处理补丁目录](../../jar_pre_processing/README.md)作为迁移清单，按 RC9 原版验证其目标和前置条件，独立于普通词条对齐；`Hostilities` 仅作守卫，词条仍走通用路径。 |
 | 需确认后才新增专用补丁 | 单一加载值流向显示和逻辑，或 UI 直接使用字段、动态拼接、引导常量而无法绑定独立 `ldc`。先确认玩家可见入口和内部值，再决定是否做窄范围补丁；不按字节码形态直接列为必做项。 |
-| 不需要补丁 | 旧槽、元数据、内部阶段 ID `d` 保留原值；`ConstantValue` 字段也保持原样。已有独立显示加载点的 `Base value for colony size` 和空绑定标签走普通写入；快捷键内部哨兵 `<none>` 不翻译。 |
+| 不需要补丁 | 旧槽、元数据、内部阶段 ID `d` 保留原值；`ConstantValue` 字段也保持原样。`Base value for colony size` 和空对象标签有独立显示加载点，仍须通过普通写入守卫。快捷键内部哨兵 `<none>` 不翻译；非空绑定的显示转换需另验。 |
 
 技能树说明另有「story点」：API Jar 的 `AptitudeDesc$Level0.getString` 在已试写的 `#006030–006031` 之间读取 `Misc.STORY`，`getHighlights` 同样拼接该字段与已试写的后缀 `#006029`。另用 RC9 影子 Tiny 的 `class_000598`、`method_001563`、`method_001564` 解析两个实参生成点，只将各自读取的 `STORY` 改为局部「故事」，保留后缀「点」，并修整旧译「精英化」后的孤立 `}`。ASM 单类通过，两个方法指令数不变；随附 JRE 的真实匹配器回归确认六行正文、「4」「1」「2」三个数字槽及故事色槽保持，槽 3 从「story点」改为「故事点」，全局字段仍为 `story`。此三处原已计入普通试写，不重复计数，也不属于上述 14 项。
 

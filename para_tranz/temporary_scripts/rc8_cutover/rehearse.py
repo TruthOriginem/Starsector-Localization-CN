@@ -219,6 +219,36 @@ def _roundtrip(before: Snapshot, additions: Snapshot, work: Path) -> int:
     return sum(map(len, observed.values()))
 
 
+def isolated_output(output: Path, *sources: Path) -> Path:
+    """Resolve once and refuse overwrites, source directories and repository output."""
+    require(
+        output.is_absolute()
+        and '..' not in output.parts
+        and not ntpath.isreserved(output.name),
+        'Use an absolute output path without .. or reserved names',
+    )
+    parent = output.parent.resolve(strict=True)
+    temp = Path(tempfile.gettempdir()).resolve(strict=True)
+    output = parent / output.name
+    inputs = [*sources, PROJECT_DIRECTORY]
+    require(
+        bool(output.name)
+        and parent.is_relative_to(temp)
+        and not any(parent.is_relative_to(path.resolve(strict=True)) for path in inputs)
+        and not os.path.lexists(output),
+        'Use a new, isolated output under TEMP',
+    )
+    return output
+
+
+def publish_report(output: Path, filename: str, raw: bytes) -> None:
+    with tempfile.TemporaryDirectory(dir=output.parent) as staging:
+        ready = Path(staging) / 'ready'
+        ready.mkdir()
+        (ready / filename).write_bytes(raw)
+        ready.rename(output)
+
+
 def rehearse(
     shadow: Path,
     snapshot: Path,
@@ -229,23 +259,10 @@ def rehearse(
     probe_classpath: str | None = None,
 ) -> dict:
     """Publish one non-importable report outside the repository and input trees."""
-    require(
-        output.is_absolute()
-        and '..' not in output.parts
-        and not ntpath.isreserved(output.name),
-        'Use an absolute output path without .. or reserved names',
+    output = isolated_output(
+        output, shadow, snapshot, api_report.parent, obf_report.parent
     )
-    parent = output.parent.resolve(strict=True)
-    temp = Path(tempfile.gettempdir()).resolve(strict=True)
-    output = parent / output.name
-    inputs = [shadow, snapshot, api_report.parent, obf_report.parent, PROJECT_DIRECTORY]
-    require(
-        bool(output.name)
-        and parent.is_relative_to(temp)
-        and not any(parent.is_relative_to(path.resolve(strict=True)) for path in inputs)
-        and not os.path.lexists(output),
-        'Use a new, isolated output under TEMP',
-    )
+    parent = output.parent
     links = origins.crosswalk(read_json(shadow / 'paratranz-v3-keys.provisional.json'))
     before: Snapshot = {}
     additions: Snapshot = {}
@@ -276,11 +293,7 @@ def rehearse(
         }
         raw = _encode(report)
     # No importable rehearsal files survive, even on a late failure.
-    with tempfile.TemporaryDirectory(dir=parent) as staging:
-        ready = Path(staging) / 'ready'
-        ready.mkdir()
-        (ready / 'rehearsal.json').write_bytes(raw)
-        ready.rename(output)
+    publish_report(output, 'rehearsal.json', raw)
     return report
 
 
