@@ -101,7 +101,7 @@ def _cases(key: str, template: str, info: dict):
     yield 'spaces', template.replace('{%s}', ' %s '), distinct
 
 
-def _run(cp: str, core: Path, request: Path, mode: str) -> dict[tuple[str, str], str]:
+def invoke(cp: str, core: Path, request: Path, mode: str, font: Path | None = None):
     common = (
         core if mode == 'shadow' else PROJECT_DIRECTORY / 'game data'
     ) / 'fs.common_obf.jar'
@@ -126,6 +126,7 @@ def _run(cp: str, core: Path, request: Path, mode: str) -> dict[tuple[str, str],
             str(common.resolve(strict=True)),
             mode,
             str(request),
+            *([str(font)] if font else []),
         ],
         cwd=request.parent,
         check=True,
@@ -133,13 +134,49 @@ def _run(cp: str, core: Path, request: Path, mode: str) -> dict[tuple[str, str],
         timeout=120,
     )
     lines = iter(run.stdout.decode('utf-8').splitlines())
-    require(next(lines, '') == 'RC8\t' + mode, 'Missing RC8 renderer controls')
+    header = 'RC8\t' + mode + ('\tlayout' if font else '')
+    require(next(lines, '') == header, 'Missing RC8 renderer controls')
+    return lines
+
+
+def _run(cp: str, core: Path, request: Path, mode: str) -> dict[tuple[str, str], str]:
     masks = {}
-    for line in lines:
+    for line in invoke(cp, core, request, mode):
         key, case, mask = line.split('\t')
         require((key, case) not in masks, f'Duplicate highlight: {key} {case}')
         masks[key, case] = mask
     return masks
+
+
+def samples(request: Path, targets: dict, resolved: dict, *, layout: bool = False):
+    expected = {}
+    with request.open('w', encoding='utf-8', newline='\n') as out:
+        for key, info in sorted(targets.items()):
+            _check_literal(key, info, resolved)
+            literal = info.get('literal', '')
+            body = resolved[key]['translation']
+            cases = list(_cases(key, body, info))
+            if layout:
+                count = info['length'] - bool(literal)
+                cases = [c for c in cases if c[0] in {'distinct', 'spaces', 'example'}]
+                cases.append(('phrase', body, [f'New 星系{i}' for i in range(count)]))
+            for case, template, values in cases:
+                text, mask = _expected(template, values, literal)
+                expected[key, case] = (text, mask)
+                fields = [template, text, *values]
+                if literal:
+                    fields.append(literal)
+                encoded = [base64.b64encode(v.encode()).decode('ascii') for v in fields]
+                out.write('\t'.join([key, case, *encoded]) + '\n')
+    return expected
+
+
+def classify(actual: str, wanted: str) -> str:
+    if actual == wanted:
+        return 'exact'
+    if all(a == '.' or a == b for a, b in zip(actual, wanted, strict=True)):
+        return 'missing'
+    return 'misplaced_or_wrong_slot'
 
 
 def probe(cp: str, shadow: Path, work: Path, reviews: dict, resolved: dict) -> dict:
@@ -149,39 +186,21 @@ def probe(cp: str, shadow: Path, work: Path, reviews: dict, resolved: dict) -> d
         if 'tooltipArguments' in site['uses']
     }
     require(bool(targets), 'No RC8 tooltip sites')
-    expected = {}
     request = work / 'highlight-samples.tsv'
-    with request.open('w', encoding='utf-8', newline='\n') as out:
-        for key, info in sorted(targets.items()):
-            _check_literal(key, info, resolved)
-            for case, template, values in _cases(
-                key, resolved[key]['translation'], info
-            ):
-                literal = info.get('literal', '')
-                text, expected[key, case] = _expected(template, values, literal)
-                fields = [template, text, *values]
-                if literal:
-                    fields.append(literal)
-                encoded = [base64.b64encode(v.encode()).decode('ascii') for v in fields]
-                out.write('\t'.join([key, case, *encoded]) + '\n')
+    expected = samples(request, targets, resolved)
     core = shadow / 'game-rc8/starsector-core'
     observed = _run(cp, core, request, 'stock')
     require(observed.keys() == expected.keys(), 'Incomplete RC8 highlight evidence')
     require(observed == _run(cp, core, request, 'shadow'), 'RC8 renderer disagreement')
     totals: dict[str, Counter] = defaultdict(Counter)
     results: dict[str, dict] = defaultdict(dict)
-    for (key, case), wanted in expected.items():
+    for (key, case), (_, wanted) in expected.items():
         actual = observed[key, case]
         require(
             len(actual) == len(wanted) and set(actual) <= set('.01234'),
             f'Invalid RC8 highlight mask: {key} {case}',
         )
-        if actual == wanted:
-            status = 'exact'
-        elif all(a == '.' or a == b for a, b in zip(actual, wanted, strict=True)):
-            status = 'missing'
-        else:
-            status = 'misplaced_or_wrong_slot'
+        status = classify(actual, wanted)
         totals[case][status] += 1
         results[key][case] = status
     for key, info in targets.items():

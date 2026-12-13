@@ -13,7 +13,8 @@ from para_tranz.jar_loader import v3_snapshot
 from para_tranz.temporary_scripts import audit_rc8_shadow_origins as origins
 from para_tranz.temporary_scripts.audit_rc8_shadow_origins import read_json, require
 
-from . import highlights
+from . import highlights, layout
+from .fonts import prepare_fonts
 from .format_audit import diagnose
 from .format_uses import trace
 from .legacy import read_legacy
@@ -108,6 +109,7 @@ def _prepare(
     work: Path,
     probe_classpath: str | None,
     probe_highlights: bool = False,
+    fonts: dict[str, Path] | None = None,
 ) -> tuple[list[dict], list[dict], dict]:
     legacy = read_legacy(snapshot, jar, report)
     resolved = origins.verify_jar(shadow, report, jar, links)
@@ -179,6 +181,10 @@ def _prepare(
                 and sum(cases.get('example', {}).values()) == (8 if jar == API else 0),
                 f'{jar}: RC8 renderer coverage drift',
             )
+            if fonts:
+                probe['layout'] = layout.probe(
+                    probe_classpath, shadow, work, reviews, resolved, fonts
+                )
     rows = []
     for old_key, old in legacy.items():
         key = mapping.get(old_key)
@@ -270,11 +276,18 @@ def rehearse(
     *,
     probe_classpath: str | None = None,
     probe_highlights: bool = False,
+    probe_layout: Path | None = None,
 ) -> dict:
     """Publish one non-importable report outside the repository and input trees."""
     require(not probe_highlights or bool(probe_classpath), 'Missing --probe-classpath')
+    require(not probe_layout or probe_highlights, 'Missing --probe-highlights')
     output = isolated_output(
-        output, shadow, snapshot, api_report.parent, obf_report.parent
+        output,
+        shadow,
+        snapshot,
+        api_report.parent,
+        obf_report.parent,
+        *([probe_layout.parent] if probe_layout else []),
     )
     parent = output.parent
     links = origins.crosswalk(read_json(shadow / 'paratranz-v3-keys.provisional.json'))
@@ -283,6 +296,7 @@ def rehearse(
     files = {}
     with tempfile.TemporaryDirectory(dir=parent) as local:
         area = Path(local)
+        fonts = prepare_fonts(probe_layout, area) if probe_layout else None
         for jar, source in ((API, api_report), (OBF, obf_report)):
             filename = jar.removesuffix('.jar') + '.json'
             work = area / jar
@@ -296,6 +310,7 @@ def rehearse(
                 work,
                 probe_classpath,
                 probe_highlights,
+                fonts,
             )
         count = _roundtrip(before, additions, area)
         report = {
@@ -324,6 +339,12 @@ def main() -> None:
         '--probe-highlights',
         action='store_true',
         help='Run trusted RC8 matchers in isolated JDK 17 children (-Xverify:none)',
+    )
+    parser.add_argument(
+        '--probe-layout',
+        type=Path,
+        metavar='M1_MANIFEST',
+        help='With --probe-highlights, test wrapping with three RC8 fonts',
     )
     result = rehearse(**vars(parser.parse_args()))
     for jar, stats in result['files'].items():

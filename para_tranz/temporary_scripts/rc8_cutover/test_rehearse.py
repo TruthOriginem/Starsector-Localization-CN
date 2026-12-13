@@ -153,6 +153,17 @@ class RehearsalTest(unittest.TestCase):
         self.assertEqual(list(self.root.iterdir()), [self.inputs])
 
     def test_highlight_probe_requires_verified_sites_and_both_renderers(self):
+        with self.assertRaisesRegex(ValueError, 'probe-highlights'):
+            self.execute(
+                probe_classpath='classes', probe_layout=self.inputs / 'manifest'
+            )
+        self.put('manifest', {})
+        with self.assertRaisesRegex(ValueError, 'Invalid mode'):
+            self.execute(
+                probe_classpath='classes',
+                probe_highlights=True,
+                probe_layout=self.inputs / 'manifest',
+            )
         with self.assertRaisesRegex(ValueError, 'probe-classpath'):
             self.execute(probe_highlights=True)
         with (
