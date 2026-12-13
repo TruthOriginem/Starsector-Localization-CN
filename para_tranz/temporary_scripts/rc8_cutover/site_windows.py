@@ -34,7 +34,14 @@ def _read(path: Path, count: int) -> _SCAN:
     return result
 
 
-def _summarize(original: _SCAN, shadow: _SCAN, rows: dict, entries: dict) -> dict:
+def _summarize(
+    original: _SCAN,
+    shadow: _SCAN,
+    rows: dict,
+    entries: dict,
+    *,
+    include_sites: bool = False,
+) -> dict:
     """Look up the shadow witness in the complete English method, without text."""
     require(
         original.keys() == shadow.keys() and rows.keys() == entries.keys(),
@@ -49,7 +56,7 @@ def _summarize(original: _SCAN, shadow: _SCAN, rows: dict, entries: dict) -> dic
         if other != text:
             changed.add(position)
     seen = set()
-    evidence = {}
+    evidence: dict[str, dict] = {}
     for key, row in rows.items():
         (load,) = row['loads']
         pos = (
@@ -88,6 +95,10 @@ def _summarize(original: _SCAN, shadow: _SCAN, rows: dict, entries: dict) -> dic
         else:
             outcome = 'window_candidate'
         evidence[key] = dict(matches=len(candidates), outcome=outcome)
+        if include_sites and outcome == 'window_tie':
+            evidence[key]['competingLoads'] = sorted(
+                p[-1] for p in candidates if p != pos
+            )
     require(seen == changed, 'Unmanaged shadow edit')
     return dict(
         profile='rc8-window-v1',
@@ -97,7 +108,14 @@ def _summarize(original: _SCAN, shadow: _SCAN, rows: dict, entries: dict) -> dic
 
 
 def compare(
-    work: Path, cp: str, archive: Path, translated: Path, rows: dict, audit: dict
+    work: Path,
+    cp: str,
+    archive: Path,
+    translated: Path,
+    rows: dict,
+    audit: dict,
+    *,
+    include_sites: bool = False,
 ) -> dict:
     def scan(path: Path, suffix: str) -> _SCAN:
         output = work / f'{archive.name}.{suffix}.tsv'
@@ -105,5 +123,9 @@ def compare(
         return _read(output, audit['stringLoads'])
 
     return _summarize(
-        scan(archive, 'en'), scan(translated, 'zh'), rows, audit['entries']
+        scan(archive, 'en'),
+        scan(translated, 'zh'),
+        rows,
+        audit['entries'],
+        include_sites=include_sites,
     )

@@ -171,6 +171,15 @@ API 两类任务提示的 183 个歧义点中，阶段证据区分了 93 处直�
 
 API `004027` 留为 `unproven`。`SalvorsTallyIntel.addBulletPoints` 按 `ruins > 1` 选择 `s` 或空串，汇入槽 11 后被 `004028` 覆盖，之后才取槽拼接遗迹提示。RC8 英文和 RC9 `reviewed` 的两次存储分别在字节偏移 112/116 和 113/117；后者两处译文均为空串。按值或按最近的读取反推都会混淆两处。单独核对 RC9 普通写入清单、绑定、Tiny 和 `reviewed` 包，42 个同键普通写点中 41 个直接赋值未见读取、1 个仍为上述合流。另 20 个旧键不在普通写点中，不据此推断新版不存在。
 
+**双版审查任务包。** [任务包生成器](../../para_tranz/temporary_scripts/rc8_cutover/review_packets.py)将 386 个待查键按 RC8 中间类、方法和描述符分成 102 组，便于按方法复核分支。`review.methods` 索引指向 `review.entries`。同键的 `entries`、`windows.entries`、`stores.entries` 分别提供 RC8 消费边和相邻锚点、窗口竞争位置、未见消费的局部槽证据。`sourcePhysical.instruction` 和 `physical.ldc` 是各版有效指令序号；`legacyOffset` 是旧版字节偏移，不能混用。窗口并列时 `competingLoads` 包含同方法的其他同窗位置，包括未管理和异文位置。
+
+| RC8 范围 | 方法 | 待查键 | RC9 普通点：已写 / 留原文 | 待定位 | 覆盖或未用 | 专用补丁 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| API | 50 | 181 | 153 / 10 | 13 | 5 | 0 |
+| 混淆包 | 52 | 205 | 169 / 8 | 20 | 6 | 2 |
+
+以独立留存的 Windows RC9 `post-display` 离线快照为观察对象，按原 `sealed.json` 核对所用文件，不重签。先将 12,518 个旧键与新增键分账，对照仓库稳定表和绑定重建全部 11,618 个普通点，核对位置、原文、写入与拦截分区、联审组完整性及 Tiny 反查。旧台账中的草稿不能覆盖现表，任务内 API `002265/002267/002269` 以 `ledgerDraftDiffers` 提醒差异。再从 `reviewed` 实包逐点检查 340 个普通点的读值和消费边，其中 18 个拦截点按原文检查，15 个点列有联审成员。其余 46 键仅附处置依据，不能从缺少普通绑定推断新版不存在。`possible_control` 标出 23 个目标，只是审查线索，跨方法传递的内部 ID 等仍需追踪。所有任务都保留 `crossVersion=unassessed`、`inherit=false`、`authorizeWrite=false`；实读到译文不表示译文或用途已获批准。
+
 混淆包 `CampaignGameManager` 的 58 个 RC8 候选均直接传给 `Logger.info(Object)`。`method_000188` 的 6 处保存和 28 处异常清理已有[双版诊断保留记录](jar_v3_closed_without_ordinary.tsv)。`method_000192` 的 24 处加载进度（`000969–000976`、`000979–000986`、`000989–000996`）涉及八种原文。按各自 Tiny 反查 RC8 影子和 RC9 `reviewed`，两版这 24 处均读回中文，均仅见一条直接日志调用边，未见合流或转发。RC9 台账将它们列为 `ordinary`。保留英文以便对照日志还是沿用中文，交策略复核；不按重复原文合并或自行改动处置。
 
 **结构唯一不能证明用途或授权写入**。混淆包 `000007/000008` 的 `Hidden `（含尾空格）分别参与拼接和 `replaceFirst`，相邻 `000006` 的 `Hidden` 是 `startsWith` 比较输入，三者都能唯一定位。此样本没有验证跨版身份，不能替代控制用途审计、联审组或专用写入器。
@@ -244,6 +253,12 @@ uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs `
 # 窗口与局部槽可分别开启。复验时两次须使用相同开关。
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs `
     --window-evidence --store-evidence --output "$env:TEMP/bulk-windows"
+# $formal 为既有离线包的 formal 目录，上一级有原 sealed.json。输出须为独立新目录。
+$review = @('--window-evidence', '--store-evidence', '--review-formal', $formal)
+uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs @review `
+    --output "$env:TEMP/review" &&
+uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs @review `
+    --reference "$env:TEMP/review/report.json" --output "$env:TEMP/review-recheck"
 ```
 
 [巡逻探针](../../jar_pre_processing/src/test/resources/v3/VerifyPatrolActions.java)在内存中分别执行英文和影子包的原方法，用接口替身提供任务及目标。每包 40 例，覆盖自定义实体默认名替换、标签顺序、两类舰队的市场文案、空值和未知状态。超空间目标在 `b` 返回概括文案，在 `d` 仍拼入目标名；`d` 本身保持原值。将第二个输入换成英文包时，首例即拒绝。未运行实际舰队调度或界面绘制。

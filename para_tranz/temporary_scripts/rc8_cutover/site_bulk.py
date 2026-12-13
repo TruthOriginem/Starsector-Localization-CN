@@ -10,7 +10,14 @@ from para_tranz.jar_loader import v3_sites, v3_snapshot
 from para_tranz.temporary_scripts import audit_rc8_shadow_origins as origins
 from para_tranz.temporary_scripts.audit_rc8_shadow_origins import read_json, require
 
-from . import format_uses, keyboard, site_pairs, site_stores, site_windows
+from . import (
+    format_uses,
+    keyboard,
+    review_packets,
+    site_pairs,
+    site_stores,
+    site_windows,
+)
 from .rehearse import API, OBF, _encode, isolated_output, publish_report
 from .site_fields import with_site_fields
 from .site_nonuse import usage_flags
@@ -224,22 +231,37 @@ def replay(
     *,
     window_evidence: bool = False,
     store_evidence: bool = False,
+    review_formal: Path | None = None,
 ) -> dict:
     patched, shadow, pairs = (p.resolve(strict=True) for p in (patched, shadow, pairs))
     sources = [patched, shadow, pairs, api_report.parent, obf_report.parent]
+    if review_formal is not None:
+        require(
+            window_evidence and store_evidence,
+            'Review requires window and store evidence',
+        )
+        review_formal = review_formal.resolve(strict=True)
+        sources.append(review_formal.parent)
     if reference is not None:
         sources.append(reference.parent)
     output = isolated_output(output, *sources)
     cp = keyboard._classpath(*(Path(p) for p in probe_classpath.split(os.pathsep)))
     links = origins.crosswalk(read_json(shadow / 'paratranz-v3-keys.provisional.json'))
     jars = {}
+    ledger = review_packets.ledger(review_formal, links) if review_formal else {}
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         for jar, report in ((API, api_report), (OBF, obf_report)):
             rows = origins.verify_jar(shadow, read_json(report), jar, links)
             data = _jar(Path(tmp), cp, patched, shadow, pairs, jar, rows)
             if window_evidence:
                 data['windows'] = site_windows.compare(
-                    Path(tmp), cp, patched / jar, shadow / 'result' / jar, rows, data
+                    Path(tmp),
+                    cp,
+                    patched / jar,
+                    shadow / 'result' / jar,
+                    rows,
+                    data,
+                    include_sites=review_formal is not None,
                 )
             if store_evidence:
                 subset = site_stores.select(rows, data['entries'])
@@ -250,6 +272,10 @@ def replay(
                     shadow / 'result' / jar,
                     _requests(subset),
                     subset,
+                )
+            if review_formal is not None:
+                data['review'] = review_packets.build(
+                    Path(tmp), cp, shadow, review_formal, jar, ledger, rows, data
                 )
             jars[jar] = data
     audit = dict(
@@ -280,12 +306,15 @@ def main() -> None:
         'reference',
     ):
         parser.add_argument('--' + flag, type=Path, required=flag != 'reference')
+    parser.add_argument('--review-formal', type=Path)
     parser.add_argument('--store-evidence', action='store_true')
     parser.add_argument('--window-evidence', action='store_true')
     parser.add_argument('--probe-classpath', required=True)
     audit = replay(**vars(parser.parse_args()))
     for jar, data in audit['jars'].items():
         print(jar, data['decisions'], data['candidates'], data['pendingFlags'])
+        if 'review' in data:
+            print(jar, data['review']['counts'])
         if 'stores' in data:
             print(jar, data['stores']['counts'])
         if 'windows' in data:

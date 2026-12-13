@@ -1,0 +1,205 @@
+"""Offline evidence must neither bind a competing site nor approve a translation."""
+
+import hashlib
+import json
+import os
+import tempfile
+import unittest
+from collections import Counter
+from dataclasses import replace
+from pathlib import Path
+from unittest.mock import patch
+
+from para_tranz.jar_loader import v3_snapshot
+from para_tranz.temporary_scripts.rc8_cutover import review_packets as packets
+from para_tranz.temporary_scripts.rc8_cutover import site_bulk
+
+
+class PacketTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        self.formal = self.root / 'formal'
+        self.formal.mkdir()
+        self.seal = {}
+        self.a = v3_snapshot._Site('a.jar#000001', 'A', 'm', '()V', 3, 'Yes', '买入')
+        self.b = replace(self.a, key='a.jar#000002', ordinal=7, draft='卖出')
+
+    def fixture(self, name, text):
+        path = self.formal / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        raw = text.encode('utf-8')
+        path.write_bytes(raw)
+        self.seal['formal/' + name] = hashlib.sha256(raw).hexdigest()
+        (self.root / 'sealed.json').write_text(
+            json.dumps({'formal_files': self.seal}), encoding='utf-8'
+        )
+        return path
+
+    def test_ledgers_are_disjoint_complete_and_sealed(self):
+        header = 'old_key\tdisposition\trow_details_json\n'
+        row = self.a.key + '\tpending_locations\tunknown\n'
+        new = 'key\tdisposition\trow_details_json\n'
+        links = {self.a.key: 'legacy'}
+        self.fixture('rc9-new-keys.tsv', new)
+        for text in (
+            '',
+            header,
+            header + row * 2,
+            header + row.replace('a.jar', 'b.jar'),
+        ):
+            self.fixture('jar-all-dispositions.tsv', text)
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                packets.ledger(self.formal, links)
+        path = self.fixture('jar-all-dispositions.tsv', header + row)
+        for key in (self.a.key, 'b.jar#900001'):
+            self.fixture('rc9-new-keys.tsv', new + key + '\tordinary\t[]\n')
+            with self.assertRaisesRegex(ValueError, 'new ledger'):
+                packets.ledger(self.formal, links)
+        self.fixture('rc9-new-keys.tsv', new)
+        self.assertEqual(
+            packets.ledger(self.formal, links)[self.a.key][0], 'pending_locations'
+        )
+        path.write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError, 'seal mismatch'):
+            packets.ledger(self.formal, links)
+
+    def test_inverse_requires_unambiguous_method_and_descriptor(self):
+        text = (
+            'tiny\t2\t0\tobf\tintermediary\nc\to\tA\n\tf\tI\tz\tF\n\tm\t(Lo;)V\tx\tm\n'
+        )
+        tiny = self.fixture('a.jar.tiny', text)
+        inverse = packets._inverse(self.root, tiny)
+        with self.assertRaisesRegex(ValueError, 'physical method'):
+            packets._request(self.a, inverse)
+        self.assertEqual(
+            packets._request(replace(self.a, descriptor='(LA;)V'), inverse),
+            dict(owner='o', method='x', descriptor='(Lo;)V', ldc=3),
+        )
+        for extra in ('\tm\t(Lo;)V\ty\tm\n', '\tf\tI\tz\n', 'c\tp\tA\n'):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                packets._inverse(self.root, self.fixture('a.jar.tiny', text + extra))
+
+    def test_catalog_rejects_moved_arms_missing_writes_and_split_group(self):
+        a, b = self.a, self.b
+        left, right = a.render_write(a.draft), b.render_write(b.draft)
+        ledger = {
+            s.key: ('ordinary', s.render_write('old').rstrip('\n').split('\t')[1:])
+            for s in (a, b)
+        }
+        self.fixture('a.jar.tsv', left + right)
+        self.fixture('a.jar.groups.tsv', f'group\tkey\ng\t{a.key}\ng\t{b.key}\n')
+        self.fixture('a.jar.held.tsv', '')
+
+        def check(rows, writes, error):
+            self.fixture('writes/a.jar.writes.tsv', writes)
+            with self.assertRaisesRegex(ValueError, error):
+                packets._catalog(self.root, self.formal, 'a.jar', rows)
+
+        def merge(_stable, _bindings, path):
+            path.write_bytes((left + right).encode())
+
+        with patch.object(packets.v3_catalog, 'merge_manifest', side_effect=merge):
+            check({a.key: ledger[a.key]}, left + right, 'ordinary inventory')
+            check(
+                {a.key: ledger[b.key], b.key: ledger[a.key]},
+                left + right,
+                'Ledger drift',
+            )
+            check(ledger, left, 'partition')
+            check(ledger, a.render_write(b.draft) + right, 'Write drift')
+            self.fixture(
+                'a.jar.tsv',
+                replace(a, ordinal=7).render_write(a.draft)
+                + replace(b, ordinal=3).render_write(b.draft),
+            )
+            check(ledger, left + right, 'Catalog drift')
+            self.fixture('a.jar.tsv', left + right)
+            self.fixture('a.jar.held.tsv', f'{b.key}\t{b.key}: control\n')
+            check(ledger, left + right, 'partition')
+            check(ledger, left, 'Partial review group')
+            self.fixture('a.jar.held.tsv', '')
+            self.fixture('writes/a.jar.writes.tsv', right + left)
+            sites, held, groups = packets._catalog(
+                self.root, self.formal, 'a.jar', ledger
+            )
+            self.assertEqual(sites[a.key].draft, '买入')
+            self.assertFalse(held)
+            self.assertEqual(groups[a.key]['members'], [a.key, b.key])
+
+    def test_requires_both_sources_of_evidence(self):
+        for window, store in ((True, False), (False, True), (False, False)):
+            with self.assertRaisesRegex(ValueError, 'window and store'):
+                site_bulk.replay(
+                    self.root,
+                    self.root,
+                    self.root,
+                    self.root,
+                    self.root,
+                    self.root,
+                    'cp',
+                    window_evidence=window,
+                    store_evidence=store,
+                    review_formal=self.formal,
+                )
+
+    @unittest.skipUnless(
+        os.getenv('RC8_REVIEW_FORMAL'), 'sealed Windows RC8 and RC9 inputs'
+    )
+    def test_real_scope_and_no_approval(self):
+        patched, shadow, pairs, api, obf = [
+            Path(os.environ['RC8_' + k])
+            for k in ('PATCHED', 'SHADOW', 'PAIRS', 'API_REPORT', 'OBF_REPORT')
+        ]
+        report = site_bulk.replay(
+            patched,
+            shadow,
+            pairs,
+            api,
+            obf,
+            self.root / 'result',
+            os.environ['RC8_PROBE_CLASSPATH'],
+            window_evidence=True,
+            store_evidence=True,
+            review_formal=Path(os.environ['RC8_REVIEW_FORMAL']),
+        )
+        self.assertFalse(report['writes'] or report['releaseReady'])
+        for jar, total, methods, ordinary, held, slots in (
+            (site_bulk.API, 181, 50, 163, 10, 13),
+            (site_bulk.OBF, 205, 52, 177, 8, 29),
+        ):
+            data = report['jars'][jar]
+            review = data['review']
+            entries = review['entries']
+            self.assertEqual(len(entries), total)
+            self.assertEqual(len(review['methods']), methods)
+            self.assertCountEqual(
+                [k for m in review['methods'] for k in m['keys']], list(entries)
+            )
+            self.assertEqual(sum('targetUses' in e for e in entries.values()), ordinary)
+            self.assertEqual(sum(bool(e.get('hold')) for e in entries.values()), held)
+            self.assertEqual(sum('targetStore' in e for e in entries.values()), slots)
+            self.assertEqual(
+                Counter(e['disposition'] for e in entries.values()), review['counts']
+            )
+            for key, e in entries.items():
+                self.assertFalse(e['inherit'] or e['authorizeWrite'])
+                self.assertEqual(e['crossVersion'], 'unassessed')
+                self.assertEqual(
+                    e['sourcePhysical']['instruction'], e['source']['ordinal']
+                )
+                window = data['windows']['entries'][key]
+                if e['reason'] == 'window_tie':
+                    self.assertEqual(
+                        len(set(window['competingLoads'])), window['matches'] - 1
+                    )
+                    self.assertNotIn(e['source']['ordinal'], window['competingLoads'])
+                if e['target'] is None:
+                    self.assertNotIn('reviewedLiteral', e)
+                    self.assertIn('dispositionEvidence', e)
+                else:
+                    self.assertEqual(
+                        e['reviewedLiteral'],
+                        e['target']['original' if e['hold'] else 'draft'],
+                    )
