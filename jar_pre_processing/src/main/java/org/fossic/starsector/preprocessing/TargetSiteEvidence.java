@@ -131,6 +131,7 @@ public final class TargetSiteEvidence {
         String currentOwner = null;
         ClassNode currentClass = null;
         Set<String> stages = null;
+        Map<Integer, String> tutorial = Map.of();
         // Validate even records on classes without a mapped method. Never infer a field by its value.
         for (var entry : mappings.fields.entrySet()) {
             var node = readClass(jar, entry.getKey());
@@ -146,6 +147,10 @@ public final class TargetSiteEvidence {
                 currentOwner = mapping.owner;
                 currentClass = readClass(jar, currentOwner);
                 stages = null;
+                tutorial = TutorialStageWitness.OWNER.equals(currentOwner)
+                        && entries.contains(TutorialStageWitness.ENUM + ".class")
+                        ? TutorialSwitchTable.collect(currentClass, StageEnumNames.collect(readClass(jar, TutorialStageWitness.ENUM)))
+                        : Map.of();
             }
             var matches = currentClass.methods.stream()
                     .filter(method -> method.name.equals(mapping.name) && method.desc.equals(mapping.desc)).toList();
@@ -158,7 +163,7 @@ public final class TargetSiteEvidence {
                 stages = entries.contains(stage + ".class") ? StageEnumNames.collect(readClass(jar, stage)) : Set.of();
             }
             emitMethod(writer, mapping, currentClass, method, mappings.remapper,
-                    mappings.fields.getOrDefault(currentOwner, Map.of()), stages == null ? Set.of() : stages);
+                    mappings.fields.getOrDefault(currentOwner, Map.of()), stages == null ? Set.of() : stages, tutorial);
         }
     }
 
@@ -178,7 +183,7 @@ public final class TargetSiteEvidence {
     }
 
     private static void emitMethod(BufferedWriter writer, Method mapping, ClassNode owner,
-            MethodNode method, Remapper remapper, Map<String, String> fields, Set<String> stages)
+            MethodNode method, Remapper remapper, Map<String, String> fields, Set<String> stages, Map<Integer, String> tutorial)
             throws IOException, AnalyzerException {
         List<AbstractInsnNode> real = new ArrayList<>();
         Set<Integer> sites = new LinkedHashSet<>();
@@ -198,8 +203,10 @@ public final class TargetSiteEvidence {
         var arguments = ArgumentWitness.collect(real, evidence);
         var branches = TokenBranchWitness.collect(method, real, evidence, arguments);
         var options = StaticOptionWitness.collect(owner.name, method, real, evidence, fields);
-        var stageNames = StageBranchWitness.collect(owner.name, method, real, evidence, stages);
-        boolean event = EventStageWitness.supports(owner.name, method);
+        boolean isTutorial = TutorialStageWitness.supports(owner.name, method);
+        var stageNames = isTutorial ? TutorialStageWitness.collect(owner.name, method, real, evidence, tutorial)
+                : StageBranchWitness.collect(owner.name, method, real, evidence, stages);
+        String stageKey = isTutorial ? "tutorialStage" : EventStageWitness.supports(owner.name, method) ? "eventStage" : "missionStage";
         String descriptor = remapper.mapMethodDesc(mapping.desc);
         for (int site : sites) {
             String original = (String) ((LdcInsnNode) real.get(site)).cst;
@@ -208,7 +215,7 @@ public final class TargetSiteEvidence {
             if (field == null) field = storedField(mapping, fields, real, site, edges);
             writer.write(mapping.targetOwner + "\t" + mapping.targetName + "\t" + descriptor + "\t" + site + "\t"
                     + encode(original) + "\t" + encode(anchor(real, site, edges, constants.get(site),
-                            arguments.get(site), branches.get(site), field, stageNames.get(site), event)));
+                            arguments.get(site), branches.get(site), field, stageNames.get(site), stageKey)));
             writer.newLine();
         }
     }
@@ -226,7 +233,7 @@ public final class TargetSiteEvidence {
     }
 
     private static String anchor(List<AbstractInsnNode> real, int site, List<LiteralUseEvidence.Edge> edges,
-            String enumName, String argument, Boolean isMale, String field, String stage, boolean event) {
+            String enumName, String argument, Boolean isMale, String field, String stage, String stageKey) {
         StringBuilder result = new StringBuilder("{\"kind\":\"ldc-flow\",\"before\":[");
         appendOpcodes(result, real, Math.max(0, site - 6), site);
         result.append("],\"after\":[");
@@ -258,7 +265,7 @@ public final class TargetSiteEvidence {
             result.append(",\"field\":\"").append(field).append('"');
         }
         if (stage != null) {
-            result.append(event ? ",\"eventStage\":\"" : ",\"missionStage\":\"").append(stage).append('"');
+            result.append(",\"").append(stageKey).append("\":\"").append(stage).append('"');
         }
         return result.append('}').toString();
     }

@@ -87,7 +87,9 @@ def _field_use(field: object, flow: tuple[str, ...] | None) -> bool:
     )
 
 
-def _stage_use(stage: object, flow: tuple[str, ...] | None) -> bool:
+def _stage_use(
+    stage: object, flow: tuple[str, ...] | None, *, tutorial: bool = False
+) -> bool:
     if not isinstance(stage, str) or not re.fullmatch('[A-Z][A-Z0-9_]*', stage):
         return False
     if not flow or len(flow) not in (1, 3):
@@ -96,8 +98,9 @@ def _stage_use(stage: object, flow: tuple[str, ...] | None) -> bool:
         '185:1:false:(TF)R',
         '185:1:false:(TRF)R',
         '185:1:false:(TFR[T)R',
-        '184:0:false:(TRRF)V',
     )
+    if not tutorial:
+        sinks += ('184:0:false:(TRRF)V',)
     if len(flow) == 1:
         return flow[0].removeprefix('D:') in sinks
     return (
@@ -151,6 +154,7 @@ class Anchor:
     field: str | None = None
     mission_stage: str | None = None
     event_stage: str | None = None
+    tutorial_stage: str | None = None
 
     def context(self) -> Anchor:
         return Anchor(self.before, self.after, self.uses)
@@ -173,6 +177,8 @@ class Anchor:
             value['missionStage'] = self.mission_stage
         if self.event_stage is not None:
             value['eventStage'] = self.event_stage
+        if self.tutorial_stage is not None:
+            value['tutorialStage'] = self.tutorial_stage
         return value
 
     @classmethod
@@ -189,6 +195,8 @@ class Anchor:
                 fields += ' missionStage'
             elif 'eventStage' in raw:
                 fields += ' eventStage'
+            elif 'tutorialStage' in raw:
+                fields += ' tutorialStage'
             elif 'argument' in raw:
                 fields += ' argument'
                 if 'isMale' in raw:
@@ -230,6 +238,9 @@ class Anchor:
             and _event_use(flow, before, after)
         ):
             raise ValueError('Invalid event stage witness')
+        tutorial = obj.get('tutorialStage')
+        if 'tutorialStage' in obj and not _stage_use(tutorial, flow, tutorial=True):
+            raise ValueError('Invalid tutorial stage witness')
         return cls(
             before,
             after,
@@ -241,6 +252,7 @@ class Anchor:
             field,
             stage,
             event,
+            tutorial,
         )
 
 
@@ -331,6 +343,7 @@ def _match(
     for label, stage, attr in (
         ('stage', anchor.mission_stage, 'mission_stage'),
         ('event', anchor.event_stage, 'event_stage'),
+        ('tutorial', anchor.tutorial_stage, 'tutorial_stage'),
     ):
         if stage is None:
             continue

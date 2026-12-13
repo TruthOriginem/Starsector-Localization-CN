@@ -102,7 +102,7 @@ final class StageBranchWitness {
 
     // Only a single string-to-display path, entirely within the arm. The graph
     // represents a builder as NEW -> toString plus the literal -> ctor/append edge.
-    private static boolean display(String owner, List<AbstractInsnNode> real, int site,
+    static boolean display(String owner, List<AbstractInsnNode> real, int site,
             List<LiteralUseEvidence.Edge> edges, int start, int end) {
         if (edges.size() != 1 && edges.size() != 3) return false;
         LiteralUseEvidence.Edge input = null, render = null, sink = null;
@@ -136,7 +136,8 @@ final class StageBranchWitness {
             return m.desc.equals("(" + STRING + "F)" + LABEL) || m.desc.equals("(" + STRING + "Ljava/awt/Color;F)" + LABEL)
                     || m.desc.equals("(" + STRING + "FLjava/awt/Color;[" + STRING + ")" + LABEL);
         }
-        return m.getOpcode() == Opcodes.INVOKESTATIC && !m.itf && operand == 0 && m.owner.equals(owner)
+        return !TutorialStageWitness.OWNER.equals(owner) && m.getOpcode() == Opcodes.INVOKESTATIC
+                && !m.itf && operand == 0 && m.owner.equals(owner)
                 && m.name.equals("addStandardMarketDesc") && m.desc.equals("(" + STRING + MARKET + "L" + TOOLTIP + ";F)V");
     }
 }

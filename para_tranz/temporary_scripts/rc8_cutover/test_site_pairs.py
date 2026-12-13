@@ -86,9 +86,9 @@ class SitePairTest(unittest.TestCase):
                 (
                     sp.API,
                     13470,
-                    6296,
-                    757,
-                    397,
+                    6323,
+                    735,
+                    392,
                     18,
                     dict(
                         context=5936,
@@ -99,6 +99,7 @@ class SitePairTest(unittest.TestCase):
                         field=92,
                         stage=127,
                         event=12,
+                        tutorial=27,
                     ),
                 ),
                 (
@@ -155,6 +156,33 @@ class SitePairTest(unittest.TestCase):
                     dict(status='unique', ordinals=[index], proof='enum'),
                 )
             sites = sp.read_json(pairs / f'{sp.API}.sites.json')['entries']
+            for stage, locations in (
+                ('INIT', [(6834, 38), (6859, 31)]),
+                ('GOT_DATA', [(6838, 80), (6839, 85), (6867, 80), (6868, 85)]),
+                ('GO_GET_AI_CORE', [(6840, 94), (6869, 93), (6874, 120)]),
+                ('GOT_AI_CORE', [(6841, 103), (6842, 108), (6875, 128), (6876, 133)]),
+                ('GO_RECOVER_SHIPS', [(6877, 141), (6878, 146)]),
+                (
+                    'RECOVERED_SHIPS',
+                    [(6844, 133), (6845, 138), (6879, 154), (6880, 159)],
+                ),
+                ('GO_STABILIZE', [(6846, 147), (6881, 167)]),
+                ('STABILIZED', [(6847, 154), (6883, 178), (6884, 183)]),
+                ('DELIVER_REPORT', [(6848, 163), (6849, 168)]),
+                ('DONE', [(6889, 216)]),
+            ):
+                for number, index in locations:
+                    n = f'{number:06}'
+                    self.assertEqual(
+                        sites[n]['sites'][0]['anchor']['tutorialStage'], stage
+                    )
+                    self.assertEqual(
+                        api_entries[f'{sp.API}#{n}'],
+                        dict(status='unique', ordinals=[index], proof='tutorial'),
+                    )
+            # Go Dark and Emergency Burn are highlight arguments, not paragraph bodies.
+            for n in ('006865', '006866', '006872'):
+                self.assertNotIn('tutorialStage', sites[n]['sites'][0]['anchor'])
             for stage, locations in (
                 ('SLIPSTREAM_NAVIGATION', [(3518, 36), (3528, 74)]),
                 ('HYPERFIELD_OPTIMIZATION', [(3519, 65), (3533, 134)]),

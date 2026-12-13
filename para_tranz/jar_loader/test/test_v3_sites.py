@@ -225,6 +225,68 @@ class SiteResolutionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.scan([(1, '原文', dict(first, missionStage='OTHER'))])
 
+    def test_tutorial_stage_keeps_unknown_and_same_stage_competitors(self):
+        shape = dict(
+            anchor(uses=['185:1:false']),
+            kind='ldc-flow',
+            flow=['D:185:1:false:(TFR[T)R'],
+        )
+        first = dict(shape, tutorialStage='GOT_DATA')
+        other = dict(shape, tutorialStage='GOT_AI_CORE')
+        key = 'one.jar#000001'
+        requested = self.baseline({'000001': candidate(site(evidence=first))})
+        old = self.baseline({'000001': candidate(site(evidence=shape))})
+        loads = self.scan([(2, '原文', other), (19, '原文', first)])
+        result = self.resolve(requested, loads)[key]
+        self.assertEqual((result.proof, result.loads), ('tutorial', (loads[1],)))
+        self.assertEqual(
+            json.loads(json.dumps(loads[1].candidate())), site(evidence=first)
+        )
+        self.assertEqual(self.resolve(old, loads)[key].status, 'ambiguous_same_text')
+        for missing in (
+            shape,
+            dict(shape, missionStage='GOT_DATA'),
+            dict(shape, eventStage='GOT_DATA'),
+        ):
+            self.assertEqual(
+                self.resolve(requested, self.scan([(1, '原文', missing)]))[key].status,
+                'missing_anchor',
+            )
+            tied = self.scan([(1, '原文', first), (2, '其他', missing)])
+            self.assertEqual(
+                self.resolve(requested, tied)[key].status, 'ambiguous_shape'
+            )
+        for second, status in (
+            (first, 'ambiguous_same_text'),
+            (other, 'changed_source'),
+        ):
+            rows = [
+                (1, '原文', second),
+                (2, '原文' if second == first else '改源', first),
+            ]
+            self.assertEqual(
+                self.resolve(requested, self.scan(rows))[key].status, status
+            )
+
+    def test_tutorial_requires_named_stage_and_paragraph_body(self):
+        direct = dict(
+            anchor(uses=['185:1:false']),
+            kind='ldc-flow',
+            flow=['D:185:1:false:(TRF)R'],
+            tutorialStage='INIT',
+        )
+        for invalid in (
+            dict(direct, tutorialStage=None),
+            dict(direct, tutorialStage='1'),
+            dict(direct, tutorialStage='go'),
+            dict(direct, missionStage='INIT'),
+            dict(direct, eventStage='INIT'),
+            dict(direct, uses=['184:0:false'], flow=['D:184:0:false:(TRRF)V']),
+            dict(direct, uses=['83:2:false'], flow=['D:83:2:false:-']),
+        ):
+            with self.assertRaises(ValueError):
+                self.scan([(1, '原文', invalid)])
+
     def test_event_argument_requires_a_single_element_array_at_the_call(self):
         value = dict(
             anchor(uses=['83:2:false']),
