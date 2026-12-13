@@ -245,6 +245,9 @@ public final class TargetSiteEvidence {
         if (pickerAppends && BasePostfixWitness.supports(owner.name, method)) {
             roles = BasePostfixWitness.collect(owner.name, method, real, evidence);
             roleKey = BasePostfixWitness.FACTION.equals(owner.name) ? "factionPostfix" : "basePostfix";
+        } else if (SlipsurgeTableWitness.supports(owner.name, method)) {
+            roles = SlipsurgeTableWitness.collect(owner.name, method, real, evidence);
+            roleKey = "slipsurgeCell";
         } else if (AcademyDepartmentWitness.supports(owner.name, method)) {
             roles = AcademyDepartmentWitness.collect(owner.name, method, real, evidence);
             roleKey = "departmentTags";

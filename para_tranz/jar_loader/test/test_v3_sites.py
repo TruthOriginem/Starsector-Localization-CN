@@ -163,6 +163,99 @@ class SiteResolutionTests(unittest.TestCase):
             return dict(shape, factionPostfix=f'faction:78:{slot}')
         return dict(shape, basePostfix=f'luddic_path:22:{slot}')
 
+    @staticmethod
+    def slipsurge(row, column):
+        if row == 'header':
+            if column == 'type':
+                before, after = [25, 18, 7, 189, 89, 3], [83, 89, 4, 23, 23, 102]
+            else:
+                before, after = [23, 102, 184, 83, 89, 5], [83, 89, 6, 23, 184, 83]
+        elif column == 'type':
+            before, after = [89, 4, 25, 83, 89, 5], [83, 89, 6, 178, 83, 89]
+        else:
+            before = [89, 7, 25, 83, 89, 8]
+            tail = {'giant.3': [167, 25, 16], 'all.5': [25, 18, 3]}
+            after = [83, 185, 87, *tail.get(row, [25, 16, 189])]
+        return dict(
+            kind='ldc-flow',
+            before=before,
+            after=after,
+            uses=['83:2:false'],
+            flow=['D:83:2:false:-'],
+            slipsurgeCell=f'slipsurge:{row}.{column}',
+        )
+
+    def test_slipsurge_requires_both_branches_and_the_unmanaged_cell(self):
+        desc = '(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V'
+        rows = [
+            'header',
+            *(f'giant.{i}' for i in range(4)),
+            *(f'all.{i}' for i in range(6)),
+        ]
+        cells = [
+            self.slipsurge(row, col) for row in rows for col in ('type', 'strength')
+        ]
+        # Even identical values cannot merge rows, columns or the two modes.
+        raw = [
+            (100 - i, '---' if i == 9 else 'same', cell) for i, cell in enumerate(cells)
+        ]
+        loads = self.scan(raw, descriptor=desc)
+        entries = {
+            f'{i:06}': candidate(load.candidate())
+            for i, load in enumerate(loads, 1)
+            if i != 10
+        }
+        data = dict(self.baseline(entries), nextEntryId=23)
+        results = self.resolve_rc8(data, loads[::-1])
+        self.assertEqual([r.loads[0] for r in results.values()], loads[:9] + loads[10:])
+        self.assertEqual(sum(r.proof == 'slipsurge' for r in results.values()), 18)
+        for options in ({'jar': 'starfarer_obf.jar'}, {'version': '0.98.5a-RC9'}):
+            with self.assertRaisesRegex(ValueError, 'RC8 API Jar'):
+                self.resolve_rc8(data, loads, **options)
+        marker = loads[9].candidate()
+        claimed = dict(data, entries=entries | {'000010': candidate(marker)})
+        with self.assertRaisesRegex(ValueError, 'Unmanaged slipsurge cell'):
+            self.resolve_rc8(claimed, loads)
+        del marker['anchor']['slipsurgeCell']
+        self.assertEqual(
+            self.resolve_rc8(claimed, loads)['starfarer.api.jar#000010'].status,
+            'missing_anchor',
+        )
+        old = dict(cells[2])
+        del old['slipsurgeCell']
+        for scan in (
+            loads[:9] + loads[10:],
+            self.scan(
+                [*raw[:9], (91, 'changed', cells[9]), *raw[10:]], descriptor=desc
+            ),
+            self.scan([*raw, (101, '---', cells[9])], descriptor=desc),
+            self.scan([*raw, (101, 'unknown', old)], descriptor=desc),
+            self.scan([*raw[:3], (97, 'changed', cells[3]), *raw[4:]], descriptor=desc),
+        ):
+            self.assertFalse(
+                any(r.loads for r in self.resolve_rc8(data, scan).values())
+            )
+        del entries['000001']
+        self.assertFalse(any(r.loads for r in self.resolve_rc8(data, loads).values()))
+
+    def test_slipsurge_rejects_malformed_role_consumer_and_method(self):
+        cell = self.slipsurge('all.0', 'type')
+        for bad in (
+            dict(cell, slipsurgeCell='slipsurge:giant.4.type'),
+            dict(cell, slipsurgeCell='slipsurge:all.0.strength'),
+            dict(cell, slipsurgeCell='slipsurge:header.type'),
+            dict(cell, slipsurgeCell='other:all.0.type'),
+            dict(cell, after=[83]),
+            dict(cell, uses=['83:1:false'], flow=['D:83:1:false:-']),
+        ):
+            with self.assertRaisesRegex(ValueError, 'slipsurge cell'):
+                self.scan([(1, 'x', bad)])
+        loads = self.scan([(1, 'x', cell)])
+        with self.assertRaisesRegex(ValueError, 'outside tooltip method'):
+            self.resolve_rc8(
+                self.baseline({'000001': candidate(loads[0].candidate())}), loads
+            )
+
     def test_faction_pool_preserves_both_unmanaged_competitors(self):
         jar = 'starfarer_obf.jar'
         desc = '()Ljava/lang/String;'

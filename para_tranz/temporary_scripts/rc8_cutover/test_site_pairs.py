@@ -86,9 +86,9 @@ class SitePairTest(unittest.TestCase):
                 (
                     sp.API,
                     13470,
-                    6498,
-                    585,
-                    367,
+                    6516,
+                    579,
+                    355,
                     18,
                     dict(
                         context=5936,
@@ -105,6 +105,7 @@ class SitePairTest(unittest.TestCase):
                         sim=22,
                         department=31,
                         postfix=66,
+                        slipsurge=18,
                     ),
                 ),
                 (
@@ -161,6 +162,63 @@ class SitePairTest(unittest.TestCase):
                     dict(status='unique', ordinals=[index], proof='enum'),
                 )
             sites = sp.read_json(pairs / f'{sp.API}.sites.json')['entries']
+            # The original pool slot (:0) was decoupled. Equal translations hide
+            # off-by-one errors, so check the actual legacy loads and bridge too.
+            old_keys = {
+                r['newKey']: r['oldKey']
+                for r in sp.read_json(shadow / 'paratranz-v3-keys.provisional.json')
+            }
+            legacy = {r['oldKey']: r for r in sp.read_json(api)['entries']}
+            for giant, unrestricted in (
+                (993, 1000),
+                (994, 1001),
+                (995, 1002),
+                (996, 1005),
+                (997, 1004),
+                (998, 1007),
+            ):
+                prefix = old_keys[f'{sp.API}#{giant:06}'].rsplit(':', 1)[0]
+                self.assertEqual(legacy[prefix + ':0']['loads'], [])
+                for occurrence, local_id in enumerate((giant, unrestricted), 1):
+                    new_key = f'{sp.API}#{local_id:06}'
+                    old_key = f'{prefix}:{occurrence}'
+                    self.assertEqual(old_keys[new_key], old_key)
+                    self.assertEqual(
+                        [load['instruction'] for load in legacy[old_key]['loads']],
+                        api_entries[new_key]['ordinals'],
+                    )
+            # The last giant-mode strength is an unmanaged placeholder at ordinal 195.
+            number = 991
+            for row, left, right in (
+                ('header', 61, 72),
+                ('giant.0', 96, 108),
+                ('giant.1', 125, 137),
+                ('giant.2', 154, 166),
+                ('giant.3', 183, None),
+                ('all.0', 213, 225),
+                ('all.1', 242, 254),
+                ('all.2', 271, 283),
+                ('all.3', 300, 312),
+                ('all.4', 329, 341),
+                ('all.5', 358, 370),
+            ):
+                for column, index in (('type', left), ('strength', right)):
+                    if index is None:
+                        continue
+                    n = f'{number:06}'
+                    self.assertEqual(
+                        sites[n]['sites'][0]['anchor']['slipsurgeCell'],
+                        f'slipsurge:{row}.{column}',
+                    )
+                    proof = 'context' if number in (991, 992, 1011) else 'slipsurge'
+                    self.assertEqual(
+                        api_entries[f'{sp.API}#{n}'],
+                        dict(status='unique', ordinals=[index], proof=proof),
+                    )
+                    number += 1
+            self.assertEqual(number, 1012)
+            for n in ('000990', '001012', '001013', '001020', '001021', '001022'):
+                self.assertNotIn('slipsurgeCell', sites[n]['sites'][0]['anchor'])
             for faction, first_key, size in (
                 ('luddic_path', 2840, 22),
                 ('pirates', 2969, 52),

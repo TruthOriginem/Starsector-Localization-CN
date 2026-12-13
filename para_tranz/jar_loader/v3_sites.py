@@ -174,8 +174,50 @@ def _vip_use(
 
 
 _FACTION_POOL = 'faction:78'
-# These two real picker slots have no RC8 v2 entry. Check but never claim them.
-_UNMANAGED = {_FACTION_POOL: {'52': 'Inc', '56': 'MC'}}
+# Real slots with no RC8 v2 entry. Check but never claim them.
+_UNMANAGED = {
+    _FACTION_POOL: {'52': 'Inc', '56': 'MC'},
+    'slipsurge': {'giant.3.strength': '---'},
+}
+_SLIPSURGE_CELLS = {
+    f'{row}.{column}'
+    for row in (
+        'header',
+        *(f'giant.{i}' for i in range(4)),
+        *(f'all.{i}' for i in range(6)),
+    )
+    for column in ('type', 'strength')
+}
+
+
+def _slipsurge_use(
+    address: object,
+    flow: tuple[str, ...] | None,
+    before: tuple[int, ...],
+    after: tuple[int, ...],
+) -> bool:
+    if not isinstance(address, str) or flow != ('D:83:2:false:-',):
+        return False
+    group, _, cell = address.partition(':')
+    if group != 'slipsurge' or cell not in _SLIPSURGE_CELLS:
+        return False
+    # beginTable packs pairs of label and width. addRow packs alignment, color, label.
+    if cell == 'header.type':
+        return before == (25, 18, 7, 189, 89, 3) and after == (83, 89, 4, 23, 23, 102)
+    if cell == 'header.strength':
+        return before == (23, 102, 184, 83, 89, 5) and after == (83, 89, 6, 23, 184, 83)
+    if cell.endswith('.type'):
+        return before == (89, 4, 25, 83, 89, 5) and after == (83, 89, 6, 178, 83, 89)
+    # The two final rows lead to GOTO and addTable respectively.
+    tail = {'giant.3.strength': (167, 25, 16), 'all.5.strength': (25, 18, 3)}
+    return before == (89, 7, 25, 83, 89, 8) and after == (
+        83,
+        185,
+        87,
+        *tail.get(cell, (25, 16, 189)),
+    )
+
+
 _POSTFIX_POOLS = {
     f'{faction}:{size}': {str(i) for i in range(size)}
     for faction, size in (('pirates', 52), ('luddic_path', 22), ('faction', 78))
@@ -369,10 +411,15 @@ class Anchor:
     department_tags: str | None = None
     base_postfix: str | None = None
     faction_postfix: str | None = None
+    slipsurge_cell: str | None = None
 
     def group_address(self) -> str | None:
         return (
-            self.vip_pool or self.sim_text or self.base_postfix or self.faction_postfix
+            self.vip_pool
+            or self.sim_text
+            or self.base_postfix
+            or self.faction_postfix
+            or self.slipsurge_cell
         )
 
     def context(self) -> Anchor:
@@ -410,6 +457,8 @@ class Anchor:
             value['basePostfix'] = self.base_postfix
         if self.faction_postfix is not None:
             value['factionPostfix'] = self.faction_postfix
+        if self.slipsurge_cell is not None:
+            value['slipsurgeCell'] = self.slipsurge_cell
         return value
 
     @classmethod
@@ -440,6 +489,8 @@ class Anchor:
                 fields += ' basePostfix'
             elif 'factionPostfix' in raw:
                 fields += ' factionPostfix'
+            elif 'slipsurgeCell' in raw:
+                fields += ' slipsurgeCell'
             elif 'argument' in raw:
                 fields += ' argument'
                 if 'isMale' in raw:
@@ -506,6 +557,9 @@ class Anchor:
             faction, flow, before, after, faction=True
         ):
             raise ValueError('Invalid faction postfix witness')
+        cell = obj.get('slipsurgeCell')
+        if 'slipsurgeCell' in obj and not _slipsurge_use(cell, flow, before, after):
+            raise ValueError('Invalid slipsurge cell witness')
         return cls(
             before,
             after,
@@ -524,6 +578,7 @@ class Anchor:
             department,
             postfix,
             faction,
+            cell,
         )
 
 
@@ -593,6 +648,11 @@ def _match(
         method[2] != '()Ljava/lang/String;' or method[1].startswith('<')
     ):
         raise ValueError('Postfix outside string picker')
+    if anchor.slipsurge_cell and (
+        method[2] != '(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V'
+        or method[1].startswith('<')
+    ):
+        raise ValueError('Slipsurge cell outside tooltip method')
     matches = index.get((method, anchor.context()), [])
     proof = 'context'
     # An earlier, less specific candidate must still see every competitor.
@@ -631,6 +691,7 @@ def _match(
         ('department', anchor.department_tags, 'department_tags'),
         ('postfix', anchor.base_postfix, 'base_postfix'),
         ('faction', anchor.faction_postfix, 'faction_postfix'),
+        ('slipsurge', anchor.slipsurge_cell, 'slipsurge_cell'),
     ):
         if role is None:
             continue
@@ -649,6 +710,11 @@ def _match(
         same = sum(m.original == original for m in matches)
         return Result('ambiguous_same_text' if same > 1 else 'ambiguous_shape')
     (load,) = matches
+    # A context-only candidate cannot claim the table's otherwise unique placeholder.
+    if address := load.anchor.group_address():
+        group, slot = _address(address)
+        if slot in _UNMANAGED.get(group, {}):
+            return Result('missing_anchor')
     if load.original != original:
         return Result('changed_source')
     return Result('unique', (load,), proof)
@@ -672,7 +738,9 @@ def _check_groups(
             fixed = _UNMANAGED.get(group, {}).get(slot)
             if fixed is not None and load.original != fixed:
                 invalid.add((load.method, group))
-    required = _VIP_POOLS | _SIM_GROUPS | _POSTFIX_POOLS
+    required = (
+        _VIP_POOLS | _SIM_GROUPS | _POSTFIX_POOLS | {'slipsurge': _SLIPSURGE_CELLS}
+    )
     for group, members in groups.items():
         expected = required[group[1]]
         managed = expected.difference(_UNMANAGED.get(group[1], {}))
@@ -748,6 +816,7 @@ def resolve(
                 or anchor.get('simText')
                 or anchor.get('basePostfix')
                 or anchor.get('factionPostfix')
+                or anchor.get('slipsurgeCell')
             ):
                 if len(sites) != 1:
                     raise ValueError('Grouped candidates require individual keys')
@@ -757,12 +826,15 @@ def resolve(
                         raise ValueError(
                             'Faction postfixes are local to the RC8 obfuscated Jar'
                         )
-                    if slot in _UNMANAGED[group]:
-                        raise ValueError(
-                            'Unmanaged faction postfix cannot be a candidate'
-                        )
                 elif (jar, version) != ('starfarer.api.jar', '0.98a-RC8'):
                     raise ValueError('Grouped addresses are local to the RC8 API Jar')
+                if slot in _UNMANAGED.get(group, {}):
+                    label = (
+                        'faction postfix'
+                        if group == _FACTION_POOL
+                        else 'slipsurge cell'
+                    )
+                    raise ValueError(f'Unmanaged {label} cannot be a candidate')
                 method = _method(site['owner'], site['method'], site['descriptor'])
                 groups[method, group].append((key, slot))
         if len({s['expectedOriginal'] for s in sites}) != 1:
