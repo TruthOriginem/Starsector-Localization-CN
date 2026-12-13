@@ -130,6 +130,7 @@ public final class TargetSiteEvidence {
         }
         String currentOwner = null;
         ClassNode currentClass = null;
+        Set<String> stages = null;
         // Validate even records on classes without a mapped method. Never infer a field by its value.
         for (var entry : mappings.fields.entrySet()) {
             var node = readClass(jar, entry.getKey());
@@ -144,14 +145,20 @@ public final class TargetSiteEvidence {
             if (!mapping.owner.equals(currentOwner)) {
                 currentOwner = mapping.owner;
                 currentClass = readClass(jar, currentOwner);
+                stages = null;
             }
             var matches = currentClass.methods.stream()
                     .filter(method -> method.name.equals(mapping.name) && method.desc.equals(mapping.desc)).toList();
             if (matches.size() != 1) {
                 throw new IllegalArgumentException("Missing or ambiguous method: " + mapping);
             }
-            emitMethod(writer, mapping, currentClass, matches.get(0), mappings.remapper,
-                    mappings.fields.getOrDefault(currentOwner, Map.of()));
+            MethodNode method = matches.get(0);
+            if (stages == null && StageBranchWitness.supports(currentOwner, method)) {
+                String stage = currentOwner + "$Stage";
+                stages = entries.contains(stage + ".class") ? StageEnumNames.collect(readClass(jar, stage)) : Set.of();
+            }
+            emitMethod(writer, mapping, currentClass, method, mappings.remapper,
+                    mappings.fields.getOrDefault(currentOwner, Map.of()), stages == null ? Set.of() : stages);
         }
     }
 
@@ -171,7 +178,7 @@ public final class TargetSiteEvidence {
     }
 
     private static void emitMethod(BufferedWriter writer, Method mapping, ClassNode owner,
-            MethodNode method, Remapper remapper, Map<String, String> fields)
+            MethodNode method, Remapper remapper, Map<String, String> fields, Set<String> stages)
             throws IOException, AnalyzerException {
         List<AbstractInsnNode> real = new ArrayList<>();
         Set<Integer> sites = new LinkedHashSet<>();
@@ -191,6 +198,7 @@ public final class TargetSiteEvidence {
         var arguments = ArgumentWitness.collect(real, evidence);
         var branches = TokenBranchWitness.collect(method, real, evidence, arguments);
         var options = StaticOptionWitness.collect(owner.name, method, real, evidence, fields);
+        var stageNames = StageBranchWitness.collect(owner.name, method, real, evidence, stages);
         String descriptor = remapper.mapMethodDesc(mapping.desc);
         for (int site : sites) {
             String original = (String) ((LdcInsnNode) real.get(site)).cst;
@@ -199,7 +207,7 @@ public final class TargetSiteEvidence {
             if (field == null) field = storedField(mapping, fields, real, site, edges);
             writer.write(mapping.targetOwner + "\t" + mapping.targetName + "\t" + descriptor + "\t" + site + "\t"
                     + encode(original) + "\t" + encode(anchor(real, site, edges, constants.get(site),
-                            arguments.get(site), branches.get(site), field)));
+                            arguments.get(site), branches.get(site), field, stageNames.get(site))));
             writer.newLine();
         }
     }
@@ -217,7 +225,7 @@ public final class TargetSiteEvidence {
     }
 
     private static String anchor(List<AbstractInsnNode> real, int site, List<LiteralUseEvidence.Edge> edges,
-            String enumName, String argument, Boolean isMale, String field) {
+            String enumName, String argument, Boolean isMale, String field, String stage) {
         StringBuilder result = new StringBuilder("{\"kind\":\"ldc-flow\",\"before\":[");
         appendOpcodes(result, real, Math.max(0, site - 6), site);
         result.append("],\"after\":[");
@@ -247,6 +255,9 @@ public final class TargetSiteEvidence {
         }
         if (field != null) {
             result.append(",\"field\":\"").append(field).append('"');
+        }
+        if (stage != null) {
+            result.append(",\"missionStage\":\"").append(stage).append('"');
         }
         return result.append('}').toString();
     }

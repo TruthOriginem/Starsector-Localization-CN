@@ -87,6 +87,26 @@ def _field_use(field: object, flow: tuple[str, ...] | None) -> bool:
     )
 
 
+def _stage_use(stage: object, flow: tuple[str, ...] | None) -> bool:
+    if not isinstance(stage, str) or not re.fullmatch('[A-Z][A-Z0-9_]*', stage):
+        return False
+    if not flow or len(flow) not in (1, 3):
+        return False
+    sinks = (
+        '185:1:false:(TF)R',
+        '185:1:false:(TRF)R',
+        '185:1:false:(TFR[T)R',
+        '184:0:false:(TRRF)V',
+    )
+    if len(flow) == 1:
+        return flow[0].removeprefix('D:') in sinks
+    return (
+        flow[0] in ('D:183:1:false:(T)V', 'D:182:1:false:(T)R')
+        and flow[1] == 'F:182:0:false:()T'
+        and flow[2].removeprefix('F:') in sinks
+    )
+
+
 def _method(owner: str, name: str, descriptor: str) -> _StableMethod:
     if not (
         isinstance(owner, str)
@@ -120,6 +140,7 @@ class Anchor:
     argument: str | None = None
     is_male: bool | None = None
     field: str | None = None
+    mission_stage: str | None = None
 
     def context(self) -> Anchor:
         return Anchor(self.before, self.after, self.uses)
@@ -138,6 +159,8 @@ class Anchor:
             value['isMale'] = self.is_male
         if self.field is not None:
             value['field'] = self.field
+        if self.mission_stage is not None:
+            value['missionStage'] = self.mission_stage
         return value
 
     @classmethod
@@ -150,6 +173,8 @@ class Anchor:
                 fields += ' enumName'
             elif 'field' in raw:
                 fields += ' field'
+            elif 'missionStage' in raw:
+                fields += ' missionStage'
             elif 'argument' in raw:
                 fields += ' argument'
                 if 'isMale' in raw:
@@ -180,6 +205,9 @@ class Anchor:
         field = obj.get('field')
         if 'field' in obj and not _field_use(field, flow):
             raise ValueError('Invalid field witness')
+        stage = obj.get('missionStage')
+        if 'missionStage' in obj and not _stage_use(stage, flow):
+            raise ValueError('Invalid mission stage witness')
         return cls(
             _opcodes(obj['before']),
             _opcodes(obj['after']),
@@ -189,6 +217,7 @@ class Anchor:
             argument,
             branch,
             field,
+            stage,
         )
 
 
@@ -276,6 +305,16 @@ def _match(
         if len(matches) > 1:
             proof = 'field'
         matches = [m for m in matches if m.anchor.field == anchor.field]
+    if anchor.mission_stage is not None:
+        if len(matches) > 1:
+            proof = 'stage'
+        # An unsupported arm could also be for this stage. It can block a
+        # binding, but cannot itself satisfy the requested stage.
+        if not any(m.anchor.mission_stage == anchor.mission_stage for m in matches):
+            return Result('missing_anchor')
+        matches = [
+            m for m in matches if m.anchor.mission_stage in (None, anchor.mission_stage)
+        ]
     if not matches:
         return Result('missing_anchor')
     if not anchor.uses:

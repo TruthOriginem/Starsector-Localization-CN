@@ -130,6 +130,73 @@ class SiteResolutionTests(unittest.TestCase):
             self.resolve(requested, changed)['one.jar#000001'].status, 'changed_source'
         )
 
+    def test_mission_stage_only_excludes_proven_other_stages(self):
+        shape = dict(
+            anchor(uses=['185:1:false']), kind='ldc-flow', flow=['D:185:1:false:(TRF)R']
+        )
+        first = dict(shape, missionStage='GO_TO_LOCATION')
+        other = dict(shape, missionStage='ABYSS_NO_ELEK')
+        requested = self.baseline({'000001': candidate(site(evidence=first))})
+        old = self.baseline({'000001': candidate(site(evidence=shape))})
+        key = 'one.jar#000001'
+        loads = self.scan([(5, '原文', other), (91, '原文', first)])
+        result = self.resolve(requested, loads)[key]
+        self.assertEqual((result.proof, result.loads), ('stage', (loads[1],)))
+        self.assertEqual(
+            json.loads(json.dumps(loads[1].candidate())), site(evidence=first)
+        )
+        self.assertEqual(self.resolve(old, loads)[key].status, 'ambiguous_same_text')
+        for rows, status in (
+            ([(1, '原文', other)], 'missing_anchor'),
+            ([(1, '原文', shape)], 'missing_anchor'),
+            ([(1, '原文', first), (2, '原文', first)], 'ambiguous_same_text'),
+            ([(1, '原文', first), (2, '其他', shape)], 'ambiguous_shape'),
+            ([(1, '改源', first), (2, '原文', other)], 'changed_source'),
+        ):
+            with self.subTest(rows=rows):
+                rejected = self.resolve(requested, self.scan(rows))[key]
+                self.assertEqual((rejected.status, rejected.loads), (status, ()))
+
+    def test_mission_stage_requires_a_single_display_path(self):
+        direct = dict(
+            anchor(uses=['185:1:false']),
+            kind='ldc-flow',
+            flow=['D:185:1:false:(TF)R'],
+            missionStage='WAITING',
+        )
+        builder = dict(
+            direct,
+            uses=['183:1:false'],
+            flow=['D:183:1:false:(T)V', 'F:182:0:false:()T', 'F:184:0:false:(TRRF)V'],
+        )
+        loaded = self.scan([(6, '原文', builder)])[0]
+        self.assertEqual(
+            json.loads(json.dumps(loaded.candidate())), site(evidence=builder)
+        )
+        for name in (None, 1, '', '1', 'go_to_site', 'A-B', 'Ａ'):
+            with self.assertRaisesRegex(ValueError, 'mission stage witness'):
+                self.scan([(2, '原文', dict(direct, missionStage=name))])
+        for extra in (
+            {'argument': '$name'},
+            {'field': 'field_000001'},
+            {'enumName': 'A'},
+        ):
+            with self.assertRaises(ValueError):
+                self.scan([(2, '原文', dict(direct, **extra))])
+        for invalid in (
+            dict(direct, uses=['185:2:false'], flow=['D:185:2:false:(TRF)R']),
+            dict(direct, uses=['185:1:true'], flow=['D:185:1:true:(TF)R']),
+            dict(direct, flow=['D:185:1:false:(TF)V']),
+            dict(builder, flow=builder['flow'][:2]),
+            dict(
+                builder,
+                flow=[builder['flow'][0], 'F:182:0:true:()T', builder['flow'][2]],
+            ),
+            dict(builder, flow=[*builder['flow'][:2], 'F:184:1:false:(TRRF)V']),
+        ):
+            with self.assertRaisesRegex(ValueError, 'mission stage witness'):
+                self.scan([(2, '原文', invalid)])
+
     def test_field_requires_the_same_use_and_does_not_break_a_repeated_field_tie(self):
         shape = dict(
             anchor(uses=['183:2:false']),

@@ -86,12 +86,18 @@ class SitePairTest(unittest.TestCase):
                 (
                     sp.API,
                     13470,
-                    6157,
-                    863,
-                    430,
+                    6284,
+                    767,
+                    399,
                     18,
                     dict(
-                        context=5936, flow=36, enum=19, argument=18, branch=56, field=92
+                        context=5936,
+                        flow=36,
+                        enum=19,
+                        argument=18,
+                        branch=56,
+                        field=92,
+                        stage=127,
                     ),
                 ),
                 (
@@ -147,11 +153,40 @@ class SitePairTest(unittest.TestCase):
                     api_entries[f'{sp.API}#{n}'],
                     dict(status='unique', ordinals=[index], proof='enum'),
                 )
-            for n in ('004806', '004807', '004808', '004813'):
+            sites = sp.read_json(pairs / f'{sp.API}.sites.json')['entries']
+            for n, index, stage in (
+                ('004328', 17, 'WAITING'),
+                ('004333', 90, 'PAYING'),
+                ('004546', 15, 'TALK_TO_YARIBAY'),
+                ('004549', 44, 'TALK_TO_HEGEMON'),
+                ('004787', 101, 'GO_TO_LOCATION'),
+                ('004788', 111, 'ARRAY_THEN_ABYSS'),
+                ('004789', 121, 'ABYSS_NO_ELEK'),
+                ('004807', 91, 'ARRAY_THEN_ABYSS'),
+                ('004808', 103, 'ABYSS_NO_ELEK'),
+            ):
+                self.assertEqual(sites[n]['sites'][0]['anchor']['missionStage'], stage)
+                self.assertEqual(
+                    api_entries[f'{sp.API}#{n}'],
+                    dict(status='unique', ordinals=[index], proof='stage'),
+                )
+            # Shared Yaribay body and nested gathering conditions lack stage proof.
+            for n in ('004568', '005171', '005172'):
+                self.assertNotIn('missionStage', sites[n]['sites'][0]['anchor'])
+            for n in ('004810', '005171', '005172'):
+                self.assertEqual(
+                    api_entries[f'{sp.API}#{n}']['status'], 'ambiguous_shape'
+                )
+            for n in ('004806', '004813', '004811', '004815', '004812', '004816'):
+                expected = (
+                    'GO_TO_LOCATION' if n in ('004806', '004813') else 'RETURN_TO_ELEK'
+                )
+                self.assertEqual(
+                    sites[n]['sites'][0]['anchor']['missionStage'], expected
+                )
                 self.assertEqual(
                     api_entries[f'{sp.API}#{n}']['status'], 'ambiguous_same_text'
                 )
-            sites = sp.read_json(pairs / f'{sp.API}.sites.json')['entries']
             # Both AGGRO_DEFAULT options already differ by context.
             for n in ('000278', '000281'):
                 self.assertEqual(
