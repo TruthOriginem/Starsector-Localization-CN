@@ -86,9 +86,9 @@ class SitePairTest(unittest.TestCase):
                 (
                     sp.API,
                     13470,
-                    6284,
-                    767,
-                    399,
+                    6296,
+                    757,
+                    397,
                     18,
                     dict(
                         context=5936,
@@ -98,6 +98,7 @@ class SitePairTest(unittest.TestCase):
                         branch=56,
                         field=92,
                         stage=127,
+                        event=12,
                     ),
                 ),
                 (
@@ -154,6 +155,29 @@ class SitePairTest(unittest.TestCase):
                     dict(status='unique', ordinals=[index], proof='enum'),
                 )
             sites = sp.read_json(pairs / f'{sp.API}.sites.json')['entries']
+            for stage, locations in (
+                ('SLIPSTREAM_NAVIGATION', [(3518, 36), (3528, 74)]),
+                ('HYPERFIELD_OPTIMIZATION', [(3519, 65), (3533, 134)]),
+                (
+                    'REVERSE_POLARITY',
+                    [(3520, 88), (3521, 96), (3529, 102), (3530, 109)],
+                ),
+                (
+                    'GENERATE_SLIPSURGE',
+                    [(3522, 105), (3523, 113), (3531, 118), (3532, 125)],
+                ),
+            ):
+                for number, index in locations:
+                    number_key = f'{number:06}'
+                    self.assertEqual(
+                        sites[number_key]['sites'][0]['anchor']['eventStage'], stage
+                    )
+                    self.assertEqual(
+                        api_entries[f'{sp.API}#{number_key}'],
+                        dict(status='unique', ordinals=[index], proof='event'),
+                    )
+            # A multi-element highlight array is deliberately outside this proof.
+            self.assertNotIn('eventStage', sites['003527']['sites'][0]['anchor'])
             for n, index, stage in (
                 ('004328', 17, 'WAITING'),
                 ('004333', 90, 'PAYING'),

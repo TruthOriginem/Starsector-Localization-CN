@@ -27,6 +27,7 @@ final class StageBranchWitness {
     private StageBranchWitness() {}
 
     static boolean supports(String owner, MethodNode method) {
+        if (EventStageWitness.supports(owner, method)) return true;
         return owner.startsWith("com/fs/starfarer/api/impl/campaign/missions/")
                 && (method.access & Opcodes.ACC_STATIC) == 0
                 && ((method.name.equals("addNextStepText") && method.desc.equals("(L" + TOOLTIP + ";Ljava/awt/Color;F)Z"))
@@ -52,27 +53,38 @@ final class StageBranchWitness {
             }
             if (insn instanceof JumpInsnNode jump) incoming[labels.get(jump.label)] = true;
         }
+        boolean event = EventStageWitness.supports(owner, method);
         var result = new LinkedHashMap<Integer, String>();
-        for (int i = 0; i + 4 < real.size(); i++) {
-            if (!(real.get(i) instanceof VarInsnNode self) || self.getOpcode() != Opcodes.ALOAD || self.var != 0
-                    || !(real.get(i + 1) instanceof FieldInsnNode current) || current.getOpcode() != Opcodes.GETFIELD
-                    || !current.owner.equals(owner) || !current.name.equals("currentStage")
-                    || !current.desc.equals("Ljava/lang/Object;")
-                    || !(real.get(i + 2) instanceof FieldInsnNode stage) || stage.getOpcode() != Opcodes.GETSTATIC
+        for (int i = 1; i + 2 < real.size(); i++) {
+            if (!(real.get(i) instanceof FieldInsnNode stage) || stage.getOpcode() != Opcodes.GETSTATIC
                     || !stage.owner.equals(owner + "$Stage") || !stage.desc.equals("L" + stage.owner + ";")
-                    || !(real.get(i + 3) instanceof JumpInsnNode test) || test.getOpcode() != Opcodes.IF_ACMPNE
-                    || incoming[i + 1] || incoming[i + 2] || incoming[i + 3]) continue;
+                    || !(real.get(i + 1) instanceof JumpInsnNode test) || test.getOpcode() != Opcodes.IF_ACMPNE
+                    || incoming[i] || incoming[i + 1]) continue;
             if (!names.contains(stage.name)) continue;
-            int start = i + 4;
+            if (event ? !EventStageWitness.source(method, real, incoming, i)
+                    : !missionSource(owner, real, incoming, i)) continue;
+            int start = i + 2;
             int end = labels.get(test.label);
             if (end <= start || end >= real.size()) continue;
             end = prefixEnd(real, incoming, start, end);
+            if (event) {
+                EventStageWitness.collectDisplays(real, evidence, start, end, stage.name, result);
+                continue;
+            }
             for (int site = start; site < end; site++) {
                 var edges = evidence.get(site);
                 if (edges != null && display(owner, real, site, edges, start, end)) result.put(site, stage.name);
             }
         }
         return result;
+    }
+
+    private static boolean missionSource(String owner, List<AbstractInsnNode> real, boolean[] incoming, int i) {
+        return i >= 2 && !incoming[i - 1]
+                && real.get(i - 2) instanceof VarInsnNode self && self.getOpcode() == Opcodes.ALOAD && self.var == 0
+                && real.get(i - 1) instanceof FieldInsnNode current && current.getOpcode() == Opcodes.GETFIELD
+                && current.owner.equals(owner) && current.name.equals("currentStage")
+                && current.desc.equals("Ljava/lang/Object;");
     }
 
     // Take only the single-entry prefix. A later nested branch cannot invalidate an

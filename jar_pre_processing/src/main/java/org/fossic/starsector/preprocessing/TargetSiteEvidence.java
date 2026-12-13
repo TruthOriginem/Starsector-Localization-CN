@@ -199,6 +199,7 @@ public final class TargetSiteEvidence {
         var branches = TokenBranchWitness.collect(method, real, evidence, arguments);
         var options = StaticOptionWitness.collect(owner.name, method, real, evidence, fields);
         var stageNames = StageBranchWitness.collect(owner.name, method, real, evidence, stages);
+        boolean event = EventStageWitness.supports(owner.name, method);
         String descriptor = remapper.mapMethodDesc(mapping.desc);
         for (int site : sites) {
             String original = (String) ((LdcInsnNode) real.get(site)).cst;
@@ -207,7 +208,7 @@ public final class TargetSiteEvidence {
             if (field == null) field = storedField(mapping, fields, real, site, edges);
             writer.write(mapping.targetOwner + "\t" + mapping.targetName + "\t" + descriptor + "\t" + site + "\t"
                     + encode(original) + "\t" + encode(anchor(real, site, edges, constants.get(site),
-                            arguments.get(site), branches.get(site), field, stageNames.get(site))));
+                            arguments.get(site), branches.get(site), field, stageNames.get(site), event)));
             writer.newLine();
         }
     }
@@ -225,7 +226,7 @@ public final class TargetSiteEvidence {
     }
 
     private static String anchor(List<AbstractInsnNode> real, int site, List<LiteralUseEvidence.Edge> edges,
-            String enumName, String argument, Boolean isMale, String field, String stage) {
+            String enumName, String argument, Boolean isMale, String field, String stage, boolean event) {
         StringBuilder result = new StringBuilder("{\"kind\":\"ldc-flow\",\"before\":[");
         appendOpcodes(result, real, Math.max(0, site - 6), site);
         result.append("],\"after\":[");
@@ -257,7 +258,7 @@ public final class TargetSiteEvidence {
             result.append(",\"field\":\"").append(field).append('"');
         }
         if (stage != null) {
-            result.append(",\"missionStage\":\"").append(stage).append('"');
+            result.append(event ? ",\"eventStage\":\"" : ",\"missionStage\":\"").append(stage).append('"');
         }
         return result.append('}').toString();
     }

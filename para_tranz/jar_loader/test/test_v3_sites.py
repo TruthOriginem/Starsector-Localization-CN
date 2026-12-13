@@ -197,6 +197,59 @@ class SiteResolutionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'mission stage witness'):
                 self.scan([(2, '原文', invalid)])
 
+    def test_event_and_mission_stages_do_not_substitute_for_each_other(self):
+        shape = dict(
+            anchor(uses=['185:1:false']),
+            kind='ldc-flow',
+            flow=['D:185:1:false:(TFR[T)R'],
+        )
+        first = dict(shape, eventStage='REVERSE_POLARITY')
+        other = dict(shape, eventStage='GENERATE_SLIPSURGE')
+        mission = dict(shape, missionStage='REVERSE_POLARITY')
+        requested = self.baseline({'000001': candidate(site(evidence=first))})
+        key = 'one.jar#000001'
+        loads = self.scan([(1, '原文', other), (2, '原文', first)])
+        resolved = self.resolve(requested, loads)[key]
+        self.assertEqual((resolved.proof, resolved.loads), ('event', (loads[1],)))
+        old = self.baseline({'000001': candidate(site(evidence=shape))})
+        self.assertEqual(self.resolve(old, loads)[key].status, 'ambiguous_same_text')
+        for unknown in (mission, shape):
+            missing = self.scan([(1, '原文', unknown)])
+            self.assertEqual(
+                self.resolve(requested, missing)[key].status, 'missing_anchor'
+            )
+            tied = self.scan([(1, '原文', unknown), (2, '改源', first)])
+            self.assertEqual(
+                self.resolve(requested, tied)[key].status, 'ambiguous_shape'
+            )
+        with self.assertRaises(ValueError):
+            self.scan([(1, '原文', dict(first, missionStage='OTHER'))])
+
+    def test_event_argument_requires_a_single_element_array_at_the_call(self):
+        value = dict(
+            anchor(uses=['83:2:false']),
+            kind='ldc-flow',
+            before=[25, 25, 4, 189, 89, 3],
+            after=[83, 185, 87],
+            flow=['D:83:2:false:-'],
+            eventStage='REVERSE_POLARITY',
+        )
+        loaded = self.scan([(1, '原文', value)])[0]
+        self.assertEqual(
+            json.loads(json.dumps(loaded.candidate())), site(evidence=value)
+        )
+        for invalid in (
+            dict(value, before=[5, 189, 89, 3]),
+            dict(value, before=[4, 189, 89, 4]),
+            dict(value, after=[83, 89, 185]),
+            dict(value, uses=['83:2:true'], flow=['D:83:2:true:-']),
+            dict(value, uses=['185:1:false'], flow=['D:185:1:false:(TF)R']),
+            dict(value, eventStage='Reverse Polarity'),
+            dict(value, eventStage=None),
+        ):
+            with self.assertRaisesRegex(ValueError, 'event stage witness'):
+                self.scan([(2, '原文', invalid)])
+
     def test_field_requires_the_same_use_and_does_not_break_a_repeated_field_tie(self):
         shape = dict(
             anchor(uses=['183:2:false']),

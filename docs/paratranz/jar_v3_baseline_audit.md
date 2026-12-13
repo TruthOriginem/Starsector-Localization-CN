@@ -122,15 +122,16 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 6. `field`：Windows RC8 API 的[字段清单](../../para_tranz/temporary_scripts/rc8_cutover/site_fields.py)限定 77 个本类静态 `String` 字段。旧 Tiny 可不含 `f`；含 `f` 时核对完整的所属类、描述符和名称映射，拒绝缺项、重号和互换，行序不影响身份。扫描器核对声明，锚点只存临时中间名。百科 41 处取 `<clinit>` 内唯一、未合流的直接 `PUTSTATIC` 去向。[选项构造](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/StaticOptionWitness.java)要求同次调用的首参来自唯一 `GETSTATIC`，显示值只有这一处直接用途。模拟器取第 2、3 参数，自动装配取第 2、4 参数，分别消歧 36、15 处。`000313/000320` 的字段初值都为 `none`，不能按值合并；`000278/000281` 共用 `AGGRO_DEFAULT`，靠上下文区分，若结构仍相同则留审。
 
 7. `stage`：[任务阶段](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/StageBranchWitness.java)仅用于 API 任务的 `addDescriptionForNonEndStage` 和 `addNextStepText`。先[核实枚举](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/StageEnumNames.java)的声明、构造、静态赋值和完整值数组，`missionStage` 保存构造时的业务名，不使用枚举序号。只认 `this.currentStage == 本类.Stage.常量` 成立后的单入口直线段，遇到跳入、分支、字段写入或终止即截止。正文须在段内直接或经同一 `StringBuilder` 送入 `addPara` 或本类 `addStandardMarketDesc`。合同提示 `004328/004333` 在后续判断前已完成显示，可分别归入 `WAITING/PAYING`；多个阶段共用入口的 `004568` 不附阶段。该证据只排除已证实属于其他阶段的同形点，未知阶段仍参与竞争，也不能满足指定阶段。
+8. `event`：[超空间测绘情报](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/EventStageWitness.java)沿用枚举核验和单入口限制，单独保存 `eventStage`。列表只认从 `this.getListInfoParam()` 转为 `EventStageData` 后唯一赋值的局部变量的 `id`，详情只认未被覆盖的阶段参数。两个入口分别核对 `addPara` 的正文；若末参是当场创建、仅写入索引零并直接传入的单元素字符串数组，同时核对该字面量。`003520/003522` 都是 `%s ability unlocked`，分别属于 `REVERSE_POLARITY` 和 `GENERATE_SLIPSURGE`；`003521/003523` 的能力名由同次调用证明。详情 `003527` 属于多元素数组，不取阶段证据。两个入口各消歧 6 处，不在方法间合并同文键。
 
-| Jar | 映射方法内扫描 | 唯一且原文一致（context / flow / enum / argument / branch / field / stage） | 同结构且同文多处 | 同结构、仅一处同文 | 未追到直接消费者 |
+| Jar | 映射方法内扫描 | 唯一且原文一致（context / flow / enum / argument / branch / field / stage / event） | 同结构且同文多处 | 同结构、仅一处同文 | 未追到直接消费者 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| API | 13,470 | 6,284（5,936 / 36 / 19 / 18 / 56 / 92 / 127） | 399 | 767 | 18 |
-| 混淆包 | 8,789 | 3,804（3,674 / 17 / 111 / 2 / 0 / 0 / 0） | 295 | 907 | 44 |
+| API | 13,470 | 6,296（5,936 / 36 / 19 / 18 / 56 / 92 / 127 / 12） | 397 | 757 | 18 |
+| 混淆包 | 8,789 | 3,804（3,674 / 17 / 111 / 2 / 0 / 0 / 0 / 0） | 295 | 907 | 44 |
 
-10,088 个唯一点与历史清单逐键核对中间方法、描述符、位置和原文一致，空译 `stage:0` 往返产生零写入。独立重扫无需旧对照，结果一致。换用已汉化影子包作负控，这些点全部报 `changed_source`，零命中。
+10,100 个唯一点与历史清单逐键核对中间方法、描述符、位置和原文一致，空译 `stage:0` 往返产生零写入。独立重扫无需旧对照，结果一致。换用已汉化影子包作负控，这些点全部报 `changed_source`，零命中。
 
-其余 2,430 个键留审。API 两类任务提示的 183 个歧义点中，阶段证据区分了 93 处直接正文和 34 处拼接片段，56 处仍未决。例：`004807/004808` 分别对应 `ARRAY_THEN_ABYSS` 和 `ABYSS_NO_ELEK`，但 `004806/004813` 都判断 `GO_TO_LOCATION`，即使其中一处在实际流程中不可达，也不能据此分配两个键。对未追到消费者的 62 个加载点另按来源复查 ASM 帧，均有分析帧，仅见 `ASTORE`、未见后续读取；这只描述本版方法内的这些位置，不能排除其他同文点或直接核销词条。
+其余 2,418 个键留审。API 两类任务提示的 183 个歧义点中，阶段证据区分了 93 处直接正文和 34 处拼接片段，56 处仍未决。例：`004807/004808` 分别对应 `ARRAY_THEN_ABYSS` 和 `ABYSS_NO_ELEK`，但 `004806/004813` 都判断 `GO_TO_LOCATION`，即使其中一处在实际流程中不可达，也不能据此分配两个键。对未追到消费者的 62 个加载点另按来源复查 ASM 帧，均有分析帧，仅见 `ASTORE`、未见后续读取；这只描述本版方法内的这些位置，不能排除其他同文点或直接核销词条。
 
 **结构唯一不能证明用途或授权写入**。混淆包 `000007/000008` 的 `Hidden `（含尾空格）分别参与拼接和 `replaceFirst`，相邻 `000006` 的 `Hidden` 是 `startsWith` 比较输入，三者都能唯一定位。此样本没有验证跨版身份，不能替代控制用途审计、联审组或专用写入器。
 
@@ -151,6 +152,7 @@ javac -encoding UTF-8 --release 17 -cp ($asm -join ';') -d $classes `
     "$src/main/java/org/fossic/starsector/preprocessing/TokenBranchWitness.java" `
     "$src/main/java/org/fossic/starsector/preprocessing/StaticOptionWitness.java" `
     "$src/main/java/org/fossic/starsector/preprocessing/StageEnumNames.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/EventStageWitness.java" `
     "$src/main/java/org/fossic/starsector/preprocessing/StageBranchWitness.java" `
     "$src/main/java/org/fossic/starsector/preprocessing/TargetSiteEvidence.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/AuditRc8FormatUses.java" `

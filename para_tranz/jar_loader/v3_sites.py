@@ -107,6 +107,15 @@ def _stage_use(stage: object, flow: tuple[str, ...] | None) -> bool:
     )
 
 
+def _event_use(
+    flow: tuple[str, ...] | None, before: tuple[int, ...], after: tuple[int, ...]
+) -> bool:
+    if flow == ('D:83:2:false:-',):
+        # String[1], dup, index zero, LDC, AASTORE, invokeinterface.
+        return before[-4:] == (4, 189, 89, 3) and after[:2] == (83, 185)
+    return flow in (('D:185:1:false:(TFR[T)R',), ('D:185:1:false:(TFRR[T)R',))
+
+
 def _method(owner: str, name: str, descriptor: str) -> _StableMethod:
     if not (
         isinstance(owner, str)
@@ -141,6 +150,7 @@ class Anchor:
     is_male: bool | None = None
     field: str | None = None
     mission_stage: str | None = None
+    event_stage: str | None = None
 
     def context(self) -> Anchor:
         return Anchor(self.before, self.after, self.uses)
@@ -161,6 +171,8 @@ class Anchor:
             value['field'] = self.field
         if self.mission_stage is not None:
             value['missionStage'] = self.mission_stage
+        if self.event_stage is not None:
+            value['eventStage'] = self.event_stage
         return value
 
     @classmethod
@@ -175,6 +187,8 @@ class Anchor:
                 fields += ' field'
             elif 'missionStage' in raw:
                 fields += ' missionStage'
+            elif 'eventStage' in raw:
+                fields += ' eventStage'
             elif 'argument' in raw:
                 fields += ' argument'
                 if 'isMale' in raw:
@@ -208,9 +222,17 @@ class Anchor:
         stage = obj.get('missionStage')
         if 'missionStage' in obj and not _stage_use(stage, flow):
             raise ValueError('Invalid mission stage witness')
+        before, after = _opcodes(obj['before']), _opcodes(obj['after'])
+        event = obj.get('eventStage')
+        if 'eventStage' in obj and not (
+            isinstance(event, str)
+            and re.fullmatch('[A-Z][A-Z0-9_]*', event)
+            and _event_use(flow, before, after)
+        ):
+            raise ValueError('Invalid event stage witness')
         return cls(
-            _opcodes(obj['before']),
-            _opcodes(obj['after']),
+            before,
+            after,
             tuple(uses),
             flow,
             name,
@@ -218,6 +240,7 @@ class Anchor:
             branch,
             field,
             stage,
+            event,
         )
 
 
@@ -305,16 +328,19 @@ def _match(
         if len(matches) > 1:
             proof = 'field'
         matches = [m for m in matches if m.anchor.field == anchor.field]
-    if anchor.mission_stage is not None:
+    for label, stage, attr in (
+        ('stage', anchor.mission_stage, 'mission_stage'),
+        ('event', anchor.event_stage, 'event_stage'),
+    ):
+        if stage is None:
+            continue
         if len(matches) > 1:
-            proof = 'stage'
+            proof = label
         # An unsupported arm could also be for this stage. It can block a
         # binding, but cannot itself satisfy the requested stage.
-        if not any(m.anchor.mission_stage == anchor.mission_stage for m in matches):
+        if not any(getattr(m.anchor, attr) == stage for m in matches):
             return Result('missing_anchor')
-        matches = [
-            m for m in matches if m.anchor.mission_stage in (None, anchor.mission_stage)
-        ]
+        matches = [m for m in matches if getattr(m.anchor, attr) in (None, stage)]
     if not matches:
         return Result('missing_anchor')
     if not anchor.uses:
