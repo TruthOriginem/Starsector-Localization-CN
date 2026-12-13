@@ -662,6 +662,43 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 **待管理员复核：** 两份本地快照只有 key、原文、译文、状态和 context。正式切换前须在获批的独立测试环境验证同名文件安全追加、状态继承（特别是存疑、隐藏、空译）、重试和恢复；另行保全平台文件及词条 ID、评论、历史、贡献者和时间信息，按旧文件与旧 key 关联归档。不能确认可恢复时不切换、不删旧键。离线恢复只重建旧行视图，不证明平台能撤销新增键或迁移元数据。
 
+### RC8 冻结候选与 Windows RC9 例外清单
+
+[冻结核对器](../../para_tranz/temporary_scripts/rc8_cutover/freeze.py)只生成 `freeze.json`，不生成写入映射。`entries` 按完整 v2 旧键索引，可查旧状态、旧槽与加载证据、临时键、两版位置、首要处置和并存风险。`newKeys` 另列 5 个新增键。`candidateWrite` 仅说明隔离预览实际包含该点，10,970 个点中 10,965 个来自旧键；身份、译审、继承、写入许可均未批准。**同版定位可复现不证明跨版同用途，预览已写入也不能作为批准依据。**
+
+13,672 个旧键按首要处置互斥计数。先查特殊用途和隔离，再查格式、控制、身份、用途与译文；`reasons`、`advisory`、`group` 和 `hold9` 保留并行审查条件。下列数量不再加上前述分批复核数。
+
+| 首要处置 | 数量 | 冻结前的审查条件 |
+| --- | ---: | --- |
+| `inheritance_candidate` | 4,903 | 4,868 个同版严格唯一点、35 个筛查后普通点未见当前风险标记，仍需确认跨版用途和译文 |
+| `use_review` / `identity_review` | 3,453 / 1,762 | 复核消费路径、竞争位置、改源和方法漂移，排除同文异用 |
+| `translation_review` / `control_review` | 706 / 141 | 逐组校对草稿、参数与上下文，控制值另证判等和行为不变；抽查扩展发现的 6 项译审已在内 |
+| `format_hold` / `location_review` | 591 / 658 | 格式须通过默认校验，位置须有唯一用途证据；已审的 92 和 52 项分别包含在内 |
+| `keep_original` / `display_patch` | 185 / 85 | 前者含 57 个隔离点，保留内部值；后者分 68 个已有专补及 17 个待处理对话点，分别验显示与控制 |
+| `retire` / `merged` | 51 / 3 | 确认用途终止或承接键，不重复绑定 |
+| `history_only` / `preserve_field` / `no_existing_write` | 1,117 / 7 / 10 | 归档旧槽、保护字段或保留原译相同记录，均不新增写入点 |
+
+[来源追溯](../../para_tranz/temporary_scripts/rc8_cutover/freeze_origins.py)将解耦前的加载与解耦后同版等价方法中的使用点相连。1,117 个历史槽对应 2,771 个加载，其中 2,768 个临时键已计入 12,518 个映射，另有 3 个空串。7 个字段槽对应的 24 处加载中，4 个有临时键，3 个为内部 ID，17 个属对话控制。引用关系不授权改字段，也不产生新的平台键。该步骤信任独立留存的解耦前证据，不能用解耦后常量池替代。
+
+复跑前按上文生成两包报告、`pilot` 和含全部 11 份建议、`--risk-stock`、`--risk-candidate` 的 `review`。`$pre` 内的 `starfarer.api.pre.evidence.json`、`starfarer_obf.pre.evidence.json` 用上文 `LegacySiteEvidence` 生成，前三个参数均使用同版解耦前 `patched` 输入的独立等字节副本。`$shadow` 须为离线追加所用的原封存 `sites`，`--pairs` 才读取新版 `entries` 和锚点；不要改写旧快照来适配新格式。`$riskCandidate` 还须有 57 点隔离后的 `snapshots/` 和 `quarantine.json`。
+
+```powershell
+$proof = (New-Item -ItemType Directory -Path "$env:TEMP/freeze-proof").FullName
+Copy-Item -LiteralPath "$out/starfarer.api.report.json" -Destination "$proof/api-report.json"
+Copy-Item -LiteralPath "$out/starfarer_obf.report.json" -Destination "$proof/report.json"
+$freeze = 'para_tranz.temporary_scripts.rc8_cutover.freeze'
+$check = $argsBase + @('--pairs', "$env:TEMP/pilot/mappings/0.98a-RC8/windows", '--shadow', $shadow,
+    '--snapshot', "$PWD/para_tranz/output", '--proof', $proof, '--pre', $pre,
+    '--bulk', "$env:TEMP/review/report.json", '--formal', $formal, '--stock', $riskStock, '--candidate', $riskCandidate)
+uv run --project para_tranz --locked python -X utf8 -m $freeze @check --output "$env:TEMP/freeze" &&
+uv run --project para_tranz --locked python -X utf8 -m $freeze @check --reference "$env:TEMP/freeze/freeze.json" --output "$env:TEMP/freeze-check"
+```
+
+每次从实包重建整份批量证据并与 `--bulk` 逐字节对照，再演练追加和恢复。候选快照相对封存预览只允许指定 27 个 API、30 个混淆包键的状态降至 0，回退状态须逐键一致。拒绝拆组、其他字段变动、竞争位置或消费边替换。回滚限于离线文件，不证明平台元数据或游戏存档可恢复。
+
+**验收顺序（#113）：** `0.985` 上的 RC8 来源、离线恢复、#152 至 #166 证据链先按祖先顺序复验，再用独立 #118 → #167 的隔离产物核对冻结候选。Windows 字体基线、隔离预览、恢复演练为另一条依赖链。#116 迁移审计和 `rc9/guard-shared-predicates` 也不随隔离链自动接入。管理员须确认目标基线、隔离取舍及例外后再合载，随后从源码完整重建，复验同一快照的三字体安装、启动和回滚。跨分支读取候选文件不表示已合并、已冻结或已完成实机验收。
+
+
 ## Windows RC9 普通词条预筛
 
 对 Windows `0.98.5a-RC9` 未打补丁的原版 Jar 做只读预筛。输入是 RC8 同版本影子验证已对账的
