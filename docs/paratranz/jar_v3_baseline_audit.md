@@ -159,11 +159,15 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 2,072 个结构未决键中有 1,446 个同版候选，剩余 626 个。1,388 个同形位置仅一处同文的键中，101 个在方法其他位置仍有同文，按重复组处理。1,137 个方法内唯一候选中，875 个双边有锚点，262 个只有一侧。309 个双边重复候选中，49 个来自这 101 个键。146 个消费链待核项中 144 个合流、2 个未追到终点。
 
-[用途标记](../../para_tranz/temporary_scripts/rc8_cutover/site_nonuse.py)可重叠，独立于定位结果。1,446 个候选含 58 个直接日志和 16 个疑似控制点，如混淆包 `002419` 的 `common` 判等。RC8 同版候选中，API `004806` 在 RC9 的唯一旧同文落在不可达分支，`002776` 又与改源的 `002777` 合并，见[阶段核查](jar_v3_api29_decisions.tsv)与[历史学家核查](jar_v3_historian_evidence.tsv)。不可用同版结果继承跨版身份、审核状态或写入许可。
+**同版结构指纹。** 可选的[窗口扫描](../../jar_pre_processing/src/test/java/org/fossic/starsector/preprocessing/ScanRc8Windows.java)在每个字符串加载点向前、向后各取至多 12 条有效指令，记录操作码、方法与字段符号、描述符和接口调用标志。不取原文、译文、常量值、行号、跳转目标或加载序号。[复核器](../../para_tranz/temporary_scripts/rc8_cutover/site_windows.py)从已验证的影子加载点取指纹，在同一英文方法的全部字符串加载点中查找；异文和未管理点同样参与竞争。唯一命中后核对旧位置和原译，合流、缺消费或并列不自动通过。完整输入校验和逐点恢复不能省略。窗口可能跨越分支，物理符号又随构建变化；该证据限本版，不能推断可达性或作为持久 ID。
+
+两套包的 49,344 处指纹逐点一致。原有 1,446 个候选中 1,109 个也有唯一窗口，不重复计数。在其余 626 个键中，窗口另给出 **240 个同版候选**（API 160，混淆包 80），包括 107 个重复且缺一侧锚点、76 个无锚点和 57 个区间仍重复的键。合计 10,446 个严格唯一点和 1,686 个同版候选，另有 **386 个待查**：175 个窗口冲突、149 个窗口唯一但消费合流、62 个未追到消费。冲突项也可能合流，按上述先后顺序只计一次。不开启该选项时报告保持原格式。
+
+[用途标记](../../para_tranz/temporary_scripts/rc8_cutover/site_nonuse.py)可重叠，独立于定位结果。1,686 个同版候选含 58 个直接日志和 18 个疑似控制点，如混淆包 `002419` 的 `common` 判等。RC8 同版候选中，API `004806` 在 RC9 的唯一旧同文落在不可达分支，`002776` 又与改源的 `002777` 合并，见[阶段核查](jar_v3_api29_decisions.tsv)与[历史学家核查](jar_v3_historian_evidence.tsv)。不可用同版结果继承跨版身份、审核状态或写入许可。
 
 API 两类任务提示的 183 个歧义点中，阶段证据区分了 93 处直接正文和 34 处拼接片段，56 处仍未决。例：`004807/004808` 分别对应 `ARRAY_THEN_ABYSS` 和 `ABYSS_NO_ELEK`，但 `004806/004813` 都判断 `GO_TO_LOCATION`，即使其中一处在实际流程中不可达，也不能据此分配两个键。对未追到消费者的 62 个加载点另按来源复查 ASM 帧，均有分析帧，仅见 `ASTORE`、未见后续读取；这只描述本版方法内的这些位置，不能排除其他同文点或直接核销词条。
 
-混淆包 `CampaignGameManager` 的存读档阶段日志仍有 58 处未决。`method_000188` 为 6 处保存进度和 28 处异常清理进度，`method_000192` 为 24 处加载进度。英文包中这些字符串均直接传给 `Logger.info(Object)`，不据此认定为界面文案。重复清理路径只有块位置差异时，不用基本块序号或日志文字消歧，也不自动核销旧键。
+混淆包 `CampaignGameManager` 的 58 个 RC8 候选均直接传给 `Logger.info(Object)`。`method_000188` 的 6 处保存和 28 处异常清理已有[双版诊断保留记录](jar_v3_closed_without_ordinary.tsv)。`method_000192` 的 24 处加载进度（`000969–000976`、`000979–000986`、`000989–000996`）涉及八种原文。按各自 Tiny 反查 RC8 影子和 RC9 `reviewed`，两版这 24 处均读回中文，均仅见一条直接日志调用边，未见合流或转发。RC9 台账将它们列为 `ordinary`。保留英文以便对照日志还是沿用中文，交策略复核；不按重复原文合并或自行改动处置。
 
 **结构唯一不能证明用途或授权写入**。混淆包 `000007/000008` 的 `Hidden `（含尾空格）分别参与拼接和 `replaceFirst`，相邻 `000006` 的 `Hidden` 是 `startsWith` 比较输入，三者都能唯一定位。此样本没有验证跨版身份，不能替代控制用途审计、联审组或专用写入器。
 
@@ -203,6 +207,7 @@ javac -encoding UTF-8 --release 17 -cp ($asm -join ';') -d $classes `
     "$src/test/resources/v3/VerifyVipPools.java" `
     "$src/test/resources/v3/VerifySimDescriptions.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/VerifyRc8BulkShadow.java" `
+    "$src/test/java/org/fossic/starsector/preprocessing/ScanRc8Windows.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/AuditRc8FormatUses.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/Rc8TooltipArguments.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/Rc8HighlightProbe.java" `
@@ -231,6 +236,9 @@ $inputs = $argsBase + @('--pairs', "$env:TEMP/pilot/mappings/0.98a-RC8/windows",
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs --output "$env:TEMP/bulk" &&
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs `
     --reference "$env:TEMP/bulk/report.json" --output "$env:TEMP/bulk-recheck"
+# 加入窗口证据，原有字段不变。复验时两次均须指定 --window-evidence。
+uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs `
+    --window-evidence --output "$env:TEMP/bulk-windows"
 ```
 
 [巡逻探针](../../jar_pre_processing/src/test/resources/v3/VerifyPatrolActions.java)在内存中分别执行英文和影子包的原方法，用接口替身提供任务及目标。每包 40 例，覆盖自定义实体默认名替换、标签顺序、两类舰队的市场文案、空值和未知状态。超空间目标在 `b` 返回概括文案，在 `d` 仍拼入目标名；`d` 本身保持原值。将第二个输入换成英文包时，首例即拒绝。未运行实际舰队调度或界面绘制。

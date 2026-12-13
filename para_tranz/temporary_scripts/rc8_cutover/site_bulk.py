@@ -10,7 +10,7 @@ from para_tranz.jar_loader import v3_sites, v3_snapshot
 from para_tranz.temporary_scripts import audit_rc8_shadow_origins as origins
 from para_tranz.temporary_scripts.audit_rc8_shadow_origins import read_json, require
 
-from . import format_uses, keyboard, site_pairs
+from . import format_uses, keyboard, site_pairs, site_windows
 from .rehearse import API, OBF, _encode, isolated_output, publish_report
 from .site_fields import with_site_fields
 from .site_nonuse import usage_flags
@@ -216,6 +216,8 @@ def replay(
     output: Path,
     probe_classpath: str,
     reference: Path | None = None,
+    *,
+    window_evidence: bool = False,
 ) -> dict:
     patched, shadow, pairs = (p.resolve(strict=True) for p in (patched, shadow, pairs))
     sources = [patched, shadow, pairs, api_report.parent, obf_report.parent]
@@ -228,7 +230,12 @@ def replay(
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         for jar, report in ((API, api_report), (OBF, obf_report)):
             rows = origins.verify_jar(shadow, read_json(report), jar, links)
-            jars[jar] = _jar(Path(tmp), cp, patched, shadow, pairs, jar, rows)
+            data = _jar(Path(tmp), cp, patched, shadow, pairs, jar, rows)
+            if window_evidence:
+                data['windows'] = site_windows.compare(
+                    Path(tmp), cp, patched / jar, shadow / 'result' / jar, rows, data
+                )
+            jars[jar] = data
     audit = dict(
         mode='same_build_evidence_only',
         version=site_pairs._VERSION,
@@ -257,10 +264,13 @@ def main() -> None:
         'reference',
     ):
         parser.add_argument('--' + flag, type=Path, required=flag != 'reference')
+    parser.add_argument('--window-evidence', action='store_true')
     parser.add_argument('--probe-classpath', required=True)
     audit = replay(**vars(parser.parse_args()))
     for jar, data in audit['jars'].items():
         print(jar, data['decisions'], data['candidates'], data['pendingFlags'])
+        if 'windows' in data:
+            print(jar, data['windows']['counts'])
 
 
 if __name__ == '__main__':
