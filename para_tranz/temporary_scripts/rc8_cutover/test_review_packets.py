@@ -130,8 +130,10 @@ class PacketTest(unittest.TestCase):
             self.assertEqual(groups[a.key]['members'], [a.key, b.key])
 
     def test_candidate_scope_is_opt_in_and_never_replaces_unresolved(self):
-        def scope(outcome, flags, enabled, disposition='ordinary'):
-            return packets._scope(outcome, flags, enabled, disposition=disposition)
+        def scope(outcome, flags, enabled, disposition='ordinary', held=False):
+            return packets._scope(
+                outcome, flags, enabled, disposition=disposition, held=held
+            )
 
         flags = ['log_only_candidate', 'possible_control']
         for outcome in packets._UNRESOLVED:
@@ -141,6 +143,12 @@ class PacketTest(unittest.TestCase):
             self.assertEqual(scope(outcome, flags, True), 'candidate_control')
             self.assertEqual(scope(outcome, flags[:1], True), 'candidate_log')
             self.assertEqual(scope(outcome, [], True), 'candidate_other')
+            self.assertEqual(scope(outcome, [], True, held=True), 'candidate_held')
+            self.assertEqual(scope(outcome, [], True, 'merged'), 'candidate_special')
+            self.assertEqual(
+                scope(outcome, flags, True, held=True), 'candidate_control'
+            )
+            self.assertEqual(scope(outcome, flags[:1], True, 'asm'), 'candidate_log')
             self.assertEqual(
                 scope(outcome, [], True, 'pending_locations'), 'candidate_pending'
             )
@@ -262,7 +270,9 @@ class PacketTest(unittest.TestCase):
                 'candidate_control': 18,
                 'candidate_log': 58,
                 'candidate_pending': 52,
-                'candidate_other': 1558,
+                'candidate_special': 36,
+                'candidate_held': 92,
+                'candidate_other': 1430,
             },
         )
         self.assertEqual(sum(t['target'] is not None for t in tasks), 1899)
@@ -281,6 +291,34 @@ class PacketTest(unittest.TestCase):
             task = report['jars'][key.partition('#')[0]]['review']['entries'][key]
             self.assertIsNone(task['target'])
             self.assertNotIn('reviewedLiteral', task)
+        special = [t for t in tasks if t['reason'] == 'candidate_special']
+        self.assertEqual(
+            Counter(t['disposition'] for t in special),
+            {
+                'asm': 13,
+                'diagnostic_preserved': 7,
+                'retired_save': 7,
+                'stock_hidden_control': 4,
+                'retired_use': 2,
+                'merged': 1,
+                'overwritten_or_unused': 2,
+            },
+        )
+        for t in special:
+            self.assertIsNone(t['target'])
+            self.assertNotIn('reviewedLiteral', t)
+        held = [t for t in tasks if t['reason'] == 'candidate_held']
+        self.assertEqual(
+            Counter(t['hold'].partition(': ')[2] for t in held),
+            {
+                'unsupported control marker in translation': 78,
+                'unsupported control marker in original': 3,
+                'unsupported percent sequence in original': 11,
+            },
+        )
+        for t in held:
+            self.assertEqual(t['disposition'], 'ordinary')
+            self.assertNotEqual(t['reviewedLiteral'], t['target']['draft'])
         logs = report['advisoryNotes']['candidate_log']
         obf = report['jars'][site_bulk.OBF]['review']['entries']
         self.assertEqual(
@@ -318,6 +356,8 @@ class PacketTest(unittest.TestCase):
             scopes.append(('candidate_control', 'candidate_control'))
             scopes.append(('candidate_log', 'candidate_log'))
             scopes.append(('candidate_pending', 'candidate_pending'))
+            scopes.append(('candidate_special', 'candidate_special'))
+            scopes.append(('candidate_held', 'candidate_held'))
         patched, shadow, pairs, api, obf = [
             Path(os.environ['RC8_' + k])
             for k in ('PATCHED', 'SHADOW', 'PAIRS', 'API_REPORT', 'OBF_REPORT')

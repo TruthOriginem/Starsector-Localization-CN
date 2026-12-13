@@ -26,13 +26,20 @@ _CANDIDATES = {
     'candidate_control',
     'candidate_log',
     'candidate_pending',
+    'candidate_special',
+    'candidate_held',
     'candidate_other',
 }
 _REVIEW = _UNRESOLVED | _CANDIDATES
 
 
 def _scope(
-    outcome: str, flags: list[str], include_candidates: bool, *, disposition: str
+    outcome: str,
+    flags: list[str],
+    include_candidates: bool,
+    *,
+    disposition: str,
+    held: bool,
 ) -> str | None:
     if outcome in _UNRESOLVED:
         return outcome
@@ -45,9 +52,11 @@ def _scope(
         return 'candidate_control'
     if 'log_only_candidate' in flags:
         return 'candidate_log'
-    return (
-        'candidate_pending' if disposition == 'pending_locations' else 'candidate_other'
-    )
+    if disposition == 'pending_locations':
+        return 'candidate_pending'
+    if disposition != 'ordinary':
+        return 'candidate_special'
+    return 'candidate_held' if held else 'candidate_other'
 
 
 def _sealed(formal: Path, name: str) -> Path:
@@ -216,6 +225,7 @@ def build(
             data['entries'][key]['flags'],
             include_candidates,
             disposition=kind,
+            held=key in held,
         )
         if reason is None:
             continue

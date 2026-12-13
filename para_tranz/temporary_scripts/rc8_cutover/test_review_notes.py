@@ -186,6 +186,23 @@ class NoteTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'drift'):
             self.validate(rows, scope)
 
+    def test_held_reason_and_special_disposition_cannot_be_reassigned(self):
+        self.data['windows'] = {
+            'entries': {key: {'outcome': 'window_candidate'} for key in self.rows}
+        }
+        task = self.data['review']['entries'][_A]
+        task['hold'] = 'unsupported control marker in translation'
+        self.set_up_consumers('candidate_held')
+        task['hold'] = 'unsupported control marker in original'
+        with self.assertRaisesRegex(ValueError, 'context drift'):
+            self.validate(self.rows, 'candidate_held')
+        for item in self.data['review']['entries'].values():
+            item.update(target=None, disposition='merged', dispositionEvidence='next')
+        self.set_up_consumers('candidate_special')
+        task['disposition'] = 'retired_use'
+        with self.assertRaisesRegex(ValueError, 'context drift'):
+            self.validate(self.rows, 'candidate_special')
+
     def test_pending_observations_pin_actual_consumers_and_mapping_status(self):
         scope = 'candidate_pending'
         self.data['windows'] = {
