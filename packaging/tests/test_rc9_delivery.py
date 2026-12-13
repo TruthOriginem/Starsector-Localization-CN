@@ -148,6 +148,111 @@ class DataTest(unittest.TestCase):
                 rc9_delivery._check_data(baseline, bad)
 
 
+class ConfigReplayTest(unittest.TestCase):
+    # CI 使用仓库自带原版作为小夹具，实际 RC9 core 仅在离线组合验收时提供。
+    @classmethod
+    def setUpClass(cls):
+        cls.core = rc9_delivery.ROOT / 'game data'
+        cls.planets, cls.settings = rc9_delivery.PLANETS, rc9_delivery.SETTINGS
+        cls.inputs = {
+            name: [
+                rc9_delivery._checked_text(rc9_delivery.ROOT / root / name)
+                for root in ('game data', 'original', 'localization')
+            ]
+            for name in (cls.planets, cls.settings)
+        }
+        cls.snapshot = rc9_delivery._checked_text(
+            rc9_delivery.ROOT / 'para_tranz/output' / cls.settings
+        )
+        cls.layers = {
+            cls.planets: rc9_delivery._planet_layers(*cls.inputs[cls.planets]),
+            cls.settings: rc9_delivery._settings_layers(
+                *cls.inputs[cls.settings], cls.snapshot
+            ),
+        }
+
+    def setUp(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.base, self.data = root / 'base', root / 'data'
+        for name, layers in self.layers.items():
+            for directory, text in zip((self.base, self.data), layers, strict=True):
+                path = directory / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(text.encode('utf-8'))
+
+    def check(self):
+        rc9_delivery._check_configs(self.core, self.base, self.data)
+
+    def replace(self, root, name, old, new):
+        path = root / name
+        raw = path.read_bytes()
+        self.assertIn(old.encode(), raw)
+        path.write_bytes(raw.replace(old.encode(), new.encode(), 1))
+
+    def test_replay_preserves_articles_and_restores_only_star_names(self):
+        self.check()
+        before, after = self.layers[self.planets]
+        self.assertIn('"name":"中子星"', before)
+        self.assertIn('"name":"Neutron Star"', after)
+        self.assertIn('"name":"冰态巨行星"', after)
+        self.assertEqual(after.count('"aOrAn":"an"'), 5)
+        self.assertEqual(
+            sum(
+                a != b
+                for a, b in zip(before.splitlines(), after.splitlines(), strict=True)
+            ),
+            11,
+        )
+
+    def test_partial_star_restoration_is_rejected(self):
+        self.replace(self.data, self.planets, 'Neutron Star', '中子星')
+        with self.assertRaisesRegex(
+            ValueError, '交付配置重放不符：data/config/planets'
+        ):
+            self.check()
+
+    def test_consistent_non_name_drift_and_duplicate_rejected(self):
+        for root in (self.base, self.data):
+            self.replace(root, self.planets, '"tilt":0', '"tilt":1')
+        with self.assertRaisesRegex(ValueError, '基线重放不符'):
+            self.check()
+        self.replace(self.base, self.planets, '"tilt":1', '"tilt":0')
+        self.replace(self.data, self.planets, '"tilt":1', '"tilt":0,"name":"other"')
+        with self.assertRaisesRegex(ValueError, '交付配置重放不符'):
+            self.check()
+
+    def test_matching_changed_colors_even_in_baseline_are_rejected(self):
+        old, new = '"普通":[190,', '"普通":[191,'
+        self.replace(self.data, self.settings, old, new)
+        stock = (self.core / self.settings).read_bytes()
+        edited = (self.data / self.settings).read_bytes()
+        self.assertEqual(rc9_delivery.patch_settings(stock, edited), edited)
+        with self.assertRaisesRegex(
+            ValueError, '交付配置重放不符：data/config/settings'
+        ):
+            self.check()
+        self.replace(self.base, self.settings, old, new)
+        with self.assertRaisesRegex(ValueError, '基线重放不符：data/config/settings'):
+            self.check()
+
+    def test_wrong_alias_path_and_wrong_color_pair_rejected(self):
+        for field in ('key', 'translation'):
+            rows = json.loads(self.snapshot)
+            rows[0][field], rows[1][field] = rows[1][field], rows[0][field]
+            with (
+                self.subTest(field=field),
+                self.assertRaisesRegex(ValueError, '设计色|配色'),
+            ):
+                rc9_delivery._settings_layers(
+                    *self.inputs[self.settings], json.dumps(rows)
+                )
+
+    def test_one_switch_already_active_is_not_a_clean_baseline(self):
+        self.replace(self.base, self.settings, '"cjkMode":false', '"cjkMode":true')
+        with self.assertRaisesRegex(ValueError, '基线重放不符'):
+            self.check()
+
+
 class FontReviewTest(unittest.TestCase):
     def test_stock_font_is_not_a_fallback_for_the_layer(self):
         key = 'starfarer_obf.jar#003331'

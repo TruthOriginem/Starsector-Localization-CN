@@ -6,13 +6,18 @@
 
 在独立的项目临时目录中设置当前进程的 `TEMP`、`TMP`，确保 Java 的 `java.io.tmpdir` 指向同一目录，从仓库根运行。打包机须能离线调用 JDK 17 或 25 的 `javac` 和 `java`，本地 `~/.m2/repository` 已备好 ASM 9.7.1（asm、asm-analysis、asm-tree、asm-commons）和 mapping-io 0.6.1。玩家无需安装这些工具。
 
-真实演练使用包含本批控制保护、联审配置和非 Jar 变更的组合检出。不能只更新打包脚本，再借用其他检出的 Java 类或临时映射。所有输入均用不重叠的绝对目录，输出必须是临时目录下尚不存在的新路径。`$core` 只指向未修改的 Windows RC9 `starsector-core`，不提供存档或 Mod。`$baseline` 是非 Jar 逐项对账的 678 文件原始 overlay，`$data` 只允许变更设置与星体配置。`$fonts` 下分别准备 `lanting/overlay`、`simsong/overlay`、`zongyi/overlay`。`$preview` 是隔离前的离线预览目录，须保留 `*.guard-pass-preview.json` 和 `writes/*.writes.tsv`，不得从交付候选倒推。`$a` 和 `$b` 须来自两次独立的控制值隔离重建，保留各自的编译和探针日志。
+真实演练使用包含本批控制保护、联审配置和非 Jar 变更的组合检出，须按仓库固定版本初始化 `para_tranz/json_loader/alexson` 子模块。不能只更新打包脚本，再借用其他检出的 Java 类或临时映射。所有输入均用不重叠的绝对目录，输出必须是临时目录下尚不存在的新路径。`$core` 只指向未修改的 Windows RC9 `starsector-core`，不提供存档或 Mod。`$baseline` 是非 Jar 逐项对账的 678 文件原始 overlay，`$data` 只允许变更设置与星体配置。`$fonts` 下分别准备 `lanting/overlay`、`simsong/overlay`、`zongyi/overlay`。`$preview` 是隔离前的离线预览目录，须保留 `*.guard-pass-preview.json` 和 `writes/*.writes.tsv`，不得从交付候选倒推。`$a` 和 `$b` 须来自两次独立的控制值隔离重建，保留各自的编译和探针日志。
 
 ```powershell
 uv run --project para_tranz --locked python -X utf8 packaging/rc9_delivery.py `
   --core $core --baseline-data $baseline --data $data --fonts $fonts `
   --candidate $a --reference $b --preview $preview --output $out
 ```
+
+打包前还会独立重放两份配置。对照材料仅取同一干净检出的 RC8 `original/`、`localization/` 和 `para_tranz/output/data/config/settings.json`，只读旧配色键对应关系，不继承平台状态。禁止用 RC9 导出结果覆盖旧快照后再验收。两份文件的基线和交付内容均须逐字节一致：
+
+- `planets.json`：本批两版原文除行尾外相同。按 ID 仅重放 45 个 `name`，保留原版量词和其他规格；交付层将 11 个 `star_` 分类输入还原为原版英文，并与两轮 Jar 隔离结果核对。
+- `settings.json`：按 24 组中英文名称核实旧配色对应关系，从 RC9 原版取 RGBA 生成双语基线，只启用 `cjkMode` 和 `showCNTranslationCredits`。结果须与安装设置合并逻辑在原版上的输出一致。此核查不改变已有玩家配色的保护策略。
 
 打包前用同一检出的 `para_tranz/jar_loader` 和 `para_tranz/jar_v3` 重放隔离前、后两套快照，按 Windows RC9 绑定、百分号例外和联审组逐字节比对写入清单。11,618 项只允许指定的 27 个 API 键和 30 个混淆包键由 3 撤回到 0，普通写入从 11,027 降至 10,970，另有 648 项保持原文。上下文用于复核，不作为定位依据。两轮重建的快照、写入清单、回执及四包解压内容须一致。
 

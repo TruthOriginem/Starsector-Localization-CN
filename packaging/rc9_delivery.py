@@ -22,12 +22,18 @@ from rehearsal_transaction import SETTINGS
 from windows_preview import copy_inputs, staging
 from windows_rehearsal import _exercise
 
-# 仅复用同一检出的离线 v3 编译器；独立启动打包脚本时不依赖已安装的项目包。
+# 复用同一检出的离线校验器；独立启动打包脚本时不依赖已安装的项目包。
 sys.path.insert(0, str(ROOT))
 try:
     from para_tranz.jar_loader import v3_catalog, v3_snapshot
+    from para_tranz.json_loader.alexson import AlexsonParser, Object, String
+    from para_tranz.json_loader.json_file import _make_field_path
     from para_tranz.temporary_scripts import (
         verify_jar_v3_obf_player_xp_bonus_max_mult as builder,
+    )
+    from para_tranz.temporary_scripts.design_type_aliases import add_design_type_aliases
+    from para_tranz.temporary_scripts.migrate_rc9_localization_switches import (
+        materialize,
     )
 finally:
     sys.path.pop(0)
@@ -171,6 +177,99 @@ def _check_data(baseline, common):
         and {k for k in baseline if baseline[k] != common[k]} == {SETTINGS, PLANETS},
         '非 Jar 数据与原始对账结果不符',
     )
+
+
+def _checked_text(path: Path) -> str:
+    _check_ancestors(path)
+    return path.read_bytes().decode('utf-8')
+
+
+def _planet_layers(stock: str, original: str, localized: str) -> tuple[str, str]:
+    """从原版逐 ID 重放本批 45 个 name；11 个分类输入必须保留英文。"""
+    newline = '\r\n' if '\r\n' in stock else '\n'
+    text = stock.replace('\r\n', '\n')
+    require(text == original.replace('\r\n', '\n'), '两版星体原文或规格不同')
+    root = AlexsonParser(text).parse()
+    source = root.get_primary_obj()
+    donor = AlexsonParser(localized.replace('\r\n', '\n')).parse().get_primary_obj()
+    require(
+        str(root).replace('\n', newline) == stock
+        and isinstance(source, Object)
+        and isinstance(donor, Object)
+        and len(source.dict) == 45
+        and source.dict.keys() == donor.dict.keys(),
+        '星体结构、ID 或换行不符',
+    )
+    restore = {}
+    for key in source.dict:
+        item, old = source[key], donor[key]
+        require(
+            isinstance(item, Object)
+            and isinstance(old, Object)
+            and 'name' in item.dict
+            and 'name' in old.dict
+            and isinstance(item['name'], String)
+            and isinstance(old['name'], String)
+            and old['name'].value.strip()
+            and old['name'].value != item['name'].value,
+            f'星体名称不符：{key}',
+        )
+        if key.startswith('star_'):
+            restore[key] = item['name']
+        item['name'] = old['name']
+    require(len(restore) == 11, '星体分类输入数量不符')
+    baseline = str(root).replace('\n', newline)
+    for key, name in restore.items():
+        source[key]['name'] = name
+    return baseline, str(root).replace('\n', newline)
+
+
+def _settings_layers(
+    stock: str, original: str, localized: str, snapshot: str
+) -> tuple[str, str]:
+    # 只用旧快照核对颜色键的对应关系，不采纳 stage，也不从待验文件取 RGBA。
+    rows = json.loads(snapshot, object_pairs_hook=v3_snapshot._unique_members)
+    require(isinstance(rows, list) and len(rows) == 24, '设计色映射数量不符')
+    aliases = {}
+    for row in rows:
+        require(isinstance(row, dict), '无效设计色映射')
+        name, alias = row.get('original'), row.get('translation')
+        require(
+            isinstance(name, str)
+            and isinstance(alias, str)
+            and name not in aliases
+            and row.get('key')
+            == _make_field_path(SETTINGS + '$.designTypeColors', name) + '#key',
+            f'设计色名称重复或位置错误：{name}',
+        )
+        aliases[name] = alias
+    baseline = add_design_type_aliases(original, localized, stock, aliases)
+    expected, changed = materialize(original, localized, stock, baseline)
+    require(
+        changed == 2
+        and patch_settings(stock.encode('utf-8'), baseline.encode('utf-8'))
+        == expected.encode('utf-8'),
+        '两个开关或安装设置重放不符',
+    )
+    return baseline, expected
+
+
+def _check_configs(core: Path, baseline: Path, data: Path) -> None:
+    for name in (PLANETS, SETTINGS):
+        inputs = [
+            _checked_text(folder / name)
+            for folder in (core, ROOT / 'original', ROOT / 'localization')
+        ]
+        if name == PLANETS:
+            before, after = _planet_layers(*inputs)
+        else:
+            before, after = _settings_layers(
+                *inputs, _checked_text(ROOT / 'para_tranz/output' / name)
+            )
+        require(
+            _checked_text(baseline / name) == before, f'非 Jar 基线重放不符：{name}'
+        )
+        require(_checked_text(data / name) == after, f'非 Jar 交付配置重放不符：{name}')
 
 
 def _check_writes(
@@ -406,11 +505,7 @@ def build(
     require(
         {SETTINGS, PLANETS, 'data/campaign/rules.csv'} <= _files(common), '缺少合包配置'
     )
-    translated = (data / SETTINGS).read_bytes()
-    require(
-        patch_settings((core / SETTINGS).read_bytes(), translated) == translated,
-        '开关、配色或无关设置漂移',
-    )
+    _check_configs(core, baseline_data, data)
     jars = candidate / 'reviewed'
     reviewed = tree(jars)
     comparisons, translations, rebuild = _verify_candidates(
