@@ -1,0 +1,326 @@
+{
+  "starfarer.api.jar#000387": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000047", "method_000075", "(Lcom/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl$FleetMemberAutoresolveData;FFZZ)Lcom/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl$FleetMemberBattleOutcome;", 319, "%40s: medium damage", "{%40s}：中等损坏"], "oldOffset": 722, "disposition": "diagnostic_preserved", "unbound": "双版 computeOutcomeForFleetMember @722 → @749 report → System.out.println；只进入标准输出的自动结算诊断正文，按原版保留。", "anchors": ["starfarer.api.jar#000386", null], "flags8": [], "terminals8": [[330, 0, "com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl#report#(Ljava/lang/String;)V", false]], "candidateWindow": {"matches": 2, "outcome": "already_candidate"}},
+    "evidence8": "RC8 patched 的 BattleAutoresolverPluginImpl.computeOutcomeForFleetMember 按随机选出的 FleetMemberBattleOutcome 分派；格式参数是舰船变体名，经 String.format、report；shadow/result 对应旧译。本键 MEDIUM_DAMAGE 输出「%40s: medium damage」。",
+    "evidence9": "RC9 原包及 reviewed 同一 outcome 分支仍保留英文；report 受静态 report 开关控制，开启时调用 System.out.println。对应 MEDIUM_DAMAGE，与重损 #000386、轻损 #000388是不同结果分支。分支伤害值为0.45 加随机增量，由独立数值指令赋值。",
+    "counterexample": "重损 #000386、轻损 #000388 同样调用 report，不能凭相同输出终点混为一项；它们也参与后续不同伤害计算。",
+    "recommendation": "保留英文诊断，不作为玩家界面普通词条迁移。",
+    "translation_review": "旧译「{%40s}：中等损坏」语义为中等损坏；若以后另行翻译须保留 %40s 的宽度格式，不应把花括号误当 Java 格式语法。",
+    "missing": "构造器最终关闭 report，但有公开 setter；若翻译诊断，须另测输出开关及格式宽度。"
+  },
+  "starfarer.api.jar#000388": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000047", "method_000075", "(Lcom/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl$FleetMemberAutoresolveData;FFZZ)Lcom/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl$FleetMemberBattleOutcome;", 339, "%40s: light damage", "{%40s}：轻微损坏"], "oldOffset": 768, "disposition": "diagnostic_preserved", "unbound": "双版 computeOutcomeForFleetMember @768 → @795 report → System.out.println；只进入标准输出的自动结算诊断正文，按原版保留。", "anchors": ["starfarer.api.jar#000386", null], "flags8": [], "terminals8": [[350, 0, "com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl#report#(Ljava/lang/String;)V", false]], "candidateWindow": {"matches": 2, "outcome": "already_candidate"}},
+    "evidence8": "RC8 patched 的 BattleAutoresolverPluginImpl.computeOutcomeForFleetMember 按随机选出的 FleetMemberBattleOutcome 分派；格式参数是舰船变体名，经 String.format、report；shadow/result 对应旧译。本键 LIGHT_DAMAGE 输出「%40s: light damage」。",
+    "evidence9": "RC9 原包及 reviewed 同一 outcome 分支仍保留英文；report 受静态 report 开关控制，开启时调用 System.out.println。对应 LIGHT_DAMAGE，与中损 #000387、无损 #000389是不同结果分支。分支伤害值为0.2 加随机增量，由独立数值指令赋值。",
+    "counterexample": "中损 #000387、无损 #000389 同样调用 report，不能凭相同输出终点混为一项；它们也参与后续不同伤害计算。",
+    "recommendation": "保留英文诊断，不作为玩家界面普通词条迁移。",
+    "translation_review": "旧译「{%40s}：轻微损坏」语义为轻微损坏；若以后另行翻译须保留 %40s 的宽度格式，不应把花括号误当 Java 格式语法。",
+    "missing": "构造器最终关闭 report，但有公开 setter；若翻译诊断，须另测输出开关及格式宽度。"
+  },
+  "starfarer.api.jar#000389": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000047", "method_000075", "(Lcom/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl$FleetMemberAutoresolveData;FFZZ)Lcom/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl$FleetMemberBattleOutcome;", 359, "%40s: unscathed", "{%40s}：毫发无损"], "oldOffset": 814, "disposition": "diagnostic_preserved", "unbound": "双版 computeOutcomeForFleetMember @814 → @841 report → System.out.println；只进入标准输出的自动结算诊断正文，按原版保留。", "anchors": ["starfarer.api.jar#000386", null], "flags8": [], "terminals8": [[370, 0, "com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl#report#(Ljava/lang/String;)V", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "RC8 patched 的 BattleAutoresolverPluginImpl.computeOutcomeForFleetMember 按随机选出的 FleetMemberBattleOutcome 分派；格式参数是舰船变体名，经 String.format、report；shadow/result 对应旧译。本键 UNSCATHED 输出「%40s: unscathed」。",
+    "evidence9": "RC9 原包及 reviewed 同一 outcome 分支仍保留英文；report 受静态 report 开关控制，开启时调用 System.out.println。对应 UNSCATHED，与轻损 #000388 和其他伤害等级是不同结果分支。分支伤害值为零，由独立数值指令赋值。",
+    "counterexample": "轻损 #000388 和其他伤害等级 同样调用 report，不能凭相同输出终点混为一项；它们也参与后续不同伤害计算。",
+    "recommendation": "保留英文诊断，不作为玩家界面普通词条迁移。",
+    "translation_review": "旧译「{%40s}：毫发无损」语义为毫发无损；若以后另行翻译须保留 %40s 的宽度格式，不应把花括号误当 Java 格式语法。",
+    "missing": "构造器最终关闭 report，但有公开 setter；若翻译诊断，须另测输出开关及格式宽度。"
+  },
+  "starfarer.api.jar#000390": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000047", "method_000076", "()V", 80, "%s wants to disengage", "{%s} 想要逃脱"], "oldOffset": 184, "disposition": "diagnostic_preserved", "unbound": "双版 resolve @179 → @200 report → System.out.println；只进入标准输出的自动结算诊断正文，按原版保留。", "anchors": [null, null], "flags8": [], "terminals8": [[90, 0, "com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl#report#(Ljava/lang/String;)V", false]], "candidateWindow": {"matches": 1, "outcome": "window_candidate"}},
+    "evidence8": "RC8 patched 的 BattleAutoresolverPluginImpl.resolve 在 one 为 DISENGAGE、two 为 ENGAGE 的路径格式化 one.getNameWithFaction()，输出「%s wants to disengage」至 report；shadow/result 对应旧译。",
+    "evidence9": "RC9 原包和 reviewed 的 resolve 同样检查 one 为 DISENGAGE、two 为 ENGAGE，报告舰队 one 试图撤退；report 开关开启才打印到标准输出。",
+    "counterexample": "对称分支 #000392 使用舰队 two；两处常量同文但参数和条件相反。",
+    "recommendation": "保留英文诊断，分别识别两侧，不按同文合并。",
+    "translation_review": "旧译「{%s} 想要逃脱」表达试图撤退；若将来翻译须保留 %s 参数。",
+    "missing": "若翻译调试输出，须另测 report 开关与双方互换时的舰队名称。"
+  },
+  "starfarer.api.jar#000391": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000047", "method_000076", "()V", 103, "%s can outrun other fleet", "{%s} 能逃过其他舰队"], "oldOffset": 234, "disposition": "diagnostic_preserved", "unbound": "双版 resolve @228 → @249 report → System.out.println；只进入标准输出的自动结算诊断正文，按原版保留。", "anchors": [null, null], "flags8": [], "terminals8": [[113, 0, "com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl#report#(Ljava/lang/String;)V", false]], "candidateWindow": {"matches": 1, "outcome": "window_candidate"}},
+    "evidence8": "RC8 patched 的 BattleAutoresolverPluginImpl.resolve 在 one 为 DISENGAGE、two 为 ENGAGE，且局部开关为真并通过 canOutrunOtherFleet(one,two)的字节码路径会格式化 one.getNameWithFaction()，输出「%s can outrun other fleet」至 report；shadow/result 对应旧译。 但到该处前局部开关初始化为 false，至此没有写入；原生路径不会执行 canOutrunOtherFleet 或该日志。",
+    "evidence9": "RC9 原包和 reviewed 的 resolve 同样检查 one 为 DISENGAGE、two 为 ENGAGE，且允许脱离并通过 canOutrunOtherFleet(one,two)，报告舰队 one 可以跑过对方；report 开关开启才打印到标准输出。 原包和 reviewed 同样先将局部开关设为 false，两个绕行判断前未改变，因此 one 的该分支静态不可达。",
+    "counterexample": "对称分支 #000393 使用舰队 two；两处常量同文但参数和条件相反。 仅看到 canOutrunOtherFleet 调用不足以证明能进入分支；前置局部开关恒为 false。",
+    "recommendation": "维持英文并标记原生路径不可达；若未来上游启用开关，再复核输出用途，不批准写入。",
+    "translation_review": "旧译「{%s} 能逃过其他舰队」表达可以跑过对方；若将来翻译须保留 %s 参数。",
+    "missing": "若重新启用快速脱离开关，须复核双方顺序和提前返回路径。"
+  },
+  "starfarer.api.jar#000392": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000047", "method_000076", "()V", 127, "%s wants to disengage", "{%s} 想要逃脱"], "oldOffset": 292, "disposition": "diagnostic_preserved", "unbound": "双版 resolve @282 → @303 report → System.out.println；只进入标准输出的自动结算诊断正文，按原版保留。", "anchors": [null, null], "flags8": [], "terminals8": [[137, 0, "com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl#report#(Ljava/lang/String;)V", false]], "candidateWindow": {"matches": 1, "outcome": "window_candidate"}},
+    "evidence8": "RC8 patched 的 BattleAutoresolverPluginImpl.resolve 在 one 为 ENGAGE、two 为 DISENGAGE 的路径格式化 two.getNameWithFaction()，输出「%s wants to disengage」至 report；shadow/result 对应旧译。",
+    "evidence9": "RC9 原包和 reviewed 的 resolve 同样检查 one 为 ENGAGE、two 为 DISENGAGE，报告舰队 two 试图撤退；report 开关开启才打印到标准输出。",
+    "counterexample": "对称分支 #000390 使用舰队 one；两处常量同文但参数和条件相反。",
+    "recommendation": "保留英文诊断，分别识别两侧，不按同文合并。",
+    "translation_review": "旧译「{%s} 想要逃脱」表达试图撤退；若将来翻译须保留 %s 参数。",
+    "missing": "若翻译调试输出，须另测 report 开关与双方互换时的舰队名称。"
+  },
+  "starfarer.api.jar#000393": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000047", "method_000076", "()V", 150, "%s can outrun other fleet", "{%s} 能逃过其他舰队"], "oldOffset": 343, "disposition": "diagnostic_preserved", "unbound": "双版 resolve @332 → @353 report → System.out.println；只进入标准输出的自动结算诊断正文，按原版保留。", "anchors": [null, null], "flags8": [], "terminals8": [[160, 0, "com/fs/starfarer/api/impl/campaign/BattleAutoresolverPluginImpl#report#(Ljava/lang/String;)V", false]], "candidateWindow": {"matches": 1, "outcome": "window_candidate"}},
+    "evidence8": "RC8 patched 的 BattleAutoresolverPluginImpl.resolve 在 one 为 ENGAGE、two 为 DISENGAGE，且局部开关为真并通过 canOutrunOtherFleet(two,one)的字节码路径会格式化 two.getNameWithFaction()，输出「%s can outrun other fleet」至 report；shadow/result 对应旧译。 但到该处前局部开关初始化为 false，至此没有写入；原生路径不会执行 canOutrunOtherFleet 或该日志。",
+    "evidence9": "RC9 原包和 reviewed 的 resolve 同样检查 one 为 ENGAGE、two 为 DISENGAGE，且允许脱离并通过 canOutrunOtherFleet(two,one)，报告舰队 two 可以跑过对方；report 开关开启才打印到标准输出。 原包和 reviewed 同样先将局部开关设为 false，两个绕行判断前未改变，因此 two 的该分支静态不可达。",
+    "counterexample": "对称分支 #000391 使用舰队 one；两处常量同文但参数和条件相反。 仅看到 canOutrunOtherFleet 调用不足以证明能进入分支；前置局部开关恒为 false。",
+    "recommendation": "维持英文并标记原生路径不可达；若未来上游启用开关，再复核输出用途，不批准写入。",
+    "translation_review": "旧译「{%s} 能逃过其他舰队」表达可以跑过对方；若将来翻译须保留 %s 参数。",
+    "missing": "若重新启用快速脱离开关，须复核双方顺序和提前返回路径。"
+  },
+  "starfarer.api.jar#000519": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000054", "method_000092", "(I)V", 38, "Fleet", "舰队"], "oldOffset": 92, "disposition": "asm", "unbound": "月报 FLEET：保留英文节点名；仅在经原生报表根节点身份核验的 Label 文本实参投影为「舰队」。", "anchors": [null, "starfarer.api.jar#000525"], "flags8": ["field_use"], "terminals8": [[39, 1, "field#com/fs/starfarer/api/campaign/econ/MonthlyReport$FDNode#name#Ljava/lang/String;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "RC8 patched 的 CoreScript.reportEconomyTick 将 Fleet 写入月报 FLEET 节点 name，并设置 custom 标识；shadow/result 对应为「舰队」。",
+    "evidence9": "RC9 仍写 Fleet 到 FLEET 根节点。 MonthlyReportRowDisplayPatch 在最终 Label 创建处，仅对经过原生节点、父子关系和根身份检查的名称投影中文；保留数据节点及排序。",
+    "counterexample": "同名非原生节点和历史中文节点不得套用。",
+    "recommendation": "建议保留英文节点数据，采用现有受节点身份约束的显示专补；不得授权普通替换。",
+    "translation_review": "「舰队」用于 RC8 原名称语义恰当。",
+    "missing": "需验证当月和上月存档中同名非原生根的回退及舰队行显示。"
+  },
+  "starfarer.api.jar#000520": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000054", "method_000092", "(I)V", 73, "Crew payroll", "船员工资"], "oldOffset": 169, "disposition": "asm", "unbound": "月报 FLEET/CREW：原版 RC9 在役英文名称只在最终 Label 文本实参投影；RC8 精确 Crew payroll 按旧语义显示船员工资；历史中文及不明节点原样，存档与原生排序不回写。", "anchors": [null, "starfarer.api.jar#000525"], "flags8": ["field_use"], "terminals8": [[74, 1, "field#com/fs/starfarer/api/campaign/econ/MonthlyReport$FDNode#name#Ljava/lang/String;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "RC8 patched 的 CoreScript.reportEconomyTick 将 Crew payroll 写入月报 CREW 节点 name，并设置 custom 标识；shadow/result 对应为「船员工资」。",
+    "evidence9": "RC9 在 FLEET/CREW 改写 Active-duty crew payroll，另有后备人员工资；reviewed 保持英文。 MonthlyReportRowDisplayPatch 在最终 Label 创建处，仅对经过原生节点、父子关系和根身份检查的名称投影中文；保留数据节点及排序。",
+    "counterexample": "RC9 在役工资不可等同 RC8 未区分的全部船员工资，也不能把备用工资节点误识别为 CREW。",
+    "recommendation": "建议保留英文节点数据，采用现有受节点身份约束的显示专补；不得授权普通替换。",
+    "translation_review": "「船员工资」用于 RC8 原名称语义恰当。RC9 在役项应显示「在役船员工资」，历史 Crew payroll 保持「船员工资」。",
+    "missing": "需验证当月和上月存档中在役、后备与历史合并工资行的排序及回退。"
+  },
+  "starfarer.api.jar#000523": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000054", "method_000092", "(I)V", 195, "Colonies", "殖民地"], "oldOffset": 464, "disposition": "asm", "unbound": "月报 OUTPOSTS：保留经济 tick 写入的英文节点名；原生「殖民地」根行与 #000511 由同一个 Label 显示专补覆盖。", "anchors": [null, "starfarer.api.jar#000525"], "flags8": ["field_use"], "terminals8": [[196, 1, "field#com/fs/starfarer/api/campaign/econ/MonthlyReport$FDNode#name#Ljava/lang/String;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "RC8 patched 的 CoreScript.reportEconomyTick 将 Colonies 写入月报 OUTPOSTS 节点 name，并设置 custom 标识；shadow/result 对应为「殖民地」。",
+    "evidence9": "RC9 仍写 Colonies 到 OUTPOSTS 根节点；另一相同显示名写点是 #000511。 MonthlyReportRowDisplayPatch 在最终 Label 创建处，仅对经过原生节点、父子关系和根身份检查的名称投影中文；保留数据节点及排序。",
+    "counterexample": "同名字面量 #000511 来源不同；同名自定义节点不等于原生 OUTPOSTS。",
+    "recommendation": "建议保留英文节点数据，采用现有受节点身份约束的显示专补；不得授权普通替换。",
+    "translation_review": "「殖民地」用于 RC8 原名称语义恰当。",
+    "missing": "需验证当月和上月存档中OUTPOSTS 根与生产流程初始化行不会重复投影。"
+  },
+  "starfarer.api.jar#001433": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000134", "<clinit>", "()V", 6, "gas giant", "气态巨行星"], "oldOffset": 15, "disposition": "asm", "unbound": "英文控制字段及资格、筛选和 Codex 消费者保持。GenericSpecialItemPlugin.addReqsSection 只在已验证的原生提示中投影着色正文。", "anchors": ["starfarer.api.jar#001432", "starfarer.api.jar#001438"], "flags8": ["field_use"], "terminals8": [[7, 0, "field#com/fs/starfarer/api/impl/campaign/econ/impl/ItemEffectsRepo#GAS_GIANT#Ljava/lang/String;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "RC8 patched 的 ItemEffectsRepo.<clinit> 将「gas giant」赋给 GAS_GIANT，作为安装条件的共享键；shadow/result 将该字段替换为「气态巨行星」。",
+    "evidence9": "RC9 原包与 reviewed 的 GAS_GIANT 都保留「gas giant」，供是否气态巨行星的资格和条件列表使用；GenericSpecialItemPlugin.addReqsSection 的 InstallRequirementDisplayPatch 仅把受检原生提示正文投影为「气态巨行星」。",
+    "counterexample": "PLASMA_DYNAMO 检查行星实体及类型，勿套用无大气条件。Codex 仍依赖原字段。",
+    "recommendation": "保留英文控制字段，使用已限定原生提示生产者与文本范围的显示专补。",
+    "translation_review": "「气态巨行星」贴合是否气态巨行星；译文仅用于显示，须与高亮和未满足条件颜色保持对应。",
+    "missing": "联测原生提示着色与第三方回退，复核行星实体为空时的结果。"
+  },
+  "starfarer.api.jar#001434": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000134", "<clinit>", "()V", 8, "no atmosphere", "没有大气层"], "oldOffset": 20, "disposition": "asm", "unbound": "英文控制字段及资格、筛选和 Codex 消费者保持。GenericSpecialItemPlugin.addReqsSection 只在已验证的原生提示中投影着色正文。", "anchors": ["starfarer.api.jar#001432", "starfarer.api.jar#001438"], "flags8": ["field_use"], "terminals8": [[9, 0, "field#com/fs/starfarer/api/impl/campaign/econ/impl/ItemEffectsRepo#NO_ATMOSPHERE#Ljava/lang/String;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "RC8 patched 的 ItemEffectsRepo.<clinit> 将「no atmosphere」赋给 NO_ATMOSPHERE，作为安装条件的共享键；shadow/result 将该字段替换为「没有大气层」。",
+    "evidence9": "RC9 原包与 reviewed 的 NO_ATMOSPHERE 都保留「no atmosphere」，供无大气条件的资格和条件列表使用；GenericSpecialItemPlugin.addReqsSection 的 InstallRequirementDisplayPatch 仅把受检原生提示正文投影为「没有大气层」。",
+    "counterexample": "SYNCHROTRON、CATALYTIC_CORE 共用该键，不能只处理其中一个。Codex 仍依赖原字段。",
+    "recommendation": "保留英文控制字段，使用已限定原生提示生产者与文本范围的显示专补。",
+    "translation_review": "「没有大气层」贴合无大气条件；译文仅用于显示，须与高亮和未满足条件颜色保持对应。",
+    "missing": "联测原生提示着色与第三方回退，复核初步调查前后 checkSurveyed 分支。"
+  },
+  "starfarer.api.jar#001435": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000134", "<clinit>", "()V", 10, "no extreme weather", "没有极端气候"], "oldOffset": 25, "disposition": "asm", "unbound": "英文控制字段及资格、筛选和 Codex 消费者保持。GenericSpecialItemPlugin.addReqsSection 只在已验证的原生提示中投影着色正文。", "anchors": ["starfarer.api.jar#001432", "starfarer.api.jar#001438"], "flags8": ["field_use"], "terminals8": [[11, 0, "field#com/fs/starfarer/api/impl/campaign/econ/impl/ItemEffectsRepo#NOT_EXTREME_WEATHER#Ljava/lang/String;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "RC8 patched 的 ItemEffectsRepo.<clinit> 将「no extreme weather」赋给 NOT_EXTREME_WEATHER，作为安装条件的共享键；shadow/result 将该字段替换为「没有极端气候」。",
+    "evidence9": "RC9 原包与 reviewed 的 NOT_EXTREME_WEATHER 都保留「no extreme weather」，供排除极端天气的资格和条件列表使用；GenericSpecialItemPlugin.addReqsSection 的 InstallRequirementDisplayPatch 仅把受检原生提示正文投影为「没有极端气候」。",
+    "counterexample": "FULLERENE_SPOOL 另查极端构造活动；通过天气检查不足以安装。Codex 仍依赖原字段。",
+    "recommendation": "保留英文控制字段，使用已限定原生提示生产者与文本范围的显示专补。",
+    "translation_review": "「没有极端气候」贴合排除极端天气；译文仅用于显示，须与高亮和未满足条件颜色保持对应。",
+    "missing": "联测原生提示着色与第三方回退，复核初步调查前后 checkSurveyed 分支。"
+  },
+  "starfarer.api.jar#001436": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000134", "<clinit>", "()V", 12, "no extreme tectonic activity", "没有极端构造活动性"], "oldOffset": 30, "disposition": "asm", "unbound": "英文控制字段及资格、筛选和 Codex 消费者保持。GenericSpecialItemPlugin.addReqsSection 只在已验证的原生提示中投影着色正文。", "anchors": ["starfarer.api.jar#001432", "starfarer.api.jar#001438"], "flags8": ["field_use"], "terminals8": [[13, 0, "field#com/fs/starfarer/api/impl/campaign/econ/impl/ItemEffectsRepo#NOT_EXTREME_TECTONIC_ACTIVITY#Ljava/lang/String;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "RC8 patched 的 ItemEffectsRepo.<clinit> 将「no extreme tectonic activity」赋给 NOT_EXTREME_TECTONIC_ACTIVITY，作为安装条件的共享键；shadow/result 将该字段替换为「没有极端构造活动性」。",
+    "evidence9": "RC9 原包与 reviewed 的 NOT_EXTREME_TECTONIC_ACTIVITY 都保留「no extreme tectonic activity」，供排除极端地质构造活动的资格和条件列表使用；GenericSpecialItemPlugin.addReqsSection 的 InstallRequirementDisplayPatch 仅把受检原生提示正文投影为「没有极端构造活动性」。",
+    "counterexample": "与天气条件共属 FULLERENE_SPOOL，仍独立检查 EXTREME_TECTONIC_ACTIVITY。Codex 仍依赖原字段。",
+    "recommendation": "保留英文控制字段，使用已限定原生提示生产者与文本范围的显示专补。",
+    "translation_review": "「没有极端构造活动性」贴合排除极端地质构造活动；译文仅用于显示，须与高亮和未满足条件颜色保持对应。",
+    "missing": "联测原生提示着色与第三方回退，复核初步调查前后 checkSurveyed 分支。"
+  },
+  "starfarer.api.jar#001437": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000134", "<clinit>", "()V", 14, "no transplutonic ore deposits", "无稀有矿石矿床"], "oldOffset": 35, "disposition": "asm", "unbound": "英文控制字段及资格、筛选和 Codex 消费者保持。GenericSpecialItemPlugin.addReqsSection 只在已验证的原生提示中投影着色正文。", "anchors": ["starfarer.api.jar#001432", "starfarer.api.jar#001438"], "flags8": ["field_use"], "terminals8": [[15, 0, "field#com/fs/starfarer/api/impl/campaign/econ/impl/ItemEffectsRepo#NO_TRANSPLUTONIC_ORE_DEPOSITS#Ljava/lang/String;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "RC8 patched 的 ItemEffectsRepo.<clinit> 将「no transplutonic ore deposits」赋给 NO_TRANSPLUTONIC_ORE_DEPOSITS，作为安装条件的共享键；shadow/result 将该字段替换为「无稀有矿石矿床」。",
+    "evidence9": "RC9 原包与 reviewed 的 NO_TRANSPLUTONIC_ORE_DEPOSITS 都保留「no transplutonic ore deposits」，供不得存在稀有矿床的资格和条件列表使用；GenericSpecialItemPlugin.addReqsSection 的 InstallRequirementDisplayPatch 仅把受检原生提示正文投影为「无稀有矿石矿床」。",
+    "counterexample": "SOIL_NANITES 对应五档 RARE_ORE_*；挥发物是另一项要求。Codex 仍依赖原字段。",
+    "recommendation": "保留英文控制字段，使用已限定原生提示生产者与文本范围的显示专补。",
+    "translation_review": "「无稀有矿石矿床」贴合不得存在稀有矿床；译文仅用于显示，须与高亮和未满足条件颜色保持对应。",
+    "missing": "联测原生提示着色与第三方回退，复核完全调查前后 checkSurveyed 分支。"
+  },
+  "starfarer.api.jar#002776": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000255", "method_000697", "(Ljava/lang/String;Ljava/lang/Object;)V", 298, " for ", "所提供的信息，并在"], "oldOffset": 770, "disposition": "merged", "unbound": ["历史学家句段在 RC9 与 #002777 合流。"], "anchors": ["starfarer.api.jar#002775", "starfarer.api.jar#002779"], "flags8": [], "terminals8": [[306, 1, "com/fs/starfarer/api/campaign/TextPanelAPI#addPara#(Ljava/lang/String;)Lcom/fs/starfarer/api/ui/LabelAPI;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "RC8 patched 的 HistorianBarEvent.optionSelected 在结束谈话时拼接 #002775「You thank 」+ getHimOrHer + 本键「 for 」+ getHisOrHer + #002777「 the information and get up to leave.」，传 TextPanelAPI.addPara；shadow/result 按旧译拼接。",
+    "evidence9": "RC9 原包将后两英文片段合为「 for the information and get up to leave.」，删除 getHisOrHer；reviewed 为「你感谢了」+ 宾格人称 +「提供的信息，随后起身离开。」。",
+    "counterexample": "旧版 #002776 译为「所提供的信息，并在」，依赖紧随的所属代词和 #002777「的目视下转身离开。」；RC9 已无该代词。",
+    "recommendation": "按 RC9 完整新句核对现有译文，保留合流处置，不继承单独旧词段。",
+    "translation_review": "RC9 审阅句意为感谢对方提供信息后离开，与新版原意一致；旧译加入「目视下」无法直接拼到新版。",
+    "missing": "与 #002775、改源 #002777 联审不同人称及返回对话后进入 END_CONVERSATION 的整句。"
+  },
+  "starfarer.api.jar#003089": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000273", "method_000757", "(Lcom/fs/starfarer/api/ui/CustomPanelAPI;FF)V", 258, "Monthly factors", "每月因素"], "oldOffset": 625, "disposition": "stock_hidden_control", "unbound": ["BaseEventIntel.createLargeDescription RC8 @258→beginTable2 @278，RC9 @285→@305；两版均传 showHeader=false。真实 UITable 表头不透明度为 0，渲染跳过子控件。保留原文作为随机列 ID 前缀，不引入专用 ASM。"], "anchors": ["starfarer.api.jar#003088", "starfarer.api.jar#003092"], "flags8": ["array_store"], "terminals8": [[259, 2, "opcode#83", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "RC8 patched 的 BaseEventIntel.createLargeDescription 将「Monthly factors」作为月度表第一列传给 beginTable2，showHeader=false；shadow/result 该位置为「每月因素」。 RC8 原生 UITable.setShowHeader(false) 将表头控件透明度置零。",
+    "evidence9": "RC9 原包与 reviewed 的月度表第一列仍为「Monthly factors」，beginTable2 仍关闭表头。StandardTooltipV2Expandable.beginTable2 转发参数至 beginTable，后者以表头文字加随机数生成列 ID，并将 false 交给 UITable.setShowHeader；RC9 原包与 reviewed 的该方法把表头透明度置零。columns[0] 进入 setShowHeader(false) 的表；排除一次性因素。",
+    "counterexample": "#003088 是可见的同名 section heading；同名或同方法并不代表显示用途相同。",
+    "recommendation": "保留英文隐藏表头及列 ID，不新增普通替换或专补。",
+    "translation_review": "「每月因素」语义可理解，但此处是隐藏表头；可见标题须按其独立键处理。",
+    "missing": "若更换表格实现或显示表头，须重新验证列 ID 与透明度，并区分可见标题、空表提示和行内进度。"
+  },
+  "starfarer.api.jar#003090": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000273", "method_000757", "(Lcom/fs/starfarer/api/ui/CustomPanelAPI;FF)V", 271, "Progress", "进展"], "oldOffset": 646, "disposition": "stock_hidden_control", "unbound": ["BaseEventIntel.createLargeDescription RC8 @271→beginTable2 @278，RC9 @298→@305；两版均传 showHeader=false。真实 UITable 表头不透明度为 0，渲染跳过子控件。保留原文作为随机列 ID 前缀，不引入专用 ASM。"], "anchors": ["starfarer.api.jar#003088", "starfarer.api.jar#003092"], "flags8": ["array_store"], "terminals8": [[272, 2, "opcode#83", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "RC8 patched 的 BaseEventIntel.createLargeDescription 将「Progress」作为月度表第二列传给 beginTable2，showHeader=false；shadow/result 该位置为「进展」。 RC8 原生 UITable.setShowHeader(false) 将表头控件透明度置零。",
+    "evidence9": "RC9 原包与 reviewed 的月度表第二列仍为「Progress」，beginTable2 仍关闭表头。StandardTooltipV2Expandable.beginTable2 转发参数至 beginTable，后者以表头文字加随机数生成列 ID，并将 false 交给 UITable.setShowHeader；RC9 原包与 reviewed 的该方法把表头透明度置零。columns[2] 进入 setShowHeader(false) 的表；排除一次性因素。",
+    "counterexample": "#003094 同文但属于一次性表；同名或同方法并不代表显示用途相同。",
+    "recommendation": "保留英文隐藏表头及列 ID，不新增普通替换或专补。",
+    "translation_review": "「进展」语义可理解，但此处是隐藏表头；可见标题须按其独立键处理。",
+    "missing": "若更换表格实现或显示表头，须重新验证列 ID 与透明度，并区分可见标题、空表提示和行内进度。"
+  },
+  "starfarer.api.jar#003093": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000273", "method_000757", "(Lcom/fs/starfarer/api/ui/CustomPanelAPI;FF)V", 395, "One-time factors", "一次性因素"], "oldOffset": 943, "disposition": "stock_hidden_control", "unbound": ["BaseEventIntel.createLargeDescription RC8 @395→beginTable2 @415，RC9 @422→@442；两版均传 showHeader=false。真实 UITable 表头不透明度为 0，渲染跳过子控件。保留原文作为随机列 ID 前缀，不引入专用 ASM。"], "anchors": ["starfarer.api.jar#003092", null], "flags8": ["array_store"], "terminals8": [[396, 2, "opcode#83", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "RC8 patched 的 BaseEventIntel.createLargeDescription 将「One-time factors」作为一次性表第一列传给 beginTable2，showHeader=false；shadow/result 该位置为「一次性因素」。 RC8 原生 UITable.setShowHeader(false) 将表头控件透明度置零。",
+    "evidence9": "RC9 原包与 reviewed 的一次性表第一列仍为「One-time factors」，beginTable2 仍关闭表头。StandardTooltipV2Expandable.beginTable2 转发参数至 beginTable，后者以表头文字加随机数生成列 ID，并将 false 交给 UITable.setShowHeader；RC9 原包与 reviewed 的该方法把表头透明度置零。columns[0] 进入 setShowHeader(false) 的表；反向遍历，仅保留一次性因素。",
+    "counterexample": "#003092 是附近可见标题；同名或同方法并不代表显示用途相同。",
+    "recommendation": "保留英文隐藏表头及列 ID，不新增普通替换或专补。",
+    "translation_review": "「一次性因素」语义可理解，但此处是隐藏表头；可见标题须按其独立键处理。",
+    "missing": "若更换表格实现或显示表头，须重新验证列 ID 与透明度，并区分可见标题、空表提示和行内进度。"
+  },
+  "starfarer.api.jar#003094": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000273", "method_000757", "(Lcom/fs/starfarer/api/ui/CustomPanelAPI;FF)V", 408, "Progress", "进展"], "oldOffset": 964, "disposition": "stock_hidden_control", "unbound": ["BaseEventIntel.createLargeDescription RC8 @408→beginTable2 @415，RC9 @435→@442；两版均传 showHeader=false。真实 UITable 表头不透明度为 0，渲染跳过子控件。保留原文作为随机列 ID 前缀，不引入专用 ASM。"], "anchors": ["starfarer.api.jar#003092", null], "flags8": ["array_store"], "terminals8": [[409, 2, "opcode#83", false]], "candidateWindow": {"matches": 1, "outcome": "window_candidate"}},
+    "evidence8": "RC8 patched 的 BaseEventIntel.createLargeDescription 将「Progress」作为一次性表第二列传给 beginTable2，showHeader=false；shadow/result 该位置为「进展」。 RC8 原生 UITable.setShowHeader(false) 将表头控件透明度置零。",
+    "evidence9": "RC9 原包与 reviewed 的一次性表第二列仍为「Progress」，beginTable2 仍关闭表头。StandardTooltipV2Expandable.beginTable2 转发参数至 beginTable，后者以表头文字加随机数生成列 ID，并将 false 交给 UITable.setShowHeader；RC9 原包与 reviewed 的该方法把表头透明度置零。columns[2] 进入 setShowHeader(false) 的表；反向遍历，仅保留一次性因素。",
+    "counterexample": "#003090 同文但属于月度表；同名或同方法并不代表显示用途相同。",
+    "recommendation": "保留英文隐藏表头及列 ID，不新增普通替换或专补。",
+    "translation_review": "「进展」语义可理解，但此处是隐藏表头；可见标题须按其独立键处理。",
+    "missing": "若更换表格实现或显示表头，须重新验证列 ID 与透明度，并区分可见标题、空表提示和行内进度。"
+  },
+  "starfarer.api.jar#004813": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000466", "method_001217", "(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z", 159, "Go to the location deep in the Abyss and discover what the Sensor Array found.", "前往深渊深处的地点，探查传感器阵列发现了什么。"], "oldOffset": 370, "disposition": "overwritten_or_unused", "unbound": ["两版后半都再次比较同一个 currentStage == GO_TO_LOCATION；前半相同条件命中后 addPara 并 IRETURN（RC8 @76 判断/@85 返回；RC9 @94 判断/@103 返回）。复用同一 this.currentStage，期间无本字段写入。仅静态可达框架会报告后半 addPara；真实顺序不可能到其真分支。已单独定位首个活点 #004806。"], "anchors": ["starfarer.api.jar#004809", "starfarer.api.jar#004814"], "flags8": [], "terminals8": [[162, 1, "com/fs/starfarer/api/ui/TooltipMakerAPI#addPara#(Ljava/lang/String;Ljava/awt/Color;F)Lcom/fs/starfarer/api/ui/LabelAPI;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "RC8 patched 的 GADetectHyperspaceOddity.addNextStepText 先比较 GO_TO_LOCATION，命中后 addPara 并返回；后段再次比较相同 currentStage 才使用本键。shadow/result 中该后段为旧译。",
+    "evidence9": "RC9 原包与 reviewed 同样先在 GO_TO_LOCATION 活分支显示提示并返回，后段再次检查同一字段；两次比较间无此字段写入。活跃 #004806 的英文改为「to discover」，后段仍为「and discover」。 reviewed 的后段仍为英文，活点显示中文。",
+    "counterexample": "#004806 是先执行的活点；同类其他阶段分支可用，不代表本键第二次 GO_TO_LOCATION 真分支可达。",
+    "recommendation": "保留后段不可达处置，活跃提示按 #004806 单独审查。",
+    "translation_review": "旧译「前往深渊深处的地点，探查传感器阵列发现了什么。」语义合理；本条不可据此用于替换活点。",
+    "missing": "换版复核前次命中是否仍返回；VISIT_ELEK 的 Found mysterious coordinates 另查新增，不占本键。"
+  },
+  "starfarer.api.jar#004816": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000466", "method_001217", "(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z", 191, " at the Galatia Academy.", " 院士在 Galatia 学院会面。"], "oldOffset": 440, "disposition": "overwritten_or_unused", "unbound": ["RC8 与 RC9 的 addNextStepText 两次判断同一 RETURN_TO_ELEK 阶段。首个分支显示相同句并直接 IRETURN，后段比较不可到达；活跃版本 #004811/#004812 已独立迁移。"], "anchors": ["starfarer.api.jar#004814", null], "flags8": [], "terminals8": [[196, 1, "com/fs/starfarer/api/ui/TooltipMakerAPI#addPara#(Ljava/lang/String;Ljava/awt/Color;F)Lcom/fs/starfarer/api/ui/LabelAPI;", false]], "candidateWindow": {"matches": 1, "outcome": "window_candidate"}},
+    "evidence8": "RC8 patched 的 addNextStepText 先判断 RETURN_TO_ELEK，拼接人物名及「 at the Galatia Academy.」后 addPara 并返回；后段第二次同阶段判断才使用本键。shadow/result 有旧译。",
+    "evidence9": "RC9 原包和 reviewed 的同阶段先行分支仍直接返回；其后再次判断同一 currentStage 才到本键，两次判断间无字段写入。 reviewed 的后段仍为英文，先行活点的学院片段显示中文。",
+    "counterexample": "活跃 #004811/#004812 与本键同属学院句段，不能因相同字面或 addPara 消费端就认定后段可达。",
+    "recommendation": "保留后段不可达处置，活跃句段单独处理。",
+    "translation_review": "旧译「 院士在 Galatia 学院会面。」是接在人名后的片段，须与前缀连读；后段当前不可达。",
+    "missing": "保持与 #004815 成对排除；若阶段赋值或前置返回改变，须重查姓名和学院后缀的整句。"
+  },
+  "starfarer.api.jar#006139": {
+    "context": {"rc8": ["shadow/starfarer_api/class_000625", "method_001606", "(Lcom/fs/starfarer/api/characters/MutableCharacterStatsAPI;Lcom/fs/starfarer/api/characters/SkillSpecAPI;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;F)V", 59, "+%s ship top speed (maximum: %s)", "+{%s} 舰船最高航速 (最高：{%s})"], "oldOffset": 118, "disposition": "retired_use", "unbound": ["RC8 数值由 computeAndCacheThresholdBonus 使用 cg_top_speed 与 TOP_SPEED_PERCENT 计算，写入舰船最高速度提示。RC9 对应行由 getDamageReduction 和 DAMAGE_REDUCTION_PERCENT 生成战机承伤提示；新效果应另立词条。"], "anchors": [null, "starfarer.api.jar#006140"], "flags8": [], "terminals8": [[91, 1, "com/fs/starfarer/api/ui/TooltipMakerAPI#addPara#(Ljava/lang/String;FLjava/awt/Color;Ljava/awt/Color;[Ljava/lang/String;)Lcom/fs/starfarer/api/ui/LabelAPI;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "RC8 patched 的 CarrierGroup$Level1.createCustomDescription 使用 cg_top_speed、TOP_SPEED_PERCENT 与 computeAndCacheThresholdBonus 算出最高航速和上限，传 addPara；shadow/result 为旧译。",
+    "evidence9": "RC9 原包和 reviewed 相应技能行改用 getDamageReduction 与 DAMAGE_REDUCTION_PERCENT，文本为舰载战机承受伤害减少及上限；旧航速文案在该处已消失。 reviewed 的新减伤文本仍为英文，尚无该处译文。上限由航速 10 改为减伤 40；Level2.apply 针对 ALL_FIGHTERS 的承伤倍率，残留 TOP_SPEED_PERCENT 声明不构成旧用途。",
+    "counterexample": "同为两个 %s 和相同 addPara 重载，作用对象、符号及数值来源均已改变；相邻 #006138 的整备效果仍保留。",
+    "recommendation": "旧舰船航速用途标记退役；RC9 战机减伤另立和审查，不继承旧译。",
+    "translation_review": "旧译「+{%s} 舰船最高航速 (最高：{%s})」反映旧用途，不能描述减伤；核对新句两个数值与正负号。",
+    "missing": "新减伤提示仍为英文，须单独检查新键覆盖及军官倍率，勿连带核销 #006140、#006141。"
+  },
+  "starfarer_obf.jar#000382": {
+    "context": {"rc8": ["shadow/starfarer_obf/class_000041", "method_000101", "()V", 36, "Orders", "订单"], "oldOffset": 72, "disposition": "retired_use", "unbound": ["RC8 命令页在 Colonies 与 Income 之间为 Orders 另建标签（@36→@41→@42），RC9 同页直接从 Colonies 到 Income，无该页签实例。"], "anchors": ["starfarer_obf.jar#000381", null], "flags8": [], "terminals8": [[41, 0, "com/fs/starfarer/ui/Q#o00000#(Ljava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/ui/Alignment;Lcom/fs/starfarer/api/ui/CutStyle;Lcom/fs/starfarer/ui/U;)Lcom/fs/starfarer/ui/n;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "F.interface.void 命令页 Orders 位于 Colonies 与 Income 之间，构造标签 @36→@41。",
+    "evidence9": "RC9 原包 command/F 的命令页构造依次建立 Colonies、Income、Doctrine & blueprints，未创建 Orders；reviewed 同样无该页签。",
+    "counterexample": "其他界面的 Orders 与本命令页无关。",
+    "recommendation": "支持 retired_use，不迁移此位置。",
+    "translation_review": "旧译“订单”用于命令页标题可能有歧义，当前无同一页签可投射。",
+    "missing": "若恢复 Orders，须按新建页签的动作与位置复核标题，不能复用其他界面的同文。"
+  },
+  "starfarer_obf.jar#001066": {
+    "context": {"rc8": ["shadow/starfarer_obf/class_000100", "<init>", "(Lcom/fs/starfarer/ui/interfacenew;Lcom/fs/starfarer/ui/oo0O$o;)V", 91, "Delete", "删除"], "oldOffset": 172, "disposition": "retired_save", "unbound": ["Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。"], "anchors": ["starfarer_obf.jar#001065", "starfarer_obf.jar#001068"], "flags8": [], "terminals8": [[96, 0, "com/fs/starfarer/ui/Q#o00000#(Ljava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/ui/Alignment;Lcom/fs/starfarer/api/ui/CutStyle;Lcom/fs/starfarer/ui/U;)Lcom/fs/starfarer/ui/n;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "LoadGameDialogOld.<init> 旧读档界面构造 Delete 按钮 @91→@96，相邻 #001067 为返回。",
+    "evidence9": "RC9 原包 Old 构造器将 Delete 传入按钮工厂并保存按钮实例，紧接 Load、Go Back；reviewed 的 Old 反汇编与原包一致。既有 baseline_audit 的 Windows 原版扫描显示 Old 全族无族外引用，标题与战役入口使用 LoadGameDialog；不覆盖第三方 MOD。",
+    "counterexample": "旧类仍有实际代码，不等于类被删除；现行 Delete 也不是该实例。",
+    "recommendation": "支持 retired_save；不向旧界面普通写入。",
+    "translation_review": "删除语义可接受。",
+    "missing": "扫描限 Windows 原版直接引用；若要扩展至插件或反射调用，须另证旧按钮回调。"
+  },
+  "starfarer_obf.jar#001067": {
+    "context": {"rc8": ["shadow/starfarer_obf/class_000100", "<init>", "(Lcom/fs/starfarer/ui/interfacenew;Lcom/fs/starfarer/ui/oo0O$o;)V", 99, "Go Back", "返回"], "oldOffset": 190, "disposition": "retired_save", "unbound": ["Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。"], "anchors": ["starfarer_obf.jar#001065", "starfarer_obf.jar#001068"], "flags8": [], "terminals8": [[104, 0, "com/fs/starfarer/ui/Q#o00000#(Ljava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/ui/Alignment;Lcom/fs/starfarer/api/ui/CutStyle;Lcom/fs/starfarer/ui/U;)Lcom/fs/starfarer/ui/n;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "LoadGameDialogOld.<init> 旧读档界面构造 Go Back 按钮 @99→@104，相邻 #001066 为删除。",
+    "evidence9": "RC9 原包 Old 构造器将 Go Back 传入按钮工厂并保存按钮实例，前邻为 Delete；reviewed 的 Old 反汇编与原包一致。既有 baseline_audit 的 Windows 原版扫描显示 Old 全族无族外引用，标题与战役入口使用 LoadGameDialog；不覆盖第三方 MOD。",
+    "counterexample": "Go Back 和 Delete 为不同按钮，不能仅凭相同工厂归并。",
+    "recommendation": "支持 retired_save；不向旧界面普通写入。",
+    "translation_review": "返回语义可接受。",
+    "missing": "扫描限 Windows 原版直接引用；若要扩展至插件或反射调用，须另证旧按钮回调。"
+  },
+  "starfarer_obf.jar#001078": {
+    "context": {"rc8": ["shadow/starfarer_obf/class_000101", "method_000202", "(Z)V", 421, "This save is using a normal mod that is no longer enabled. It is unlikely to load properly until that mod is re-enabled.", "由于此存档所使用的 普通 MOD 未被激活，在重新启用该 MOD 前，该存档将有可能无法加载。"], "oldOffset": 953, "disposition": "retired_save", "unbound": ["Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。"], "anchors": ["starfarer_obf.jar#001077", "starfarer_obf.jar#001081"], "flags8": [], "terminals8": [[424, 1, "com/fs/starfarer/campaign/save/LoadGameDialogOld$3#addPara#(Ljava/lang/String;Ljava/awt/Color;F)Lcom/fs/starfarer/ui/d;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "LoadGameDialogOld$3.createImpl 旧读档详情 @421→@424 警告普通 mod 未启用，毗邻 #001079 工具 mod 提示。",
+    "evidence9": "RC9 原包 Old$3 的 createImpl 比较存档 mod 与启用列表：缺失且非 TC、非 utility 时置普通 mod 标志，随后以负面色 addPara；reviewed 同方法未改。既有 baseline_audit 的 Windows 原版扫描显示 Old 全族无族外引用，标题与战役入口使用 LoadGameDialog；不覆盖第三方 MOD。",
+    "counterexample": "TC 缺失与 utility 缺失分别触发相邻警告，三个标志可并存。",
+    "recommendation": "支持 retired_save；现行槽警告 #001063–001064 单独处理。",
+    "translation_review": "旧译“有可能无法加载”弱于 unlikely to load properly，建议“很可能无法正常加载”。",
+    "missing": "扫描限 Windows 原版直接引用；若要扩展至插件或反射调用，须另证旧模组警告的触发条件。"
+  },
+  "starfarer_obf.jar#001079": {
+    "context": {"rc8": ["shadow/starfarer_obf/class_000101", "method_000202", "(Z)V", 429, "This save is using a utility mod that is no longer enabled. However, it should work properly without that mod being enabled.", "该存档一些 通用 功能性 Mod 未被激活，但是，即便不激活这些 Mod，该存档也能正常加载。"], "oldOffset": 968, "disposition": "retired_save", "unbound": ["Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。"], "anchors": ["starfarer_obf.jar#001077", "starfarer_obf.jar#001081"], "flags8": [], "terminals8": [[432, 1, "com/fs/starfarer/campaign/save/LoadGameDialogOld$3#addPara#(Ljava/lang/String;Ljava/awt/Color;F)Lcom/fs/starfarer/ui/d;", false]], "candidateWindow": {"matches": 2, "outcome": "already_candidate"}},
+    "evidence8": "LoadGameDialogOld$3.createImpl 旧读档详情 @429→@432 提示 utility mod 未启用但应可正常工作，相邻普通 mod 与全转换 mod 警告。",
+    "evidence9": "RC9 原包 Old$3 的 createImpl 对缺失且 utility 的存档 mod 置独立标志，随后用普通高亮色 addPara；reviewed 同方法未改。既有 baseline_audit 的 Windows 原版扫描显示 Old 全族无族外引用，标题与战役入口使用 LoadGameDialog；不覆盖第三方 MOD。",
+    "counterexample": "普通 mod 缺失走负面色；不能把 utility 的 should 当成绝对保证。",
+    "recommendation": "支持 retired_save；现行槽警告 #001063–001064 单独处理。",
+    "translation_review": "旧译“也能正常加载”过于确定，建议“应仍能正常运行”。",
+    "missing": "扫描限 Windows 原版直接引用；若要扩展至插件或反射调用，须另证旧模组警告的触发条件。"
+  },
+  "starfarer_obf.jar#001080": {
+    "context": {"rc8": ["shadow/starfarer_obf/class_000101", "method_000202", "(Z)V", 437, "Starsector is running with a total conversion mod that is not used by this save. The save is extremely unlikely to load properly.", "由于 Starsector 正在使用该存档没启用的独立 MOD，该存档极有可能无法加载。"], "oldOffset": 983, "disposition": "retired_save", "unbound": ["Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。"], "anchors": ["starfarer_obf.jar#001077", "starfarer_obf.jar#001081"], "flags8": [], "terminals8": [[440, 1, "com/fs/starfarer/campaign/save/LoadGameDialogOld$3#addPara#(Ljava/lang/String;Ljava/awt/Color;F)Lcom/fs/starfarer/ui/d;", false]], "candidateWindow": {"matches": 2, "outcome": "already_candidate"}},
+    "evidence8": "LoadGameDialogOld$3.createImpl 旧读档详情 @437→@440 警告当前全转换 mod 未用于该存档，相邻 #001079 为工具 mod。",
+    "evidence9": "RC9 原包 Old$3 的 createImpl 遍历当前启用 mod，排除已在存档中的项与 utility；新增 TC 置独立标志，再以负面色 addPara；reviewed 同方法未改。既有 baseline_audit 的 Windows 原版扫描显示 Old 全族无族外引用，标题与战役入口使用 LoadGameDialog；不覆盖第三方 MOD。",
+    "counterexample": "存档所需 TC 未启用是相邻的反向情况；新加普通 mod 亦有独立提示。",
+    "recommendation": "支持 retired_save；现行槽警告 #001063–001064 单独处理。",
+    "translation_review": "“独立 MOD”术语宜与项目统一；“极有可能无法正常加载”贴近原意。",
+    "missing": "扫描限 Windows 原版直接引用；若要扩展至插件或反射调用，须另证旧模组警告的触发条件。"
+  },
+  "starfarer_obf.jar#001087": {
+    "context": {"rc8": ["shadow/starfarer_obf/class_000102", "<init>", "(Lshadow/starfarer_obf/class_000100;Lshadow/starfarer_obf/class_000105;)V", 208, ", ", "，"], "oldOffset": 458, "disposition": "retired_save", "unbound": ["Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。"], "anchors": ["starfarer_obf.jar#001086", "starfarer_obf.jar#001088"], "flags8": [], "terminals8": [[212, 0, "com/fs/starfarer/ui/d#createSmallInsigniaLabel#(Ljava/lang/String;Lcom/fs/starfarer/api/ui/Alignment;)Lcom/fs/starfarer/ui/d;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "LoadGameDialogOld$o.<init> 旧槽构造器将 Cycle、周期数和 #001087 拼成小标签，后接 Month 与 Day。",
+    "evidence9": "RC9 原包 Old$o 构造器将 Cycle、getCycle 和此逗号拼成小标签，接着将 Month 标签和 Day 标签依次 appendLabel；reviewed 同方法未改。既有 baseline_audit 的 Windows 原版扫描显示 Old 全族无族外引用，标题与战役入口使用 LoadGameDialog；不覆盖第三方 MOD。",
+    "counterexample": "#001089 逗号属于 Month 小标签，虽共用常量池字符串仍是不同加载点。",
+    "recommendation": "支持 retired_save；现行槽日期标签另行处理。",
+    "translation_review": "“，”作为周期标签末尾标点可理解，实际日期排版未验证。",
+    "missing": "扫描限 Windows 原版直接引用；若要扩展至插件或反射调用，须另证旧槽日期的完整布局。"
+  },
+  "starfarer_obf.jar#001089": {
+    "context": {"rc8": ["shadow/starfarer_obf/class_000102", "<init>", "(Lshadow/starfarer_obf/class_000100;Lshadow/starfarer_obf/class_000105;)V", 235, ", ", "，"], "oldOffset": 529, "disposition": "retired_save", "unbound": ["Windows 原版存读档不再调用旧界面；现行槽标签已另行试写。"], "anchors": ["starfarer_obf.jar#001088", "starfarer_obf.jar#001090"], "flags8": [], "terminals8": [[239, 0, "com/fs/starfarer/ui/d#createSmallInsigniaLabel#(Ljava/lang/String;Lcom/fs/starfarer/api/ui/Alignment;)Lcom/fs/starfarer/ui/d;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "LoadGameDialogOld$o.<init> 旧槽构造器将 Month、月份数和 #001089 拼成小标签，前后为 Cycle 与 Day。",
+    "evidence9": "RC9 原包 Old$o 构造器将 Month、getMonth 和此逗号拼成小标签，前后分别为 Cycle 和 Day 标签，三者按顺序 appendLabel；reviewed 同方法未改。既有 baseline_audit 的 Windows 原版扫描显示 Old 全族无族外引用，标题与战役入口使用 LoadGameDialog；不覆盖第三方 MOD。",
+    "counterexample": "#001087 是 Cycle 末尾逗号，不应以共用常量池等同使用点。",
+    "recommendation": "支持 retired_save；现行槽日期标签另行处理。",
+    "translation_review": "“，”作为月份标签末尾标点可理解，实际日期排版未验证。",
+    "missing": "扫描限 Windows 原版直接引用；若要扩展至插件或反射调用，须另证旧槽日期的完整布局。"
+  },
+  "starfarer_obf.jar#001943": {
+    "context": {"rc8": ["shadow/starfarer_obf/class_000195", "method_000336", "()V", 182, ", ", "}，"], "oldOffset": 442, "disposition": "asm", "unbound": ["殖民地威胁段由局部 ASM 重新组成自然中文；在当前标签的实际排版字符范围设置势力色与负面色。保留受委任分支、势力名获取和全局渲染器。"], "anchors": ["starfarer_obf.jar#001942", "starfarer_obf.jar#001945"], "flags8": [], "terminals8": [[197, 1, "com/fs/starfarer/ui/impl/StandardTooltipV2Expandable#addPara#(Ljava/lang/String;FLjava/awt/Color;[Ljava/lang/String;)Lcom/fs/starfarer/ui/d;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "g.createUI 殖民地威胁段 @182 为逗号，与 #001942 前段和 #001944 末段拼接，@197 addPara。",
+    "evidence9": "RC9 原包 marketinfo/privatesuper.createUI：getClaimingFaction 非空且委任势力不同时，阵营名后接逗号和 #001944，addPara 后高亮阵营及危险语；reviewed 改为“该星系由”＋阵营＋“控制。在这里建立的殖民地很可能在”＋“短期内被摧毁。”，调用局部高亮处理并保留两色。",
+    "counterexample": "同一逗号常量还用于受委任者可建立殖民地分支，该分支不能误套威胁文本。",
+    "recommendation": "支持 asm 整组处置，不单独写入逗号。",
+    "translation_review": "旧“}，”依赖旧标记；reviewed 的完整中文句自然，需实测排版与颜色。",
+    "missing": "与 #001942 及另一路 #001940 联测委任、长势力名折行及危险语双色范围。"
+  },
+  "starfarer_obf.jar#001944": {
+    "context": {"rc8": ["shadow/starfarer_obf/class_000195", "method_000336", "()V", 184, "and a colony established here would likely be eradicated in short order.", "如果在此建立殖民地，将很有可能在 {短期内遭到根除}。"], "oldOffset": 448, "disposition": "asm", "unbound": ["殖民地威胁段由局部 ASM 重新组成自然中文；在当前标签的实际排版字符范围设置势力色与负面色。保留受委任分支、势力名获取和全局渲染器。"], "anchors": ["starfarer_obf.jar#001942", "starfarer_obf.jar#001945"], "flags8": [], "terminals8": [[197, 1, "com/fs/starfarer/ui/impl/StandardTooltipV2Expandable#addPara#(Ljava/lang/String;FLjava/awt/Color;[Ljava/lang/String;)Lcom/fs/starfarer/ui/d;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "g.createUI 殖民地威胁段 @184 为殖民地可能很快遭根除的末句，与 #001943 共用段落。",
+    "evidence9": "RC9 原包 marketinfo/privatesuper.createUI 在有宣称势力且玩家受委任势力不同时，将 #001942、阵营名、#001943 和本末句交给 addPara，再设置势力与危险语两种高亮色；reviewed 重组中文并使用局部高亮。",
+    "counterexample": "受委任分支提示获准建立殖民地，不能使用本警告。",
+    "recommendation": "支持 asm 整组处置，不单独写入末句。",
+    "translation_review": "reviewed“很可能在短期内被摧毁”保留原句概率与时效，阵营色和负面色需实测。",
+    "missing": "与 #001942 及另一路 #001940 联测委任、长势力名折行及危险语双色范围。"
+  },
+  "starfarer_obf.jar#002971": {
+    "context": {"rc8": ["shadow/starfarer_obf/class_000316", "method_000542", "(Ljava/lang/String;)Lcom/fs/starfarer/coreui/k$oo;", 250, " point to make elite", "点 来将其升级成 精英技能"], "oldOffset": 556, "disposition": "asm", "unbound": ["技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。"], "anchors": ["starfarer_obf.jar#002970", "starfarer_obf.jar#002972"], "flags8": ["field_use"], "terminals8": [[253, 1, "field#com/fs/starfarer/coreui/k$oo#Ó00000#Ljava/lang/String;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "k.getRequirementsText @250 接 #002970 前缀及 STORY，@253 写字段并在较早无故事点分支返回。",
+    "evidence9": "RC9 原包 coreui/ooO0.getRequirementsText 在技能等级大于零且小于 10、无故事点时拼 Requires a＋STORY＋本片段，赋结果字段、设负面色并返回；reviewed 直接赋“需要一个故事点才能将其升级为精英技能”。专项 JRE 记录该分支高亮数组为空。",
+    "counterexample": "#002978 同文却在更晚的下层技能点、技能点条件通过后才检查；#002968 是花费分支。",
+    "recommendation": "支持技能 ASM 与 #002970 整句处理。",
+    "translation_review": "reviewed 整句清楚，保留一个故事点与精英升级语义。",
+    "missing": "联测有无故事点及技能等级边界，确认与另一处同文的提前返回、负面色及高亮数组。"
+  },
+  "starfarer_obf.jar#002978": {
+    "context": {"rc8": ["shadow/starfarer_obf/class_000316", "method_000542", "(Ljava/lang/String;)Lcom/fs/starfarer/coreui/k$oo;", 312, " point to make elite", "点 来将其升级成 精英技能"], "oldOffset": 697, "disposition": "asm", "unbound": ["技能故事点显示由专用 ASM 覆盖，详见 jar_v3_skill_special_evidence.tsv。"], "anchors": ["starfarer_obf.jar#002977", null], "flags8": ["field_use"], "terminals8": [[315, 1, "field#com/fs/starfarer/coreui/k$oo#Ó00000#Ljava/lang/String;", false]], "candidateWindow": {"matches": 1, "outcome": "window_candidate"}},
+    "evidence8": "k.getRequirementsText @312 接 #002977 与 STORY，@315 写字段，末尾回退分支返回。",
+    "evidence9": "RC9 原包 coreui/ooO0.getRequirementsText 在下层技能要求满足且有技能点后，若无故事点则拼 Requires a＋STORY＋本片段，写字段、设负面色并返回；reviewed 同样直接赋完整中文。专项 JRE 记录该分支高亮数组为空。",
+    "counterexample": "#002971 属较早的已有技能等级分支；#002968 属花费故事点而非不足的分支。",
+    "recommendation": "支持技能 ASM 与 #002977 整句处理。",
+    "translation_review": "reviewed 整句清楚，保留一个故事点与精英升级语义。",
+    "missing": "联测有无故事点及技能等级边界，确认与另一处同文的提前返回、负面色及高亮数组。"
+  },
+  "starfarer_obf.jar#003069": {
+    "context": {"rc8": ["shadow/starfarer_obf/class_000327", "method_000559", "(Z)V", 189, " points over the course of each level. ", "点。"], "oldOffset": 370, "disposition": "asm", "unbound": ["玩家角色页等级提示旧片段 @189 保留；紧跟 @187 共享词，结束第一句。 同组 #003068–#003072 由最终故事点说明的局部模板投影覆盖；共享 Misc.STORY 与普通写入不动。"], "anchors": ["starfarer_obf.jar#003068", "starfarer_obf.jar#003070"], "flags8": [], "terminals8": [[214, 1, "com/fs/starfarer/coreui/oO0o$1#addPara#(Ljava/lang/String;FLjava/awt/Color;[Ljava/lang/String;)Lcom/fs/starfarer/ui/d;", false]], "candidateWindow": {"matches": 1, "outcome": "already_candidate"}},
+    "evidence8": "oO0o$1.createImpl 角色页提示 @189 跟随共享 STORY，结束第一句；与 #003068、#003070–#003072 共组，@214 addPara。",
+    "evidence9": "RC9 原包 coreui/Oo0o$1.createImpl 将 #003068、两次共享 Misc.STORY、#003069–003072 拼成模板，以升级插件提供的每级点数作参数交 addPara；reviewed 保留原片段，完整模板 equals 命中后换为中文并保留参数。",
+    "counterexample": "完整模板与预设英文不完全相等时保留原字符串；因此不能把投影称为无条件生效。",
+    "recommendation": "支持五键局部模板投影，不单独替换该片段或共享 STORY。",
+    "translation_review": "reviewed“每级的经验积累过程中可获得 %s 个故事点。达到最高等级后，仍可继续获得故事点。”语义与占位符基本吻合。",
+    "missing": "测试自定义 Misc.STORY 和不同升级插件的每级点数，核对完整模板未命中时的英文回退。"
+  }
+}
