@@ -215,11 +215,33 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 | API `006137`、`006265`、`006274` | 战机补充速度提高 20% / 15%、维修速度提高 25%，旧译保留数字但省略“提高”。`006498` 和 `006535` 调用 `getAutofireAimAccuracy`，应复核目标预判瞄准与“投弹精度”的区别。 |
 | 混淆 Jar `003656`、`003659`、`003661`、`004036` | 启动器的 `003659` 和相邻片段建议在缩放不为 100%、200%、300% 时使用足够高的抗锯齿采样，旧译反向建议改用非整数缩放。不要把三个明确值扩展为任意整数。教程 `004036` 的基础 DPS 遗漏“每秒”。 |
 | API `006162` 至 `006164`、`006320`、`006437` | 三处新增正号与效果方向一致，仍需确认格式。`006320` 的“每个 D 插件”已移至 `006319`。`006437` 缺 `*`，须结合 `PolarizedArmor` 前段和无盾、无相位舰按 50% 硬幅能计算的脚注复核。 |
-| API `005476`、`005880`、`005926`、`005999` | `Wait` 异常提示将命令本身译成“等待”，需保留可照抄的语法。后三处打捞正文省略 `$aOrAn`，复核中文量词。 |
+| API `005476` | 四个 `$` 参数都在，旧诊断却把命令译为“等待”。建议 `Wait 用法：Wait $handle duration $finished $interrupted $inProgress <text>`。`duration` 表示要填入的时长数值。 |
+| API `005876`、`005880`、`005925`、`005926`、`005932`、`005934`、`005995`、`005999` | `$shortName`、`$nameInText` 来自当前交互对象，注意与发现的目标区分。`005880`、`005926`、`005999` 把 `$aOrAn $nameInText` 改为“一处$nameInText”，量词未必适用。对照情报和对话，连同“该$shortName在最后一次发现它时”后接的位置一起审。 |
+| API `005888`、`005924`、`005954`、`005993`、`006019` | 货物清单须核对“送往”修饰的对象，废墟分支重复“发现”。辐射清空存储器两处同文保留独立键。舰船回收默认描述与非行星后缀接成“位于附近位置 探测船”，还须核对自定义描述和单复数。发信器原文 `inside` 未明说“隐藏”。 |
 | 混淆 Jar `001263`、`003010` 与 `003011`、`002645` | `{{Ctrl-S}}` 由 `addParaWithMarkup` 解析，不能按单括号清理。`003010` 与 `003011` 在同一 `addPara` 参数拼接。`002645` 属异常文本，不能套用正文高亮规则。 |
 | 混淆 Jar `001696`、`001703` | 前者错误套用本地供应和库存满足率，原意为其他市场价格更优导致额外进口。后者表示因出口而未满足的本地需求比例，旧译混入库存说明且缺 `%`，与另取的数字加百分号高亮不符。 |
 | 混淆 Jar `003865`、`003866`、`004003`、`004004` | 前两处以 `<none>` 判等，后两处在未映射键码 `-1`、`0` 时产生对应文字，经非空绑定的 `getName` 可流入比较。封存影子包四处均为 `<未指定>`；候选成组恢复英文，只在显示处转换。空对象标签 `003828` 和等待输入提示 `003829` 保留旧译。另一个判等点 `004710` 涉及价格显示缓存，不能据 `equals` 一概认定为控制键。 |
 | 混淆 Jar `004085`、`005042` 与 `005043` | 教程保留标签但把 `Direct Orders` 误作“直接撤退”；角色按钮新增 `[C]`，需在改键后核对。 |
+
+**变量与诊断。** [变量联审](../../para_tranz/temporary_scripts/rc8_cutover/variable_review.py)对照 Windows RC8 英文预处理底包和封存影子，逐点核对 14 条 `variables` 和 61 条关联常量的加载及方法内消费路径。只在受信的 Windows RC8 环境复跑，沿用前文 M2 探针类路径。JDK 17 子进程从影子环境的 `native/windows` 加载 LWJGL；`Unsafe.allocateInstance` 仅用于创建未初始化的引擎容器，编译时有内部 API 警告。
+
+```powershell
+$env:RC8_SHADOW = $shadow
+$env:RC8_PATCHED = Join-Path $baselineWork 'patched'
+$env:RC8_API_REPORT = Join-Path $out 'starfarer.api.report.json'
+javac -encoding UTF-8 --release 17 -cp "$env:RC8_PATCHED/starfarer.api.jar;$shadow/game-rc8/starsector-core/*" -d $classes `
+    "$src/test/resources/v3/VerifyRc8WaitUsage.java" "$src/test/resources/v3/VerifyRc8CargoManifest.java" `
+    "$src/test/resources/v3/VerifyRc8SalvageTokens.java"
+if ($LASTEXITCODE) { throw '变量探针编译失败' }
+$env:RC8_PROBE_VARIABLES = '1' # 启用对应的离线实包单测
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc8_cutover.variable_review `
+    --shadow $shadow --patched $env:RC8_PATCHED --api-report $env:RC8_API_REPORT `
+    --probe-classpath $env:RC8_PROBE_CLASSPATH --output (Join-Path $env:TEMP 'variables')
+```
+
+`variables.json` 只供复审：1 条命令诊断、3 条省略冠词、10 条保留 `$shortName`。两包分别实调 `Wait.execute` 的 0 至 7 个参数，只有 6 个时到达首参读取，随即停止。货物清单用接口替身触发默认、废墟和行星三种分支，截取完整 `addText` 入参。其余 14 组拼接按字节码模拟，行星类型另模拟空冠词后接空格。17 组文本均交影子包 `CampaignEngine$3` 用固定示例值替换，未运行战役或验证排版。四项对照确认中文可紧邻变量、空冠词留下空格、大小写敏感、`$shortNameSuffix` 会被部分替换，仍须校验完整变量名。
+
+`005994` 是 `String.replaceFirst` 的匹配参数，英文 `located ` 在影子包中变为“正”。取 `005816` 至 `005836` 中 15 个位置前缀各接“正阳”，两种语言共 30 例均保留名称。`005816`、`005821`、`005823` 的英文 `orbiting` 分支原本不匹配，中文却会删首字，跳跃点片段变成“在沿轨道运行在跳跃点附近”。若没有带“正”的前缀，“位于正阳星系”会变成“位于阳星系”；这是反例，未证明当前游戏会这样拼接。匹配串与位置文案须联审，不能独立当作普通显示词放行。
 
 **占位符移位与缺参。** [参数联审](../../para_tranz/temporary_scripts/rc8_cutover/argument_review.py)覆盖 Windows RC8 的 11 条 `argument_change` 和相邻的 `002420`，分工艺行会、左径、事件、战备四组。沿用上文已编译的 M2 探针和 `$baselineWork`，另编译同版 Tiny 写入器及实参探针。`--probe-highlights` 仅在上述受信环境使用，省略时不检查匹配器。
 

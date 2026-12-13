@@ -43,13 +43,18 @@ def _request(resolved: dict[str, dict]) -> bytes:
     return ''.join(lines).encode('utf-8')
 
 
-def _java(work: Path, cp: str, main: str, *args: str) -> list[str]:
+def _java(
+    work: Path, cp: str, main: str, *args: str, native: Path | None = None
+) -> list[str]:
     env = os.environ.copy()
     env['JAVA_TOOL_OPTIONS'] = (
         f'-Dfile.encoding=UTF-8 "-Djava.io.tmpdir={work}" "-Duser.home={work}"'
     )
+    options = ['-Dfile.encoding=UTF-8']
+    if native is not None:
+        options.append(f'-Djava.library.path={native.resolve(strict=True)}')
     result = subprocess.run(
-        ['java', '-Dfile.encoding=UTF-8', '-cp', cp, main, *args],
+        ['java', *options, '-cp', cp, main, *args],
         cwd=work,
         env=env,
         check=True,
