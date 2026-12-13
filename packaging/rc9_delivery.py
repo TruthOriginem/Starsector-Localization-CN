@@ -1,6 +1,7 @@
-"""Windows RC9 离线三字体 ZIP 与可逆安装演练，不调用安装器或启动游戏。"""
+"""Windows RC9 离线三字体 ZIP、可选独立包编译与文件演练，不执行安装器或游戏。"""
 
 import argparse
+import hashlib
 import itertools
 import json
 import os
@@ -11,13 +12,14 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+from preview_inno import build_exe
 from preview_manifest import encode, isolated
 from preview_zip import _check_ancestors, build_zip
 from rc8_archives import compare_jar
 from rc8_baseline import JARS, ROOT, require
 from rc8_fonts import FONT_NAMES, _png, glyph_sizes
 from rehearsal_audit import _index, assert_tree, managed_parts, tree
-from rehearsal_settings import patch_settings
+from rehearsal_settings import design_type_lines, patch_settings
 from rehearsal_transaction import SETTINGS
 from windows_preview import copy_inputs, staging
 from windows_rehearsal import _exercise
@@ -462,7 +464,9 @@ def _verify_candidates(
     return results, translations, _verify_rebuild(core, candidate / 'reviewed', plans)
 
 
-def _sources(core, data, baseline_data, fonts, candidate, reference, preview, output):
+def _sources(
+    core, data, baseline_data, fonts, candidate, reference, preview, output, iscc=None
+):
     output = isolated(output, new=True)
     inputs = [core, data, baseline_data, fonts, candidate, reference, preview]
     for path in inputs:
@@ -471,11 +475,92 @@ def _sources(core, data, baseline_data, fonts, candidate, reference, preview, ou
             '输入必须是绝对目录',
         )
         _check_ancestors(path)
-    for a, b in itertools.combinations(
-        [*(p.resolve(strict=True) for p in inputs), output], 2
-    ):
+    paths = [*(p.resolve(strict=True) for p in inputs), output]
+    if iscc is not None:
+        require(
+            iscc.is_absolute()
+            and '..' not in iscc.parts
+            and iscc.name.lower() == 'iscc.exe'
+            and iscc.is_file(),
+            '请显式提供可信 Inno Setup 6 编译器 ISCC.exe 的绝对路径',
+        )
+        _check_ancestors(iscc)
+        paths.append(iscc.resolve(strict=True))
+    for a, b in itertools.combinations(paths, 2):
         require(not a.is_relative_to(b) and not b.is_relative_to(a), '输入输出路径重叠')
     return output
+
+
+def _check_compilation(
+    work: Path, files: set[str], log: bytes, fragment: bytes
+) -> None:
+    """核对 ISCC 的编译输入，不推断 EXE 解包内容或安装行为。"""
+    loc = work / 'localization'
+    lines = design_type_lines((loc / SETTINGS).read_bytes())
+    colors = [
+        line
+        for line in fragment.decode('utf-8').splitlines()
+        if line.strip() and not line.lstrip().startswith('#')
+    ]
+    require(len(lines) == 24 and colors == lines, '安装器配色片段与本体设置不符')
+    expected = {str(loc / name) for name in files - {SETTINGS}}
+    expected.add(str(work / 'packaging/settings_patch/designTypeColors_zh.txt'))
+    packed = [
+        os.path.normpath(line.strip().removeprefix('Compressing: '))
+        for line in log.decode('utf-8').splitlines()
+        if line.lstrip().startswith('Compressing: ')
+    ]
+    require(
+        b'Successful compile' in log
+        and len(packed) == len(expected)
+        and set(packed) == expected,
+        'ISCC 编译清单不符，须排除整份设置且仅加入一份配色片段',
+    )
+
+
+def _compile_installers(temp: Path, ready: Path, iscc: Path, shared, layers) -> dict:
+    fragments = {}
+    installers = {}
+    for name in FACES:
+        work = temp / 'pack' / name
+        expected = shared | layers[name]
+        files = _files(expected)
+        exe = ready / f'{name}-preview.exe'
+
+        def audit(log, fragment, work=work, files=files, name=name):
+            _check_compilation(work, files, log, fragment)
+            fragments[name] = fragment
+
+        assert_tree(expected, tree(work / 'localization'))
+        build_exe(
+            work,
+            exe,
+            version='0.0.0-preview',
+            game_version='0.98.5a-RC9',
+            font=name,
+            iscc=iscc,
+            source=ROOT / 'packaging',
+            audit_translation=audit,
+        )
+        assert_tree(expected, tree(work / 'localization'))
+        with exe.open('rb') as stream:
+            require(stream.read(2) == b'MZ', '安装器文件头异常')
+            stream.seek(0)
+            installers[name] = dict(
+                file=exe.name,
+                sha256=hashlib.file_digest(stream, 'sha256').hexdigest(),
+                localization_files=len(files) - 1,
+            )
+    require(
+        fragments.keys() == FACES.keys() and len(set(fragments.values())) == 1,
+        '三体安装器配色片段缺失或不一致',
+    )
+    return dict(
+        version='0.0.0-preview',
+        profiles=installers,
+        palette_entries=24,
+        palette_sha256=hashlib.sha256(fragments['lantinghei']).hexdigest(),
+    )
 
 
 def build(
@@ -487,9 +572,11 @@ def build(
     reference: Path,
     preview: Path,
     output: Path,
+    *,
+    iscc: Path | None = None,
 ) -> dict:
     output = _sources(
-        core, data, baseline_data, fonts, candidate, reference, preview, output
+        core, data, baseline_data, fonts, candidate, reference, preview, output, iscc
     )
     stock, common = tree(core), tree(data)
     require(
@@ -553,7 +640,6 @@ def build(
         results = _exercise(
             temp, temp, profiles, expected_added=ADDED, cover=DIFFERENCES
         )
-        assert_tree(stock, tree(core))
         report = dict(
             mode='isolated-files-only',
             target='0.98.5a-RC9/windows/x86_64',
@@ -567,6 +653,11 @@ def build(
             profiles=profiles,
             **results,
         )
+        if iscc is not None:
+            report['installer_compile'] = _compile_installers(
+                temp, ready, iscc, shared, layers
+            )
+        assert_tree(stock, tree(core))
         (ready / 'report.json').write_bytes(encode(report))
     return report
 
@@ -584,6 +675,9 @@ def main():
         'output',
     ):
         parser.add_argument('--' + name, required=True, type=Path)
+    parser.add_argument(
+        '--iscc', type=Path, help='可选：用指定的 ISCC.exe 编译独立预览包'
+    )
     result = build(**vars(parser.parse_args()))
     print(
         result['target'],

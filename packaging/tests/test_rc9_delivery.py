@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 import stat
 import sys
 import tempfile
@@ -13,6 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import preview_zip
 import rc9_delivery
 import rehearsal_audit
+import make_exe
+from test_rehearsal_settings import translated
 
 
 def digest(value):
@@ -129,6 +132,130 @@ class UnpackTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             rc9_delivery.unpack(self.package, self.destination, self.expected)
         self.assertFalse((self.root / 'escaped.txt').exists())
+
+
+class InstallerTest(unittest.TestCase):
+    def setUp(self):
+        area = tempfile.TemporaryDirectory()
+        self.addCleanup(area.cleanup)
+        self.root = Path(area.name).resolve()
+        self.out = self.root / 'output'
+        self.settings = translated()
+        self.fragment = '\r\n'.join(
+            rc9_delivery.design_type_lines(self.settings)
+        ).encode()
+
+    def prepare(self, work):
+        loc = work / 'localization'
+        settings = loc / rc9_delivery.SETTINGS
+        settings.parent.mkdir(parents=True)
+        settings.write_bytes(self.settings)
+        (loc / 'a.txt').write_bytes(b'shared')
+        (loc / 'font.txt').write_text(work.name, encoding='utf-8')
+        return rehearsal_audit.tree(loc)
+
+    @staticmethod
+    def paths(work):
+        staging = work / 'packaging'
+        return [
+            staging / '../localization/a.txt',
+            staging / '../localization/font.txt',
+            staging / 'settings_patch/designTypeColors_zh.txt',
+        ]
+
+    @staticmethod
+    def log(paths):
+        return (
+            ''.join(f'   Compressing: {p}\r\n' for p in paths) + 'Successful compile'
+        ).encode()
+
+    def test_manifest_rejects_missing_duplicate_settings_and_wrong_root(self):
+        work = self.root / 'work'
+        files = rc9_delivery._files(self.prepare(work))
+        a, font, palette = self.paths(work)
+        good = [a, font, palette]
+        rc9_delivery._check_compilation(work, files, self.log(good), self.fragment)
+        for paths in (
+            [a, font],
+            [a, a, palette],
+            [*good, palette],
+            [a, work / 'localization' / rc9_delivery.SETTINGS, palette],
+            [a, font, work / 'foreign/settings_patch/designTypeColors_zh.txt'],
+            [self.root / 'other/localization/a.txt', font, palette],
+        ):
+            with (
+                self.subTest(paths=paths),
+                self.assertRaisesRegex(ValueError, '编译清单'),
+            ):
+                rc9_delivery._check_compilation(
+                    work, files, self.log(paths), self.fragment
+                )
+
+    def test_wrong_or_extra_color_is_rejected(self):
+        work = self.root / 'work'
+        files = rc9_delivery._files(self.prepare(work))
+        for fragment in (
+            self.fragment.replace(b'1,2', b'2,1', 1),
+            self.fragment + b'\r\nunknown',
+        ):
+            with self.assertRaisesRegex(ValueError, '配色片段'):
+                rc9_delivery._check_compilation(
+                    work, files, self.log(self.paths(work)), fragment
+                )
+
+    def test_compiler_cannot_come_from_payload_or_relative_path(self):
+        inputs = [self.root / str(i) for i in range(7)]
+        for path in inputs:
+            path.mkdir()
+        unsafe = inputs[1] / 'ISCC.exe'
+        unsafe.touch()
+        for compiler in (unsafe, Path('ISCC.exe'), self.root / 'missing.exe'):
+            with self.subTest(path=compiler), self.assertRaises(ValueError):
+                rc9_delivery._sources(*inputs, self.out, compiler)
+        self.assertFalse(self.out.exists())
+
+    def compile(self, iscc):
+        with rc9_delivery.staging(self.out) as (temp, ready):
+            layers = {n: self.prepare(temp / 'pack' / n) for n in rc9_delivery.FACES}
+            (ready / 'first.zip').touch()
+            return rc9_delivery._compile_installers(temp, ready, iscc, {}, layers)
+
+    def test_failed_last_profile_discards_entire_delivery(self):
+        def compile_one(work, output, **kwargs):
+            self.assertEqual(kwargs['game_version'], '0.98.5a-RC9')
+            self.assertEqual(kwargs['version'], '0.0.0-preview')
+            self.assertEqual(kwargs['font'], work.name)
+            self.assertIsNone(kwargs.get('game'))
+            paths = self.paths(work)
+            if work.name == 'zongyi':
+                paths.pop()
+            kwargs['audit_translation'](self.log(paths), self.fragment)
+            output.write_bytes(b'MZpreview')
+
+        with mock.patch.object(
+            rc9_delivery, 'build_exe', side_effect=compile_one
+        ) as build:
+            with self.assertRaisesRegex(ValueError, '编译清单'):
+                self.compile(self.root / 'ISCC.exe')
+            self.assertEqual(build.call_count, 3)
+        self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_real_iscc_three_profiles_without_installing(self):
+        if not os.environ.get('ISCC_PATH') and not any(
+            Path(path).is_file() for path in make_exe.ISCC_SEARCH_PATHS
+        ):
+            if os.environ.get('REQUIRE_ISCC') == '1':
+                self.fail('Windows 打包检查需要 Inno Setup 6')
+            self.skipTest('未安装 Inno Setup 6')
+        report = self.compile(make_exe.find_iscc())
+        self.assertEqual(report['profiles'].keys(), rc9_delivery.FACES.keys())
+        for name, item in report['profiles'].items():
+            exe = self.out / f'{name}-preview.exe'
+            self.assertEqual(item['file'], exe.name)
+            self.assertEqual(item['localization_files'], 2)
+            self.assertEqual(
+                item['sha256'], hashlib.sha256(exe.read_bytes()).hexdigest()
+            )
 
 
 class DataTest(unittest.TestCase):

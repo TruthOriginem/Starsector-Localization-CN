@@ -5,6 +5,7 @@ from __future__ import annotations
 import shutil
 import subprocess
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 VARIANTS = {
@@ -54,8 +55,11 @@ def build_exe(
     iscc: Path,
     source: Path,
     game: Path | None = None,
+    audit_translation: Callable[[bytes, bytes], None] | None = None,
 ) -> None:
     """消费调用方已验证的独占输入，生成带预览标记的安装器。"""
+    if audit_translation is not None and game is not None:
+        raise ValueError('独立包编译核查不能用于含游戏完整包')
     if font not in VARIANTS:
         raise ValueError(f'未知字体：{font}')
     for value in (version, game_version):
@@ -126,7 +130,16 @@ def build_exe(
             *(f'/D{k}={v}' for k, v in defines.items()),
             str(script),
         ]
-        subprocess.run(cmd, cwd=staging, check=True)
+        if audit_translation is None:
+            subprocess.run(cmd, cwd=staging, check=True)
+        else:
+            fragment = staging / 'settings_patch/designTypeColors_zh.txt'
+            before = fragment.read_bytes()
+            result = subprocess.run(cmd, cwd=staging, check=True, stdout=subprocess.PIPE)
+            print(result.stdout.decode('utf-8', errors='replace'), flush=True)
+            if fragment.read_bytes() != before:
+                raise ValueError('编译期间配色片段发生变化')
+            audit_translation(result.stdout, before)
         compiled = compiler_output / 'preview.exe'
         if not compiled.is_file() or compiled.stat().st_size == 0:
             raise RuntimeError('ISCC 未生成非空安装器')
@@ -140,6 +153,8 @@ def build_exe(
             output.unlink(missing_ok=True)
             raise
     except subprocess.CalledProcessError as exc:
+        if exc.stdout:
+            print(exc.stdout.decode('utf-8', errors='replace'), file=sys.stderr)
         raise RuntimeError(f'预览安装器生成失败，返回码 {exc.returncode}') from exc
     finally:
         shutil.rmtree(staging)
