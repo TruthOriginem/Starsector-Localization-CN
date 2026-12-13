@@ -65,8 +65,23 @@ def context(data: dict, key: str) -> dict:
             result['terminals9'] = _terminals(task['targetUses'])
     if task['reason'] in _CANDIDATES:
         result['candidateWindow'] = data['windows']['entries'][key]
+    if task['reason'] == 'candidate_pending':
+        result['observed9'] = data['review']['observations'][key]
     if task['reason'] == 'window_tie':
         result['competingLoads'] = data['windows']['entries'][key]['competingLoads']
+    return result
+
+
+def proposed_sites(path: Path) -> dict:
+    """Only the coordinates are inputs. The probe independently derives usage."""
+    rows = read_json(path)
+    require(isinstance(rows, dict), 'Invalid pending reviews')
+    result = {}
+    for key, row in rows.items():
+        for field in ('context', 'observed9', 'physical'):
+            require(isinstance(row, dict) and field in row, f'Missing {field}: {key}')
+            row = row[field]
+        result[key] = row
     return result
 
 

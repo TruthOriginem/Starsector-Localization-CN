@@ -22,11 +22,18 @@ from .site_nonuse import usage_flags
 _ROOT = PROJECT_DIRECTORY / 'para_tranz/jar_v3'
 _TARGET = '0.98.5a-RC9/windows/post-display'
 _UNRESOLVED = {'window_tie', 'flow_review', 'no_consumer_review'}
-_CANDIDATES = {'candidate_control', 'candidate_log', 'candidate_other'}
+_CANDIDATES = {
+    'candidate_control',
+    'candidate_log',
+    'candidate_pending',
+    'candidate_other',
+}
 _REVIEW = _UNRESOLVED | _CANDIDATES
 
 
-def _scope(outcome: str, flags: list[str], include_candidates: bool) -> str | None:
+def _scope(
+    outcome: str, flags: list[str], include_candidates: bool, *, disposition: str
+) -> str | None:
     if outcome in _UNRESOLVED:
         return outcome
     require(
@@ -38,7 +45,9 @@ def _scope(outcome: str, flags: list[str], include_candidates: bool) -> str | No
         return 'candidate_control'
     if 'log_only_candidate' in flags:
         return 'candidate_log'
-    return 'candidate_other'
+    return (
+        'candidate_pending' if disposition == 'pending_locations' else 'candidate_other'
+    )
 
 
 def _sealed(formal: Path, name: str) -> Path:
@@ -191,6 +200,7 @@ def build(
     data: dict,
     *,
     include_candidates: bool = False,
+    proposals: dict | None = None,
 ) -> dict:
     source = v3_snapshot._read_manifest(shadow / f'{jar}.draft-writes.tsv')
     target, held, groups = _catalog(work, formal, jar, ledger_rows)
@@ -200,13 +210,16 @@ def build(
     methods = defaultdict(list)
     requests, literals = {}, {}
     for key, window in data['windows']['entries'].items():
+        kind, detail = ledger_rows[key]
         reason = _scope(
-            window['outcome'], data['entries'][key]['flags'], include_candidates
+            window['outcome'],
+            data['entries'][key]['flags'],
+            include_candidates,
+            disposition=kind,
         )
         if reason is None:
             continue
         old = source[key]
-        kind, detail = ledger_rows[key]
         require((kind == 'ordinary') == (key in target), f'Wrong target scope: {key}')
         task = dict(
             reason=reason,
@@ -251,7 +264,7 @@ def build(
         )
         for key, store in site_stores.parse(traces, slots).items():
             tasks[key]['targetStore'] = store
-    return dict(
+    review = dict(
         baseline=_TARGET,
         counts=dict(Counter(t['disposition'] for t in tasks.values())),
         methods=[
@@ -259,3 +272,56 @@ def build(
         ],
         entries=tasks,
     )
+    if proposals is not None:
+        review['observations'] = _observe_pending(
+            work, cp, archive, tasks, proposals, inverse, target
+        )
+    return review
+
+
+def _observe_pending(work, cp, archive, tasks, proposals, inverse, target):
+    """Replay proposed *unbound* locations, separate from ordinary reads and writes."""
+    occupied = {
+        (*inverse[s.owner, s.method, s.descriptor], s.ordinal) for s in target.values()
+    }
+    owners = {m[0]: physical[0] for m, physical in inverse.items()}
+    reverse = {physical: m for m, physical in inverse.items()}
+    requests, literals, observations = {}, {}, {}
+    for key, task in tasks.items():
+        if task['reason'] != 'candidate_pending':
+            continue
+        site = proposals.get(key)
+        require(
+            isinstance(site, list)
+            and len(site) == 4
+            and all(
+                isinstance(i, str) and i and not set(i) & set('\t\r\n')
+                for i in site[:3]
+            )
+            and type(site[3]) is int
+            and site[3] >= 0,
+            f'Invalid proposed site: {key}',
+        )
+        owner, name, desc, ldc = site
+        source = task['source']
+        method = source['owner'], source['method'], source['descriptor']
+        physical = owner, name, desc
+        require(
+            task['target'] is None
+            and task['disposition'] == 'pending_locations'
+            and tuple(site) not in occupied
+            and inverse.get(method, physical) == physical
+            and reverse.get(physical, method) == method
+            and owners.get(method[0], owner) == owner,
+            f'Proposed site conflicts with catalog or Tiny: {key}',
+        )
+        occupied.add(tuple(site))
+        requests[key] = dict(owner=owner, method=name, descriptor=desc, ldc=ldc)
+        literals[key] = {'translation': source['original']}
+        observations[key] = dict(physical=site, tinyMethod=method in inverse)
+    if requests:
+        trace = format_uses._probe(cp, archive, work, requests, literals)
+        for key, usage in format_uses.parse_uses(trace, requests).items():
+            require(bool(usage['terminals']), f'No observed consumer: {key}')
+            observations[key]['terminals'] = usage['terminals']
+    return observations

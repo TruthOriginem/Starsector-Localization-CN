@@ -130,16 +130,95 @@ class PacketTest(unittest.TestCase):
             self.assertEqual(groups[a.key]['members'], [a.key, b.key])
 
     def test_candidate_scope_is_opt_in_and_never_replaces_unresolved(self):
+        def scope(outcome, flags, enabled, disposition='ordinary'):
+            return packets._scope(outcome, flags, enabled, disposition=disposition)
+
         flags = ['log_only_candidate', 'possible_control']
         for outcome in packets._UNRESOLVED:
-            self.assertEqual(packets._scope(outcome, flags, True), outcome)
+            self.assertEqual(scope(outcome, flags, True), outcome)
         for outcome in ('window_candidate', 'already_candidate'):
-            self.assertIsNone(packets._scope(outcome, flags, False))
-            self.assertEqual(packets._scope(outcome, flags, True), 'candidate_control')
-            self.assertEqual(packets._scope(outcome, flags[:1], True), 'candidate_log')
-            self.assertEqual(packets._scope(outcome, [], True), 'candidate_other')
+            self.assertIsNone(scope(outcome, flags, False))
+            self.assertEqual(scope(outcome, flags, True), 'candidate_control')
+            self.assertEqual(scope(outcome, flags[:1], True), 'candidate_log')
+            self.assertEqual(scope(outcome, [], True), 'candidate_other')
+            self.assertEqual(
+                scope(outcome, [], True, 'pending_locations'), 'candidate_pending'
+            )
+            self.assertEqual(
+                scope(outcome, flags, True, 'pending_locations'), 'candidate_control'
+            )
         with self.assertRaisesRegex(ValueError, 'Unknown window'):
-            packets._scope('strict_unique', [], True)
+            scope('strict_unique', [], True)
+
+    def test_observations_cannot_claim_a_bound_or_conflicting_location(self):
+        task = dict(
+            reason='candidate_pending',
+            source=dict(owner='A', method='m', descriptor='()V', original='Yes'),
+            target=None,
+            disposition='pending_locations',
+        )
+        inverse = {
+            ('A', 'm', '()V'): ('a', 'x', '()V'),
+            ('B', 'm', '()V'): ('b', 'x', '()V'),
+        }
+        site = ['a', 'x', '()V', 7]
+        for wrong in (
+            None,
+            site[:3],
+            [*site[:3], True],
+            [*site[:3], -1],
+            ['b', *site[1:]],
+            ['a', 'y', '()V', 7],
+            ['a', 'x', '(I)V', 7],
+            [*site[:3], 3],
+            site,
+        ):
+            with (
+                self.subTest(wrong=wrong),
+                self.assertRaisesRegex(ValueError, 'proposed site|conflicts'),
+            ):
+                packets._observe_pending(
+                    self.root,
+                    '',
+                    None,
+                    {self.a.key: task, self.b.key: task},
+                    {self.a.key: site, self.b.key: wrong},
+                    inverse,
+                    {'bound': self.a},
+                )
+
+    def test_observation_uses_original_and_requires_reported_consumption(self):
+        task = dict(
+            reason='candidate_pending',
+            source=dict(
+                owner='A', method='m', descriptor='()V', original='Yes', draft='否'
+            ),
+            target=None,
+            disposition='pending_locations',
+        )
+        site = ['a', 'x', '()V', 7]
+
+        def observe():
+            return packets._observe_pending(
+                self.root, '', None, {self.a.key: task}, {self.a.key: site}, {}, {}
+            )
+
+        with (
+            patch.object(packets.format_uses, '_probe', return_value='trace') as probe,
+            patch.object(packets.format_uses, 'parse_uses') as parsed,
+        ):
+            parsed.return_value = {self.a.key: {'terminals': []}}
+            with self.assertRaisesRegex(ValueError, 'No observed consumer'):
+                observe()
+            parsed.return_value = {self.a.key: {'terminals': [{'instruction': 15}]}}
+            self.assertEqual(
+                observe()[self.a.key],
+                dict(physical=site, tinyMethod=False, terminals=[{'instruction': 15}]),
+            )
+            self.assertEqual(
+                probe.call_args.args[-1], {self.a.key: {'translation': 'Yes'}}
+            )
+            self.assertIsNone(task['target'])
 
     def test_requires_both_sources_of_evidence(self):
         for window, store in ((True, False), (False, True), (False, False)):
@@ -182,12 +261,26 @@ class PacketTest(unittest.TestCase):
                 'no_consumer_review': 62,
                 'candidate_control': 18,
                 'candidate_log': 58,
-                'candidate_other': 1610,
+                'candidate_pending': 52,
+                'candidate_other': 1558,
             },
         )
         self.assertEqual(sum(t['target'] is not None for t in tasks), 1899)
         self.assertEqual(sum(bool(t.get('hold')) for t in tasks), 110)
         self.assertEqual(len(report['advisoryNotes']['candidate_control']), 18)
+        observations = {
+            key: obs
+            for data in report['jars'].values()
+            for key, obs in data['review']['observations'].items()
+        }
+        self.assertEqual(
+            observations.keys(), report['advisoryNotes']['candidate_pending'].keys()
+        )
+        self.assertEqual(sum(o['tinyMethod'] for o in observations.values()), 32)
+        for key in observations:
+            task = report['jars'][key.partition('#')[0]]['review']['entries'][key]
+            self.assertIsNone(task['target'])
+            self.assertNotIn('reviewedLiteral', task)
         logs = report['advisoryNotes']['candidate_log']
         obf = report['jars'][site_bulk.OBF]['review']['entries']
         self.assertEqual(
@@ -224,6 +317,7 @@ class PacketTest(unittest.TestCase):
         if expanded:
             scopes.append(('candidate_control', 'candidate_control'))
             scopes.append(('candidate_log', 'candidate_log'))
+            scopes.append(('candidate_pending', 'candidate_pending'))
         patched, shadow, pairs, api, obf = [
             Path(os.environ['RC8_' + k])
             for k in ('PATCHED', 'SHADOW', 'PAIRS', 'API_REPORT', 'OBF_REPORT')

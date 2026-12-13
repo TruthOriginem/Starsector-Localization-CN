@@ -260,6 +260,11 @@ def replay(
         sources.append(review_formal.parent)
     if reference is not None:
         sources.append(reference.parent)
+    proposals = (
+        review_notes.proposed_sites(scopes['candidate_pending'])
+        if 'candidate_pending' in scopes
+        else None
+    )
     output = isolated_output(output, *sources)
     cp = keyboard._classpath(*(Path(p) for p in probe_classpath.split(os.pathsep)))
     links = origins.crosswalk(read_json(shadow / 'paratranz-v3-keys.provisional.json'))
@@ -300,6 +305,7 @@ def replay(
                     rows,
                     data,
                     include_candidates=review_candidates,
+                    proposals=proposals,
                 )
             jars[jar] = data
     audit = dict(

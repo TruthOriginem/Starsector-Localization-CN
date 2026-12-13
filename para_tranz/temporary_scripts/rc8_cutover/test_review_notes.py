@@ -186,6 +186,36 @@ class NoteTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'drift'):
             self.validate(rows, scope)
 
+    def test_pending_observations_pin_actual_consumers_and_mapping_status(self):
+        scope = 'candidate_pending'
+        self.data['windows'] = {
+            'entries': {key: {'outcome': 'already_candidate'} for key in self.rows}
+        }
+        self.data['review']['observations'] = {
+            key: dict(
+                physical=['a', 'x', '()V', i],
+                tinyMethod=True,
+                terminals=[{'instruction': i + 1}],
+            )
+            for i, key in enumerate(self.rows)
+        }
+        self.set_up_consumers(scope)
+        self.assertEqual(
+            review_notes.proposed_sites(self.path)[_A], ['a', 'x', '()V', 0]
+        )
+        for field, value in [
+            ('physical', ['a', 'x', '()V', 1]),
+            ('tinyMethod', False),
+            ('terminals', [{'instruction': 2}]),
+        ]:
+            rows = deepcopy(self.rows)
+            rows[_A]['context']['observed9'][field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'drift'):
+                self.validate(rows, scope)
+        self.path.write_text('{"a": {"context":{}}}', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'Missing observed9'):
+            review_notes.proposed_sites(self.path)
+
     def test_cli_inputs_rejected_before_probe(self):
         root = self.path.parent
         arg = [_SCOPE, str(root)]

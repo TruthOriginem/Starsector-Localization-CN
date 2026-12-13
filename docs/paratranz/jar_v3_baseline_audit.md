@@ -198,13 +198,21 @@ API `004027` 留为 `unproven`。`SalvorsTallyIntel.addBulletPoints` 按 `ruins 
 - 混淆包 `001515–001533` 按经济事件枚举配对前后缀。贸易与走私指上月，生产与消耗指每月，库存不带周期。RC9 所查图标路径在数量小于经济单位的四分之一时跳过，悬停近似值却按五分之一取整。经济单位为 100 时，数量 25 可显示为约 20。`NON_CONSUMING` 在所查商品详情创建路径条件恒假，其他入口及贸易结算边界待查。
 - 混淆包 `004720–004723/004731/004733/004735` 的七个逗号按效果来源和百科模式分别核对，RC9 候选点仍为英文，不按序号差补绑。`004767/004768` 的严重度文字拼接后只存局部变量，未见显示；已归窗口冲突，不重复计入未追到消费组。
 
-**同版候选复核。** 默认任务只含上述 386 键。加 `--review-candidates` 后，另取 1,686 个 RC8 候选，按 RC8 消费标志依次划为 18 个控制、58 个日志和 1,610 个其他候选。合计 2,072 键、425 个方法（API 898 键、215 个方法；混淆包 1,174 键、210 个方法）。RC9 普通点中 1,789 个读回译文、110 个读回拦截后的原文，另 173 个只有处置依据。`sharedOperandWith` 仅统计本轮抽取的共用操作数；扩大范围时原任务有 30 个键补充了共用关系，不能据此推断字节码变化。两次重放应使用相同范围。
+**同版候选复核。** 默认任务只含上述 386 键。加 `--review-candidates` 后，另取 1,686 个 RC8 候选，先按 RC8 消费标志区分 18 个控制和 58 个日志候选，再按 RC9 处置分出 52 个待定位点及 1,558 个其他候选。合计 2,072 键、425 个方法（API 898 键、215 个方法；混淆包 1,174 键、210 个方法）。RC9 普通点中 1,789 个读回译文、110 个读回拦截后的原文，另 173 个只有处置依据。`sharedOperandWith` 仅统计本轮抽取的共用操作数；扩大范围时原任务有 30 个键补充了共用关系，不能据此推断字节码变化。两次重放应使用相同范围。
 
-[18 个控制候选](jar_v3_rc8_candidate_control_reviews.json)中，RC9 有 13 个普通点、4 个待定位、1 个内部控制点。控制和日志建议与前三组合计 462 键，不产生生产绑定：
+[18 个控制候选](jar_v3_rc8_candidate_control_reviews.json)中，RC9 有 13 个普通点、4 个待定位、1 个内部控制点。六组建议合计 514 键，不产生生产绑定：
 
 - API `000564/000565` 的船员和陆战队损失相互独立。RC8 英文、影子的零值生产与比较分别同为 `no`、`0`，会清空相应高亮槽。RC9 `reviewed` 返回 `0` 却比较 `no`，传入高亮数组的仍是 `0`。两处保留待定位，需与生产端联审。`003670/003672` 还依赖星云和星系后缀的空格及去除顺序；`005110/005112` 所在方法将三个冠词判断都译为单空格，遇英文物品名时不能去掉冠词。`DeadDropMission` 确实传入任务物品名，但译包自带的中文物品名与旧存档输入须分开验证。
 - [API 控制探针](../../jar_pre_processing/src/test/resources/v3/VerifyApiControlStrings.java)在内存中提取三个实际方法和两次伤亡比较到高亮数组的指令片段。三包各验 12 个名称输入和 4 对伤亡数字，错配模式均拒绝。没有执行完整战斗或绘制，不能据此断言损失数值变化或零字符在 `10` 中误亮。
 - 混淆包 `002052/002053` 在覆盖值非空引用时按前缀设置互斥选项，译包的空前缀会匹配任何字符串。`002419/002428/002431` 的 `common` 控制是否添加设计类型段，须分清舰船插件、武器和战机变体取厂商的路径。`003571–003577` 的页签判等与选择参数一致，但三包中仅证实改装页的实际注册值；标题界面的控制和游戏设置调用不能证明其余六页已注册。保留动态注册、运行时按键及确认保存的复核条件。
+
+**[52 个待定位候选](jar_v3_rc8_candidate_pending_reviews.json)。** 这组只含同版候选扣除控制与日志后仍为 `pending_locations` 的键（API 29、混淆包 23），并非全部待定位点。结合两版分支逐键选出待复核位置，再独立从 v2 原包、RC8 预处理和影子、RC9 原版和 `reviewed` 回读。52 个位置在后两包均为原文，消费终点的调用、参数与合流标志相同，但两包间有 5 个字节偏移、4 个有效指令序号发生变化。32 个可由 RC9 Tiny 反查到相同方法；另 20 个缺该方法对应，不能据位置核对补齐映射。
+
+传入 `--notes candidate_pending` 才会重放提议的 `observed9.physical`（`reviewed` 物理类、方法、描述符、有效序号）。仅取这四项作为输入，按封存的 Jar、Tiny 与目录拒绝已知方法冲突、批内重用、占用普通点、原文不符或缺消费终点。实测结果单列于 `review.observations`，复核时比对 `tinyMethod` 和 `terminals`。`target` 仍为空，不生成普通回执。RC9 游戏原版的偏移是独立核对记录，不由这条命令复现。即使提议位置和消费证据一起改动，语义仍须独立复核，使用既有 `--reference` 才能锁定整份报告。
+
+- API `000549` 两版均属撤退成员列表，预处理偏移 442 对应 RC9 原版 636；普通部署循环 327 对应 462，属于 `000547`。两个旧键在 RC9 共用常量池项，不是一个键拆成两个。仅把撤退候选换为部署位置会触发消费终点漂移；另测错位一条指令、占用普通点和重复占位，全部拒绝。
+- API `006938` 在 `reviewed` 偏移 294 仍为英文，305 另传 `click on empty space`。需要合审正文和新增高亮参数。混淆包 `000170/000171` 与 `004673–004676` 是 `replace` 或 `replaceFirst` 的匹配输入，原先的控制标签没有覆盖这类用途，不能按可见文本处理。
+- 混淆包 `002414/002429/002432` 区分舰体、武器和战机的价格说明。RC9 增加舰体价格乘数，武器处的 `no_sell` 结果被丢弃；字面对应不能证明计算或显示条件不变。`003317/003322` 修复确认在费用等于余额时仍允许修复。`004730/004732/004734` 普通标签在图鉴模式下会被另一组标签覆盖，须分别定位。
 
 可选的 [离线复核校验](../../para_tranz/temporary_scripts/rc8_cutover/review_notes.py)由调用方指定完整范围。`context.rc8` 和存在普通绑定时的 `rc9` 依次记录中间类、方法、描述符、有效指令序号、原文、草稿。同版候选另锁定 `candidateWindow`。同版候选、窗口冲突键和消费合流键另附左右锚点和两版可用的消费终点 `[有效序号, 操作数位置, 消费者, 是否合流]`。窗口冲突键还须逐项匹配 `competingLoads`，即使数量不变也拒绝替换或重排。`oldOffset` 取自 `legacyOffset`。四包抽取中，386 个旧包加载点有 98 个与 RC8 `patched` 字节偏移不同，后者另有 85 个与影子包不同。例如混淆包 `004925` 的 v2 原包、预处理包、影子包和 RC9 `reviewed` 分别为 378、375、380、380。文字证据中的 `javap` 偏移须按具体构建读取，跨包对照以结构化坐标和实际分支为准。校验器将上下文、处置、拦截、联审和局部槽与重放逐项比对，拒绝漏项、跨包、重绑、重复证据对和额外字段。它仅将六个文字字段输出到 `advisoryNotes`，不改变任务或候选数，不判定文字结论真伪。日常构建不读取这些建议。
 
@@ -301,9 +309,10 @@ $review = @('--window-evidence', '--store-evidence', '--review-formal', $formal)
 $review += @('--notes', 'no_consumer_review', 'docs/paratranz/jar_v3_rc8_store_reviews.json')
 $review += @('--notes', 'flow_review', 'docs/paratranz/jar_v3_rc8_flow_reviews.json')
 $review += @('--notes', 'window_tie', 'docs/paratranz/jar_v3_rc8_window_reviews.json')
-# 可选扩展；省略以下两行则只审查 386 个疑难键。
+# 可选扩展；省略以下三行则只审查 386 个疑难键。
 $review += @('--review-candidates', '--notes', 'candidate_control', 'docs/paratranz/jar_v3_rc8_candidate_control_reviews.json')
 $review += @('--notes', 'candidate_log', 'docs/paratranz/jar_v3_rc8_candidate_log_reviews.json')
+$review += @('--notes', 'candidate_pending', 'docs/paratranz/jar_v3_rc8_candidate_pending_reviews.json')
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs @review `
     --output "$env:TEMP/review" &&
 uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs @review `
