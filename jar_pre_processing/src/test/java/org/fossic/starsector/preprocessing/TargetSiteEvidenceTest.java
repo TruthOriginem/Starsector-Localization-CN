@@ -1,6 +1,7 @@
 package org.fossic.starsector.preprocessing;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 import static org.objectweb.asm.Opcodes.*;
 
 import java.nio.charset.StandardCharsets;
@@ -231,5 +232,70 @@ final class TargetSiteEvidenceTest {
         Path tiny = mappings();
         assertThrows(IllegalArgumentException.class, () -> run(input, tiny, output));
         assertEquals(sentinel, Files.readString(output, StandardCharsets.UTF_8));
+    }
+
+    private static final String RC8_TINY = "tiny\t2\t0\tobf\tintermediary\n"
+            + "c\tcom/fs/starfarer/campaign/ui/marketinfo/o0Oo\tstable/MarketInfo\n"
+            + "\tm\t()Ljava/lang/String;\tOÖ0000\tmethod_1\n";
+
+    @Test void rejectsSameDirectoryCompanionWithoutTheAppendContract() throws Exception {
+        Path api = temp.resolve("starfarer.api.jar");
+        Path obf = jar("starfarer_obf.jar", false, false);
+        Path tiny = mappings();
+        Path output = temp.resolve("unsupported.tsv");
+        var cw = new ClassWriter(0);
+        cw.visit(V17, ACC_PUBLIC, BasePostfixWitness.PICKER, null, "java/lang/Object", null);
+        cw.visitEnd();
+        try (var zip = new ZipOutputStream(Files.newOutputStream(api))) {
+            zip.putNextEntry(new ZipEntry(BasePostfixWitness.PICKER + ".class"));
+            zip.write(cw.toByteArray());
+            zip.closeEntry();
+        }
+        assertRejectedWithoutOutput(obf, tiny, output, api);
+    }
+
+    @Test void realRc8FactionPostfixRequiresVerifiedApiCompanion() throws Exception {
+        String property = System.getProperty("rc8.postfix.jar");
+        assumeTrue(property != null && !property.isBlank(), "Set rc8.postfix.jar to the RC8 API jar");
+        Path api = Path.of(property).toAbsolutePath().normalize();
+        Path obf = api.resolveSibling("starfarer_obf.jar");
+        Path tiny = temp.resolve("rc8.tiny");
+        Files.writeString(tiny, RC8_TINY, StandardCharsets.UTF_8);
+
+        Path legacy = temp.resolve("rc8-legacy.tsv");
+        run(obf, tiny, legacy);
+        var legacyRows = rows(legacy);
+        assertEquals(78, legacyRows.size());
+        assertTrue(legacyRows.stream().noneMatch(row -> row.anchor().contains("\"factionPostfix\"")));
+
+        Path output = temp.resolve("rc8-api.tsv");
+        TargetSiteEvidence.main(new String[]{obf.toString(), tiny.toString(), output.toString(), api.toString()});
+        var withApi = rows(output);
+        assertEquals(78, withApi.size());
+        for (int i = 0; i < 78; i++) {
+            assertTrue(withApi.get(i).anchor().contains("\"factionPostfix\":\"faction:78:" + i + "\""),
+                    "Missing faction postfix at index " + i);
+        }
+        assertEquals("Inc", withApi.get(52).original());
+        assertEquals("MC", withApi.get(56).original());
+
+        Path otherDir = Files.createDirectory(temp.resolve("other"));
+        Path otherApi = otherDir.resolve(api.getFileName());
+        try (var zip = new ZipOutputStream(Files.newOutputStream(otherApi))) {
+            // A valid empty ZIP is sufficient to exercise the companion path check.
+        }
+        Path wrongTarget = temp.resolve("wrong-target.jar");
+        try (var zip = new ZipOutputStream(Files.newOutputStream(wrongTarget))) {
+            // Do not copy or modify either game archive.
+        }
+        assertRejectedWithoutOutput(obf, tiny, temp.resolve("obf-as-api.tsv"), obf);
+        assertRejectedWithoutOutput(obf, tiny, temp.resolve("other-api.tsv"), otherApi);
+        assertRejectedWithoutOutput(wrongTarget, tiny, temp.resolve("wrong-target.tsv"), api);
+    }
+
+    private static void assertRejectedWithoutOutput(Path target, Path tiny, Path output, Path api) {
+        assertThrows(IllegalArgumentException.class, () -> TargetSiteEvidence.main(
+                new String[]{target.toString(), tiny.toString(), output.toString(), api.toString()}));
+        assertFalse(Files.exists(output), "Rejected input must not publish output: " + output);
     }
 }

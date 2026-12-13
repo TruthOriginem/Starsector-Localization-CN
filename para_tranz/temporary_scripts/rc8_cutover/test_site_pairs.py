@@ -110,11 +110,11 @@ class SitePairTest(unittest.TestCase):
                 (
                     sp.OBF,
                     8789,
-                    3804,
-                    907,
+                    3876,
+                    835,
                     295,
                     44,
-                    dict(context=3674, flow=17, enum=111, argument=2),
+                    dict(context=3674, flow=17, enum=111, argument=2, faction=72),
                 ),
             ):
                 positive = first['jars'][jar]
@@ -371,6 +371,20 @@ class SitePairTest(unittest.TestCase):
             )
             self.assertEqual(api_entries[sp.API + '#006958']['ordinals'], [5])
             obf_entries = first['jars'][sp.OBF]['entries']
+            obf_sites = sp.read_json(pairs / f'{sp.OBF}.sites.json')['entries']
+            managed = [slot for slot in range(78) if slot not in (52, 56)]
+            for number, slot in enumerate(managed, 1967):
+                n = f'{number:06}'
+                location = obf_sites[n]['sites'][0]
+                self.assertEqual(
+                    location['anchor']['factionPostfix'], f'faction:78:{slot}'
+                )
+                self.assertNotIn(location['expectedOriginal'], ('Inc', 'MC'))
+                proof = 'faction' if 2 <= slot < 76 else 'context'
+                self.assertEqual(
+                    obf_entries[f'{sp.OBF}#{n}'],
+                    dict(status='unique', ordinals=[5 + 3 * slot], proof=proof),
+                )
             self.assertEqual(
                 obf_entries[sp.OBF + '#003881'],
                 dict(status='unique', ordinals=[202], proof='enum'),

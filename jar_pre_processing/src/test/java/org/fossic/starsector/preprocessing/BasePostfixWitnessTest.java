@@ -30,7 +30,8 @@ final class BasePostfixWitnessTest {
     private record Pool(String owner, int access, int count, String prefix) {}
     private static final List<Pool> POOLS = List.of(
         new Pool(BASE + "PirateBaseIntel", ACC_PROTECTED, 52, "pirates"),
-        new Pool(BASE + "LuddicPathBaseIntel", ACC_PRIVATE, 22, "luddic_path"));
+        new Pool(BASE + "LuddicPathBaseIntel", ACC_PRIVATE, 22, "luddic_path"),
+        new Pool("com/fs/starfarer/campaign/ui/marketinfo/o0Oo", ACC_PRIVATE, 78, "faction"));
     private enum Fault {
         NONE, WRONG_OWNER, WRONG_NAME, WRONG_DESC, WRONG_ACCESS, STATIC,
         TOO_FEW, TOO_MANY, WRONG_NEW, WRONG_CONSTRUCTOR, ZERO_LOCAL,
@@ -45,7 +46,8 @@ final class BasePostfixWitnessTest {
     private static Fixture fixture(Pool pool, int local, Fault fault, boolean duplicate) {
         int access = fault == Fault.WRONG_ACCESS ? ACC_PUBLIC : pool.access();
         if (fault == Fault.STATIC) access |= ACC_STATIC;
-        var m = new MethodNode(ASM9, access, fault == Fault.WRONG_NAME ? "other" : "pickPostfix",
+        String method = pool.prefix().equals("faction") ? "OÖ0000" : "pickPostfix";
+        var m = new MethodNode(ASM9, access, fault == Fault.WRONG_NAME ? "other" : method,
             fault == Fault.WRONG_DESC ? "(I)Ljava/lang/String;" : "()Ljava/lang/String;", null, null);
         var sites = new ArrayList<LdcInsnNode>();
         String type = fault == Fault.WRONG_NEW ? "other/Picker" : PICKER;

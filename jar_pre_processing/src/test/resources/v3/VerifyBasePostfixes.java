@@ -10,7 +10,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.objectweb.asm.*;
 
-/** Run from the repository root with the preprocessed English and translated RC8 API jars. */
+/** Run from the repository root with paired RC8 API jars and optionally obfuscated jars and BMFonts. */
 public final class VerifyBasePostfixes {
     private static final String BASE = "com/fs/starfarer/api/impl/campaign/intel/bases/";
     private static final String PICKER = "com/fs/starfarer/api/util/WeightedRandomPicker";
@@ -90,7 +90,7 @@ public final class VerifyBasePostfixes {
         }
     }
     private record Extracted(Method method, List<String> constants) {}
-    private static Extracted extract(Path jar, String owner, Loader loader) throws Exception {
+    private static Extracted extract(Path jar, String owner, Loader loader, String targetMethod) throws Exception {
         byte[] source = readClass(jar, owner);
         String generated = "Probe" + owner.substring(owner.lastIndexOf('/') + 1);
         ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS);
@@ -99,17 +99,17 @@ public final class VerifyBasePostfixes {
         int[] counts = new int[3];
         new ClassReader(source).accept(new ClassVisitor(Opcodes.ASM9) {
             @Override public MethodVisitor visitMethod(int access, String name, String desc, String sig, String[] exceptions) {
-                if (!name.equals("pickPostfix") || !desc.equals("()Ljava/lang/String;")) return null;
+                if (!name.equals(targetMethod) || !desc.equals("()Ljava/lang/String;")) return null;
                 check((access & Opcodes.ACC_STATIC) == 0, "unexpected static method");
                 counts[0]++;
                 MethodVisitor out = writer.visitMethod(Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC, "pick", "()Ljava/lang/String;", null, null);
                 return new MethodVisitor(Opcodes.ASM9, out) {
                     @Override public void visitVarInsn(int opcode, int var) {
-                        check(var != 0, "pickPostfix uses this");
+                        check(var != 0, targetMethod + " uses this");
                         super.visitVarInsn(opcode, var);
                     }
                     @Override public void visitIincInsn(int var, int inc) {
-                        check(var != 0, "pickPostfix modifies this");
+                        check(var != 0, targetMethod + " modifies this");
                         super.visitIincInsn(var, inc);
                     }
                     @Override public void visitLdcInsn(Object value) {
@@ -136,23 +136,34 @@ public final class VerifyBasePostfixes {
         check(Arrays.equals(counts, new int[] {1, 1, 1}), "unexpected method shape " + Arrays.toString(counts));
         return new Extracted(loader.define(writer.toByteArray()).getMethod("pick"), constants);
     }
-    private static Map<String, String> pairs(String owner, List<String> originals) throws Exception {
-        JSONArray rows = new JSONArray(Files.readString(Path.of("para_tranz/output/starfarer.api.json"), StandardCharsets.UTF_8));
+    private static Map<String, String> pairs(String owner, List<String> originals, String jarName, Set<String> unmanaged) throws Exception {
+        JSONArray rows = new JSONArray(Files.readString(Path.of("para_tranz/output/" + jarName + ".json"), StandardCharsets.UTF_8));
         Map<String, String> wanted = new LinkedHashMap<>();
         for (String original : originals) {
             check(!wanted.containsKey(original), "duplicate postfix " + original);
             wanted.put(original, null);
         }
-        String prefix = "starfarer.api.jar:" + owner + ".class#";
+        String prefix = jarName + ".jar:" + owner + ".class#";
         for (int i = 0; i < rows.length(); i++) {
             JSONObject row = rows.getJSONObject(i);
             String original = row.getString("original");
-            if (!wanted.containsKey(original) || !row.getString("key").equals(prefix + JSONObject.quote(original))) continue;
+            String key = row.getString("key");
+            if (!key.startsWith(prefix)) continue;
+            for (String forbidden : unmanaged) {
+                String baseKey = prefix + JSONObject.quote(forbidden);
+                check(!key.equals(baseKey) && !key.startsWith(baseKey + ":"),
+                        "unexpected managed key " + key);
+            }
+            if (!wanted.containsKey(original) || !key.equals(prefix + JSONObject.quote(original))) continue;
             check(wanted.get(original) == null, "duplicate key " + original);
             String translation = row.getString("translation");
             check(row.getString("context").contains("词条格式：v2"), "not v2 " + original);
             check(!translation.isBlank() && !translation.equals(original), "missing translation " + original);
             wanted.put(original, translation);
+        }
+        for (String original : unmanaged) {
+            check(wanted.containsKey(original), "missing unmanaged identity " + original);
+            wanted.put(original, original);
         }
         for (var entry : wanted.entrySet()) check(entry.getValue() != null, "missing key " + entry.getKey());
         return wanted;
@@ -172,13 +183,18 @@ public final class VerifyBasePostfixes {
         for (int i = 0; i < count; i++) if (target <= i + 1) return i;
         return count - 1;
     }
-    private static void verify(Path english, Path chinese, String simple, int count) throws Exception {
-        String owner = BASE + simple;
-        try (Loader enLoader = new Loader(english); Loader zhLoader = new Loader(chinese)) {
-            Extracted en = extract(english, owner, enLoader);
-            Extracted zh = extract(chinese, owner, zhLoader);
+    private static List<String> verify(Path englishApi, Path chineseApi, Path english, Path chinese,
+            String owner, String method, String jarName, int count, Map<Integer, String> unmanagedSlots) throws Exception {
+        String simple = owner.substring(owner.lastIndexOf('/') + 1) + "." + method;
+        try (Loader enLoader = new Loader(englishApi); Loader zhLoader = new Loader(chineseApi)) {
+            Extracted en = extract(english, owner, enLoader, method);
+            Extracted zh = extract(chinese, owner, zhLoader, method);
             check(en.constants().size() == count && zh.constants().size() == count, "wrong postfix count " + simple);
-            Map<String, String> mapping = pairs(owner, en.constants());
+            for (var slot : unmanagedSlots.entrySet()) {
+                check(en.constants().get(slot.getKey()).equals(slot.getValue()),
+                        "unmanaged slot identity changed at " + slot.getKey());
+            }
+            Map<String, String> mapping = pairs(owner, en.constants(), jarName, Set.copyOf(unmanagedSlots.values()));
             List<String> translated = new ArrayList<>();
             for (String original : en.constants()) translated.add(mapping.get(original));
             check(translated.equals(zh.constants()), "translated constants/order mismatch " + simple);
@@ -208,14 +224,37 @@ public final class VerifyBasePostfixes {
                 check(run(en, value, en.constants()).equals(en.constants().get(selected)), "English result " + simple + " " + value);
                 check(run(zh, value, translated).equals(translated.get(selected)), "Chinese result " + simple + " " + value);
             }
-            System.out.println(simple + ": " + count + " v2 pairs, " + draws.size() + " controlled draws per jar; order, weights, returns and boundaries OK");
+            System.out.println(simple + ": " + count + " slots, " + (count - unmanagedSlots.size()) + " v2 pairs, " + draws.size() + " controlled draws per jar; order, weights, returns and boundaries OK");
+            return translated;
         }
     }
+
+    // The input widget checks each UTF-16 char against the font. This does not measure a complete name.
+    private static void checkGlyphs(Path font, List<String> postfixes) throws Exception {
+        var needed = new TreeSet<Integer>();
+        (" _" + String.join("", postfixes)).chars().forEach(needed::add);
+        int count = needed.size();
+        var glyph = java.util.regex.Pattern.compile("^char\\s+id=(\\d+)\\s");
+        for (String line : Files.readAllLines(font, StandardCharsets.UTF_8)) {
+            var match = glyph.matcher(line);
+            if (match.find()) needed.remove(Integer.parseInt(match.group(1)));
+        }
+        check(needed.isEmpty(), "missing character IDs in " + font + ": " + needed);
+        System.out.println(font + ": " + count + " faction postfix, space and cursor glyphs present");
+    }
+
     public static void main(String[] args) throws Exception {
-        check(args.length == 2, "expected preprocessed-English.jar translated-shadow.jar");
+        check(args.length == 2 || args.length >= 4,
+                "expected English-API.jar translated-API.jar [English-obf.jar translated-obf.jar [font.fnt ...]]");
         Path en = Path.of(args[0]);
         Path zh = Path.of(args[1]);
-        verify(en, zh, "PirateBaseIntel", 52);
-        verify(en, zh, "LuddicPathBaseIntel", 22);
+        verify(en, zh, en, zh, BASE + "PirateBaseIntel", "pickPostfix", "starfarer.api", 52, Map.of());
+        verify(en, zh, en, zh, BASE + "LuddicPathBaseIntel", "pickPostfix", "starfarer.api", 22, Map.of());
+        if (args.length >= 4) {
+            var postfixes = verify(en, zh, Path.of(args[2]), Path.of(args[3]),
+                    "com/fs/starfarer/campaign/ui/marketinfo/o0Oo", "OÖ0000",
+                    "starfarer_obf", 78, Map.of(52, "Inc", 56, "MC"));
+            for (int i = 4; i < args.length; i++) checkGlyphs(Path.of(args[i]), postfixes);
+        }
     }
 }

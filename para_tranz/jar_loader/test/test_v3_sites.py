@@ -148,17 +148,82 @@ class SiteResolutionTests(unittest.TestCase):
         return resolve(path, loads, jar=jar, version=version, platform='windows')
 
     @staticmethod
-    def postfix(slot):
+    def postfix(slot, *, faction=False):
+        size = 78 if faction else 22
         before = [187, 89, 183, 58] + [25, 18, 182] * slot + [25]
-        after = [182] + [25, 18, 182] * (21 - slot) + [25, 182, 192, 176]
-        return dict(
+        after = [182] + [25, 18, 182] * (size - slot - 1) + [25, 182, 192, 176]
+        shape = dict(
             kind='ldc-flow',
             before=before[-6:],
             after=after[:6],
             uses=['182:1:false'],
             flow=['D:182:1:false:(R)V'],
-            basePostfix=f'luddic_path:22:{slot}',
         )
+        if faction:
+            return dict(shape, factionPostfix=f'faction:78:{slot}')
+        return dict(shape, basePostfix=f'luddic_path:22:{slot}')
+
+    def test_faction_pool_preserves_both_unmanaged_competitors(self):
+        jar = 'starfarer_obf.jar'
+        desc = '()Ljava/lang/String;'
+        unmanaged = {52: 'Inc', 56: 'MC'}
+        rows = [
+            (100 - i, unmanaged.get(i, str(i)), self.postfix(i, faction=True))
+            for i in range(78)
+        ]
+        loads = self.scan(rows, descriptor=desc)
+        selected = [load for i, load in enumerate(loads) if i not in unmanaged]
+        entries = {
+            f'{i:06}': candidate(load.candidate()) for i, load in enumerate(selected, 1)
+        }
+        data = dict(self.baseline(entries), nextEntryId=78)
+        results = self.resolve_rc8(data, loads[::-1], jar=jar)
+        self.assertEqual([r.loads[0] for r in results.values()], selected)
+        self.assertEqual(sum(r.proof == 'faction' for r in results.values()), 72)
+        for target in ({}, {'jar': jar, 'version': '0.98.5a-RC9'}):
+            with self.assertRaisesRegex(ValueError, 'RC8 obfuscated Jar'):
+                self.resolve_rc8(data, loads, **target)
+        for i in unmanaged:
+            claimed = dict(
+                data, entries=entries | {'000077': candidate(loads[i].candidate())}
+            )
+            with self.assertRaisesRegex(ValueError, 'Unmanaged faction postfix'):
+                self.resolve_rc8(claimed, loads, jar=jar)
+            ordinal, _, slot = rows[i]
+            changed = [*rows[:i], (ordinal, '改源', slot), *rows[i + 1 :]]
+            for scan in (
+                loads[:i] + loads[i + 1 :],
+                self.scan(changed, descriptor=desc),
+                self.scan([*rows, (101, '其他', slot)], descriptor=desc),
+            ):
+                rejected = self.resolve_rc8(data, scan, jar=jar)
+                self.assertEqual(
+                    {r.status for r in rejected.values()}, {'missing_anchor'}
+                )
+        # Removing evidence from the middle of the pool must not eliminate a competitor.
+        old = dict(rows[52][2])
+        del old['factionPostfix']
+        extra = self.scan([*rows, (101, '未知', old)], descriptor=desc)
+        self.assertFalse(
+            any(r.loads for r in self.resolve_rc8(data, extra, jar=jar).values())
+        )
+        changed = self.scan([(100, '改源', rows[0][2]), *rows[1:]], descriptor=desc)
+        self.assertEqual(
+            [r.status for r in self.resolve_rc8(data, changed, jar=jar).values()],
+            ['changed_source'] + ['missing_anchor'] * 75,
+        )
+
+    def test_faction_pool_rejects_cross_jar_role_and_wrong_shape(self):
+        shape = self.postfix(5, faction=True)
+        for invalid in (
+            dict(shape, factionPostfix='luddic_path:22:5'),
+            dict(self.postfix(5), basePostfix='faction:78:5'),
+            dict(shape, factionPostfix='faction:78:78'),
+            dict(shape, factionPostfix='faction:78:77'),
+            dict(shape, basePostfix='luddic_path:22:5'),
+        ):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                self.scan([(1, 'x', invalid)])
 
     def test_postfix_slots_bind_only_as_one_complete_unchanged_pool(self):
         rows = [

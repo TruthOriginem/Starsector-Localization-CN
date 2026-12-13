@@ -11,14 +11,16 @@ import org.objectweb.asm.tree.*;
 /** Windows RC8 only. Prove storage slots by following the fresh picker and its unit-weight appends. */
 final class BasePostfixWitness {
     static final String PICKER = "com/fs/starfarer/api/util/WeightedRandomPicker";
+    static final String FACTION = "com/fs/starfarer/campaign/ui/marketinfo/o0Oo";
     private static final String BASE = "com/fs/starfarer/api/impl/campaign/intel/bases/";
     private static final String ADD = "(Ljava/lang/Object;)V";
     private static final String WEIGHTED = "(Ljava/lang/Object;F)V";
     private static final String ARRAY = "java/util/ArrayList";
-    private record Pool(String name, int size, int access) {}
+    private record Pool(String name, int size, int access, String method) {}
     private static final Map<String, Pool> POOLS = Map.of(
-            BASE + "PirateBaseIntel", new Pool("pirates", 52, ACC_PROTECTED),
-            BASE + "LuddicPathBaseIntel", new Pool("luddic_path", 22, ACC_PRIVATE));
+            BASE + "PirateBaseIntel", new Pool("pirates", 52, ACC_PROTECTED, "pickPostfix"),
+            BASE + "LuddicPathBaseIntel", new Pool("luddic_path", 22, ACC_PRIVATE, "pickPostfix"),
+            FACTION, new Pool("faction", 78, ACC_PRIVATE, "OÖ0000"));
 
     private final List<AbstractInsnNode> code;
     private int pos;
@@ -28,7 +30,8 @@ final class BasePostfixWitness {
     }
 
     static boolean supports(String owner, MethodNode method) {
-        return POOLS.containsKey(owner) && method.name.equals("pickPostfix") && method.desc.equals("()Ljava/lang/String;");
+        Pool pool = POOLS.get(owner);
+        return pool != null && method.name.equals(pool.method()) && method.desc.equals("()Ljava/lang/String;");
     }
 
     static Map<Integer, String> collect(String owner, MethodNode method, List<AbstractInsnNode> real,

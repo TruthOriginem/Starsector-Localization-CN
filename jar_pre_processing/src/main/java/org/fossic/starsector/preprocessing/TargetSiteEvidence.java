@@ -39,19 +39,21 @@ public final class TargetSiteEvidence {
     private record Mappings(List<Method> methods, Remapper remapper, Map<String, Map<String, String>> fields) {}
 
     public static void main(String[] args) throws Exception {
-        if (args.length != 3) {
-            throw new IllegalArgumentException("Usage: TargetSiteEvidence <patched.jar> <mapping.tiny> <new-output.tsv>");
+        if (args.length != 3 && args.length != 4) {
+            throw new IllegalArgumentException("Usage: TargetSiteEvidence <patched.jar> <mapping.tiny> <new-output.tsv> [sibling-api.jar]");
         }
         Path output = Path.of(args[2]).toAbsolutePath();
         if (Files.exists(output, LinkOption.NOFOLLOW_LINKS)) {
             throw new IllegalArgumentException("Output already exists: " + output);
         }
         Mappings mappings = readMappings(Path.of(args[1]));
+        boolean factionPicker = args.length == 4;
+        if (factionPicker) verifySiblingPicker(Path.of(args[0]), Path.of(args[3]));
         Path stage = Files.createTempFile(output.getParent(), ".site-evidence-", ".tmp");
         try {
             try (var jar = new ZipFile(args[0]);
                     var writer = Files.newBufferedWriter(stage, StandardCharsets.UTF_8)) {
-                emitJar(jar, writer, mappings);
+                emitJar(jar, writer, mappings, factionPicker);
             }
             Files.move(stage, output);
         } finally {
@@ -119,14 +121,41 @@ public final class TargetSiteEvidence {
         return new Mappings(methods, remapper, byOwner);
     }
 
-    private static void emitJar(ZipFile jar, BufferedWriter writer, Mappings mappings)
-            throws IOException, AnalyzerException {
+    // Only the picker implementation comes from the API. No API mappings or translation keys cross over.
+    private static void verifySiblingPicker(Path target, Path api) throws IOException {
+        Path source = target.toRealPath();
+        Path dependency = api.toRealPath();
+        if (!source.getFileName().toString().equals("starfarer_obf.jar")
+                || !dependency.equals(source.resolveSibling("starfarer.api.jar"))
+                || Files.isSameFile(source, dependency)) {
+            throw new IllegalArgumentException("Expected obfuscated Jar and its sibling starfarer.api.jar");
+        }
+        try (var jar = new ZipFile(dependency.toFile())) {
+            if (!uniqueEntries(jar).contains(BasePostfixWitness.PICKER + ".class")) {
+                throw new IllegalArgumentException("Missing API picker");
+            }
+            if (!BasePostfixWitness.appendsInOrder(readClass(jar, BasePostfixWitness.PICKER))) {
+                throw new IllegalArgumentException("Unsupported API picker append contract");
+            }
+        }
+    }
+
+    private static Set<String> uniqueEntries(ZipFile jar) {
         Set<String> entries = new HashSet<>();
         var allEntries = jar.entries();
         while (allEntries.hasMoreElements()) {
             if (!entries.add(allEntries.nextElement().getName())) {
                 throw new IllegalArgumentException("Duplicate Jar entry");
             }
+        }
+        return entries;
+    }
+
+    private static void emitJar(ZipFile jar, BufferedWriter writer, Mappings mappings, boolean factionPicker)
+            throws IOException, AnalyzerException {
+        Set<String> entries = uniqueEntries(jar);
+        if (factionPicker && entries.contains(BasePostfixWitness.PICKER + ".class")) {
+            throw new IllegalArgumentException("Ambiguous picker in both Jars");
         }
         String currentOwner = null;
         ClassNode currentClass = null;
@@ -163,11 +192,13 @@ public final class TargetSiteEvidence {
                 String stage = currentOwner + "$Stage";
                 stages = entries.contains(stage + ".class") ? StageEnumNames.collect(readClass(jar, stage)) : Set.of();
             }
-            if (pickerAppends == null && BasePostfixWitness.supports(currentOwner, method)) {
+            boolean faction = BasePostfixWitness.FACTION.equals(currentOwner);
+            if (!faction && pickerAppends == null && BasePostfixWitness.supports(currentOwner, method)) {
                 pickerAppends = entries.contains(BasePostfixWitness.PICKER + ".class")
                         && BasePostfixWitness.appendsInOrder(readClass(jar, BasePostfixWitness.PICKER));
             }
-            emitMethod(writer, mapping, currentClass, method, mappings.remapper, Boolean.TRUE.equals(pickerAppends),
+            emitMethod(writer, mapping, currentClass, method, mappings.remapper,
+                    faction ? factionPicker : Boolean.TRUE.equals(pickerAppends),
                     mappings.fields.getOrDefault(currentOwner, Map.of()), stages == null ? Set.of() : stages, tutorial);
         }
     }
@@ -213,7 +244,7 @@ public final class TargetSiteEvidence {
         String roleKey;
         if (pickerAppends && BasePostfixWitness.supports(owner.name, method)) {
             roles = BasePostfixWitness.collect(owner.name, method, real, evidence);
-            roleKey = "basePostfix";
+            roleKey = BasePostfixWitness.FACTION.equals(owner.name) ? "factionPostfix" : "basePostfix";
         } else if (AcademyDepartmentWitness.supports(owner.name, method)) {
             roles = AcademyDepartmentWitness.collect(owner.name, method, real, evidence);
             roleKey = "departmentTags";

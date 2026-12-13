@@ -129,15 +129,16 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 12. `sim`：[模拟器选项](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/SimulatorTextWitness.java)的 `simText` 记录选项字段的临时中间名及构造表达式内的用途。只认 `getSimOptions` 内无中途跳入的完整构造，核对首参字段、拼接链、实际消费位置及适用的性格 ID 和图标键。五组 `replaceAll` 的匹配式和替换值、三组核心说明和句号、两组复选框标题和说明各自成对，任一侧缺失、改源或有歧义即撤回另一侧命中。阵营默认和 Omega 核心各有一条独立说明，共消歧 22 处。`000279/000280` 与 `000287/000288` 都取 `steady`，但字段和图标不同；`000282` 与第一对共用 `AGGRO_DEFAULT`，仅为阵营默认说明。未知用途仍参与竞争，性格 ID、图标和控制键不据此授权翻译。
 13. `department`：[学院院系](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/AcademyDepartmentWitness.java)只认 `GADepartments` 完整静态初始化：五个标签常量、新列表、35 次 `add` 和返回。名称必须是首参且无其他用途，标签数组须逐槽填满，拒绝越界、重复标签或额外分支。`departmentTags` 取本项及前后各两项的标签集合，组内排序，边界用 `_`，不存院系名称或序号。`004730/004738` 的相邻三组同为 `social/science/science+weird`，须查外侧两组；五组仍相同时保留歧义。`004712` 至 `004746` 中 4 处上下文已唯一，另 31 处由此区分。此窗口只适用于 Windows RC8 的注册结构，不证明跨版本身份。
 14. `postfix`：[基地名称后缀](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/BasePostfixWitness.java)只认 `LuddicPathBaseIntel` 和 `PirateBaseIntel` 的完整 `pickPostfix()`。先核对本包 `WeightedRandomPicker` 的构造和两个 `add` 重载，确认对象和单位权重分别追加到新建的两个列表。再核对每个字符串仅传给同一实例的 `add`，末尾只取一次 `pick()` 并返回。`basePostfix` 保存本版阵营、池容量和列表槽，不能当作跨版身份。卢德左径 `002840` 至 `002861`、海盗 `002969` 至 `003020` 各自要求全池一一对应、原文不变，缺项、重排导致的改源或未知竞争均阻止该池部分通过。两池首尾各两项由上下文区分，其余各 18、48 项由列表槽区分。
+15. `faction`：玩家势力名称后缀来自混淆包 `marketinfo/o0Oo.OÖ0000()`。`TargetSiteEvidence` 扫描该包时以第四参数传入同目录 `starfarer.api.jar`，仅借用其 `WeightedRandomPicker` 核对追加语义，不引入 API 键或映射。缺少第四参数时不产生 `factionPostfix`；传错配套路径、选择器重复或追加契约不符时拒绝扫描。完整方法必须向同一选择器追加 78 项。零基槽 52 `Inc`、56 `MC` 在 v2 中无键，影子包保留英文；两槽仍参与竞争和原文核对，不分配候选，也不据此认定应当保留英文。其余 76 槽与 `001967` 至 `002042` 一一对应，首尾各两项由上下文区分，另 72 项由本版列表槽区分。缺槽、重复、改源或未知竞争均阻止该池部分通过。
 
-| Jar | 映射方法内扫描 | 唯一且原文一致（context / flow / enum / argument / branch / field / stage / event / tutorial / patrol / pool / sim / department / postfix） | 同结构且同文多处 | 同结构、仅一处同文 | 未追到直接消费者 |
+| Jar | 映射方法内扫描 | 唯一且原文一致（context / flow / enum / argument / branch / field / stage / event / tutorial / patrol / pool / sim / department / postfix / faction） | 同结构且同文多处 | 同结构、仅一处同文 | 未追到直接消费者 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| API | 13,470 | 6,498（5,936 / 36 / 19 / 18 / 56 / 92 / 127 / 12 / 27 / 14 / 42 / 22 / 31 / 66） | 367 | 585 | 18 |
-| 混淆包 | 8,789 | 3,804（3,674 / 17 / 111 / 2 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0） | 295 | 907 | 44 |
+| API | 13,470 | 6,498（5,936 / 36 / 19 / 18 / 56 / 92 / 127 / 12 / 27 / 14 / 42 / 22 / 31 / 66 / 0） | 367 | 585 | 18 |
+| 混淆包 | 8,789 | 3,876（3,674 / 17 / 111 / 2 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 72） | 295 | 835 | 44 |
 
-10,302 个唯一点与历史清单逐键核对中间方法、描述符、位置和原文一致，空译 `stage:0` 往返产生零写入。独立重扫无需旧对照，结果一致。换用已汉化影子包作负控，这些点全部报 `changed_source`，零命中。
+10,374 个唯一点与历史清单逐键核对中间方法、描述符、位置和原文一致，空译 `stage:0` 往返产生零写入。独立重扫无需旧对照，结果一致。换用已汉化影子包作负控，这些点全部报 `changed_source`，零命中。
 
-其余 2,216 个键留审。API 两类任务提示的 183 个歧义点中，阶段证据区分了 93 处直接正文和 34 处拼接片段，56 处仍未决。例：`004807/004808` 分别对应 `ARRAY_THEN_ABYSS` 和 `ABYSS_NO_ELEK`，但 `004806/004813` 都判断 `GO_TO_LOCATION`，即使其中一处在实际流程中不可达，也不能据此分配两个键。对未追到消费者的 62 个加载点另按来源复查 ASM 帧，均有分析帧，仅见 `ASTORE`、未见后续读取；这只描述本版方法内的这些位置，不能排除其他同文点或直接核销词条。
+其余 2,144 个键留审。API 两类任务提示的 183 个歧义点中，阶段证据区分了 93 处直接正文和 34 处拼接片段，56 处仍未决。例：`004807/004808` 分别对应 `ARRAY_THEN_ABYSS` 和 `ABYSS_NO_ELEK`，但 `004806/004813` 都判断 `GO_TO_LOCATION`，即使其中一处在实际流程中不可达，也不能据此分配两个键。对未追到消费者的 62 个加载点另按来源复查 ASM 帧，均有分析帧，仅见 `ASTORE`、未见后续读取；这只描述本版方法内的这些位置，不能排除其他同文点或直接核销词条。
 
 **结构唯一不能证明用途或授权写入**。混淆包 `000007/000008` 的 `Hidden `（含尾空格）分别参与拼接和 `replaceFirst`，相邻 `000006` 的 `Hidden` 是 `startsWith` 比较输入，三者都能唯一定位。此样本没有验证跨版身份，不能替代控制用途审计、联审组或专用写入器。
 
@@ -203,6 +204,8 @@ uv run --project para_tranz --locked python -X utf8 -m $module @argsBase `
 
 [基地后缀探针](../../jar_pre_processing/src/test/resources/v3/VerifyBasePostfixes.java)保留默认构造器，仅在内存中控制两包各自 `pick()` 的 `Math.random()` 返回值。逐槽与所属类的 v2 键核对，海盗和卢德左径每包分别测 517、217 个抽样值，覆盖中点、边界两侧及接近 1 的舍入。抽样值乘总权重再转 `float`，恰等于累计权重时仍命中前一槽。双英文输入被拒绝。两池共享 12 个英文后缀，`Harbor` 分别译为“袭击港”和“庇护港”。`generateName()` 会在拼入后缀后检查长度，超过 22 个 UTF-16 代码单元则重试，最多尝试 10 次。译文长度可能改变重试行为；本探针不证明完整基地生成结果一致，也未验证实机显示。
 
+同一探针对英文和影子混淆包分别测 777 个抽样值，核对 76 个 v2 键及两个未受管槽。双英文输入、调换混淆包、缺少光标字形均被拒绝。玩家势力命名界面初始化和随机按钮都会使用后缀；已有覆盖名优先，生成时拼接角色名片段，也可回退到 Markov 名称，最多尝试 20 次。临时输入框（220 × 28，内边距 3）逐个检查 UTF-16 代码单元，排除 NUL、`%`、`$`，还要有对应字形并给光标 `_` 留出宽度。三套 `insignia21LTaa.fnt` 均覆盖后缀、空格和光标所需的 99 个字符，不能据此保证每个完整名称都能放下。确认时 `dismiss(0)` 将去除首尾空白的名称及带冠词形式写入势力显示名覆盖字段，取消不写。`Corp` 和 `Corps` 旧译同为“公司”，语义仍需复审。未验证完整界面、输入法或存档往返。
+
 ```powershell
 $patrolCp = "$env:RC8_PROBE_CLASSPATH;$baselineWork/patched/starfarer.api.jar;$shadow/game-rc8/starsector-core/*"
 java '-Dfile.encoding=UTF-8' -Xverify:all -cp $patrolCp VerifyPatrolActions `
@@ -215,9 +218,17 @@ java '-Dfile.encoding=UTF-8' -Xverify:all -cp $env:RC8_PROBE_CLASSPATH VerifySim
 $jsonJar = "$shadow/game-rc8/starsector-core/json.jar"
 javac -encoding UTF-8 --release 17 -cp "$env:RC8_PROBE_CLASSPATH;$jsonJar" -d $classes `
     "$src/test/resources/v3/VerifyAcademyDepartments.java" "$src/test/resources/v3/VerifyBasePostfixes.java"
-if ($LASTEXITCODE) { throw '院系和基地后缀探针编译失败' }
+if ($LASTEXITCODE) { throw '院系和名称后缀探针编译失败' }
+$fonts = foreach ($ref in 'master','font-simsong','font-zongyi') {
+    $path = Join-Path $env:TEMP "$ref.fnt"
+    git show "${ref}:localization/graphics/fonts/insignia21LTaa.fnt" | Set-Content -LiteralPath $path -Encoding utf8
+    if ($LASTEXITCODE) { throw $ref }
+    $path
+}
 java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$env:RC8_PROBE_CLASSPATH;$jsonJar" VerifyBasePostfixes `
-    "$baselineWork/patched/starfarer.api.jar" "$shadow/result/starfarer.api.jar"
+    "$baselineWork/patched/starfarer.api.jar" "$shadow/result/starfarer.api.jar" `
+    "$baselineWork/patched/starfarer_obf.jar" "$shadow/result/starfarer_obf.jar" @fonts
+if ($LASTEXITCODE) { throw '名称后缀探针失败' }
 java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$classes;$jsonJar" VerifyAcademyDepartments `
     "$baselineWork/patched/starfarer.api.jar" "$shadow/result/starfarer.api.jar"
 ```

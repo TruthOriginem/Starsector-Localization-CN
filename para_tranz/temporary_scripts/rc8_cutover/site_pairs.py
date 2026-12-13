@@ -34,7 +34,9 @@ def _scan(
     )
     validate_site_fields(tiny.read_text(encoding='utf-8'), api=jar == API)
     path = work / f'{jar}.tsv'
-    _java(work, cp, _SCANNER, str(archive), str(tiny), str(path))
+    # The faction name picker is implemented by the sibling API, not the obfuscated Jar.
+    dependencies = [str(patched / API)] if jar == OBF else []
+    _java(work, cp, _SCANNER, str(archive), str(tiny), str(path), *dependencies)
     return v3_sites.read_evidence(path)
 
 

@@ -173,9 +173,12 @@ def _vip_use(
     )
 
 
+_FACTION_POOL = 'faction:78'
+# These two real picker slots have no RC8 v2 entry. Check but never claim them.
+_UNMANAGED = {_FACTION_POOL: {'52': 'Inc', '56': 'MC'}}
 _POSTFIX_POOLS = {
     f'{faction}:{size}': {str(i) for i in range(size)}
-    for faction, size in (('pirates', 52), ('luddic_path', 22))
+    for faction, size in (('pirates', 52), ('luddic_path', 22), ('faction', 78))
 }
 
 
@@ -184,11 +187,15 @@ def _postfix_use(
     flow: tuple[str, ...] | None,
     before: tuple[int, ...],
     after: tuple[int, ...],
+    *,
+    faction: bool = False,
 ) -> bool:
     if not isinstance(address, str) or flow != ('D:182:1:false:(R)V',):
         return False
     pool, _, slot = address.rpartition(':')
-    if slot not in _POSTFIX_POOLS.get(pool, set()):
+    if (pool == _FACTION_POOL) != faction or slot not in _POSTFIX_POOLS.get(
+        pool, set()
+    ):
         return False
     # Only the first and last two slots see construction or the final pick.
     left = {0: (187, 89, 183, 58, 25), 1: (183, 58, 25, 18, 182, 25)}
@@ -361,9 +368,12 @@ class Anchor:
     sim_text: str | None = None
     department_tags: str | None = None
     base_postfix: str | None = None
+    faction_postfix: str | None = None
 
     def group_address(self) -> str | None:
-        return self.vip_pool or self.sim_text or self.base_postfix
+        return (
+            self.vip_pool or self.sim_text or self.base_postfix or self.faction_postfix
+        )
 
     def context(self) -> Anchor:
         return Anchor(self.before, self.after, self.uses)
@@ -398,6 +408,8 @@ class Anchor:
             value['departmentTags'] = self.department_tags
         if self.base_postfix is not None:
             value['basePostfix'] = self.base_postfix
+        if self.faction_postfix is not None:
+            value['factionPostfix'] = self.faction_postfix
         return value
 
     @classmethod
@@ -426,6 +438,8 @@ class Anchor:
                 fields += ' departmentTags'
             elif 'basePostfix' in raw:
                 fields += ' basePostfix'
+            elif 'factionPostfix' in raw:
+                fields += ' factionPostfix'
             elif 'argument' in raw:
                 fields += ' argument'
                 if 'isMale' in raw:
@@ -487,6 +501,11 @@ class Anchor:
         postfix = obj.get('basePostfix')
         if 'basePostfix' in obj and not _postfix_use(postfix, flow, before, after):
             raise ValueError('Invalid base postfix witness')
+        faction = obj.get('factionPostfix')
+        if 'factionPostfix' in obj and not _postfix_use(
+            faction, flow, before, after, faction=True
+        ):
+            raise ValueError('Invalid faction postfix witness')
         return cls(
             before,
             after,
@@ -504,6 +523,7 @@ class Anchor:
             sim,
             department,
             postfix,
+            faction,
         )
 
 
@@ -569,10 +589,10 @@ def _match(
         raise ValueError('Simulator text witness outside option builder')
     if anchor.department_tags is not None and method[1:] != ('<clinit>', '()V'):
         raise ValueError('Department tags outside class initializer')
-    if anchor.base_postfix is not None and (
+    if (anchor.base_postfix or anchor.faction_postfix) and (
         method[2] != '()Ljava/lang/String;' or method[1].startswith('<')
     ):
-        raise ValueError('Base postfix outside string picker')
+        raise ValueError('Postfix outside string picker')
     matches = index.get((method, anchor.context()), [])
     proof = 'context'
     # An earlier, less specific candidate must still see every competitor.
@@ -610,6 +630,7 @@ def _match(
         ('sim', anchor.sim_text, 'sim_text'),
         ('department', anchor.department_tags, 'department_tags'),
         ('postfix', anchor.base_postfix, 'base_postfix'),
+        ('faction', anchor.faction_postfix, 'faction_postfix'),
     ):
         if role is None:
             continue
@@ -643,17 +664,21 @@ def _check_groups(
     if not groups:
         return
     observed = defaultdict(list)
+    invalid = set()
     for load in loads:
         if address := load.anchor.group_address():
             group, slot = _address(address)
             observed[load.method, group].append(slot)
-    invalid = set()
+            fixed = _UNMANAGED.get(group, {}).get(slot)
+            if fixed is not None and load.original != fixed:
+                invalid.add((load.method, group))
     required = _VIP_POOLS | _SIM_GROUPS | _POSTFIX_POOLS
     for group, members in groups.items():
-        expected = sorted(required[group[1]])
+        expected = required[group[1]]
+        managed = expected.difference(_UNMANAGED.get(group[1], {}))
         if (
-            sorted(slot for _, slot in members) != expected
-            or sorted(observed[group]) != expected
+            sorted(slot for _, slot in members) != sorted(managed)
+            or sorted(observed[group]) != sorted(expected)
             or any(results[key].status != 'unique' for key, _ in members)
         ):
             invalid.add(group)
@@ -722,10 +747,22 @@ def resolve(
                 address := anchor.get('vipPool')
                 or anchor.get('simText')
                 or anchor.get('basePostfix')
+                or anchor.get('factionPostfix')
             ):
                 if len(sites) != 1:
                     raise ValueError('Grouped candidates require individual keys')
                 group, slot = _address(address)
+                if group == _FACTION_POOL:
+                    if (jar, version) != ('starfarer_obf.jar', '0.98a-RC8'):
+                        raise ValueError(
+                            'Faction postfixes are local to the RC8 obfuscated Jar'
+                        )
+                    if slot in _UNMANAGED[group]:
+                        raise ValueError(
+                            'Unmanaged faction postfix cannot be a candidate'
+                        )
+                elif (jar, version) != ('starfarer.api.jar', '0.98a-RC8'):
+                    raise ValueError('Grouped addresses are local to the RC8 API Jar')
                 method = _method(site['owner'], site['method'], site['descriptor'])
                 groups[method, group].append((key, slot))
         if len({s['expectedOriginal'] for s in sites}) != 1:
@@ -743,7 +780,5 @@ def resolve(
             results[key] = next(
                 (m for m in matches if m.status != 'unique'), Result('unique', found)
             )
-    if groups and (jar, version) != ('starfarer.api.jar', '0.98a-RC8'):
-        raise ValueError('Grouped addresses are local to the RC8 API Jar')
     _check_groups(groups, loads, results)
     return results
