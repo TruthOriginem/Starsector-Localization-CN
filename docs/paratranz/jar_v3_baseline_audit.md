@@ -121,7 +121,8 @@ $classes = Join-Path $env:TEMP 'classes'
 javac -encoding UTF-8 --release 17 -cp ($asm -join ';') -d $classes `
     "$src/main/java/org/fossic/starsector/preprocessing/LiteralUseEvidence.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/AuditRc8FormatUses.java" `
-    "$src/test/java/org/fossic/starsector/preprocessing/Rc8TooltipArguments.java"
+    "$src/test/java/org/fossic/starsector/preprocessing/Rc8TooltipArguments.java" `
+    "$src/test/java/org/fossic/starsector/preprocessing/Rc8PercentPrefix.java"
 if ($LASTEXITCODE) { throw '探针编译失败' }
 $env:RC8_PROBE_CLASSPATH = (@($classes) + $asm) -join ';'
 uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc8_cutover.rehearse `
@@ -155,6 +156,17 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 
 实包回读覆盖全部 1,559 项，两轮报告字节一致，原追加、拒绝与恢复字段不变。`uses.terminals` 是方法内追踪终点，可能只是返回、存字段或诊断。653 项经过 `StringBuilder`，136 项经过 `String.format`，85 项有来源合流，14 项有多个终点，3 项进入 `String.equals`，这些计数可重叠。288 项的 `sharedOperandWith` 列出同一 Jar 的被拒绝键中，共用同方法、同消费指令及同参数位置的其他键。分支可能互斥，构造器按分配点追踪，不能还原每次读取时的内容；`builder_multiple_reads` 提醒同一实例有多个读取点。不得据此自动合并键或推定玩家可见。`unknown` 表示未找到用途边，`no_terminal` 表示未找到终点，本批均为零。
 
+**百分号按原文写法和实际调用分开判断。** `uses.percentUse` 仅覆盖首因是原文百分号的 203 条，`formatProbe.percentUses` 按 Jar 汇总。固定数值看原文；动态后缀另查影子 Jar 中同一 `StringBuilder` 的前一项和旧译是否仍以 `%` 起头。格式宽度必须有直接传给 `String.format` 格式参数的证据。跳转入口、非相邻调用或类型不明时不推定整数，后续合流与共用参数仍看 `uses`。190 条显示语法比对通过（后缀 117、固定 73），不能用这个结果生成写入许可。
+
+| 原文与消费方式 | API | 混淆 Jar | 字节码与复审边界 |
+| --- | ---: | ---: | --- |
+| 动态后缀 | 108 | 11 | 109 条紧接 `append(int)`，7 条由 `String.valueOf(int)` 构造前缀。另 3 条不能只按整数处理：API `006230` 追加局部字符串，来自 `round` 后的十进制文本；混淆 `001782`、`001783` 用 `valueOf(Object)`，局部值还可能是 `<1`。混合固定 `0%` 的 `006320` 只计一次。 |
+| 固定百分比 | 63 | 13 | 按顺序保留数值、符号和区间。59 条的追踪止于返回，另有数组写入、构造器和 UI 调用；数值相同不能证明效果方向或适用条件相同。 |
+| 格式宽度 | 6 | 0 | API `000385` 至 `000389` 用 `%40s` 排列舰船型号和船体名，`report` 开启时只打印，旧译花括号会照印，`disabled` 指战斗失能。`005282` 的 `%4d` 接收装箱后的程序生成星系数，`print` 写入文本面板及标准输出。 |
+| 紧邻英文的 `%s` | 2 | 0 | `ambiguous_append` 仅标识拼接位置，见下表 `DeliveryBarEvent`，不能将片段当作孤立格式串。 |
+
+进一步静态核对：90 条动态后缀来自 83 个类的 `getEffectDescription(float)`。两份影子 Jar 中，五个直接调用均在 `StandardTooltipV2$3.createImpl`（有效指令 818、1019、1710、1987、2271），返回值进入 UI 标签；同方法 2588 的 `String.format` 用于另一条百科快捷键提示。`006267`、`006425`、`006523` 的自定义描述可绕过普通标签路径，不能依此断言每条都可达。该结论不覆盖外部实现、反射或实际屏幕效果。
+
 **提示文本的格式参数与高亮词须分开核对。** 在 1,118 条 `wrapped_placeholders` 中，仅对无风险标志、不与其他被拒键共用参数、唯一终点是 `TooltipMakerAPI.addPara` 单色或双色重载首个文本参数的 417 条追加 `uses.tooltipArguments`，按 Jar 汇总到 `formatProbe.tooltipArguments`。其余 701 条不外推。探针用字节码核对直接加载、内联 `String[]` 长度和每个槽位的写入指令，再以不同样本值调用 `String.format`。遇到间接来源、无法证明的数组或分支，单列未决；缺行、重复、位置或签名冲突则拒绝交付。
 
 两份 RC8 影子 Jar 中，`StandardTooltipV2Expandable` 的单色重载转调双色重载。数组非 `null` 时先格式化正文，再将**原数组**交给高亮逻辑；`null` 跳过两步。高亮匹配接受花括号作词界，该步骤不剥除花括号。下表只核对长度为 1 至 5 的数组及样本替换结果，未验证实际动态值相同、为空或重复时的命中位置，也未验证屏幕上的括号和换行。不得据此增删括号、参数或恢复旧审核状态。
@@ -173,6 +185,8 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 | API `002329`、`002331` | `DeliveryBarEvent` 满载分支的 `%sYour` 仍消耗第 4 个空字符串，不能删除占位符，否则后面的报酬等实参会移位。 |
 | API `003099` | `BaseEventIntel$2.createTooltip` 分别传入阶段阈值 `progress` 和提前随机判定阈值 `progressToRollAt`。旧译只保留一个 `{%s}`，且把“可能发生”写成“会发生”，须重审。 |
 | API `007086` 至 `007091` | `CRPluginImpl.getCREffectDescription` 的六处 `String.format` 均传入动态称呼，旧译使用“该舰”省略 `%s`。复核动态信息及永久损伤、性能提升两条的含义。 |
+| API `006137`、`006265`、`006274` | 战机补充速度提高 20% / 15%、维修速度提高 25%，旧译保留数字但省略“提高”。`006498` 和 `006535` 调用 `getAutofireAimAccuracy`，应复核目标预判瞄准与“投弹精度”的区别。 |
+| 混淆 Jar `003656`、`003659`、`003661`、`004036` | 启动器的 `003659` 和相邻片段建议在缩放不为 100%、200%、300% 时使用足够高的抗锯齿采样，旧译反向建议改用非整数缩放。不要把三个明确值扩展为任意整数。教程 `004036` 的基础 DPS 遗漏“每秒”。 |
 | API `006162` 至 `006164`、`006320`、`006437` | 三处新增正号与效果方向一致，仍需确认格式。`006320` 的“每个 D 插件”已移至 `006319`。`006437` 缺 `*`，须结合 `PolarizedArmor` 前段和无盾、无相位舰按 50% 硬幅能计算的脚注复核。 |
 | API `005476`、`005880`、`005926`、`005999` | `Wait` 异常提示将命令本身译成“等待”，需保留可照抄的语法。后三处打捞正文省略 `$aOrAn`，复核中文量词。 |
 | 混淆 Jar `001263`、`003010` 与 `003011`、`002645` | `{{Ctrl-S}}` 由 `addParaWithMarkup` 解析，不能按单括号清理。`003010` 与 `003011` 在同一 `addPara` 参数拼接。`002645` 属异常文本，不能套用正文高亮规则。 |

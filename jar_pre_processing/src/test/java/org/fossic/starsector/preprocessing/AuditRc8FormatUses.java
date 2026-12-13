@@ -32,8 +32,9 @@ public final class AuditRc8FormatUses {
 
     public static void main(String[] args) throws Exception {
         boolean tooltip = args.length == 3 && args[2].equals("--tooltip-arguments");
-        if (!tooltip && args.length != 2) {
-            throw new IllegalArgumentException("Usage: AuditRc8FormatUses <jar> <six-column TSV> [--tooltip-arguments]");
+        boolean percent = args.length == 3 && args[2].equals("--percent-prefix");
+        if (!tooltip && !percent && args.length != 2) {
+            throw new IllegalArgumentException("Usage: AuditRc8FormatUses <jar> <six-column TSV> [--tooltip-arguments|--percent-prefix]");
         }
         String jarName = Path.of(args[0]).getFileName().toString();
         Map<MethodId, List<Request>> groups = new LinkedHashMap<>();
@@ -65,6 +66,7 @@ public final class AuditRc8FormatUses {
             throw new IllegalArgumentException("Empty request");
         }
         StringBuilder output = new StringBuilder(tooltip ? Rc8TooltipArguments.HEADER
+                : percent ? Rc8PercentPrefix.HEADER
                 : "key\tldc\tfrom\tuse\toperand\tconsumer\tforward_to\tmerged\n");
         try (var jar = new ZipFile(args[0])) {
             Map<String, ZipEntry> entries = new LinkedHashMap<>();
@@ -108,6 +110,11 @@ public final class AuditRc8FormatUses {
                 var inspector = tooltip ? new Rc8TooltipArguments(id.owner(), method, real) : null;
                 for (var request : group.getValue()) {
                     var edges = traced.get(request.ordinal());
+                    if (percent) {
+                        output.append(request.key()).append('\t').append(request.ordinal()).append('\t')
+                                .append(Rc8PercentPrefix.inspect(real, request.ordinal(), edges)).append('\n');
+                        continue;
+                    }
                     if (inspector != null) {
                         output.append(request.key()).append('\t').append(request.ordinal()).append('\t')
                                 .append(inspector.inspect(request.ordinal(), edges)).append('\n');

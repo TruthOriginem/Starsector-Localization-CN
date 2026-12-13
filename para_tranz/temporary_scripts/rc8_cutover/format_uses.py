@@ -7,7 +7,7 @@ from pathlib import Path
 
 from para_tranz.temporary_scripts.audit_rc8_shadow_origins import require
 
-from . import tooltip_arguments
+from . import percent_uses, tooltip_arguments
 
 _HEADER = 'key\tldc\tfrom\tuse\toperand\tconsumer\tforward_to\tmerged'
 _MAIN = 'org.fossic.starsector.preprocessing.AuditRc8FormatUses'
@@ -47,7 +47,7 @@ def parse_uses(text: str, reviews: dict[str, dict]) -> dict[str, dict]:
         )
         edges[key][edge] = (consumer, _index(via) if via else None, join == 'true')
     require(edges.keys() == reviews.keys(), 'Missing use evidence')
-    result = {}
+    result: dict[str, dict] = {}
     shared = defaultdict(set)
     for key, graph in edges.items():
         site = reviews[key]
@@ -110,6 +110,8 @@ def parse_uses(text: str, reviews: dict[str, dict]) -> dict[str, dict]:
                 for i, n, c in sorted(terminals)
             ],
         )
+        if percent_uses.rejected(site):
+            result[key]['percentUse'] = percent_uses.classify(site, graph)
     peers = defaultdict(set)
     for group in shared.values():
         if len(group) > 1:
@@ -130,7 +132,9 @@ def trace(
     extra = {}
     if targets:
         selected = {key: reviews[key] for key in targets}
-        text = _probe(classpath, jar, work, selected, resolved, tooltip=True)
+        text = _probe(
+            classpath, jar, work, selected, resolved, mode='tooltip-arguments'
+        )
         evidence = tooltip_arguments.parse_arguments(text, targets)
         for key, detail in evidence.items():
             uses[key]['tooltipArguments'] = detail
@@ -138,6 +142,21 @@ def trace(
             Counter(
                 detail.get('sample', detail['status']) for detail in evidence.values()
             )
+        )
+    details = {k: u['percentUse'] for k, u in uses.items() if 'percentUse' in u}
+    if details:
+        suffixes = {k: reviews[k] for k, d in details.items() if d['kind'] == 'suffix'}
+        if suffixes:
+            text = _probe(
+                classpath, jar, work, suffixes, resolved, mode='percent-prefix'
+            )
+            prefixes = percent_uses.read_prefixes(text, suffixes)
+            for key, prefix in prefixes.items():
+                details[key]['prefix'] = prefix
+                text = resolved[key]['translation']
+                details[key]['translationStartsWithPercent'] = text.startswith('%')
+        extra['percentUses'] = dict(
+            Counter(d.get('prefix', d['kind']) for d in details.values())
         )
     for key, use in uses.items():
         reviews[key]['uses'] = use
@@ -156,9 +175,10 @@ def _probe(
     reviews: dict[str, dict],
     resolved: dict,
     *,
-    tooltip: bool = False,
+    mode: str = '',
 ) -> str:
-    request = work / ('tooltip-sites.tsv' if tooltip else 'format-sites.tsv')
+    name = mode.partition('-')[0] or 'format'
+    request = work / f'{name}-sites.tsv'
     with request.open('w', encoding='utf-8', newline='\n') as out:
         for key, site in sorted(reviews.items()):
             payload = base64.b64encode(resolved[key]['translation'].encode()).decode(
@@ -187,7 +207,7 @@ def _probe(
             _MAIN,
             str(jar),
             str(request),
-            *(['--tooltip-arguments'] if tooltip else []),
+            *(['--' + mode] if mode else []),
         ],
         stdout=subprocess.PIPE,
         check=True,
