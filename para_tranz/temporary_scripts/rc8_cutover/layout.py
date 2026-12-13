@@ -61,7 +61,9 @@ def _split_slots(original: str, wrapped: str, wanted: str) -> set[str]:
 def _read(lines, expected: dict) -> dict:
     records = {}
     for line in lines:
-        key, case, width, text, mask, maximum, missing = line.split('\t')
+        key, case, width, text, mask, maximum, missing, outcome, trial = line.split(
+            '\t'
+        )
         index = key, case, int(width)
         require(index not in records, f'Duplicate layout sample: {index}')
         wrapped = base64.b64decode(text, validate=True).decode()
@@ -69,7 +71,7 @@ def _read(lines, expected: dict) -> dict:
         size = float(maximum)
         require(math.isfinite(size) and size > 0, f'Invalid measured width: {index}')
         require(set(absent) <= set(wrapped), f'Unexpected missing glyph: {index}')
-        records[index] = wrapped, mask, size, absent
+        records[index] = wrapped, mask, size, absent, outcome, trial
     require(
         records.keys() == {(k, c, w) for k, c in expected for w in _WIDTHS},
         'Incomplete RC8 layout evidence',
@@ -77,14 +79,46 @@ def _read(lines, expected: dict) -> dict:
     return records
 
 
+def _retry(
+    original: str, wrapped: str, wanted: str, actual: str, outcome: str, trial: str
+) -> str:
+    """Check a second native read against the template holes, not its hit count."""
+    if outcome == 'unchanged':
+        require(not trial, 'Unexpected retry mask')
+        return 'unchanged' if actual == wanted else 'skipped'
+    split = _split_slots(original, wrapped, wanted)
+    require(
+        bool(split)
+        and '\n' not in original
+        and '\r' not in original
+        and '\n' in wrapped
+        and actual == ''.join('.' if s in split else s for s in wanted),
+        'Retry outside wholly missing split slots',
+    )
+    # The native search treats each LF as one space. Check those units as well:
+    # only whitespace bounded by two glyphs of the same slot may be highlighted.
+    _project(wrapped, trial)  # Validate the length and slot alphabet before comparison.
+    expected = list(wanted)
+    for i, length in reversed(_gaps(wrapped).items()):
+        inside = 0 < i < len(wanted) and wanted[i - 1] == wanted[i]
+        expected[i:i] = [wanted[i] if inside else '.'] * length
+    exact = trial == ''.join(expected)
+    require(outcome == ('recovered' if exact else 'rejected'), 'Invalid retry verdict')
+    return outcome
+
+
 def _summarize(records: dict, expected: dict, targets: dict, profile: str) -> dict:
     cases: dict[str, Counter] = defaultdict(Counter)
+    retries: dict[str, Counter] = defaultdict(Counter)
     issues: dict[str, list] = defaultdict(list)
-    for (key, case, width), (wrapped, mask, size, absent) in records.items():
+    for (key, case, width), record in records.items():
+        wrapped, mask, size, absent, outcome, trial = record
         plain, wanted = _project(*expected[key, case])
         current, actual = _project(wrapped, mask)
         require(plain == current, f'RC8 changed non-space text: {key} {case} {width}')
         status = highlights.classify(actual, wanted)
+        retry = _retry(expected[key, case][0], wrapped, wanted, actual, outcome, trial)
+        retries[case][retry] += 1
         stats = cases[case]
         stats[status] += 1
         if '\n' in wrapped:
@@ -111,6 +145,7 @@ def _summarize(records: dict, expected: dict, targets: dict, profile: str) -> di
             if absent:
                 item['missingGlyphs'] = absent
             if status != 'exact':
+                item['wrapRetry'] = retry
                 split = _split_slots(expected[key, case][0], wrapped, wanted)
                 item['splitSlots'] = sorted(split)
                 item['wrongUnits'] = [
@@ -125,7 +160,9 @@ def _summarize(records: dict, expected: dict, targets: dict, profile: str) -> di
             issues[key].append(item)
     for key, info in targets.items():
         info.setdefault('layout', {})[profile] = issues.get(key, [])
-    return dict(cases=dict(cases), keysWithFindings=len(issues))
+    return dict(
+        cases=dict(cases), keysWithFindings=len(issues), wrapRetry=dict(retries)
+    )
 
 
 def probe(

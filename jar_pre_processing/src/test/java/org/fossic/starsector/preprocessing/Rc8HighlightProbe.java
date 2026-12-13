@@ -86,6 +86,11 @@ public final class Rc8HighlightProbe {
         private final Object font;
 
         Layout(Path common, Path file) throws Exception {
+            checkRetry("{多词} {多词}", "{多词} {多\n词}", true, "多词", "多词");
+            checkRetry("{多 词}", "{多 \n词}", true, "多 词");
+            checkRetry("{1} {10}", "{1} {1\n0}", true, "", "1", "10");
+            // The newly spaced phrase would hit an earlier, unrelated literal.
+            checkRetry("{多 词} {多词}", "{多 词} {多\n词}", false, "多词");
             ClassLoader loader = type.getClassLoader();
             Class<?> paths = fromCommon("com.fs.util.C", common, loader);
             Class<?> textures = fromCommon("com.fs.graphics.oOoO", common, loader);
@@ -113,6 +118,12 @@ public final class Rc8HighlightProbe {
                 throw new IllegalStateException("RC8 layout controls failed");
         }
 
+        private void checkRetry(String original, String wrapped, boolean accept, String... values) throws Exception {
+            var plan = Rc8WrapRecovery.plan(original, match(original, values), wrapped, match(wrapped, values), values);
+            if (plan == null || match(wrapped, plan.arguments()).equals(plan.expected()) != accept)
+                throw new IllegalStateException("Unexpected RC8 retry control: " + original);
+        }
+
         private Object render(String formatted, int limit) throws Exception {
             Object renderer = type.getConstructor(font.getClass()).newInstance(font);
             setText.invoke(renderer, formatted);
@@ -126,6 +137,7 @@ public final class Rc8HighlightProbe {
         }
 
         void record(StringBuilder out, String[] row, String formatted, String[] values) throws Exception {
+            String before = match(formatted, values);
             StringBuilder missing = new StringBuilder();
             for (int ch : formatted.chars().distinct().sorted().toArray()) {
                 if (ch != '\n' && glyph.invoke(font, ch) == null) missing.append((char) ch);
@@ -133,12 +145,29 @@ public final class Rc8HighlightProbe {
             for (int limit : new int[]{200, 300, 400}) {
                 Object renderer = render(formatted, limit);
                 String wrapped = (String) text.get(renderer);
+                String baseline = readMask(renderer, wrapped, values);
+                String observed = "";
+                String outcome = "unchanged";
+                var plan = Rc8WrapRecovery.plan(formatted, before, wrapped, baseline, values);
+                Object trial = null;
+                if (plan != null) {
+                    // A second native match resets both arrays. Keep the baseline instance intact.
+                    trial = render(formatted, limit);
+                    observed = readMask(trial, wrapped, plan.arguments());
+                    outcome = observed.equals(plan.expected()) ? "recovered" : "rejected";
+                }
                 float max = 0;
-                for (String line : wrapped.split("\n", -1)) max = Math.max(max, width(renderer, line));
+                for (String line : wrapped.split("\n", -1)) {
+                    float measured = width(renderer, line);
+                    if (trial != null && width(trial, line) != measured)
+                        throw new IllegalStateException("Retry changed line width");
+                    max = Math.max(max, measured);
+                }
                 out.append(row[0]).append('\t').append(row[1]).append('\t').append(limit).append('\t')
                         .append(Base64.getEncoder().encodeToString(wrapped.getBytes(UTF_8))).append('\t')
-                        .append(readMask(renderer, wrapped, values)).append('\t').append(max).append('\t')
-                        .append(Base64.getEncoder().encodeToString(missing.toString().getBytes(UTF_8))).append('\n');
+                        .append(baseline).append('\t').append(max).append('\t')
+                        .append(Base64.getEncoder().encodeToString(missing.toString().getBytes(UTF_8))).append('\t')
+                        .append(outcome).append('\t').append(observed).append('\n');
             }
         }
     }

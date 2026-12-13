@@ -123,6 +123,7 @@ javac -encoding UTF-8 --release 17 -cp ($asm -join ';') -d $classes `
     "$src/test/java/org/fossic/starsector/preprocessing/AuditRc8FormatUses.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/Rc8TooltipArguments.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/Rc8HighlightProbe.java" `
+    "$src/test/java/org/fossic/starsector/preprocessing/Rc8WrapRecovery.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/Rc8PercentPrefix.java"
 if ($LASTEXITCODE) { throw '探针编译失败' }
 $env:RC8_PROBE_CLASSPATH = (@($classes) + $asm) -join ';'
@@ -195,7 +196,11 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 | 8 个例外的代表值 | 72 | 4（1，API `003464`） | 2 |
 | 仅将占位符两侧花括号换成空格，使用第一行的值 | 3,753 | 281（100） | 152 |
 
-四组样本在折行前全部命中。折行后，917 组漏亮的槽号都与词内新增空白的槽号吻合，未发现错位、错槽或缺字。原生匹配器查找时把 LF 替换成一个空格，`多\n词` 能匹配“多 词”却不能匹配“多词”；若原空格仍在，`多 \n词` 连“多 词”也匹配不到。`003464` 的代表值“将生产能力降低”跨行时会漏亮。换空格对照有 841 组（225 键）改变了断行位置。处理方向是单独复核折行与匹配的衔接，不批量改译文或放宽格式守卫，仍禁止直接继承旧状态。
+四组样本在折行前全部命中。折行后，917 组漏亮的槽号都与词内新增空白的槽号吻合，未发现错位、错槽或缺字。原生匹配器查找时把 LF 替换成一个空格，`多\n词` 能匹配“多 词”却不能匹配“多词”；若原空格仍在，`多 \n词` 连“多 词”也匹配不到。`003464` 的代表值“将生产能力降低”跨行时会漏亮。换空格对照有 841 组（225 键）改变了断行位置。
+
+**候选决策：只重试搜索词，不改显示文本。** `--probe-layout` 同时执行[隔离重试](../../jar_pre_processing/src/test/java/org/fossic/starsector/preprocessing/Rc8WrapRecovery.java)。按折行前原生命中的 UTF-16 位置和槽号对齐文字，允许折行时插入 LF 或在断点消耗空格。仅对整个漏掉、词内因 LF 增加间隔的槽，在参数副本中用折行后的对应片段替换搜索词（每个 LF 换一个空格）。原文自带换行、原命中不完整、部分漏亮或既有命中错位时跳过。用独立渲染器重放，核对折行文本和每行宽度，再用模板插入位置独立复核完整掩码，含词内空格、LF 和其他槽。负控 `{多 词} {多\n词}` 中，重试“多 词”会命中第一处，必须拒绝。
+
+原版和预处理版每端都恢复了原模板 636 组（149 键、657 槽）及换空格对照 281 组（290 槽），其余 10,414 组未重试。`formatProbe.layout.profiles` 各字体的 `wrapRetry` 按样本分别统计恢复、拒绝、跳过及原本完整的组数；漏亮明细另列重试结论，原 `status` 仍记漏亮。此结果仅验证测试探针内的搜索策略。生产接入前还需核对实际动态值、重复词、重排后重新匹配及绘制颜色，不据此改译文、放宽格式守卫或继承旧状态。
 
 逐键见 `uses.tooltipArguments.layout`，各字体仅列异常和断行变化；汇总见 `formatProbe.layout`。`wrongUnits` 按去掉 ASCII 空格和 LF 的 UTF-16 下标从 0 计，`breaks` 及 `originalBreaks` 另排除花括号以便比较两种模板。宽度是测试输入，超宽只表示原生逐行复测值较大，不能据此判定画面裁切。未覆盖实际调用方的自定义字体、项目符号、宽度覆盖和全部动态值，未绘制画面或验收颜色。
 
