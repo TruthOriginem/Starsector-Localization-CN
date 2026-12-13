@@ -108,6 +108,73 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 启动器、主菜单、中文技能及战略界面、新建生涯、保存和读取本次测试档；未覆盖旧用户存档、未经
 确认的对话选项、其他字体或平台。
 
+### Windows RC8 的 Tiny 与使用点候选（M2b）
+
+[离线演练](../../para_tranz/temporary_scripts/rc8_cutover/site_pairs.py)先核对上文的旧键来源，仅在生成候选时用同版旧序号选取样本。`mappings/0.98a-RC8/windows/` 每包只有 `<jar>.tiny` 和 `<jar>.sites.json`。后者沿用临时局部编号，保存中间方法、`ldc-string`、预期原文和结构证据，不含旧键、指令序号、译文或审核状态。`candidate` 只表示有待核对的定位条件；`retain_original`、`absent`、`unresolved` 分别表示保留原文、目标不存在和未决。当前样本全为 `candidate`，不分配或冻结编号。
+
+[扫描器](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/TargetSiteEvidence.java)接受 Tiny v2 的类、方法和限定的静态 `String` 字段记录。它枚举映射方法内**全部**字符串加载点，包括未选作词条的竞争者。[定位器](../../para_tranz/jar_loader/v3_sites.py)要求同一中间方法内结构唯一且有消费者，再逐字核对原文。多点键要整组匹配，旧单点快照接口拒绝多点输入。报告的 `proof` 标出首次消除歧义的证据层；候选声明的后续证据也必须匹配，缺失时不降级。
+
+1. `context`：前后各最多六条有效操作码及直接消费者的「操作码:操作数位置:是否合流」。旧 `ldc-context` 候选只用这一层，仍与所有同形点竞争。复跑旧映射，逐键状态与位置相同。
+2. `flow`：`ldc-flow` 另存直接和方法内可追踪的转发用途，排序但保留重复项。调用和字段保留原始类型、数组维数及 `String` 与其他引用的区别，不存物理符号。操作数位置用于区分同次调用的不同参数，不靠指令顺序消歧。
+3. `enum`：[枚举证据](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/EnumSiteWitness.java)仅用于无分支和异常处理的枚举静态初始化。核对构造器接收对象与静态枚举字段写入对象同源，枚举名唯一、字段只写一次，且名称和目标字符串分别直接传入不同参数。`enumName` 取业务枚举名，不取字段名或序号。API `000011/000012` 的 `Orbiting` 分别对应 `ORBIT_PASSIVE` 和 `ORBIT_AGGRESSIVE`；混淆包 `003881` 的 `GENERAL_CODEX` 带额外的上下文数组参数。
+4. `argument`：[同次调用的参数](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/ArgumentWitness.java)要求键与显示值均来自独立、未合流且无其他用途的字符串加载。`Map.put`、`MemoryAPI.set` 使用区分大小写的 `$` 变量名；资源筛选项使用构造器的 `deposit:` ID。模拟器 `sim:` 仅适用于直接字面量夹具，实包选项另查字段。
+5. `branch`：[称谓分支](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/TokenBranchWitness.java)只记录 `PersonAPI.isMale()` 的布尔结果。仅在两臂无额外入口、内部跳转或提前返回，且同一调用类型和变量名在两臂各有一处直接配对时使用。API `000456/000466` 都给 `$PlayerSirOrMadam` 赋值，按实际条件方向区分，不能将 `false` 推断为某一特定性别或用英文大小写反推分支。
+6. `field`：Windows RC8 API 的[字段清单](../../para_tranz/temporary_scripts/rc8_cutover/site_fields.py)限定 79 个本类静态 `String` 字段。旧 Tiny 可不含 `f`，也可使用不含两个模拟器复选框字段的完整 77 项清单；含 `f` 时核对完整的所属类、描述符和名称映射，拒绝缺项、重号和互换，行序不影响身份。扫描器核对声明，锚点只存临时中间名。百科 41 处取 `<clinit>` 内唯一、未合流的直接 `PUTSTATIC` 去向。[选项构造](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/StaticOptionWitness.java)要求同次调用的首参来自唯一 `GETSTATIC`，显示值只有这一处直接用途。模拟器取第 2、3 参数，自动装配取第 2、4 参数，分别消歧 36、15 处。`000313/000320` 的字段初值都为 `none`，不能按值合并；`000278/000281` 共用 `AGGRO_DEFAULT`，靠上下文区分，若结构仍相同则留审。
+
+7. `stage`：[任务阶段](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/StageBranchWitness.java)仅用于 API 任务的 `addDescriptionForNonEndStage` 和 `addNextStepText`。先[核实枚举](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/StageEnumNames.java)的声明、构造、静态赋值和完整值数组，`missionStage` 保存构造时的业务名，不使用枚举序号。只认 `this.currentStage == 本类.Stage.常量` 成立后的单入口直线段，遇到跳入、分支、字段写入或终止即截止。正文须在段内直接或经同一 `StringBuilder` 送入 `addPara` 或本类 `addStandardMarketDesc`。合同提示 `004328/004333` 在后续判断前已完成显示，可分别归入 `WAITING/PAYING`；多个阶段共用入口的 `004568` 不附阶段。该证据只排除已证实属于其他阶段的同形点，未知阶段仍参与竞争，也不能满足指定阶段。
+8. `event`：[超空间测绘情报](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/EventStageWitness.java)沿用枚举核验和单入口限制，单独保存 `eventStage`。列表只认从 `this.getListInfoParam()` 转为 `EventStageData` 后唯一赋值的局部变量的 `id`，详情只认未被覆盖的阶段参数。两个入口分别核对 `addPara` 的正文；若末参是当场创建、仅写入索引零并直接传入的单元素字符串数组，同时核对该字面量。`003520/003522` 都是 `%s ability unlocked`，分别属于 `REVERSE_POLARITY` 和 `GENERATE_SLIPSURGE`；`003521/003523` 的能力名由同次调用证明。详情 `003527` 属于多元素数组，不取阶段证据。两个入口各消歧 6 处，不在方法间合并同文键。
+9. `tutorial`：[教程任务](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/TutorialStageWitness.java)的列表和详情按 `this.stage` 分派。先核实 11 个枚举常量，再逐项读取 [ECJ 分派表](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/TutorialSwitchTable.java)的实际赋值，核对缓存、异常处理和编号与枚举名的一一对应。编号只用于追踪 `tableswitch`，`tutorialStage` 仅存业务名。只收单入口、无落穿的分支内直接或拼接送入 `addPara` 的正文；同阶段仍有同形候选时留审，高亮数组不取证。列表的 `006834/006839/006842` 同为 ` at Ancyra`，分别属于 `INIT/GOT_DATA/GOT_AI_CORE`。列表消歧 12 处，详情消歧 15 处。
+10. `patrol`：[巡逻行动](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/PatrolActionWitness.java)核对 `PatrolAssignmentAIV4.getActionText` 的当前任务、目标名称来源和 `$isPirate` 两臂。`patrolAction` 用舰队类别和返回用途命名。两臂各有 9 处直接或拼接返回，4 处已有唯一上下文，另 14 处由该证据区分。`001838/001839/001847/001848` 都是 `guarding `，须同时区分海盗与普通舰队、`objective` 与 `jump_point`。任一条件、跳转目标或返回路径失配则整方法不出该证据。`a` 至 `e`、标签和内存键只参与判定，不作为显示值。
+11. `pool`：[学院送客任务](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/VipPoolWitness.java)的 `vipPool` 记录公共池或 `Map.put` 的阵营键、`subjects` 或 `events` 字段、数组长度及 `AASTORE` 实际下标。下标是本版存储地址，不是文案出现次序或跨版身份。扫描器核对完整静态初始化路径、接收对象和直接消费边；重复写、越界、别名或额外分支会使整个方法失去该证据。调换阵营块或写入顺序不会改变槽位地址，重扫时仍须通过原有上下文核对。声明该证据的数组须逐槽独立建键，两侧槽位齐全且一一对应；任一槽改源或匹配失败，保留该处诊断，撤回同池其余命中。`004635` 至 `004693` 共 12 池 59 处，17 处上下文已唯一，另 42 处由池地址区分。
+12. `sim`：[模拟器选项](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/SimulatorTextWitness.java)的 `simText` 记录选项字段的临时中间名及构造表达式内的用途。只认 `getSimOptions` 内无中途跳入的完整构造，核对首参字段、拼接链、实际消费位置及适用的性格 ID 和图标键。五组 `replaceAll` 的匹配式和替换值、三组核心说明和句号、两组复选框标题和说明各自成对，任一侧缺失、改源或有歧义即撤回另一侧命中。阵营默认和 Omega 核心各有一条独立说明，共消歧 22 处。`000279/000280` 与 `000287/000288` 都取 `steady`，但字段和图标不同；`000282` 与第一对共用 `AGGRO_DEFAULT`，仅为阵营默认说明。未知用途仍参与竞争，性格 ID、图标和控制键不据此授权翻译。
+13. `department`：[学院院系](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/AcademyDepartmentWitness.java)只认 `GADepartments` 完整静态初始化：五个标签常量、新列表、35 次 `add` 和返回。名称必须是首参且无其他用途，标签数组须逐槽填满，拒绝越界、重复标签或额外分支。`departmentTags` 取本项及前后各两项的标签集合，组内排序，边界用 `_`，不存院系名称或序号。`004730/004738` 的相邻三组同为 `social/science/science+weird`，须查外侧两组；五组仍相同时保留歧义。`004712` 至 `004746` 中 4 处上下文已唯一，另 31 处由此区分。此窗口只适用于 Windows RC8 的注册结构，不证明跨版本身份。
+14. `postfix`：[基地名称后缀](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/BasePostfixWitness.java)只认 `LuddicPathBaseIntel` 和 `PirateBaseIntel` 的完整 `pickPostfix()`。先核对本包 `WeightedRandomPicker` 的构造和两个 `add` 重载，确认对象和单位权重分别追加到新建的两个列表。再核对每个字符串仅传给同一实例的 `add`，末尾只取一次 `pick()` 并返回。`basePostfix` 保存本版阵营、池容量和列表槽，不能当作跨版身份。卢德左径 `002840` 至 `002861`、海盗 `002969` 至 `003020` 各自要求全池一一对应、原文不变，缺项、重排导致的改源或未知竞争均阻止该池部分通过。两池首尾各两项由上下文区分，其余各 18、48 项由列表槽区分。
+15. `faction`：玩家势力名称后缀来自混淆包 `marketinfo/o0Oo.OÖ0000()`。`TargetSiteEvidence` 扫描该包时以第四参数传入同目录 `starfarer.api.jar`，仅借用其 `WeightedRandomPicker` 核对追加语义，不引入 API 键或映射。缺少第四参数时不产生 `factionPostfix`；传错配套路径、选择器重复或追加契约不符时拒绝扫描。完整方法必须向同一选择器追加 78 项。零基槽 52 `Inc`、56 `MC` 在 v2 中无键，影子包保留英文；两槽仍参与竞争和原文核对，不分配候选，也不据此认定应当保留英文。其余 76 槽与 `001967` 至 `002042` 一一对应，首尾各两项由上下文区分，另 72 项由本版列表槽区分。缺槽、重复、改源或未知竞争均阻止该池部分通过。
+16. `slipsurge`：[激流能力提示表](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/SlipsurgeTableWitness.java)按 `GenerateSlipsurgeAbility.addInitialDescription` 的实际表头和 `REQUIRE_GIANT_STARS_OR_STRONGER` 两臂构造 `slipsurgeCell`。核对同一提示框、列宽、对齐、颜色来源、对象数组下标、直接写入及 `beginTable → addRow → addTable` 的控制流。地址区分表头、四行 `giant` 或六行 `all` 的零基行及天体类型或强度列，仅在本版有效。22 个位置中 `giant.3.strength` 的 `---` 无旧键，须保留并参与核对。其余 21 个位置与 `000991` 至 `001011` 一一对应，缺项、改源或同形未知竞争阻止整表通过。两个表头和末行 `Very low` 已由上下文区分，另 18 处由表格地址区分。
+17. `monthly`：[月报提示](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/MonthlyReportWitness.java)以 `MonthlyReport` 初始化的节点 ID 和 `FDNode.custom` 的实际判等分支区分 17 处 `monthlyReport`。`000789` 至 `000808` 中，`000794`、`000801`、`000802` 已由上下文区分，不入组。其余 11 段正文、6 个分节标题须整组唯一且原文一致。分类、条件跳转、工资实参、标题与列表内容或直接消费边不符时不出具该组证据；未知同形竞争者仍阻止匹配。
+18. `cost`：[能力费用](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/AbilityCostWitness.java)按图鉴或舰队、双费用或单费用、前缀是否为空引用区分六套拼句。`sentencePart` 记录句首、接续、正文和尾句等用途。检查倍率或实际消耗量、前缀合流、单位、附加说明及 `addPara` 的参数来源和顺序。`001110` 至 `001134` 除独立警告 `001123` 共 24 处，6 处上下文已唯一，另 18 处由此区分。
+19. `delivery`：[酒吧交付委托](../../jar_pre_processing/src/main/java/org/fossic/starsector/preprocessing/DeliveryTextWitness.java)按市场归属、代词、货物和目的地、海盗优先于左径的两端风险、燃料舱或货舱余量大于 1、报价和托管金条件区分 19 处 `sentencePart`。逐段核对构造器、拼接、合流及返回的完整消费链。两组同文交付片段和三处查看平板分别对应旧键 `:1/:2`、`:1/:2/:3`，`:0` 均无加载点。两类 `sentencePart` 各自整组核对，缺项、改源或未知同形竞争均阻止组内部分通过。
+
+| Jar | 映射方法内扫描 | 唯一且原文一致（context / flow / enum / argument / branch / field / stage / event / tutorial / patrol / pool / sim / department / postfix / faction / slipsurge / monthly / cost / delivery） | 同结构且同文多处 | 同结构、仅一处同文 | 未追到直接消费者 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| API | 13,470 | 6,570（5,936 / 36 / 19 / 18 / 56 / 92 / 127 / 12 / 27 / 14 / 42 / 22 / 31 / 66 / 0 / 18 / 17 / 18 / 19） | 327 | 553 | 18 |
+| 混淆包 | 8,789 | 3,876（3,674 / 17 / 111 / 2 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 72 / 0 / 0 / 0 / 0） | 295 | 835 | 44 |
+
+10,446 个唯一点与历史清单逐键核对中间方法、描述符、位置和原文一致，空译 `stage:0` 往返产生零写入。独立重扫无需旧对照，结果一致。换用已汉化影子包作负控，这些点全部报 `changed_source`，零命中。
+
+**月报同文与改源边界。** `Ships`、`Resources` 的 v2 `:0` 都没有加载点。`Ships` 对应生产、动用库存、补足库存三处 `showShips`，`Resources` 对应后两类的 `showCargo`。按货物和封存舰船列表各自的非空条件确定标题用途，再对照旧加载点，不靠同文出现顺序分配。`000803/000804` 分别从 `crewSalary`、`marineSalary` 取值，经 `getWithDGS` 传入 `addPara`。RC9 `000803` 的参数改指后备船员月薪，仍须[按改源复核](jar_v3_reworded_api_evidence.tsv)。两套 RC8 包中 15 个分类字段的初值各不相同，扫描英文四包和影子 API、混淆包只见初始化器直接写入；字段可变，不能排除外部修改。
+
+**拼句定位与译审边界。** RC8 英文四包只查到 `ReversePolarityToggle.createTooltip` 直接调用费用提示，传入非空前缀。默认图鉴倍率为燃料 `1.0`、战备 `0.25`，双费用旧译 `001113/001114` 拼出两次「所有舰船」。[离屏探针](../../jar_pre_processing/src/test/resources/v3/VerifyAbilityCost.java)另以可控倍率覆盖仅战备分支：`001118` 单个 `%s` 收到 `[0, 37%]`，原版 `String.format` 取首项 `0`。这不代表默认能力会走到该分支，也未验证屏幕高亮。保留[原版参数问题](jar_v3_api_ability_cost_holds.tsv)和旧译花括号待审，不在定位器修文或改调用。
+
+交付委托由 `BaseGetCommodityBarEvent.init` 展示。数量、目的地、阵营、容量、报酬、期限、托管金依次传入；满载文本仍以空串占第四槽，只有托管报价使用第七槽。`002332/002335/002341` 的旧译「看着」弱化了再次核对的含义，须与代词及相邻的 TriPad 文案联审。此处只核对调用路径，未实机遍历委托。
+
+**同一构建的批量复核。** [批量审计](../../para_tranz/temporary_scripts/rc8_cutover/site_bulk.py)只生成独立报告，不改变以上结构定位器、映射或写入器。信任输入是独立保存的 Windows RC8 影子包、旧报告和清单。先核对 v2 实际加载点、中间类、方法、描述符、Tiny 与旧译，再由[内存探针](../../jar_pre_processing/src/test/java/org/fossic/starsector/preprocessing/VerifyRc8BulkShadow.java)从补丁后、解耦前英文包复现影子包。两包共 49,344 处字符串加载，逐一比对 6,468 个 ZIP 条目的解压字节，回读 12,518 处译文，恢复原文后对照规范化类字节。英文与影子还须逐键具有相同的消费边。仅比较包名或字符串总数不能证明输入正确。不可同时用待验证输入重建参照物。
+
+旧端按已核对的加载顺序确定最近的严格唯一邻键；目标端独立重扫，用同一方法内全部加载点[分段](../../para_tranz/temporary_scripts/rc8_cutover/site_segments.py)，包括未管理项。原文在方法内唯一时至少要一侧邻键，重复时要求两侧邻键相同且开区间内仅一处同文。候选不能递推为锚点；不以旧序号解平局。位置、原文或结构与旧证据冲突时整批拒绝。未追到消费、合流或缺少终点均不出具本批候选。
+
+| 严格定位未决 | 方法内唯一候选 | 双锚点重复候选 | 无锚点 | 重复且缺一侧 | 区间仍重复 | 消费链待核 | 未追到消费 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| API 898 | 408 | 149 | 80 | 121 | 49 | 73 | 18 |
+| 混淆包 1,174 | 729 | 160 | 18 | 66 | 84 | 73 | 44 |
+
+2,072 个结构未决键中有 1,446 个同版候选，剩余 626 个。1,388 个同形位置仅一处同文的键中，101 个在方法其他位置仍有同文，按重复组处理。1,137 个方法内唯一候选中，875 个双边有锚点，262 个只有一侧。309 个双边重复候选中，49 个来自这 101 个键。146 个消费链待核项中 144 个合流、2 个未追到终点。
+
+**同版结构指纹。** 可选的[窗口扫描](../../jar_pre_processing/src/test/java/org/fossic/starsector/preprocessing/ScanRc8Windows.java)在每个字符串加载点向前、向后各取至多 12 条有效指令，记录操作码、方法与字段符号、描述符和接口调用标志。不取原文、译文、常量值、行号、跳转目标或加载序号。[复核器](../../para_tranz/temporary_scripts/rc8_cutover/site_windows.py)从已验证的影子加载点取指纹，在同一英文方法的全部字符串加载点中查找；异文和未管理点同样参与竞争。唯一命中后核对旧位置和原译，合流、缺消费或并列不自动通过。完整输入校验和逐点恢复不能省略。窗口可能跨越分支，物理符号又随构建变化；该证据限本版，不能推断可达性或作为持久 ID。
+
+两套包的 49,344 处指纹逐点一致。原有 1,446 个候选中 1,109 个也有唯一窗口，不重复计数。在其余 626 个键中，窗口另给出 **240 个同版候选**（API 160，混淆包 80），包括 107 个重复且缺一侧锚点、76 个无锚点和 57 个区间仍重复的键。合计 10,446 个严格唯一点和 1,686 个同版候选，另有 **386 个待查**：175 个窗口冲突、149 个窗口唯一但消费合流、62 个未追到消费。冲突项也可能合流，按上述先后顺序只计一次。不开启该选项时报告保持原格式。
+
+[用途标记](../../para_tranz/temporary_scripts/rc8_cutover/site_nonuse.py)可重叠，独立于定位结果。1,686 个同版候选含 58 个直接日志和 18 个疑似控制点，如混淆包 `002419` 的 `common` 判等。RC8 同版候选中，API `004806` 在 RC9 的唯一旧同文落在不可达分支，`002776` 又与改源的 `002777` 合并，见[阶段核查](jar_v3_api29_decisions.tsv)与[历史学家核查](jar_v3_historian_evidence.tsv)。不可用同版结果继承跨版身份、审核状态或写入许可。
+
+API 两类任务提示的 183 个歧义点中，阶段证据区分了 93 处直接正文和 34 处拼接片段，56 处仍未决。例：`004807/004808` 分别对应 `ARRAY_THEN_ABYSS` 和 `ABYSS_NO_ELEK`，但 `004806/004813` 都判断 `GO_TO_LOCATION`，即使其中一处在实际流程中不可达，也不能据此分配两个键。
+
+**未追到消费的 62 个加载点。** [局部槽探针](../../jar_pre_processing/src/test/java/org/fossic/starsector/preprocessing/TraceRc8Stores.java)仅接受可达、直接、单一来源的 `LDC → ASTORE`。从赋值的正常后继遍历控制流，遇槽覆盖截断正常路径，保留异常边，检查回跳及双槽覆盖。[复核器](../../para_tranz/temporary_scripts/rc8_cutover/site_stores.py)要求英文包和影子包的加载、存储、局部槽、读取与覆盖位置逐键一致。61 个赋值在覆盖或退出前未见读取（API 17、混淆包 44）；其中 34 个存在可达覆盖点，27 个未见覆盖。覆盖点存在不表示所有路径都经过它。结果仅附在 `stores` 中，不减少 386 个待查键，不核销同文活点。
+
+API `004027` 留为 `unproven`。`SalvorsTallyIntel.addBulletPoints` 按 `ruins > 1` 选择 `s` 或空串，汇入槽 11 后被 `004028` 覆盖，之后才取槽拼接遗迹提示。RC8 英文和 RC9 `reviewed` 的两次存储分别在字节偏移 112/116 和 113/117；后者两处译文均为空串。按值或按最近的读取反推都会混淆两处。单独核对 RC9 普通写入清单、绑定、Tiny 和 `reviewed` 包，42 个同键普通写点中 41 个直接赋值未见读取、1 个仍为上述合流。另 20 个旧键不在普通写点中，不据此推断新版不存在。
+
+混淆包 `CampaignGameManager` 的 58 个 RC8 候选均直接传给 `Logger.info(Object)`。`method_000188` 的 6 处保存和 28 处异常清理已有[双版诊断保留记录](jar_v3_closed_without_ordinary.tsv)。`method_000192` 的 24 处加载进度（`000969–000976`、`000979–000986`、`000989–000996`）涉及八种原文。按各自 Tiny 反查 RC8 影子和 RC9 `reviewed`，两版这 24 处均读回中文，均仅见一条直接日志调用边，未见合流或转发。RC9 台账将它们列为 `ordinary`。保留英文以便对照日志还是沿用中文，交策略复核；不按重复原文合并或自行改动处置。
+
+**结构唯一不能证明用途或授权写入**。混淆包 `000007/000008` 的 `Hidden `（含尾空格）分别参与拼接和 `replaceFirst`，相邻 `000006` 的 `Hidden` 是 `startsWith` 比较输入，三者都能唯一定位。此样本没有验证跨版身份，不能替代控制用途审计、联审组或专用写入器。
+
 ### v2 与临时 v3 键的离线追加和恢复（M2）
 
 [演练入口](../../para_tranz/temporary_scripts/rc8_cutover/rehearse.py)只读上述影子目录、两份 `legacy_audit` 报告和同一批 v2 快照。请使用仓库外的独占临时目录，报告源目录与结果目录分开；下例沿用上文的 `$shadow` 和 `$out`。所有输入在运行期间保持不变。
@@ -115,11 +182,37 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 ```powershell
 $env:TEMP = $env:TMP = (New-Item -ItemType Directory -Path (Join-Path 'F:/temp/Starsector-Localization-CN' ([guid]::NewGuid().ToString('N')))).FullName
 # 可选实包回读：JDK 17，使用项目已下载的 ASM 依赖，编译输出只放本次临时目录。
-$asm = 'asm','asm-tree','asm-analysis' | ForEach-Object { "$HOME/.m2/repository/org/ow2/asm/$_/9.7.1/$_-9.7.1.jar" }
+$asm = 'asm','asm-tree','asm-analysis','asm-commons' | ForEach-Object { "$HOME/.m2/repository/org/ow2/asm/$_/9.7.1/$_-9.7.1.jar" }
 $src = 'jar_pre_processing/src'
 $classes = Join-Path $env:TEMP 'classes'
 javac -encoding UTF-8 --release 17 -cp ($asm -join ';') -d $classes `
     "$src/main/java/org/fossic/starsector/preprocessing/LiteralUseEvidence.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/EnumSiteWitness.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/ArgumentWitness.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/TokenBranchWitness.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/StaticOptionWitness.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/StageEnumNames.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/EventStageWitness.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/TutorialSwitchTable.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/TutorialStageWitness.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/StageBranchWitness.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/PatrolActionWitness.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/VipPoolWitness.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/SimulatorTextWitness.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/AcademyDepartmentWitness.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/BasePostfixWitness.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/SlipsurgeTableWitness.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/MonthlyReportWitness.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/AbilityCostWitness.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/DeliveryTextWitness.java" `
+    "$src/test/resources/v3/VerifyAbilityCost.java" `
+    "$src/main/java/org/fossic/starsector/preprocessing/TargetSiteEvidence.java" `
+    "$src/test/resources/v3/VerifyPatrolActions.java" `
+    "$src/test/resources/v3/VerifyVipPools.java" `
+    "$src/test/resources/v3/VerifySimDescriptions.java" `
+    "$src/test/java/org/fossic/starsector/preprocessing/VerifyRc8BulkShadow.java" `
+    "$src/test/java/org/fossic/starsector/preprocessing/ScanRc8Windows.java" `
+    "$src/test/java/org/fossic/starsector/preprocessing/TraceRc8Stores.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/AuditRc8FormatUses.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/Rc8TooltipArguments.java" `
     "$src/test/java/org/fossic/starsector/preprocessing/Rc8HighlightProbe.java" `
@@ -131,6 +224,84 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
     --shadow $shadow --snapshot para_tranz/output `
     --api-report "$out/starfarer.api.report.json" --obf-report "$out/starfarer_obf.report.json" `
     --probe-classpath $env:RC8_PROBE_CLASSPATH --output (Join-Path $env:TEMP 'audit')
+
+# 可选：生成上述两包候选，再只用两个映射对和英文补丁后底包重扫。
+$module = 'para_tranz.temporary_scripts.rc8_cutover.site_pairs'
+$argsBase = @('--patched', "$baselineWork/patched", '--probe-classpath', $env:RC8_PROBE_CLASSPATH)
+uv run --project para_tranz --locked python -X utf8 -m $module @argsBase `
+    --shadow $shadow --api-report "$out/starfarer.api.report.json" --obf-report "$out/starfarer_obf.report.json" `
+    --output "$env:TEMP/pilot" &&
+uv run --project para_tranz --locked python -X utf8 -m $module @argsBase `
+    --pairs "$env:TEMP/pilot/mappings/0.98a-RC8/windows" --output "$env:TEMP/rescan"
+
+# 同版独立报告，复验要求逐字节一致；每次指定新的输出目录。
+$bulk = 'para_tranz.temporary_scripts.rc8_cutover.site_bulk'
+$inputs = $argsBase + @('--pairs', "$env:TEMP/pilot/mappings/0.98a-RC8/windows", '--shadow', $shadow,
+    '--api-report', "$out/starfarer.api.report.json", '--obf-report', "$out/starfarer_obf.report.json")
+uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs --output "$env:TEMP/bulk" &&
+uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs `
+    --reference "$env:TEMP/bulk/report.json" --output "$env:TEMP/bulk-recheck"
+# 窗口与局部槽可分别开启。复验时两次须使用相同开关。
+uv run --project para_tranz --locked python -X utf8 -m $bulk @inputs `
+    --window-evidence --store-evidence --output "$env:TEMP/bulk-windows"
+```
+
+[巡逻探针](../../jar_pre_processing/src/test/resources/v3/VerifyPatrolActions.java)在内存中分别执行英文和影子包的原方法，用接口替身提供任务及目标。每包 40 例，覆盖自定义实体默认名替换、标签顺序、两类舰队的市场文案、空值和未知状态。超空间目标在 `b` 返回概括文案，在 `d` 仍拼入目标名；`d` 本身保持原值。将第二个输入换成英文包时，首例即拒绝。未运行实际舰队调度或界面绘制。
+
+[送客任务探针](../../jar_pre_processing/src/test/resources/v3/VerifyVipPools.java)分别执行两包的静态初始化和 `pickSubject`、`pickEvent`，用记录型选择器核对公共池先入、阵营池后入的逐槽内容、权重和返回值。五个已配置阵营和一个未知阵营回退共计每包 124 次选择，59 槽均非空且英、汉逐槽不同；双英文输入被拒绝。`pirates` 在数据表中但不在 `ALLOWED_FACTIONS`，直接调用选择方法不能证明正常任务会抽到该阵营。未检验随机分布或实机显示。
+
+[模拟器性格探针](../../jar_pre_processing/src/test/resources/v3/VerifySimDescriptions.java)提取两包的五组 `replaceAll` 操作数和调用指令，用仓库英、汉 `personalities.csv` 样本分别执行，核对单次、重复和无匹配输入。双英文包或互换 CSV 均被拒绝。影子包依赖精确短语“这名军官”，替换后会出现“这个侵略性等级将根据现场状况选择合适而均衡的战术”。这五对须与性格说明联审，检查替换能否命中及整句是否通顺。探针未执行完整菜单构造、运行时 CSV 加载或界面绘制。
+
+[学院院系探针](../../jar_pre_processing/src/test/resources/v3/VerifyAcademyDepartments.java)隔离加载两个 API Jar，按仓库 v2 快照核对 35 对名称、注册顺序和标签。五标签子集分别带或不带未知标签，共测 2,304 组固定种子和 1,550 个受控抽取区间，双英文输入被拒绝。三个入口无匹配时均回退首项。带 `ReqMode` 的 `pick` 仅保留首个匹配项，本组输入只返回过 14 个名称；不能据此排除其余 21 个。`GABaseMission` 实际调用的 `pick(Random, String...)` 和 `pickWithAllTags` 分别收集任一或全部标签匹配的院系。`GADerelictArtifact` 的五标签任一匹配可抽到全部 35 项；`GACelestialObject` 除按 `science` 和 `weird` 同时匹配外，还可单独覆盖为 `Holoart Studies`，与注册项同译“全息艺术研究”，保留独立使用点。未验证任务生成及界面显示。
+
+[基地后缀探针](../../jar_pre_processing/src/test/resources/v3/VerifyBasePostfixes.java)保留默认构造器，仅在内存中控制两包各自 `pick()` 的 `Math.random()` 返回值。逐槽与所属类的 v2 键核对，海盗和卢德左径每包分别测 517、217 个抽样值，覆盖中点、边界两侧及接近 1 的舍入。抽样值乘总权重再转 `float`，恰等于累计权重时仍命中前一槽。双英文输入被拒绝。两池共享 12 个英文后缀，`Harbor` 分别译为“袭击港”和“庇护港”。`generateName()` 会在拼入后缀后检查长度，超过 22 个 UTF-16 代码单元则重试，最多尝试 10 次。译文长度可能改变重试行为；本探针不证明完整基地生成结果一致，也未验证实机显示。
+
+同一探针对英文和影子混淆包分别测 777 个抽样值，核对 76 个 v2 键及两个未受管槽。双英文输入、调换混淆包、缺少光标字形均被拒绝。玩家势力命名界面初始化和随机按钮都会使用后缀；已有覆盖名优先，生成时拼接角色名片段，也可回退到 Markov 名称，最多尝试 20 次。临时输入框（220 × 28，内边距 3）逐个检查 UTF-16 代码单元，排除 NUL、`%`、`$`，还要有对应字形并给光标 `_` 留出宽度。三套 `insignia21LTaa.fnt` 均覆盖后缀、空格和光标所需的 99 个字符，不能据此保证每个完整名称都能放下。确认时 `dismiss(0)` 将去除首尾空白的名称及带冠词形式写入势力显示名覆盖字段，取消不写。`Corp` 和 `Corps` 旧译同为“公司”，语义仍需复审。未验证完整界面、输入法或存档往返。
+
+[激流表格探针](../../jar_pre_processing/src/test/resources/v3/VerifySlipsurgeTable.java)在内存中保留两包的实际提示方法，以界面替身捕获调用。普通模式给定总宽 400，列宽为 250、150；图鉴模式为 280、220。两种宽度分别核对四行和六行，未验证实机折行。六组同文的 v2 `:0` 均无直接加载点，实际为 `:1` 对应四行、`:2` 对应六行。如 `High` 分别用于超巨星和巨星，译文相同也不能合键。修改 `Average:0` 不影响结果，缺失或改动 `:1`、`:2` 任一项或提供两份英文包均被拒绝。开关默认开启，四包中未发现其他类直接引用该字段；六行分支由探针显式切换，不能据此断言普通游戏会进入。
+
+**强度计算单独留审。** `001018` 至 `001023` 是 `getStrengthForStellarObject` 对未知类型名称执行 `contains` 的参数，不属于提示表。[查找探针](../../jar_pre_processing/src/test/resources/v3/VerifySlipsurgeLookup.java)直接调用两包的原方法，每包 20 例。已知类型优先按 ID 取值；未知非气态、非脉冲星的 `Red giant` 在英文包为 0.6，影子包因 `giant` 译成“巨行星”回落到 0.4。`findGravityWell` 默认要求强度严格大于 `star_yellow` 的 0.4，此差异可改变候选资格。此处使用合成天体，不代表已发现受影响的原版星系。冻结前须复核名称来源与双语兼容策略，不能按表格结论放行这六个判断词。
+
+```powershell
+$patrolCp = "$env:RC8_PROBE_CLASSPATH;$baselineWork/patched/starfarer.api.jar;$shadow/game-rc8/starsector-core/*"
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp $patrolCp VerifyPatrolActions `
+    "$baselineWork/patched/starfarer.api.jar" "$shadow/result/starfarer.api.jar"
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp $env:RC8_PROBE_CLASSPATH VerifyVipPools `
+    "$baselineWork/patched/starfarer.api.jar" "$shadow/result/starfarer.api.jar"
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp $env:RC8_PROBE_CLASSPATH VerifySimDescriptions `
+    "$baselineWork/patched/starfarer.api.jar" "$shadow/result/starfarer.api.jar" `
+    original/data/characters/personalities.csv localization/data/characters/personalities.csv
+$jsonJar = "$shadow/game-rc8/starsector-core/json.jar"
+javac -encoding UTF-8 --release 17 -cp "$env:RC8_PROBE_CLASSPATH;$jsonJar" -d $classes `
+    "$src/test/resources/v3/VerifyAcademyDepartments.java" "$src/test/resources/v3/VerifyBasePostfixes.java"
+if ($LASTEXITCODE) { throw '院系和名称后缀探针编译失败' }
+$fonts = foreach ($ref in 'master','font-simsong','font-zongyi') {
+    $path = Join-Path $env:TEMP "$ref.fnt"
+    git show "${ref}:localization/graphics/fonts/insignia21LTaa.fnt" | Set-Content -LiteralPath $path -Encoding utf8
+    if ($LASTEXITCODE) { throw $ref }
+    $path
+}
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$env:RC8_PROBE_CLASSPATH;$jsonJar" VerifyBasePostfixes `
+    "$baselineWork/patched/starfarer.api.jar" "$shadow/result/starfarer.api.jar" `
+    "$baselineWork/patched/starfarer_obf.jar" "$shadow/result/starfarer_obf.jar" @fonts
+if ($LASTEXITCODE) { throw '名称后缀探针失败' }
+$core = "$shadow/game-rc8/starsector-core"
+$english = "$baselineWork/patched/starfarer.api.jar"
+$translated = "$shadow/result/starfarer.api.jar"
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp $env:RC8_PROBE_CLASSPATH VerifyAbilityCost $english $translated
+if ($LASTEXITCODE) { throw '能力费用拼句核对失败' }
+javac -encoding UTF-8 --release 17 -cp "$env:RC8_PROBE_CLASSPATH;$jsonJar;$english;$core/*" -d $classes `
+    "$src/test/resources/v3/VerifySlipsurgeTable.java" "$src/test/resources/v3/VerifySlipsurgeLookup.java"
+if ($LASTEXITCODE) { throw '激流探针编译失败' }
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$env:RC8_PROBE_CLASSPATH;$jsonJar" VerifySlipsurgeTable $english $translated
+if ($LASTEXITCODE) { throw '激流表格核对失败' }
+foreach ($mode in 'en','shadow') {
+    $api = if ($mode -eq 'en') { $english } else { $translated }
+    java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$classes;$api;$core/*" VerifySlipsurgeLookup $api $mode
+    if ($LASTEXITCODE) { throw "激流名称匹配核对失败：$mode" }
+}
+java '-Dfile.encoding=UTF-8' -Xverify:all -cp "$classes;$jsonJar" VerifyAcademyDepartments `
+    "$baselineWork/patched/starfarer.api.jar" "$shadow/result/starfarer.api.jar"
 ```
 
 只做静态分诊时跳过编译并省略 `--probe-classpath`，此时 `formatProbe` 为 `null`。启用时只读配套的 `$shadow/result` 两个影子 Jar，按物理类、方法、描述符和有效指令序号核对字符串 `ldc` 及其旧译，再追踪方法内的数据流。不要用原版或 RC9 Jar 替代影子 Jar。上述类路径也可让 `unittest discover -s para_tranz/temporary_scripts/rc8_cutover` 运行独立 JDK 夹具，验证中文判等、空串、提示文本的实参数组及译文不匹配时整批拒绝。

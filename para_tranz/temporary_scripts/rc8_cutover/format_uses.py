@@ -21,7 +21,9 @@ def _index(value: str) -> int:
     return int(value)
 
 
-def parse_uses(text: str, reviews: dict[str, dict]) -> dict[str, dict]:
+def parse_uses(
+    text: str, reviews: dict[str, dict], *, include_edges: bool = False
+) -> dict[str, dict]:
     lines = iter(text.splitlines())
     require(next(lines, None) == _HEADER, 'Unexpected use evidence header')
     edges = defaultdict(dict)
@@ -110,6 +112,18 @@ def parse_uses(text: str, reviews: dict[str, dict]) -> dict[str, dict]:
                 for i, n, c in sorted(terminals)
             ],
         )
+        if include_edges:
+            result[key]['edges'] = [
+                dict(
+                    start=start,
+                    use=use,
+                    operand=arg,
+                    consumer=c,
+                    forward_to=via,
+                    merged=join,
+                )
+                for (start, use, arg), (c, via, join) in sorted(graph.items())
+            ]
         if percent_uses.rejected(site):
             result[key]['percentUse'] = percent_uses.classify(site, graph)
     peers = defaultdict(set)
@@ -176,6 +190,7 @@ def _probe(
     resolved: dict,
     *,
     mode: str = '',
+    probe_class: str = _MAIN,
 ) -> str:
     name = mode.partition('-')[0] or 'format'
     request = work / f'{name}-sites.tsv'
@@ -204,7 +219,7 @@ def _probe(
             f'-Djava.io.tmpdir={work}',
             '-cp',
             classpath,
-            _MAIN,
+            probe_class,
             str(jar),
             str(request),
             *(['--' + mode] if mode else []),
