@@ -208,10 +208,10 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 | --- | --- |
 | API `000897`、`001244`、`001186` 至 `001191` | 前两条分别指近期动荡至少达到阈值、稳定性惩罚每三个月减轻，旧译改成稳定性低于阈值、稳定性每三个月降低。`FreeMarket` 六条将达到上限所需天数误作持续天数。 |
 | API `001047`、`003434`、`007360` | 分别核对深渊例外、多座殖民地中至少一座达到规模、传感器强度相同的舰船。旧译遗漏例外，把一座扩大为全部，或将强度相同写作同型。 |
-| API `002420` 至 `002422`、`002460` 与 `002461` | `LuddicCraftBarEvent` 把单价移到前段；`LuddicPathBaseBarEvent` 把成本移至代词之前。两组拼接后仍依次传数量与单价、成本与余额。按整组核对，不单补末段。 |
+| API `002420` 至 `002422`、`002460` 与 `002461` | 工艺行会旧译把单价移至中段。候选按“他/她 + 解释与数量 + 仓库 + 单价”拼接。左径旧译把成本移至代词之前，候选按“你估计，满足 + 他/她 + 的要求要花 … 左右。你目前有 … 可用。”拼接，两个金额都在末段。保留参数两侧空格，费用不足时只有成本应为负面色。 |
 | API `002329`、`002331` | `DeliveryBarEvent` 满载分支的 `%sYour` 仍消耗第 4 个空字符串，不能删除占位符，否则后面的报酬等实参会移位。 |
-| API `003099` | `BaseEventIntel$2.createTooltip` 分别传入阶段阈值 `progress` 和提前随机判定阈值 `progressToRollAt`。旧译只保留一个 `{%s}`，且把“可能发生”写成“会发生”，须重审。 |
-| API `007086` 至 `007091` | `CRPluginImpl.getCREffectDescription` 的六处 `String.format` 均传入动态称呼，旧译使用“该舰”省略 `%s`。复核动态信息及永久损伤、性能提升两条的含义。 |
+| API `003099` | `BaseEventIntel$2.createTooltip` 先说事件可能发生的进展值 `progress`，再说较早确定结果的 `progressToRollAt`。旧译只有一个 `{%s}`，且断言必然发生。候选恢复两个 `%s` 和不确定语气，不改后续可重复性提示。 |
+| API `007086` 至 `007091` | `CRPluginImpl.getCREffectDescription` 六条均恢复“该%s”，区分永久损坏、战斗中武器和引擎故障及性能变化，不添加系统超载。RC8 封存混淆包 `N$1.ÔO0000` 的 `004547` 至 `004549` 分别提供“舰船”“战机联队”“战机”，这些词还供其他调用使用，不改共享词根，不假定 RC9 或 Mod 也传中文。 |
 | API `006137`、`006265`、`006274` | 战机补充速度提高 20% / 15%、维修速度提高 25%，旧译保留数字但省略“提高”。`006498` 和 `006535` 调用 `getAutofireAimAccuracy`，应复核目标预判瞄准与“投弹精度”的区别。 |
 | 混淆 Jar `003656`、`003659`、`003661`、`004036` | 启动器的 `003659` 和相邻片段建议在缩放不为 100%、200%、300% 时使用足够高的抗锯齿采样，旧译反向建议改用非整数缩放。不要把三个明确值扩展为任意整数。教程 `004036` 的基础 DPS 遗漏“每秒”。 |
 | API `006162` 至 `006164`、`006320`、`006437` | 三处新增正号与效果方向一致，仍需确认格式。`006320` 的“每个 D 插件”已移至 `006319`。`006437` 缺 `*`，须结合 `PolarizedArmor` 前段和无盾、无相位舰按 50% 硬幅能计算的脚注复核。 |
@@ -220,6 +220,30 @@ uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scri
 | 混淆 Jar `001696`、`001703` | 前者错误套用本地供应和库存满足率，原意为其他市场价格更优导致额外进口。后者表示因出口而未满足的本地需求比例，旧译混入库存说明且缺 `%`，与另取的数字加百分号高亮不符。 |
 | 混淆 Jar `003865`、`003866`、`004003`、`004004` | 前两处以 `<none>` 判等，后两处在未映射键码 `-1`、`0` 时产生对应文字，经非空绑定的 `getName` 可流入比较。封存影子包四处均为 `<未指定>`；候选成组恢复英文，只在显示处转换。空对象标签 `003828` 和等待输入提示 `003829` 保留旧译。另一个判等点 `004710` 涉及价格显示缓存，不能据 `equals` 一概认定为控制键。 |
 | 混淆 Jar `004085`、`005042` 与 `005043` | 教程保留标签但把 `Direct Orders` 误作“直接撤退”；角色按钮新增 `[C]`，需在改键后核对。 |
+
+**占位符移位与缺参。** [参数联审](../../para_tranz/temporary_scripts/rc8_cutover/argument_review.py)覆盖 Windows RC8 的 11 条 `argument_change` 和相邻的 `002420`，分工艺行会、左径、事件、战备四组。沿用上文已编译的 M2 探针和 `$baselineWork`，另编译同版 Tiny 写入器及实参探针。`--probe-highlights` 仅在上述受信环境使用，省略时不检查匹配器。
+
+```powershell
+$env:RC8_SHADOW = $shadow
+$env:RC8_PATCHED = Join-Path $baselineWork 'patched'
+$env:RC8_API_REPORT = Join-Path $out 'starfarer.api.report.json'
+$env:RC8_PROBE_CLASSPATH += ";$HOME/.m2/repository/org/ow2/asm/asm-commons/9.7.1/asm-commons-9.7.1.jar"
+$env:RC8_PROBE_CLASSPATH += ";$HOME/.m2/repository/net/fabricmc/mapping-io/0.6.1/mapping-io-0.6.1.jar"
+javac -encoding UTF-8 --release 17 -cp $env:RC8_PROBE_CLASSPATH -sourcepath "$src/main/java" -d $classes `
+    "$src/main/java/org/fossic/starsector/preprocessing/v3/OrdinaryShadowMain.java"
+if ($LASTEXITCODE) { throw '写入器编译失败' }
+javac -encoding UTF-8 --release 17 -cp "$env:RC8_PATCHED/starfarer.api.jar;$shadow/game-rc8/starsector-core/*" -d $classes `
+    "$src/test/resources/v3/VerifyRc8EventArguments.java" "$src/test/resources/v3/VerifyRc8CrArguments.java"
+if ($LASTEXITCODE) { throw '实参探针编译失败' }
+$env:RC8_PROBE_ARGUMENTS = '1' # 启用对应的离线实包单测
+uv run --project para_tranz --locked python -X utf8 -m para_tranz.temporary_scripts.rc8_cutover.argument_review `
+    --shadow $shadow --patched $env:RC8_PATCHED --api-report $env:RC8_API_REPORT `
+    --probe-classpath $env:RC8_PROBE_CLASSPATH --probe-highlights --output (Join-Path $env:TEMP 'arguments')
+```
+
+`arguments.json` 逐条列原文、旧译、候选和方法内消费点，不可直接导入。全量快照的 `stage:0` 草稿产生零写入；仅在临时副本模拟批准 12 条，默认守卫通过。三个多键组逐条撤销一项共 11 次，导入均整体拒绝，已有输出不变。以英文预处理底包生成候选时只改 API Jar 的四个类，逐点回读译文并与封存影子对照数据流。临时 Jar 和写入计划自动清理，不冲减 1,559 条继承阻断。
+
+事件探针在英文底包、封存影子、候选上各测可重复与不可重复两条路径，实参均为 `83`、`27`，并核对 `buttonShortcut` 颜色引用；旧译只消费第一项。战备探针用接口替身控制条件，实调候选的六个分支 × 五种称谓 × 三种舰队状态，90 组通过。酒吧事件依据字节码还原拼接，未运行战役。两端原生匹配器各核对 17 组模拟值（含相同金额、`¢` 和“星币”）的完整高亮位置；另有一组反例：`要花 %s。你目前有 %s 可用。` 两处同为 `10,000¢` 时，紧邻句号的成本漏亮，余额占用成本的颜色槽。仅核验匹配结果，排版、实际色彩和译文仍待审。
 
 **未绑定键位的显示与判等。** [RC8 键位演练](../../para_tranz/temporary_scripts/rc8_cutover/keyboard.py)只用于 Windows RC8。动机是防止只修改生产者或判等一侧时，未绑定动作被误报为有键名。`getName(null)` 返回空对象标签；非空绑定仍按原顺序拼接修饰键和原始键名。两个查询入口继续以完整英文 `<none>` 判等并返回 `null`，不改 API 和公开字段。
 
