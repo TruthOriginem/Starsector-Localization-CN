@@ -3,9 +3,11 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import rehearsal_audit as audit
+import rehearsal_transaction as transaction
 from rehearsal_transaction import ChangeSet, InjectedFailure
 
 
@@ -108,8 +110,17 @@ class ChangeSetTest(unittest.TestCase):
                 (change.backup / 'payload/data/one.txt', self.core / 'data/one.txt'),
                 replaced,
             )
-            self.assertIn(
-                (change.backup / 'restore.tmp', self.core / 'data/one.txt'), replaced
+            restored = [
+                (source, target)
+                for source, target in replaced
+                if target == self.core / 'data/one.txt'
+                and source.parent.parent == change.backup
+                and source.parent.name.startswith('restore-')
+                and source.name == 'payload'
+            ]
+            self.assertEqual(len(restored), 1)
+            self.assertEqual(
+                sum(target == self.core / 'data/one.txt' for _, target in replaced), 2
             )
             self.assertEqual(audit.tree(self.game), before)
             self.assertEqual((self.core / 'data/one.txt').read_bytes(), b'original')
@@ -150,6 +161,130 @@ class ChangeSetTest(unittest.TestCase):
                 with self.assertRaises((ValueError, OSError)):
                     change.restore()
                 self.assertEqual(audit.tree(sandbox / 'game'), current)
+
+    def test_restore_retries_after_replacement_failure(self):
+        change = self.change()
+        change.apply(b'settings')
+        target = self.core / 'data/one.txt'
+        replace = Path.replace
+        failed = False
+
+        def fail_once(source, destination):
+            nonlocal failed
+            if Path(destination) == target and not failed:
+                failed = True
+                raise OSError('injected replacement failure')
+            return replace(source, destination)
+
+        with mock.patch.object(Path, 'replace', fail_once):
+            with self.assertRaisesRegex(OSError, 'injected replacement failure'):
+                change.restore()
+        self.assertTrue(failed)
+        self.assertEqual(target.read_bytes(), b'translated')
+        change.restore()
+        self.assertEqual(audit.tree(self.game), self.before)
+
+    def _interrupt_restore_after_primitive(self, change, target, operation):
+        """Fail the first digest after a successful filesystem operation."""
+        original_digest = transaction._digest
+        original_operation = getattr(Path, operation)
+        completed = False
+        failed = False
+
+        def run_operation(path, *args, **kwargs):
+            nonlocal completed
+            result = original_operation(path, *args, **kwargs)
+            affected = Path(args[0]) if operation == 'replace' else path
+            if affected == target:
+                completed = True
+            return result
+
+        def fail_readback(path):
+            nonlocal failed
+            if path == target and completed and not failed:
+                failed = True
+                raise OSError('injected readback failure')
+            return original_digest(path)
+
+        with (
+            mock.patch.object(Path, operation, run_operation),
+            mock.patch.object(transaction, '_digest', fail_readback),
+            self.assertRaisesRegex(OSError, 'injected readback failure'),
+        ):
+            change.restore()
+        self.assertTrue(completed)
+        self.assertTrue(failed)
+
+    def test_restore_retries_after_successful_replace_readback_failure(self):
+        change = self.change()
+        change.apply(b'settings')
+        target = self.core / 'data/one.txt'
+        self._interrupt_restore_after_primitive(change, target, 'replace')
+        self.assertEqual(target.read_bytes(), b'original')
+        change.restore()
+        self.assertEqual(audit.tree(self.game), self.before)
+
+    def test_restore_retries_after_successful_delete_readback_failure(self):
+        change = self.change()
+        change.apply(b'settings')
+        target = self.core / 'data/two.txt'
+        self._interrupt_restore_after_primitive(change, target, 'unlink')
+        self.assertFalse(target.exists())
+        change.restore()
+        self.assertEqual(audit.tree(self.game), self.before)
+
+    def test_restore_retry_refuses_recreated_pending_target(self):
+        change = self.change()
+        change.apply(b'settings')
+        target = self.core / 'data/two.txt'
+        self._interrupt_restore_after_primitive(change, target, 'unlink')
+        target.write_bytes(b'player changes')
+        current = audit.tree(self.game)
+        with self.assertRaisesRegex(ValueError, 'data/two.txt'):
+            change.restore()
+        self.assertEqual(audit.tree(self.game), current)
+
+    def test_restore_retry_rejects_other_user_modification(self):
+        change = self.change()
+        change.apply(b'settings')
+        target = self.core / 'data/two.txt'
+        self._interrupt_restore_after_primitive(change, target, 'unlink')
+        other = self.core / 'data/one.txt'
+        other.write_bytes(b'player changes')
+        current = audit.tree(self.game)
+        with self.assertRaisesRegex(ValueError, 'data/one.txt'):
+            change.restore()
+        self.assertEqual(audit.tree(self.game), current)
+
+    def test_restore_retry_rejects_other_file_written_to_original(self):
+        change = self.change()
+        change.apply(b'settings')
+        target = self.core / 'data/two.txt'
+        self._interrupt_restore_after_primitive(change, target, 'unlink')
+        (self.core / 'data/one.txt').write_bytes(b'original')
+        current = audit.tree(self.game)
+        with self.assertRaisesRegex(ValueError, 'data/one.txt'):
+            change.restore()
+        self.assertEqual(audit.tree(self.game), current)
+
+    def test_restore_rejects_user_preemptively_restoring_original(self):
+        change = self.change()
+        change.apply(b'settings')
+        (self.core / 'data/one.txt').write_bytes(b'original')
+        current = audit.tree(self.game)
+        with self.assertRaises((ValueError, OSError)):
+            change.restore()
+        self.assertEqual(audit.tree(self.game), current)
+
+    def test_restore_preserves_preexisting_temporary_file(self):
+        change = self.change()
+        change.apply(b'settings')
+        existing = change.backup / 'restore.tmp'
+        existing.write_bytes(b'user-owned temporary file')
+        change.restore()
+        self.assertEqual(audit.tree(self.game), self.before)
+        self.assertTrue(existing.is_file())
+        self.assertEqual(existing.read_bytes(), b'user-owned temporary file')
 
     def test_restore_rejects_corrupt_backup_or_journal_without_writes(self):
         for damaged in ('backup', 'missing_backup', 'journal'):

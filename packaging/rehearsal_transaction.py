@@ -66,6 +66,8 @@ class ChangeSet:
         )
         self.backup = Path(tempfile.mkdtemp(dir=sandbox, prefix='backup-'))
         self._written: list[str] = []
+        # 仅记本实例已成功替换/删除、尚待回读的一项，不从磁盘推断进度。
+        self._pending_readback: str | None = None
         self._started = False
         self._sealed = False
 
@@ -137,22 +139,36 @@ class ChangeSet:
         self._verify_backup()
         # 全量预检后才动第一项，避免遇到玩家后续编辑才发现只能恢复一半。
         for name in self._written:
+            state = 'before' if name == self._pending_readback else 'after'
             require(
-                _digest(self.core / name) == self.entries[name]['after'],
+                _digest(self.core / name) == self.entries[name][state],
                 f'拒绝覆盖后续改动：{name}',
             )
         while self._written:
             name = self._written[-1]
             item = self.entries[name]
             live = self.core / name
-            require(_digest(live) == item['after'], f'恢复前内容漂移：{name}')
-            if item['before'] is None:
-                live.unlink()
-            else:
-                staged = self.backup / 'restore.tmp'
-                with staged.open('xb') as stream:
-                    stream.write((self.backup / 'files' / name).read_bytes())
-                require(_digest(staged) == item['before'], f'恢复副本不符：{name}')
-                staged.replace(live)
+            if self._pending_readback is None:
+                if item['before'] is None:
+                    require(_digest(live) == item['after'], f'恢复前内容漂移：{name}')
+                    live.unlink()
+                    self._pending_readback = name
+                else:
+                    # 每次尝试只清理自己创建的副本，替换失败仍可从原备份重试。
+                    with tempfile.TemporaryDirectory(
+                        dir=self.backup, prefix='restore-'
+                    ) as tmp:
+                        staged = Path(tmp) / 'payload'
+                        with staged.open('xb') as stream:
+                            stream.write((self.backup / 'files' / name).read_bytes())
+                        require(
+                            _digest(staged) == item['before'], f'恢复副本不符：{name}'
+                        )
+                        require(
+                            _digest(live) == item['after'], f'恢复前内容漂移：{name}'
+                        )
+                        staged.replace(live)
+                        self._pending_readback = name
             require(_digest(live) == item['before'], f'恢复回读失败：{name}')
             self._written.pop()
+            self._pending_readback = None

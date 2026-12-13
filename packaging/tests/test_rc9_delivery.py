@@ -7,6 +7,7 @@ import unittest
 import warnings
 import zipfile
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import preview_zip
@@ -146,36 +147,161 @@ class DataTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 rc9_delivery._check_data(baseline, bad)
 
-    def test_matching_receipts_do_not_replace_snapshot_checks(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            for name in ('snapshots', 'writes'):
-                (root / name).mkdir()
-            rows = [
-                {'key': 'a#1', 'original': 'a', 'translation': 'b', 'stage': 3},
-                {'key': 'a#2', 'stage': 0},
-            ]
-            (root / 'snapshots/a.json').write_text(json.dumps(rows), encoding='utf-8')
-            holds = {
-                'candidate_holds': 1,
-                'previous_holds': 0,
-                'previous_stages': {'a#2': 3},
-                'original_writes': 2,
-                'candidate_writes': 1,
-            }
-            writes = root / 'writes/a.writes.tsv'
-            line = 'a#1\tc\tm\t()V\t1\tYQ==\tYg==\n'
-            writes.write_text(line, encoding='utf-8')
-            rc9_delivery._check_writes(root, 'a', 1, holds)
-            for bad in (
-                line * 2,
-                line.replace('Yg==', 'YQ=='),
-                '',
-                line.replace('a#1', 'a#2'),
+
+class WriteTest(unittest.TestCase):
+    jar = 'sample.jar'
+
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.preview = self.root / 'preview'
+        v3 = self.root / 'mapping'
+        self.enterContext(mock.patch.object(rc9_delivery, 'V3', v3))
+        self.enterContext(
+            mock.patch.object(rc9_delivery, 'WITHDRAWN', {self.jar: (3,)})
+        )
+        self.keys = [f'{self.jar}#{i:06d}' for i in range(1, 6)]
+        stable = 'key\towner\tmethod\tdescriptor\toriginal_json\tdraft_json\n'
+        bindings = 'key\towner\tmethod\tdescriptor\tordinal\texpected_original_json\n'
+        self.rows = []
+        self.lines = []
+        for i, key in enumerate(self.keys, 1):
+            prefix = f'{key}\tc\tm\t()V\t'
+            draft = '' if i == 5 else 'b'
+            stable += prefix + f'"a"\t"{draft}"\n'
+            bindings += prefix + f'{i}\t"a"\n'
+            self.rows.append(
+                dict(
+                    key=key,
+                    original='a',
+                    translation=draft,
+                    stage=(3, 1, 0, 0, 3)[i - 1],
+                )
+            )
+            self.lines.append(
+                prefix + f'{i}\tYQ==\t' + ('Yg==' if draft else '') + '\n'
+            )
+        groups = f'group\tkey\npair\t{self.keys[0]}\npair\t{self.keys[1]}\n'
+        for directory, text in [
+            ('stable', stable),
+            ('bindings/0.98.5a-RC9/windows/post-display', bindings),
+            ('review_groups', groups),
+        ]:
+            path = v3 / directory / (self.jar + '.tsv')
+            path.parent.mkdir(parents=True)
+            path.write_bytes(text.encode())
+        for path in (
+            self.preview / 'writes',
+            self.root / 'snapshots',
+            self.root / 'writes',
+        ):
+            path.mkdir(parents=True)
+        self.snapshot = self.root / 'snapshots/sample.jar.json'
+        self.original = self.preview / 'sample.jar.guard-pass-preview.json'
+        self.writes = self.root / 'writes/sample.jar.writes.tsv'
+        self.previous = self.preview / 'writes' / self.writes.name
+        self.snapshot.write_bytes(json.dumps(self.rows).encode())
+        before = [row.copy() for row in self.rows]
+        before[2]['stage'] = 3
+        self.original.write_bytes(json.dumps(before).encode())
+        self.text = self.lines[0] + self.lines[1] + self.lines[4]
+        self.writes.write_bytes(self.text.encode())
+        self.previous.write_bytes((''.join(self.lines[:3]) + self.lines[4]).encode())
+        self.holds = dict(
+            original_writes=4,
+            candidate_writes=3,
+            previous_holds=1,
+            candidate_holds=2,
+            previous_stages={self.keys[2]: 3},
+        )
+
+    def check(self):
+        rc9_delivery._check_writes(self.root, self.jar, 3, self.holds, self.preview)
+
+    def test_replay_allows_empty_active_translation_outside_group(self):
+        self.check()
+
+    def test_rejects_same_text_wrong_site_and_bad_manifest(self):
+        first = self.lines[0]
+        for bad in (
+            self.text.replace('()V\t1', '()V\t2').replace(
+                self.lines[1], self.lines[1].replace('()V\t2', '()V\t1')
+            ),
+            self.text.replace('()V\t1', '()V\t-1'),
+            self.text.replace('()V', '(I)V'),
+            self.text.replace('\tc\tm', '\td\tn'),
+            self.text.replace('sample.jar', 'other.jar'),
+            self.text.replace(first, ''),
+            self.text + first,
+            self.text.replace('YQ==', 'Yw=='),
+            self.text.replace('Yg==', 'Yw=='),
+        ):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, '写入清单'):
+                self.writes.write_bytes(bad.encode())
+                self.check()
+
+    def test_preview_writes_must_replay_too(self):
+        self.previous.write_bytes(self.text.encode())
+        with self.assertRaisesRegex(ValueError, '写入清单'):
+            self.check()
+
+    def test_rejects_consistently_swapped_hold_even_with_regenerated_writes(self):
+        self.rows[3]['stage'], self.rows[4]['stage'] = 3, 0
+        self.snapshot.write_bytes(json.dumps(self.rows).encode())
+        self.writes.write_bytes(
+            self.text.replace(self.lines[4], self.lines[3]).encode()
+        )
+        with self.assertRaisesRegex(ValueError, '隔离前后快照'):
+            self.check()
+
+    def test_preview_and_candidate_cannot_redefine_stable_draft(self):
+        for path in (self.snapshot, self.original):
+            path.write_bytes(path.read_bytes().replace(b'"b"', b'"z"'))
+        for path in (self.writes, self.previous):
+            path.write_bytes(path.read_bytes().replace(b'Yg==', b'eg=='))
+        with self.assertRaisesRegex(ValueError, '草稿漂移'):
+            self.check()
+
+    def test_rejects_split_review_group(self):
+        self.rows[1]['stage'] = 0
+        self.snapshot.write_bytes(json.dumps(self.rows).encode())
+        with self.assertRaisesRegex(ValueError, 'review group'):
+            self.check()
+
+    def test_snapshot_key_stage_and_duplicate_property(self):
+        source = self.snapshot.read_bytes()
+        for bad in (
+            source.replace(b'"stage": 3', b'"stage": true'),
+            source.replace(b'"stage": 1', b'"stage": 1.0'),
+            source.replace(b'"stage": 3', b'"stage": 0, "stage": 3'),
+            source.replace(b'#000004', b'#000003'),
+            source.replace(b'sample.jar', b'other.jar'),
+            json.dumps(self.rows[:-1]).encode(),
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.snapshot.write_bytes(bad)
+                self.check()
+        self.rows[1]['stage'] = 3
+        self.snapshot.write_bytes(json.dumps(self.rows).encode())
+        with self.assertRaisesRegex(ValueError, '隔离前后快照'):
+            self.check()
+
+    def test_rejects_receipt_with_matching_count_but_wrong_keys_or_types(self):
+        original = self.holds
+        for change in (
+            dict(previous_stages={self.keys[3]: 3}),
+            dict(previous_stages={self.keys[2]: True}),
+            dict(previous_stages={self.keys[2]: 3.0}),
+            dict(previous_holds=True),
+            dict(original_writes=3),
+            dict(candidate_holds=3),
+            dict(extra=0),
+        ):
+            with (
+                self.subTest(change=change),
+                self.assertRaisesRegex(ValueError, '撤回键|隔离计数'),
             ):
-                writes.write_text(bad, encoding='utf-8')
-                with self.assertRaises(ValueError):
-                    rc9_delivery._check_writes(root, 'a', 1, holds)
+                self.holds = original | change
+                self.check()
 
 
 class LayersTest(unittest.TestCase):

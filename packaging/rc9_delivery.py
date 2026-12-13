@@ -1,25 +1,40 @@
 """Windows RC9 离线三字体 ZIP 与可逆安装演练，不调用安装器或启动游戏。"""
 
 import argparse
-import base64
 import itertools
 import json
 import os
 import shutil
 import stat
+import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
 from preview_manifest import encode, isolated
 from preview_zip import _check_ancestors, build_zip
 from rc8_archives import compare_jar
-from rc8_baseline import JARS, require
+from rc8_baseline import JARS, ROOT, require
 from rc8_fonts import FONT_NAMES, _font, _png
 from rehearsal_audit import _index, assert_tree, managed_parts, tree
 from rehearsal_settings import patch_settings
 from rehearsal_transaction import SETTINGS
 from windows_preview import copy_inputs, staging
 from windows_rehearsal import _exercise
+
+# 仅复用同一检出的离线 v3 编译器；独立启动打包脚本时不依赖已安装的项目包。
+sys.path.insert(0, str(ROOT))
+try:
+    from para_tranz.jar_loader import v3_catalog, v3_snapshot
+finally:
+    sys.path.pop(0)
+
+V3 = ROOT / 'para_tranz/jar_v3'
+# 固定本批预览不得写入的控制键。只作独立验收断言，不参与生成映射或授权。
+WITHDRAWN = {
+    JARS[0]: (575, 625, 626, 627, *range(1018, 1024), 1853, 1854, *range(5855, 5870)),
+    JARS[1]: (1951, *range(2045, 2054), *range(2066, 2082), *range(2169, 2173)),
+}
 
 FACES = {'lantinghei': '方正兰亭中粗黑', 'simsong': '宋体', 'zongyi': '方正综艺'}
 STEMS = (
@@ -113,46 +128,99 @@ def _check_data(baseline, common):
     )
 
 
-def _check_writes(root, jar, counts, holds):
-    rows = json.loads((root / 'snapshots' / (jar + '.json')).read_bytes())
-    index = {r['key']: r for r in rows}
+def _check_writes(
+    root: Path, jar: str, counts: int, holds: dict, preview: Path
+) -> None:
+    """从隔离前预览和当前版本绑定重放，不让两份相同的候选清单互证。"""
+    for module in (v3_catalog, v3_snapshot):
+        require(
+            Path(module.__file__).resolve().parent == ROOT / 'para_tranz/jar_loader',
+            'v3 校验器来自不同检出',
+        )
+    bindings = V3 / 'bindings/0.98.5a-RC9/windows/post-display'
+    name = jar + '.tsv'
+    withdrawn = {f'{jar}#{number:06d}' for number in WITHDRAWN[jar]}
+    with tempfile.TemporaryDirectory(prefix='rc9-writes-') as folder:
+        manifest = Path(folder) / name
+        groups = V3 / 'review_groups' / name
+        percent = bindings / (jar + '.literal-percent.tsv') if jar == JARS[0] else None
+        stable = V3 / 'stable' / name
+        for path in (stable, bindings / name, groups, percent):
+            if path is not None:
+                _check_ancestors(path)
+        v3_catalog.merge_manifest(stable, bindings / name, manifest)
+        sites = v3_snapshot._read_manifest(manifest)
+
+        def replay(source: Path, filename: str, expected_count: int) -> list[dict]:
+            snapshot = source / filename
+            writes = source / 'writes' / (jar + '.writes.tsv')
+            _check_ancestors(snapshot)
+            _check_ancestors(writes)
+            raw = snapshot.read_bytes()
+            staged = Path(folder) / snapshot.name
+            staged.write_bytes(raw)
+            emitted = staged.with_suffix('.writes.tsv')
+            actual = v3_snapshot.import_snapshot(
+                manifest,
+                staged,
+                emitted,
+                review_groups=groups,
+                literal_percent_sites=percent,
+            )
+            require(
+                actual == expected_count
+                and emitted.read_bytes() == writes.read_bytes(),
+                f'写入清单与版本绑定、快照不符：{snapshot}',
+            )
+            return json.loads(raw, object_pairs_hook=v3_snapshot._unique_members)
+
+        before = replay(
+            preview, jar + '.guard-pass-preview.json', counts + len(withdrawn)
+        )
+        rows = replay(root, 'snapshots/' + jar + '.json', counts)
+
+    # 上游预览的原文、草稿、上下文和行序不变；只允许指定控制键从 3 撤回到 0。
+    stages = {}
+    for old, row in zip(before, rows, strict=True):
+        key = row['key']
+        require(
+            key.startswith(jar + '#') and row['translation'] == sites[key].draft,
+            f'跨包或隔离草稿漂移：{key}',
+        )
+        require(row['stage'] in (0, 1, 3), f'隔离快照状态异常：{key}')
+        restored = row | {'stage': 3} if key in withdrawn else row
+        require(restored == old, f'隔离前后快照不符：{key}')
+        stages[key] = row['stage']
     require(
-        len(index) == len(rows) == counts + holds['candidate_holds']
-        and all(k.startswith(jar + '#') for k in index),
-        '快照缺项、重复或跨包',
+        sum(stage != 0 for stage in stages.values()) == counts, '写入状态与回执不符'
+    )
+    expected = {
+        'original_writes': counts + len(withdrawn),
+        'candidate_writes': counts,
+        'previous_holds': len(sites) - counts - len(withdrawn),
+        'candidate_holds': len(sites) - counts,
+    }
+    require(
+        isinstance(holds, dict)
+        and holds.keys() == expected.keys() | {'previous_stages'}
+        and all(type(holds[k]) is int and holds[k] == v for k, v in expected.items()),
+        f'隔离计数不符：{jar}',
     )
     previous = holds['previous_stages']
     require(
-        holds['candidate_writes'] == counts
-        and len(previous)
-        == holds['original_writes'] - counts
-        == holds['candidate_holds'] - holds['previous_holds']
-        and all(index[k]['stage'] == 0 and v in (1, 3) for k, v in previous.items()),
-        '隔离状态不符',
+        isinstance(previous, dict)
+        and previous.keys() == withdrawn
+        and all(
+            type(value) is int and value == 3 and stages.get(key) == 0
+            for key, value in previous.items()
+        ),
+        f'撤回键或状态不符：{jar}',
     )
-    seen, sites = set(), set()
-    for line in (
-        (root / 'writes' / (jar + '.writes.tsv'))
-        .read_text(encoding='utf-8')
-        .splitlines()
-    ):
-        key, owner, method, desc, pos, source, target = line.split('\t')
-        row = index[key]
-        site = (owner, method, desc, int(pos))
-        require(
-            key not in seen
-            and site not in sites
-            and row['stage'] in (1, 3)
-            and base64.b64decode(source, validate=True) == row['original'].encode()
-            and base64.b64decode(target, validate=True) == row['translation'].encode(),
-            f'写入点重复或与快照不符：{key}',
-        )
-        seen.add(key)
-        sites.add(site)
-    require(len(seen) == counts, '写入数不符')
 
 
-def _verify_candidates(candidate: Path, reference: Path, common: dict) -> dict:
+def _verify_candidates(
+    candidate: Path, reference: Path, common: dict, preview: Path
+) -> dict:
     for root in (candidate, reference):
         require(
             tree(root / 'reviewed').keys() == set(JARS) | RECEIPTS, '四包或回执不完整'
@@ -183,11 +251,16 @@ def _verify_candidates(candidate: Path, reference: Path, common: dict) -> dict:
             (candidate / name).read_bytes() == (reference / name).read_bytes(),
             f'候选回执漂移：{name}',
         )
-    quarantine = json.loads((candidate / 'quarantine.json').read_bytes())
-    require(set(quarantine) == set(JARS[:2]), '隔离清单跨包')
-    for jar, count, withdrawn in zip(JARS[:2], (6620, 4350), (27, 30), strict=True):
-        require(len(quarantine[jar]['previous_stages']) == withdrawn, '撤回数不符')
-        _check_writes(candidate, jar, count, quarantine[jar])
+    quarantine = json.loads(
+        (candidate / 'quarantine.json').read_bytes(),
+        object_pairs_hook=v3_snapshot._unique_members,
+    )
+    require(
+        isinstance(quarantine, dict) and set(quarantine) == set(JARS[:2]),
+        '隔离清单跨包',
+    )
+    for jar, count in zip(JARS[:2], (6620, 4350), strict=True):
+        _check_writes(candidate, jar, count, quarantine[jar], preview)
     results = {}
     for jar in JARS:
         a, b = (root / 'reviewed' / jar for root in (candidate, reference))
@@ -197,9 +270,9 @@ def _verify_candidates(candidate: Path, reference: Path, common: dict) -> dict:
     return results
 
 
-def _sources(core, data, baseline_data, fonts, candidate, reference, output):
+def _sources(core, data, baseline_data, fonts, candidate, reference, preview, output):
     output = isolated(output, new=True)
-    inputs = [core, data, baseline_data, fonts, candidate, reference]
+    inputs = [core, data, baseline_data, fonts, candidate, reference, preview]
     for path in inputs:
         require(
             path.is_absolute() and '..' not in path.parts and path.is_dir(),
@@ -220,9 +293,12 @@ def build(
     fonts: Path,
     candidate: Path,
     reference: Path,
+    preview: Path,
     output: Path,
 ) -> dict:
-    output = _sources(core, data, baseline_data, fonts, candidate, reference, output)
+    output = _sources(
+        core, data, baseline_data, fonts, candidate, reference, preview, output
+    )
     stock, common = tree(core), tree(data)
     require(
         len(_files(stock)) == 5599 and len(_files(common)) == 678,
@@ -242,7 +318,7 @@ def build(
         patch_settings((core / SETTINGS).read_bytes(), translated) == translated,
         '开关、配色或无关设置漂移',
     )
-    comparisons = _verify_candidates(candidate, reference, common)
+    comparisons = _verify_candidates(candidate, reference, common, preview)
     jars = candidate / 'reviewed'
     shared = common | {k: v for k, v in tree(jars).items() if k in JARS}
     locations = {
@@ -307,6 +383,7 @@ def main():
         'fonts',
         'candidate',
         'reference',
+        'preview',
         'output',
     ):
         parser.add_argument('--' + name, required=True, type=Path)
