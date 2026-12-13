@@ -140,6 +140,39 @@ def _patrol_use(
     )
 
 
+# Only the twelve complete arrays in the Windows RC8 initializer are supported.
+_VIP_POOLS = {
+    f'{faction}:{field}:{size}': {str(i) for i in range(size)}
+    for faction, sizes in {
+        'all': (6, 7),
+        'luddic_church': (4, 12),
+        'hegemony': (1, 7),
+        'tritachyon': (1, 5),
+        'persean': (1, 7),
+        'pirates': (2, 6),
+    }.items()
+    for field, size in zip(('subjects', 'events'), sizes, strict=True)
+}
+
+
+def _vip_use(
+    address: object,
+    flow: tuple[str, ...] | None,
+    before: tuple[int, ...],
+    after: tuple[int, ...],
+) -> bool:
+    if not isinstance(address, str) or flow != ('D:83:2:false:-',):
+        return False
+    pool, _, slot = address.rpartition(':')
+    return (
+        slot in _VIP_POOLS.get(pool, set())
+        and len(before) >= 2
+        and before[-2] == 89  # DUP, constant index, LDC, AASTORE
+        and (before[-1] in (16, 17) or (int(slot) <= 5 and before[-1] == 3 + int(slot)))
+        and after[:1] == (83,)
+    )
+
+
 def _method(owner: str, name: str, descriptor: str) -> _StableMethod:
     if not (
         isinstance(owner, str)
@@ -177,6 +210,7 @@ class Anchor:
     event_stage: str | None = None
     tutorial_stage: str | None = None
     patrol_action: str | None = None
+    vip_pool: str | None = None
 
     def context(self) -> Anchor:
         return Anchor(self.before, self.after, self.uses)
@@ -203,6 +237,8 @@ class Anchor:
             value['tutorialStage'] = self.tutorial_stage
         if self.patrol_action is not None:
             value['patrolAction'] = self.patrol_action
+        if self.vip_pool is not None:
+            value['vipPool'] = self.vip_pool
         return value
 
     @classmethod
@@ -223,6 +259,8 @@ class Anchor:
                 fields += ' tutorialStage'
             elif 'patrolAction' in raw:
                 fields += ' patrolAction'
+            elif 'vipPool' in raw:
+                fields += ' vipPool'
             elif 'argument' in raw:
                 fields += ' argument'
                 if 'isMale' in raw:
@@ -270,6 +308,9 @@ class Anchor:
         patrol = obj.get('patrolAction')
         if 'patrolAction' in obj and not _patrol_use(patrol, flow, before, after):
             raise ValueError('Invalid patrol action witness')
+        pool = obj.get('vipPool')
+        if 'vipPool' in obj and not _vip_use(pool, flow, before, after):
+            raise ValueError('Invalid VIP pool witness')
         return cls(
             before,
             after,
@@ -283,6 +324,7 @@ class Anchor:
             event,
             tutorial,
             patrol,
+            pool,
         )
 
 
@@ -342,6 +384,8 @@ def _match(
     if site['writer'] != 'ldc-string' or not isinstance(original, str):
         raise ValueError('Invalid LDC candidate')
     anchor = Anchor.parse(site['anchor'])
+    if anchor.vip_pool is not None and method[1:] != ('<clinit>', '()V'):
+        raise ValueError('VIP pool witness outside class initializer')
     matches = index.get((method, anchor.context()), [])
     proof = 'context'
     # An earlier, less specific candidate must still see every competitor.
@@ -375,6 +419,7 @@ def _match(
         ('event', anchor.event_stage, 'event_stage'),
         ('tutorial', anchor.tutorial_stage, 'tutorial_stage'),
         ('patrol', anchor.patrol_action, 'patrol_action'),
+        ('pool', anchor.vip_pool, 'vip_pool'),
     ):
         if role is None:
             continue
@@ -396,6 +441,38 @@ def _match(
     if load.original != original:
         return Result('changed_source')
     return Result('unique', (load,), proof)
+
+
+def _check_vip_pools(
+    pools: dict[tuple[_StableMethod, str], list[tuple[str, str]]],
+    loads: list[Load],
+    results: dict[str, Result],
+) -> None:
+    # A slot is a local address, not a stable name. Require a complete bijection
+    # and unchanged originals for the entire array before exposing any match.
+    if not pools:
+        return
+    observed = defaultdict(list)
+    for load in loads:
+        if load.anchor.vip_pool is not None:
+            pool, _, slot = load.anchor.vip_pool.rpartition(':')
+            observed[load.method, pool].append(slot)
+    invalid = set()
+    for group, members in pools.items():
+        expected = sorted(_VIP_POOLS[group[1]])
+        if (
+            sorted(slot for _, slot in members) != expected
+            or sorted(observed[group]) != expected
+            or any(results[key].status != 'unique' for key, _ in members)
+        ):
+            invalid.add(group)
+    for key, result in results.items():
+        if any(
+            load.anchor.vip_pool is not None
+            and (load.method, load.anchor.vip_pool.rpartition(':')[0]) in invalid
+            for load in result.loads
+        ):
+            results[key] = Result('missing_anchor')
 
 
 def resolve(
@@ -427,6 +504,7 @@ def resolve(
         index[load.method, load.anchor.context()].append(load)
     results = {}
     claimed = set()
+    pools = defaultdict(list)
     for number, entry in entries.items():
         key = f'{jar}#{number}'
         if not _KEY.fullmatch(key) or not 0 < int(number) < counter:
@@ -442,6 +520,13 @@ def resolve(
         if state != 'candidate' or not isinstance(sites, list) or not sites:
             raise ValueError(f'Invalid candidate sites: {key}')
         matches = [_match(site, index) for site in sites]
+        for site in sites:
+            if 'vipPool' in site['anchor']:
+                if len(sites) != 1:
+                    raise ValueError('VIP pool candidates require individual keys')
+                pool, _, slot = site['anchor']['vipPool'].rpartition(':')
+                method = _method(site['owner'], site['method'], site['descriptor'])
+                pools[method, pool].append((key, slot))
         if len({s['expectedOriginal'] for s in sites}) != 1:
             raise ValueError(f'Inconsistent originals: {key}')
         found = tuple(load for match in matches for load in match.loads)
@@ -457,4 +542,7 @@ def resolve(
             results[key] = next(
                 (m for m in matches if m.status != 'unique'), Result('unique', found)
             )
+    if pools and (jar, version) != ('starfarer.api.jar', '0.98a-RC8'):
+        raise ValueError('VIP pool addresses are local to the RC8 API Jar')
+    _check_vip_pools(pools, loads, results)
     return results

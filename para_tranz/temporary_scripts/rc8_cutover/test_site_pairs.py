@@ -86,8 +86,8 @@ class SitePairTest(unittest.TestCase):
                 (
                     sp.API,
                     13470,
-                    6337,
-                    733,
+                    6379,
+                    691,
                     380,
                     18,
                     dict(
@@ -101,6 +101,7 @@ class SitePairTest(unittest.TestCase):
                         event=12,
                         tutorial=27,
                         patrol=14,
+                        pool=42,
                     ),
                 ),
                 (
@@ -157,6 +158,27 @@ class SitePairTest(unittest.TestCase):
                     dict(status='unique', ordinals=[index], proof='enum'),
                 )
             sites = sp.read_json(pairs / f'{sp.API}.sites.json')['entries']
+            for faction, first_key, sizes, starts in (
+                ('all', 4635, (6, 7), (67, 95)),
+                ('luddic_church', 4648, (4, 12), (136, 156)),
+                ('hegemony', 4664, (1, 7), (217, 225)),
+                ('tritachyon', 4672, (1, 5), (266, 274)),
+                ('persean', 4678, (1, 7), (307, 315)),
+                ('pirates', 4686, (2, 6), (356, 368)),
+            ):
+                for field, size, start in zip(
+                    ('subjects', 'events'), sizes, starts, strict=True
+                ):
+                    for slot in range(size):
+                        n = f'{first_key + slot:06}'
+                        self.assertEqual(
+                            sites[n]['sites'][0]['anchor']['vipPool'],
+                            f'{faction}:{field}:{size}:{slot}',
+                        )
+                        self.assertEqual(
+                            api_entries[f'{sp.API}#{n}']['ordinals'], [start + 4 * slot]
+                        )
+                    first_key += size
             for side, first_key, ordinals in (
                 ('pirate', 1835, (47, 63, 73, 87, 99, 110, 116, 129, 139)),
                 ('regular', 1844, (145, 161, 171, 185, 197, 208, 214, 227, 237)),

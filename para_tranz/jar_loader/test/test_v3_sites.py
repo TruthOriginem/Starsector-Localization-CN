@@ -130,6 +130,119 @@ class SiteResolutionTests(unittest.TestCase):
             self.resolve(requested, changed)['one.jar#000001'].status, 'changed_source'
         )
 
+    @staticmethod
+    def vip(slot, pool='pirates:subjects:2'):
+        return dict(
+            kind='ldc-flow',
+            before=[89, 16],
+            after=[83],
+            uses=['83:2:false'],
+            flow=['D:83:2:false:-'],
+            vipPool=f'{pool}:{slot}',
+        )
+
+    def resolve_vip(self, data, loads, *, jar='starfarer.api.jar', version='0.98a-RC8'):
+        path = self.root / (jar + '.sites.json')
+        baseline = dict(data, jar=jar, version=version)
+        path.write_text(json.dumps(baseline, ensure_ascii=False), encoding='utf-8')
+        return resolve(path, loads, jar=jar, version=version, platform='windows')
+
+    def test_vip_addresses_do_not_travel_between_targets(self):
+        loads = self.scan([(7, '甲', self.vip(0, 'persean:subjects:1'))], '<clinit>')
+        data = self.baseline({'000001': candidate(loads[0].candidate())})
+        for target in ({'version': '0.98.5a-RC9'}, {'jar': 'starfarer_obf.jar'}):
+            with (
+                self.subTest(target=target),
+                self.assertRaisesRegex(ValueError, 'RC8 API Jar'),
+            ):
+                self.resolve_vip(data, loads, **target)
+
+    def test_vip_slots_are_addresses_not_load_order_or_text(self):
+        rows = [
+            (7, '甲', self.vip(0)),
+            (9, '乙', self.vip(1)),
+            (12, '甲', self.vip(0, 'persean:subjects:1')),
+        ]
+        loads = self.scan(rows, '<clinit>')
+        data = self.baseline(
+            {f'{i:06}': candidate(load.candidate()) for i, load in enumerate(loads, 1)}
+        )
+        moved = self.scan([(2, *rows[1][1:]), (6, *rows[0][1:]), rows[2]], '<clinit>')
+        found = list(self.resolve_vip(data, moved).values())
+        self.assertEqual([r.loads[0].ordinal for r in found], [6, 2, 12])
+        self.assertEqual([r.proof for r in found], ['pool'] * 3)
+        changed = self.scan([(7, '乙', self.vip(0)), *rows[1:]], '<clinit>')
+        rejected = list(self.resolve_vip(data, changed).values())
+        self.assertEqual(
+            [r.status for r in rejected], ['changed_source', 'missing_anchor', 'unique']
+        )
+        self.assertFalse(rejected[0].loads or rejected[1].loads)
+        swapped = self.scan(
+            [(7, '乙', self.vip(0)), (9, '甲', self.vip(1)), rows[2]], '<clinit>'
+        )
+        self.assertEqual(
+            [r.status for r in self.resolve_vip(data, swapped).values()],
+            ['changed_source', 'changed_source', 'unique'],
+        )
+
+    def test_vip_requires_all_slots_and_does_not_prune_unknown_competitors(self):
+        rows = [(7, '甲', self.vip(0)), (9, '甲', self.vip(1))]
+        loads = self.scan(rows, '<clinit>')
+        one, two = (load.candidate() for load in loads)
+        data = self.baseline({'000001': candidate(one), '000002': candidate(two)})
+        single = self.baseline({'000001': candidate(one)})
+        self.assertEqual(
+            self.resolve_vip(single, loads)['starfarer.api.jar#000001'].status,
+            'missing_anchor',
+        )
+        self.assertEqual(
+            [r.status for r in self.resolve_vip(data, loads[:1]).values()],
+            ['missing_anchor'] * 2,
+        )
+        duplicate = self.scan(
+            [*rows, (15, '乙', dict(self.vip(0), before=[89, 17]))], '<clinit>'
+        )
+        self.assertEqual(
+            [r.status for r in self.resolve_vip(data, duplicate).values()],
+            ['missing_anchor'] * 2,
+        )
+        old = copy.deepcopy(one)
+        del old['anchor']['vipPool']
+        extra = self.scan([*rows, (15, '乙', old['anchor'])], '<clinit>')
+        self.assertEqual(
+            [r.status for r in self.resolve_vip(data, extra).values()],
+            ['ambiguous_shape'] * 2,
+        )
+        legacy = self.baseline({'000001': candidate(old)})
+        self.assertEqual(
+            self.resolve_vip(legacy, loads)['starfarer.api.jar#000001'].status,
+            'ambiguous_same_text',
+        )
+        with self.assertRaisesRegex(ValueError, 'individual keys'):
+            self.resolve_vip(self.baseline({'000001': candidate(one, two)}), loads)
+
+    def test_vip_rejects_malformed_addresses_and_non_array_uses(self):
+        for bad in (
+            self.vip(2),
+            self.vip('01'),
+            self.vip(0, 'all:events:1'),
+            self.vip(0, 'other:subjects:2'),
+            self.vip(0, 'pirates:name:2'),
+            dict(self.vip(1), before=[89, 3]),
+            dict(self.vip(1), after=[87]),
+            dict(self.vip(1), uses=['83:1:false'], flow=['D:83:1:false:-']),
+            dict(self.vip(1), vipPool=None),
+        ):
+            with (
+                self.subTest(bad=bad),
+                self.assertRaisesRegex(ValueError, 'VIP pool witness'),
+            ):
+                self.scan([(2, '甲', bad)], '<clinit>')
+        with self.assertRaisesRegex(ValueError, 'outside class initializer'):
+            self.resolve(
+                self.baseline({'000001': candidate(site(evidence=self.vip(0)))}), []
+            )
+
     def test_patrol_requires_both_fleet_side_and_target_role(self):
         shape = dict(
             anchor(before=[25, 18, 185, 153, 187, 89], uses=['183:1:false']),
