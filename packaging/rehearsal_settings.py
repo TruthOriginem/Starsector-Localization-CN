@@ -1,4 +1,4 @@
-"""Conservative, in-memory patch for RC8 player settings."""
+"""Conservative Windows settings inspection for packaging and offline rehearsal."""
 
 import re
 
@@ -152,6 +152,16 @@ def _inspect(data):
     ):
         raise ValueError('incomplete settings')
     return lines, newline, bom, switches, colors, block
+
+
+def design_type_lines(translated: bytes) -> list[str]:
+    """Extract only validated Chinese palette entries, never a lookalike in a comment."""
+    _, _, _, _, colors, _ = _inspect(translated)
+    return [
+        f'{indent}"{name}":{value.rstrip()}'
+        for name, (indent, value) in colors.items()
+        if not name.isascii()
+    ]
 
 
 def patch_settings(player: bytes, translated: bytes) -> bytes:

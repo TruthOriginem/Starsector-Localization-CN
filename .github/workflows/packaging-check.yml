@@ -5,11 +5,13 @@ on:
     branches-ignore: [legacy-097-miko, legacy-097-miko-j23]
     paths:
       - 'packaging/**/*.py'
+      - 'packaging/**/*.iss'
       - '.github/workflows/packaging-check.yml'
   pull_request:
     branches-ignore: [legacy-097-miko, legacy-097-miko-j23]
     paths:
       - 'packaging/**/*.py'
+      - 'packaging/**/*.iss'
       - '.github/workflows/packaging-check.yml'
 
 permissions:
@@ -25,6 +27,7 @@ jobs:
     timeout-minutes: 15
     env:
       PYTHONUTF8: '1'
+      REQUIRE_ISCC: '1'
     defaults:
       run:
         shell: pwsh
@@ -37,5 +40,5 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
 
-      - name: Unit tests
+      - name: Unit tests and standalone installer compilation
         run: uv run --no-project --python 3.14 python -X utf8 -m unittest discover -s packaging/tests

@@ -1,3 +1,4 @@
+import os
 import subprocess
 import sys
 import tempfile
@@ -7,6 +8,7 @@ from typing import Any
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import make_exe  # noqa: E402
 import preview_inno  # noqa: E402
 
 
@@ -20,7 +22,8 @@ class PreviewInnoTest(unittest.TestCase):
         settings = self.localization / 'data/config/settings.json'
         settings.parent.mkdir(parents=True)
         settings.write_text(
-            '{"designTypeColors": {\n  "预览势力": [1, 2, 3],\n}}',
+            '{\n"cjkMode":true,\n"showCNTranslationCredits":true,\n'
+            '"designTypeColors": {\n  "预览势力": [1, 2, 3, 4],\n},\n}\n',
             encoding='utf-8',
         )
         self.output = self.root / 'result.exe'
@@ -38,6 +41,19 @@ class PreviewInnoTest(unittest.TestCase):
         }
         args.update(kwargs)
         preview_inno.build_exe(self.work, self.output, **args)
+
+    def test_real_translation_compile_without_installing(self) -> None:
+        if not os.environ.get('ISCC_PATH') and not any(
+            Path(path).is_file() for path in make_exe.ISCC_SEARCH_PATHS
+        ):
+            if os.environ.get('REQUIRE_ISCC') == '1':
+                self.fail('Windows 打包检查需要 Inno Setup 6')
+            self.skipTest('未安装 Inno Setup 6')
+        (self.localization / 'payload.txt').write_text('preview', encoding='utf-8')
+        self.build(iscc=make_exe.find_iscc(), game_version='0.98.5a-RC9')
+        with self.output.open('rb') as stream:
+            self.assertEqual(stream.read(2), b'MZ')
+        self.assertFalse((self.work / 'packaging').exists())
 
     def test_translation_uses_isolated_settings_and_original_iss(self) -> None:
         def run(cmd: list[str], **kwargs: Any) -> subprocess.CompletedProcess:
