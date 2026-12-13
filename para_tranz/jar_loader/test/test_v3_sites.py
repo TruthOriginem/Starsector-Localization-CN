@@ -148,6 +148,83 @@ class SiteResolutionTests(unittest.TestCase):
         return resolve(path, loads, jar=jar, version=version, platform='windows')
 
     @staticmethod
+    def department(tags='science/social/science/science+weird/industrial'):
+        return dict(
+            kind='ldc-flow',
+            before=[189, 89, 3, 178, 83, 184],
+            after=[4, 189, 89, 3, 178, 83],
+            uses=['184:0:false'],
+            flow=['D:184:0:false:(T[T)V'],
+            departmentTags=tags,
+        )
+
+    def test_department_tag_window_not_name_or_position(self):
+        first = self.department()
+        second = self.department('social/social/science/science+weird/science+weird')
+        loads = self.scan([(7, '甲', first), (9, '甲', second)], '<clinit>')
+        target = loads[0].candidate()
+        data = self.baseline({'000001': candidate(target)})
+
+        def match(rows):
+            found = self.resolve_rc8(data, self.scan(rows, '<clinit>'))
+            return found['starfarer.api.jar#000001']
+
+        moved = match([(9, '甲', second), (17, '甲', first)])
+        self.assertEqual((moved.proof, moved.loads[0].ordinal), ('department', 17))
+        self.assertEqual(
+            match([(9, '甲', second), (17, '乙', first)]).status, 'changed_source'
+        )
+        self.assertEqual(match([(9, '甲', second)]).status, 'missing_anchor')
+        self.assertEqual(
+            match([(9, '甲', first), (17, '乙', first)]).status, 'ambiguous_shape'
+        )
+        old = self.department()
+        del old['departmentTags']
+        self.assertEqual(
+            match([(9, '甲', first), (17, '甲', old)]).status, 'ambiguous_same_text'
+        )
+        self.assertEqual(match([(17, '甲', old)]).status, 'missing_anchor')
+        for target_jar in ({'jar': 'starfarer_obf.jar'}, {'version': '0.98.5a-RC9'}):
+            with self.assertRaisesRegex(ValueError, 'RC8 API Jar'):
+                self.resolve_rc8(data, loads, **target_jar)
+        target['anchor'] = old
+        self.assertEqual(
+            match([(9, '甲', first), (17, '甲', second)]).status, 'ambiguous_same_text'
+        )
+
+    def test_department_rejects_invalid_tags_windows_and_consumers(self):
+        shape = self.department()
+        for tags in (
+            None,
+            'social',
+            '_/_/social/_/_',
+            'social/_/science/social/social',
+            'social/social/_/social/social',
+            'social/social/science/_/social',
+            'social/social/science/extra/social',
+            'social/social/science/weird+science/social',
+            'social/social/science/science+science/social',
+            'social/social/science+weird/social/social',
+            '_/_/social/social/science',
+        ):
+            with (
+                self.subTest(tags=tags),
+                self.assertRaisesRegex(ValueError, 'department tag witness'),
+            ):
+                self.scan([(7, 'x', dict(shape, departmentTags=tags))])
+        for bad in (
+            dict(shape, before=[]),
+            dict(shape, after=[4, 189, 89, 4, 178, 83]),
+            dict(shape, flow=['D:184:0:false:(T)V']),
+            dict(shape, field='field_000001'),
+        ):
+            with self.assertRaises(ValueError):
+                self.scan([(7, 'x', bad)])
+        data = self.baseline({'000001': candidate(site(evidence=shape))})
+        with self.assertRaisesRegex(ValueError, 'outside class initializer'):
+            self.resolve_rc8(data, [])
+
+    @staticmethod
     def sim(field, role):
         pattern = role == 'pattern'
         operand = 1 if pattern else 2

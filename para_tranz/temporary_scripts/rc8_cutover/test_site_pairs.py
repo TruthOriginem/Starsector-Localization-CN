@@ -86,8 +86,8 @@ class SitePairTest(unittest.TestCase):
                 (
                     sp.API,
                     13470,
-                    6401,
-                    682,
+                    6432,
+                    651,
                     367,
                     18,
                     dict(
@@ -103,6 +103,7 @@ class SitePairTest(unittest.TestCase):
                         patrol=14,
                         pool=42,
                         sim=22,
+                        department=31,
                     ),
                 ),
                 (
@@ -159,6 +160,33 @@ class SitePairTest(unittest.TestCase):
                     dict(status='unique', ordinals=[index], proof='enum'),
                 )
             sites = sp.read_json(pairs / f'{sp.API}.sites.json')['entries']
+            # Independent transcription of registration tags, not display names.
+            tags = dict(
+                s='social', i='industrial', m='military', c='science', w='weird'
+            )
+            registry = (
+                's s cw s ic c cwm s is cs s s s i iw icm c s c cw '
+                'i icw cw ims s s c cw cw sicwm cw w w c c'
+            ).split()
+            sets = ['+'.join(sorted(tags[t] for t in row)) for row in registry]
+            window = ['_', '_', *sets, '_', '_']
+            ordinal = 14
+            self.assertEqual(len(registry), 35)
+            for offset, row in enumerate(registry):
+                number = 4712 + offset
+                n = f'{number:06}'
+                self.assertEqual(
+                    sites[n]['sites'][0]['anchor']['departmentTags'],
+                    '/'.join(window[offset : offset + 5]),
+                )
+                proof = (
+                    'context' if number in (4712, 4734, 4741, 4742) else 'department'
+                )
+                self.assertEqual(
+                    api_entries[f'{sp.API}#{n}'],
+                    dict(status='unique', ordinals=[ordinal], proof=proof),
+                )
+                ordinal += 4 + 4 * len(row)
             for field, roles, locations in (
                 (42, ('description',), ((282, 205),)),
                 (63, ('description',), ((342, 766),)),

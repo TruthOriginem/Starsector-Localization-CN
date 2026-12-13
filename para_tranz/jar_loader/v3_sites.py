@@ -173,6 +173,55 @@ def _vip_use(
     )
 
 
+_DEPARTMENT_TAGS = {'social', 'industrial', 'military', 'science', 'weird'}
+
+
+def _department_use(
+    address: object,
+    flow: tuple[str, ...] | None,
+    before: tuple[int, ...],
+    after: tuple[int, ...],
+) -> bool:
+    if not isinstance(address, str) or flow != ('D:184:0:false:(T[T)V',):
+        return False
+    window = address.split('/')
+    if len(window) != 5 or window[2] == '_':
+        return False
+    if (
+        window[0] == window[4] == '_'
+    ):  # A 35-entry registry cannot have both ends in view.
+        return False
+    if (window[1] == '_' and window[0] != '_') or (
+        window[3] == '_' and window[4] != '_'
+    ):
+        return False
+    for group in window:
+        if group != '_':
+            tags = group.split('+')
+            if tags != sorted(set(tags)) or not _DEPARTMENT_TAGS.issuperset(tags):
+                return False
+    # Only the first registration follows list creation instead of another add.
+    if window[1] == '_':
+        if before != (18, 179, 187, 89, 183, 179):
+            return False
+    else:
+        previous = len(window[1].split('+'))
+        if (
+            len(before) != 6
+            or before[:2] != (189 if previous == 1 else 83, 89)
+            or not 3 <= before[2] < 3 + previous
+            or before[-3:] != (178, 83, 184)
+        ):
+            return False
+    size = len(window[2].split('+'))
+    return (
+        len(after) == 6
+        and after[:3] == (3 + size, 189, 89)
+        and 3 <= after[3] < 3 + size
+        and after[4:] == (178, 83)
+    )
+
+
 _SIM_DESCRIPTOR = (
     '(Lcom/fs/starfarer/api/plugins/SimulatorPlugin$SimCategoryData;)Ljava/util/List;'
 )
@@ -284,6 +333,7 @@ class Anchor:
     patrol_action: str | None = None
     vip_pool: str | None = None
     sim_text: str | None = None
+    department_tags: str | None = None
 
     def context(self) -> Anchor:
         return Anchor(self.before, self.after, self.uses)
@@ -314,6 +364,8 @@ class Anchor:
             value['vipPool'] = self.vip_pool
         if self.sim_text is not None:
             value['simText'] = self.sim_text
+        if self.department_tags is not None:
+            value['departmentTags'] = self.department_tags
         return value
 
     @classmethod
@@ -338,6 +390,8 @@ class Anchor:
                 fields += ' vipPool'
             elif 'simText' in raw:
                 fields += ' simText'
+            elif 'departmentTags' in raw:
+                fields += ' departmentTags'
             elif 'argument' in raw:
                 fields += ' argument'
                 if 'isMale' in raw:
@@ -391,6 +445,11 @@ class Anchor:
         sim = obj.get('simText')
         if 'simText' in obj and not _sim_use(sim, flow, before, after):
             raise ValueError('Invalid simulator text witness')
+        department = obj.get('departmentTags')
+        if 'departmentTags' in obj and not _department_use(
+            department, flow, before, after
+        ):
+            raise ValueError('Invalid department tag witness')
         return cls(
             before,
             after,
@@ -406,6 +465,7 @@ class Anchor:
             patrol,
             pool,
             sim,
+            department,
         )
 
 
@@ -469,6 +529,8 @@ def _match(
         raise ValueError('VIP pool witness outside class initializer')
     if anchor.sim_text is not None and method[2] != _SIM_DESCRIPTOR:
         raise ValueError('Simulator text witness outside option builder')
+    if anchor.department_tags is not None and method[1:] != ('<clinit>', '()V'):
+        raise ValueError('Department tags outside class initializer')
     matches = index.get((method, anchor.context()), [])
     proof = 'context'
     # An earlier, less specific candidate must still see every competitor.
@@ -504,6 +566,7 @@ def _match(
         ('patrol', anchor.patrol_action, 'patrol_action'),
         ('pool', anchor.vip_pool, 'vip_pool'),
         ('sim', anchor.sim_text, 'sim_text'),
+        ('department', anchor.department_tags, 'department_tags'),
     ):
         if role is None:
             continue
@@ -607,6 +670,11 @@ def resolve(
         matches = [_match(site, index) for site in sites]
         for site in sites:
             anchor = site['anchor']
+            if 'departmentTags' in anchor and (jar, version) != (
+                'starfarer.api.jar',
+                '0.98a-RC8',
+            ):
+                raise ValueError('Department tags are local to the RC8 API Jar')
             if address := anchor.get('vipPool') or anchor.get('simText'):
                 if len(sites) != 1:
                     raise ValueError('Grouped candidates require individual keys')
