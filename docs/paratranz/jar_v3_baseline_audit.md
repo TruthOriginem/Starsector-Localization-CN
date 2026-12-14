@@ -7,7 +7,88 @@
 
 [SD 事件与动荡来源增量](../../para_tranz/temporary_scripts/rc9_sd_event_terms/README.md)单独使用 RC9 v2 候选格式，不计入 v3 旧键总账。83 个新增类中 212 个可见常量分为 211 条空译和 1 条已核实的独立动作旧译。四个段落高亮词只供对照，仍与正文一起待译。`lion's guard`、`navigation` 的三处英文判等不导出，须另核对中文名称对分支的影响。
 
-## 准备基线
+## Windows 三字体旧版基线（M0）
+
+[隔离核对脚本](../../packaging/rc8_baseline.py)只复跑受信任的 RC8 旧代码。它从本地 Git 对象取三份提交、旧 map、快照及其锁定的 Alexson 子模块，不读取工作树中的同名产品，不切分支，不访问平台，不打包。先准备 Git 对象和子模块、Python 3.14、运行在 JDK 17 上的 Maven 及离线依赖（包括 exec 插件 3.5.0）。在仓库根目录执行，临时目录须在仓库外，报告名不能已存在：
+
+```powershell
+$env:TEMP = $env:TMP = (New-Item -ItemType Directory -Force 'F:/temp/Starsector-Localization-CN/m0').FullName
+uv run --project para_tranz --locked python -X utf8 packaging/rc8_baseline.py `
+  --lantinghei ed502bf9 --simsong f388fc69 --zongyi 023e8222 `
+  --output (Join-Path $env:TEMP 'rc8-windows.json')
+```
+
+报告记录解析后的提交、工具版本、补丁、字体、快照计数、输入范围和逐文件结果。**本组基准预期退出 2**：已完成对账，有 `review_required` 待复核。退出 0 表示没有这些待复核项；任一结果都只供审计，`release_ready` 固定为 `false`。构建或导入失败、Jar 条目或解压内容不同、文件清单异常、静态资源漂移、旧成品重导出现非换行差异均中止，不生成新报告。临时构建副本随运行结束清理。
+
+### 同平台可共用的输入
+
+三份提交两两比较都只有 8 个跟踪文件不同：`README.md` 的分支下载链接，`localization_version.json` 的 `branch`，以及 `insignia15LTaa`、`insignia21LTaa`、`insignia25LTaa` 的三个 `.fnt` 和对应三张 `_0.png`。版本查询仍指向 `master`，发布时另验。三款字体均核对页面、图集尺寸、字形数和坐标。基于其余文件一致的前提，只重建一次公共内容，宋体与综艺体分别核对 7 个产品覆盖文件；未执行三套安装或实机验收。
+
+| 层次 | 固定输入和核对结果 |
+| --- | --- |
+| 原版 → `original` | 1,400 个非 Jar 文件中选取 747 个；746 个字节相同，`settings.json` 为 `designTypeColors` 原样追加第二组 24 个键值，按原始字节核对，避免字典折叠重复键。另 653 个仅列清单，不据此推断漏译。 |
+| Jar | 从空输出目录执行旧版预处理，只启用 `localization`，15 个补丁 ID、19 条记录（含预期零命中检查）。API、混淆主包、common、sound 分别 3,540、2,928、122、26 个条目。前两包重建译文。四包在预处理、冷导入和重导后均与各自参考包逐字节相同；另列条目顺序及压缩方法或压缩长度变化。 |
+| 快照 | 102 条旧映射覆盖 725 个数据文件和两个 Jar。103 份快照共 37,373 行，`data/campaign/reports.json` 的 99 行不在旧 map 消费范围，保留待核。 |
+| 产品 | 746 个数据文件（排除仅原文存在的 `data/missions/mission_list.csv`）、四个 Jar、29 个显式静态文件（22 个字库文件、5 张 UI 图、许可证和版本文件）。 |
+
+### 冷导入与旧成品重导的差异
+
+旧 loader 会在已有文件上修改译文。对同一快照分别以 `original/data` 和旧成品 `localization/data` 为模板执行 `2 --rebuild-jars`，对比 Git 存储的内容，单列 CRLF/LF 差异。**不能用旧成品重导一致来证明可从原文重建**。
+
+| 775 个非 Jar 文件 | 字节相同 | 仅换行不同 | 其他差异 |
+| --- | ---: | ---: | ---: |
+| 原文模板 | 50 | 661 | 64 |
+| 旧成品模板 | 51 | 724 | 0 |
+
+对 64 个文件另外做了只读抽取和逐字段复核，脚本报告仍保留文件级差异，不据此自动修改旧译或配置：
+
+- 60 个 Alexson 文件中，4 个只有格式或注释差异；56 个有 265 处叶节点差异。247 处在旧映射外，另 18 处是 `tag_data.json` 中只有成品才有的标签名。旧原文可遍历的映射值未发现差异。对象视图不能证明重复键逐次相同。`cjkMode`、`showCNTranslationCredits` 两个开关以及 `venture_p.skin` 的两个数组应独立核对，不能整文件照搬。这里的叶节点数与 [RC9 映射外台账](data_migration_unmapped_reconciliation.md) 口径不同。
+- `name_gen_data.csv` 不在旧映射中，35 个 `name` 值回退为原文。3 个 Java 文件中两份仅空白不同，`forlornhope/MissionDefinition.java` 的非白名单英文标语由 `TTS Invincible` 变回 `The TTS Invincible`。
+- 两轮各有三条旧导入告警：`ise_offerBribeSelNotEnough` 缺少 `ESCAPE` 高亮目标，`PLLeaveThreatsC2` 缺少“再也不能加入联盟”高亮目标，`spacers_manual_campaign.txt` 缺键。最后一项原文和成品均为空文件。告警照实列出，不放宽正式导入校验。
+
+## Windows 旧基准隔离预览（M1）
+
+[预览入口](../../packaging/windows_preview.py)只接受 `0.98a-RC8/windows/x86_64`。它固定使用上表三份提交和兰亭黑体提交锁定的 Alexson、旧 map 及 v2 快照，不从当前分支、工作树成品或平台选择输入。沿用 M0 的离线环境，每次使用仓库外的专用临时目录，所有输入须独占，期间不要启动游戏或改动文件。
+
+```powershell
+$env:TEMP = $env:TMP = (New-Item -ItemType Directory -Path (Join-Path 'F:/temp/Starsector-Localization-CN' ([guid]::NewGuid().ToString('N')))).FullName
+$cli = @('run', '--project', 'para_tranz', '--locked', 'python', '-X', 'utf8', 'packaging/windows_preview.py')
+$target = '0.98a-RC8/windows/x86_64'
+$build = Join-Path $env:TEMP 'build'
+$digest = uv @cli build --target $target --output $build
+if ($LASTEXITCODE) { throw '预览构建失败' }
+$inputArgs = @('--root', $build, '--digest', $digest, '--target', $target, '--font', 'lantinghei')
+uv @cli verify @inputArgs
+uv @cli package @inputArgs --kind zip --output (Join-Path $env:TEMP 'zip')
+uv @cli package @inputArgs --kind exe --iscc 'C:/Program Files (x86)/Inno Setup 6/ISCC.exe' --output (Join-Path $env:TEMP 'exe')
+```
+
+- `build` 一次生成 `lantinghei`、`simsong`、`zongyi` 三套目录和一份 `manifest.json`。每套 779 个文件，两两只允许上述 7 个覆盖文件不同。四个 Jar 都来自本次预处理及重建；非 Jar 采用**旧成品数据模板重导**以保留映射外内容。清单包含逐文件归属和摘要、三份输入提交、工具链、补丁与两轮对账。`complete` 仅表示预览完成；64 个冷导入差异、未映射快照及三条旧告警仍须复核，`release_ready` 固定为 `false`。
+- 快照回读在独立副本中执行旧导出 `1`，保留旧导出器按 key 取回 `stage` 的行为。仅在副本 JSON 末尾添加合法空白，以区分未重写的文件。102 份、37,274 条已重新导出，按文件和 key 核对 `original`、`translation`、`stage`、`context` 无差异。`data/campaign/reports.json` 的 99 条仅原样保留，未计入重导。文件、键、字段或未重写范围改变均中止。这不验证平台历史、评论或 v3 身份。
+- `verify` 和 `package` 要求显式字体与**构建时另存的可信摘要**。不要从待验目录现场重算摘要作为凭据，摘要不等于签名。两者均复查所有字体的目录、文件和元数据，拒绝重解析点、额外或缺失文件、未完成或被改动的清单。打包另验独占副本；临时工作副本清理后才交付新目录，不覆盖已有结果。`receipt.json` 关联清单和实际包的摘要，安装器及 ZIP 本身不承诺跨次字节相同。
+- 默认生成独立包。ZIP 逐条解压比对，保留 `localization/`；独立 EXE 从固定提交提取安装脚本、素材及片段生成器，仅对 `settings.json` 生成 24 项中文设计色补丁。加 `--game 'F:/Game/Starsector/098-RC8'` 并换新输出目录可演练完整包，游戏根目录及独占副本都须通过现有原版校验，汉化覆盖 `starsector-core/`。预览不替代生产打包入口，禁止上传完整包或将预览用于正式发布。
+
+两次隔离构建的清单逐字节一致。另在 detached HEAD 复跑综艺体独立 ZIP 和宋体独立 EXE，未依赖分支选择。三字体均已实跑独立 ZIP 和 Inno Setup 6.7.1 编译；兰亭黑体另实跑完整 ZIP 和 EXE（原版 5,845 文件、309 目录）。安装器未运行，未验证实际安装、切换字体、启动或恢复。编译器提示现有 `WizardResizable` 已忽略，完整包另有管理员安装与用户桌面快捷方式作用域告警，留待 Windows 安装验收。
+
+### Windows 文件级切换与恢复演练（M4 的一部分）
+
+沿用 M1 的 `$build`、`$digest`、`$target` 和独占 TEMP。[演练入口](../../packaging/windows_rehearsal.py)只读预览和未经使用的 RC8 原版，**没有就地安装模式**。每次指定新的输出目录，成功时仅交付 `rehearsal.json`。原版和预览在演练前后都须通过校验。
+
+```powershell
+uv run --project para_tranz --locked python -X utf8 packaging/windows_rehearsal.py `
+  --root $build --digest $digest --target $target `
+  --game 'F:/Game/Starsector/098-RC8' --output (Join-Path $env:TEMP 'rehearsal')
+```
+
+| 检查 | 设计与两轮 RC8 副本实测结果 |
+| --- | --- |
+| 初装与配置保护 | 在验证过的副本里加入模拟存档、Mod、截图、空目录、未知配置与字体。预置自定义帧率和“普通”色值，仅开启 `cjkMode`、`showCNTranslationCredits` 并补齐缺少的 23 项中文设计色。遇到歧义或不支持的设置格式直接拒绝。兰亭黑体 779 个目标中替换 731 个、新增 3 个、保留 45 个，同字体再次运行零写入。 |
+| 换字体 | 兰亭黑体 → 宋体 → 兰亭黑体 → 综艺体 → 宋体 → 综艺体 → 兰亭黑体。每次恰好改变 6 个字库文件和版本文件，公共 Jar、数据、原版共享图集及玩家内容不变。 |
+| 失败与恢复 | 写入前核对差量清单、备份与待写副本。初装写完第 711 项（新增私有图集）、首次切换写完第 3 项时分别注入异常，均逆序恢复。模拟安装后玩家修改帧率时，整批恢复在写入前拒绝；撤回该模拟编辑后，从首次备份还原。逐步核对文件内容、路径、类型及空目录，最终 6,162 个条目与初态一致。另用小夹具实测 Windows 文件占用导致第二个目标替换失败，首个目标已恢复。 |
+
+这里验证的是独占副本内的文件内容和进程内异常处理，临时备份随副本清理。报告不作为恢复指令，不保证断电、进程终止、并发修改或文件系统元数据恢复。未执行安装器或启动游戏，不能据此判定正式版本、实机字形、新档和读档验收通过。
+
+## 准备 Jar 使用点对账基线
 
 在仓库外的隔离目录复制 `game data/` 中的四个原版 Jar，以及 `jar_pre_processing/` 的 `pom.xml`、
 `src/`、`vendor/`。保留仓库目录布局，并在隔离目录创建空的 `original/` 和 `localization/`。
