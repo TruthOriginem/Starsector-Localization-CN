@@ -14,7 +14,9 @@ uv run --project para_tranz --locked python -X utf8 packaging/rc9_delivery.py `
   --candidate $a --reference $b --preview $preview --output $out
 ```
 
-打包前还会独立重放两份配置。对照材料仅取同一干净检出的 RC8 `original/`、`localization/` 和 `para_tranz/output/data/config/settings.json`，只读旧配色键对应关系，不继承平台状态。禁止用 RC9 导出结果覆盖旧快照后再验收。两份文件的基线和交付内容均须逐字节一致：
+两层的 676 个共同文件即使同时改错也应拒绝。打包器对照本批预览的独立重放摘要，包含相对路径、目录和文件字节。复核时先核对前批封存清单、审计和 RC8 盘点，用 `para_tranz.temporary_scripts.rc9_anh_amounts.replay` 在新目录重放两处正文，确认仅 `rules.csv` 改动且可逆。对重放所得 `candidate/overlay` 使用 `rehearsal_audit.tree` 和 `rc9_delivery._common_data_digest` 计算对照值。换批须重做对账并审查差异，不得从待打包的两层反算和更新预期值。此检查不证明封存前内容正确，也不解除规则导入拦截。
+
+设置和星体配置不计入共同摘要，打包前独立重放。对照材料仅取同一干净检出的 RC8 `original/`、`localization/` 和 `para_tranz/output/data/config/settings.json`，只读旧配色键对应关系，不继承平台状态。禁止用 RC9 导出结果覆盖旧快照后再验收。两份文件的基线和交付内容均须逐字节一致：
 
 - `planets.json`：本批两版原文除行尾外相同。按 ID 仅重放 45 个 `name`，保留原版量词和其他规格；交付层将 11 个 `star_` 分类输入还原为原版英文，并与两轮 Jar 隔离结果核对。
 - `settings.json`：按 24 组中英文名称核实旧配色对应关系，从 RC9 原版取 RGBA 生成双语基线，只启用 `cjkMode` 和 `showCNTranslationCredits`。结果须与安装设置合并逻辑在原版上的输出一致。此核查不改变已有玩家配色的保护策略。
@@ -61,6 +63,8 @@ python -B -S -X utf8 packaging/rc9_handoff.py --root $received `
 ### 独立汉化安装器的设置保护
 
 `packaging/tests/test_preview_inno.py` 在可用时用 Inno Setup 6 编译合成独立包，未执行安装器。正式验收请另在上述隔离机上使用对应字体的独立包，事先保存完整游戏副本；`settings.json.cn-patch` 仅用于一次配置替换的故障恢复，不能用来卸载汉化或恢复全套文件。
+
+首次验收从干净 RC9 副本开始，不要直接覆盖旧汉化目录。三套 RC8 基准的 `localization/` 各有 81 个路径不在本批标准 ZIP 中；其中 51 个与 RC9 原版同路径内容不同（含 `graphics/fonts/victor10.fnt`），26 个字节相同，4 个在原版中不存在。此处只比较清单，不能推断实际残留或删除权限。另测升级时，记录安装前后全树差异，核查旧字体、舰船配置、许可和版本元数据。不要自动删除差异文件或用来源不明的 `.bak` 覆盖玩家修改；安装器不提供整包卸载，回退需还原完整副本。
 
 | 隔离副本输入或故障 | 验收标准 |
 | --- | --- |

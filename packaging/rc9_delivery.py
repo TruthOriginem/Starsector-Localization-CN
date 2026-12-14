@@ -64,6 +64,8 @@ DIFFERENCES = {name for name in FONTS if name.startswith('graphics/fonts/insigni
 ADDED = {'graphics/fonts/orbitron12condensed_0.png'}
 PLANETS = 'data/config/planets.json'
 EXPECTED_JAR_ENTRIES = 6795
+# 由封存层重放 rc9_anh_amounts 后独立取得。只锁定本批预览，不是译审许可。
+COMMON_DATA_SHA256 = '524b6e8d7a8fe1107da2339d0ad7397b60c22ef4529464c8694269b8cc511f32'
 RECEIPTS = {'ordinary-site-delta.tsv', 'ordinary-writes.tsv', 'structure-patches.tsv'}
 
 
@@ -174,11 +176,21 @@ def unpack(package: Path, destination: Path, expected: dict[str, str]) -> None:
     require(tree(destination) == expected, 'ZIP 内容不符')
 
 
+def _common_data_digest(entries: dict[str, str]) -> str:
+    # 保留目录和路径；这两个配置的前后版本另由 _check_configs 重放。
+    shared = {k: v for k, v in entries.items() if k not in (SETTINGS, PLANETS)}
+    return hashlib.sha256(encode(shared)).hexdigest()
+
+
 def _check_data(baseline, common):
     require(
         baseline.keys() == common.keys()
         and {k for k in baseline if baseline[k] != common[k]} == {SETTINGS, PLANETS},
         '非 Jar 数据与原始对账结果不符',
+    )
+    require(
+        _common_data_digest(baseline) == COMMON_DATA_SHA256,
+        '非 Jar 共同文件与本批独立重放结果不符',
     )
 
 

@@ -269,10 +269,47 @@ class DataTest(unittest.TestCase):
             rc9_delivery.SETTINGS: '配置',
             rc9_delivery.PLANETS: '英文',
         }
-        rc9_delivery._check_data(baseline, common)
-        for bad in (common | {'rules': '改写'}, common | {'extra': '多余'}, baseline):
-            with self.assertRaises(ValueError):
-                rc9_delivery._check_data(baseline, bad)
+        with mock.patch.object(
+            rc9_delivery,
+            'COMMON_DATA_SHA256',
+            rc9_delivery._common_data_digest(baseline),
+        ):
+            rc9_delivery._check_data(baseline, common)
+            for bad in (
+                common | {'rules': '改写'},
+                common | {'extra': '多余'},
+                baseline,
+            ):
+                with self.assertRaisesRegex(ValueError, '原始对账'):
+                    rc9_delivery._check_data(baseline, bad)
+
+    def test_shared_drift_in_both_inputs(self):
+        rules = 'data/campaign/rules.csv'
+        source = {
+            'data': 'dir',
+            'data/campaign': 'dir',
+            rules: digest('OpenInteractionDialog'),
+        }
+        pin = hashlib.sha256(rc9_delivery.encode(source)).hexdigest()
+
+        def check(entries):
+            before = entries | {rc9_delivery.SETTINGS: 'a', rc9_delivery.PLANETS: 'b'}
+            after = entries | {rc9_delivery.SETTINGS: 'c', rc9_delivery.PLANETS: 'd'}
+            rc9_delivery._check_data(before, after)
+
+        with mock.patch.object(rc9_delivery, 'COMMON_DATA_SHA256', pin):
+            check(dict(reversed(source.items())))
+            for bad in (
+                source | {rules: digest('OpenInteractionDialoX')},
+                {k.upper() if k == rules else k: v for k, v in source.items()},
+                source | {'data/empty': 'dir'},
+                {k: v for k, v in source.items() if k != rules},
+            ):
+                with (
+                    self.subTest(entries=bad),
+                    self.assertRaisesRegex(ValueError, '共同文件'),
+                ):
+                    check(bad)
 
 
 class ConfigReplayTest(unittest.TestCase):
