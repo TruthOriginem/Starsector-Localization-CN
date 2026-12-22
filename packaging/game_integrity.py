@@ -1,4 +1,4 @@
-"""含游戏完整包来源目录的确定性完整性校验。"""
+"""独立汉化包的游戏版本标记和完整包来源目录校验。"""
 
 from __future__ import annotations
 
@@ -7,6 +7,20 @@ import os
 import stat
 from dataclasses import dataclass
 from pathlib import Path
+
+# Windows 游戏自带，汉化包不替换；识别目标版本，不代替完整包的全树验证。
+API_ZIP_SHA256 = {
+    '0.98.5a-RC10': '4c5aa790c3f9b5c7c70c42ed92712cec170a419815623821ce0a5940662a87bf',
+    '0.98a-RC8': '96ceb1c0bf987ce8a2ef5955afc412a122f35f0f7a294ea0a79ca937345cd041',
+    '0.98.5a-RC9': 'd7710f026c8ab110bb046624b626bad5508724595c0974a878131ec7febda8a9',
+}
+
+
+def installer_api_hash(game_version: str) -> str:
+    if game_version not in API_ZIP_SHA256:
+        raise RuntimeError(f'未登记安装目标版本：{game_version}')
+    return API_ZIP_SHA256[game_version]
+
 
 # 完整包会递归收录 ORIGINAL_GAME_FOLDER 的全部内容。为避免把存档、mod、日志或
 # 被修改的游戏文件带进发布包，编译前对路径、空目录和全部文件内容计算确定性树

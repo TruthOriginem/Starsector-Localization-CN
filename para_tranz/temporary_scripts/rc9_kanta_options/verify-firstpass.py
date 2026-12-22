@@ -6,8 +6,8 @@ from pathlib import Path
 
 repo = Path.cwd()
 sys.path[:0] = [str(repo), str(repo / 'para_tranz')]
-from temporary_scripts.rule_data_guards import rule_rows  # noqa: E402
-from temporary_scripts.rule_options_first_batch import read_rules_file  # noqa: E402
+from para_tranz.temporary_scripts.rule_data_guards import rule_rows  # noqa: E402
+from para_tranz.temporary_scripts.rule_options_first_batch import read_rules_file  # noqa: E402
 
 d = Path(__file__).resolve().parent
 p = Path(json.loads((d / 'anchors-start.json').read_text(encoding='utf-8'))['layer'])

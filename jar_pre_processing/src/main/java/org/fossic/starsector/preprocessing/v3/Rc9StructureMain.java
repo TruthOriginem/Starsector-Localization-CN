@@ -22,6 +22,7 @@ import org.fossic.starsector.preprocessing.patches.CampaignDateWidthPatch;
 import org.fossic.starsector.preprocessing.patches.CampaignEntityTooltipHighlightLayoutPatch;
 import org.fossic.starsector.preprocessing.patches.CombatDeploymentFontPatch;
 import org.fossic.starsector.preprocessing.patches.IntelPutFirstTagIdPatch;
+import org.fossic.starsector.preprocessing.patches.RendererChineseHighlightPatch;
 import org.fossic.starsector.preprocessing.patches.RendererHighlightColorNullPatch;
 import org.fossic.starsector.preprocessing.patches.ShipInfoSeparatorPatch;
 import org.fossic.starsector.preprocessing.patches.StarSystemMapFontPatch;
@@ -32,7 +33,7 @@ import org.fossic.starsector.preprocessing.v3.DisplayShadowMain.Symbols;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.tree.ClassNode;
 
-/** No-decoupling structural baseline for the RC9 v3 build. Does not modify installed or tracked Jars. */
+/** No-decoupling structural baseline for the RC10 v3 build. Does not modify installed or tracked Jars. */
 public final class Rc9StructureMain {
     private static final List<String> JARS = List.of(API_JAR, OBF_JAR, COMMON_OBF_JAR, SOUND_OBF_JAR);
     private static final String TEXT = "Ljava/lang/String;";
@@ -124,10 +125,19 @@ public final class Rc9StructureMain {
         var patches = new ArrayList<JarPatch>();
         for (var patch : PatchRegistry.patches()) {
             var replacement = replacements.remove(patch.id());
-            require(replacement != null || hasStableTargets(patch.id()), "missing RC9 structural mapping for " + patch.id());
+            require(replacement != null || hasStableTargets(patch.id()), "missing RC10 structural mapping for " + patch.id());
             patches.add(replacement == null ? patch : replacement);
         }
-        require(replacements.isEmpty() && patches.size() == 15, "unexpected inherited RC9 structural patch set");
+        require(replacements.isEmpty() && patches.size() == 15, "unexpected inherited RC10 structural patch set");
+
+        patches.add(new RendererChineseHighlightPatch(new RendererChineseHighlightPatch.Target(
+                renderer.source(), multi.name,
+                renderer.method(rendererNode, "highlightMatch", "(Z[" + TEXT + ")V").name,
+                single.name, renderer.method(rendererNode, "highlightLast", "(" + TEXT + ")V").name,
+                renderer.method(rendererNode, "highlightRange", "(II)V").name,
+                field(renderer, rendererNode, "sourceText", TEXT), field(renderer, rendererNode, "layoutText", TEXT),
+                field(renderer, rendererNode, "highlightMask", "[Z"), field(renderer, rendererNode, "highlightIndices", "[I"),
+                renderer.method(rendererNode, "highlightStart", "(I)Z").name)));
 
         var csvLoader = obf.owner("patch/CampaignRulesCsvLoader");
         var csvNode = read(obfJar, csvLoader);
@@ -137,7 +147,7 @@ public final class Rc9StructureMain {
         return List.copyOf(patches);
     }
 
-    // Identity mapping only for the RC9 public or named classes reviewed against the original patch shapes.
+    // Identity mapping only for the RC10 public or named classes reviewed against the original patch shapes.
     private static boolean hasStableTargets(String id) {
         return switch (id) {
             case "faction-hostility-no-manual", "save-date-locale", "planet-list-column-width",

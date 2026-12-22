@@ -68,9 +68,12 @@ class JavaSourceFile(DataFile):
         path: Union[str, Path],
         include_strings: Optional[List[Union[str, dict]]] = None,
         type: str = 'java',
+        *,
+        original_path: Path | None = None,
+        translation_path: Path | None = None,
         **kwargs,
     ):
-        super().__init__(path, type)
+        super().__init__(path, type, original_path, translation_path)
         self.map_item = JavaMapItem(
             type=type, path=str(path), include_strings=include_strings or []
         )
@@ -438,7 +441,9 @@ class JavaSourceFile(DataFile):
             else None,
         )
 
-    def update_strings(self, strings: List[String]) -> None:
+    def update_strings(
+        self, strings: List[String], *, allow_empty: bool = False
+    ) -> None:
         literals_by_original = self._get_original_string_literals_mapping()
         include_rules = {rule.val: rule for rule in self.map_item.get_include_rules()}
         replacements: Dict[int, str] = {}
@@ -532,7 +537,9 @@ class JavaSourceFile(DataFile):
                 )
                 continue
 
-            if should_write_translation(s, UPDATE_STRING_ALLOW_EMPTY_TRANSLATION):
+            if should_write_translation(
+                s, allow_empty or UPDATE_STRING_ALLOW_EMPTY_TRANSLATION
+            ):
                 replacements[original_literal.source_index] = s.translation
 
         if not replacements:

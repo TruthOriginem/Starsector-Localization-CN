@@ -7,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -57,8 +59,10 @@ class Rc9WriteDependenciesCommodityShowTotalTest {
         prepare(VALID);
         var apiPlan = OrdinaryShadowMain.readManifest(tiny(), manifest(API_JAR), API_JAR);
         var obfPlan = OrdinaryShadowMain.readManifest(tiny(), manifest(OBF_JAR), OBF_JAR);
-        assertDoesNotThrow(() -> Rc9WriteDependencies.validate(apiPlan, obfPlan));
-        assertDoesNotThrow(() -> Rc9WriteDependencies.requireStandalone(apiPlan));
+        String errValidate = captureErr(() -> Rc9WriteDependencies.validate(apiPlan, obfPlan));
+        String errStandalone = captureErr(() -> Rc9WriteDependencies.requireStandalone(apiPlan));
+        assertFalse(errValidate.contains("SS_WARN:"), errValidate);
+        assertFalse(errStandalone.contains("SS_WARN:"), errStandalone);
     }
 
     @Test
@@ -83,18 +87,27 @@ class Rc9WriteDependenciesCommodityShowTotalTest {
     }
 
     @Test
-    void rejectsNoSpaceNonAsciiSpaceDoubleSpaceBracesAndPlaceholderDriftOn002271() throws Exception {
+    void warnsOnSpacesAndBracesAndRejectsPlaceholderOrSourceDriftOn002271() throws Exception {
         var base = VALID.get("002271");
-        for (var badTranslation : List.of(
+        for (var warningTranslation : List.of(
                 "总价为 %s。你有 %s 可用。",
                 "总价为 %s  。你有 %s 可用。",
                 "总价为 %s\u00a0。你有 %s 可用。",
                 "总价为 %s\u3000。你有 %s 可用。",
                 "总价为 {%s} 。你有 {%s} 可用。",
+                "总价为 {%s}。你有 {%s} 可用。",
+                "总价为 %s 。你有 %s可用。")) {
+            var warnPlan = new LinkedHashMap<>(VALID);
+            warnPlan.put("002271", new Entry("002271", base.ordinal(), base.original(), warningTranslation));
+            assertWarnOnly(warnPlan, "002271");
+        }
+        for (var badTranslation : List.of(
                 "总价为 %s 。你有 %d 可用。",
-                "总价为 %s 。你有 %s可用。",
                 "总价为 %s 。你有 %s %s 可用。",
-                "总价为 %s 。")) {
+                "总价为 %s 。",
+                "总价为 %1$s 。你有 %1$s 可用。",
+                "总价为 %3$s 。你有 %1$s 可用。",
+                "总价为 %s 。税率 10%。你有 %s 可用。")) {
             var bad = new LinkedHashMap<>(VALID);
             bad.put("002271", new Entry("002271", base.ordinal(), base.original(), badTranslation));
             assertInvalid(bad, "002271");
@@ -105,14 +118,24 @@ class Rc9WriteDependenciesCommodityShowTotalTest {
     }
 
     @Test
-    void rejectsBracesMissingSpacesAndPlaceholderDriftOnCapacityEntries() throws Exception {
+    void warnsOnBracesAndSpacesAndRejectsPlaceholderOrSourceDriftOnCapacityEntries() throws Exception {
         for (var id : List.of("002265", "002267", "002269")) {
             var base = VALID.get(id);
-            for (var badTranslation : List.of(
+            for (var warningTranslation : List.of(
                     "你的舰队还能储存 {%s} 单位。",
                     "你的舰队还能储存%s单位。",
+                    "你的舰队还能储存  %s 单位。",
+                    "你的舰队还能储存\u00a0%s 单位。")) {
+                var warnPlan = new LinkedHashMap<>(VALID);
+                warnPlan.put(id, new Entry(id, base.ordinal(), base.original(), warningTranslation));
+                assertWarnOnly(warnPlan, id);
+            }
+            for (var badTranslation : List.of(
                     "你的舰队还能储存 %d 单位。",
-                    "你的舰队还能储存 %s 和 %s 单位。")) {
+                    "你的舰队还能储存 %s 和 %s 单位。",
+                    "你的舰队还能储存 %2$s 单位。",
+                    "你的舰队还能储存 100% %s 单位。",
+                    " ")) {
                 var bad = new LinkedHashMap<>(VALID);
                 bad.put(id, new Entry(id, base.ordinal(), base.original(), badTranslation));
                 assertInvalid(bad, id);
@@ -120,6 +143,66 @@ class Rc9WriteDependenciesCommodityShowTotalTest {
             var stale = new LinkedHashMap<>(VALID);
             stale.put(id, new Entry(id, base.ordinal(), "stale %s", base.translated()));
             assertInvalid(stale, id);
+        }
+    }
+
+    @Test
+    void acceptsValidIndexedWidthAndEscapedPercentFormatsAndRealSnapshotSample() throws Exception {
+        var formatted = new LinkedHashMap<String, Entry>();
+        formatted.put("002265", new Entry("002265", 47, VALID.get("002265").original(),
+                "你的舰队还能储存 %1$40s 单位（100%%）。"));
+        formatted.put("002267", new Entry("002267", 76, VALID.get("002267").original(),
+                "你的舰队船员宿舍还能容纳 %40s 名船员。"));
+        formatted.put("002269", new Entry("002269", 103, VALID.get("002269").original(),
+                "你的舰队还能储存 %1$s 单位的货物（100%%）。"));
+        formatted.put("002271", new Entry("002271", 145, VALID.get("002271").original(),
+                "你有 %2$s 可用，总价 %1$s 。"));
+        prepare(formatted);
+        var apiPlan = OrdinaryShadowMain.readManifest(tiny(), manifest(API_JAR), API_JAR);
+        var obfPlan = OrdinaryShadowMain.readManifest(tiny(), manifest(OBF_JAR), OBF_JAR);
+        String err = captureErr(() -> Rc9WriteDependencies.validate(apiPlan, obfPlan));
+        assertTrue(err.contains("SS_WARN: " + API_JAR + "#002271"), err);
+        assertFalse(err.contains("002265"), err);
+        assertFalse(err.contains("002267"), err);
+        assertFalse(err.contains("002269"), err);
+
+        var real = new LinkedHashMap<String, Entry>();
+        real.put("002265", new Entry("002265", 47, VALID.get("002265").original(),
+                "你的舰队还能储存 {%s} 单位的燃料。"));
+        real.put("002267", new Entry("002267", 76, VALID.get("002267").original(),
+                "你的舰队船员宿舍还能容纳 {%s} 名船员。"));
+        real.put("002269", new Entry("002269", 103, VALID.get("002269").original(),
+                "你的舰队还能储存 {%s} 单位的货物。"));
+        real.put("002271", new Entry("002271", 145, VALID.get("002271").original(),
+                "总价为 {%s}。你有 {%s} 可用。"));
+        prepare(real);
+        var realApi = OrdinaryShadowMain.readManifest(tiny(), manifest(API_JAR), API_JAR);
+        var realObf = OrdinaryShadowMain.readManifest(tiny(), manifest(OBF_JAR), OBF_JAR);
+        String realErr = captureErr(() -> Rc9WriteDependencies.validate(realApi, realObf));
+        for (var id : VALID.keySet()) {
+            assertTrue(realErr.contains("SS_WARN: " + API_JAR + "#" + id), realErr);
+        }
+    }
+
+    private void assertWarnOnly(Map<String, Entry> rows, String expectedId) throws Exception {
+        prepare(rows);
+        var apiPlan = OrdinaryShadowMain.readManifest(tiny(), manifest(API_JAR), API_JAR);
+        var obfPlan = OrdinaryShadowMain.readManifest(tiny(), manifest(OBF_JAR), OBF_JAR);
+        String validateErr = captureErr(() -> Rc9WriteDependencies.validate(apiPlan, obfPlan));
+        assertTrue(validateErr.contains("SS_WARN: " + API_JAR + "#" + expectedId), validateErr);
+        String standaloneErr = captureErr(() -> Rc9WriteDependencies.requireStandalone(apiPlan));
+        assertTrue(standaloneErr.contains("SS_WARN: " + API_JAR + "#" + expectedId), standaloneErr);
+    }
+
+    private static String captureErr(Runnable action) {
+        var previous = System.err;
+        var buffer = new ByteArrayOutputStream();
+        try {
+            System.setErr(new PrintStream(buffer, true, StandardCharsets.UTF_8));
+            assertDoesNotThrow(action::run);
+            return buffer.toString(StandardCharsets.UTF_8);
+        } finally {
+            System.setErr(previous);
         }
     }
 

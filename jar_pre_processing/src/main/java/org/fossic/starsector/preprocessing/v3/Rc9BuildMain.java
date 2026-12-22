@@ -13,7 +13,7 @@ import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.List;
 
-/** Rebuilds the four RC9 Jars from stock plus validated v3 writes, in the supported build order. */
+/** Rebuilds the four RC10 Jars from stock plus validated v3 writes, in the supported build order. */
 public final class Rc9BuildMain {
     private Rc9BuildMain() {}
 
@@ -34,13 +34,14 @@ public final class Rc9BuildMain {
         var apiPlan = OrdinaryShadowMain.readManifest(requiredFile(apiTiny), apiWrites, API_JAR);
         var obfPlan = OrdinaryShadowMain.readManifest(requiredFile(obfTiny), obfWrites, OBF_JAR);
         Rc9WriteDependencies.validate(apiPlan, obfPlan);
+        var vessel = requiredFile(writes.resolve("unidentified-vessel.txt"));
 
         try (var stage = new Stage(Files.createTempDirectory(parent, "rc9-v3-"))) {
             var structured = stage.root.resolve("structured");
             var patched = stage.root.resolve("patched");
             Rc9StructureMain.run(stock, structureMaps, structured);
             DisplayShadowMain.main(new String[] {stock.toString(), structured.toString(), apiTiny.toString(),
-                    obfTiny.toString(), patched.toString(), "--before-ordinary"});
+                    obfTiny.toString(), patched.toString(), "--before-ordinary", vessel.toString()});
             var release = Files.createDirectory(stage.root.resolve("release"));
             int api = OrdinaryShadowMain.apply(patched.resolve(API_JAR), apiPlan, release.resolve(API_JAR));
             int obf = OrdinaryShadowMain.apply(patched.resolve(OBF_JAR), obfPlan, release.resolve(OBF_JAR));
@@ -48,6 +49,7 @@ public final class Rc9BuildMain {
             Files.copy(structured.resolve("patches.tsv"), release.resolve("structure-patches.tsv"));
             Files.copy(patched.resolve("ordinary-site-delta.tsv"), release.resolve("ordinary-site-delta.tsv"));
             Files.write(release.resolve("ordinary-writes.tsv"), List.of("jar\twrites", API_JAR + "\t" + api, OBF_JAR + "\t" + obf));
+            Rc10StructureGuard.verify(stock, release);
             Files.move(release, output);
         }
     }

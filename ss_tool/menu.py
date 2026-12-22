@@ -1,0 +1,108 @@
+"""适合窄终端的中文交互菜单。"""
+
+import os
+import sys
+
+from ss_tool.cli import VERSION
+
+
+def _heading(text):
+    if (
+        sys.stdout.isatty()
+        and 'NO_COLOR' not in os.environ
+        and os.environ.get('TERM') != 'dumb'
+    ):
+        return f'\033[1;36m{text}\033[0m'
+    return text
+
+
+def _choose(title, choices):
+    print(f'\n{title}')
+    for number, label, _ in choices:
+        print(f'  {number}. {label}')
+    print('  0. 退出' if title == '功能' else '  0. 返回')
+    while True:
+        value = input('请选择：').strip()
+        if value == '0':
+            return None
+        for number, _, result in choices:
+            if value == number:
+                return result
+        print('请输入列表中的数字。')
+
+
+def _font():
+    return _choose(
+        '选择字体',
+        [
+            ('1', '全部', 'all'),
+            ('2', '兰亭黑体', 'lantinghei'),
+            ('3', '宋体', 'simsong'),
+            ('4', '综艺体', 'zongyi'),
+        ],
+    )
+
+
+def select_action():
+    while True:
+        print(f'\n{_heading("远行星号中文汉化工具")}  游戏 {VERSION}')
+        command = _choose(
+            '功能',
+            [
+                ('1', '同步译文', 'sync'),
+                ('2', '导出词条', 'export'),
+                ('3', '构建汉化文件', 'build'),
+                ('4', '构建并打包', 'package'),
+                ('5', '校验原版文件', 'check'),
+                ('6', '搜索字符串', 'search'),
+            ],
+        )
+        if command is None:
+            return None
+        if command in ('build', 'package'):
+            font = _font()
+            if font is None:
+                continue
+            options = {'font': font}
+            if command == 'package':
+                format_ = _choose(
+                    '选择格式',
+                    [('1', '全部', 'all'), ('2', 'EXE', 'exe'), ('3', 'ZIP', 'zip')],
+                )
+                if format_ is None:
+                    continue
+                kind = _choose(
+                    '选择版本',
+                    [('1', '独立汉化包', False), ('2', '含游戏的完整汉化版', True)],
+                )
+                if kind is None:
+                    continue
+                options.update(format=format_, full=kind)
+            return command, options
+        if command == 'check':
+            full = _choose(
+                '选择校验范围',
+                [('1', '构建所需文件', False), ('2', '整个原版目录', True)],
+            )
+            if full is None:
+                continue
+            return command, {'full': full}
+        if command == 'search':
+            query = input('搜索内容（留空返回）：').strip()
+            if not query:
+                continue
+            return command, {'query': query}
+        if command == 'sync':
+            mode = _choose(
+                '选择来源',
+                [('1', '离线目录', 'offline'), ('2', '从 ParaTranz 下载', 'online')],
+            )
+            if mode is None:
+                continue
+            if mode == 'online':
+                return command, {'from_dir': None}
+            source = input('词条目录（留空返回）：').strip()
+            if not source:
+                continue
+            return command, {'from_dir': source}
+        return command, {'output': input('导出目录（留空自动创建）：').strip() or None}

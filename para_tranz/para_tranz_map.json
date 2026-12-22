@@ -65,6 +65,16 @@
   },
   {
     "type": "csv",
+    "path": "data/campaign/rules/askoniaCrisis2.csv",
+    "id_column_name": "id",
+    "text_column_names": [
+      "script",
+      "text",
+      "options"
+    ]
+  },
+  {
+    "type": "csv",
     "path": "data/characters/skills/aptitude_data.csv",
     "id_column_name": "id",
     "text_column_names": [

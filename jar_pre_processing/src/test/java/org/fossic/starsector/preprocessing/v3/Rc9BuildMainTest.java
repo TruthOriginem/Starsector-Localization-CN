@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -18,6 +19,24 @@ final class Rc9BuildMainTest {
     @TempDir Path temp;
 
     @Test
+    void buildsAndPublishesAllFourJarsWithoutOrdinaryWrites() throws Exception {
+        String stock = System.getProperty("rc10.guard.stock");
+        assumeTrue(stock != null, "provide -Drc10.guard.stock=<core> for the RC10 build");
+        var maps = Path.of("mappings", "0.98.5a-RC10");
+        var display = maps.resolve("windows/display");
+        var output = temp.resolve("release");
+        Files.createFile(manifest(API));
+        Files.createFile(manifest(OBF));
+        Files.writeString(temp.resolve("unidentified-vessel.txt"), "unidentified vessel");
+        Rc9BuildMain.run(Path.of(stock), maps.resolve("structure"), display.resolve(API + ".tiny"),
+                display.resolve(OBF + ".tiny"), temp, output);
+        for (String jar : JarWorkspace.allJars()) assertTrue(Files.size(output.resolve(jar)) > 0, jar);
+        try (var names = Files.list(temp)) {
+            assertTrue(names.noneMatch(p -> p.getFileName().toString().startsWith("rc9-v3-")));
+        }
+    }
+
+    @Test
     void requiresBothWritesFilesBeforeBuildingAnything() throws Exception {
         Files.createFile(temp.resolve(JarWorkspace.API_JAR + ".writes.tsv"));
         Path output = temp.resolve("release");
@@ -29,6 +48,17 @@ final class Rc9BuildMainTest {
         try (var names = Files.list(temp)) {
             assertTrue(names.noneMatch(p -> p.getFileName().toString().startsWith("rc9-v3-")));
         }
+    }
+
+    @Test
+    void requiresVesselPredicateAfterValidatingBothPlansBeforeProcessingStock() throws Exception {
+        prepare(List.of(), List.of());
+        var output = temp.resolve("release");
+        var absent = temp.resolve("not-needed");
+        var error = assertThrows(IllegalArgumentException.class,
+                () -> Rc9BuildMain.run(absent, absent, tiny(), tiny(), temp, output));
+        assertTrue(error.getMessage().contains("unidentified-vessel.txt"));
+        assertFalse(Files.exists(output));
     }
 
     private static final String API = JarWorkspace.API_JAR;

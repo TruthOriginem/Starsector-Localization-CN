@@ -25,9 +25,12 @@ class CodexTooltipDisplayPatchTest {
         var map = symbols().owner(CodexTooltipDisplayPatch.OWNER);
         change(overlay, "y", "left alone", "保留普通译文");
         assertDoesNotThrow(() -> CodexTooltipDisplayPatch.apply(map, stock, overlay));
-        var type = new ClassLoader(getClass().getClassLoader()) {
-            Class<?> loadFixture(byte[] raw) { return defineClass(null, raw, 0, raw.length); }
-        }.loadFixture(verified(overlay));
+        assertEquals(stock.methods.size(), overlay.methods.size());
+        for (int i = 0; i < stock.methods.size(); i++) {
+            var before = stock.methods.get(i);
+            DisplayShadowMain.requireStockShape(before, overlay.methods.get(i), DisplayShadowMain.ops(before).size());
+        }
+        var type = verified(overlay);
         var o = type.getConstructor().newInstance();
         assertEquals("按 F1 展开更多信息", show(o, "x"));
         assertEquals("按 F1 隐藏上述额外信息", show(o, "y"));
@@ -35,25 +38,37 @@ class CodexTooltipDisplayPatchTest {
         assertEquals("按 F1 展开更多信息  F2 打开数据百科", show(o, "y"));
         assertEquals("按 F1 隐藏上述额外信息  F2 打开数据百科", show(o, "y"));
         assertEquals("保留普通译文", type.getField("ordinary").get(o));
-        assertEquals("Press %s for more info", type.getField("expandString").get(o));
-        assertEquals("Press %s to hide", type.getField("unexpandString").get(o));
+        assertEquals("按 %s 展开更多信息", type.getField("expandString").get(o));
+        assertEquals("按 %s 隐藏上述额外信息", type.getField("unexpandString").get(o));
         set(o, "expandString", "按 {%s} 展开更多信息");
         assertEquals("按 {F1} 展开更多信息  F2 打开数据百科", show(o, "y"));
         set(o, "expandString", "Press %s for third-party details");
         show(o, "y");
         assertEquals("F1 third-party details  F2 打开数据百科", show(o, "y"));
-        set(o, "expandString", "Press %s to show legend");
-        set(o, "unexpandString", "Press %s to go back");
+        var producer = read(Producer.class);
+        CodexTooltipDisplayPatch.localizeProducer(symbols().owner(CodexTooltipDisplayPatch.PRODUCER_OWNER),
+                read(Producer.class), producer);
+        var producerType = verified(producer);
+        var source = producerType.getConstructor().newInstance();
+        producerType.getMethod("q", boolean.class).invoke(source, false);
+        for (String field : List.of("expandString", "unexpandString")) {
+            set(o, field, (String) producerType.getField(field).get(source));
+        }
         assertEquals("按 F1 返回  F2 打开数据百科", show(o, "y"));
         assertEquals("按 F1 显示图例  F2 打开数据百科", show(o, "y"));
         set(o, "expandHotkeyStr2", null);
-        set(o, "expandString", "Open Codex for %s");
+        set(o, "expandString", "打开数据百科：%s");
         type.getMethod("z").invoke(o);
-        assertEquals("Open Codex for %s", type.getField("expandString").get(o));
-        set(o, "expandString", "Press %s for more info");
+        assertEquals("打开数据百科：%s", type.getField("expandString").get(o));
+        set(o, "expandString", "按 %s 展开更多信息");
         type.getMethod("z").invoke(o);
         assertEquals("按 F2 打开数据百科", show(o, "x"));
-        assertEquals("Press %s to open Codex", type.getField("expandString").get(o));
+        assertEquals("按 %s 打开数据百科", type.getField("expandString").get(o));
+        set(o, "expandHotkeyStr", "UNBOUND");
+        type.getMethod("z").invoke(o);
+        assertEquals("按 UNBOUND 打开数据百科", show(o, "x"));
+        set(o, "expandHotkeyStr", "");
+        assertEquals("按  打开数据百科", show(o, "x"));
         assertThrows(IllegalArgumentException.class, () -> CodexTooltipDisplayPatch.apply(map, stock, overlay));
     }
 
@@ -86,13 +101,20 @@ class CodexTooltipDisplayPatchTest {
         change(overlay, "q", "Commodity title", "商品标题");
         // Shaped edits outside the Codex stores are allowed (the administrator overlay edits this method).
         map.method(overlay, "method_000267", "(Z)V").instructions.insert(new InsnNode(NOP));
-        assertDoesNotThrow(() -> CodexTooltipDisplayPatch.checkProducer(map, stock, overlay));
-        change(overlay, "q", "Press %s to show legend", "按 %s 显示图例");
-        var error = assertThrows(IllegalArgumentException.class, () -> CodexTooltipDisplayPatch.checkProducer(map, stock, overlay));
+        assertDoesNotThrow(() -> CodexTooltipDisplayPatch.localizeProducer(map, stock, overlay));
+        var fixture = verified(overlay);
+        var o = fixture.getConstructor().newInstance();
+        fixture.getMethod("q", boolean.class).invoke(o, true);
+        assertEquals("商品标题", fixture.getField("title").get(o));
+        assertEquals("按 %s 显示图例", fixture.getField("expandString").get(o));
+        assertEquals("按 %s 返回", fixture.getField("unexpandString").get(o));
+        var error = assertThrows(IllegalArgumentException.class, () -> CodexTooltipDisplayPatch.localizeProducer(map, stock, overlay));
         assertTrue(error.getMessage().contains("#001461"));
         var back = read(Producer.class);
         change(back, "q", "Press %s to go back", "按 %s 返回");
-        error = assertThrows(IllegalArgumentException.class, () -> CodexTooltipDisplayPatch.checkProducer(map, stock, back));
+        var before = bytes(back);
+        error = assertThrows(IllegalArgumentException.class, () -> CodexTooltipDisplayPatch.localizeProducer(map, stock, back));
+        assertArrayEquals(before, bytes(back));
         assertTrue(error.getMessage().contains("#001462"));
     }
 
@@ -145,14 +167,12 @@ class CodexTooltipDisplayPatchTest {
         return writer.toByteArray();
     }
 
-    private static byte[] verified(ClassNode c) throws Exception {
+    private static Class<?> verified(ClassNode c) throws Exception {
         var result = bytes(c);
         BytecodeVerifier.verify(result);
-        List<String> changed = c.methods.stream().filter(m -> DisplayShadowMain.ops(m).stream()
-                .anyMatch(i -> i instanceof MethodInsnNode call && call.name.equals("cn$codexShortcutText")))
-                .map(m -> m.name).toList();
-        assertEquals(List.of("x", "y"), changed);
-        return result;
+        return new ClassLoader(CodexTooltipDisplayPatchTest.class.getClassLoader()) {
+            Class<?> loadFixture() { return defineClass(null, result, 0, result.length); }
+        }.loadFixture();
     }
 
     public static class Tooltip {

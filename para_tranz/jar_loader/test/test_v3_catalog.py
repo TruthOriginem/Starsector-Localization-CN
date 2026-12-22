@@ -47,6 +47,19 @@ class CatalogTest(unittest.TestCase):
             _BINDINGS + first + '\t7\t"Text"\n' + second + '\t11\t"Text"\n'
         )
 
+        for version, desc in [('0.98a-RC8', _DESC), ('0.98.5a-RC9', _DESC)]:
+            folder = self.root / version / 'windows/display'
+            folder.mkdir(parents=True)
+            for jar in ('starfarer.api.jar', 'starfarer_obf.jar'):
+                namespace = jar[:-4].replace('.', '_')
+                _write(
+                    folder / f'{jar}.tiny',
+                    'tiny\t2\t0\tobf\tintermediary\n'
+                    f'c\tgame/Item\tshadow/{namespace}/class_000013\n'
+                    f'\tm\t{desc}\tshow\t{_METHOD}\n'
+                    f'\tm\t{desc.replace(";I)", ";F)")}\tshowFloat\t{_METHOD}\n',
+                )
+
     def test_split_merge_preserves_order_and_exact_payload(self) -> None:
         original = ' 白昼\t"黄昏"\r\n𠮷\\s\x00 '
         draft = ' 草稿\n\t提示 '
@@ -101,7 +114,11 @@ class CatalogTest(unittest.TestCase):
         snapshot = self.root / 'rc8.json'
         writes = self.root / 'writes.tsv'
         export_snapshot(
-            self.output, snapshot, reference_version='0.98a-RC8', include_drafts=True
+            self.output,
+            snapshot,
+            mappings=self.root,
+            reference_version='0.98a-RC8',
+            include_drafts=True,
         )
         old_rows = json.loads(snapshot.read_text(encoding='utf-8'))
         before = old_rows[0]
@@ -122,6 +139,7 @@ class CatalogTest(unittest.TestCase):
         export_snapshot(
             self.output,
             rc9_snapshot,
+            mappings=self.root,
             reference_version='0.98.5a-RC9',
             include_drafts=True,
         )
@@ -129,14 +147,14 @@ class CatalogTest(unittest.TestCase):
         for old, new in zip(old_rows, new_rows, strict=True):
             self.assertNotEqual(old['context'], new['context'])
             self.assertEqual(old | {'context': new['context']}, new)
-        self.assertEqual(import_snapshot(self.output, snapshot, writes), 0)
+        self.assertEqual(import_snapshot(self.output, snapshot, writes), 1)
         before['stage'] = 3
         _write(snapshot, json.dumps(old_rows, ensure_ascii=False))
         self.assertEqual(import_snapshot(self.output, snapshot, writes), 1)
         expected = _manifest_row(_KEY, 3, 'Text', '旧译').replace(_DESC, new_descriptor)
         self.assertEqual(writes.read_text(encoding='utf-8'), expected)
 
-    def test_snapshot_uses_merged_manifest_and_drafts_stay_inactive(self) -> None:
+    def test_snapshot_uses_merged_manifest_and_stage_zero_draft(self) -> None:
         _write(self.catalog, self.catalog_text)
         _write(self.bindings, self.bindings_text)
         merge_manifest(self.catalog, self.bindings, self.output)
@@ -146,6 +164,7 @@ class CatalogTest(unittest.TestCase):
             export_snapshot(
                 self.output,
                 snapshot,
+                mappings=self.root,
                 reference_version='0.98.5a-RC9',
                 include_drafts=True,
             ),
@@ -154,8 +173,10 @@ class CatalogTest(unittest.TestCase):
         rows = json.loads(snapshot.read_text(encoding='utf-8'))
         self.assertEqual([row['translation'] for row in rows], ['旧译', ''])
         self.assertEqual([row['stage'] for row in rows], [0, 0])
-        self.assertEqual(import_snapshot(self.output, snapshot, writes), 0)
-        self.assertEqual(writes.read_bytes(), b'')
+        self.assertEqual(import_snapshot(self.output, snapshot, writes), 1)
+        self.assertEqual(
+            writes.read_bytes(), _manifest_row(_KEY, 7, 'Text', '旧译').encode('utf-8')
+        )
         rows[0].update(stage=1, translation='确认译文')
         _write(snapshot, json.dumps(rows, ensure_ascii=False))
         self.assertEqual(import_snapshot(self.output, snapshot, writes), 1)
@@ -163,6 +184,50 @@ class CatalogTest(unittest.TestCase):
             writes.read_bytes(),
             _manifest_row(_KEY, 7, 'Text', '确认译文').encode('utf-8'),
         )
+
+    def test_same_local_id_and_source_are_independent_across_jars(self) -> None:
+        # 同号同文的两个 Jar 仍使用各自的命名空间。
+        other = 'starfarer_obf.jar#000071'
+        outputs = []
+        for key, translation in ((_KEY, '船坞'), (other, '停靠')):
+            jar = key.split('#')[0]
+            catalog, binding, manifest, snapshot, writes = (
+                self.root / f'{jar}.{suffix}'
+                for suffix in ('catalog', 'binding', 'manifest', 'json', 'writes')
+            )
+            namespace = jar[:-4].replace('.', '_')
+            _write(
+                manifest,
+                _manifest_row(key, 7, 'Dock').replace('starfarer_api', namespace),
+            )
+            split_manifest(manifest, catalog, binding)
+            self.assertEqual(merge_manifest(catalog, binding, manifest), 1)
+            export_snapshot(
+                manifest, snapshot, mappings=self.root, reference_version='0.98.5a-RC9'
+            )
+            rows = json.loads(snapshot.read_text(encoding='utf-8'))
+            self.assertEqual(
+                [(r['key'], r['stage'], r['translation']) for r in rows], [(key, 0, '')]
+            )
+            rows[0].update(stage=5, translation=translation)
+            _write(snapshot, json.dumps(rows, ensure_ascii=False))
+            self.assertEqual(import_snapshot(manifest, snapshot, writes), 1)
+            self.assertEqual(
+                writes.read_bytes(),
+                _manifest_row(key, 7, 'Dock', translation)
+                .replace('starfarer_api', namespace)
+                .encode(),
+            )
+            outputs.append((catalog, binding, manifest, snapshot, writes))
+
+        for i, (catalog, _, manifest, _, writes) in enumerate(outputs):
+            _, foreign_binding, _, foreign_snapshot, _ = outputs[1 - i]
+            before = manifest.read_bytes(), writes.read_bytes()
+            with self.assertRaisesRegex(ValueError, 'unknown catalog key'):
+                merge_manifest(catalog, foreign_binding, manifest)
+            with self.assertRaisesRegex(ValueError, 'unknown key'):
+                import_snapshot(manifest, foreign_snapshot, writes)
+            self.assertEqual((manifest.read_bytes(), writes.read_bytes()), before)
 
     def test_bad_catalog_never_replaces_output(self) -> None:
         _write(self.bindings, self.bindings_text)

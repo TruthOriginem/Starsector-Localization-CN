@@ -50,7 +50,7 @@ final class Rc9WriteDependenciesFactionCommissionTest {
         }
     }
 
-    // Minimal fixture class mirrors RC9's shared CP entries: " Commission" (getName + reportEconomyTick)
+    // Minimal fixture class mirrors RC10's shared CP entries: " Commission" (getName + reportEconomyTick)
     // and three " - Annulled" LDCs inside getName().
     private static final List<Row> ALL_SIX = List.of(
             new Row("001996", "method_500", "()Ljava/lang/String;", 0, " Commission", " 雇佣协议"),
@@ -58,7 +58,7 @@ final class Rc9WriteDependenciesFactionCommissionTest {
             new Row("001998", "method_500", "()Ljava/lang/String;", 4, " - Annulled", " - 已废除"),
             new Row("001999", "method_500", "()Ljava/lang/String;", 6, " - Resigned", " - 已解除"),
             new Row("002000", "method_500", "()Ljava/lang/String;", 8, " - Accepted", " - 已接受"),
-            new Row("900003", "method_500", "()Ljava/lang/String;", 10, " - Annulled", " - 已废除"));
+            new Row("007472", "method_500", "()Ljava/lang/String;", 10, " - Annulled", " - 已废除"));
 
     @TempDir Path temp;
 
@@ -104,7 +104,7 @@ final class Rc9WriteDependenciesFactionCommissionTest {
                 "001998", List.of("- 已废除", "已废除", "\u00a0- 已废除"),
                 "001999", List.of("- 已解除", "已解除", "\u00a0- 已解除"),
                 "002000", List.of("- 已接受", "已接受", "\u00a0- 已接受"),
-                "900003", List.of("- 已废除", "已废除", "\u00a0- 已废除"));
+                "007472", List.of("- 已废除", "已废除", "\u00a0- 已废除"));
         for (var entry : invalidById.entrySet()) {
             for (var badText : entry.getValue()) {
                 var rows = ALL_SIX.stream()
@@ -157,7 +157,7 @@ final class Rc9WriteDependenciesFactionCommissionTest {
 
         // Verify CP mis-anchoring failures: duplicate site ordinal, wrong instruction ordinal, and method/expected drift.
         var duplicateSite = new ArrayList<>(ALL_SIX);
-        duplicateSite.set(5, new Row("900003", "method_500", "()Ljava/lang/String;", 2, " - Annulled", " - 已废除"));
+        duplicateSite.set(5, new Row("007472", "method_500", "()Ljava/lang/String;", 2, " - Annulled", " - 已废除"));
         prepare(duplicateSite);
         var dupError = assertThrows(IllegalArgumentException.class,
                 () -> OrdinaryShadowMain.readManifest(tiny(), manifest(API_JAR), API_JAR));

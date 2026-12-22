@@ -1,23 +1,75 @@
-# Jar v3 本地快照：审阅原子组
+# Jar v3 本地快照
 
-组表用于必须一起写入的同 Jar 显示词条，例如正文与高亮，或动态拼接的前后半句。
-从仓库根目录运行；先用各 Jar 的稳定目录和对应版本绑定生成清单，确认清单包含该 Jar 组表的全部 key：
+[四 Jar 构建入口](../../jar_pre_processing/README.md#rc10-v3-四-jar-构建入口)读取当前版本的
+`stable/` 稳定目录、`bindings/` 中的补丁后绑定以及 `review_groups/` 联审组。
+快照位于 `para_tranz/output/`，文件名分别是 `starfarer.api.json` 和 `starfarer_obf.json`。
 
-```powershell
-uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_snapshot import $ApiManifest $ApiReviewed $ApiWrites --review-groups para_tranz/jar_v3/review_groups/starfarer.api.jar.tsv
-uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_snapshot import $ObfManifest $ObfReviewed $ObfWrites --review-groups para_tranz/jar_v3/review_groups/starfarer_obf.jar.tsv
+[编号账本](numbering/)按 Jar 记录下一可分配号 `nextEntryId`、暂挂号 `reserved` 和永久退役号 `retired`。
+六位编号从 `000001` 开始，同一 Jar 在各平台共用编号。新增身份从下一号顺序分配并递增，
+不能用空缺号。暂挂身份核实后沿用原号，移出暂挂列表并补齐绑定；确认退役的编号永久保留在退役列表。
+根命令在导入 Jar 前检查：小于下一号的编号必须恰好出现在绑定、暂挂、退役三者之一。
+单包命令只检查所给的映射和快照，不代替根命令的编号核对。
+
+调整补丁或写入位置时，保留已确认的稳定身份，并同步核对绑定、Tiny、联审组和快照。日志、内部 ID、资源路径、存档字段、正则及判等控制值须按实际用途保护，不作为普通显示词条翻译。显示与判等混用时，先核实全部内置生产者和消费者；仅在证明范围封闭后，才可按精确位置联改并由显示译文派生比较值，校验缺译、回退、空串、碰撞和单边漂移。无法封闭时采用局部显示处理或留待审查，不按同文全局替换。
+
+## 词条上下文
+
+当前有效词条的 `context` 前三行由导出工具维护。例如 `starfarer.api.jar#003099`：
+
+```text
+版本：0.98.5a-RC10/v3
+中间名：starfarer_api.class_000275#method_000759
+原始名：com.fs.starfarer.api.impl.campaign.intel.events.BaseEventIntel$2.createTooltip
 ```
 
-`--review-groups` 可与 `--literal-percent-sites $ApiLiteralPercentSites` 同时传入；省略原子组参数则沿用原流程。
-[API 组表](review_groups/starfarer.api.jar.tsv)与[混淆 Jar 组表](review_groups/starfarer_obf.jar.tsv)不可互用，也不得用于缺少组员的旧清单。
+中间名保留 Jar 命名空间和非数字别名。原始名来自对应版本和 Jar 的 `windows/display` Tiny 映射，
+包括混淆名、内部类、构造和静态初始化方法。展示省略描述符和指令序号，重载可以同名；
+定位仍以完整绑定为准。已有人工附注保留在三行之后。译文格式限制和待校疑问使用对应词条的评论，勿写入自动头或译文。退役项保留原上下文和版本标记。
 
-组表是 UTF-8 TSV，表头为 `group<TAB>key`（`<TAB>` 表示制表符），每行登记一个稳定 key，不含版本或指令序号。
-组名以 ASCII 字母或数字开头，其余字符可为 ASCII 字母、数字、`_` 或 `-`。表内至少有一条成员记录；
-所有 key 必须出现在传入的单 Jar 清单中，且各自只能登记一次。
+下例合并清单后，可运行 `uv run --locked python -B -X utf8 -m para_tranz.jar_loader.v3_snapshot export $manifest $snapshot --game-version 0.98.5a-RC10`。
+`$snapshot` 指向新的临时文件时生成空译快照，首次导出可加 `--include-drafts` 生成状态 0 的草稿。
+若文件已存在，须为与清单键和原文一致的完整有效快照，工具仅刷新自动头，保留译文、状态和附注。
+跨版本改键、改源和退役须使用可逆迁移清单。`sync` 只在暂存副本上刷新，校验失败不替换正式目录。
 
-若组内任一成员将产生写入，同一快照中所有组员都必须通过现有格式守卫，且 `stage > 0`、译文非空并不同于原文；
-否则整份 Jar 写入被拒绝，不生成或覆盖输出。全草稿仍写入 0 条；隐藏项和原样项不触发组检查。
-显式审核空串若会产生写入，也触发组检查，但不能满足组内非空条件。组外词条规则不变。
+## 单 Jar 校验
 
-卢德翻倍和 Coureuse 探针还依赖其他已审阅译文。两份快照仍各自回导；[四 Jar 构建入口](../../jar_pre_processing/README.md#rc9-v3-四-jar-构建入口)
-会同时核对两份实际写入清单，缺项、空格漂移或未写入所需空串时拒绝生成产物。
+在仓库根目录执行以下 PowerShell 示例。临时文件只用于检查，不替换快照或发布产物。
+
+```powershell
+$work = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
+$v3 = 'para_tranz/jar_v3'
+foreach ($name in 'starfarer.api', 'starfarer_obf') {
+    $jar = "$name.jar"
+    $manifest = Join-Path $work.FullName "$jar.manifest.tsv"
+    $writes = Join-Path $work.FullName "$jar.writes.tsv"
+    uv run --locked python -B -X utf8 -m para_tranz.jar_loader.v3_catalog merge `
+        "$v3/stable/$jar.tsv" "$v3/bindings/0.98.5a-RC10/windows/post-display/$jar.tsv" $manifest
+    if ($LASTEXITCODE) { throw "$jar 绑定校验失败" }
+    uv run --locked python -B -X utf8 -m para_tranz.jar_loader.v3_snapshot import `
+        $manifest "para_tranz/output/$name.json" $writes --review-groups "$v3/review_groups/$jar.tsv"
+    if ($LASTEXITCODE) { throw "$jar 快照校验失败" }
+}
+```
+
+单包快照必须完整覆盖清单，不能有未知键、重复键或原文漂移。所有合法状态均参与构建，
+包括未翻译和隐藏状态。非空译文照用。空译仅在状态 1、5 时写入空串，其他状态回退原文。
+生效值与原文不同才产生写入。格式或完整性检查失败时，
+导入器不会生成或覆盖本次写入文件。单包通过后仍需用完整构建核对 Tiny 映射和跨 Jar 依赖。
+
+## 审阅原子组
+
+[API 组表](review_groups/starfarer.api.jar.tsv)与[混淆 Jar 组表](review_groups/starfarer_obf.jar.tsv)
+分别登记需要一同写入的词条，例如正文和高亮片段。文件为 UTF-8 TSV，表头为 `group<TAB>key`，
+每行一个稳定键。组名以 ASCII 字母或数字开头，其余字符可为 ASCII 字母、数字、`_` 或 `-`。
+组表至少有一条记录，每个键必须在该 Jar 的清单中且只能登记一次。
+
+组内没有实际写入时，全组使用原文。任一成员产生写入时，所有成员都必须产生写入。
+已确认的空串算作写入，仍须满足格式、判等和跨包依赖约束。
+`tutorial-deploy` 中的 `#004217` 和 `#004887` 分别用于查找和显示 `Deploy` 按钮，
+两处译文必须逐字一致且不能全为空白。联审只核对已声明的约束，不能据此推断字符串适合用作内部标识。
+
+Windows RC10 的联审还包括以下跨组约束：
+
+- 故事点正文与高亮沿用两个 Jar 的原生 `Misc.STORY` 读取。两包相关片段须配套写入或整体回退。中文生效时由构建程序同步派生「故事」和 12 处词内空串，保留数量后的空格。独立完整句不因包含同文自动入组。
+- 产业短缺 `#001360`、`#001361` 成组，两个搜索常量由显示片段派生。物品安装条件联审 11 个固定值和两个距离片段，不能把判断用的市场 ID 作为同文翻译。殖民警告把势力名放在句首，三处译文配套时派生空前缀。
+- `data/strings/descriptions.json` 中 12 个不明舰船 `SHIP.text2` 须全组统一。完整构建使用 `writes/unidentified-vessel.txt` 传递判据，禁止将判据另作普通译文。只有纯 Jar 测试输入才可从经核实的原版 CSV 取得英文值。

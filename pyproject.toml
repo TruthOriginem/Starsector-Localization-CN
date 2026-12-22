@@ -1,0 +1,49 @@
+[project]
+name = "starsector-localization-cn"
+version = "0.1.0"
+description = "远行星号中文汉化工具"
+requires-python = ">=3.14,<3.15"
+dependencies = []
+
+[project.scripts]
+ss = "ss_tool.cli:main"
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+dev-mode-dirs = ["."]
+exclude = ["**/.venv", "**/__pycache__", "para_tranz/logs", "para_tranz/output"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["ss_tool", "para_tranz"]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.4",
+    "ruff>=0.17.0",
+    "ty>=0.0.86",
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+force-exclude = true
+include = ["ss_tool/**/*.py", "tests/**/*.py", "para_tranz/**/*.py", "para_tranz/**/*.pyi"]
+extend-exclude = ["para_tranz/output", "para_tranz/logs", "para_tranz/json_loader/alexson", "__pycache__", "tmp"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ty.environment]
+python-version = "3.14"
+root = ["."]
+extra-paths = ["para_tranz/json_loader", "packaging"]
+
+[tool.ty.src]
+include = ["ss_tool", "tests", "para_tranz"]
+exclude = ["para_tranz/output", "para_tranz/logs", "para_tranz/json_loader/alexson", "**/__pycache__", "**/.venv"]

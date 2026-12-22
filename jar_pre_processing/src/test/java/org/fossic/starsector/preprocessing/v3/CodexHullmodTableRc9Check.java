@@ -5,6 +5,7 @@ import static org.fossic.starsector.preprocessing.v3.DisplayShadowMain.ops;
 import static org.objectweb.asm.Opcodes.*;
 
 import java.awt.Color;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -22,14 +23,15 @@ import org.objectweb.asm.tree.InsnNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
+import org.objectweb.asm.tree.VarInsnNode;
 
-/** Real RC9 ASM deltas, negative replay, and JVM verification without running game/UI code. */
+/** Real RC10 ASM deltas, negative replay, and JVM verification without running game/UI code. */
 public final class CodexHullmodTableRc9Check {
     private static final String TEST = "CodexHullmodTableFixture";
     private static final String PROBE = CodexHullmodTableRc9Check.class.getName().replace('.', '/');
     private static final String TOOLTIP = "com/fs/starfarer/ui/impl/StandardTooltipV2Expandable";
     private static final String DETAIL = "com/fs/starfarer/codex2/CodexDetailPanel";
-    private static final String HEADER = "com/fs/starfarer/campaign/ui/Y";
+    private static final String HEADER = "com/fs/starfarer/campaign/ui/oOoo";
     private static final String UI_TABLE = "com/fs/starfarer/campaign/ui/UITable";
     private static final String PANEL = "com/fs/starfarer/api/ui/UIPanelAPI";
     private static final Map<String, String> MAP = Map.of(TOOLTIP, TEST, HEADER, PROBE + "$Header",
@@ -41,12 +43,12 @@ public final class CodexHullmodTableRc9Check {
             var loader = CodexHullmodTableRc9Check.class.getClassLoader();
             for (var name : List.of(DETAIL, TOOLTIP, TOOLTIP + "$8")) {
                 var type = Class.forName(name.replace('/', '.'), false, loader);
-                ok(type.getDeclaredMethods().length > 0, "resolve real RC9 class methods " + name);
+                ok(type.getDeclaredMethods().length > 0, "resolve real RC10 class methods " + name);
             }
-            System.out.println("PASS RC9 VM linkage: real caller, tooltip, and factory child loaded without initialization (-Xverify:none)");
+            System.out.println("PASS RC10 VM linkage: real caller, tooltip, and factory child loaded without initialization (-Xverify:none)");
             return;
         }
-        ok(args.length == 6, "usage: stock.jar baseline.jar candidate.jar obf.tiny temp-dir candidate.writes.tsv");
+        ok(args.length == 6, "usage: stock.jar baseline.jar two-header-writes.jar obf.tiny temp-dir candidate.writes.tsv");
         var tiny = Path.of(args[3]);
         var temp = Path.of(System.getProperty("java.io.tmpdir")).toRealPath();
         var target = Path.of(args[4]).toRealPath();
@@ -59,44 +61,42 @@ public final class CodexHullmodTableRc9Check {
             var stockT = get(stock, t.entry());
             var targetC = get(after, c.entry());
             var targetT = get(after, t.entry());
-            var vanilla = t.method(targetT, BEGIN, BEGIN_DESC);
-            var actualClone = method(targetT, CLONE, BEGIN_DESC);
-            var helper = t.method(targetT, TITLE_STABLE, TITLE_DESC);
-            verifyActual(previous, c, t, targetC, targetT, vanilla, actualClone, helper);
-            verifyProjected(vanilla, actualClone, helper);
+            var beforeC = get(previous, c.entry());
+            var beforeT = get(previous, t.entry());
+            var originalC = normalized(beforeC);
+            var originalT = normalized(beforeT);
+            caller(c, stockC, beforeC);
+            table(t, stockT, beforeT);
+            var entry = receiverEntry(t, stockT, beforeT);
+            checkReceiver(t, entry, get(stock, entry), get(previous, entry));
+            ok(Arrays.equals(originalC, normalized(beforeC)) && Arrays.equals(originalT, normalized(beforeT)),
+                    "display preflight must not rewrite the caller or the shared tooltip");
+            ok(Arrays.equals(originalT, normalized(targetT)), "shared tooltip unchanged");
+            var a = ops(c.method(targetC, SHOW, SHOW_DESC));
+            var hull = (LdcInsnNode) a.get(HULL_INPUT);
+            var op = (LdcInsnNode) a.get(OP_INPUT);
+            ok("船体级别".equals(hull.cst) && "装配点数".equals(op.cst), "translated title order");
+            verifyRows(c.method(targetC, SHOW, SHOW_DESC));
+            verifyProjected(t.method(targetT, BEGIN, BEGIN_DESC), (String) hull.cst, (String) op.cst);
+            hull.cst = HULL;
+            op.cst = OP;
+            ok(Arrays.equals(normalized(beforeC), normalized(targetC)), "exactly two LDC edits, no call redirect");
             negative(stock, previous, tiny, target, Path.of(args[5]), c, t, stockC, stockT);
         }
     }
 
-    private static void verifyActual(ZipFile previous, DisplayShadowMain.ResolvedClass c,
-            DisplayShadowMain.ResolvedClass t, ClassNode targetC, ClassNode targetT,
-            MethodNode vanilla, MethodNode actualClone, MethodNode helper) throws Exception {
-        var oldC = get(previous, c.entry());
-        var oldT = get(previous, t.entry());
-        var a = ops(c.method(targetC, SHOW, SHOW_DESC));
-        ok(HULL.equals(((LdcInsnNode)a.get(HULL_INPUT)).cst) && OP.equals(((LdcInsnNode)a.get(OP_INPUT)).cst), "English inputs preserved");
-        var call = (MethodInsnNode) a.get(CALL);
-        ok(call.name.equals(CLONE) && call.getOpcode() == INVOKEVIRTUAL && call.owner.equals(t.source()) && call.desc.equals(BEGIN_DESC), "one actual redirect");
-        call.name = ((MethodInsnNode) ops(c.method(oldC, SHOW, SHOW_DESC)).get(CALL)).name;
-        ok(Arrays.equals(normalized(oldC), normalized(targetC)), "caller exact except one call name, all existing LDCs and frames preserved");
-        var clone = cloneOf(actualClone);
-        var body = ops(clone);
-        ok(body.get(53).getOpcode() == ILOAD && body.get(54) instanceof MethodInsnNode h && h.name.equals(TITLE)
-                && h.getOpcode() == INVOKESTATIC && h.owner.equals(t.source()) && h.desc.equals(TITLE_DESC), "title-only splice");
-        clone.instructions.remove(body.get(53));
-        clone.instructions.remove(body.get(54));
-        clone.name = vanilla.name;
-        clone.access = vanilla.access;
-        clone.maxStack = vanilla.maxStack;
-        ok(Arrays.equals(methodBytes(vanilla), methodBytes(clone)), "inverse copy keeps frames, calls, other operands and locals");
-        targetT.methods.remove(actualClone);
-        targetT.methods.remove(helper);
-        ok(Arrays.equals(normalized(oldT), normalized(targetT)), "normal beginTable and all pre-existing methods unchanged");
-        var texts = ops(helper);
-        ok(HULL.equals(((LdcInsnNode)texts.get(3)).cst) && OP.equals(((LdcInsnNode)texts.get(12)).cst)
-                && "船体级别".equals(((LdcInsnNode)texts.get(HULL_DISPLAY)).cst)
-                && "装配点数".equals(((LdcInsnNode)texts.get(OP_DISPLAY)).cst), "translation changed only the display return literals");
-        System.out.println("PASS actual ASM: original showDetail only redirects one call; clone inverses exactly; English inputs/guards and every pre-existing tooltip method stay intact");
+    private static void verifyRows(MethodNode method) {
+        var code = ops(method);
+        var sizes = List.of("Frigate", "Destroyer", "Cruiser", "Capital");
+        for (int i = 0; i < sizes.size(); i++) {
+            int at = 1640 + 46 * i;
+            String size = sizes.get(i);
+            ok(((MethodInsnNode) code.get(at - 24)).name.equals("get" + size + "Cost")
+                    && ((VarInsnNode) code.get(at - 21)).var == 33
+                    && code.get(at - 1).getOpcode() == ICONST_2 && size.equals(((LdcInsnNode) code.get(at)).cst)
+                    && code.get(at + 11).getOpcode() == ICONST_5 && ((VarInsnNode) code.get(at + 12)).var == 33
+                    && ((MethodInsnNode) code.get(at + 14)).name.equals("addRow"), size + " row/OP pair");
+        }
     }
 
     private static void negative(ZipFile stock, ZipFile previous, Path tiny, Path stage, Path writes,
@@ -124,60 +124,46 @@ public final class CodexHullmodTableRc9Check {
         var begin = t.method(baselineT, BEGIN, BEGIN_DESC);
         badChild.methods.add(new MethodNode(ACC_PUBLIC, begin.name, begin.desc, null, null));
         rejects(() -> checkReceiver(t, e, get(stock, e), badChild), "overrides");
-        table(t, stockT, baselineT);
-        rejects(() -> table(t, stockT, baselineT), "collision");
-        var freshC = get(previous, c.entry());
-        caller(c, stockC, freshC); // compose successfully onto existing ordinary-approved changes
-        rejects(() -> caller(c, stockC, freshC), "method structure");
-        var pair = Files.readAllLines(writes).stream().filter(row ->
+        var pair = Files.readAllLines(writes, StandardCharsets.UTF_8).stream().filter(row ->
                 row.startsWith(HULL_KEY + "\t") || row.startsWith(OP_KEY + "\t")).toList();
-        ok(pair.size() == 2, "two candidate display writes");
+        ok(pair.size() == 2, "two ordinary header writes");
         var pairManifest = Files.createTempFile(stage, "codex-hullmod-valid-", ".tsv");
-        Files.write(pairManifest, pair);
+        Files.write(pairManifest, pair, StandardCharsets.UTF_8);
         OrdinaryShadowMain.readManifest(tiny, pairManifest, "starfarer_obf.jar");
         var first = pair.get(0).split("\t", -1);
         for (String[] tuple : List.of(
-                new String[] {HULL_KEY, CALLER, SHOW, SHOW_DESC, "1592"},
+                new String[] {HULL_KEY, CALLER, SHOW, SHOW_DESC, "1601"},
+                new String[] {OP_KEY, CALLER, SHOW, SHOW_DESC, "1592"},
+                new String[] {HULL_KEY, CALLER, SHOW, SHOW_DESC, "1593"},
                 new String[] {"starfarer_obf.jar#999999", CALLER, SHOW, SHOW_DESC, "1601"},
-                new String[] {HULL_KEY, TABLE, TITLE_STABLE, TITLE_DESC, "16"},
-                new String[] {"starfarer_obf.jar#999999", TABLE, TITLE_STABLE, TITLE_DESC, "7"},
-                new String[] {"starfarer_obf.jar#999999", TABLE, TITLE_STABLE, TITLE_DESC, "12"})) {
+                new String[] {"starfarer_obf.jar#999999", CALLER, SHOW, SHOW_DESC, "1592"})) {
             var invalid = Files.createTempFile(stage, "codex-hullmod-invalid-", ".tsv");
-            Files.writeString(invalid, String.join("\t",tuple)+"\t"+first[5]+"\t"+first[6]+"\n");
-            rejects(() -> OrdinaryShadowMain.readManifest(tiny, invalid, "starfarer_obf.jar"),
-                    tuple[0].endsWith("999999") && tuple[1].equals(CALLER) ? "English column ID" : "display-only binding");
+            Files.writeString(invalid, String.join("\t", tuple) + "\t" + first[5] + "\t" + first[6] + "\n",
+                    StandardCharsets.UTF_8);
+            rejects(() -> OrdinaryShadowMain.readManifest(tiny, invalid, "starfarer_obf.jar"), "header binding");
         }
-        System.out.println("PASS negative guards: caller text/call drift, table drift, wrong stock, override, collision, double apply and 5 wrong manifest bindings rejected");
+        System.out.println("PASS caller text/call, table, sort, override and five invalid binding controls");
     }
 
-    private static void verifyProjected(MethodNode vanilla, MethodNode clone, MethodNode helper) throws Exception {
-        var table = (FieldInsnNode) ops(vanilla).get(70);
-        var type = emit(vanilla, clone, helper, table.name);
+    private static void verifyProjected(MethodNode vanilla, String hull, String op) throws Exception {
+        var field = (FieldInsnNode) ops(vanilla).get(70);
+        var type = emit(vanilla, field.name);
         for (boolean force : new boolean[] {true, false}) for (boolean show : new boolean[] {true, false}) {
-            var input = new Object[] {HULL, 80f, OP, 90};
-            var stock = run(type, vanilla.name, input, force, true, show);
-            var changed = run(type, clone.name, input, force, true, show);
-            ok(stock.settings().equals(changed.settings()) && changed.skip != force && changed.show == show,
-                    "table settings/selection/sorter/input branch");
-            for (int i = 0; i < 2; i++) {
-                var p = stock.header.cols.get(i);
-                var q = changed.header.cols.get(i);
-                ok(p.id.equals(q.id) && p.id.equals((i == 0 ? HULL+"0.25" : OP+"0.75"))
-                        && p.title.equals(i == 0 ? HULL : OP) && q.title.equals(i == 0 ? "船体级别" : "装配点数")
-                        && p.width == q.width && !p.sortable && !q.sortable, "independent display/ID or width");
-            }
+            var english = new Object[] {HULL, 80f, OP, 90};
+            var stock = run(type, vanilla.name, english, force, true, show);
+            var changed = run(type, vanilla.name, new Object[] {hull, 80f, op, 90}, force, true, show);
+            ok(stock.settings().equals(changed.settings()) && changed.skip != force && changed.show == show
+                    && !changed.select && changed.sorter == null, "table settings/selection/sorter/input branch");
+            ok(changed.header.cols.equals(List.of(new Column(hull + "0.25", hull, 80f, false),
+                    new Column(op + "0.75", op, 90f, false))), "title, ID prefix, width and order");
+            var reopened = run(type, vanilla.name, english, force, true, show);
+            ok(reopened.header.cols.equals(stock.header.cols) && reopened.header != changed.header,
+                    "no cross-table title leakage");
         }
-        for (var input : List.of(new Object[]{OP, 42f, HULL, 19}, new Object[]{null, 42f, "ORDNANCE POINTS", 19},
-                new Object[]{"Hull size other", 42f, "装配点数", 19})) {
-            var a = run(type, vanilla.name, input, false, false, true);
-            var b = run(type, clone.name, input, false, false, true);
-            ok(a.header.cols.equals(b.header.cols) && a.settings().equals(b.settings()), "unmatched/null/swapped pass-through");
-        }
-        System.out.println("PASS JRE projection of actual candidate methods: matching display only; RNG count, English IDs, normal calls, flags, Integer/Float widths, and unmatched inputs preserved");
+        System.out.println("PASS native beginTable projection: IDs, column order, four row pairs, reopening and flags");
     }
 
-    private static Class<?> emit(MethodNode vanilla, MethodNode clone, MethodNode helper, String field) {
-        // Both actual modified methods and vanilla frames remain intact in the projection.
+    private static Class<?> emit(MethodNode vanilla, String field) {
         var cw = new ClassWriter(0);
         var mapper = new Remapper() { @Override public String map(String name) { return MAP.getOrDefault(name, name); } };
         cw.visit(V17, ACC_PUBLIC, TEST, null, PROBE + "$TooltipBase", null);
@@ -190,13 +176,11 @@ public final class CodexHullmodTableRc9Check {
         ctor.visitInsn(RETURN);
         ctor.visitMaxs(1, 1);
         ctor.visitEnd();
-        for (var m : List.of(vanilla, clone, helper)) {
-            var projected = cloneOf(m);
-            for (var insn : projected.instructions) if (insn instanceof MethodInsnNode invoke
-                    && invoke.owner.equals("java/lang/Math") && invoke.name.equals("random")) invoke.owner = PROBE;
-            projected.accept(new MethodRemapper(cw.visitMethod(m.access, m.name, mapper.mapMethodDesc(m.desc),
-                    null, null), mapper));
-        }
+        var projected = cloneOf(vanilla);
+        for (var insn : projected.instructions) if (insn instanceof MethodInsnNode invoke
+                && invoke.owner.equals("java/lang/Math") && invoke.name.equals("random")) invoke.owner = PROBE;
+        projected.accept(new MethodRemapper(cw.visitMethod(vanilla.access, vanilla.name,
+                mapper.mapMethodDesc(vanilla.desc), null, null), mapper));
         cw.visitEnd();
         return new ClassLoader() {
             Class<?> define(byte[] bytes) { return defineClass(TEST, bytes, 0, bytes.length); }
@@ -245,13 +229,6 @@ public final class CodexHullmodTableRc9Check {
         m.accept(n);
         return n;
     }
-    private static byte[] methodBytes(MethodNode m) {
-        var c = new ClassWriter(0);
-        c.visit(V17, ACC_PUBLIC, "MethodShape", null, "java/lang/Object", null);
-        cloneOf(m).accept(c);
-        c.visitEnd();
-        return c.toByteArray();
-    }
     private static byte[] normalized(ClassNode c) {
         var w = new ClassWriter(0);
         c.accept(w);
@@ -263,11 +240,6 @@ public final class CodexHullmodTableRc9Check {
             new ClassReader(in).accept(n, 0);
             return n;
         }
-    }
-    private static MethodNode method(ClassNode c, String name, String d) {
-        var r = c.methods.stream().filter(m -> m.name.equals(name) && m.desc.equals(d)).toList();
-        ok(r.size()==1, "unique " + name+d);
-        return r.get(0);
     }
     @FunctionalInterface private interface Task { void run() throws Exception; }
     private static void rejects(Task action, String message) throws Exception {

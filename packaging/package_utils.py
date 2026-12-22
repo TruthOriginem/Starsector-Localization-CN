@@ -53,7 +53,9 @@ def load_package_metadata(repo_root: Path, localization_dir: Path) -> PackageMet
     try:
         info = json.loads(version_file.read_text(encoding='utf-8'))
         version = os.environ.get('APP_VERSION', '') or info['version']
-        game_version = os.environ.get('GAME_VERSION', '') or info['game_version']
+        game_version = info['game_version']
+        if os.environ.get('GAME_VERSION') not in (None, '', game_version):
+            raise RuntimeError('GAME_VERSION 与汉化版本文件不符')
     except (OSError, KeyError, json.JSONDecodeError) as exc:
         raise RuntimeError(f'无法读取版本文件 {version_file}：{exc}') from exc
 

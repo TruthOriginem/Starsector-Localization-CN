@@ -6,10 +6,16 @@ import json
 import re
 import tempfile
 import unicodedata
+import warnings
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
+
+from ss_tool.values import has_translation
 
 from .v3_catalog import _BINDINGS_HEADER, _location, _parse_text, _rows
+from .v3_context import GAME_VERSION, DisplayNames, merge_context
 
 _KEY = re.compile(r'([^/\\:#\s*?"<>|]+\.jar)#[0-9]{6}')
 _OWNER = r'[\w$]+(?:/[\w$]+)*'
@@ -17,17 +23,70 @@ _METHOD = re.compile(r'[\w$]+|<init>|<clinit>')
 _FIELD_TYPE = rf'\[*(?:[BCDFIJSZ]|L{_OWNER};)'
 _DESCRIPTOR = re.compile(rf'\((?:{_FIELD_TYPE})*\)(?:{_FIELD_TYPE}|V)')
 _REVIEW_GROUP = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]*')
-_GAME_VERSION = re.compile(r'[0-9]+(?:\.[0-9]+)+[a-z]?(?:-RC[0-9]+)?')
+_TAB_CHAINS = {
+    'Fleet': (56, 3574),
+    'Cargo': (57, 3572),
+    'Refit': (58, 3568, 3569, 3570, 3575),
+    'Officers': (59, 3576),
+    'Outposts': (60, 3577),
+    'Map': (61, 3571),
+    'Character': (62, 3573),
+}
+_BAY = (4407, 4416, 4417)
+_AA_SUFFIX = (3638, 3654, 3662, 3664)
+_AA_OFF = (3639, 3655, 3663, 3665)
+
+
+def _obf_keys(numbers: tuple[int, ...]) -> set[str]:
+    return {f'starfarer_obf.jar#{n:06}' for n in numbers}
+
+
+# These display values are also looked up by exact text in another method.
+_EXACT_LOOKUPS = {
+    **{
+        f'tab-{label.lower()}': (label, _obf_keys(ids))
+        for label, ids in _TAB_CHAINS.items()
+    },
+    'fighter-bay': ('Fighter Bay', _obf_keys(_BAY)),
+    'aa-suffix': (' samples', _obf_keys(_AA_SUFFIX)),
+    'aa-off': ('Off', _obf_keys(_AA_OFF)),
+    'tutorial-deploy': (
+        'Deploy',
+        {'starfarer_obf.jar#004217', 'starfarer_obf.jar#004887'},
+    ),
+    'fleet-casualty-zero': (
+        'no',
+        {
+            'starfarer.api.jar#000575',
+            'starfarer.api.jar#000564',
+            'starfarer.api.jar#000565',
+        },
+    ),
+    'usurpers-caden-fleet-name': (
+        "Lion's Guard Grand Armada",
+        {
+            'starfarer.api.jar#001853',
+            'starfarer.api.jar#004971',
+            'starfarer.api.jar#004972',
+        },
+    ),
+    'usurpers-hyder-fleet-name': (
+        'Askonia System Defense Armada',
+        {
+            'starfarer.api.jar#001854',
+            'starfarer.api.jar#004969',
+            'starfarer.api.jar#004970',
+        },
+    ),
+}
 _STAGES = {-1, 0, 1, 2, 3, 5, 9}
-# Default guard supports simple placeholders only.
-_PERCENT = re.compile(r'%[sdf%](?![a-zA-Z0-9_])')
-# Reviewed display sites: a signed number, an unsigned range, or a runtime suffix.
-_DECIMAL = r'[0-9]+(?:\.[0-9]+)?'
-_DISPLAY_PERCENT = re.compile(
-    rf'(?:(?<![A-Za-z0-9_.+-])({_DECIMAL}-{_DECIMAL}|[+-]?{_DECIMAL})|^)'
-    r'%(?![A-Za-z0-9_%+#-]|\.[0-9])'
+# Java Formatter argument specifiers; %% and %n do not consume arguments.
+_FORMAT = re.compile(
+    r'%(?:(?P<index>[1-9][0-9]*)\$)?(?P<flags>[-#+ 0,(<]*)'
+    r'(?P<width>[0-9]+)?(?:\.(?P<precision>[0-9]+))?'
+    r'(?:(?P<date>[tT])(?P<date_conversion>[HIklMSLNpzZsQBbhAaCYyjmdeRTrDFc])|(?P<conversion>[bBhHsScCdoxXeEfgGaA%n]))'
 )
-_MARKUP = re.compile(r'[{}\\^]|\$[\w$]|<[!?/a-zA-Z]|\[[/a-zA-Z][^\]\r\n]*\]')
+_MARKERS = re.compile(r'\$[\w$]+|</?[A-Za-z][^>]*>|\[[A-Za-z/][^\]\r\n]*\]')
 
 
 @dataclass(frozen=True)
@@ -125,8 +184,6 @@ def _read_display_percent_sites(path: Path, sites: dict[str, _Site]) -> set[str]
             site.original,
         ):
             raise ValueError(f'{label}: literal percent binding mismatch for {key}')
-        if not _display_percents(key, original, 'original'):
-            raise ValueError(f'{label}: expected a literal percent in {key}')
         approved.add(key)
     return approved
 
@@ -157,18 +214,144 @@ def _read_review_groups(path: Path, sites: dict[str, _Site]) -> dict[str, list[s
             groups.setdefault(group, []).append(key)
     if not groups:
         raise ValueError(f'{path}: expected at least one review group member')
+    for name, (original, keys) in _EXACT_LOOKUPS.items():
+        if name in groups or keys.intersection(membership):
+            if set(groups.get(name, ())) != keys or any(
+                sites[key].original != original for key in keys
+            ):
+                raise ValueError(f'{path}: {name} 需要完整的原文判等组：{original!r}')
     return groups
 
 
-def _read_snapshot(
-    path: Path, sites: dict[str, _Site], display_percent_sites: set[str]
-) -> dict[str, str]:
+# These RC9 methods format one sentence *after* concatenation. Bind the
+# exceptions to their exact use sites, never to repeated text or a whole class.
+# The second sentence inserts getHeOrShe() between its two literals.
+_JOINED_FORMATS = (
+    (
+        'starfarer.api.jar',
+        'shadow/starfarer_api/class_000236',
+        'method_000617',
+        '()Ljava/lang/String;',
+        ((2420, 37), (2421, 39), (2422, 41)),
+        '',
+    ),
+    (
+        'starfarer.api.jar',
+        'shadow/starfarer_api/class_000238',
+        'method_000628',
+        '(Ljava/lang/String;Ljava/lang/Object;)V',
+        ((2460, 68), (2461, 73)),
+        '{pronoun}',
+    ),
+    # MarketTooltipFactory$8: size, faction prefix, then stability.
+    (
+        'starfarer_obf.jar',
+        'shadow/starfarer_obf/class_000057',
+        'method_000126',
+        '(Z)V',
+        ((581, 79), (582, 83)),
+        '{location}',
+    ),
+)
+
+
+def _validate_translations(
+    sites: dict[str, _Site], translations: dict[str, str]
+) -> None:
+    joined: set[str] = set()
+    for jar, owner, method, descriptor, members, separator in _JOINED_FORMATS:
+        keys = [f'{jar}#{number:06}' for number, _ in members]
+        if not all(key in translations for key in keys):
+            # Missing or untranslated fragments retain strict per-site checks.
+            continue
+        if not all(
+            (
+                sites[key].owner,
+                sites[key].method,
+                sites[key].descriptor,
+                sites[key].ordinal,
+            )
+            == (owner, method, descriptor, ordinal)
+            for key, (_, ordinal) in zip(keys, members, strict=True)
+        ):
+            continue
+        _validate_format(
+            ', '.join(keys),
+            separator.join(sites[key].original for key in keys),
+            separator.join(translations[key] for key in keys),
+        )
+        joined.update(keys)
+    for key, translation in translations.items():
+        original = sites[key].original
+        if key in joined:
+            _warn_display(key, original, translation)
+        else:
+            _validate_write(key, original, translation)
+
+
+def _validate_rc9_controls(
+    sites: dict[str, _Site], translations: dict[str, str]
+) -> None:
+    """Treat an unwritten control literal as its stock value, even in partial plans."""
+
+    def value(original: str, *numbers: int) -> str:
+        keys = [f'starfarer_obf.jar#{n:06}' for n in numbers]
+        for key in keys:
+            if key in translations and sites[key].original != original:
+                raise ValueError(f'RC9 控制原文漂移：{key}')
+        values = {translations.get(key, original) for key in keys}
+        if len(values) != 1 or not (text := values.pop()).strip():
+            raise ValueError(f'RC9 {original!r} 有效值必须一致且非空：{keys}')
+        return text
+
+    tabs = {value(original, *ids) for original, ids in _TAB_CHAINS.items()}
+    if len(tabs) != len(_TAB_CHAINS):
+        raise ValueError('RC9 页签有效值发生碰撞')
+
+    sizes = [
+        value(label, n) for n, label in enumerate(('Large', 'Medium', 'Small'), 4397)
+    ]
+    types = [
+        value(label, n)
+        for n, label in enumerate(
+            (
+                ' Ballistic',
+                ' Energy',
+                ' Missile',
+                ' Universal',
+                ' Hybrid',
+                ' Synergy',
+                ' Composite',
+            ),
+            4400,
+        )
+    ]
+    keys = {size + kind for size in sizes for kind in types}
+    keys.add(value('Fighter Bay', *_BAY))
+    if len(keys) != len(sizes) * len(types) + 1:
+        raise ValueError('RC9 槽位有效值发生碰撞')
+
+    suffix = value(' samples', *_AA_SUFFIX)
+    off = value('Off', *_AA_OFF)
+    if re.search(r'[\\^$.|?*+()\[\]{}\d-]', suffix):
+        raise ValueError('RC9 采样后缀包含不安全字符')
+    stripped = off.replace(suffix, '')
+    # Integer.parseInt consumes UTF-16 chars, not supplementary code points.
+    if re.fullmatch(r'[+-]?\d+', stripped) and all(ord(c) <= 0xFFFF for c in stripped):
+        digits = ''.join(
+            str(unicodedata.decimal(c)) for c in stripped.lstrip('+-')
+        ).lstrip('0')
+        limit = '2147483648' if stripped.startswith('-') else '2147483647'
+        if (len(digits), digits) <= (len(limit), limit):
+            raise ValueError('RC9 采样关闭值不能解析为整数')
+
+
+def _snapshot_rows(path: Path, sites: dict[str, _Site]) -> list[dict[str, Any]]:
     rows = json.loads(
         path.read_text(encoding='utf-8'), object_pairs_hook=_unique_members
     )
     if not isinstance(rows, list):
         raise ValueError(f'{path}: expected a ParaTranz JSON array')
-    translations: dict[str, str] = {}
     seen: set[str] = set()
     for number, row in enumerate(rows, 1):
         if not isinstance(row, dict) or not isinstance(key := row.get('key'), str):
@@ -189,58 +372,70 @@ def _read_snapshot(
             raise ValueError(f'{path}: invalid stage for {key}')
         if 'context' in row and not isinstance(row['context'], str):
             raise ValueError(f'{path}: context must be a string for {key}')
-        if stage > 0 and translation != original:
-            if key in display_percent_sites:
-                if _display_percents(key, original, 'original') != _display_percents(
-                    key, translation, 'translation'
-                ):
-                    raise ValueError(f'{key}: ordered literal percentages differ')
-                if original.count('*') != translation.count('*'):
-                    raise ValueError(f'{key}: display footnote markers differ')
-            else:
-                _validate_write(key, original, translation)
-            translations[key] = translation
     missing = sites.keys() - seen
     if missing:
         example = ', '.join(sorted(missing)[:3])
         raise ValueError(f'{path}: missing {len(missing)} manifest key(s): {example}')
-    return translations
+    return rows
 
 
-def _placeholders(key: str, text: str, field: str) -> list[str]:
-    tokens: list[str] = []
-    next_percent = text.find('%')
-    while next_percent != -1:
-        match = _PERCENT.match(text, next_percent)
-        if match is None:
-            raise ValueError(f'{key}: unsupported percent sequence in {field}')
-        tokens.append(match[0])
-        next_percent = text.find('%', match.end())
-    _validate_controls(key, text, field)
-    return tokens
-
-
-def _validate_controls(key: str, text: str, field: str) -> None:
-    if _MARKUP.search(text) or any(
-        unicodedata.category(char) in {'Cc', 'Cf', 'Cs'} and char not in '\n\t'
-        for char in text
-    ):
-        raise ValueError(f'{key}: unsupported control marker in {field}')
-
-
-def _display_percents(key: str, text: str, field: str) -> list[str | None]:
-    _validate_controls(key, text, field)
-    tokens = [match[1] for match in _DISPLAY_PERCENT.finditer(text)]
-    if len(tokens) != text.count('%') or '％' in text:
-        raise ValueError(f'{key}: unsupported literal percent in {field}')
-    return tokens
+def _placeholders(key: str, text: str) -> Counter[tuple[int, str]]:
+    """Resolve ordinary, explicit and relative Java Formatter argument indexes."""
+    result: Counter[tuple[int, str]] = Counter()
+    ordinary = 0
+    previous: int | None = None
+    for match in _FORMAT.finditer(text):
+        # A word after a literal percent ("% bonus", "%, based on ...") can
+        # look like a conversion. A preceding digit alone never rules one out.
+        if (
+            match['flags'] in (' ', ', ')
+            and not (match['index'] or match['width'] or match['precision'])
+            and match.end() < len(text)
+            and text[match.end()].isascii()
+            and text[match.end()].isalpha()
+        ):
+            continue
+        conversion = match['conversion'] or match['date_conversion']
+        if conversion in '%n' and not match['date']:
+            continue
+        flags = match['flags']
+        if '<' in flags:
+            if previous is None or match['index']:
+                raise ValueError(f'{key}: 格式参数引用无效')
+            index = previous
+        elif match['index']:
+            index = int(match['index'])
+        else:
+            ordinary += 1
+            index = ordinary
+        previous = index
+        kind = 't' + conversion if match['date'] else conversion.lower()
+        result[index, kind] += 1
+    return result
 
 
 def _validate_write(key: str, original: str, translation: str) -> None:
-    if _placeholders(key, original, 'original') != _placeholders(
-        key, translation, 'translation'
+    _validate_format(key, original, translation)
+    _warn_display(key, original, translation)
+
+
+def _validate_format(key: str, original: str, translation: str) -> None:
+    if _placeholders(key, original) != _placeholders(key, translation):
+        raise ValueError(f'{key}: 格式参数的数量、类型或对应关系不一致')
+
+
+def _warn_display(key: str, original: str, translation: str) -> None:
+    # The dollar in a Formatter index (e.g. %2$s) does not introduce a game token.
+    def markers(text: str) -> Counter[str]:
+        return Counter(_MARKERS.findall(_FORMAT.sub(' ', text)))
+
+    if markers(original) != markers(translation):
+        warnings.warn(f'{key}: 变量或标签有变化，请检查', stacklevel=2)
+    if any(
+        unicodedata.category(c) in {'Cc', 'Cf', 'Cs'} and c not in '\n\t'
+        for c in translation
     ):
-        raise ValueError(f'{key}: ordered percent placeholders differ')
+        warnings.warn(f'{key}: 含特殊字符，请检查', stacklevel=2)
 
 
 def _write_output(output: Path, text: str, *inputs: Path) -> None:
@@ -266,26 +461,50 @@ def export_snapshot(
     *,
     reference_version: str,
     include_drafts: bool = False,
+    mappings: Path | None = None,
 ) -> int:
-    """Export ParaTranz JSON. Optional manifest drafts always start at stage 0."""
-    if not _GAME_VERSION.fullmatch(reference_version):
+    """首次导出可选 stage 0 草稿；已有完整快照仅刷新上下文。"""
+    if not GAME_VERSION.fullmatch(reference_version):
         raise ValueError('reference_version must be a game version such as 0.98a-RC8')
     sites = _read_manifest(manifest)
-    rows = [
-        {
-            'key': site.key,
-            'original': site.original,
-            'translation': site.draft if include_drafts else '',
-            'stage': 0,
-            'context': (
-                f'参考游戏版本：{reference_version}\n词条格式：v3\n'
-                f'中间名：{site.owner.replace("/", ".")}#{site.method}{site.descriptor}'
-            ),
+    inputs = [manifest]
+    headers = {}
+    if sites:
+        jar = next(iter(sites)).partition('#')[0]
+        if mappings is None:
+            mappings = (
+                Path(__file__).resolve().parents[2] / 'jar_pre_processing/mappings'
+            )
+        names = DisplayNames(mappings, reference_version, jar)
+        inputs.append(names.path)
+        headers = {
+            key: names.header(key, site.owner, site.method, site.descriptor)
+            for key, site in sites.items()
         }
-        for site in sites.values()
-    ]
+    if output.exists():
+        rows = _snapshot_rows(output, sites)
+        changed = False
+        for row in rows:
+            key = row['key']
+            context = merge_context(key, headers[key], row)
+            if context != row.get('context'):
+                row['context'] = context
+                changed = True
+        if not changed:
+            return len(rows)
+    else:
+        rows = [
+            {
+                'key': site.key,
+                'original': site.original,
+                'translation': site.draft if include_drafts else '',
+                'stage': 0,
+                'context': headers[site.key],
+            }
+            for site in sites.values()
+        ]
     text = json.dumps(rows, ensure_ascii=False, indent=2) + '\n'
-    _write_output(output, text, manifest)
+    _write_output(output, text, *inputs)
     return len(rows)
 
 
@@ -299,31 +518,40 @@ def import_snapshot(
 ) -> int:
     """Emit BuildShadow TSV for active changes; check the whole snapshot first.
 
-    Stage 0 and hidden entries keep the original, even if they have draft text.
-    Outside review groups, a positive stage can write an empty string (as in Jar v2).
-    If any group member would emit a write, all members must emit nonempty writes.
-    An optional reviewed binding subset permits literal percentages at those sites.
-    The pilot does not infer review status or support markup / advanced formatting.
+    Stages 1 and 5 can intentionally write empty strings.
+    If any group member changes, all members must emit writes.
+    The legacy literal-percent binding argument is validated but is not required.
     The snapshot must cover exactly the keys of the single-Jar manifest.
     """
     sites = _read_manifest(manifest)
-    approved = (
+    if literal_percent_sites is not None:
         _read_display_percent_sites(literal_percent_sites, sites)
-        if literal_percent_sites is not None
-        else set()
-    )
-    translations = _read_snapshot(snapshot, sites, approved)
+    translations = {
+        row['key']: row['translation']
+        for row in _snapshot_rows(snapshot, sites)
+        if has_translation(row['translation'], row['stage'])
+        and row['translation'] != row['original']
+    }
+    _validate_translations(sites, translations)
+    _validate_rc9_controls(sites, translations)
     if review_groups is not None:
-        for group, members in _read_review_groups(review_groups, sites).items():
+        groups = _read_review_groups(review_groups, sites)
+        for name, (_, keys) in _EXACT_LOOKUPS.items():
+            if name not in groups and keys.intersection(translations):
+                raise ValueError(f'{review_groups}: 缺少判等组 {name}')
+        for group, members in groups.items():
             if any(key in translations for key in members):
                 incomplete = ', '.join(
-                    key for key in members if not translations.get(key)
+                    key for key in members if key not in translations
                 )
                 if incomplete:
                     raise ValueError(
-                        f'{review_groups}: review group {group!r} requires nonempty '
-                        f'approved rewrites for: {incomplete}'
+                        f'{review_groups}: 联审组 {group!r} 缺少译文：{incomplete}'
                     )
+                if group in _EXACT_LOOKUPS:
+                    values = {translations[key] for key in members}
+                    if len(values) != 1 or not next(iter(values)).strip():
+                        raise ValueError(f'{review_groups}: {group} 译文必须一致且非空')
     writes = ''.join(
         site.render_write(translations[key])
         for key, site in sites.items()
@@ -346,6 +574,7 @@ def main(argv: list[str] | None = None) -> int:
     export.add_argument('output', type=Path)
     export.add_argument('--game-version', required=True)
     export.add_argument('--include-drafts', action='store_true')
+    export.add_argument('--mappings', type=Path, help='版本目录的上级映射根目录')
     load = commands.add_parser('import', help='validate a snapshot and emit writes TSV')
     load.add_argument('manifest', type=Path)
     load.add_argument('snapshot', type=Path)
@@ -362,6 +591,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.output,
                 reference_version=args.game_version,
                 include_drafts=args.include_drafts,
+                mappings=args.mappings,
             )
         else:
             count = import_snapshot(
@@ -373,7 +603,7 @@ def main(argv: list[str] | None = None) -> int:
             )
     except (OSError, ValueError) as exc:
         parser.exit(1, f'{parser.prog}: {exc}\n')
-    print(f'{args.command}: {count} entries')
+    print(f'{"导出" if args.command == "export" else "导入"}：{count} 条')
     return 0
 
 

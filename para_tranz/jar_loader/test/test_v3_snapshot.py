@@ -79,6 +79,77 @@ class SnapshotTest(unittest.TestCase):
     def put_snapshot(self, rows: object) -> None:
         self.snapshot.write_text(json.dumps(rows, ensure_ascii=False), encoding='utf-8')
 
+    def test_rc9_control_values_and_partial_fixtures(self) -> None:
+        originals = {
+            56: 'Fleet',
+            3574: 'Fleet',
+            58: 'Refit',
+            3568: 'Refit',
+            3569: 'Refit',
+            3570: 'Refit',
+            3575: 'Refit',
+            4397: 'Large',
+            4398: 'Medium',
+            4399: 'Small',
+            4400: ' Ballistic',
+            4401: ' Energy',
+            4402: ' Missile',
+            4403: ' Universal',
+            4404: ' Hybrid',
+            4405: ' Synergy',
+            4406: ' Composite',
+            4407: 'Fighter Bay',
+            4416: 'Fighter Bay',
+            4417: 'Fighter Bay',
+            3638: ' samples',
+            3654: ' samples',
+            3662: ' samples',
+            3664: ' samples',
+            3639: 'Off',
+            3655: 'Off',
+            3663: 'Off',
+            3665: 'Off',
+        }
+
+        def run(changes: dict[int, tuple[str, int]]) -> int:
+            self.put_manifest(
+                ''.join(
+                    _tsv(original, key=f'{_JAR}#{n:06}', ordinal=n)
+                    for n, original in originals.items()
+                )
+            )
+            self.put_snapshot(
+                [
+                    _row(original, *changes.get(n, ('', 0)), key=f'{_JAR}#{n:06}')
+                    for n, original in originals.items()
+                ]
+            )
+            return import_snapshot(self.manifest, self.snapshot, self.writes)
+
+        self.assertEqual(run({}), 0)
+        self.assertEqual(run({56: ('舰队', 1), 3574: ('舰队', 1)}), 2)
+        for changes in (
+            {56: ('舰队', 1)},
+            {56: ('Refit', 1), 3574: ('Refit', 1)},
+            {4416: ('甲板', 1)},
+            {4400: (' ', 1)},
+            {4401: (' Ballistic', 1)},
+            {4397: ('A', 1), 4398: ('AB', 1), 4400: ('BC', 1), 4401: ('C', 1)},
+            {
+                4407: ('Large Ballistic', 1),
+                4416: ('Large Ballistic', 1),
+                4417: ('Large Ballistic', 1),
+            },
+            {3638: (' 倍', 1)},
+            {n: (' (倍)', 1) for n in (3638, 3654, 3662, 3664)},
+            {n: (' 倍２', 1) for n in (3638, 3654, 3662, 3664)},
+            {n: (' 倍2', 1) for n in (3638, 3654, 3662, 3664)},
+            {n: ('0 samples', 1) for n in (3639, 3655, 3663, 3665)},
+            {n: ('', 1) for n in (3639, 3655, 3663, 3665)},
+        ):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                run(changes)
+
     def test_export_uses_issue_context_and_drafts_never_approve_themselves(
         self,
     ) -> None:
@@ -86,8 +157,9 @@ class SnapshotTest(unittest.TestCase):
         self.put_manifest(_tsv(original, '旧稿'))
         expected = _row(original, '', 0)
         expected['context'] = (
-            f'参考游戏版本：{_VERSION}\n词条格式：v3\n'
-            f'中间名：shadow.starfarer_obf.class_000551#method_000914{_DESCRIPTOR}'
+            f'版本：{_VERSION}/v3\n'
+            '中间名：starfarer_obf.class_000551#method_000914\n'
+            '原始名：com.fs.starfarer.ui.newui.FleetMemberRecoveryDialog.addToList'
         )
         self.assertEqual(
             export_snapshot(self.manifest, self.snapshot, reference_version=_VERSION), 1
@@ -96,6 +168,7 @@ class SnapshotTest(unittest.TestCase):
             json.loads(self.snapshot.read_text(encoding='utf-8')), [expected]
         )
         self.assertIn('未知'.encode(), self.snapshot.read_bytes())
+        self.snapshot = self.root / 'draft.json'
         export_snapshot(
             self.manifest,
             self.snapshot,
@@ -106,8 +179,72 @@ class SnapshotTest(unittest.TestCase):
         self.assertEqual(
             json.loads(self.snapshot.read_text(encoding='utf-8')), [expected]
         )
-        self.assertEqual(import_snapshot(self.manifest, self.snapshot, self.writes), 0)
-        self.assertEqual(self.writes.read_bytes(), b'')
+        self.assertEqual(import_snapshot(self.manifest, self.snapshot, self.writes), 1)
+        self.assertEqual(
+            self.writes.read_bytes(), _tsv(original, '旧稿').encode('utf-8')
+        )
+
+    def test_refresh_exact_overload_and_unknown_notes_is_lossless(self):
+        self.put_manifest(_tsv('Name'))
+        folder = self.root / _VERSION / 'windows/display'
+        folder.mkdir(parents=True)
+        tiny = folder / f'{_JAR}.tiny'
+        prefix = (
+            'tiny\t2\t0\tobf\tintermediary\n'
+            'c\tgame/B\tshadow/starfarer_obf/class_000115\n'
+            f'c\tgame/A$1\t{_OWNER}\n'
+            '\tm\t()V\tother\tmethod_000914\n'
+        )
+        method = '\tm\t(Lgame/B;Ljava/util/List;)V\tÔ$0\tmethod_000914\n'
+        header = (
+            '版本：0.98.5a-RC9/v3\n中间名：starfarer_obf.class_000551#method_000914\n'
+            '原始名：game.A$1.Ô$0'
+        )
+        note = '\r\n疑问说明：保留\n\n人工行  \n原始名：附注'
+
+        def refresh():
+            export_snapshot(
+                self.manifest,
+                self.snapshot,
+                reference_version=_VERSION,
+                mappings=self.root,
+            )
+
+        for old in [
+            '参考游戏版本：0.98a-RC8\r\n词条格式：v3\r\n'
+            '中间名：shadow.starfarer_obf.class_000551#method_000914()V',
+            header.replace(_VERSION, '0.98a-RC8').replace('Ô$0', 'for.new'),
+            '版本：0.98a-RC8/v3\n中间名：人工注释\n原始名：请保留',
+        ]:
+            row = _row('Name', '名称', 2) | {
+                'context': old + note,
+                'id': 7,
+                'comments': ['a'],
+            }
+            self.put_snapshot([row])
+            before = self.snapshot.read_bytes()
+            for bad in [
+                prefix,
+                prefix + method * 2,
+                prefix + method.replace('game/B', 'game/C'),
+            ]:
+                tiny.write_text(bad, encoding='utf-8')
+                with self.assertRaises(ValueError):
+                    refresh()
+                self.assertEqual(self.snapshot.read_bytes(), before)
+            tiny.write_text(prefix + method, encoding='utf-8')
+            import_snapshot(self.manifest, self.snapshot, self.writes)
+            expected = self.writes.read_bytes()
+            refresh()
+            once = self.snapshot.read_bytes()
+            extra = '\n' + old if '人工注释' in old else ''
+            self.assertEqual(
+                json.loads(once), [row | {'context': header + extra + note}]
+            )
+            refresh()
+            self.assertEqual(self.snapshot.read_bytes(), once)
+            import_snapshot(self.manifest, self.snapshot, self.writes)
+            self.assertEqual(self.writes.read_bytes(), expected)
 
     def test_import_matches_buildshadow_columns_and_manifest_order(self) -> None:
         original = ' %s has %d units at %f (100%%).\n'
@@ -129,22 +266,6 @@ class SnapshotTest(unittest.TestCase):
                 + _tsv('OK', '确定', key=_OTHER, ordinal=48, method='<init>')
             ).encode('utf-8'),
         )
-
-    def test_stage_zero_hidden_and_no_op_are_omitted_but_empty_write_is_allowed(
-        self,
-    ) -> None:
-        for stage, translation, expected in (
-            (0, '{不受支持的草稿} %z', ''),
-            (-1, '{隐藏条目}', ''),
-            (3, 'Name', ''),
-            (1, '', _tsv('Name')),
-        ):
-            with self.subTest(stage=stage, translation=translation):
-                self.put_manifest(_tsv('Name', '有旧译'))
-                self.put_snapshot([_row('Name', translation, stage)])
-                count = import_snapshot(self.manifest, self.snapshot, self.writes)
-                self.assertEqual(count, int(bool(expected)))
-                self.assertEqual(self.writes.read_bytes(), expected.encode('utf-8'))
 
     def test_invalid_snapshot_keys_or_original_do_not_replace_output(self) -> None:
         self.put_manifest(_tsv(' Name\n') + _tsv('OK', key=_OTHER, ordinal=123))
@@ -188,124 +309,6 @@ class SnapshotTest(unittest.TestCase):
             import_snapshot(self.manifest, self.snapshot, self.writes)
         self.assertFalse(self.writes.exists())
 
-    def test_unsupported_placeholders_and_controls_fail_even_when_preserved(
-        self,
-    ) -> None:
-        for original, translation, error in (
-            ('%s %d', '%d %s', 'placeholders differ'),
-            ('%s %s', '%s', 'placeholders differ'),
-            ('%s', '%s %%', 'placeholders differ'),
-            ('%d', '', 'placeholders differ'),
-            ('%1$s Name', '%1$s 名称', 'unsupported percent sequence'),
-            ('100%', '全部，100%', 'unsupported percent sequence'),
-            ('Name', '%some 名称', 'unsupported percent sequence'),
-            ('%%s Name', '%%s 名称', 'unsupported percent sequence'),
-            ('{Name}', '{名称}', 'unsupported control marker in original'),
-            ('Name', '{名称}', 'unsupported control marker in translation'),
-            ('Name^n', '名称^n', 'unsupported control marker'),
-            (r'Name\n', r'名称\n', 'unsupported control marker'),
-            ('<b>Name</b>', '<b>名称</b>', 'unsupported control marker'),
-            ('$person Name', '$person 名称', 'unsupported control marker'),
-            ('Name [red]', '名称 [red]', 'unsupported control marker'),
-            ('Name\x01', '名称\x01', 'unsupported control marker'),
-        ):
-            with self.subTest(original=original, translation=translation):
-                self.put_manifest(_tsv(original))
-                self.put_snapshot([_row(original, translation)])
-                with self.assertRaisesRegex(ValueError, error):
-                    import_snapshot(self.manifest, self.snapshot, self.writes)
-                self.assertFalse(self.writes.exists())
-
-    def test_literal_percent_policy_only_applies_to_exact_approved_sites(self) -> None:
-        original = 'Damage +20% and -5.5%'
-        percent = self.root / 'literal-percent.tsv'
-        percent.write_text(_binding(original), encoding='utf-8')
-        self.put_manifest(_tsv(original) + _tsv(original, key=_OTHER, ordinal=123))
-        self.put_snapshot(
-            [
-                _row(original, '伤害 +20% 和 -5.5%'),
-                _row(original, '另一词条 +20% 和 -5.5%', 0, key=_OTHER),
-            ]
-        )
-        with self.assertRaisesRegex(ValueError, 'unsupported percent sequence'):
-            import_snapshot(self.manifest, self.snapshot, self.writes)
-        self.assertEqual(
-            import_snapshot(
-                self.manifest, self.snapshot, self.writes, literal_percent_sites=percent
-            ),
-            1,
-        )
-        self.assertEqual(
-            self.writes.read_bytes(), _tsv(original, '伤害 +20% 和 -5.5%').encode()
-        )
-        self.put_snapshot(
-            [
-                _row(original, '伤害 +20% 和 -5.5%'),
-                _row(original, '另一词条 +20% 和 -5.5%', key=_OTHER),
-            ]
-        )
-        with self.assertRaisesRegex(ValueError, f'{_OTHER}: unsupported percent'):
-            import_snapshot(
-                self.manifest, self.snapshot, self.writes, literal_percent_sites=percent
-            )
-        self.assertEqual(
-            self.writes.read_bytes(), _tsv(original, '伤害 +20% 和 -5.5%').encode()
-        )
-
-    def test_literal_percent_preserves_values_order_and_a_leading_suffix(self) -> None:
-        percent = self.root / 'literal-percent.tsv'
-        for original, translation, error in (
-            ('% bonus', '% 增益', None),
-            ('% bonus', '增益 %', 'unsupported literal percent'),
-            ('% bonus', '25% 增益', 'ordered literal percentages differ'),
-            ('25% bonus', '% 增益', 'ordered literal percentages differ'),
-            (
-                '+25% bonus then -10%',
-                '-10% 后 +25% 增益',
-                'ordered literal percentages differ',
-            ),
-            ('+25% bonus', '-25% 增益', 'ordered literal percentages differ'),
-            ('+25% bonus', '+25％ 增益', 'unsupported literal percent'),
-            ('25% bonus', '25%% 增益', 'unsupported literal percent'),
-            ('25% bonus', '25%s 增益', 'unsupported literal percent'),
-            ('25% bonus', '{25%} 增益', 'unsupported control marker'),
-            ('25% bonus', '25% $bonus', 'unsupported control marker'),
-            ('25% bonus*', '25% 增益', 'display footnote markers differ'),
-            ('30-40% hull', '船体 30-40%', None),
-            ('1.5-2.5% hull', '船体 1.5-2.5%', None),
-            ('30-40% hull', '船体 31-40%', 'ordered literal percentages differ'),
-            ('30-40% hull', '船体 40-30%', 'ordered literal percentages differ'),
-            ('30-40% hull', '船体 40%', 'ordered literal percentages differ'),
-            ('30-40% hull', '船体 30-40%s', 'unsupported literal percent'),
-            ('30-40% hull', '船体 %30-40d', 'unsupported literal percent'),
-            ('30-40% hull', '船体 20-30-40%', 'unsupported literal percent'),
-            ('% bonus', '%+4d 增益', 'unsupported literal percent'),
-        ):
-            with self.subTest(original=original, translation=translation):
-                self.put_manifest(_tsv(original))
-                self.put_snapshot([_row(original, translation)])
-                percent.write_text(_binding(original), encoding='utf-8')
-                self.writes.write_bytes(b'previous success')
-                if error is None:
-                    self.assertEqual(
-                        import_snapshot(
-                            self.manifest,
-                            self.snapshot,
-                            self.writes,
-                            literal_percent_sites=percent,
-                        ),
-                        1,
-                    )
-                else:
-                    with self.assertRaisesRegex(ValueError, error):
-                        import_snapshot(
-                            self.manifest,
-                            self.snapshot,
-                            self.writes,
-                            literal_percent_sites=percent,
-                        )
-                    self.assertEqual(self.writes.read_bytes(), b'previous success')
-
     def test_invalid_literal_percent_policy_fails_even_for_drafts(self) -> None:
         original = '25% bonus'
         percent = self.root / 'literal-percent.tsv'
@@ -340,106 +343,126 @@ class SnapshotTest(unittest.TestCase):
             )
         self.assertEqual(percent.read_text(encoding='utf-8'), binding)
 
+    def test_cross_method_lookup_requires_all_three_exact_values(self) -> None:
+        for group, original, ids in (
+            ('fleet-casualty-zero', 'no', (575, 564, 565)),
+            (
+                'usurpers-caden-fleet-name',
+                "Lion's Guard Grand Armada",
+                (1853, 4971, 4972),
+            ),
+            (
+                'usurpers-hyder-fleet-name',
+                'Askonia System Defense Armada',
+                (1854, 4969, 4970),
+            ),
+        ):
+            keys = [f'starfarer.api.jar#{n:06}' for n in ids]
+            self.put_manifest(
+                ''.join(_tsv(original, key=k, ordinal=i) for i, k in enumerate(keys))
+            )
+            members = [f'{group}\t{k}\n' for k in keys]
+            self.groups.write_text(_GROUP_HEADER + ''.join(members), encoding='utf-8')
+
+            def run(values: tuple[str, str, str]) -> int:
+                self.put_snapshot(
+                    [
+                        _row(original, value, 0, key=k)
+                        for k, value in zip(keys, values, strict=True)
+                    ]
+                )
+                return import_snapshot(
+                    self.manifest, self.snapshot, self.writes, review_groups=self.groups
+                )
+
+            self.assertEqual(run(('', '', '')), 0)
+            self.assertEqual(run(('甲', '甲', '甲')), 3)
+            saved = self.writes.read_bytes()
+            for values in (
+                ('甲', '', ''),
+                ('', '甲', '甲'),
+                ('甲', '甲', '甲 '),
+                ('　', '　', '　'),
+            ):
+                with (
+                    self.subTest(group=group, values=values),
+                    self.assertRaisesRegex(ValueError, group),
+                ):
+                    run(values)
+                self.assertEqual(self.writes.read_bytes(), saved)
+            self.groups.write_text(
+                _GROUP_HEADER + ''.join(members[:2]), encoding='utf-8'
+            )
+            with self.assertRaisesRegex(ValueError, group):
+                run(('甲', '甲', '甲'))
+
+    def test_tutorial_deploy_requires_exact_button_text_before_publish(self) -> None:
+        lookup, button = f'{_JAR}#004217', f'{_JAR}#004887'
+        table = (
+            Path(__file__).resolve().parents[2] / 'jar_v3/review_groups' / f'{_JAR}.tsv'
+        )
+        rows = [
+            line
+            for line in table.read_text(encoding='utf-8').splitlines()
+            if line.startswith('tutorial-deploy\t')
+        ]
+        self.assertCountEqual(rows, [f'tutorial-deploy\t{k}' for k in (lookup, button)])
+        self.groups.write_text(_GROUP_HEADER + '\n'.join(rows), encoding='utf-8')
+        self.put_manifest(
+            _tsv('Deploy', key=lookup) + _tsv('Deploy', key=button, ordinal=340)
+        )
+
+        def run() -> int:
+            return import_snapshot(
+                self.manifest, self.snapshot, self.writes, review_groups=self.groups
+            )
+
+        for stage, count in ((0, 2), (1, 2)):
+            self.put_snapshot(
+                [_row('Deploy', '出击', stage, key=k) for k in (lookup, button)]
+            )
+            self.assertEqual(run(), count)
+        saved = self.writes.read_bytes()
+        for left, right in (
+            ('', ''),
+            ('部署', '出击'),
+            ('部署', '部署 '),
+            ('deploy', 'DEPLOY'),
+            ('\u3000', '\u3000'),
+            ('Deploy', '部署'),
+            ('部署', 'Deploy'),
+        ):
+            with self.subTest(left=left, right=right):
+                self.put_snapshot(
+                    [
+                        _row('Deploy', left, key=lookup),
+                        _row('Deploy', right, key=button),
+                    ]
+                )
+                with self.assertRaisesRegex(ValueError, 'tutorial-deploy'):
+                    run()
+                self.assertEqual(self.writes.read_bytes(), saved)
+
+        self.put_snapshot([_row('Deploy', '部署', key=k) for k in (lookup, button)])
+        self.groups.write_text(_GROUP_HEADER + rows[0], encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'tutorial-deploy'):
+            run()
+        self.groups.write_text(_GROUP_HEADER + '\n'.join(rows), encoding='utf-8')
+        self.put_manifest(
+            _tsv('Deploy', key=lookup) + _tsv('DEPLOY', key=button, ordinal=340)
+        )
+        self.put_snapshot(
+            [_row('Deploy', '部署', key=lookup), _row('DEPLOY', '部署', key=button)]
+        )
+        with self.assertRaisesRegex(ValueError, 'tutorial-deploy'):
+            run()
+        self.assertEqual(self.writes.read_bytes(), saved)
+
     def put_review_group(self) -> None:
         self.groups.write_text(
             f'{_GROUP_HEADER}body-highlight\t{_KEY}\nbody-highlight\t{_OTHER}\n',
             encoding='utf-8',
         )
-
-    def test_review_groups_accept_complete_and_ignore_inactive_groups(self) -> None:
-        first_only = _tsv('Other', '其他', key=_UNGROUPED, ordinal=124)
-        self.put_manifest(
-            _tsv('Name') + _tsv('OK', key=_OTHER, ordinal=123) + first_only
-        )
-        self.put_review_group()
-        ungrouped = _row('Other', '其他', key=_UNGROUPED)
-        for stage, translation, other_stage in (
-            (0, '{草稿}', 0),
-            (-1, '{隐藏}', -1),
-            (2, 'Name', 0),
-        ):
-            with self.subTest(stage=stage):
-                rows = [
-                    _row('Name', translation, stage),
-                    _row('OK', '确认', other_stage, key=_OTHER),
-                ]
-                self.put_snapshot([*rows, {**ungrouped, 'stage': 0}])
-                self.assertEqual(
-                    import_snapshot(
-                        self.manifest,
-                        self.snapshot,
-                        self.writes,
-                        review_groups=self.groups,
-                    ),
-                    0,
-                )
-                self.assertEqual(self.writes.read_bytes(), b'')
-                self.put_snapshot([*rows, ungrouped])
-                self.assertEqual(
-                    import_snapshot(
-                        self.manifest,
-                        self.snapshot,
-                        self.writes,
-                        review_groups=self.groups,
-                    ),
-                    1,
-                )
-                self.assertEqual(self.writes.read_bytes(), first_only.encode('utf-8'))
-        self.put_snapshot(
-            [_row('OK', '确认', 9, key=_OTHER), ungrouped, _row('Name', '名称', 3)]
-        )
-        self.assertEqual(
-            import_snapshot(
-                self.manifest, self.snapshot, self.writes, review_groups=self.groups
-            ),
-            3,
-        )
-        self.assertEqual(
-            self.writes.read_text(encoding='utf-8'),
-            _tsv('Name', '名称')
-            + _tsv('OK', '确认', key=_OTHER, ordinal=123)
-            + first_only,
-        )
-
-    def test_incomplete_review_group_never_replaces_output(self) -> None:
-        self.put_manifest(
-            _tsv('Name')
-            + _tsv('OK', key=_OTHER, ordinal=123)
-            + _tsv('Other', key=_UNGROUPED, ordinal=124)
-        )
-        self.put_review_group()
-        self.writes.write_bytes(b'previous success')
-        for stage, translation in ((0, '确认'), (-1, '确认'), (2, 'OK'), (2, '')):
-            with self.subTest(stage=stage, translation=translation):
-                self.put_snapshot(
-                    [
-                        _row('Name', '名称'),
-                        _row('OK', translation, stage, key=_OTHER),
-                        _row('Other', '其他', key=_UNGROUPED),
-                    ]
-                )
-                with self.assertRaisesRegex(
-                    ValueError, rf"review group 'body-highlight'.*{_OTHER}"
-                ):
-                    import_snapshot(
-                        self.manifest,
-                        self.snapshot,
-                        self.writes,
-                        review_groups=self.groups,
-                    )
-                self.assertEqual(self.writes.read_bytes(), b'previous success')
-
-    def test_only_approved_empty_member_also_triggers_group(self) -> None:
-        self.put_manifest(_tsv('Name') + _tsv('OK', key=_OTHER, ordinal=123))
-        self.put_snapshot([_row('Name', ''), _row('OK', '确认', 0, key=_OTHER)])
-        self.put_review_group()
-        with self.assertRaisesRegex(ValueError, rf'nonempty.*{_KEY}.*{_OTHER}'):
-            import_snapshot(
-                self.manifest, self.snapshot, self.writes, review_groups=self.groups
-            )
-        self.assertFalse(self.writes.exists())
-        self.assertEqual(import_snapshot(self.manifest, self.snapshot, self.writes), 1)
-        self.assertEqual(self.writes.read_bytes(), _tsv('Name').encode('utf-8'))
 
     def test_invalid_review_group_table_fails_even_for_drafts(self) -> None:
         self.put_manifest(_tsv('Name') + _tsv('OK', key=_OTHER, ordinal=123))
@@ -472,47 +495,187 @@ class SnapshotTest(unittest.TestCase):
                     )
                 self.assertFalse(self.writes.exists())
 
-    def test_review_group_cli_composes_with_literal_percent_and_protects_input(
-        self,
-    ) -> None:
-        original = '25% bonus'
-        self.put_manifest(_tsv(original) + _tsv('OK', key=_OTHER, ordinal=123))
-        self.put_snapshot([_row(original, '25% 增益'), _row('OK', '确认', key=_OTHER)])
-        percent = self.root / 'literal-percent.tsv'
-        percent.write_text(_binding(original), encoding='utf-8')
+    def test_intentional_empty_is_a_write_not_a_missing_member(self):
+        self.put_manifest(_tsv('The ') + _tsv('Name', key=_OTHER, ordinal=123))
         self.put_review_group()
-        with self.assertRaisesRegex(ValueError, 'unsupported percent sequence'):
+        for stage in (-1, 0, 1, 2, 3, 5, 9):
+            self.put_snapshot(
+                [_row('The ', '', stage), _row('Name', ' ', 0, key=_OTHER)]
+            )
+            args = self.manifest, self.snapshot, self.writes
+            self.assertEqual(import_snapshot(*args), 2 if stage in (1, 5) else 1)
+            expected = (_tsv('The ', '') if stage in (1, 5) else '') + _tsv(
+                'Name', ' ', key=_OTHER, ordinal=123
+            )
+            self.assertEqual(self.writes.read_bytes(), expected.encode())
+            if stage in (1, 5):
+                self.assertEqual(import_snapshot(*args, review_groups=self.groups), 2)
+            else:
+                with self.assertRaisesRegex(ValueError, '缺少译文'):
+                    import_snapshot(*args, review_groups=self.groups)
+        self.put_manifest(_tsv('Amount %s'))
+        self.put_snapshot([_row('Amount %s', '', 5)])
+        with self.assertRaisesRegex(ValueError, '格式参数'):
+            import_snapshot(self.manifest, self.snapshot, self.writes)
+
+    def test_all_stages_use_nonempty_translation(self) -> None:
+        self.put_manifest(_tsv('新版 %s'))
+        for stage in (-1, 0, 1, 2, 3, 5, 9):
+            with self.subTest(stage=stage):
+                self.put_snapshot([_row('新版 %s', '旧译 %s', stage)])
+                self.assertEqual(
+                    import_snapshot(self.manifest, self.snapshot, self.writes), 1
+                )
+                self.assertEqual(
+                    self.writes.read_bytes(), _tsv('新版 %s', '旧译 %s').encode()
+                )
+        for translation in ('', '新版 %s'):
+            self.put_snapshot([_row('新版 %s', translation, 2)])
+            self.assertEqual(
+                import_snapshot(self.manifest, self.snapshot, self.writes), 0
+            )
+            self.assertEqual(self.writes.read_bytes(), b'')
+
+    def test_format_arguments_and_display_markers(self) -> None:
+        for original, translation in (
+            ('%1$s %2$d', '%2$d %1$s'),
+            ('%40s %d', '%1$40s %2$d'),
+            ('%s %<s', '%1$s %1$s'),
+            ('100% bonus', '100% 增益'),
+            ('% bonus', '% 增益'),
+            ('%, based on current hard flux level*', '% 所受到的 EMP 损害'),
+            ('100%% %s', '数值 100%% %s'),
+            ('{value}', '{值'),
+            ('[C] name', '[C] 名称'),
+        ):
+            with self.subTest(original=original):
+                self.put_manifest(_tsv(original))
+                self.put_snapshot([_row(original, translation, 0)])
+                self.assertEqual(
+                    import_snapshot(self.manifest, self.snapshot, self.writes), 1
+                )
+        for original, translation in (
+            ('%s %d', '%s'),
+            ('%s', '%d'),
+            ('%1$s %2$d', '%2$s %1$d'),
+            ('%s %s', '%1$s'),
+            ('1%s', '1'),
+            ('50%2$d', '50'),
+            ('2%,d', '2'),
+            ('% 4days', '天'),
+            ('%1$ dHP', 'HP'),
+            ('100%% %s', '100%%'),
+        ):
+            with self.subTest(original=original, translation=translation):
+                self.put_manifest(_tsv(original))
+                self.put_snapshot([_row(original, translation, 0)])
+                self.writes.write_bytes(b'previous')
+                with self.assertRaisesRegex(ValueError, '格式参数'):
+                    import_snapshot(self.manifest, self.snapshot, self.writes)
+                self.assertEqual(self.writes.read_bytes(), b'previous')
+
+    def test_only_verified_concatenations_share_format_arguments(self) -> None:
+        for owner, method, desc, ids, ordinals, source, target in (
+            (
+                '000236',
+                '000617',
+                '()Ljava/lang/String;',
+                (2420, 2421, 2422),
+                (37, 39, 41),
+                ('amount %s ', 'price ', 'of %s'),
+                ('数量 %s ', '单价 %s ', '结束'),
+            ),
+            (
+                '000238',
+                '000628',
+                '(Ljava/lang/String;Ljava/lang/Object;)V',
+                (2460, 2461),
+                (68, 73),
+                ('help ', 'costs %s of %s'),
+                ('花 %s 帮', '，现有 %s'),
+            ),
+        ):
+            keys = [f'starfarer.api.jar#{n:06}' for n in ids]
+            manifest = ''.join(
+                _tsv(text, key=key, ordinal=ordinal, method=f'method_{method}')
+                .replace(_OWNER, f'shadow/starfarer_api/class_{owner}')
+                .replace(_DESCRIPTOR, desc)
+                for text, key, ordinal in zip(source, keys, ordinals, strict=True)
+            )
+            self.put_manifest(manifest)
+            rows = [
+                _row(a, b, 0, key=k)
+                for a, b, k in zip(source, target, keys, strict=True)
+            ]
+            self.put_snapshot(rows[::-1])
+            self.assertEqual(
+                import_snapshot(self.manifest, self.snapshot, self.writes), len(keys)
+            )
+            before = self.writes.read_bytes()
+            for replacement in (
+                '',
+                '缺少参数',
+                '重复 %s %s',
+                '错误 %d',
+                '重复索引 %1$s',
+            ):
+                self.put_snapshot(
+                    [*rows[:-2], dict(rows[-2], translation=replacement), rows[-1]]
+                )
+                with (
+                    self.subTest(key=keys[-2], replacement=replacement),
+                    self.assertRaisesRegex(ValueError, '格式参数'),
+                ):
+                    import_snapshot(self.manifest, self.snapshot, self.writes)
+                self.assertEqual(self.writes.read_bytes(), before)
+            self.put_snapshot(rows)
+            self.put_manifest(manifest.replace(f'\t{ordinals[0]}\t', '\t999\t'))
+            with self.assertRaisesRegex(ValueError, '格式参数'):
+                import_snapshot(self.manifest, self.snapshot, self.writes)
+            self.assertEqual(self.writes.read_bytes(), before)
+
+    def test_colony_header_formats_stability_as_the_third_argument(self) -> None:
+        first, last = f'{_JAR}#000581', f'{_JAR}#000582'
+        manifest = _tsv('size %s %s', key=first, ordinal=79) + _tsv(
+            'stability %s', key=last, ordinal=83
+        )
+        self.put_manifest(
+            manifest.replace(_OWNER, 'shadow/starfarer_obf/class_000057')
+            .replace('method_000914', 'method_000126')
+            .replace(_DESCRIPTOR, '(Z)V')
+        )
+        for suffix in ('稳定性 %3$40s', '稳定性 %1$s', '稳定性 %s'):
+            self.put_snapshot(
+                [
+                    _row('size %s %s', '%2$s 规模 %1$s', key=first),
+                    _row('stability %s', suffix, key=last),
+                ]
+            )
+            if '3$' in suffix:
+                self.assertEqual(
+                    import_snapshot(self.manifest, self.snapshot, self.writes), 2
+                )
+            else:
+                with self.assertRaisesRegex(ValueError, '格式参数'):
+                    import_snapshot(self.manifest, self.snapshot, self.writes)
+
+    def test_review_group_uses_all_stages_and_is_atomic(self) -> None:
+        self.put_manifest(_tsv('Name') + _tsv('OK', key=_OTHER, ordinal=123))
+        self.put_review_group()
+        self.put_snapshot([_row('Name', '名称', 0), _row('OK', '确认', 2, key=_OTHER)])
+        self.assertEqual(
+            import_snapshot(
+                self.manifest, self.snapshot, self.writes, review_groups=self.groups
+            ),
+            2,
+        )
+        before = self.writes.read_bytes()
+        self.put_snapshot([_row('Name', '名称', 0), _row('OK', '', 2, key=_OTHER)])
+        with self.assertRaisesRegex(ValueError, '联审组'):
             import_snapshot(
                 self.manifest, self.snapshot, self.writes, review_groups=self.groups
             )
-        self.assertFalse(self.writes.exists())
-        with redirect_stdout(StringIO()) as stdout:
-            self.assertEqual(
-                main(
-                    [
-                        'import',
-                        str(self.manifest),
-                        str(self.snapshot),
-                        str(self.writes),
-                        '--literal-percent-sites',
-                        str(percent),
-                        '--review-groups',
-                        str(self.groups),
-                    ]
-                ),
-                0,
-            )
-        self.assertIn('2 entries', stdout.getvalue())
-        group_input = self.groups.read_bytes()
-        with self.assertRaisesRegex(ValueError, 'output must be distinct'):
-            import_snapshot(
-                self.manifest,
-                self.snapshot,
-                self.groups,
-                literal_percent_sites=percent,
-                review_groups=self.groups,
-            )
-        self.assertEqual(self.groups.read_bytes(), group_input)
+        self.assertEqual(self.writes.read_bytes(), before)
 
     def test_invalid_manifest_is_rejected_on_export(self) -> None:
         row = _tsv('Name')
@@ -558,7 +721,7 @@ class SnapshotTest(unittest.TestCase):
                 ),
                 0,
             )
-        self.assertEqual(self.writes.read_bytes(), b'')
+        self.assertEqual(self.writes.read_bytes(), _tsv('Name', '草稿').encode('utf-8'))
         self.assertEqual(
             {path.name for path in self.root.iterdir()},
             {self.manifest.name, self.snapshot.name, self.writes.name},

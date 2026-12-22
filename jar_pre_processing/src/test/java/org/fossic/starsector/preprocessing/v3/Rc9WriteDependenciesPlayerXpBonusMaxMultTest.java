@@ -7,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -51,9 +53,11 @@ final class Rc9WriteDependenciesPlayerXpBonusMaxMultTest {
     @Test
     void acceptsAllFourMembersTogetherInValidateAndStandalone() throws Exception {
         prepare(VALID_GROUP);
-        assertDoesNotThrow(this::validate);
-        assertDoesNotThrow(() -> Rc9WriteDependencies.requireStandalone(
+        String errValidate = captureErr(this::validate);
+        String errStandalone = captureErr(() -> Rc9WriteDependencies.requireStandalone(
                 OrdinaryShadowMain.readManifest(tiny(), manifest(OBF_JAR), OBF_JAR)));
+        assertFalse(errValidate.contains("SS_WARN:"), errValidate);
+        assertFalse(errStandalone.contains("SS_WARN:"), errStandalone);
     }
 
     @Test
@@ -78,10 +82,10 @@ final class Rc9WriteDependenciesPlayerXpBonusMaxMultTest {
     }
 
     @Test
-    void rejectsInvalidSpacesBracesPlaceholdersAndMultiplierWords() throws Exception {
-        Map<String, List<String>> invalidById = Map.of(
-                "003077", List.of("", " ", " 三倍", "{三倍}", "两倍"),
-                "003078", List.of("", " ", "四倍 ", "{四倍}", "三倍"),
+    void warnsOnSpacesBracesAndSentenceStyleAndRejectsPlaceholdersOrMistranslatedMultipliers() throws Exception {
+        Map<String, List<String>> warningById = Map.of(
+                "003077", List.of(" 三倍", "{三倍}", "3倍", "增至三倍"),
+                "003078", List.of("四倍 ", "{四倍}", "4倍", "增至四倍"),
                 "003079", List.of(
                         "到达最高等级后，额外经验会将您的经验获得提高至原来的%s。",
                         "到达最高等级后，额外经验会将您的经验获得提高至原来的 %s。",
@@ -89,14 +93,42 @@ final class Rc9WriteDependenciesPlayerXpBonusMaxMultTest {
                         "到达最高等级后，额外经验会将您的经验获得提高至原来的\u00a0%s\u00a0。",
                         "到达最高等级后，额外经验会将您的经验获得提高至原来的  %s 。",
                         "到达最高等级后，额外经验会将您的经验获得提高至原来的 {%s} 。",
-                        "到达最高等级后，额外经验会将您的经验获得提高至原来的 %d 。",
+                        "到达最高等级后，额外经验会将您的经验获得提高至原来的 {%s}。",
                         "到达最高等级后，额外经验会将您的经验获取量提高至 %s 。"),
                 "003080", List.of(
                         "到达最高等级后，额外经验会将您的经验获取量提高至%s。",
                         "到达最高等级后，额外经验会将您的经验获取量提高至 %s。",
                         "到达最高等级后，额外经验会将您的经验获取量提高至%s 。",
                         "到达最高等级后，额外经验会将您的经验获取量提高至 {%s} 。",
+                        "到达最高等级后，额外经验会将您的经验获取量提高至 {%s}。",
                         "到达最高等级后，额外经验会将您的经验获得提高至原来的 %s 。"));
+        for (var entry : warningById.entrySet()) {
+            var orig = VALID_GROUP.get(entry.getKey());
+            for (var warnTr : entry.getValue()) {
+                var rows = new LinkedHashMap<>(VALID_GROUP);
+                rows.put(entry.getKey(), new Entry(orig.id(), orig.ordinal(), orig.original(), warnTr));
+                prepare(rows);
+                String err = captureErr(this::validate);
+                assertTrue(err.contains("SS_WARN: " + OBF_JAR + "#" + entry.getKey()), err);
+            }
+        }
+
+        Map<String, List<String>> invalidById = Map.of(
+                "003077", List.of("", " ", "两倍", "二倍", "四倍", "2倍", "4倍", "双倍", "翻倍", "30倍", "十三倍", "13倍", "很多"),
+                "003078", List.of("", " ", "三倍", "两倍", "五倍", "3倍", "5倍", "双倍", "40倍", "十四倍", "14倍", "很多"),
+                "003079", List.of(
+                        " ",
+                        "到达最高等级后，额外经验会将您的经验获得提高至原来的 %d 。",
+                        "到达最高等级后，额外经验会将您的经验获得提高至原来的 %2$s 。",
+                        "到达最高等级后，额外经验会将您的经验获得提高至原来的 %s %s 。",
+                        "到达最高等级后，额外经验会将您的经验获得提高至原来的 100% %s 。",
+                        "到达最高等级后，额外经验会将您的经验获得提高。"),
+                "003080", List.of(
+                        " ",
+                        "到达最高等级后，额外经验会将您的经验获取量提高至 %d 。",
+                        "到达最高等级后，额外经验会将您的经验获取量提高至 %2$s 。",
+                        "到达最高等级后，额外经验会将您的经验获取量提高至 100% %s 。",
+                        "到达最高等级后，额外经验会将您的经验获取量提高。"));
         for (var entry : invalidById.entrySet()) {
             var orig = VALID_GROUP.get(entry.getKey());
             for (var badTr : entry.getValue()) {
@@ -107,6 +139,39 @@ final class Rc9WriteDependenciesPlayerXpBonusMaxMultTest {
                 assertTrue(error.getMessage().contains("player-xp-bonus-max-mult"), error.getMessage());
                 assertTrue(error.getMessage().contains("#" + entry.getKey()), error.getMessage());
             }
+        }
+    }
+
+    @Test
+    void acceptsValidIndexedWidthAndEscapedPercentOnSentenceEntries() throws Exception {
+        var rows = new LinkedHashMap<>(VALID_GROUP);
+        rows.put("003079", new Entry("003079", 296, VALID_GROUP.get("003079").original(),
+                "到达最高等级后，额外经验会将您的经验获得提高至原来的 %1$s 。"));
+        rows.put("003080", new Entry("003080", 309, VALID_GROUP.get("003080").original(),
+                "到达最高等级后，额外经验会将您的经验获取量提高至 %40s 。"));
+        prepare(rows);
+        assertFalse(captureErr(this::validate).contains("SS_WARN:"));
+
+        rows.put("003079", new Entry("003079", 296, VALID_GROUP.get("003079").original(),
+                "到达最高等级后，额外经验（100%%）会将您的经验获得提高至原来的 %1$40s 。"));
+        prepare(rows);
+        assertTrue(captureErr(this::validate).contains("SS_WARN: " + OBF_JAR + "#003079"));
+    }
+
+    @FunctionalInterface
+    private interface ThrowingRunnable {
+        void run() throws Exception;
+    }
+
+    private static String captureErr(ThrowingRunnable action) throws Exception {
+        var previous = System.err;
+        var buffer = new ByteArrayOutputStream();
+        try {
+            System.setErr(new PrintStream(buffer, true, StandardCharsets.UTF_8));
+            assertDoesNotThrow(action::run);
+            return buffer.toString(StandardCharsets.UTF_8);
+        } finally {
+            System.setErr(previous);
         }
     }
 

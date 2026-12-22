@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import TypedDict
 from unittest.mock import patch
 
+from para_tranz.config import EXPORTED_STRING_CONTEXT_PREFIX
 from para_tranz.jar_loader import jar_file
 from para_tranz.jar_loader.constant_table import ConstantTable
 from para_tranz.jar_loader.test.fixtures import make_class
@@ -53,7 +54,7 @@ class RebuildJarTest(unittest.TestCase):
             'original': 'Unknown Location',
             'translation': '未知地点',
             'stage': 1,
-            'context': '版本：0.98-RC8 词条格式：v2\n文件：test.jar\n'
+            'context': EXPORTED_STRING_CONTEXT_PREFIX + '文件：test.jar\n'
             '类：example/Test.class\n常量号：0009\n同值序号：2\n'
             '原始数据："Unknown Location"\n译文数据："Unknown Location"',
         }

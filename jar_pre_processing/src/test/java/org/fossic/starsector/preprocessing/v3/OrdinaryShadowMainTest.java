@@ -73,6 +73,65 @@ class OrdinaryShadowMainTest {
     }
 
     @Test
+    void rejectsResolvedDisplaySitesEvenWithUnrelatedTinyAliases() throws IOException {
+        String show = "(Lcom/fs/starfarer/api/impl/codex/CodexEntryPlugin;Lcom/fs/starfarer/codex2/CodexDialog;)V";
+        for (int at : List.of(1432, 1592, 1601, 1929, 2208)) {
+            rejectAlias(JAR, "com/fs/starfarer/codex2/CodexDetailPanel", "showDetail", show, at);
+        }
+        rejectAlias("starfarer.api.jar", "com/fs/starfarer/api/impl/campaign/missions/cb/BaseCustomBounty",
+                "callAction", BountyMapTargetDisplayPatch.ACTION_DESC, 178);
+        for (var name : List.of("cn$codexHullmodTitle", "cn$keyboardDisplayName", "cn$bountyMapLabelText", "cn$intelTagDisplay")) {
+            rejectAlias(JAR, "foo/A", name, DESC, 0);
+        }
+    }
+
+    @Test
+    void rejectsAliasedFirstReleaseDefaultsAndLocationIdentity() throws IOException {
+        String loading = "com/fs/starfarer/loading/";
+        for (int at : List.of(89, 95)) rejectAlias(JAR, loading + "ShipHullSpreadsheetLoader", "o00000", "()V", at);
+        for (int at : List.of(100, 106)) rejectAlias(JAR, loading + "WeaponSpreadsheetLoader", "new", "()V", at);
+        for (int at : List.of(208, 214)) {
+            rejectAlias(JAR, loading + "SpecStore", "null", "(Lcom/fs/starfarer/loading/ResourceLoaderState;)V", at);
+        }
+        rejectAlias(JAR, "com/fs/starfarer/ui/impl/StandardTooltipV2$12", "createImpl", "(Z)V", 144);
+        String api = "starfarer.api.jar";
+        String core = "com/fs/starfarer/api/impl/campaign/CoreScript";
+        rejectAlias(api, core, "doCustomProduction", "()V", 638);
+        for (int at : List.of(61, 66)) rejectAlias(api, core, "reportEconomyMonthEnd", "()V", at);
+        for (int at : List.of(46, 66, 181, 380)) rejectAlias(api, core, "reportEconomyTick", "(I)V", at);
+        for (int at : List.of(10, 12, 14)) rejectAlias(api, "com/fs/starfarer/api/util/Misc", "<clinit>", "()V", at);
+        rejectAlias(JAR, "com/fs/starfarer/campaign/CampaignEngine", "<init>", "()V", 185);
+        for (int at : List.of(6, 11)) {
+            rejectAlias(JAR, "com/fs/starfarer/campaign/BaseLocation", "getDisplayName", "()Ljava/lang/String;", at);
+        }
+    }
+
+    @Test
+    void retiredIntelTagKeysCannotBeReassignedToOtherLiterals() throws IOException {
+        for (var id : List.of("005065", "005066", "005067", "005068")) {
+            Files.writeString(manifest, row(id, "2", "Shared", "译文"));
+            assertThrows(IllegalArgumentException.class, () -> OrdinaryShadowMain.readManifest(tiny, manifest, JAR));
+        }
+    }
+
+    private void rejectAlias(String jar, String owner, String method, String desc, int at) throws IOException {
+        Files.writeString(tiny, "tiny\t2\t0\tobf\tintermediary\nc\t" + owner + "\t" + OWNER
+                + "\n\tm\t" + desc + "\t" + method + "\t" + METHOD + "\n");
+        Files.writeString(manifest, String.join("\t", jar + "#999998", OWNER, METHOD, desc,
+                Integer.toString(at), base64("Shared"), base64("译文")) + "\n");
+        assertThrows(IllegalArgumentException.class, () -> OrdinaryShadowMain.readManifest(tiny, manifest, jar));
+    }
+
+    @Test
+    void translatesBothSharedLiteralOperandsIndependently() throws IOException {
+        Files.writeString(manifest, row("000001", "0", "Shared", "甲译文")
+                + row("000002", "2", "Shared", "乙译文"));
+        assertEquals(2, OrdinaryShadowMain.run(input, tiny, manifest, output));
+        assertEquals(List.of("Shared", "Shared"), strings(input));
+        assertEquals(List.of("甲译文", "乙译文"), strings(output));
+    }
+
+    @Test
     void rejectsDriftWrongOpcodeAndDuplicateTargetWithoutPublishing() throws IOException {
         for (var bad : List.of(row("000001", "2", "Other", "译文"), row("000001", "1", "Shared", "译文"),
                 row("000001", "2", "Shared", "译文") + row("000002", "2", "Shared", "别的译文"))) {
@@ -89,6 +148,90 @@ class OrdinaryShadowMainTest {
         Files.writeString(manifest, row("000001", "2", "Shared", "译文"));
         assertThrows(IllegalArgumentException.class, () -> OrdinaryShadowMain.run(input, tiny, manifest, output));
         assertFalse(Files.exists(output));
+    }
+
+    @Test
+    void rejectsOrdinaryWritesToDetailLabelsAndComparisons() throws IOException {
+        tiny = Path.of("mappings/0.98.5a-RC10/windows/display", JAR + ".tiny");
+        checkProtected(214, "method_000373", "()V", 348, 361);
+        checkProtected(216, "method_000377", "()V", 365, 378, 446, 531, 1617, 1630, 1698);
+        checkProtected(216, "formatDetailStat", "(IILjava/lang/String;Lcom/fs/starfarer/api/combat/StatBonus;FFZZZ)V",
+                86, 110);
+        checkProtected(216, "formatDetailManeuverability",
+                "(IILjava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/combat/MutableStat;Z)V", 23);
+    }
+
+    private void checkProtected(int owner, String method, String desc, int... positions) throws IOException {
+        for (int at : positions) {
+            var key = JAR + "#002160";
+            Files.writeString(manifest, String.join("\t", key, "shadow/starfarer_obf/class_000" + owner,
+                    method, desc, Integer.toString(at), base64("显示"), base64("改写")));
+            var error = assertThrows(IllegalArgumentException.class,
+                    () -> OrdinaryShadowMain.readManifest(tiny, manifest, JAR));
+            assertEquals("display-owned ship or wing operand: " + key, error.getMessage());
+        }
+    }
+
+    private String linkedRow(boolean autosave, String translation) throws IOException {
+        var symbols = DisplayShadowMain.Symbols.load(tiny);
+        var owner = autosave ? AutosaveTitleDisplayPatch.MANAGER : "shadow/starfarer_obf/class_000447";
+        var method = autosave ? AutosaveTitleDisplayPatch.SAVE : "method_000746";
+        var desc = symbols.tree().getClass(owner, symbols.mid()).getMethods().stream()
+                .filter(m -> method.equals(m.getName(symbols.mid()))).findFirst().orElseThrow().getDesc(symbols.mid());
+        return String.join("\t", autosave ? AutosaveTitleDisplayPatch.KEY : KeyboardNameDisplayPatch.SOURCE,
+                owner, method, desc, autosave ? "366" : "2", base64(autosave ? "Autosaving..." : "<none>"),
+                base64(translation)) + "\n";
+    }
+
+    @Test
+    void rejectsUnsafeGroupSourcesDuringPlanValidation() throws IOException {
+        tiny = Path.of("mappings/0.98.5a-RC10/windows/display", JAR + ".tiny");
+        for (var bad : List.of(linkedRow(true, ""), linkedRow(false, " "), linkedRow(false, "UNBOUND"),
+                linkedRow(true, "保存中").replace("\t366\t", "\t652\t"),
+                linkedRow(false, "<空>").replace("#003828", "#003829"))) {
+            Files.writeString(manifest, bad);
+            assertThrows(IllegalArgumentException.class, () -> OrdinaryShadowMain.readManifest(tiny, manifest, JAR));
+        }
+    }
+
+    @Test
+    void derivedOperandsFollowOnlyTheirDisplaySourceAndDoNotInflateReceipts() throws IOException {
+        var patched = System.getProperty("ordinary.patchedObf");
+        org.junit.jupiter.api.Assumptions.assumeTrue(patched != null, "set ordinary.patchedObf to the RC10 display Jar");
+        tiny = Path.of("mappings/0.98.5a-RC10/windows/display", JAR + ".tiny");
+        for (boolean save : List.of(true, false)) {
+            Files.writeString(manifest, save ? linkedRow(true, "正在自动存档") : linkedRow(false, "<无按键>"));
+            var out = Files.createDirectory(temp.resolve(save ? "save" : "keyboard")).resolve(JAR);
+            assertEquals(1, OrdinaryShadowMain.run(Path.of(patched), tiny, manifest, out));
+            try (var zip = new ZipFile(out.toFile())) {
+                var widget = AutosaveTitleDisplayPatch.WIDGET_SOURCE;
+                for (int at : List.of(42, 155)) {
+                    assertEquals(save ? "正在自动存档" : "auto", literal(zip, widget, "<init>", AutosaveTitleDisplayPatch.CTOR, at));
+                }
+                assertEquals(save ? "正在自动存档" : "Autosaving...", literal(zip, AutosaveTitleDisplayPatch.MANAGER_SOURCE,
+                        "o00000", AutosaveTitleDisplayPatch.SAVE_DESC, 366));
+                var label = save ? "<none>" : "<无按键>";
+                var manager = KeyboardNameDisplayPatch.MANAGER;
+                var name = KeyboardNameDisplayPatch.GET_NAME_DESC;
+                var action = KeyboardNameDisplayPatch.ACTION_DESC;
+                assertEquals(label, literal(zip, KeyboardNameDisplayPatch.PANEL, "getName", name, 2));
+                for (int at : List.of(13, 23)) {
+                    assertEquals(label, literal(zip, KeyboardNameDisplayPatch.KEYS, "Ò00000", KeyboardNameDisplayPatch.KEY_DESC, at));
+                }
+                assertEquals(label, literal(zip, manager, "Ô00000", action, 15));
+                assertEquals(label, literal(zip, manager, "o00000", name, 7));
+                assertEquals("UNBOUND", literal(zip, manager, "Ô00000", action, 26));
+            }
+        }
+    }
+
+    private static Object literal(ZipFile zip, String owner, String method, String desc, int at) throws IOException {
+        try (var stream = zip.getInputStream(zip.getEntry(owner + ".class"))) {
+            var node = DisplayShadowMain.parse(new ClassReader(stream));
+            var target = node.methods.stream().filter(m -> m.name.equals(method) && m.desc.equals(desc))
+                    .findFirst().orElseThrow();
+            return ((LdcInsnNode) DisplayShadowMain.ops(target).get(at)).cst;
+        }
     }
 
     private static String row(String id, String ordinal, String expected, String translated) {

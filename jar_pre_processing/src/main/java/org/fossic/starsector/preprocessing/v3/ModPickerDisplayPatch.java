@@ -1,6 +1,5 @@
 package org.fossic.starsector.preprocessing.v3;
 
-import java.util.ArrayList;
 import java.util.List;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
@@ -15,7 +14,7 @@ import static org.fossic.starsector.preprocessing.v3.DisplayShadowMain.require;
 import static org.fossic.starsector.preprocessing.v3.DisplayShadowMain.requireStockShape;
 import static org.objectweb.asm.Opcodes.*;
 
-/** Owns old display-only keys starfarer_obf.jar#003228–003229. */
+/** Guard the native balance, exemptions and message; both literals are ordinary strings. */
 final class ModPickerDisplayPatch {
     static final String OWNER = "shadow/starfarer_obf/class_000343";
     private static final String METHOD = "method_000592";
@@ -32,24 +31,14 @@ final class ModPickerDisplayPatch {
     static void apply(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) {
         var original = map.method(stock, METHOD, DESC);
         var target = map.method(overlay, METHOD, DESC);
-        requireStockShape(original, target, ops(original).size());
-        checkedSite(original);
-        localize(target);
+        requireStockShape(original, target, 409);
+        verify(original);
+        verify(target);
     }
 
-    static void localize(MethodNode method) {
-        var site = checkedSite(method);
-        // Keep constructor, string operations, color, all branch edges and the message call intact.
-        site.prefix().cst = "没有";
-        method.instructions.set(site.story(), new LdcInsnNode(SkillDisplayPatch.STORY_CN));
-        site.suffix().cst = "点可用";
-    }
-
-    private record Site(LdcInsnNode prefix, FieldInsnNode story, LdcInsnNode suffix) {}
-
-    private static Site checkedSite(MethodNode method) {
+    static void verify(MethodNode method) {
         var code = ops(method);
-        var hits = new ArrayList<Site>();
+        int hits = 0;
         // Match the point balance guard (with both exemption branches) and complete display consumer.
         // These relative offsets describe the shape only; no global instruction ordinal is reused.
         for (int i = 0; i + 23 < code.size(); i++) {
@@ -60,10 +49,9 @@ final class ModPickerDisplayPatch {
             for (int j = 8; j < 22; j++) {
                 require(s.get(j).getNext() == s.get(j + 1), "metadata inside hullmod message body");
             }
-            hits.add(new Site((LdcInsnNode) s.get(13), (FieldInsnNode) s.get(15), (LdcInsnNode) s.get(17)));
+            hits++;
         }
-        require(hits.size() == 1, "expected one stock hullmod point-balance message, found " + hits.size());
-        return hits.get(0);
+        require(hits == 1, "expected one stock hullmod point-balance message, found " + hits);
     }
 
     private static boolean atDisplayGuard(List<AbstractInsnNode> s) {

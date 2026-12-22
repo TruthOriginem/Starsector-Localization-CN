@@ -1,242 +1,105 @@
 # Jar 预处理工具
 
-本工具用于对《远行星号》游戏 jar 文件进行汉化前预处理，输出可供 ParaTranz 工作流直接使用的 jar 文件。
+## RC10 v3 四 Jar 构建入口
 
-## 功能
-
-预处理分三个阶段，对 `starfarer.api.jar`、`starfarer_obf.jar`、
-`fs.common_obf.jar` 和 `fs.sound_obf.jar` 依次执行：
-
-1. **ASM 字节码 Patch**：通过 [ASM](https://asm.ow2.io/) 库直接修改 `.class` 文件中的字节码，修复游戏原代码中与中文显示不兼容的逻辑（分隔符、字体、列宽、日期格式等）。各 Patch 的详细说明见下文。
-
-2. **字符串解耦（jar-string-decoupler）**：调用 `vendor/jar-string-decoupler-1.0.1-all.jar`，将 `.class` 文件中硬编码的字符串常量提取并解耦，使 ParaTranz 的 jar 加载器能够读取、翻译并写回字符串，无需再手动修改字节码。该工具来自[jar-string-decoupler项目](https://github.com/jnxyp/jar-string-decoupler)。
-
-   解耦器同时重定位 `StackMapTable` 中指向 `new` 指令的偏移，并校验目标有效性；
-   校验失败即中止分发。保留原有常量池索引和 class 版本，避免影响翻译 occurrence。
-   源码与构建信息见 [vendor/README.md](vendor/README.md)。
-
-3. **ASM 检查**：只读检查四个最终 Jar 的基础数据流、栈/局部变量容量、跳转目标帧及
-   未初始化对象引用。全部通过后才分发；失败信息包含 Jar、类、方法和相关 Patch。
-   不加载游戏类、不自动重算帧或容量，也不改写常量池；该检查不等同于完整 JVM 校验。
-
-`fs.common_obf.jar` 和 `fs.sound_obf.jar` 执行 Patch 和最终检查，不做字符串解耦。
-主分支会在前者中修复高亮颜色数组的空值崩溃；后者的产物仍是原版副本。两者都纳入
-分发，以便各变体汉化包能够互相覆盖安装，避免切换版本后残留旧 hook 或运行时类。
-
-处理完成后，结果 jar 同时写入仓库根目录的 `original/` 和 `localization/`，
-并在 `target/preprocess-work/preprocess-report.json` 生成处理报告（含输入/输出哈希、
-各 Patch 结果）。如果新产物与现有 `original/` 的 entry 内容完全一致，工具会保留
-现有 `original/` 和结构兼容的 `localization/`，避免仅因 ZIP 时间戳、压缩流或权限
-字段变化而产生二进制 diff；内容实际变化、文件缺失或结构不兼容时仍会重置两个输出。
-
-## 环境要求
-
-- **JDK 17+**（Maven Wrapper 已内置，无需单独安装 Maven）
-
-## 使用方法
-
-在 `jar_pre_processing/` 目录下执行：
-
-```bash
-# Windows
-.\mvnw.cmd compile exec:java
-
-# Linux / macOS
-./mvnw compile exec:java
-```
-
-Patch 通过系统属性按组选择。当前主分支只有始终默认启用的基线组
-`localization`；可用下面的诊断命令显式关闭它，验证无 Patch 的管线：
+从仓库根目录运行。`ORIGINAL_GAME_FOLDER` 指向仓库外的只读游戏根目录，其中应包含
+`starsector-core`。需要干净的 Git 检出、与原版匹配的 Windows 版本清单、完整的当前词条和汉化文本、
+JDK 17 或以上，以及本地已缓存的 Maven Wrapper 指定版本、插件和依赖。Java 工程在独立临时目录离线编译。
 
 ```powershell
-.\mvnw.cmd -Dstarsector.preprocess.optimizations=none `
-  -Dstarsector.preprocess.disabledPatchGroups=localization compile exec:java
+uv sync --locked
+uv run --locked ss check
+uv run --locked ss build
 ```
 
-选择器采用严格语义：只启用明确请求的组，不自动补齐依赖，也不递归禁用依赖方；
-显式禁用一个未请求的组、请求未知组或缺少依赖都会在改写 Jar 前汇总报错。
-主分支没有优化组，因此优化参数应为 `none`；包含优化实现的分支可使用 `all` 或
-逗号分隔的优化组 ID。最终请求和实际启用组会写入 `preprocess-report.json`。
+`build` 按当前提交组装所有字体，结果在 `build/` 的独立子目录。`ss package` 会自行构建，
+安装包输出到 `dist/`。两者均不下载译文，也不改写游戏目录。切换源码、映射或版本后应重新构建，
+不能拼接旧 Jar 或单独移植 class 文件。
 
-**前置条件**：仓库根目录的 `game data/` 下需存在待处理的原版 jar 文件：
-- `game data/starfarer.api.jar`
-- `game data/starfarer_obf.jar`
-- `game data/fs.common_obf.jar`
-- `game data/fs.sound_obf.jar`
+[构建驱动](../ss_tool/jars.py)按 Jar 合并稳定目录与补丁后绑定，校验[本地快照与联审组](../para_tranz/jar_v3/README.md)，
+生成 API、OBF 写入清单，并从舰船描述的有效值生成 `unidentified-vessel.txt`。`SnapshotPlanCheck`
+核对清单、显示层 Tiny 和跨包依赖。`Rc9BuildMain` 复核依赖后，从只读原版按以下顺序构建：
 
-**输出**：
-- `original/` 与 `localization/` 下的 `starfarer.api.jar`、`starfarer_obf.jar`、
-  `fs.common_obf.jar` 和 `fs.sound_obf.jar`
-- `target/preprocess-work/preprocess-report.json`（处理报告）
-- `target/preprocess-work/reports/*.decoupler.json`（解耦报告）
+1. `Rc9StructureMain` 按结构映射生成四 Jar 基底，包括原版问题修复和中文排版支持。
+2. `DisplayShadowMain` 核对原版调用，按用途联改固定常量或应用必要的局部逻辑，记录普通写入点的位移。仅预检的用途不改指令。
+3. `OrdinaryShadowMain` 在补丁后的 `starfarer.api.jar` 和 `starfarer_obf.jar` 上按位置写入，校验联动条件，派生配套常量并回读。派生位置不另设普通词条。
+4. 从结构基底取 `fs.common_obf.jar` 和 `fs.sound_obf.jar`。`Rc10StructureGuard` 将四份成品逐包与原版比较，失败不发布。三种字体共用通过检查的四个 Jar。
 
-## RC9 普通词条隔离构建
+单独诊断 Java 构建时，`Rc9BuildMain` 依次接收原版核心目录、结构映射目录、API Tiny、OBF Tiny、
+写入清单目录和新输出目录。清单目录须同时含两份 `*.jar.writes.tsv` 和上述判据文件。输出目录必须尚不存在，
+其父目录应为 `java.io.tmpdir` 下已建的独立子目录。`structure-patches.tsv` 记录结构阶段补丁，
+`ordinary-site-delta.tsv` 记录普通位置变化，`ordinary-writes.tsv` 统计清单写入项，不把派生操作数另计为词条。
 
-在 `jar_pre_processing/` 下运行。输入是已完成同版结构补丁的基底，位于 `patched` 目录；试写目标放在已存在的独立 TEMP 子目录内，文件名须与基底一致，且不能覆盖现有文件：
+[历史处置账本](../docs/paratranz/jar_v3_closed_without_ordinary.tsv)中的 `old_key` 和 `disposition`
+记录当时的处置。`asm` 不表示成品仍需注入方法。`evidence` 中的 RC10 同包键指向已核实的普通写入，
+具体位置以当前绑定为准。[编号账本](../para_tranz/jar_v3/numbering/)中的退役号永久保留、不再分配。
+已退役用途转为普通写入时，可承接历史译文和评论，但须另用有效稳定键。指令序号只用于定位。
 
-```powershell
-$arguments = '"{0}" "{1}" "{2}" "{3}"' -f $PatchedJar, $Tiny, $Writes, $OutputJar
-.\mvnw.cmd compile exec:java '-Dexec.mainClass=org.fossic.starsector.preprocessing.v3.OrdinaryShadowMain' "-Dexec.args=$arguments"
-```
+## 现行写入边界
 
-`$Tiny` 是同版同 Jar 的 `obf → intermediary` Tiny v2；`$Writes` 是无表头的 UTF-8 TSV，每行依次为词条 key、中间类名、中间方法名、中间描述符、同版可执行指令序号、Base64 原文和 Base64 译文。序号只在该版的补丁基底内有效。写入器拒绝符号歧义、原文不符及重复落点，回读确认只变更目标 `LDC`，并通过 ASM 校验后发布到隔离目录。不执行解耦，不写正式产物，也不替代显示用途审查。
+优先用已有数据，其次是原位文本或数值。显示值参与判断时，先核实全部内置生产者、比较、存储和读取路径，
+能封闭核对才联改常量。不要按相同原文批量替换，也不要为边缘文案增加复杂注入；必要时说明理由并保留英文。
 
-源清单与译文清单可在仓库根目录通过隔离 ParaTranz v3 快照往返。先导出草稿，审阅后的独立快照再导入；下面 `$Writes` 用作上方 ASM 写入器的输入：
+### 数据和普通词条
 
-```powershell
-uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_snapshot export $Manifest $Draft --game-version 0.98.5a-RC9 --include-drafts
-uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_snapshot import $Manifest $Reviewed $Writes
-```
-
-每份试点快照只对应一个 Jar。key 是 `Jar 文件名#词条 ID`，context 只写参考版本、格式版本和中间方法。不以 context 或表内顺序定位；导入要求 key 集合与原文完整匹配，草稿和隐藏词条不生成写入。默认只支持普通文本和简单占位符；已核准的字面百分号可按下方单 Jar 绑定启用，其他控制标记需要单审。试点不访问 ParaTranz 平台，也不接入正式导入导出命令。
-
-### v3 稳定目录和补丁后绑定
-
-每个 Jar 单独管理两份有表头的 UTF-8 TSV，文本列使用 JSON 字符串，保留首尾空白并转义换行和制表符。
-
-| 表 | 列 |
+| 用途 | 写入与保留项 |
 | --- | --- |
-| 稳定目录 | `key`, `owner`, `method`, `descriptor`, `original_json`, `draft_json` |
-| 版本绑定 | `key`, `owner`, `method`, `descriptor`, `ordinal`, `expected_original_json` |
+| 情报标签 | `Bounties`、`Gates`、`Local`、`Missions` 只译 `data/config/tag_data.json` 的 `name`。保留英文 ID，`putFirst` 计数取 ID，按钮读取名称。 |
+| 不明舰船 | `descriptions.csv` 指定的 `SHIP.text2` 须整组为「不明舰船」或整组回退英文。同步派生小写比较值，命中后原生读取 `getText3()`。回读 CSV 时还要排除其他舰船的 `text2` 或 `text2` 缺省时的 `text1` 首段误命中。 |
+| 安装条件 | `ItemEffectsRepo.<clinit>` 中的条件名成组写入，非空且互异。星冕分流器距离前后缀在数字两侧保留半角空格，数字取运行时字段。资格检查、百科、筛选与提示共用字段，不译条件和商品 ID。 |
+| 殖民警告 | 衔接语、警告正文和负面高亮短语成组写入，短语在拼接文本中须恰好出现一次。整组写入时才把前缀派生为空串，让动态势力名居首。保留原生拼接、着色和独立的受委任分支。 |
+| 战备面板 | 舰船、战机联队和战机名词在原位翻译。面板和配置的 CR 插件接收同一名词，保留原生格式化、战备数值与分级。 |
+| 悬赏地图标记 | `BaseCustomBounty.callAction` 的「目标: 」保留唯一的半角冒号和末尾一个半角空格。原版裁剪并高亮首个冒号前的文字；标题也用于情报名称和排序，同名标记仍按对象区分。 |
+| 百科改装表头 | 两个表头分别普通写入，可独立回退。`beginTable` 用标题作临时随机列 ID 的前缀，保留四档费用对应关系。与百科武器类型筛选修复分开验证。 |
 
-`key` 是翻译身份。两表必须覆盖完全相同的 key、方法和原文；`owner`、`method`、`descriptor` 均使用中间命名空间。
-若双版证据确认实现连续而签名改变，保留 key 和中间类／方法名，当前目录和新版绑定同步演进描述符。旧目录与旧绑定须配对使用；不要为了匹配旧签名全局合并两个不同的类型。
-例如[地图提示](../docs/paratranz/jar_v3_obf_map_signature_evidence.tsv)只将新版 `LocationAPI` 实现映射为 `method_000498`，保留 `CampaignPlanet` 转发重载。快照 context 不参与定位。
-`draft_json` 可留空；`ordinal` 只存于该版的补丁后绑定，从 0 开始数方法内带操作码的 ASM 指令。
-从仓库根目录运行，`split` 仅用于从已校验的同版清单建立首份目录和绑定：
+**故事点须跨包联审**。 `Misc.STORY` 保持可变，中文组仅把默认值派生为「故事」。技能与专长说明、角色升级、
+船体插件、恢复舰船及其他正文和高亮仍读取原字段。普通词尾用「点」，只去掉字段与词尾之间的词内空格，
+保留数量分隔、换行、格式参数和额外经验的字面百分号。API、OBF 拼接组、默认值及词内空格须一并生效或一并回退，
+不得单包写入。核对零、单数、复数、满级分支和高亮，不改变消耗或经验计算。
 
-```powershell
-uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_catalog split $VerifiedManifest $Catalog $Bindings
-uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_catalog merge $Catalog $Bindings $Manifest
-```
+### 显示与判断共用的常量
 
-普通落点覆盖与验证进度见[基线审计](../docs/paratranz/jar_v3_baseline_audit.md#完整基底上的译文重绑定与隔离试写)。
-本地草稿导出为 stage 0，直接回导写入 0 条。模拟审阅只验证导入和重建，不等同平台审核；格式待审词条保留在映射，不绕过守卫。平台文件尚未冻结，不上传平台。
+- 未绑定键位从同一带半角尖括号的显示值派生键名和比较值。自动存档从生效标题派生两处小写匹配串；回退英文时保留 `auto`。不改按键码或存档标识。
+- 产业的「全面短缺」与「 短缺」配对，派生提示 `contains` 和人口产业 `SHIPS` 分支 `replaceAll` 使用的「短缺」。供给、需求减免和燃料加成描述与商品提示的判断统一为「管理员」，保留修正项 ID 和重算逻辑。
+- 舰体、武器和船体插件加载器对缺失或空制造商统一取「普通」，百科和提示同步判断。非空名称和配色逻辑不改，蓝图与改装直接保存、恢复本版筛选键。
+- 称谓只改 `Misc` 中的初值，保留原生选择与剧情替换。军衔和职位缺省同用「无」，原生比较决定是否隐藏重复职位。`CoreScript` 在创建月报节点时写固定标题，保留账务路径，不按文本匹配玩家命名。
+- 联队和舰船详情的相位系统缺省名与判等同用「相位线圈」。护盾角度、机动性标题与私有格式化方法中的判断联改，保留角度上限、差值及独立的 `travel speed` 判断。
+- 百科单键、双键模板与「数据百科」判据配套，保留键名槽和原英文清理正则。技能标题的「等级 」和「精通」与技能组名配套，保留自定义分支；解锁说明按中文短描述的末尾「。」裁剪。
+- 市场和行星情报标题同步使用「行星」后缀和「巨行星」判据，沿用各自原生分支。恒星线索另按下节处理。
 
-- 可跨版本维护的词条目录：[para_tranz/jar_v3/stable/](../para_tranz/jar_v3/stable/)。
-- RC9 Windows 补丁后的绑定：[para_tranz/jar_v3/bindings/0.98.5a-RC9/windows/post-display/](../para_tranz/jar_v3/bindings/0.98.5a-RC9/windows/post-display/)。
-- 对应两个核心 Jar 的完整 Tiny：[mappings/0.98.5a-RC9/windows/display/](mappings/0.98.5a-RC9/windows/display/)。
+**舰级和位置文本只改原调用的正则及必要的替换串**。 生产蓝图、舰级提示和存档、战斗背景标题从开头识别独立的
+`class` 或「级」标记，保留约定的半角连字符及空格，避免改写玩家方案名。人物悬赏把藏身语义放在人称后的独立前置语，
+中文直接接 `BreadcrumbSpecial.getLocatedString` 的完整位置描述。英文替换只匹配开头的 `orbiting `、`located in `
+或 `located inside `。勘测只去掉开头的 `located ` 或「正在」「正沿轨道」的首字「正」，不扫描或改写地名中的同文。
 
-API 显示文案中的字面百分号使用 [RC9 API 专用表](../para_tranz/jar_v3/bindings/0.98.5a-RC9/windows/post-display/starfarer.api.jar.literal-percent.tsv)。它是版本绑定的严格子集，列和表头完全相同；只有逐点核实 `%` 直接供技能说明、武器描述等界面显示而不参与格式化，才复制对应行。导入规则要求有序的百分号数值（含正负号及 `30-40%` 这类范围的两个端点）不变，动态整数后的 `%` 保持在词条开头，脚注 `*` 数量一致。旧有控制标记及未知格式串仍拒绝。
-字面百分号表和[审阅原子组表](../para_tranz/jar_v3/README.md)由本地版本控制维护，不出现在 ParaTranz 快照中。回导分支的完整快照时，API Jar 传入两表，混淆 Jar 只传对应的审阅原子组表：
+## 最小结构与验证
 
-```powershell
-uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_snapshot import $Manifest $Reviewed $Writes --literal-percent-sites $ApiLiteralPercentSites --review-groups para_tranz/jar_v3/review_groups/starfarer.api.jar.tsv
-uv run --project para_tranz --locked python -X utf8 -m para_tranz.jar_loader.v3_snapshot import $ObfManifest $ObfReviewed $ObfWrites --review-groups para_tranz/jar_v3/review_groups/starfarer_obf.jar.tsv
-```
+尽量保持原版类结构和供 Core Mod 定位的指令形状。常量不足时优先等栈局部替换，最后才加必要逻辑。
+禁止增删类、改动字段、继承、既有签名或可见性，不新增构造重载或静态初始化。已有 `<clinit>` 只改核准的同类型字面量。
+同类型字面量以外的方法体差异及新增的 `private static synthetic` 方法须逐项命中 `Rc10StructureAllowlist`。
+白名单只限定允许范围，不能代替用途、值和字节码检查。辅助方法必须在本类有调用，不能缺失或闲置。
+每个例外都要说明原版风险和最小修改范围，给出正反例。按成品差异评估，不靠合并补丁、内联大段代码或删除检查精简。
 
-自动存档标题 `starfarer_obf.jar#000897` 绑定专用 ASM 创建的独立显示槽，仍通过 v3 快照管理译文。普通写入不得绑定存档管理器的原 `Autosaving...` 控制串；没有批准译文时，新显示槽保留英文。
+- `BaseLocation.getId()` 从原名生成内部 ID。只在 `getDisplayName()` 对真实超空间的默认名返回「超空间」，存档列表直接读取保存的地点描述，不替换同名地点。
+- 恒星线索保留 `BreadcrumbSpecial` 的原分支顺序，类型判断和颜色去后缀分别用 `matches`、`replaceAll`，计数与查找共用分类。中文只匹配已核准的完整类型名，类型标签不能与颜色键冲突。`getLocationDescription` 仅在中文固定前缀清理冠词，保留英文模板和星座名。
+- `LoadingUtils` 只为 `data/campaign/rules.csv` 增加跨分块连续解码的 UTF-8 读取方法，其他路径仍用原读取器。
+- 保留优先标签计数、百科武器筛选、高 DPI 窗口、顶部消息与实体提示布局、渲染器中文高亮及空颜色修复。字体、列宽、日期和提示宽度等能用常量解决的调整不扩展控制流。
 
-变更专用补丁后，按 `ordinary-site-delta.tsv` 的同一指令节点和原文重绑；同时复跑两个稳定目录，不把旧序号沿用到新基底。 字面百分号表也须重新核实并更新，缺失或失配的落点不得继续沿用。
+**警告与失败**： 快照提示变量、标签或特殊字符变化，或 Java 输出 `SS_WARN:` 提示空格、花括号及排版风险时，
+按实际拼接和高亮位置复核。例如未绑定键位的尖括号可能触发标签警告，须核对显示值和派生比较值。
+格式参数不符、必需联动缺项、绑定漂移、回读不符或结构越界均应中止。
+修改白名单前逐项对照源码、调用和分支差异，禁止批量导入报告。变更绑定时同步核对 Tiny、联审与写入回读，
+从源码重建四 Jar。覆盖目标与非目标、中文与回退路径；构建检查不能代替 JVM 验证、实机排版或存读档测试。
 
-## RC9 v3 四 Jar 构建入口
-
-先对 API 和混淆 Jar 分别合并目录与绑定，再从审阅过的本地快照导入普通写入。将结果分别保存为
-`$WritesDir/starfarer.api.jar.writes.tsv` 和 `$WritesDir/starfarer_obf.jar.writes.tsv`；没有获准译文时也保留空文件。
-然后在 `jar_pre_processing/` 内运行：
-
-```powershell
-$StructureMaps = (Resolve-Path 'mappings/0.98.5a-RC9/structure').Path
-$arguments = '"{0}" "{1}" "{2}" "{3}" "{4}" "{5}"' -f $StockCore, $StructureMaps, $ApiTiny, $ObfTiny, $WritesDir, $NewTempOutput
-.\mvnw.cmd compile exec:java '-Dexec.mainClass=org.fossic.starsector.preprocessing.v3.Rc9BuildMain' "-Dexec.args=$arguments"
-```
-
-入口先校验两份普通写入清单，再从原版 RC9 依次执行结构补丁、专用显示补丁、普通写入。卢德多数条件的翻倍句和 Coureuse
-探针指引依赖两份 Jar 的译文；只要选择相关 API 词条，`Rc9WriteDependencies` 就要求本组齐全，且配套原文、译文（包括空串和空格）
-与已验证的组合完全一致。打捞记录的六条正文还各自依赖同 Jar 的单复数或拼接片段；需清空的片段必须显式写入空串。
-配套词条可以独立审阅。单 Jar 隔离入口不能写入这些依赖组。
-只有两个普通写入和四个归档均通过校验才发布到
-`$NewTempOutput`，同时附结构补丁、普通落点变化和写入计数报告。输出目录必须是独立 TEMP 子目录下尚不存在的路径；不调用旧版
-解耦器、ParaTranz API 或打包脚本，不覆盖现有汉化或安装目录。下面两个分阶段入口用于定位失败或独立复跑。
-
-## RC9 原版 Jar 与结构基底
-
-新流程从原版 RC9 Windows `starsector-core` 读取 API、混淆、公共与声音四个 Jar。先用下列入口执行 16 项结构补丁或守卫，
-其中改名的混淆符号通过本版 Tiny 表绑定，已核对未改名的目标沿用稳定名称。全部归档通过 ASM 校验才生成隔离结构基底，
-不运行解耦，不写 `original/`、`localization/` 或游戏目录，声音 Jar 的归档内容保持原样。
-战役规则 UTF-8 补丁只在 CSV 合并器读取逻辑路径 `data/campaign/rules.csv` 时跨读块解码，涵盖该路径的原版和 Mod 来源，
-保持规则解析、来源优先级、行来源及覆盖行为；其他 CSV 路径和通用文本读取不变。
-
-在 `jar_pre_processing/` 内运行，`$Structured` 是 `%TEMP%` 独立子目录中尚不存在的目录：
-
-```powershell
-$StructureMaps = (Resolve-Path 'mappings/0.98.5a-RC9/structure').Path
-$arguments = '"{0}" "{1}" "{2}"' -f $StockCore, $StructureMaps, $Structured
-.\mvnw.cmd compile exec:java '-Dexec.mainClass=org.fossic.starsector.preprocessing.v3.Rc9StructureMain' "-Dexec.args=$arguments"
-```
-
-新流程继续以 `$Structured` 作为下节 `--before-ordinary` 的输入，再写入普通译文。旧版 Maven 默认命令保持原样。
-
-## RC9 专用显示补丁隔离构建
-
-使用 RC9 Windows 原版 core、同版的两份输入 Jar 和各自 `obf → intermediary` Tiny 表。输出目录须尚不存在，
-且父目录已在 `%TEMP%` 的独立子目录下。以下命令从 `jar_pre_processing/` 运行：
-
-```powershell
-$arguments = '"{0}" "{1}" "{2}" "{3}" "{4}"' -f $StockCore, $OrdinaryOverlay, $ApiTiny, $ObfTiny, $NewTempOutput
-.\mvnw.cmd compile exec:java '-Dexec.mainClass=org.fossic.starsector.preprocessing.v3.DisplayShadowMain' "-Dexec.args=$arguments"
-```
-
-此步骤用 Tiny 定位技能面板、技能树、船体插件选择器、两个管理员提示、Codex 快捷键、市场与情报行星标题、殖民警告、人物缺省字段、战备词根、舰船详情及联队技术数据卡，再核对原版方法结构、输入字面量及显示用途。
-普通输入须排除下列加载点：
-
-- `starfarer.api.jar#004976`：原版 `Target: ` 仍供情报名称和排序；仅在原版悬赏地图的标签使用中文。补丁在混淆 Jar 额外生成一个本次调用的内部载体类，原 Set 进入标记后原样取回。
-- `starfarer.api.jar#000511`、`#000516`、`#000519`、`#000520`、`#000523`：只在月报原生行 `Label.create` 投影「殖民地」「危险津贴」「舰队」及船员工资。保留 `FDNode.name`、父子关系及排序；历史 RC8 原版工资名称使用旧语义，已有中文或识别不了的节点原样显示。禁止普通写入 `#000520` 和同一存档槽位的别名。实物测试使用 `-DmonthlyRow.stock`（RC9 原版 core 目录）和 `-DmonthlyRow.formal`（接入此专补前的审阅层目录）。
-- `starfarer.api.jar#001430–001442`：`ItemEffectsRepo` 的原版控制值不改。只在 `GenericSpecialItemPlugin.addReqsSection` 的已验证原生提示中投影正文与着色区间；第三方 tooltip 保持原正文及公共高亮。动态星冕分流器条件按完整 live 键匹配，保留数字；`#000061` 仍由普通目录在专补后的同版位置写入。若运行真实 RC9 定向测试，向 `InstallRequirementDisplayPatchTest` 提供 `-DinstallReq.stock`（原版 API）以及接入本专补前的审阅层 `-DinstallReq.overlay`、`-DinstallReq.obf`、`-DinstallReq.common`（API、混淆、common Jar）。
-- `starfarer.api.jar#001369–001370`：管理员统计沿用原版 `Administrator`。
-- `starfarer_obf.jar#001461–001462`、`#004633–004636`、`#004671–004672`：保留商品图例／默认／Codex 模板存储与英文谓词、清理值，只在显示边界应用专用处理。
-- `starfarer_obf.jar#001942–001945`：非受委任分支的警告语句和两色高亮统一由局部专用补丁生成。
-- `starfarer_obf.jar#005032–005033`：只在人物军衔和职位标签显示「无」；不透明度判断仍用原版 `None`。
-- `starfarer_obf.jar#002419`、`#003677–003678`：保留 Codex 设计类型谓词与两个加载默认值；只在改装列表设计类型单元格将精确的 `Common` 显示为「普通」。筛选 ID、颜色、排序及显式第三方值不改。可用 `-Drc9.hullmod.stock=<RC9 原版 starfarer_obf.jar>` 启用 `HullmodCommonDisplayPatchTest` 的原版字节码测试。
-- `starfarer_obf.jar#002159`、`#002161`：联队相位系统只在最终显示行局部汉化，首个旧点由专用 ASM 覆盖，第二个保留原比较。
-- `starfarer_obf.jar#002182`、`#002192`、`#002200`、`#002246`、`#002256`：舰船详情按显示边界分别写相位线圈、护盾角度和机动性，保留分类及数值格式化的英文比较。
-- `starfarer_obf.jar#004715–#004717`、`#004726`、`#004729`：`StandardTooltipV2$3#createImpl(Z)V` 保留原版 `Level ` / `Mastery` / `.` 比较与裁剪谓词，仅在相等默认显示分支（标准与 Codex）投影「等级 <整数>」「精通」；同方法 8 处下游普通位点随 `+2` 偏移重绑。可用 `src/test/resources/v3/VerifyRelease525.java`（静态 `BytecodeVerifier` 及逐键 LDC 检查）与 `src/test/resources/v3/SkillTooltip5KeysReplayProbe.java`（标准／Codex 离屏 OpenGL 对照）复核重建产物。
-
-两个 Jar 通过校验后才一并输出；补丁目标类之外的归档条目保持不变。默认命令以上批已验证的普通写入包为输入，供对照复跑。
-**先补丁后写入的隔离流程**以仅完成结构补丁的两份原文字串 Jar 为输入，将 `$OrdinaryOverlay` 换为该目录，并在 exec 参数末尾加 `--before-ordinary`。将输出目录命名为 `patched`，再基于此目录生成普通词条的新版同版定位表，最后通过普通写入器构建译文。
-
-该模式同时输出 `ordinary-site-delta.tsv`：记录补丁目标类中补丁前的字符串加载点、原文和补丁后的可执行指令序号。只追踪仍在原方法中的同一个 ASM 指令节点，且其字符串操作数未变；`-1` 表示补丁改写或移除，不可自动转交普通写入。表只用于同一版本的补丁前后核对，不作为跨版本匹配依据。`starfarer.api.jar#006030` 的精英化句式与标点从审阅后的普通译文写入，专用补丁只改局部的故事点构造，不再读取旧译前缀。两种隔离顺序都不解耦、不分发正式产物。
-
-若要复跑船体插件点数通知的无界面回归，在此目录执行 `mvnw.cmd test-compile dependency:build-classpath`，并用随附 JRE
-运行 `org.fossic.starsector.preprocessing.v3.ModPickerStoryProbe`。类路径包含 `target/test-classes`、Maven 依赖、输出的两份
-Jar 和 RC9 其他游戏依赖，游戏原版的 API 和混淆 Jar 不重复加入。参数依次为普通写入后的 `starfarer_obf.jar`、专用补丁输出的
-`starfarer_obf.jar`。沿用游戏的 `-noverify --enable-preview` 启动参数。探针替身只提供故事点余额等输入、取色哨兵和消息捕获器，
-执行两份真实字节码中抽取的比较分支与正文拼接，未执行整个界面的扣点操作。
-
-管理员探针分两步：在同一项目类路径（`target/classes`、`target/test-classes` 和 Maven 依赖）中运行
-`org.fossic.starsector.preprocessing.v3.MarketAdminDisplayProbe`，依次传入普通混淆 Jar、专用补丁后的混淆 Jar、
-已合并的混淆 Jar Tiny 和一个尚不存在的隔离输出目录。然后把探针生成的 `before/` 以及 RC9 游戏依赖加入编译类路径，
-用 `javac -encoding UTF-8 --release 17` 编译 `src/test/resources/v3/MarketAdminRuntimeProbe.java` 到隔离目录；
-使用随附 JRE 的 `-Xverify:all --enable-preview` 分别运行 `MarketAdminRuntimeProbe before` 和 `MarketAdminRuntimeProbe after`。
-运行时类路径选对应的 `before/` 或 `after/`、探针编译目录、同阶段两份游戏 Jar 及 RC9 其他依赖，不重复加入原版 API／混淆 Jar。
-探针执行真实生产方法和从对应 Jar 抽取的提示分支，核对说明、行业后缀与数值；不渲染提示框或验证字体裁剪。
-
-用实际 RC9 归档复跑殖民补丁的指令差分测试时，给 `mvnw.cmd test` 提供 `colony.stockObf`、`colony.overlayObf`
-和 `colony.common` 三个 `-D` 路径，分别指向原版混淆 Jar、尚未应用殖民专用补丁的同版混淆 Jar 和原版 `fs.common_obf.jar`。
-
-殖民警告的离屏探针为 `src/test/resources/v3/ColonyWarningRuntimeProbe.java`。用 `javac -encoding UTF-8 --release 17`
-
-技能组标题（`StandardTooltipV2$3`）复跑方式：先用 `Rc9BuildMain` 重建四 Jar；用 `test-compile dependency:build-classpath` 取得 ASM 类路径并编译 `src/test/resources/v3/VerifyRelease525.java` 与 `SkillTooltip5KeysReplayProbe.java`，先以随附 JRE 执行 `VerifyRelease525 <stockObf> <baseObf> <releaseObf> <outTsv>`（`BytecodeVerifier` 静态校验 + 5 键／16 暂挂／10 普通写对比），再在含兰亭字库和空 Mods 的隔离场景目录以 `-Xverify:none --enable-preview` 分别运行 `SkillTooltip5KeysReplayProbe base` 与 `SkillTooltip5KeysReplayProbe release`。
-
-```
-jar_pre_processing/
-├── src/main/java/.../preprocessing/
-│   ├── JarPreProcessorMain.java   # 主入口
-│   ├── JarWorkspace.java          # 路径管理与文件 IO
-│   ├── JarRewriter.java           # ASM Patch 调度器
-│   ├── DecouplerRunner.java       # jar-string-decoupler 调用
-│   ├── PatchGroup.java            # 组目录、类型与组间依赖
-│   ├── PatchSelection.java        # 严格解析和校验组选择
-│   ├── PatchRegistry.java         # 有序注册所有 Patch
-│   ├── JarPatch.java              # Patch 接口
-│   └── patches/                   # 各具体 Patch 实现
-├── vendor/
-│   └── jar-string-decoupler-1.0.1-all.jar
-├── docs/                          # 截图等文档资源
-└── pom.xml
-```
+**兼容边界**： 首发须保护原版功能、任务、经济、玩家正常输入和本版新档的保存、重载与继续游戏。Mod 若依赖英文判等、
+共享字段、同名分类、排序或特殊命名，需自行适配。无需兼容中英文互换档、第三方汉化档或开发测试档，不为历史值增加转换代码。
+正式发布后的同游戏版本汉化更新须保护已发布中文档；安装器始终须保护用户文件。
 
 ## 添加新 Patch
+
+先区分普通绑定、`v3/` 的用途检查与专用改写、结构阶段的 `JarPatch`。RC10 结构入口 `Rc9StructureMain.patches()`
+按 Registry 顺序解析继承项，核对映射或稳定目标，再接入本版渲染器和规则读取补丁。仅注册 Registry 不足以完成 RC10 接线。
+以下步骤适用于 Registry 管理的补丁：
 
 1. 在 `patches/` 目录下新建实现 `JarPatch` 接口的类。
 2. 由 Patch 的 `group()` 返回所属 `PatchGroup`；分组事实不要重复写在 Registry。
@@ -251,18 +114,13 @@ jar_pre_processing/
 仍由 Patch 负责；分配临时变量不会自动修复跨分支的帧，删除帧须维护后续压缩帧语义。
 新增测试应检查 `ClassWriter(0)` 写出的真实结果，再执行可能重算帧的行为 fixture。
 `PatchCompositionTest` 按 Registry 顺序验证默认汉化和禁用全部 Patch 两种配置；
-在本目录运行 `./mvnw.cmd clean test`，组合测试需要 `game data/` 的四个原版 Jar。
+在本目录运行 `./mvnw.cmd clean test`，组合测试需要 `game data/` 的四个原版 Jar。[写入器 CI](../.github/workflows/jar-writer-check.yml) 仅取预处理项目，在 JDK 17 和 25 上运行不依赖游戏文件的用途追踪、写入隔离与依赖检查；真实归档回放需在受信环境另行执行。
 
 ---
 
-# 修改记录
+## 补丁用途与示例
 
-本节记录当前版本中各 ASM Patch 的修改背景与 diff，以及其他需要手动维护的配置文件改动。
-
-> 以下所有 diff 方向均为：`game data/`（未修改的游戏原文件） → `original/`（已手动修改后的版本），
-> 即 `-` 行为游戏原始内容，`+` 行为我们的修改结果。
-
-游戏本身的代码逻辑需要修改，以适应翻译后的文本。
+以下沿用原有条目号。示例中 `-` 表示原版，`+` 表示补丁效果；历史混淆名仅供理解，RC10 以本版映射和原版调用为准。
 
 ### 6. 舰船信息页文本末尾丢字
 
@@ -322,16 +180,12 @@ jar_pre_processing/
 
 **对应 ASM Patch**：`src/main/java/org/fossic/starsector/preprocessing/patches/FactionHostilityNoManualPatch.java`
 
-> **0.98 中不再适用**：当前 `original/starfarer.api.jar` 中仍保留 `Hostilities`，但 ParaTranz 导出数据中已有 `"Hostilities" -> "敌对活动"` 译文。后续预处理应依赖 `jar-string-decoupler` 解耦后由 ParaTranz 写回，不再作为 ASM 或手动替换项处理。
-
 相关文件：`starfarer.api.jar: com/fs/starfarer/api/impl/campaign/intel/FactionHostilityIntel.class`
-
-旧版本中代码直接引用了事件 tag `Tags.INTEL_HOSTILITIES`，曾计划通过手动修改返回值处理。
 
 ![hostilities_intel_title.png](docs/hostilities_intel_title.png)
 ![hostilities_intel_title-code.png](docs/hostilities_intel_title-code.png)
 
-**当前处理方式**：不再手动修改此 class，保留原文字符串并交由 ParaTranz 流程写入译文。
+**当前处理方式**：结构阶段只检查 `Hostilities` 原文未被手工替换。事件名称等已核实的位置由 v3 普通绑定写入「敌对活动」。
 
 ---
 
@@ -389,11 +243,11 @@ jar_pre_processing/
 
 ![save_date_locale.png](docs/save_date_locale.png)
 
-**修改**：将日期格式和 Locale 改为中文。
+**修改**：将日期格式改为中文格式，保留原版 `Locale.ENGLISH`。
 
 ```diff
 - SimpleDateFormat simpleDateFormat = new SimpleDateFormat("EEE, MMM d, yyyy, hh:mm a", Locale.ENGLISH);
-+ SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy年M月d日 HH:mm:ss", Locale.CHINESE);
++ SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy年M月d日 HH:mm:ss", Locale.ENGLISH);
 ```
 
 ---
@@ -465,7 +319,8 @@ Patch 先替换大字体 `victor14.fnt` → `victor16.fnt`，再替换小字体 
 本地化显示名加入统计表。英文配置的 ID 与显示名相同，问题不会显现；汉化后会同时
 出现例如 `New` 和 `新消息` 两个键，最终生成两个同名按钮。
 
-**修改**：补充 `putFirst` 标签时使用配置 ID，显示按钮时仍使用本地化 `name`。
+**修改**：`Bounties`、`Gates`、`Local`、`Missions` 的显示名由 `data/config/tag_data.json` 提供。
+补充 `putFirst` 标签时使用配置 ID，显示按钮时仍读取本地化 `name`，不另加名称转换方法。
 
 ```diff
 - countingMap.add(tagSpec.getName(), 0);
@@ -491,8 +346,7 @@ Patch 只替换紧邻 `CountingMap.add(Object, int)` 的一处 getter 调用，�
 **修改**：改用 LWJGL 返回的物理桌面分辨率进行比较。仅修正自动隐藏边框的判定，
 不改变真正全屏、显式无边框和 `alwaysUndecoratedAtFullscreen` 设置的行为。
 
-> **维护备注**：预计游戏下一版本会在原版中修复此问题。本 Patch 属于临时兼容修复；
-> 升级目标游戏版本时应优先检查原版实现，若上游修复已包含等价逻辑，则移除此 Patch。
+> **维护备注**：升级目标游戏版本时检查原版是否已包含等价修复，保留既有修复效果。
 
 ```diff
 - Toolkit.getDefaultToolkit().getScreenSize().width
@@ -604,7 +458,7 @@ CJK 排版路径，该路径可能在初始的零宽度布局中插入换行并�
 
 **对应 ASM Patch**：`src/main/java/org/fossic/starsector/preprocessing/patches/CampaignEntityTooltipHighlightLayoutPatch.java`
 
-相关文件：`starfarer_obf.jar: com/fs/starfarer/ui/impl/F$2.class`
+相关文件：`starfarer_obf.jar: com/fs/starfarer/ui/impl/return$2.class`（RC10）
 
 **原因**：实体提示先在 Label 尚未取得最终宽度时解析势力名和关系文本的高亮范围，之后
 才调用 `autoSizeToWidth()`。中文文本在初始零宽度布局中会被临时插入换行；最终布局会
@@ -614,6 +468,13 @@ CJK 排版路径，该路径可能在初始的零宽度布局中插入换行并�
 **修改**：把原有的 `autoSizeToWidth()` 调用块移动到高亮解析之前。原宽度公式、调用次数、
 高亮颜色、控制流、局部变量和 StackMap 均保持不变；Patch 同时校验目标 Label 字段、两项
 高亮数组和宽度计算结构，原版代码发生漂移时中止构建。
+
+```diff
++ label.autoSizeToWidth(width - margin * 2);
+  label.getRenderer().highlight(factionName, relationshipText);
+  label.getRenderer().setHighlightColors(factionColor, relationshipColor);
+- label.autoSizeToWidth(width - margin * 2);
+```
 
 ---
 
@@ -631,9 +492,19 @@ CJK 排版路径，该路径可能在初始的零宽度布局中插入换行并�
 时退回白色。补丁把自包含的私有静态规范化方法直接加入目标类，不依赖动态字体运行时，
 并严格校验目标字段、setter 和唯一数组写入结构。
 
-```diff
-+ label.autoSizeToWidth(width - margin * 2);
-  label.getRenderer().highlight(factionName, relationshipText);
-  label.getRenderer().setHighlightColors(factionColor, relationshipColor);
-- label.autoSizeToWidth(width - margin * 2);
-```
+---
+
+### 中文高亮跨行与词边界
+
+**对应 ASM Patch**：`src/main/java/org/fossic/starsector/preprocessing/patches/RendererChineseHighlightPatch.java`
+
+`fs.common_obf.jar` 的底层渲染器调整字符串多项、首处、末处查找及绘制时的颜色起点判断。
+私有静态合成方法
+`fossic$highlightLineMap` 在原文与排版文本可以逐字对齐时建立换行映射，查找结果写回排版坐标；
+无法可靠对齐时沿用排版文本查找。`fossic$highlightBoundary` 处理汉字和中文标点边界，
+多项查找优先使用原版严格命中，遇到非 ASCII 边界导致的缺项才重试，避免把小数或千分位尾数当成独立金额。
+首末查找命中时重置旧的多色索引；连续高亮的颜色序号变化时，两条绘制路径均从新位置切色。
+不改坐标版高亮、外层包装或颜色接口，也不能替代上面的布局和空颜色修复。
+
+**注意**：相同文本可能对应不同对象，须在文案中消歧，例如殖民警告让势力名居首。原版设置相同显示文本时可能提前返回，
+若旧原文仍能与排版结果对齐，仅靠索引映射无法识别来源。验收时同时检查窄宽换行、同词不同色、首末匹配和纯英文输入。

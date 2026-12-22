@@ -46,6 +46,10 @@ class PackageSelectionTest(unittest.TestCase):
         self.assertEqual(result, 0)
         run_iscc.assert_called_once()
         self.assertEqual(
+            run_iscc.call_args.args[2]['ApiSha256'],
+            make_exe.installer_api_hash(METADATA.game_version),
+        )
+        self.assertEqual(
             run_iscc.call_args.args[1].name, 'ss_translation_pack_installer.iss'
         )
 
@@ -54,7 +58,7 @@ class PackageSelectionTest(unittest.TestCase):
             tempfile.TemporaryDirectory() as temp,
             mock.patch.dict(os.environ, {'ORIGINAL_GAME_FOLDER': temp}),
             mock.patch.object(make_exe, 'validate_original_game_folder') as validate,
-            mock.patch.object(make_exe, 'generate_design_type_fragment'),
+            mock.patch.object(make_exe, 'generate_design_type_fragment') as fragment,
             mock.patch.object(make_exe, 'find_iscc', return_value=Path('ISCC.exe')),
             mock.patch.object(make_exe, 'load_package_metadata', return_value=METADATA),
             mock.patch.object(make_exe, 'run_iscc', return_value=True) as run_iscc,
@@ -62,6 +66,7 @@ class PackageSelectionTest(unittest.TestCase):
             result = make_exe.main(['--package', 'full'])
 
         self.assertEqual(result, 0)
+        fragment.assert_not_called()
         validate.assert_called_once_with(Path(temp), '0.98a-RC8')
         run_iscc.assert_called_once()
         self.assertEqual(
@@ -88,6 +93,66 @@ class PackageSelectionTest(unittest.TestCase):
         self.assertEqual(result, 1)
         fragment.assert_not_called()
         run_iscc.assert_not_called()
+
+
+class FragmentTest(unittest.TestCase):
+    def generate(self, body: str) -> str:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            settings = root / 'settings.json'
+            fragment = root / 'fragment.txt'
+            settings.write_text(
+                '{\n"cjkMode":true,\n"showCNTranslationCredits":true,\n'
+                '# "designTypeColors":{ "错位":[9,9,9,9], },\n'
+                '"nested":{"designTypeColors":{"其他":[9,9,9,9]}},\n'
+                '"designTypeColors": {\n' + body + '\n},\n}\n',
+                encoding='utf-8',
+            )
+            with (
+                mock.patch.object(make_exe, 'REPO_ROOT', root),
+                mock.patch.object(make_exe, 'SETTINGS_JSON', settings),
+                mock.patch.object(make_exe, 'DESIGN_TYPE_FRAGMENT', fragment),
+            ):
+                make_exe.generate_design_type_fragment()
+            return fragment.read_text(encoding='utf-8')
+
+    def test_extracts_keys_not_chinese_comments(self) -> None:
+        fragment = self.generate(
+            '"English": [1, 2, 3, 4], # 中文注释\n'
+            '# "注释": [0, 0, 0],\n'
+            '"预览势力":[1, 2, 3, 4],\n'
+            '"混合 A":[0, 1, 2, 255], # 说明\n'
+            '"中文#键":[1, 2, 3, 4],'
+        )
+        self.assertNotIn('"错位"', fragment)
+        self.assertNotIn('"其他"', fragment)
+        self.assertNotIn('"English"', fragment)
+        self.assertNotIn('"注释"', fragment)
+        self.assertIn('"预览势力":[1, 2, 3, 4],', fragment)
+        self.assertIn('"混合 A":[0, 1, 2, 255], # 说明', fragment)
+        self.assertIn('"中文#键":[1, 2, 3, 4],', fragment)
+
+    def test_rejects_duplicate_keys(self) -> None:
+        with self.assertRaisesRegex(RuntimeError, 'palette entry'):
+            self.generate('"中文": [1, 2, 3, 4],\n"中文": [4, 5, 6, 7],')
+
+    def test_rejects_unsafe_lines(self) -> None:
+        for line in (
+            '"中文": [1, 2, 3, 4]',
+            '"中文": [1, 2, 3],',
+            '"中文": [1, 2, 3, 256],',
+            '"中文": [0, 1.5, -2, 4e2],',
+            '"中文": [1, 2, "3"],',
+            '"中\\"文": [1, 2, 3, 4],',
+            '"中文": [1, 2, 3, 4], "English": [4, 5, 6, 7],',
+            '"English": [1, 2, 3, 4], "中文": [4, 5, 6, 7],',
+            '"中文": [1, 2, 3, 4], "其他": [4, 5, 6, 7],',
+        ):
+            with (
+                self.subTest(line=line),
+                self.assertRaisesRegex(RuntimeError, '颜色片段校验失败'),
+            ):
+                self.generate(line)
 
 
 if __name__ == '__main__':

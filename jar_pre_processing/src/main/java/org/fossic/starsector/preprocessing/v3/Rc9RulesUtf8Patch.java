@@ -65,7 +65,7 @@ final class Rc9RulesUtf8Patch implements JarPatch {
         check(call.getOpcode() == Opcodes.INVOKESTATIC && !call.itf
                         && local(nextOpcode(call, false), Opcodes.ALOAD, 11)
                         && local(nextOpcode(call, true), Opcodes.ASTORE, 13),
-                context, "stream load or decoded-text store differs from RC9");
+                context, "stream load or decoded-text store differs from RC10");
 
         // The path is already in slot 1 of the static merge method. No branch/frame or resolver changes here.
         MethodNode scoped = copyTemplate(context);

@@ -1,0 +1,4 @@
+# 保留字体描述符与图集的原始字节。
+/fonts/** -text
+# BMFont 导出的描述符可能保留行尾空格或末尾空行，不改写供体格式。
+/fonts/**/*.fnt whitespace=-blank-at-eol,-blank-at-eof

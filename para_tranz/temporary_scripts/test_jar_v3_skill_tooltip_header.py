@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 STABLE_OBF = ROOT / 'para_tranz/jar_v3/stable/starfarer_obf.jar.tsv'
 POST_DISPLAY_OBF = (
     ROOT
-    / 'para_tranz/jar_v3/bindings/0.98.5a-RC9'
+    / 'para_tranz/jar_v3/bindings/0.98.5a-RC10'
     / 'windows/post-display/starfarer_obf.jar.tsv'
 )
 PENDING = ROOT / 'docs/paratranz/jar_v3_pending_locations.tsv'
@@ -22,14 +22,14 @@ class JarV3SkillTooltipHeaderTest(unittest.TestCase):
         expected_ordinary = {
             'starfarer_obf.jar#004713': 336,
             'starfarer_obf.jar#004714': 354,
-            'starfarer_obf.jar#004724': 1243,
-            'starfarer_obf.jar#004725': 1252,
-            'starfarer_obf.jar#004727': 1489,
-            'starfarer_obf.jar#004728': 1498,
-            'starfarer_obf.jar#004740': 2583,
-            'starfarer_obf.jar#004741': 2743,
-            'starfarer_obf.jar#004742': 2760,
-            'starfarer_obf.jar#004743': 2782,
+            'starfarer_obf.jar#004724': 1241,
+            'starfarer_obf.jar#004725': 1250,
+            'starfarer_obf.jar#004727': 1487,
+            'starfarer_obf.jar#004728': 1496,
+            'starfarer_obf.jar#004740': 2581,
+            'starfarer_obf.jar#004741': 2741,
+            'starfarer_obf.jar#004742': 2758,
+            'starfarer_obf.jar#004743': 2780,
         }
         expected_closed = {
             'starfarer_obf.jar#004715': 'asm',

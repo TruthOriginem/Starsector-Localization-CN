@@ -1,11 +1,9 @@
 package org.fossic.starsector.preprocessing.v3;
 
-import java.util.ArrayList;
 import java.util.List;
 import org.fossic.starsector.preprocessing.FrameSupport;
 import org.objectweb.asm.tree.*;
 import static org.fossic.starsector.preprocessing.v3.DisplayShadowMain.ops;
-import static org.fossic.starsector.preprocessing.v3.MarketPlanetTitleDisplayPatch.HELPER_DESC;
 import static org.fossic.starsector.preprocessing.v3.MarketPlanetTitleDisplayPatch.SPEC;
 import static org.objectweb.asm.Opcodes.*;
 
@@ -25,8 +23,9 @@ final class PlanetIntelTitleDisplayPatch {
     static void checkOrdinaryBinding(String key, String owner, String method, String desc, int ordinal) {
         boolean reservedKey = key.equals("starfarer_obf.jar#001266") || key.equals("starfarer_obf.jar#001267")
                 || key.equals("starfarer_obf.jar#001268");
+        // Protect the in-place pair and the previous post-display ordinals.
         boolean reservedSite = OWNER.equals(owner) && METHOD.equals(method) && DESC.equals(desc)
-                && (ordinal == 65 || ordinal == 78 || ordinal == 86);
+                && (ordinal == 65 || ordinal == 76 || ordinal == 78 || ordinal == 84 || ordinal == 86);
         check(!reservedKey && !reservedSite, "reserved stock planet-intel title input: " + key);
     }
 
@@ -36,16 +35,20 @@ final class PlanetIntelTitleDisplayPatch {
         check(overlay.methods.stream().noneMatch(m -> HELPER.equals(m.name)), "already patched");
         var base = map.method(stock, METHOD, DESC);
         var method = map.method(overlay, METHOD, DESC);
-        DisplayShadowMain.requireStockShape(base, method, ops(base).size());
+        DisplayShadowMain.requireStockShape(base, method, 1083);
         var code = ops(method);
-        check(code.size() > 161 && (method.access & ACC_STATIC) == 0, "method bounds/access");
-        literal(code, 65, " world");
-        literal(code, 76, " World");
-        literal(code, 84, "giant");
+        check(DESC.equals(method.desc) && (method.access & ACC_STATIC) == 0, "method descriptor/access");
+        for (var input : List.of(ops(base), code)) {
+            literal(input, 65, " world"); // overwritten before display
+            literal(input, 76, " World");
+            literal(input, 84, "giant");
+        }
 
+        local(code, 71, ALOAD, 9);
         var spec = call(code, 72, INVOKEVIRTUAL, PLANET, "getSpec", GET_SPEC);
         call(code, 73, INVOKEVIRTUAL, SPEC, "getName", GET_NAME);
-        local(code, 71, ALOAD, 9);
+        call(code, 77, INVOKEVIRTUAL, "java/lang/StringBuilder", "append", "(Ljava/lang/String;)Ljava/lang/StringBuilder;");
+        call(code, 78, INVOKEVIRTUAL, "java/lang/StringBuilder", "toString", GET_NAME);
         local(code, 79, ASTORE, 10);
         local(code, 80, ALOAD, 9);
         call(code, 81, INVOKEVIRTUAL, PLANET, "getSpec", GET_SPEC);
@@ -67,8 +70,8 @@ final class PlanetIntelTitleDisplayPatch {
         local(code, 107, ASTORE, 7);
         edge(code, 108, GOTO, 118);
         local(code, 151, ALOAD, 7);
-        call(code, 159, INVOKESTATIC, "com/fs/starfarer/ui/oO0o", "createHeading",
-                "(Ljava/lang/String;Ljava/lang/String;FFLjava/awt/Color;Ljava/awt/Color;Lcom/fs/starfarer/api/ui/Alignment;)Lcom/fs/starfarer/ui/oO0o;");
+        call(code, 159, INVOKESTATIC, "com/fs/starfarer/ui/d", "createHeading",
+                "(Ljava/lang/String;Ljava/lang/String;FFLjava/awt/Color;Ljava/awt/Color;Lcom/fs/starfarer/api/ui/Alignment;)Lcom/fs/starfarer/ui/d;");
 
         check(code.get(42) instanceof TypeInsnNode cast && cast.getOpcode() == INSTANCEOF && PLANET.equals(cast.desc),
                 "planet-only branch");
@@ -95,43 +98,15 @@ final class PlanetIntelTitleDisplayPatch {
             check(!(insn instanceof FrameNode) || insn == giantFrame || insn == joinFrame || insn == otherFrame,
                     "additional type frame");
         }
-        int savedSpec = method.maxLocals;
-        var originalJoin = FrameSupport.expandAt(overlay.name, method, joinFrame);
-        var projectionState = withSpec(originalJoin, savedSpec);
-        var helper = MarketPlanetTitleDisplayPatch.makeHelper(overlay.name, HELPER, true);
-
-        // Use the exact spec from the capitalized World producer (getSpec clones).
-        var save = new InsnList();
-        save.add(new InsnNode(DUP));
-        save.add(new VarInsnNode(ASTORE, savedSpec));
-        method.instructions.insert(spec, save);
-        // Only the stock non-star / not-endsWith(giant) edge can project. The raw
-        // branch skips the helper even when a mod returns a different spec per call.
-        var projection = new LabelNode();
-        var project = new InsnList();
-        project.add(new JumpInsnNode(GOTO, notStar.label));
-        project.add(projection);
-        project.add(projectionState.fullFrame());
-        project.add(new VarInsnNode(ALOAD, savedSpec));
-        project.add(new VarInsnNode(ALOAD, 10));
-        project.add(new MethodInsnNode(INVOKESTATIC, overlay.name, HELPER, HELPER_DESC, false));
-        project.add(new VarInsnNode(ASTORE, 10));
-        method.instructions.insert(code.get(93), project);
-        notStar.label = projection;
-        method.instructions.set(joinFrame, originalJoin.fullFrame());
-        method.maxLocals++;
-        method.maxStack++;
-        overlay.methods.add(helper);
-    }
-
-    private static FrameSupport.State withSpec(FrameSupport.State state, int slot) {
-        var locals = new ArrayList<>(state.locals());
+        var state = FrameSupport.expandAt(overlay.name, method, joinFrame);
+        var locals = state.locals();
         check(state.stack().isEmpty() && FrameSupport.slots(locals) == locals.size() && locals.size() == 11
-                && PLANET.equals(locals.get(9)) && STRING.equals(locals.get(10)) && slot >= locals.size(),
+                && PLANET.equals(locals.get(9)) && STRING.equals(locals.get(10)) && method.maxLocals >= locals.size(),
                 "type locals at join");
-        while (locals.size() < slot) locals.add(TOP);
-        locals.add(SPEC);
-        return new FrameSupport.State(locals, List.of());
+
+        // The native giant and isStar edges already select the unmodified name.
+        ((LdcInsnNode) code.get(76)).cst = MarketPlanetTitleDisplayPatch.WORLD;
+        ((LdcInsnNode) code.get(84)).cst = MarketPlanetTitleDisplayPatch.GIANT;
     }
 
     private static FrameNode frameAt(AbstractInsnNode insn) {

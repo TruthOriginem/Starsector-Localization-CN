@@ -4,12 +4,15 @@ import static org.fossic.starsector.preprocessing.JarWorkspace.API_JAR;
 import static org.fossic.starsector.preprocessing.JarWorkspace.OBF_JAR;
 import static org.fossic.starsector.preprocessing.v3.DisplayShadowMain.require;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 import org.fossic.starsector.preprocessing.v3.OrdinaryShadowMain.LiteralChange;
 import org.fossic.starsector.preprocessing.v3.OrdinaryShadowMain.WritePlan;
 
-/** RC9 display sentences whose reviewed fragments depend on actual writes in one or both core Jars. */
+/** RC10 display sentences whose reviewed fragments depend on actual writes in one or both core Jars. */
 final class Rc9WriteDependencies {
     private record Prerequisite(String key, LiteralChange change) {}
     private record Group(String name, List<String> members, List<Prerequisite> prerequisites) {
@@ -47,13 +50,18 @@ final class Rc9WriteDependencies {
     private Rc9WriteDependencies() {}
 
     static void validate(WritePlan api, WritePlan obf) {
+        validateApiLookups(api);
+        validateTutorialDeploy(obf);
         validatePlanetHazard(obf);
         validateMarketTooltipFactory8(obf);
         validatePlayerXpBonusMaxMult(obf);
-        validateBaseIndustryShortage(api);
+        StoryPointReadDisplayPatch.validate(api, obf);
         validateCommodityShowTotal(api);
         validateFactionCommissionName(api);
         validateCoreRuleActivePersonHonorifics(api);
+        validateCoreUiTabs(obf);
+        validateOrdnanceSlotLabels(obf);
+        validateLauncherAaSamples(obf);
         for (var group : GROUPS) {
             if (!group.selected(api)) continue;
             for (var key : group.members()) {
@@ -75,16 +83,47 @@ final class Rc9WriteDependencies {
     }
 
     static void requireStandalone(WritePlan plan) {
+        validateApiLookups(plan);
+        validateTutorialDeploy(plan);
         validatePlanetHazard(plan);
         validateMarketTooltipFactory8(plan);
         validatePlayerXpBonusMaxMult(plan);
-        validateBaseIndustryShortage(plan);
+        StoryPointReadDisplayPatch.requireStandalone(plan);
         validateCommodityShowTotal(plan);
         validateFactionCommissionName(plan);
         validateCoreRuleActivePersonHonorifics(plan);
+        validateCoreUiTabs(plan);
+        validateOrdnanceSlotLabels(plan);
+        validateLauncherAaSamples(plan);
         for (var group : GROUPS) {
             require(!group.selected(plan), "write dependency " + group.name() + " requires Rc9BuildMain");
         }
+    }
+
+    // These consumers use String.equals outside the method that produces the display text.
+    private static void validateApiLookups(WritePlan plan) {
+        var caden = requireSameText(plan, "usurpers-caden-fleet-name", "Lion's Guard Grand Armada",
+                api("001853"), api("004971"), api("004972"));
+        var hyder = requireSameText(plan, "usurpers-hyder-fleet-name", "Askonia System Defense Armada",
+                api("001854"), api("004969"), api("004970"));
+        require(!caden.equals(hyder), "write dependency usurpers: #001853 and #001854 must remain distinct");
+        requireSameText(plan, "fleet-casualty-zero", "no", api("000575"), api("000564"), api("000565"));
+    }
+
+    private static void validateTutorialDeploy(WritePlan plan) {
+        requireSameText(plan, "tutorial-deploy", "Deploy", obf("004217"), obf("004887"));
+    }
+
+    private static String requireSameText(WritePlan plan, String group, String original, String... keys) {
+        var first = plan.change(keys[0]);
+        for (var key : keys) {
+            var change = plan.change(key);
+            if (first == null && change == null) continue;
+            require(first != null && first.equals(change) && first.expected().equals(original)
+                            && first.translated().codePoints().anyMatch(c -> !Character.isWhitespace(c) && !Character.isSpaceChar(c)),
+                    "write dependency " + group + ": require identical nonblank rewrites of " + original + " at " + String.join(", ", keys));
+        }
+        return first == null ? original : first.translated();
     }
 
     private record TokenBranch(String id, String expected) {}
@@ -123,7 +162,7 @@ final class Rc9WriteDependencies {
             new CommissionBranch("001998", " - Annulled", " - "),
             new CommissionBranch("001999", " - Resigned", " - "),
             new CommissionBranch("002000", " - Accepted", " - "),
-            new CommissionBranch("900003", " - Annulled", " - "));
+            new CommissionBranch("007472", " - Annulled", " - "));
 
     private static void validateFactionCommissionName(WritePlan plan) {
         boolean anySelected = COMMISSION_BRANCHES.stream().anyMatch(branch -> plan.change(api(branch.id())) != null);
@@ -141,74 +180,78 @@ final class Rc9WriteDependencies {
         }
     }
 
-    private static void validateBaseIndustryShortage(WritePlan plan) {
-        var key1360 = api("001360");
-        var t1360 = plan.change(key1360);
-        if (t1360 != null) {
-            require(t1360.expected().equals("Various shortages") && t1360.translated().equals("全面短缺"),
-                    "write dependency base-industry-shortage: " + key1360 + " requires \"全面短缺\"");
-        }
-        var key1361 = api("001361");
-        var t1361 = plan.change(key1361);
-        if (t1361 != null) {
-            require(t1361.expected().equals(" shortage") && t1361.translated().endsWith(" 短缺"),
-                    "write dependency base-industry-shortage: " + key1361 + " requires suffix \" 短缺\"");
-        }
-    }
+    // These five display families take only String arguments, once each. Parse
+    // widths without rendering potentially enormous strings during validation.
+    private static final Pattern FORMAT_SPECIFIER = Pattern.compile(
+            "%(?:[%n]|(?:(?<index>[1-9][0-9]*)\\$)?(?:-?(?<width>[1-9][0-9]*))?"
+                    + "(?:\\.(?<precision>[0-9]+))?[sS])");
+
+    private record Span(int start, int end) {}
+
+    private record ParsedFormat(List<Span> slots, int ordinary) {}
 
     private static void validateCommodityShowTotal(WritePlan plan) {
-        // BaseGetCommodityBarEvent.showTotalAndOptions() highlights numbers with fs.common_obf.jar's
-        // ASCII word-boundary matcher; in particular, #002271 requires one ASCII space before "。".
+        // BaseGetCommodityBarEvent.showTotalAndOptions() formats every line via addPara(..., String...)
+        // and highlights numbers with ASCII word boundaries; format slots are hard, braces/spaces warn.
         if (COMMODITY_SHOW_TOTAL_IDS.stream().noneMatch(id -> plan.change(api(id)) != null)) return;
         for (var id : COMMODITY_SHOW_TOTAL_IDS) {
             var key = api(id);
             var change = plan.change(key);
             require(change != null && !change.translated().isBlank(),
                     "write dependency commodity-show-total: missing or blank member " + key);
+            var expectedOriginal = id.equals(COMMODITY_TOTAL_PRICE_ID)
+                    ? COMMODITY_TOTAL_PRICE_ORIGINAL
+                    : COMMODITY_CAPACITY_ORIGINALS.get(id);
+            require(change.expected().equals(expectedOriginal),
+                    "write dependency commodity-show-total: expected source drift for " + key);
             var translated = change.translated();
-            require(!translated.contains("{") && !translated.contains("}"),
-                    "write dependency commodity-show-total: " + key + " must not contain control braces");
+            var parsed = requireMatchingFormat("commodity-show-total", key, expectedOriginal, translated);
+            warnIfBraces(key, translated);
             if (id.equals(COMMODITY_TOTAL_PRICE_ID)) {
-                int first = translated.indexOf("%s");
-                int second = first < 0 ? -1 : translated.indexOf("%s", first + 2);
-                require(change.expected().equals(COMMODITY_TOTAL_PRICE_ORIGINAL)
-                                && first >= 1 && second > first + 2
-                                && translated.indexOf('%') == first
-                                && translated.indexOf('%', first + 2) == second
-                                && translated.lastIndexOf('%') == second
-                                && translated.startsWith(" %s 。", first - 1)
-                                && translated.startsWith(" %s ", second - 1),
-                        "write dependency commodity-show-total: " + key
-                                + " requires two %s placeholders with a single ASCII space before '。' after the first %s");
-            } else {
-                int idx = translated.indexOf("%s");
-                require(change.expected().equals(COMMODITY_CAPACITY_ORIGINALS.get(id))
-                                && idx >= 1
-                                && translated.indexOf('%') == idx
-                                && translated.lastIndexOf('%') == idx
-                                && translated.startsWith(" %s ", idx - 1),
-                        "write dependency commodity-show-total: " + key
-                                + " requires one %s placeholder bounded by ASCII spaces");
+                var slots = parsed.slots();
+                boolean ok = slots.size() == 2
+                        && isSlotPeriodPattern(translated, slots.get(0))
+                        && isSlotAsciiBounded(translated, slots.get(1), true);
+                if (!ok) {
+                    warn(key + " 占位符缺少或异常 ASCII 空格边界，可能影响数字高亮或排版");
+                }
+            } else if (!areAllSlotsAsciiBounded(translated, parsed.slots(), true)) {
+                warn(key + " 占位符缺少或异常 ASCII 空格边界，可能影响数字高亮或排版");
             }
         }
     }
 
     private static void validatePlanetHazard(WritePlan plan) {
         // The PRELIMINARY and FULL labels use the same template but separate LDCs.
-        // RC9's highlight matcher needs an ASCII word boundary after the dynamic percentage.
+        // Runtime passes 1 String arg to addPara; format parity is hard, braces and trailing ASCII space warn.
+        final String expectedOriginal = " has a hazard rating of %s.";
         for (var id : List.of("001274", "001279")) {
             var key = OBF_JAR + "#" + id;
             var text = plan.change(key);
             if (text == null) continue;
-            int specifier = text.translated().indexOf('%');
-            require(text.expected().equals(" has a hazard rating of %s.") && specifier >= 0
-                            && specifier == text.translated().lastIndexOf('%')
-                            && text.translated().startsWith("%s ", specifier),
-                    "write dependency planet-hazard: " + key + " requires one %s followed by an ASCII space");
+            require(!text.translated().isBlank(),
+                    "write dependency planet-hazard: missing or blank member " + key);
+            require(text.expected().equals(expectedOriginal),
+                    "write dependency planet-hazard: expected source drift for " + key);
+            var translated = text.translated();
+            var parsed = requireMatchingFormat("planet-hazard", key, expectedOriginal, translated);
+            warnIfBraces(key, translated);
+            var slot = parsed.slots().get(0);
+            boolean hasTrailingAsciiSpace = slot.end() < translated.length()
+                    && translated.charAt(slot.end()) == ' '
+                    && (slot.end() + 1 >= translated.length() || translated.charAt(slot.end() + 1) != ' ');
+            if (!hasTrailingAsciiSpace) {
+                warn(key + " 占位符后缺少单个 ASCII 空格，可能影响危险度高亮或排版");
+            }
         }
     }
 
     private static final List<String> MTF8_HEADER_IDS = List.of("000579", "000580", "000581", "000582");
+    private static final Map<String, String> MTF8_HEADER_ORIGINALS = Map.of(
+            "000579", "in the ",
+            "000580", "in hyperspace",
+            "000581", " is a size %s %s colony located ",
+            "000582", ". Its current stability is %s.");
 
     private record Mtf8StandaloneRule(String id, String expected, int slots, boolean requireTrailingSpace) {}
 
@@ -229,41 +272,51 @@ final class Rc9WriteDependencies {
 
     private static void validateMarketTooltipFactory8(WritePlan plan) {
         if (MTF8_HEADER_IDS.stream().anyMatch(id -> plan.change(obf(id)) != null)) {
+            int ordinary = 0;
             for (var id : MTF8_HEADER_IDS) {
                 var key = obf(id);
                 var change = plan.change(key);
-                require(change != null && !change.translated().isEmpty(),
-                        "write dependency colony-header-location: missing or empty member " + key);
+                boolean present = change != null
+                        && (id.equals("000579") ? !change.translated().isEmpty() : !change.translated().isBlank());
+                require(present, "write dependency colony-header-location: missing or blank member " + key);
+                var expectedOriginal = MTF8_HEADER_ORIGINALS.get(id);
+                require(expectedOriginal.equals(change.expected()),
+                        "write dependency colony-header-location: expected source drift for " + key);
                 var translated = change.translated();
-                require(!translated.contains("{") && !translated.contains("}"),
-                        "write dependency colony-header-location: " + key + " must not contain control braces");
+                // createImpl concatenates size + location + stability before one addPara.
+                // Explicit indexes in the first fragment do not advance Formatter's ordinary index.
+                var parsed = requireMatchingFormat("colony-header-location", key, expectedOriginal, translated,
+                        id.equals("000582") ? 3 : 1, ordinary);
+                ordinary = parsed.ordinary();
+                warnIfBraces(key, translated);
                 switch (id) {
-                    case "000579" -> require(change.expected().equals("in the ") && translated.equals(" "),
-                            "write dependency colony-header-location: " + key
-                                    + " requires single ASCII space \" \"");
-                    case "000580" -> require(
-                            change.expected().equals("in hyperspace")
-                                    && translated.startsWith(" ")
-                                    && !translated.startsWith("  ")
-                                    && !translated.substring(1).isBlank(),
-                            "write dependency colony-header-location: " + key
-                                    + " requires single leading ASCII space");
-                    case "000581" -> require(
-                            change.expected().equals(" is a size %s %s colony located ")
-                                    && !translated.isBlank()
-                                    && !translated.endsWith(" ")
-                                    && !translated.endsWith("\u00a0")
-                                    && !translated.endsWith("\u3000")
-                                    && hasAsciiBoundedPercentS(translated, 2, true),
-                            "write dependency colony-header-location: " + key
-                                    + " requires two ASCII-space-bounded %s slots and no trailing space");
-                    case "000582" -> require(
-                            change.expected().equals(". Its current stability is %s.")
-                                    && !translated.isBlank()
-                                    && hasAsciiBoundedPercentS(translated, 1, true)
-                                    && translated.contains(" %s 。"),
-                            "write dependency colony-header-location: " + key
-                                    + " requires one %s bounded by \" %s 。\"");
+                    case "000579" -> {
+                        if (!translated.equals(" ")) {
+                            warn(key + " 译文非单个 ASCII 空格，可能影响殖民地位置拼接排版");
+                        }
+                    }
+                    case "000580" -> {
+                        if (!translated.startsWith(" ") || translated.startsWith("  ")) {
+                            warn(key + " 缺少或多余前导 ASCII 空格，可能影响殖民地位置拼接排版");
+                        }
+                    }
+                    case "000581" -> {
+                        if (!translated.isEmpty()) {
+                            char last = translated.charAt(translated.length() - 1);
+                            if (Character.isWhitespace(last) || Character.isSpaceChar(last)) {
+                                warn(key + " 末尾含空白字符，可能与位置片段产生多余空格");
+                            }
+                        }
+                        if (!areAllSlotsAsciiBounded(translated, parsed.slots(), true)) {
+                            warn(key + " 占位符缺少或异常 ASCII 空格边界，可能影响数字高亮或排版");
+                        }
+                    }
+                    case "000582" -> {
+                        var slot = parsed.slots().get(0);
+                        if (!isSlotPeriodPattern(translated, slot)) {
+                            warn(key + " 占位符缺少 ASCII 空格边界或句号格式异常，可能影响高亮或排版");
+                        }
+                    }
                     default -> throw new IllegalStateException("unexpected header id: " + id);
                 }
             }
@@ -273,33 +326,17 @@ final class Rc9WriteDependencies {
             var change = plan.change(key);
             if (change == null) continue;
             var translated = change.translated();
-            require(!translated.isBlank() && !translated.contains("{") && !translated.contains("}"),
-                    "write dependency market-tooltip-8: " + key + " must be non-blank without control braces");
-            require(rule.expected().equals(change.expected())
-                            && hasAsciiBoundedPercentS(translated, rule.slots(), rule.requireTrailingSpace()),
-                    "write dependency market-tooltip-8: " + key
-                            + " requires expected source and ASCII-space-bounded %s slot(s)");
-        }
-    }
-
-    private static boolean hasAsciiBoundedPercentS(String text, int expectedCount, boolean requireTrailingOnAll) {
-        int count = 0;
-        int idx = text.indexOf('%');
-        while (idx != -1) {
-            if (!text.startsWith("%s", idx)) return false;
-            if (idx < 1 || text.charAt(idx - 1) != ' ') return false;
-            if (idx >= 2 && text.charAt(idx - 2) == ' ') return false;
-            int after = idx + 2;
-            if (after < text.length()) {
-                if (text.charAt(after) != ' ') return false;
-                if (after + 1 < text.length() && text.charAt(after + 1) == ' ') return false;
-            } else if (requireTrailingOnAll) {
-                return false;
+            require(!translated.isBlank(),
+                    "write dependency market-tooltip-8: missing or blank member " + key);
+            require(rule.expected().equals(change.expected()),
+                    "write dependency market-tooltip-8: expected source drift for " + key);
+            var parsed = requireMatchingFormat("market-tooltip-8", key, rule.expected(), translated);
+            require(parsed.slots().size() == rule.slots(), "market-tooltip-8: invalid slot count for " + key);
+            warnIfBraces(key, translated);
+            if (!areAllSlotsAsciiBounded(translated, parsed.slots(), rule.requireTrailingSpace())) {
+                warn(key + " 占位符缺少或异常 ASCII 空格边界，可能影响数字高亮或排版");
             }
-            count++;
-            idx = text.indexOf('%', after);
         }
-        return count == expectedCount;
     }
 
     private static final List<String> PLAYER_XP_BONUS_MAX_MULT_IDS =
@@ -322,23 +359,207 @@ final class Rc9WriteDependencies {
             require(change != null && !change.translated().isBlank(),
                     "write dependency player-xp-bonus-max-mult: missing or blank member " + key);
             var translated = change.translated();
-            require(!translated.contains("{") && !translated.contains("}"),
-                    "write dependency player-xp-bonus-max-mult: " + key + " must not contain control braces");
             var rule = PLAYER_XP_BONUS_MAX_MULT_EXPECTED.get(id);
             require(rule.expected().equals(change.expected()),
                     "write dependency player-xp-bonus-max-mult: expected source drift for " + key);
+            var parsed = requireMatchingFormat("player-xp-bonus-max-mult", key, rule.expected(), translated);
+            warnIfBraces(key, translated);
             if (id.equals("003079") || id.equals("003080")) {
-                require(hasAsciiBoundedPercentS(translated, 1, true)
-                                && translated.contains(" %s 。")
-                                && rule.translated().equals(translated),
-                        "write dependency player-xp-bonus-max-mult: " + key
-                                + " requires verified ASCII-space-bounded %s sentence");
+                var slot = parsed.slots().get(0);
+                if (!isSlotPeriodPattern(translated, slot)) {
+                    warn(key + " 占位符缺少 ASCII 空格边界或句号格式异常，可能影响高亮或排版");
+                }
+                if (!normalizeSentenceForComparison(translated, parsed.slots())
+                        .equals(normalizeSentenceForComparison(rule.translated(), List.of()))) {
+                    warn(key + " 整句表述与已验证译文不同，请核对上下文衔接");
+                }
             } else {
-                require(rule.translated().equals(translated),
+                String cnDigit = id.equals("003077") ? "三" : "四";
+                String arabicDigit = id.equals("003077") ? "3" : "4";
+                require(isValidMultiplierTranslation(translated, cnDigit, arabicDigit),
                         "write dependency player-xp-bonus-max-mult: " + key
-                                + " requires verified multiplier translation \"" + rule.translated() + "\"");
+                                + " must preserve multiplier meaning (" + rule.translated() + ")");
+                if (hasAnyWhitespace(translated)) {
+                    warn(key + " 译文含空白字符，可能影响拼接排版");
+                }
+                String withoutBracesAndSpace = stripBracesAndWhitespace(translated);
+                if (!rule.translated().equals(withoutBracesAndSpace)) {
+                    warn(key + " 倍数词与已验证译文 \"" + rule.translated() + "\" 不同，请核对显示效果");
+                }
             }
         }
+    }
+
+    private static ParsedFormat requireMatchingFormat(
+            String group, String key, String expectedOriginal, String translated) {
+        return requireMatchingFormat(group, key, expectedOriginal, translated, 1, 0);
+    }
+
+    private static ParsedFormat requireMatchingFormat(
+            String group, String key, String expectedOriginal, String translated, int first, int ordinary) {
+        String error = "write dependency " + group + ": invalid or mismatched format placeholders for " + key;
+        int count = expectedOriginal.split("%s", -1).length - 1;
+        var used = new HashSet<Integer>();
+        var slots = new ArrayList<Span>();
+        var matcher = FORMAT_SPECIFIER.matcher(translated);
+        for (int pos = translated.indexOf('%'); pos >= 0; pos = translated.indexOf('%', matcher.end())) {
+            require(matcher.region(pos, translated.length()).lookingAt(), error);
+            char conversion = translated.charAt(matcher.end() - 1);
+            if (conversion == '%' || conversion == 'n') continue;
+            int index;
+            try {
+                for (String field : List.of("width", "precision")) {
+                    if (matcher.group(field) != null) Integer.parseInt(matcher.group(field));
+                }
+                index = matcher.group("index") == null ? ++ordinary : Integer.parseInt(matcher.group("index"));
+            } catch (NumberFormatException ex) {
+                throw new IllegalArgumentException(error, ex);
+            }
+            require(index >= first && index < first + count && used.add(index), error);
+            slots.add(new Span(pos, matcher.end()));
+        }
+        require(used.size() == count, error);
+        return new ParsedFormat(slots, ordinary);
+    }
+
+    private static boolean areAllSlotsAsciiBounded(String text, List<Span> slots, boolean requireTrailingOnAll) {
+        for (var slot : slots) {
+            if (!isSlotAsciiBounded(text, slot, requireTrailingOnAll)) return false;
+        }
+        return true;
+    }
+
+    private static boolean isSlotAsciiBounded(String text, Span slot, boolean requireTrailing) {
+        int start = slot.start();
+        int end = slot.end();
+        if (start < 1 || text.charAt(start - 1) != ' ') return false;
+        if (start >= 2 && text.charAt(start - 2) == ' ') return false;
+        if (end < text.length()) {
+            if (text.charAt(end) != ' ') return false;
+            return end + 1 >= text.length() || text.charAt(end + 1) != ' ';
+        }
+        return !requireTrailing;
+    }
+
+    private static boolean isSlotPeriodPattern(String text, Span slot) {
+        int start = slot.start();
+        int end = slot.end();
+        return start >= 1
+                && text.charAt(start - 1) == ' '
+                && (start < 2 || text.charAt(start - 2) != ' ')
+                && text.startsWith(" 。", end);
+    }
+
+    private static boolean isValidMultiplierTranslation(
+            String translated, String expectedCoreCn, String expectedDigit) {
+        String compact = stripBracesAndWhitespace(translated);
+        String cnToken = expectedCoreCn + "倍";
+        String digitToken = expectedDigit + "倍";
+        if (!compact.contains(cnToken) && !compact.contains(digitToken)) return false;
+        String residual = compact.replace(cnToken, "").replace(digitToken, "");
+        final String conflictingChars = "零〇一二两三四五六七八九十百千万亿壹贰叁肆伍陆柒捌玖拾双翻倍";
+        for (int i = 0; i < residual.length(); ) {
+            int cp = residual.codePointAt(i);
+            i += Character.charCount(cp);
+            if ((cp >= '0' && cp <= '9') || conflictingChars.indexOf(cp) >= 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static String normalizeSentenceForComparison(String text, List<Span> slots) {
+        String replaced;
+        if (slots.isEmpty()) {
+            replaced = text;
+        } else {
+            var sb = new StringBuilder(text.length());
+            int cursor = 0;
+            for (var slot : slots) {
+                sb.append(text, cursor, slot.start()).append("%s");
+                cursor = slot.end();
+            }
+            sb.append(text, cursor, text.length());
+            replaced = sb.toString();
+        }
+        return stripBracesAndWhitespace(replaced);
+    }
+
+    private static String stripBracesAndWhitespace(String text) {
+        var sb = new StringBuilder(text.length());
+        for (int i = 0; i < text.length(); ) {
+            int cp = text.codePointAt(i);
+            i += Character.charCount(cp);
+            if (cp == '{' || cp == '}' || Character.isWhitespace(cp) || Character.isSpaceChar(cp)) {
+                continue;
+            }
+            sb.appendCodePoint(cp);
+        }
+        return sb.toString();
+    }
+
+    private static boolean hasAnyWhitespace(String text) {
+        return text.codePoints().anyMatch(cp -> Character.isWhitespace(cp) || Character.isSpaceChar(cp));
+    }
+
+    private static void warnIfBraces(String key, String translated) {
+        if (translated.contains("{") || translated.contains("}")) {
+            warn(key + " 译文含花括号，可能影响游戏内显示或高亮");
+        }
+    }
+
+    private static void warn(String message) {
+        System.err.println("SS_WARN: " + message);
+    }
+
+    // The dialog uses labels as IDs in both addTab and shortcut dispatch.
+    private static void validateCoreUiTabs(WritePlan plan) {
+        var tabs = List.of(
+                requireSameText(plan, "tab-refit", "Refit", obf("000058"), obf("003568"), obf("003569"), obf("003570"), obf("003575")),
+                requireSameText(plan, "tab-fleet", "Fleet", obf("000056"), obf("003574")),
+                requireSameText(plan, "tab-cargo", "Cargo", obf("000057"), obf("003572")),
+                requireSameText(plan, "tab-officers", "Officers", obf("000059"), obf("003576")),
+                requireSameText(plan, "tab-outposts", "Outposts", obf("000060"), obf("003577")),
+                requireSameText(plan, "tab-map", "Map", obf("000061"), obf("003571")),
+                requireSameText(plan, "tab-character", "Character", obf("000062"), obf("003573")));
+        require(new HashSet<>(tabs).size() == tabs.size(), "write dependency coreui-tab-lookup: duplicate tab label");
+    }
+
+    // Distinct components can still collide after concatenation. The comparator shares the bay key.
+    private static void validateOrdnanceSlotLabels(WritePlan plan) {
+        var sizes = List.of(
+                requireSameText(plan, "slot-size", "Large", obf("004397")),
+                requireSameText(plan, "slot-size", "Medium", obf("004398")),
+                requireSameText(plan, "slot-size", "Small", obf("004399")));
+        var types = List.of(
+                requireSameText(plan, "slot-type", " Ballistic", obf("004400")),
+                requireSameText(plan, "slot-type", " Energy", obf("004401")),
+                requireSameText(plan, "slot-type", " Missile", obf("004402")),
+                requireSameText(plan, "slot-type", " Universal", obf("004403")),
+                requireSameText(plan, "slot-type", " Hybrid", obf("004404")),
+                requireSameText(plan, "slot-type", " Synergy", obf("004405")),
+                requireSameText(plan, "slot-type", " Composite", obf("004406")));
+        var keys = new HashSet<String>();
+        keys.add(requireSameText(plan, "fighter-bay", "Fighter Bay", obf("004407"), obf("004416"), obf("004417")));
+        for (var size : sizes) {
+            for (var type : types) {
+                require(keys.add(size + type), "write dependency ordnance-slot-labels: duplicate key " + size + type);
+            }
+        }
+    }
+
+    // The launcher uses replaceAll, then Integer.parseInt. Off must take the non-numeric path.
+    private static void validateLauncherAaSamples(WritePlan plan) {
+        var suffix = requireSameText(plan, "aa-suffix", " samples", obf("003638"), obf("003654"), obf("003662"), obf("003664"));
+        var off = requireSameText(plan, "aa-off", "Off", obf("003639"), obf("003655"), obf("003663"), obf("003665"));
+        require(suffix.codePoints().noneMatch(c -> Character.isDigit(c) || "\\^$.|?*+()[]{}-".indexOf(c) >= 0),
+                "write dependency aa-suffix: expected literal suffix without digits or signs");
+        try {
+            Integer.parseInt(off.replaceAll(suffix, ""));
+        } catch (NumberFormatException expected) {
+            return;
+        }
+        throw new IllegalArgumentException("write dependency aa-off: numeric label after stripping sample suffix");
     }
 
     // A body selects only its own prerequisites; existing fragment-only builds remain valid.

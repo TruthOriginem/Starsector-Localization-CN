@@ -1,0 +1,133 @@
+"""汉化工具的命令行入口。"""
+
+import argparse
+import os
+import sys
+
+from ss_tool.stock import GAME_VERSION as VERSION
+
+FONTS = ('all', 'lantinghei', 'simsong', 'zongyi')
+FORMATS = ('all', 'exe', 'zip')
+
+
+class Parser(argparse.ArgumentParser):
+    def __init__(self, *args, **kwargs):
+        kwargs['add_help'] = False
+        super().__init__(*args, **kwargs)
+        self._optionals.title = '选项'
+        self.add_argument('-h', '--help', action='help', help='显示帮助并退出')
+
+    def format_usage(self):
+        return super().format_usage().replace('usage:', '用法：', 1)
+
+    def format_help(self):
+        return super().format_help().replace('usage:', '用法：', 1)
+
+    def error(self, message):
+        message = message.replace(
+            'the following arguments are required:', '缺少必要参数：'
+        )
+        message = message.replace('unrecognized arguments:', '无法识别的参数：')
+        message = message.replace('invalid choice:', '无效选项：')
+        message = message.replace('choose from', '可选值')
+        message = message.replace('expected one argument', '需要一个参数')
+        message = message.replace('argument ', '参数 ')
+        self.print_usage(sys.stderr)
+        self.exit(2, f'错误：{message}\n')
+
+
+def make_parser():
+    parser = Parser(
+        prog='ss',
+        description=f'远行星号中文汉化工具（游戏 {VERSION}）',
+    )
+    parser.add_argument(
+        '--version', action='version', version=f'游戏 {VERSION}', help='显示版本并退出'
+    )
+    commands = parser.add_subparsers(
+        dest='command', title='功能', metavar='命令', parser_class=Parser
+    )
+    sync = commands.add_parser('sync', help='同步译文', description='同步译文')
+    sync.add_argument('--from-dir', metavar='PATH', help='从本地目录模拟同步')
+    export = commands.add_parser('export', help='导出词条', description='导出词条')
+    export.add_argument('--output', metavar='PATH', help='指定导出目录')
+    build = commands.add_parser(
+        'build', help='构建汉化文件', description='构建汉化文件'
+    )
+    build.add_argument(
+        '--font', choices=FONTS, default='all', help='选择字体（默认全部）'
+    )
+    package = commands.add_parser(
+        'package', help='构建并打包', description='构建并打包'
+    )
+    package.add_argument(
+        '--font', choices=FONTS, default='all', help='选择字体（默认全部）'
+    )
+    package.add_argument(
+        '--format', choices=FORMATS, default='all', help='选择格式（默认全部）'
+    )
+    package.add_argument('--full', action='store_true', help='生成含游戏的完整汉化版')
+    check = commands.add_parser(
+        'check', help='校验原版文件', description='校验原版文件'
+    )
+    check.add_argument('--full', action='store_true', help='校验整个原版目录')
+    search = commands.add_parser('search', help='搜索字符串', description='搜索字符串')
+    search.add_argument('query', help='搜索内容')
+    return parser
+
+
+def _interactive():
+    return bool(sys.stdin.isatty() and sys.stdout.isatty() and not os.environ.get('CI'))
+
+
+def _run(command, options):
+    # 不解析配置或加载业务模块，直到用户选择了实际操作。
+    from ss_tool.actions import run
+
+    return run(command, **options)
+
+
+def main(argv=None):
+    parser = make_parser()
+    args = parser.parse_args(argv)
+    if args.command is None:
+        if not _interactive():
+            parser.print_usage(sys.stderr)
+            print('错误：请指定命令；使用 ss --help 查看帮助。', file=sys.stderr)
+            return 2
+        from ss_tool.menu import select_action
+
+        try:
+            while True:
+                selected = select_action()
+                if selected is None:
+                    return 0
+                command, options = selected
+                print('正在执行，请稍候…', flush=True)
+                try:
+                    result = _run(command, options)
+                    print(
+                        '操作完成。'
+                        if result == 0
+                        else f'操作失败（退出码 {result}）。'
+                    )
+                except Exception as exc:
+                    print(f'操作失败：{exc}', file=sys.stderr)
+        except EOFError, KeyboardInterrupt:
+            print('\n已取消。')
+            return 0
+
+    options = vars(args).copy()
+    command = options.pop('command')
+    try:
+        return _run(command, options)
+    except KeyboardInterrupt:
+        print('\n已取消。', file=sys.stderr)
+        return 130
+    except Exception as exc:
+        print(f'错误：{exc}', file=sys.stderr)
+        return 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

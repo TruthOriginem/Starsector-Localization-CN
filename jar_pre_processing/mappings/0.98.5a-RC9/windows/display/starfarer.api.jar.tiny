@@ -200,6 +200,7 @@ c	com/fs/starfarer/api/impl/campaign/CoreReputationPlugin	shadow/starfarer_api/c
 c	com/fs/starfarer/api/impl/campaign/CoreRuleTokenReplacementGeneratorImpl	shadow/starfarer_api/class_000053
 	m	(Ljava/lang/String;Ljava/lang/Object;Ljava/util/Map;)Ljava/util/Map;	getTokenReplacements	method_000088
 c	com/fs/starfarer/api/impl/campaign/CoreScript	shadow/starfarer_api/class_000054
+	m	()V	doCustomProduction	method_000089
 	m	(Lcom/fs/starfarer/api/campaign/StarSystemAPI;Z)V	markSystemAsEntered	method_000090
 	m	()V	reportEconomyMonthEnd	method_000091
 	m	(I)V	reportEconomyTick	method_000092
@@ -208,6 +209,10 @@ c	com/fs/starfarer/api/impl/campaign/ExplosionEntityPlugin	shadow/starfarer_api/
 c	com/fs/starfarer/api/impl/campaign/FactionPersonalityPickerPluginImpl	shadow/starfarer_api/class_000056
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;I)V	addDescToTooltip	method_000094
 c	com/fs/starfarer/api/impl/campaign/FleetEncounterContext	shadow/starfarer_api/class_000057
+	m	(Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;Lcom/fs/starfarer/api/campaign/ai/CampaignFleetAIAPI$PursuitOption;)V	applyPursuitOption	method_000097
+	m	(Lcom/fs/starfarer/api/campaign/EngagementResultForFleetAPI;Lcom/fs/starfarer/api/fleet/FleetMemberAPI;)V	applyExtendedCRLossIfNeeded	method_000096
+	m	(Lcom/fs/starfarer/api/campaign/EngagementResultForFleetAPI;Lcom/fs/starfarer/api/campaign/EngagementResultForFleetAPI;)F	performPostVictoryRecovery	method_000099
+	m	(Lcom/fs/starfarer/api/campaign/EngagementResultForFleetAPI;)V	applyCREffect	method_000095
 	m	(Lcom/fs/starfarer/api/campaign/FleetEncounterContextPlugin$DataForEncounterSide;Lcom/fs/starfarer/api/campaign/FleetEncounterContextPlugin$DataForEncounterSide;)V	gainXP	method_000098
 c	com/fs/starfarer/api/impl/campaign/FleetInteractionDialogPluginImpl	shadow/starfarer_api/class_000058
 	m	()V	addEmergencyRepairsOption	method_000100
@@ -313,6 +318,7 @@ c	com/fs/starfarer/api/impl/campaign/abilities/EmergencyBurnAbility	shadow/starf
 	m	(FF)V	applyEffect	method_000172
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	createTooltip	method_000173
 c	com/fs/starfarer/api/impl/campaign/abilities/FractureJumpAbility	shadow/starfarer_api/class_000086
+	m	(FF)V	applyEffect	method_000174
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	createTooltip	method_000175
 c	com/fs/starfarer/api/impl/campaign/abilities/GenerateSlipsurgeAbility	shadow/starfarer_api/class_000087
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	addInitialDescription	method_000176
@@ -634,6 +640,7 @@ c	com/fs/starfarer/api/impl/campaign/events/InvestigationEventSmugglingV2	shadow
 	m	()Ljava/util/Map;	getTokenReplacements	method_000402
 	m	()V	startEvent	method_000403
 c	com/fs/starfarer/api/impl/campaign/events/OfficerManagerEvent	shadow/starfarer_api/class_000174
+	m	(Ljava/lang/String;Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/List;Ljava/util/Map;)Z	callEvent	method_000404
 	m	(Lcom/fs/starfarer/api/campaign/FactionAPI;ILcom/fs/starfarer/api/impl/campaign/events/OfficerManagerEvent$SkillPickPreference;ZLcom/fs/starfarer/api/campaign/CampaignFleetAPI;ZZILjava/util/Random;)Lcom/fs/starfarer/api/characters/PersonAPI;	createOfficer	method_000405
 c	com/fs/starfarer/api/impl/campaign/events/OfficerManagerEvent$SkillPickPreference	com/fs/starfarer/api/impl/campaign/events/OfficerManagerEvent$SkillPickPreference
 c	com/fs/starfarer/api/impl/campaign/events/RecentUnrestEvent	shadow/starfarer_api/class_000175
@@ -672,6 +679,7 @@ c	com/fs/starfarer/api/impl/campaign/fleets/EconomyFleetAssignmentAI	shadow/star
 c	com/fs/starfarer/api/impl/campaign/fleets/EconomyFleetAssignmentAI$EconomyRouteData	shadow/starfarer_api/class_000185
 	m	(Ljava/util/List;)Ljava/lang/String;	getCargoList	method_000429
 c	com/fs/starfarer/api/impl/campaign/fleets/EconomyFleetRouteManager	shadow/starfarer_api/class_000186
+	m	(Lcom/fs/starfarer/api/impl/campaign/fleets/EconomyFleetAssignmentAI$EconomyRouteData;ZZZZ)V	applyLostShipping	method_000431
 	m	()V	addRouteFleetIfPossible	method_000430
 c	com/fs/starfarer/api/impl/campaign/fleets/MercAssignmentAIV2	shadow/starfarer_api/class_000187
 	m	(Lcom/fs/starfarer/api/impl/campaign/fleets/RouteManager$RouteSegment;)Ljava/lang/String;	getEndingActionText	method_000432
@@ -743,6 +751,7 @@ c	com/fs/starfarer/api/impl/campaign/intel/AnalyzeEntityMissionIntel	shadow/star
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	createSmallDescription	method_000478
 	m	()Ljava/lang/String;	getName	method_000479
 c	com/fs/starfarer/api/impl/campaign/intel/BaseIntelPlugin	shadow/starfarer_api/class_000210
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/lang/String;Ljava/lang/String;FLjava/awt/Color;F)V	addDays	method_000480
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;F)V	addDeleteButton	method_000481
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)V	addLogTimestamp	method_000482
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;Ljava/awt/Color;Ljava/awt/Color;Ljava/util/List;FF)V	addMarketTable	method_000483
@@ -914,6 +923,7 @@ c	com/fs/starfarer/api/impl/campaign/intel/bar/events/LuddicFarmerBarEvent	shado
 	m	()Ljava/lang/String;	getOptionText	method_000624
 	m	()Ljava/lang/String;	getPrompt	method_000625
 c	com/fs/starfarer/api/impl/campaign/intel/bar/events/LuddicPathBaseBarEvent	shadow/starfarer_api/class_000238
+	m	()V	addStoryOption	method_000627
 	m	(Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/Map;)V	addPromptAndOption	method_000626
 	m	(Ljava/lang/String;Ljava/lang/Object;)V	optionSelected	method_000628
 c	com/fs/starfarer/api/impl/campaign/intel/bar/events/LuddicPathBaseBarEvent$1	shadow/starfarer_api/class_000239
@@ -1074,6 +1084,7 @@ c	com/fs/starfarer/api/impl/campaign/intel/contacts/ContactIntel$5	shadow/starfa
 c	com/fs/starfarer/api/impl/campaign/intel/contacts/ContactIntel$6	shadow/starfarer_api/class_000271
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	method_000753
 c	com/fs/starfarer/api/impl/campaign/intel/deciv/DecivIntel	shadow/starfarer_api/class_000272
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	createSmallDescription	method_000754
 	m	()Ljava/lang/String;	getName	method_000755
 	m	()Ljava/lang/String;	getSortString	method_000756
 c	com/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel	shadow/starfarer_api/class_000273
@@ -1423,6 +1434,7 @@ c	com/fs/starfarer/api/impl/campaign/intel/group/TTMercenaryAttack	shadow/starfa
 	m	()Ljava/lang/String;	getBaseName	method_000979
 	m	()Ljava/lang/String;	getNoun	method_000980
 c	com/fs/starfarer/api/impl/campaign/intel/group/TTMercenaryReversedAttack	shadow/starfarer_api/class_000392
+	m	(Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;)V	sendReversedAttack	method_000983
 	m	()Ljava/lang/String;	getBaseName	method_000981
 	m	()Ljava/lang/String;	getNoun	method_000982
 c	com/fs/starfarer/api/impl/campaign/intel/inspection/HIActionStage	shadow/starfarer_api/class_000393
@@ -1637,6 +1649,7 @@ c	com/fs/starfarer/api/impl/campaign/missions/HandMeDownFreighter	shadow/starfar
 c	com/fs/starfarer/api/impl/campaign/missions/HijackingMission	shadow/starfarer_api/class_000443
 	m	()Ljava/lang/String;	getBaseName	method_001141
 c	com/fs/starfarer/api/impl/campaign/missions/JailbreakMission	shadow/starfarer_api/class_000444
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z	addNextStepText	method_001143
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	addDescriptionForNonEndStage	method_001142
 	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Z)Z	create	method_001144
 	m	()Ljava/lang/String;	getBaseName	method_001145
@@ -1668,6 +1681,7 @@ c	com/fs/starfarer/api/impl/campaign/missions/RuinsDataSwapMission	shadow/starfa
 	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Z)Z	create	method_001164
 	m	()Ljava/lang/String;	getBaseName	method_001165
 c	com/fs/starfarer/api/impl/campaign/missions/SecurityCodes	shadow/starfarer_api/class_000452
+	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Ljava/util/List;Lcom/fs/starfarer/api/combat/MutableStat;)V	modifyMarineLossesStatPreRaid	method_001172
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	addDescriptionForCurrentStage	method_001166
 	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Z)Z	create	method_001167
 	m	()Ljava/lang/String;	getBaseName	method_001168
@@ -1789,6 +1803,7 @@ c	com/fs/starfarer/api/impl/campaign/missions/academy/GATransverseJump	shadow/st
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z	addNextStepText	method_001259
 	m	()Ljava/lang/String;	getBaseName	method_001260
 c	com/fs/starfarer/api/impl/campaign/missions/askonia/TheUsurpers	shadow/starfarer_api/class_000479
+	m	(Ljava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/List;Ljava/util/Map;)Z	callAction	method_001263
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	addDescriptionForNonEndStage	method_001261
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z	addNextStepText	method_001262
 	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Z)Z	create	method_001264
@@ -1807,6 +1822,7 @@ c	com/fs/starfarer/api/impl/campaign/missions/cb/CBDerelict	shadow/starfarer_api
 	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Lcom/fs/starfarer/api/impl/campaign/missions/hub/HubMissionWithBarEvent;ILjava/lang/Object;)Lcom/fs/starfarer/api/impl/campaign/missions/cb/CustomBountyCreator$CustomBountyData;	createBounty	method_001274
 	m	(Lcom/fs/starfarer/api/impl/campaign/missions/hub/HubMissionWithBarEvent;Lcom/fs/starfarer/api/impl/campaign/missions/cb/CustomBountyCreator$CustomBountyData;)Ljava/lang/String;	getBountyNamePostfix	method_001275
 c	com/fs/starfarer/api/impl/campaign/missions/cb/CBDeserter	shadow/starfarer_api/class_000483
+	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Lcom/fs/starfarer/api/impl/campaign/missions/hub/HubMissionWithBarEvent;ILjava/lang/Object;)Lcom/fs/starfarer/api/impl/campaign/missions/cb/CustomBountyCreator$CustomBountyData;	createBounty	method_001276
 	m	(Lcom/fs/starfarer/api/impl/campaign/missions/hub/HubMissionWithBarEvent;Lcom/fs/starfarer/api/impl/campaign/missions/cb/CustomBountyCreator$CustomBountyData;)Ljava/lang/String;	getBountyNamePostfix	method_001277
 c	com/fs/starfarer/api/impl/campaign/missions/cb/CBEnemyStation	shadow/starfarer_api/class_000484
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FFLcom/fs/starfarer/api/impl/campaign/missions/hub/HubMissionWithBarEvent;Lcom/fs/starfarer/api/impl/campaign/missions/cb/CustomBountyCreator$CustomBountyData;)V	addFleetDescription	method_001278
@@ -1837,6 +1853,7 @@ c	com/fs/starfarer/api/impl/campaign/missions/cb/CBTrader	shadow/starfarer_api/c
 	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Lcom/fs/starfarer/api/impl/campaign/missions/hub/HubMissionWithBarEvent;Lcom/fs/starfarer/api/impl/campaign/missions/cb/CustomBountyCreator$CustomBountyData;)V	notifyAccepted	method_001295
 c	com/fs/starfarer/api/impl/campaign/missions/cb/CustomBountyCreator$CustomBountyData	com/fs/starfarer/api/impl/campaign/missions/cb/CustomBountyCreator$CustomBountyData
 c	com/fs/starfarer/api/impl/campaign/missions/hub/BaseHubMission	shadow/starfarer_api/class_000493
+	m	(Lcom/fs/starfarer/api/campaign/rules/MemoryAPI;)V	setPersonTokens	method_001322
 	m	()V	<clinit>	<clinit>
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;F)V	addAbandonButton	method_001297
 	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;F)V	addBombardmentInfo	method_001298
@@ -1878,6 +1895,7 @@ c	com/fs/starfarer/api/impl/campaign/missions/luddic/LostOutpostCrewReturnLuddic
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z	addNextStepText	method_001330
 	m	()Ljava/lang/String;	getBaseName	method_001331
 c	com/fs/starfarer/api/impl/campaign/missions/luddic/LuddicKnightErrant	shadow/starfarer_api/class_000498
+	m	(Ljava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/List;Ljava/util/Map;)Z	callAction	method_001334
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	addDescriptionForNonEndStage	method_001332
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z	addNextStepText	method_001333
 	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Z)Z	create	method_001335
@@ -2020,6 +2038,7 @@ c	com/fs/starfarer/api/impl/campaign/rulecmd/DoCanAffordCheck	shadow/starfarer_a
 c	com/fs/starfarer/api/impl/campaign/rulecmd/DoCanAffordCheck$1	shadow/starfarer_api/class_000538
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	createTooltip	method_001425
 c	com/fs/starfarer/api/impl/campaign/rulecmd/DwellerCMD	shadow/starfarer_api/class_000539
+	m	(Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/Map;Lcom/fs/starfarer/api/campaign/rules/MemoryAPI;Lcom/fs/starfarer/api/impl/campaign/rulecmd/DwellerCMD$DwellerStrength;Ljava/util/Random;)Z	engageFleet	method_001427
 	m	(Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/Map;)V	unlockHullmod	method_001428
 c	com/fs/starfarer/api/impl/campaign/rulecmd/DwellerCMD$1	shadow/starfarer_api/class_000540
 	m	()Ljava/lang/String;	getCurrentOrderValueLabelOverride	method_001429
@@ -2041,6 +2060,7 @@ c	com/fs/starfarer/api/impl/campaign/rulecmd/KantaCMD	shadow/starfarer_api/class
 	m	(Ljava/lang/String;Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/List;Ljava/util/Map;)Z	execute	method_001441
 	m	(Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;)V	loseProtection	method_001442
 c	com/fs/starfarer/api/impl/campaign/rulecmd/KantaCMD$KantaFavorTrigger	shadow/starfarer_api/class_000545
+	m	()V	sendCourier	method_001444
 	m	(F)V	advance	method_001443
 c	com/fs/starfarer/api/impl/campaign/rulecmd/KantaCMD$TakingBackTheNanoforgeChecker	shadow/starfarer_api/class_000546
 	m	(Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Lcom/fs/starfarer/api/impl/campaign/rulecmd/salvage/MarketCMD$TempData;Lcom/fs/starfarer/api/campaign/CargoAPI;)V	reportRaidForValuablesFinishedBeforeCargoShown	method_001445
@@ -2170,6 +2190,7 @@ c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/special/BreadcrumbSpecial	s
 	m	(Lcom/fs/starfarer/api/campaign/SectorEntityToken;Ljava/lang/String;ZZ)Ljava/lang/String;	getNameWithAOrAn	method_001532
 	m	(Lcom/fs/starfarer/api/campaign/PlanetAPI;)Ljava/lang/String;	getStarColorName	method_001533
 	m	(Lcom/fs/starfarer/api/campaign/PlanetAPI;)Ljava/lang/String;	getStarTypeName	method_001534
+	m	(Ljava/lang/StringBuilder;Ljava/lang/String;)Ljava/lang/StringBuilder;	cn$starTypeLabel	patch_starTypeLabel
 	m	(Lcom/fs/starfarer/api/campaign/SectorEntityToken;)Ljava/lang/String;	getTerrainString	method_001535
 	m	()V	initEntityLocation	method_001536
 c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/special/DomainSurveyDerelictSpecial	shadow/starfarer_api/class_000586
@@ -2179,11 +2200,13 @@ c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/special/DomainSurveyDerelic
 	m	()V	initNothing	method_001541
 	m	()V	initSurveyParentEntity	method_001542
 c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/special/ShipRecoverySpecial	shadow/starfarer_api/class_000587
+	m	(Lcom/fs/starfarer/api/impl/campaign/rulecmd/salvage/special/ShipRecoverySpecial$PerShipData;)V	addMember	review_site_007476
 	m	()V	addInitialText	method_001543
 	m	()V	addStoryOptions	method_001544
 	m	()V	init	method_001545
 	m	(Ljava/lang/String;Ljava/lang/Object;)V	optionSelected	method_001546
 c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/special/SleeperPodsSpecial	shadow/starfarer_api/class_000588
+	m	(Ljava/lang/String;Ljava/lang/Object;)V	optionSelected	method_001551
 	m	()V	initCrew	method_001547
 	m	()V	initMarines	method_001548
 	m	()V	initOfficer	method_001549
@@ -2367,6 +2390,7 @@ c	com/fs/starfarer/api/impl/campaign/skills/DefensiveSystems$Level3B	shadow/star
 c	com/fs/starfarer/api/impl/campaign/skills/DerelictContingent$Level0	shadow/starfarer_api/class_000668
 	m	()Ljava/lang/String;	getString	method_001652
 c	com/fs/starfarer/api/impl/campaign/skills/DerelictContingent$Level1	shadow/starfarer_api/class_000669
+	m	(Lcom/fs/starfarer/api/combat/MutableShipStatsAPI;Lcom/fs/starfarer/api/combat/ShipAPI$HullSize;Ljava/lang/String;F)V	apply	method_001653
 	m	(Lcom/fs/starfarer/api/characters/MutableCharacterStatsAPI;Lcom/fs/starfarer/api/characters/SkillSpecAPI;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;F)V	createCustomDescription	method_001654
 c	com/fs/starfarer/api/impl/campaign/skills/DerelictContingent$Level2	shadow/starfarer_api/class_000670
 	m	(F)Ljava/lang/String;	getEffectDescription	method_001655
@@ -2819,6 +2843,7 @@ c	com/fs/starfarer/api/impl/campaign/terrain/EventHorizonPlugin	shadow/starfarer
 	m	()Ljava/lang/String;	getTerrainName	method_001913
 c	com/fs/starfarer/api/impl/campaign/terrain/HyperspaceAbyssPluginImpl$AbyssalEPData	com/fs/starfarer/api/impl/campaign/terrain/HyperspaceAbyssPluginImpl$AbyssalEPData
 c	com/fs/starfarer/api/impl/campaign/terrain/HyperspaceTerrainPlugin	shadow/starfarer_api/class_000868
+	m	(Lcom/fs/starfarer/api/impl/campaign/terrain/HyperspaceTerrainPlugin$CellStateTracker;Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;F)V	applyStormStrikes	method_001915
 	m	(Lcom/fs/starfarer/api/campaign/SectorEntityToken;F)V	applyEffect	method_001914
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	createTooltip	method_001916
 	m	()Ljava/lang/String;	getTerrainName	method_001917
@@ -2882,6 +2907,7 @@ c	com/fs/starfarer/api/impl/campaign/tutorial/RogueMinerMiscFleetManager	shadow/
 c	com/fs/starfarer/api/impl/campaign/tutorial/SaveNagScript	shadow/starfarer_api/class_000882
 	m	(F)V	<init>	<init>
 c	com/fs/starfarer/api/impl/campaign/tutorial/SpacerObligation	shadow/starfarer_api/class_000883
+	m	(I)V	reportEconomyTick	method_001963
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	method_001962
 c	com/fs/starfarer/api/impl/campaign/tutorial/TutorialGoSlowDialogPluginImpl	shadow/starfarer_api/class_000884
 	m	(Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;)V	init	method_001964
@@ -3016,6 +3042,7 @@ c	com/fs/starfarer/api/impl/combat/BattleCreationPluginImpl$1	shadow/starfarer_a
 c	com/fs/starfarer/api/impl/combat/BattleCreationPluginImpl$2	shadow/starfarer_api/class_000926
 	m	(FLjava/util/List;)V	advance	method_002050
 c	com/fs/starfarer/api/impl/combat/CRPluginImpl	shadow/starfarer_api/class_000927
+	m	(Lcom/fs/starfarer/api/combat/MutableShipStatsAPI;F)Ljava/lang/String;	getMalfunctionString	method_002055
 	m	(Lcom/fs/starfarer/api/fleet/FleetMemberAPI;)V	applyMaxCRCrewModifiers	method_002051
 	m	(FLjava/lang/String;Lcom/fs/starfarer/api/fleet/FleetMemberAPI;)Lcom/fs/starfarer/api/combat/CombatReadinessPlugin$CREffectDescriptionForTooltip;	getCREffectDescription	method_002052
 	m	(FLcom/fs/starfarer/api/fleet/FleetMemberAPI;)Ljava/util/List;	getCREffectDetails	method_002053
@@ -3099,6 +3126,7 @@ c	com/fs/starfarer/api/impl/hullmods/AdaptivePhaseCoils	shadow/starfarer_api/cla
 c	com/fs/starfarer/api/impl/hullmods/AssaultPackage	shadow/starfarer_api/class_000964
 	m	(Lcom/fs/starfarer/api/combat/ShipAPI;)Ljava/lang/String;	getUnapplicableReason	method_002100
 c	com/fs/starfarer/api/impl/hullmods/Automated	shadow/starfarer_api/class_000965
+	m	(Lcom/fs/starfarer/api/combat/ShipAPI$HullSize;Lcom/fs/starfarer/api/combat/MutableShipStatsAPI;Ljava/lang/String;)V	applyEffectsBeforeShipCreation	method_002102
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/combat/ShipAPI$HullSize;Lcom/fs/starfarer/api/combat/ShipAPI;FZ)V	addPostDescriptionSection	method_002101
 c	com/fs/starfarer/api/impl/hullmods/BallisticRangefinder	shadow/starfarer_api/class_000966
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/combat/ShipAPI$HullSize;Lcom/fs/starfarer/api/combat/ShipAPI;FZ)V	addPostDescriptionSection	method_002103
@@ -3183,6 +3211,8 @@ c	com/fs/starfarer/api/ui/TooltipMakerAPI$TooltipCreator	com/fs/starfarer/api/ui
 c	com/fs/starfarer/api/ui/UIPanelAPI	com/fs/starfarer/api/ui/UIPanelAPI
 c	com/fs/starfarer/api/util/Highlights	com/fs/starfarer/api/util/Highlights
 c	com/fs/starfarer/api/util/Misc	shadow/starfarer_api/class_000993
+	m	(Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;Z)V	giveStandardReturnToSourceAssignments	method_002160
+	m	(Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;Lcom/fs/starfarer/api/campaign/SectorEntityToken;Ljava/lang/String;Z)V	giveStandardReturnAssignments	method_002159
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/lang/String;F)Lcom/fs/starfarer/api/ui/LabelAPI;	addDesignTypePara	method_002147
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;Ljava/awt/Color;Lcom/fs/starfarer/api/campaign/econ/MarketAPI;ZZ)Z	addStorageInfo	method_002148
 	m	(Ljava/lang/String;)Ljava/lang/String;	getAOrAnFor	method_002149
@@ -3207,3 +3237,36 @@ c	java/util/Map	java/util/Map
 c	java/util/Random	java/util/Random
 c	java/util/Set	java/util/Set
 c	org/lwjgl/util/vector/Vector2f	org/lwjgl/util/vector/Vector2f
+c	com/fs/starfarer/api/impl/campaign/skills/FieldRepairsScript	shadow/starfarer_api/class_000692
+	m	(F)V	advance	method_001677
+c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/special/SurveyDataSpecial	shadow/starfarer_api/class_000589
+	m	()V	initNothing	method_001552
+	m	()V	initPlanetSurveyData	method_001553
+c	com/fs/starfarer/api/impl/campaign/fleets/SDFHegemony	shadow/starfarer_api/class_000194
+	m	()Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;	spawnFleet	method_000449
+c	com/fs/starfarer/api/impl/campaign/fleets/SDFLeague	shadow/starfarer_api/class_000195
+	m	()Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;	spawnFleet	method_000450
+c	com/fs/starfarer/api/impl/campaign/fleets/SDFLuddicChurch	shadow/starfarer_api/class_000196
+	m	()Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;	spawnFleet	method_000451
+c	com/fs/starfarer/api/impl/campaign/fleets/SDFTriTachyon	shadow/starfarer_api/class_000197
+	m	()Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;	spawnFleet	method_000452
+c	com/fs/starfarer/api/impl/campaign/procgen/themes/PKDefenderPluginImpl	shadow/starfarer_api/class_000525
+	m	(Lcom/fs/starfarer/api/impl/campaign/rulecmd/salvage/SalvageGenFromSeed$SDMParams;Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;Ljava/util/Random;Z)V	modifyFleet	method_001385
+c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/ZGRTurnIn$1	shadow/starfarer_api/class_000582
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/CargoAPI;Lcom/fs/starfarer/api/campaign/CargoStackAPI;ZLcom/fs/starfarer/api/campaign/CargoAPI;)V	recreateTextPanel	method_001527
+c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/special/CargoManifestSpecial	shadow/starfarer_api/class_000585
+	m	()V	initManifest	method_001537
+c	com/fs/starfarer/api/impl/campaign/skills/HullRestoration$Level2	shadow/starfarer_api/class_000722
+	m	(F)Ljava/lang/String;	getEffectDescription	method_001712
+c	com/fs/starfarer/api/impl/campaign/skills/HullRestoration$Level4A	shadow/starfarer_api/class_000725
+	m	(F)Ljava/lang/String;	getEffectDescription	method_001717
+c	com/fs/starfarer/api/impl/campaign/skills/HullRestoration$Level4B	shadow/starfarer_api/class_000726
+	m	(F)Ljava/lang/String;	getEffectDescription	method_001718
+c	com/fs/starfarer/api/impl/campaign/world/Limbo	shadow/starfarer_api/class_000897
+	m	(Lcom/fs/starfarer/api/campaign/SectorAPI;)V	generate	method_001992
+c	com/fs/starfarer/api/impl/combat/EntropyAmplifierStats$1	shadow/starfarer_api/class_000934
+	m	(FLjava/util/List;)V	advance	method_002064
+c	com/fs/starfarer/api/impl/combat/threat/FragmentWeapon	shadow/starfarer_api/class_000957
+	m	(Lcom/fs/starfarer/api/combat/WeaponAPI;Lcom/fs/starfarer/api/combat/ShipAPI;)V	showNoFragmentSwarmWarning	method_002093
+c	com/fs/starfarer/api/impl/combat/threat/SwarmLauncherEffect	shadow/starfarer_api/class_000960
+	m	(FLcom/fs/starfarer/api/combat/CombatEngineAPI;Lcom/fs/starfarer/api/combat/WeaponAPI;)V	advance	method_002096

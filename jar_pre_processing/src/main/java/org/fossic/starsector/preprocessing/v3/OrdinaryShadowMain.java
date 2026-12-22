@@ -26,10 +26,16 @@ import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.LdcInsnNode;
+import org.objectweb.asm.tree.MethodNode;
 
-/** Isolated RC9 pilot: writes approved String LDC operands on an already patched Jar. */
+/** Isolated RC10 pilot: writes approved String LDC operands on an already patched Jar. */
 public final class OrdinaryShadowMain {
     private static final Set<String> JARS = Set.of("starfarer.api.jar", "starfarer_obf.jar");
+
+    private static final Set<String> RETIRED_HELPERS = Set.of(
+            "cn$codexHullmodTitle", "cn$keyboardDisplayName", "cn$bountyMapLabelText", "cn$intelTagDisplay");
+    private static final Set<String> RETIRED_TAG_KEYS = Set.of(
+            "starfarer_obf.jar#005065", "starfarer_obf.jar#005066", "starfarer_obf.jar#005067", "starfarer_obf.jar#005068");
 
     private OrdinaryShadowMain() {}
 
@@ -78,16 +84,14 @@ public final class OrdinaryShadowMain {
         require(output.getFileName().toString().equals(jar), "output Jar name must match input");
         output = parent.resolve(jar);
         require(!Files.exists(output, LinkOption.NOFOLLOW_LINKS), "output already exists: " + output);
-        var writes = plan.byOwner;
-
         var stage = Files.createTempFile(parent, "ordinary-", ".tmp");
         try {
-            rewrite(input, stage, writes);
+            rewrite(input, stage, plan);
             Files.move(stage, output);
         } finally {
             Files.deleteIfExists(stage);
         }
-        return writes.values().stream().mapToInt(List::size).sum();
+        return plan.changes.size(); // Count manifest entries, not their internal predicate operands.
     }
 
     static WritePlan readManifest(Path tiny, Path manifest, String jar) throws IOException {
@@ -99,6 +103,7 @@ public final class OrdinaryShadowMain {
         var byOwner = new LinkedHashMap<String, List<Write>>();
         var changes = new LinkedHashMap<String, LiteralChange>();
         var sites = new HashSet<Site>();
+        var story = new StoryPointReadDisplayPatch.Plan(jar);
         var keyPattern = Pattern.compile(Pattern.quote(jar) + "#[0-9]{6}");
         var mid = tree.getNamespaceId("intermediary");
         int lineNumber = 0;
@@ -119,32 +124,125 @@ public final class OrdinaryShadowMain {
             int ordinal = Integer.parseInt(col[4]);
             AutosaveTitleDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
             CodexHullmodTableDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
-            HullmodCommonDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
+            CommonManufacturerDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
+            require(!RETIRED_TAG_KEYS.contains(col[0]) && !"patch_intelTagDisplay".equals(col[2]),
+                    "intel tag captions belong to tag_data.json: " + col[0]);
+            ShipClassSuffixDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
+            BackgroundShipTitleDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
+            KeyboardNameDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
+            HonorificDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
+            MonthlyReportRowDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
+            HyperspaceDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
+            LocatedStringRegexDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
             BountyMapTargetDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
             PlanetIntelTitleDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
             PlayerXpStoryDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
             SkillTooltipHeaderDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
+            BreadcrumbStarDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
             BaseIndustryShortageDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
+            MarketAdminDisplayPatch.checkOrdinaryBinding(col[0], col[1], col[2], col[3], ordinal);
             var site = new Site(owner.getSrcName(), member.getSrcName(), member.getSrcDesc(), ordinal);
+            require(!RETIRED_HELPERS.contains(site.method()), "retired display helper: " + col[0]);
+            CodexHullmodTableDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
+            BountyMapTargetDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
+            MarketAdminDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
+            AutosaveTitleDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
+            SkillTooltipHeaderDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
+            CommonManufacturerDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
+            ShipClassSuffixDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
+            BackgroundShipTitleDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
+            KeyboardNameDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
+            HonorificDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
+            HyperspaceDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
+            LocatedStringRegexDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
+            UnidentifiedVesselDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
             MonthlyReportRowDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
+            BaseIndustryShortageDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
+            BreadcrumbStarDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
+            require(!detailControl(site), "display-owned ship or wing operand: " + col[0]);
             require(sites.add(site), "duplicate resolved write site: " + col[0]);
             var expected = decode(col[5]);
-            var translated = decode(col[6]);
+            var translated = story.accept(col[0], site.owner(), site.method(), site.desc(), ordinal, expected, decode(col[6]));
             require(!expected.isEmpty() && !expected.equals(translated), "empty source or no-op: " + col[0]);
             changes.put(col[0], new LiteralChange(expected, translated));
             byOwner.computeIfAbsent(site.owner() + ".class", key -> new ArrayList<>())
                     .add(new Write(col[0], site, expected, translated));
         }
+        AutosaveTitleDisplayPatch.targetTitle(changes.get(AutosaveTitleDisplayPatch.KEY));
+        BreadcrumbStarDisplayPatch.checkLabels(changes);
+        BountyMapTargetDisplayPatch.checkPrefix(changes.get(BountyMapTargetDisplayPatch.KEY));
+        // Internal controls have no platform keys. Only the reviewed display source can select them.
+        for (var control : KeyboardNameDisplayPatch.derivedWrites(changes.get(KeyboardNameDisplayPatch.SOURCE))) {
+            addDerived(byOwner, sites, control.key(), control.owner(), control.method(), control.desc(),
+                    control.ordinal(), control.expected(), control.translated());
+        }
+        for (var control : BaseIndustryShortageDisplayPatch.derivedWrites(changes)) {
+            addDerived(byOwner, sites, control.key(), control.owner(), control.method(), control.desc(),
+                    control.ordinal(), control.expected(), control.translated());
+        }
+        for (var control : story.derivedWrites()) {
+            addDerived(byOwner, sites, control.key(), control.owner(), control.method(), control.desc(),
+                    control.ordinal(), control.expected(), control.translated());
+        }
         return new WritePlan(jar, byOwner, changes);
+    }
+
+    private static void addDerived(Map<String, List<Write>> byOwner, Set<Site> sites, String key, String owner,
+                                   String method, String desc, int ordinal, String expected, String translated) {
+        var site = new Site(owner, method, desc, ordinal);
+        require(sites.add(site), "duplicate derived site: " + key);
+        byOwner.computeIfAbsent(owner + ".class", ignored -> new ArrayList<>())
+                .add(new Write(key, site, expected, translated));
+    }
+
+    // The panel labels and the comparisons in their formatters are localized together in display.
+    // Check the resolved site so a second Tiny name cannot split a pair during ordinary writes.
+    private static boolean detailControl(Site site) {
+        int at = site.ordinal();
+        if (site.owner().equals("com/fs/starfarer/campaign/ui/trade/String")) {
+            return site.method().equals("class.if") && site.desc().equals("()V") && (at == 348 || at == 361);
+        }
+        if (!site.owner().equals("com/fs/starfarer/campaign/ui/trade/B")) return false;
+        if (site.method().equals("ÓoO000") && site.desc().equals("()V")) {
+            return Set.of(365, 378, 446, 531, 1617, 1630, 1698).contains(at);
+        }
+        if (!site.method().equals("o00000")) return false;
+        return switch (site.desc()) {
+            case "(IILjava/lang/String;Lcom/fs/starfarer/api/combat/StatBonus;FFZZZ)V" -> at == 86 || at == 110;
+            case "(IILjava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/combat/MutableStat;Z)V" -> at == 23;
+            default -> false;
+        };
     }
 
     private static String decode(String value) throws IOException {
         return StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(Base64.getDecoder().decode(value))).toString();
     }
 
-    private static void rewrite(Path input, Path stage, Map<String, List<Write>> writes) throws IOException {
+    // Resolve the pair before streaming entries: the widget can precede its manager in the archive.
+    private static Map<String, byte[]> autosaveEdits(ZipFile zip, WritePlan plan) throws IOException {
+        if (plan.change(AutosaveTitleDisplayPatch.KEY) == null) return Map.of();
+        var manager = AutosaveTitleDisplayPatch.MANAGER_SOURCE + ".class";
+        var widget = AutosaveTitleDisplayPatch.WIDGET_SOURCE + ".class";
+        var title = ordinaryBytes(zip, manager, plan);
+        var display = ordinaryBytes(zip, widget, plan);
+        return Map.of(manager, title, widget, AutosaveTitleDisplayPatch.afterOrdinary(title, display));
+    }
+
+    private static byte[] ordinaryBytes(ZipFile zip, String name, WritePlan plan) throws IOException {
+        var entry = zip.getEntry(name);
+        require(entry != null, "missing autosave class: " + name);
+        try (var stream = zip.getInputStream(entry)) {
+            var bytes = stream.readAllBytes();
+            var writes = plan.byOwner.get(name);
+            return writes == null ? bytes : edit(bytes, writes);
+        }
+    }
+
+    private static void rewrite(Path input, Path stage, WritePlan plan) throws IOException {
+        var writes = plan.byOwner;
         var seen = new HashSet<String>();
         try (var zip = new ZipFile(input.toFile()); var target = new ZipOutputStream(Files.newOutputStream(stage))) {
+            var autosave = autosaveEdits(zip, plan);
             target.setComment(zip.getComment());
             for (var entries = zip.entries(); entries.hasMoreElements();) {
                 var entry = entries.nextElement();
@@ -155,9 +253,13 @@ public final class OrdinaryShadowMain {
                 if (entry.getLastModifiedTime() != null) item.setLastModifiedTime(entry.getLastModifiedTime());
                 item.setComment(entry.getComment());
                 target.putNextEntry(item);
-                try (var stream = zip.getInputStream(entry)) {
-                    if (writes.containsKey(name)) target.write(edit(stream.readAllBytes(), writes.get(name)));
-                    else stream.transferTo(target);
+                if (autosave.containsKey(name)) {
+                    target.write(autosave.get(name));
+                } else {
+                    try (var stream = zip.getInputStream(entry)) {
+                        if (writes.containsKey(name)) target.write(edit(stream.readAllBytes(), writes.get(name)));
+                        else stream.transferTo(target);
+                    }
                 }
                 target.closeEntry();
             }
@@ -178,10 +280,27 @@ public final class OrdinaryShadowMain {
         var node = parse(reader);
         require(node.name.equals(writes.get(0).site().owner()), "resolved class identity mismatch");
         var canonical = emit(node, new ClassWriter(0));
-        for (var write : writes) locate(node, write, write.expected()).cst = write.translated();
+        // Inspect the unmodified method once, even for a batch of co-located writes.
+        var grouped = new LinkedHashMap<MethodNode, Map<Integer, SharedPredicateGuard.Change>>();
+        var edits = new LinkedHashMap<LdcInsnNode, String>();
+        for (var write : writes) {
+            var method = resolve(node, write);
+            var literal = locate(method, write, write.expected());
+            grouped.computeIfAbsent(method, ignored -> new LinkedHashMap<>()).put(write.site().ordinal(),
+                    new SharedPredicateGuard.Change(write.key(), write.expected(), write.translated()));
+            edits.put(literal, write.translated());
+        }
+        grouped.forEach((method, batch) -> SharedPredicateGuard.check(node.name, method, batch));
+        KeyboardNameDisplayPatch.verify(node, edits);
+        InstallRequirementDisplayPatch.verify(node, edits);
+        ColonyWarningDisplayPatch.derive(node, edits);
+        BaseIndustryShortageDisplayPatch.verify(node, edits);
+        StoryPointReadDisplayPatch.verify(node, edits);
+        edits.forEach((literal, translated) -> literal.cst = translated);
         var output = emit(node, new ClassWriter(reader, 0));
         var observed = parse(new ClassReader(output));
-        for (var write : writes) locate(observed, write, write.translated()).cst = write.expected();
+        ColonyWarningDisplayPatch.restore(observed);
+        for (var write : writes) locate(resolve(observed, write), write, write.translated()).cst = write.expected();
         require(Arrays.equals(canonical, emit(observed, new ClassWriter(0))), "unexpected class change: " + node.name);
         BytecodeVerifier.verify(output);
         return output;
@@ -198,12 +317,17 @@ public final class OrdinaryShadowMain {
         return writer.toByteArray();
     }
 
-    private static LdcInsnNode locate(ClassNode node, Write write, String expected) {
+    private static MethodNode resolve(ClassNode node, Write write) {
         var site = write.site();
         var methods = node.methods.stream().filter(m -> m.name.equals(site.method()) && m.desc.equals(site.desc())).toList();
         require(methods.size() == 1, "resolved method missing or ambiguous: " + write.key());
+        return methods.get(0);
+    }
+
+    private static LdcInsnNode locate(MethodNode method, Write write, String expected) {
+        var site = write.site();
         int count = 0;
-        for (var op : methods.get(0).instructions) {
+        for (var op : method.instructions) {
             if (op.getOpcode() < 0 || count++ != site.ordinal()) continue;
             if (op instanceof LdcInsnNode literal && expected.equals(literal.cst)) return literal;
             break;

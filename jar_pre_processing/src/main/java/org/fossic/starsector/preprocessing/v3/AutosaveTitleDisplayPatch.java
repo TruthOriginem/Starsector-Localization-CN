@@ -5,22 +5,23 @@ import static org.fossic.starsector.preprocessing.v3.DisplayShadowMain.require;
 import static org.fossic.starsector.preprocessing.v3.DisplayShadowMain.requireStockShape;
 import static org.objectweb.asm.Opcodes.*;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
+import org.fossic.starsector.preprocessing.BytecodeVerifier;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
-import org.objectweb.asm.tree.FieldNode;
-import org.objectweb.asm.tree.FrameNode;
-import org.objectweb.asm.tree.InsnNode;
 import org.objectweb.asm.tree.JumpInsnNode;
-import org.objectweb.asm.tree.LabelNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.TypeInsnNode;
 import org.objectweb.asm.tree.VarInsnNode;
 
-/** #000897: keep the English save-control value; override only the autosave widget's rendered title. */
+/** #000897: keep the two stock contains() checks in sync with the ordinary save title. */
 final class AutosaveTitleDisplayPatch {
     static final String MANAGER = "shadow/starfarer_obf/class_000095";
     static final String WIDGET = "shadow/starfarer_obf/class_000094";
@@ -29,58 +30,54 @@ final class AutosaveTitleDisplayPatch {
     private static final String LABEL = "shadow/starfarer_obf/class_000481";
     static final String STR = "Ljava/lang/String;";
     static final String CTOR = "(" + STR + ")V";
-    static final String OWNED_CTOR = "(" + STR + "Z)V";
-    static final String CAPTION = "cn$autosaveCaption";
-    static final String SELECT = "cn$autosaveRenderTitle";
-    static final String SELECT_DESC = "()" + STR;
+    static final String MANAGER_SOURCE = "com/fs/starfarer/campaign/save/CampaignGameManager";
+    static final String WIDGET_SOURCE = "com/fs/starfarer/campaign/save/B";
+    private static final String SAVE_SOURCE = "o00000";
+    private static final String STRING_RESULT = "()" + STR;
+    private static final String AUTO = "auto";
     static final String ENGLISH = "Autosaving...";
     static final String KEY = "starfarer_obf.jar#000897";
-    static final int DISPLAY_ORDINAL = 6;
+    private static final int TITLE = 366;
 
     private AutosaveTitleDisplayPatch() {}
 
-    // Both edits must be baked and published together. Run the ordinary-site capture around each edit.
+    // Display-stage checks only. All original ordinary sites retain their instruction identities.
     static void manager(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) {
         owner(map, MANAGER, stock, overlay);
-        var widget = symbols(map).owner(WIDGET).source();
+        check(MANAGER_SOURCE.equals(map.source()) && WIDGET_SOURCE.equals(symbols(map).owner(WIDGET).source()),
+                "save owners");
         var base = map.method(stock, SAVE, SAVE_DESC);
         var target = map.method(overlay, SAVE, SAVE_DESC);
         requireStockShape(base, target, 1115);
+        check(text(ops(base).get(TITLE), ENGLISH) && ENGLISH.equals(title(target)), "English title @366");
+    }
+
+    private static String title(MethodNode target) {
         var code = ops(target);
-        check(text(ops(base).get(366), ENGLISH) && text(code.get(366), ENGLISH), "English control @366");
-        check((target.access & ACC_STATIC) != 0 && code.get(362) instanceof TypeInsnNode type && type.getOpcode() == NEW && type.desc.equals(widget)
+        check(SAVE_SOURCE.equals(target.name) && SAVE_DESC.equals(target.desc) && code.size() == 1115
+                && code.get(TITLE) instanceof LdcInsnNode ldc && ldc.cst instanceof String, "save title @366");
+        check((target.access & ACC_STATIC) != 0
+                && code.get(362) instanceof TypeInsnNode type && type.getOpcode() == NEW && type.desc.equals(WIDGET_SOURCE)
                 && opcode(code, 363, DUP) && var(code, 364, ILOAD, 3) && branch(code, 365, IFEQ, 368)
                 && branch(code, 367, GOTO, 369) && opcode(code, 368, ACONST_NULL)
-                && call(code, 369, INVOKESPECIAL, widget, "<init>", CTOR) && var(code, 370, ASTORE, 23)
+                && call(code, 369, INVOKESPECIAL, WIDGET_SOURCE, "<init>", CTOR) && var(code, 370, ASTORE, 23)
                 && var(code, 380, ALOAD, 23) && call(code, 381, INVOKESPECIAL, "com/fs/starfarer/util/do",
-                        "<init>", "(Ljava/io/OutputStream;JFFL" + widget + ";)V"), "save allocation and progress handoff");
-        // Insert after the existing join label/frame; both old branches still pass exactly their old String.
-        target.instructions.insertBefore(code.get(369), new VarInsnNode(ILOAD, 3));
-        target.instructions.set(code.get(369), special(widget, "<init>", OWNED_CTOR));
-        target.maxStack++;
+                        "<init>", "(Ljava/io/OutputStream;JFFL" + WIDGET_SOURCE + ";)V"), "save allocation and progress handoff");
+        return (String) ((LdcInsnNode) code.get(TITLE)).cst;
     }
 
     static void widget(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) {
         owner(map, WIDGET, stock, overlay);
         var owner = overlay.name;
         var label = symbols(map).owner(LABEL).source();
-        check(!collides(stock) && !collides(overlay), "injected member collision");
+        checkWidget(overlay);
         var baseCtor = map.method(stock, "<init>", CTOR);
         var ctor = map.method(overlay, "<init>", CTOR);
         requireStockShape(baseCtor, ctor, 365);
-        var c = ops(ctor);
-        check(ctor.name.equals("<init>") && ctor.desc.equals(CTOR) && publicInstance(ctor)
-                && var(c, 17, ALOAD, 0) && var(c, 18, ALOAD, 1)
-                && c.get(19) instanceof FieldInsnNode f && field(f, PUTFIELD, owner, f.name, STR), "public control constructor");
-        var control = ((FieldInsnNode)c.get(19)).name;
-        for (var at : new int[] {38, 151}) {
-            check(text(ops(baseCtor).get(at + 4), "auto") && var(c, at, ALOAD, 1)
-                    && branch(c, at + 1, IFNULL, at == 38 ? 80 : 173) && var(c, at + 2, ALOAD, 1)
-                    && call(c, at + 3, INVOKEVIRTUAL, "java/lang/String", "toLowerCase", SELECT_DESC)
-                    && text(c.get(at + 4), "auto")
-                    && call(c, at + 5, INVOKEVIRTUAL, "java/lang/String", "contains", "(Ljava/lang/CharSequence;)Z")
-                    && branch(c, at + 6, IFEQ, at == 38 ? 80 : 173), "auto predicate @" + at);
-        }
+        var base = ops(baseCtor);
+        check(text(base.get(42), AUTO) && text(base.get(155), AUTO), "stock auto predicates");
+        var c = predicates(ctor, AUTO);
+        var control = ((FieldInsnNode) c.get(19)).name;
 
         // The unmapped public setters share a descriptor. Select only the one storing the original title field.
         var setter = titleSetter(overlay, control);
@@ -107,65 +104,96 @@ final class AutosaveTitleDisplayPatch {
                 && opcode(r, 39, FCONST_1) && call(r, 40, INVOKEVIRTUAL, label, "render", "(F)V")
                 && text(ops(baseRender).get(145), "updateDisplayDuringSavingOrLoading")
                 && text(r.get(145), "updateDisplayDuringSavingOrLoading"), "render sink and display setting");
-
-        // Only replace the title value producer; the original label call stays intact.
-        render.instructions.set(r.get(35), special(owner, SELECT, SELECT_DESC));
-        var clearAt = s.get(3);
-        setter.instructions.insertBefore(clearAt, new VarInsnNode(ALOAD, 0));
-        setter.instructions.insertBefore(clearAt, new InsnNode(ACONST_NULL));
-        setter.instructions.insertBefore(clearAt, new FieldInsnNode(PUTFIELD, owner, CAPTION, STR));
-        overlay.fields.add(new FieldNode(ACC_PRIVATE | ACC_SYNTHETIC, CAPTION, STR, null, null));
-        overlay.methods.add(ownedConstructor(owner));
-        overlay.methods.add(selector(owner, control));
     }
 
-    // Ordinary-plan preflight: a same-text LDC in the manager is never a display binding.
+    private static void checkWidget(ClassNode widget) {
+        check(WIDGET_SOURCE.equals(widget.name), "widget owner");
+        check(widget.fields.size() == 12 && widget.methods.size() == 8, "stock widget members");
+        var c = ops(method(widget, "<init>", "()V"));
+        check(c.size() == 4 && var(c, 0, ALOAD, 0) && opcode(c, 1, ACONST_NULL)
+                && call(c, 2, INVOKESPECIAL, WIDGET_SOURCE, "<init>", CTOR) && opcode(c, 3, RETURN),
+                "manual/load constructor must pass null");
+    }
+
+    private static List<AbstractInsnNode> predicates(MethodNode ctor, String expected) {
+        var c = ops(ctor);
+        check(c.size() == 365 && ctor.name.equals("<init>") && ctor.desc.equals(CTOR) && publicInstance(ctor)
+                && var(c, 17, ALOAD, 0) && var(c, 18, ALOAD, 1)
+                && c.get(19) instanceof FieldInsnNode f && field(f, PUTFIELD, WIDGET_SOURCE, f.name, STR), "public control constructor");
+        for (var at : new int[] {38, 151}) {
+            check(var(c, at, ALOAD, 1)
+                    && branch(c, at + 1, IFNULL, at == 38 ? 80 : 173) && var(c, at + 2, ALOAD, 1)
+                    && call(c, at + 3, INVOKEVIRTUAL, "java/lang/String", "toLowerCase", STRING_RESULT)
+                    && text(c.get(at + 4), expected)
+                    && call(c, at + 5, INVOKEVIRTUAL, "java/lang/String", "contains", "(Ljava/lang/CharSequence;)Z")
+                    && branch(c, at + 6, IFEQ, at == 38 ? 80 : 173), "auto predicate @" + (at + 4));
+        }
+        return c;
+    }
+
     static void checkOrdinaryBinding(String key, String owner, String method, String desc, int ordinal) {
-        boolean display = WIDGET.equals(owner) && "<init>".equals(method) && OWNED_CTOR.equals(desc)
-                && ordinal == DISPLAY_ORDINAL;
-        check(KEY.equals(key) == display, "#000897 must bind only to the owned display slot");
-        check(!(MANAGER.equals(owner) && SAVE.equals(method) && SAVE_DESC.equals(desc) && ordinal == 366),
-                "original autosave control is not writable");
+        boolean title = (MANAGER.equals(owner) && SAVE.equals(method)
+                || MANAGER_SOURCE.equals(owner) && SAVE_SOURCE.equals(method)) && SAVE_DESC.equals(desc) && ordinal == TITLE;
+        check(KEY.equals(key) == title, "#000897 must bind only to the manager title @366");
+        if ((WIDGET.equals(owner) || WIDGET_SOURCE.equals(owner)) && "<init>".equals(method)) {
+            check(!CTOR.equals(desc) || ordinal != 42 && ordinal != 155, "derived auto predicate @" + ordinal);
+            check(!"(Ljava/lang/String;Z)V".equals(desc), "obsolete autosave constructor");
+        }
     }
 
-    private static MethodNode ownedConstructor(String owner) {
-        var method = new MethodNode(ACC_SYNTHETIC, "<init>", OWNED_CTOR, null, null);
-        var code = method.instructions;
-        var end = new LabelNode();
-        code.add(new VarInsnNode(ALOAD, 0));
-        code.add(new VarInsnNode(ALOAD, 1));
-        code.add(special(owner, "<init>", CTOR));
-        code.add(new VarInsnNode(ILOAD, 2));
-        code.add(new JumpInsnNode(IFEQ, end));
-        code.add(new VarInsnNode(ALOAD, 0));
-        // The only writable #000897 site: class_000094/<init>(String, boolean) @6.
-        code.add(new LdcInsnNode(ENGLISH));
-        code.add(new FieldInsnNode(PUTFIELD, owner, CAPTION, STR));
-        code.add(end);
-        code.add(new FrameNode(F_FULL, 3, new Object[]{owner, "java/lang/String", INTEGER}, 0, null));
-        code.add(new InsnNode(RETURN));
-        method.maxStack = 2;
-        method.maxLocals = 3;
-        return method;
+    // In a manifest, an omitted write leaves the English LDC untouched. An explicit empty write is unsafe.
+    static String targetTitle(OrdinaryShadowMain.LiteralChange change) {
+        if (change == null) return ENGLISH;
+        check(ENGLISH.equals(change.expected()), "#000897 manifest source");
+        predicateText(change.translated());
+        return change.translated();
     }
 
-    private static MethodNode selector(String owner, String control) {
-        var method = new MethodNode(ACC_PRIVATE | ACC_SYNTHETIC, SELECT, SELECT_DESC, null, null);
-        var code = method.instructions;
-        var end = new LabelNode();
-        code.add(new VarInsnNode(ALOAD, 0));
-        code.add(new FieldInsnNode(GETFIELD, owner, CAPTION, STR));
-        code.add(new InsnNode(DUP));
-        code.add(new JumpInsnNode(IFNONNULL, end));
-        code.add(new InsnNode(POP));
-        code.add(new VarInsnNode(ALOAD, 0));
-        code.add(new FieldInsnNode(GETFIELD, owner, control, STR));
-        code.add(end);
-        code.add(new FrameNode(F_SAME1, 0, null, 1, new Object[]{"java/lang/String"}));
-        code.add(new InsnNode(ARETURN));
-        method.maxStack = 2;
-        method.maxLocals = 1;
-        return method;
+    private static String predicateText(String title) {
+        if (ENGLISH.equals(title)) return AUTO;
+        check(title != null && title.codePoints().anyMatch(c -> !Character.isWhitespace(c) && !Character.isSpaceChar(c)
+                && !Character.isISOControl(c) && Character.getType(c) != Character.FORMAT), "#000897 blank title");
+        // The stock no-argument toLowerCase() uses the player's locale, not the build machine's locale.
+        var lower = title.toLowerCase(Locale.ROOT);
+        for (var language : List.of("tr", "az", "lt")) {
+            check(lower.equals(title.toLowerCase(Locale.forLanguageTag(language))), "#000897 locale-dependent title");
+        }
+        return lower;
+    }
+
+    static byte[] afterOrdinary(byte[] manager, byte[] widget) {
+        var save = DisplayShadowMain.parse(new ClassReader(manager));
+        check(MANAGER_SOURCE.equals(save.name), "manager owner");
+        var match = predicateText(title(method(save, SAVE_SOURCE, SAVE_DESC)));
+        var reader = new ClassReader(widget);
+        var node = DisplayShadowMain.parse(reader);
+        checkWidget(node);
+        var code = predicates(method(node, "<init>", CTOR), AUTO);
+        if (AUTO.equals(match)) return widget;
+        var original = emit(node, new ClassWriter(0));
+        setPredicates(code, match);
+        var output = emit(node, new ClassWriter(reader, 0));
+        var observed = DisplayShadowMain.parse(new ClassReader(output));
+        setPredicates(predicates(method(observed, "<init>", CTOR), match), AUTO);
+        check(Arrays.equals(original, emit(observed, new ClassWriter(0))), "unexpected widget change");
+        BytecodeVerifier.verify(output);
+        return output;
+    }
+
+    private static void setPredicates(List<AbstractInsnNode> code, String text) {
+        ((LdcInsnNode) code.get(42)).cst = text;
+        ((LdcInsnNode) code.get(155)).cst = text;
+    }
+
+    private static byte[] emit(ClassNode node, ClassWriter writer) {
+        node.accept(writer);
+        return writer.toByteArray();
+    }
+
+    private static MethodNode method(ClassNode node, String name, String desc) {
+        var matches = node.methods.stream().filter(m -> name.equals(m.name) && desc.equals(m.desc)).toList();
+        check(matches.size() == 1, "unique " + name + desc);
+        return matches.get(0);
     }
 
     private static void owner(DisplayShadowMain.ResolvedClass map, String expected, ClassNode stock, ClassNode overlay) {
@@ -174,12 +202,6 @@ final class AutosaveTitleDisplayPatch {
 
     private static DisplayShadowMain.Symbols symbols(DisplayShadowMain.ResolvedClass map) {
         return new DisplayShadowMain.Symbols(map.tree(), map.mid());
-    }
-
-    private static boolean collides(ClassNode c) {
-        return c.fields.stream().anyMatch(f -> f.name.equals(CAPTION) || f.name.equals(SELECT))
-                || c.methods.stream().anyMatch(m -> m.name.equals(CAPTION) || m.name.equals(SELECT)
-                        || m.name.equals("<init>") && m.desc.equals(OWNED_CTOR));
     }
 
     private static MethodNode publicMethod(ClassNode c, String desc) {
@@ -197,10 +219,6 @@ final class AutosaveTitleDisplayPatch {
 
     private static boolean publicInstance(MethodNode m) {
         return (m.access & (ACC_PUBLIC | ACC_STATIC)) == ACC_PUBLIC;
-    }
-
-    private static MethodInsnNode special(String owner, String name, String desc) {
-        return new MethodInsnNode(INVOKESPECIAL, owner, name, desc, false);
     }
 
     private static boolean call(List<AbstractInsnNode> c, int at, int op, String owner, String name, String desc) {
@@ -232,6 +250,6 @@ final class AutosaveTitleDisplayPatch {
     }
 
     private static void check(boolean ok, String site) {
-        require(ok, "unexpected RC9 autosave title shape: " + site);
+        require(ok, "unexpected RC10 autosave title shape: " + site);
     }
 }

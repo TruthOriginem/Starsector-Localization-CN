@@ -20,7 +20,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from para_tranz.jar_loader.v3_catalog import merge_manifest  # noqa: E402
-from para_tranz.jar_loader.v3_snapshot import (  # noqa: E402
+from para_tranz.temporary_scripts.legacy_v3_snapshot import (  # noqa: E402
     _display_percents,
     _read_manifest,
     _validate_write,

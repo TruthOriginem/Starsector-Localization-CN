@@ -41,27 +41,16 @@ public final class SaveDateLocalePatch implements JarPatch {
     @Override
     public PatchResult applyAndVerify(ClassNode classNode, PatchContext context) {
         int applied = AsmUtil.replaceStringConstant(classNode, FROM_FORMAT, TO_FORMAT);
-        for (MethodNode method : classNode.methods) {
-            for (AbstractInsnNode node : AsmUtil.instructions(method)) {
-                if (node instanceof FieldInsnNode field
-                        && "java/util/Locale".equals(field.owner)
-                        && "ENGLISH".equals(field.name)
-                        && "Ljava/util/Locale;".equals(field.desc)) {
-                    field.name = "CHINESE";
-                    applied++;
-                }
-            }
-        }
         int verified = 0;
         if (AsmUtil.countStringConstant(classNode, TO_FORMAT) == 1
-                && AsmUtil.countStringConstant(classNode, FROM_FORMAT) == 0) {
+                && AsmUtil.countStringConstant(classNode, FROM_FORMAT) == 0
+                && countLocaleField(classNode, "ENGLISH") == 1
+                && countLocaleField(classNode, "CHINESE") == 0) {
             verified++;
         }
-        if (countLocaleField(classNode, "CHINESE") == 1 && countLocaleField(classNode, "ENGLISH") == 0) {
-            verified++;
-        }
-        return PatchResult.of(id(), context.classPath(), 2, applied, verified,
-                "save date format and Locale.CHINESE");
+
+        return PatchResult.of(id(), context.classPath(), 1, applied, verified,
+                "save date format with original Locale.ENGLISH");
     }
 
     private static int countLocaleField(ClassNode classNode, String name) {

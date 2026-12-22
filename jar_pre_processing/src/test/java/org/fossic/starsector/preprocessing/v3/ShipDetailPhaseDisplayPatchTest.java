@@ -33,10 +33,10 @@ public class ShipDetailPhaseDisplayPatchTest {
     private static final String EN = "Phase Cloak";
     private static final String ZH = "相位线圈";
     private static final List<Integer> FALLBACKS = List.of(365, 1617);
-    private static final Path TINY = Path.of("mappings", "0.98.5a-RC9", "windows", "display", "starfarer_obf.jar.tiny");
+    private static final Path TINY = Path.of("mappings", "0.98.5a-RC10", "windows", "display", "starfarer_obf.jar.tiny");
 
     @Test
-    void rc9WindowsPreserveStockInstructionsAndRunOnJvmBeforeOrAfterOrdinaryWrites() throws Exception {
+    void rc10BothLayoutsKeepOriginalControlFlowAndReadTheLocalizedName() throws Exception {
         var map = mapping();
         var stockPath = stockPath();
         var stock = read(stockPath, map);
@@ -44,16 +44,10 @@ public class ShipDetailPhaseDisplayPatchTest {
             var overlay = read(Path.of(System.getProperty("shipDetailPhase.overlayObf", stockPath.toString())), map);
             var target = map.method(overlay, METHOD, DESC);
             var originals = ops(target);
-            var init = initializer(overlay);
-            var initReturn = ops(init).get(2);
-            var oldStack = target.maxStack;
-            var initStack = init.maxStack;
-            var methodCount = overlay.methods.size();
-            var fieldCount = overlay.fields.size();
             if (ordinaryFirst) {
                 for (int i : FALLBACKS) {
-                    ((LdcInsnNode) originals.get(i + 10)).cst = "防御";
-                    ((LdcInsnNode) originals.get(i + 16)).cst = "特殊";
+                    ((LdcInsnNode) originals.get(i + 10)).cst = "防御方式";
+                    ((LdcInsnNode) originals.get(i + 16)).cst = "特殊系统";
                 }
             }
             var before = bytes(overlay);
@@ -64,60 +58,49 @@ public class ShipDetailPhaseDisplayPatchTest {
             BytecodeVerifier.verify(encoded);
             var emitted = DisplayShadowMain.parse(new ClassReader(encoded));
             var rows = OrdinarySiteEvidence.rebind("starfarer_obf.jar", OWNER, overlay, sites);
-            assertEquals(FALLBACKS, rows.stream().filter(r -> r.after() < 0).map(OrdinarySiteEvidence.Row::before).toList());
+            assertEquals(List.of(365, 378, 1617, 1630), rows.stream().filter(r -> r.after() < 0).map(OrdinarySiteEvidence.Row::before).toList());
             assertTrue(rows.stream().filter(r -> r.after() < 0).allMatch(r -> r.source().equals(EN)));
-            assertEquals(overlay.methods.size(), methodCount + 2);
-            assertEquals(overlay.fields.size(), fieldCount + 1);
+            assertTrue(rows.stream().allMatch(r -> r.after() < 0 || r.after() == r.before()));
 
             var panel = project(map, emitted).getConstructor().newInstance();
             for (int layout = 0; layout < 2; layout++) {
                 var render = panel.getClass().getMethod("render" + layout, Ship.class, int.class);
-                String defense = ordinaryFirst ? "防御" : "Defense";
-                String special = ordinaryFirst ? "特殊" : "Special";
+                String defense = ordinaryFirst ? "防御方式" : "Defense";
+                String special = ordinaryFirst ? "特殊系统" : "Special";
                 int x = layout == 0 ? 1 : 9;
                 int y = layout == 0 ? 0 : 2;
                 var absent = new Ship(null);
                 assertEquals(new Row(x, y, defense, ZH), render.invoke(panel, absent, 9));
                 assertEquals(1, absent.calls);
-                for (var sample : List.of(new Sample("phasecloak", new String(EN), defense, ZH, false),
-                        new Sample("phasecloak", new String(ZH), defense, ZH, false),
-                        new Sample("mod", EN, defense, EN, true), new Sample("mod", new String(EN), defense, EN, true),
-                        new Sample("mod", ZH, special, ZH, true), new Sample("mod", new String(ZH), special, ZH, true),
-                        new Sample("phasecloak", new String("Custom cloak"), special, "Custom cloak", true),
-                        new Sample("Phasecloak", new String(ZH), special, ZH, true),
-                        new Sample(null, new String(ZH), special, ZH, true),
-                        new Sample("phasecloak", new String("Phase Cloak "), special, "Phase Cloak ", true))) {
+                for (var sample : List.of(new Sample("phasecloak", new String(ZH), defense),
+                        new Sample("mod", ZH, defense), new Sample("mod", new String(ZH), defense),
+                        new Sample("phasecloak", EN, special), new Sample("mod", new String(EN), special),
+                        new Sample("phasecloak", "Custom cloak", special), new Sample(null, ZH, defense),
+                        new Sample("phasecloak", ZH + " ", special))) {
                     var spec = new Spec(sample.id(), sample.name());
                     var system = new SystemFixture(spec);
                     var ship = new Ship(system);
                     var row = (Row) render.invoke(panel, ship, 9);
-                    assertEquals(new Row(x, y, sample.title(), sample.value()), row, sample.toString());
-                    if (sample.keepIdentity()) assertSame(sample.name(), row.value());
+                    assertEquals(new Row(x, y, sample.title(), sample.name()), row, sample.toString());
+                    assertSame(sample.name(), row.value());
                     assertEquals(2, ship.calls);
                     assertEquals(1, system.calls);
                     assertEquals(1, spec.nameCalls);
-                    assertEquals(EN.equals(sample.name()) || ZH.equals(sample.name()) ? 1 : 0, spec.idCalls);
+                    assertEquals(0, spec.idCalls);
                 }
                 var nullName = new Ship(new SystemFixture(new Spec("phasecloak", null)));
                 assertInstanceOf(NullPointerException.class,
                         assertThrows(InvocationTargetException.class, () -> render.invoke(panel, nullName, 9)).getCause());
             }
 
-            // Undo only the allowed edits. This includes the untouched equals operands/branches,
-            // all original getters and frames, unrelated literals/operands, and class initializer body.
+            // Restoring the four constants must reproduce the entire class, including frames and <clinit>.
             var patched = ops(target);
-            for (int layout = 0; layout < FALLBACKS.size(); layout++) {
-                int i = FALLBACKS.get(layout);
-                target.instructions.set(patched.get(i + layout * 3), originals.get(i));
-                target.instructions.remove(originals.get(i + 8).getPrevious());
-                target.instructions.remove(originals.get(i + 8).getNext());
-                target.instructions.remove(originals.get(i + 22).getNext());
+            for (int index : List.of(365, 378, 1617, 1630)) {
+                assertSame(originals.get(index), patched.get(index));
+                var literal = (LdcInsnNode) patched.get(index);
+                assertEquals(ZH, literal.cst);
+                literal.cst = EN;
             }
-            for (int n = 0; n < 5; n++) init.instructions.remove(initReturn.getPrevious());
-            target.maxStack = oldStack;
-            init.maxStack = initStack;
-            overlay.fields.remove(fieldCount);
-            overlay.methods.subList(methodCount, overlay.methods.size()).clear();
             assertArrayEquals(before, bytes(overlay));
         }
     }
@@ -154,7 +137,7 @@ public class ShipDetailPhaseDisplayPatchTest {
         assertArrayEquals(before, bytes(overlay));
     }
 
-    // Extract the two emitted windows with their jumps, plus the actual marker initialization and helpers.
+    // Extract the two emitted windows with their jumps and the actual row operands.
     // Stand-ins avoid booting the game and expose the row arguments and getter counts to the test.
     private static Class<?> project(DisplayShadowMain.ResolvedClass map, ClassNode panel) {
         var name = "ShipDetailPhaseFixture";
@@ -163,17 +146,10 @@ public class ShipDetailPhaseDisplayPatchTest {
         var rename = new SimpleRemapper(Map.of(panel.name, name, rowType, Type.getInternalName(Row.class),
                 "com/fs/starfarer/combat/entities/Ship", Type.getInternalName(Ship.class),
                 "com/fs/starfarer/combat/systems/F", Type.getInternalName(SystemFixture.class),
-                "com/fs/starfarer/loading/specs/do", Type.getInternalName(Spec.class)));
+                "com/fs/starfarer/loading/specs/oO0O", Type.getInternalName(Spec.class)));
         var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
         var out = new ClassRemapper(writer, rename);
         out.visit(V17, ACC_PUBLIC, panel.name, null, "java/lang/Object", null);
-        for (var f : panel.fields) {
-            if (f.name.equals(((FieldInsnNode) ops(initializer(panel)).get(1)).name) || f.name.startsWith("cn$shipDetailPhase")) {
-                f.accept(out);
-            }
-        }
-        initializer(panel).accept(out);
-        panel.methods.stream().filter(m -> m.name.startsWith("cn$shipDetailPhase")).forEach(m -> m.accept(out));
         var ctor = out.visitMethod(ACC_PUBLIC, "<init>", "()V", null, null);
         ctor.visitVarInsn(ALOAD, 0);
         ctor.visitMethodInsn(INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false);
@@ -183,8 +159,8 @@ public class ShipDetailPhaseDisplayPatchTest {
 
         var code = ops(map.method(panel, METHOD, DESC));
         for (int layout = 0; layout < FALLBACKS.size(); layout++) {
-            int first = FALLBACKS.get(layout) + layout * 3;
-            var end = code.get(first + 26);
+            int first = FALLBACKS.get(layout);
+            var end = code.get(first + 23);
             var body = new MethodNode(ACC_PUBLIC, "render" + layout,
                     "(Lcom/fs/starfarer/combat/entities/Ship;I)L" + rowType + ";", null, null);
             body.visitVarInsn(ALOAD, 1);
@@ -223,7 +199,7 @@ public class ShipDetailPhaseDisplayPatchTest {
 
     private static Path stockPath() {
         var path = System.getProperty("shipDetailPhase.stockObf");
-        assumeTrue(path != null, "set shipDetailPhase.stockObf to the stock RC9 Jar");
+        assumeTrue(path != null, "set shipDetailPhase.stockObf to the stock RC10 Jar");
         return Path.of(path);
     }
 
@@ -234,7 +210,7 @@ public class ShipDetailPhaseDisplayPatchTest {
     private static ClassNode read(Path jar, DisplayShadowMain.ResolvedClass map) throws Exception {
         try (var zip = new ZipFile(jar.toFile())) {
             var entry = zip.getEntry(map.entry());
-            assertNotNull(entry, () -> jar + " lacks RC9 entry " + map.entry());
+            assertNotNull(entry, () -> jar + " lacks RC10 entry " + map.entry());
             try (var in = zip.getInputStream(entry)) {
                 return DisplayShadowMain.parse(new ClassReader(in));
             }
@@ -251,7 +227,7 @@ public class ShipDetailPhaseDisplayPatchTest {
         return writer.toByteArray();
     }
 
-    private record Sample(String id, String name, String title, String value, boolean keepIdentity) {}
+    private record Sample(String id, String name, String title) {}
     public record Row(int x, int y, String title, String value) {}
 
     public static final class Ship {

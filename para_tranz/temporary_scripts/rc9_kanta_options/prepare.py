@@ -10,8 +10,8 @@ T = Path(os.environ['TEMP'])
 repo = Path.cwd()
 d = Path(__file__).resolve().parent
 sys.path[:0] = [str(repo), str(repo / 'para_tranz')]
-from temporary_scripts.rule_body_kanta_audience_rc9 import read_table  # noqa: E402
-from temporary_scripts.rule_options_first_batch import (  # noqa: E402
+from para_tranz.temporary_scripts.rule_body_kanta_audience_rc9 import read_table  # noqa: E402
+from para_tranz.temporary_scripts.rule_options_first_batch import (  # noqa: E402
     Approval,
     apply_batch,
     read_rules_file,

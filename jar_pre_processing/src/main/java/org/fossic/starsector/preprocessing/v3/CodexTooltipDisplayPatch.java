@@ -4,10 +4,7 @@ import java.util.List;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
-import org.objectweb.asm.tree.FrameNode;
-import org.objectweb.asm.tree.InsnNode;
 import org.objectweb.asm.tree.JumpInsnNode;
-import org.objectweb.asm.tree.LabelNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
@@ -18,7 +15,7 @@ import static org.fossic.starsector.preprocessing.v3.DisplayShadowMain.require;
 import static org.fossic.starsector.preprocessing.v3.DisplayShadowMain.requireStockShape;
 import static org.objectweb.asm.Opcodes.*;
 
-/** RC9 label-boundary patch for legend, default and Codex-only templates, and the dual-key suffix. */
+/** RC10 template producers and the matching Codex-only predicate. No changes to key handling or formatting. */
 final class CodexTooltipDisplayPatch {
     static final String OWNER = "shadow/starfarer_obf/class_000520";
     static final String PRODUCER_OWNER = "shadow/starfarer_obf/class_000149";
@@ -35,8 +32,7 @@ final class CodexTooltipDisplayPatch {
     private static final String STRING = "java/lang/String";
     private static final String BUILDER = "java/lang/StringBuilder";
     private static final String FORMAT = "(" + STR + "[Ljava/lang/Object;)" + STR;
-    private static final String HELPER = "cn$codexShortcutText";
-    private static final String HELPER_DESC = "(" + STR + ")" + STR;
+    private static final String CODEX_CN = "数据百科";
     private static final String SUFFIX = "  %s open Codex";
     private static final String LEGEND = "Press %s to show legend";
     private static final String LEGEND_BACK = "Press %s to go back";
@@ -46,27 +42,30 @@ final class CodexTooltipDisplayPatch {
 
     private CodexTooltipDisplayPatch() {}
 
-    // The caller can run this read-only producer check before baking the tooltip class. It guards only
-    // this producer's stores; same-text ordinary writes in other producers remain independent.
-    static void checkProducer(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) {
+    private record Templates(LdcInsnNode expand, LdcInsnNode back) {}
+    private record CodexOnly(LdcInsnNode predicate, LdcInsnNode template) {}
+
+    static void localizeProducer(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) {
         identities(map, stock, overlay);
-        var before = map.method(stock, PRODUCE, "(Z)V");
-        var after = map.method(overlay, PRODUCE, "(Z)V");
-        // The administrator patch also edits createImpl, well outside these consecutive stores.
-        require(producerStoreOwners(before).equals(producerStoreOwners(after)), "Codex producer field owner drift");
+        require(PRODUCER_OWNER.equals(map.intermediary()), "unexpected Codex legend producer");
+        // The administrator patch edits the same method outside these consecutive stores.
+        legend(stock.name, map.method(stock, PRODUCE, "(Z)V"));
+        var sites = legend(overlay.name, map.method(overlay, PRODUCE, "(Z)V"));
+        sites.expand().cst = "按 %s 显示图例";
+        sites.back().cst = "按 %s 返回";
     }
 
-    private static List<String> producerStoreOwners(MethodNode method) {
+    private static Templates legend(String owner, MethodNode method) {
         var bindings = ops(method);
-        var expand = store(method, EXPAND, LEGEND, "#001461");
-        var back = store(method, BACK, LEGEND_BACK, "#001462");
+        var expand = store(owner, method, EXPAND, LEGEND, "#001461");
+        var back = store(owner, method, BACK, LEGEND_BACK, "#001462");
         require(bindings.indexOf(back) == bindings.indexOf(expand) + 3, "Codex producer template store order changed");
-        return List.of(expand.owner, back.owner);
+        return new Templates(expand, back);
     }
 
     static void apply(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) {
         identities(map, stock, overlay);
-        require(overlay.methods.stream().noneMatch(m -> m.name.equals(HELPER)), "Codex tooltip already patched");
+        require(OWNER.equals(map.intermediary()), "unexpected Codex tooltip owner");
         var stockMake = map.method(stock, MAKE, VOID);
         var make = map.method(overlay, MAKE, VOID);
         var stockToggle = map.method(stock, TOGGLE, VOID);
@@ -76,19 +75,20 @@ final class CodexTooltipDisplayPatch {
         shape(stockMake, make);
         shape(stockToggle, toggle);
         shape(stockAdd, add);
-        for (var m : List.of(stockAdd, add)) guardCodexOnly(overlay.name, m);
-        guardDefaults(stock, overlay);
+        guardCodexOnly(stock.name, stockAdd);
+        var codex = guardCodexOnly(overlay.name, add);
+        var defaults = guardDefaults(stock, overlay);
         single(stock.name, stockMake, EXPAND);
-        var initial = single(overlay.name, make, EXPAND);
+        single(overlay.name, make, EXPAND);
         checkedToggle(stock.name, stockToggle);
-        var sites = checkedToggle(overlay.name, toggle);
+        var suffix = checkedToggle(overlay.name, toggle);
 
-        // Same String stack shape at every insertion. The source fields and the original regex
-        // invocations stay intact, including for any unmatched or already localized template.
-        insert(make, initial, overlay.name);
-        for (var site : List.of(sites.expand(), sites.back(), sites.dual())) insert(toggle, site, overlay.name);
-        sites.suffix().cst = "  %s 打开数据百科";
-        overlay.methods.add(buildHelper());
+        // Keep the contains predicate in lockstep with the template it recognizes on repeat calls.
+        defaults.expand().cst = "按 %s 展开更多信息";
+        defaults.back().cst = "按 %s 隐藏上述额外信息";
+        codex.predicate().cst = CODEX_CN;
+        codex.template().cst = "按 %s 打开" + CODEX_CN;
+        suffix.cst = "  %s 打开" + CODEX_CN;
     }
 
     private static void identities(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) {
@@ -100,51 +100,51 @@ final class CodexTooltipDisplayPatch {
         requireStockShape(stock, overlay, ops(stock).size());
     }
 
-    private static void guardDefaults(ClassNode stock, ClassNode overlay) {
+    private static Templates guardDefaults(ClassNode stock, ClassNode overlay) {
         var ctors = stock.methods.stream().filter(m -> m.name.equals("<init>")
                 && ops(m).stream().anyMatch(i -> literal(i, DEFAULT))).toList();
-        require(ctors.size() == 1, "expected one RC9 default tooltip constructor");
+        require(ctors.size() == 1, "expected one RC10 default tooltip constructor");
         var before = ctors.get(0);
         var after = overlay.methods.stream().filter(m -> m.name.equals("<init>") && m.desc.equals(before.desc)).toList();
-        require(after.size() == 1, "missing RC9 default tooltip constructor in ordinary overlay");
+        require(after.size() == 1, "missing RC10 default tooltip constructor in ordinary overlay");
         shape(before, after.get(0));
-        for (var m : List.of(before, after.get(0))) {
-            store(m, EXPAND, DEFAULT, "#004633");
-            store(m, BACK, DEFAULT_BACK, "#004634");
-        }
+        store(stock.name, before, EXPAND, DEFAULT, "#004633");
+        store(stock.name, before, BACK, DEFAULT_BACK, "#004634");
+        return new Templates(store(overlay.name, after.get(0), EXPAND, DEFAULT, "#004633"),
+                store(overlay.name, after.get(0), BACK, DEFAULT_BACK, "#004634"));
     }
 
-    private static void guardCodexOnly(String owner, MethodNode method) {
+    private static CodexOnly guardCodexOnly(String owner, MethodNode method) {
         var code = ops(method);
-        var guards = 0;
+        LdcInsnNode predicate = null;
         for (int i = 0; i + 6 < code.size(); i++) {
             if (local(code.get(i), ALOAD, 0) && field(code.get(i + 1), GETFIELD, owner, EXPAND)
                     && literal(code.get(i + 2), "Codex")
                     && call(code.get(i + 3), INVOKEVIRTUAL, STRING, "contains", "(Ljava/lang/CharSequence;)Z")
                     && code.get(i + 4) instanceof JumpInsnNode jump && jump.getOpcode() == IFEQ
-                    && code.get(i + 5).getOpcode() == RETURN && nextOp(jump.label) == code.get(i + 6)) guards++;
+                    && code.get(i + 5).getOpcode() == RETURN && nextOp(jump.label) == code.get(i + 6)) {
+                require(predicate == null, "ambiguous Codex predicate #004635");
+                predicate = (LdcInsnNode) code.get(i + 2);
+            }
         }
-        require(guards == 1, "Codex predicate #004635 changed; keep stock contains(\"Codex\")");
-        store(method, EXPAND, CODEX_ONLY, "#004636");
+        require(predicate != null, "Codex predicate #004635 changed");
+        return new CodexOnly(predicate, store(owner, method, EXPAND, CODEX_ONLY, "#004636"));
     }
 
-    private static FieldInsnNode store(MethodNode method, String field, String text, String key) {
+    private static LdcInsnNode store(String owner, MethodNode method, String field, String text, String key) {
         var code = ops(method);
-        FieldInsnNode store = null;
+        LdcInsnNode store = null;
         for (int i = 2; i < code.size(); i++) {
-            if (code.get(i) instanceof FieldInsnNode f && f.getOpcode() == PUTFIELD && f.name.equals(field)
-                    && f.desc.equals(STR) && literal(code.get(i - 1), text) && local(code.get(i - 2), ALOAD, 0)) {
+            if (field(code.get(i), PUTFIELD, owner, field) && literal(code.get(i - 1), text) && local(code.get(i - 2), ALOAD, 0)) {
                 require(store == null, "ambiguous Codex template store " + key + " in " + method.name);
-                store = f;
+                store = (LdcInsnNode) code.get(i - 1);
             }
         }
         require(store != null, "Codex template " + key + " must retain its stock store in " + method.name);
         return store;
     }
 
-    private record Sites(AbstractInsnNode expand, AbstractInsnNode back, AbstractInsnNode dual, LdcInsnNode suffix) {}
-
-    private static Sites checkedToggle(String owner, MethodNode method) {
+    private static LdcInsnNode checkedToggle(String owner, MethodNode method) {
         var code = ops(method);
         var dual = -1;
         for (int i = 0; i + 14 < code.size(); i++) {
@@ -160,7 +160,7 @@ final class CodexTooltipDisplayPatch {
                 && code.get(dual - 4) instanceof JumpInsnNode jump && jump.getOpcode() == IFEQ
                 && nextOp(jump.label) == code.get(dual) && local(code.get(dual - 3), ALOAD, 0)
                 && field(code.get(dual - 2), GETFIELD, owner, BACK) && local(code.get(dual - 1), ASTORE, 1),
-                "unexpected RC9 Codex dual-key template selection");
+                "unexpected RC10 Codex dual-key template selection");
         var suffixes = code.stream().filter(i -> literal(i, SUFFIX)).toList();
         require(suffixes.size() == 1, "Codex suffix #004672 already written or absent; rebuild ordinary overlay without it");
         var suffix = (LdcInsnNode) suffixes.get(0);
@@ -171,8 +171,10 @@ final class CodexTooltipDisplayPatch {
                 && code.get(at + 3).getOpcode() == ICONST_2 && type(code.get(at + 4), ANEWARRAY, "java/lang/Object")
                 && keyArgument(code, at + 5, ICONST_0, owner, KEY) && keyArgument(code, at + 10, ICONST_1, owner, KEY2)
                 && call(code.get(at + 15), INVOKESTATIC, STRING, "format", FORMAT),
-                "unexpected RC9 Codex dual-key format or key order");
-        return new Sites(single(owner, method, EXPAND), single(owner, method, BACK), code.get(dual), suffix);
+                "unexpected RC10 Codex dual-key format or key order");
+        single(owner, method, EXPAND);
+        single(owner, method, BACK);
+        return suffix;
     }
 
     private static boolean cleanup(List<AbstractInsnNode> code, int at, String pattern) {
@@ -181,7 +183,7 @@ final class CodexTooltipDisplayPatch {
                 && local(code.get(at + 4), ASTORE, 1);
     }
 
-    private static AbstractInsnNode single(String owner, MethodNode method, String template) {
+    private static void single(String owner, MethodNode method, String template) {
         var code = ops(method);
         AbstractInsnNode site = null;
         for (int i = 1; i + 8 < code.size(); i++) {
@@ -194,7 +196,6 @@ final class CodexTooltipDisplayPatch {
             }
         }
         require(site != null, "missing Codex single-key format: " + method.name + " / " + template);
-        return site;
     }
 
     private static boolean keyArgument(List<AbstractInsnNode> code, int at, int index, String owner, String key) {
@@ -227,36 +228,5 @@ final class CodexTooltipDisplayPatch {
     private static AbstractInsnNode nextOp(AbstractInsnNode n) {
         while (n != null && n.getOpcode() < 0) n = n.getNext();
         return n;
-    }
-
-    private static void insert(MethodNode method, AbstractInsnNode site, String owner) {
-        method.instructions.insert(site, new MethodInsnNode(INVOKESTATIC, owner, HELPER, HELPER_DESC, false));
-    }
-
-    private static MethodNode buildHelper() {
-        var m = new MethodNode(ACC_PRIVATE | ACC_STATIC | ACC_SYNTHETIC, HELPER, HELPER_DESC, null, null);
-        template(m, LEGEND, "按 %s 显示图例");
-        template(m, LEGEND_BACK, "按 %s 返回");
-        // Supporting default/Codex-only templates #004633–004634 and #004636. Count separately.
-        template(m, DEFAULT, "按 %s 展开更多信息");
-        template(m, DEFAULT_BACK, "按 %s 隐藏上述额外信息");
-        template(m, CODEX_ONLY, "按 %s 打开数据百科");
-        m.instructions.add(new VarInsnNode(ALOAD, 0));
-        m.instructions.add(new InsnNode(ARETURN));
-        m.maxLocals = 1;
-        m.maxStack = 2;
-        return m;
-    }
-
-    private static void template(MethodNode m, String source, String localized) {
-        var next = new LabelNode();
-        m.instructions.add(new LdcInsnNode(source));
-        m.instructions.add(new VarInsnNode(ALOAD, 0));
-        m.instructions.add(new MethodInsnNode(INVOKEVIRTUAL, STRING, "equals", "(Ljava/lang/Object;)Z", false));
-        m.instructions.add(new JumpInsnNode(IFEQ, next));
-        m.instructions.add(new LdcInsnNode(localized));
-        m.instructions.add(new InsnNode(ARETURN));
-        m.instructions.add(next);
-        m.instructions.add(new FrameNode(F_SAME, 0, null, 0, null));
     }
 }

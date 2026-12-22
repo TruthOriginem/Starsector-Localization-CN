@@ -11,31 +11,24 @@ import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
 import org.objectweb.asm.tree.FrameNode;
-import org.objectweb.asm.tree.InsnNode;
-import org.objectweb.asm.tree.IntInsnNode;
 import org.objectweb.asm.tree.JumpInsnNode;
 import org.objectweb.asm.tree.LabelNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
-import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.TypeInsnNode;
 import org.objectweb.asm.tree.VarInsnNode;
 
-/**
- * Local display projection for StandardTooltipV2$3#createImpl(Z)V (#004715, #004717),
- * keeping stock equals/endsWith control literals (#004716, #004726, #004729) and custom text intact.
- */
+/** Pin both sides of the skill heading comparison and the two unlock suffixes to the Chinese resources. */
 final class SkillTooltipHeaderDisplayPatch {
     static final String OWNER = "shadow/starfarer_obf/class_000525";
+    static final String SOURCE = "com/fs/starfarer/ui/impl/StandardTooltipV2$3";
     private static final String METHOD = "method_000863";
     private static final String DESC = "(Z)V";
-    static final String HELPER = "cn$skillGroupHeader";
-    static final String HELPER_DESC = "(Ljava/lang/String;)Ljava/lang/String;";
     private static final int STOCK_OP_COUNT = 2948;
     private static final String STRING = "java/lang/String";
     private static final String STR = "Ljava/lang/String;";
     private static final String BUILDER = "java/lang/StringBuilder";
-    private static final String LABEL = "com/fs/starfarer/ui/oO0o";
+    private static final String LABEL = "com/fs/starfarer/ui/d";
     private static final String ROW_BOX = "com/fs/starfarer/ui/impl/FleetMemberOrdnancePanel$o";
     private static final String ALIGNMENT = "com/fs/starfarer/api/ui/Alignment";
     private static final String ALIGN_DESC = "L" + ALIGNMENT + ";";
@@ -48,20 +41,22 @@ final class SkillTooltipHeaderDisplayPatch {
             "starfarer_obf.jar#004717",
             "starfarer_obf.jar#004726",
             "starfarer_obf.jar#004729");
-    private static final Set<Integer> RESERVED_ORDINALS = Set.of(550, 561, 564, 1394, 1396, 1559, 1561);
+    private static final Set<Integer> RESERVED_ORDINALS = Set.of(550, 561, 564, 1394, 1559);
+    private static final String MASTERY = "精通";
 
     private SkillTooltipHeaderDisplayPatch() {}
 
     static void checkOrdinaryBinding(String key, String owner, String method, String desc, int ordinal) {
         check(!RESERVED_KEYS.contains(key), "display/control-owned key cannot be an ordinary binding: " + key);
-        check(!(OWNER.equals(owner) && METHOD.equals(method) && DESC.equals(desc) && RESERVED_ORDINALS.contains(ordinal)),
+        boolean targetOwner = OWNER.equals(owner) || SOURCE.equals(owner);
+        boolean targetMethod = METHOD.equals(method) || "createImpl".equals(method);
+        check(!(targetOwner && targetMethod && DESC.equals(desc) && RESERVED_ORDINALS.contains(ordinal)),
                 "display/control-owned ordinal cannot be ordinary: " + key + " @" + ordinal);
     }
 
     static void apply(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) {
-        check(OWNER.equals(map.intermediary()) && map.source().equals(stock.name) && stock.name.equals(overlay.name),
-                "owner identity");
-        check(overlay.methods.stream().noneMatch(m -> HELPER.equals(m.name)), "helper already present");
+        check(OWNER.equals(map.intermediary()) && SOURCE.equals(map.source())
+                && SOURCE.equals(stock.name) && stock.name.equals(overlay.name), "owner identity");
         var base = map.method(stock, METHOD, DESC);
         var method = map.method(overlay, METHOD, DESC);
         requireStockShape(base, method, STOCK_OP_COUNT);
@@ -69,26 +64,18 @@ final class SkillTooltipHeaderDisplayPatch {
 
         var baseCode = ops(base);
         var code = ops(method);
-        guardLiterals(baseCode);
-        guardLiterals(code);
+        guardHeaderSlice(baseCode);
+        guardPeriodControls(baseCode);
         guardHeaderSlice(code);
         guardPeriodControls(code);
 
-        // Stack-neutral and local-free: project only on the explicit EQ display branch
-        // for both standard tooltip (local 31 @655) and Codex mode (oo.Object @669).
-        method.instructions.insert(code.get(655),
-                new MethodInsnNode(INVOKESTATIC, overlay.name, HELPER, HELPER_DESC, false));
-        method.instructions.insert(code.get(669),
-                new MethodInsnNode(INVOKESTATIC, overlay.name, HELPER, HELPER_DESC, false));
-        overlay.methods.add(buildHelper());
-    }
-
-    private static void guardLiterals(List<AbstractInsnNode> code) {
-        literal(code, 550, "Level ");
-        literal(code, 561, "Mastery");
-        literal(code, 564, "Mastery");
-        literal(code, 1394, ".");
-        literal(code, 1559, ".");
+        // SkillSpec takes the group name directly from .skill. Both label paths use that name
+        // or its equal local value. Preserve custom names and the stock null/empty handling.
+        ((LdcInsnNode) code.get(550)).cst = "等级 ";
+        ((LdcInsnNode) code.get(561)).cst = MASTERY;
+        ((LdcInsnNode) code.get(564)).cst = MASTERY;
+        // RC10 skill unlocks reference Chinese short descriptions ending in a single U+3002.
+        for (int at : List.of(1394, 1559)) ((LdcInsnNode) code.get(at)).cst = "。";
     }
 
     private static void guardHeaderSlice(List<AbstractInsnNode> code) {
@@ -194,91 +181,15 @@ final class SkillTooltipHeaderDisplayPatch {
         op(code, 1567, ISUB);
         call(code, 1568, INVOKEVIRTUAL, STRING, "substring", "(II)" + STR);
         local(code, 1569, ASTORE, 47);
-    }
 
-    static MethodNode buildHelper() {
-        var m = new MethodNode(ACC_PRIVATE | ACC_STATIC | ACC_SYNTHETIC, HELPER, HELPER_DESC, null, null);
-        var c = m.instructions;
-        var notNull = new LabelNode();
-        var checkLevel = new LabelNode();
-        var loop = new LabelNode();
-        var project = new LabelNode();
-        var fallback = new LabelNode();
-
-        c.add(new VarInsnNode(ALOAD, 0));
-        c.add(new JumpInsnNode(IFNONNULL, notNull));
-        c.add(new InsnNode(ACONST_NULL));
-        c.add(new InsnNode(ARETURN));
-
-        c.add(notNull);
-        c.add(new FrameNode(F_SAME, 0, null, 0, null));
-        c.add(new LdcInsnNode("Mastery"));
-        c.add(new VarInsnNode(ALOAD, 0));
-        c.add(new MethodInsnNode(INVOKEVIRTUAL, STRING, "equals", EQUALS_DESC, false));
-        c.add(new JumpInsnNode(IFEQ, checkLevel));
-        c.add(new LdcInsnNode("精通"));
-        c.add(new InsnNode(ARETURN));
-
-        c.add(checkLevel);
-        c.add(new FrameNode(F_SAME, 0, null, 0, null));
-        c.add(new VarInsnNode(ALOAD, 0));
-        c.add(new LdcInsnNode("Level "));
-        c.add(new MethodInsnNode(INVOKEVIRTUAL, STRING, "startsWith", "(" + STR + ")Z", false));
-        c.add(new JumpInsnNode(IFEQ, fallback));
-        c.add(new VarInsnNode(ALOAD, 0));
-        c.add(new MethodInsnNode(INVOKEVIRTUAL, STRING, "length", "()I", false));
-        c.add(new VarInsnNode(ISTORE, 1));
-        c.add(new VarInsnNode(ILOAD, 1));
-        c.add(new IntInsnNode(BIPUSH, 6));
-        c.add(new JumpInsnNode(IF_ICMPLE, fallback));
-        c.add(new IntInsnNode(BIPUSH, 6));
-        c.add(new VarInsnNode(ISTORE, 2));
-        c.add(new VarInsnNode(ALOAD, 0));
-        c.add(new IntInsnNode(BIPUSH, 6));
-        c.add(new MethodInsnNode(INVOKEVIRTUAL, STRING, "charAt", "(I)C", false));
-        c.add(new IntInsnNode(BIPUSH, '-'));
-        c.add(new JumpInsnNode(IF_ICMPNE, loop));
-        c.add(new IntInsnNode(BIPUSH, 7));
-        c.add(new VarInsnNode(ISTORE, 2));
-        c.add(new VarInsnNode(ILOAD, 1));
-        c.add(new IntInsnNode(BIPUSH, 7));
-        c.add(new JumpInsnNode(IF_ICMPLE, fallback));
-
-        c.add(loop);
-        c.add(new FrameNode(F_APPEND, 2, new Object[] {INTEGER, INTEGER}, 0, null));
-        c.add(new VarInsnNode(ILOAD, 2));
-        c.add(new VarInsnNode(ILOAD, 1));
-        c.add(new JumpInsnNode(IF_ICMPGE, project));
-        c.add(new VarInsnNode(ALOAD, 0));
-        c.add(new VarInsnNode(ILOAD, 2));
-        c.add(new MethodInsnNode(INVOKEVIRTUAL, STRING, "charAt", "(I)C", false));
-        c.add(new VarInsnNode(ISTORE, 3));
-        c.add(new VarInsnNode(ILOAD, 3));
-        c.add(new IntInsnNode(BIPUSH, '0'));
-        c.add(new JumpInsnNode(IF_ICMPLT, fallback));
-        c.add(new VarInsnNode(ILOAD, 3));
-        c.add(new IntInsnNode(BIPUSH, '9'));
-        c.add(new JumpInsnNode(IF_ICMPGT, fallback));
-        c.add(new org.objectweb.asm.tree.IincInsnNode(2, 1));
-        c.add(new JumpInsnNode(GOTO, loop));
-
-        c.add(project);
-        c.add(new FrameNode(F_SAME, 0, null, 0, null));
-        c.add(new LdcInsnNode("等级 "));
-        c.add(new VarInsnNode(ALOAD, 0));
-        c.add(new IntInsnNode(BIPUSH, 6));
-        c.add(new MethodInsnNode(INVOKEVIRTUAL, STRING, "substring", "(I)" + STR, false));
-        c.add(new MethodInsnNode(INVOKEVIRTUAL, STRING, "concat", "(" + STR + ")" + STR, false));
-        c.add(new InsnNode(ARETURN));
-
-        c.add(fallback);
-        c.add(new FrameNode(F_FULL, 1, new Object[] {STRING}, 0, new Object[0]));
-        c.add(new VarInsnNode(ALOAD, 0));
-        c.add(new InsnNode(ARETURN));
-
-        m.maxStack = 3;
-        m.maxLocals = 4;
-        return m;
+        noBoundary(code.get(1393), code.get(1396), "hullmod period predicate");
+        noBoundary(code.get(1558), code.get(1561), "ability period predicate");
+        var endsWithCalls = code.stream()
+                .filter(n -> n instanceof MethodInsnNode m && m.getOpcode() == INVOKEVIRTUAL
+                        && STRING.equals(m.owner) && "endsWith".equals(m.name))
+                .toList();
+        check(endsWithCalls.size() == 2 && endsWithCalls.get(0) == code.get(1395)
+                && endsWithCalls.get(1) == code.get(1560), "unexpected endsWith site");
     }
 
     private static void noBoundary(AbstractInsnNode start, AbstractInsnNode end, String context) {
@@ -342,6 +253,6 @@ final class SkillTooltipHeaderDisplayPatch {
     }
 
     private static void check(boolean ok, String what) {
-        require(ok, "#004715–#004717/#004716/#004726/#004729: " + what);
+        require(ok, "#004715–#004717/#004726/#004729: " + what);
     }
 }

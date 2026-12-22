@@ -1,11 +1,6 @@
 package org.fossic.starsector.preprocessing.v3;
 
 import java.util.List;
-import org.objectweb.asm.ClassReader;
-import org.objectweb.asm.ClassWriter;
-import org.objectweb.asm.Type;
-import org.objectweb.asm.commons.GeneratorAdapter;
-import org.objectweb.asm.commons.Method;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
@@ -19,85 +14,134 @@ import static org.fossic.starsector.preprocessing.v3.DisplayShadowMain.require;
 import static org.fossic.starsector.preprocessing.v3.DisplayShadowMain.requireStockShape;
 import static org.objectweb.asm.Opcodes.*;
 
-/** Keeps #001474–001475 as predicates; translates only copies of vanilla administrator bonus descriptions. */
+/** RC10: localize the three recomputed bonus descriptions together with both commodity predicates. */
 final class MarketAdminDisplayPatch {
     static final String COMMODITY_OWNER = "shadow/starfarer_obf/class_000149", COMMODITY_METHOD = "method_000267";
     static final String MARKET_OWNER = "shadow/starfarer_obf/class_000057", MARKET_METHOD = "method_000126";
     static final String PRODUCER_OWNER = "shadow/starfarer_api/class_000126", PRODUCER_METHOD = "method_000278";
+    static final String FUEL_OWNER = "shadow/starfarer_api/fuelProduction", FUEL_METHOD = "applyFuelProduction";
     static final String DISPLAY_DESC = "(Z)V";
     static final String BASE = "com/fs/starfarer/api/impl/campaign/econ/impl/BaseIndustry";
     static final String FUEL = "com/fs/starfarer/api/impl/campaign/econ/impl/FuelProduction";
     static final String INDUSTRY = "com/fs/starfarer/api/campaign/econ/Industry";
     static final String STAT = "com/fs/starfarer/api/combat/MutableStat", MOD = STAT + "$StatMod";
     static final String TEXT = "Ljava/lang/String;", ENGLISH = "Administrator";
+    static final String CHINESE = "管理员";
+    static final String COMMODITY = "com/fs/starfarer/campaign/ui/marketinfo/CommodityTooltipFactory$1";
+    static final String MARKET = "com/fs/starfarer/campaign/command/MarketTooltipFactory$8";
+    // The standalone pre-slim probe also uses these to identify the former injected methods.
     static final String HELPER = "scLoc$administratorDisplay";
     static final String HELPER_DESC = "(" + TEXT + "L" + MOD + ";L" + INDUSTRY + ";)" + TEXT;
     private static final String FLAT = "(" + TEXT + "F" + TEXT + ")V";
     private static final String STRING = "java/lang/String";
-    private static final Type STR = Type.getType(String.class);
-    private static final Method EQUALS = new Method("equals", "(Ljava/lang/Object;)Z");
-    private static final Method STARTS = new Method("startsWith", "(" + TEXT + ")Z");
-    private static final Method ENDS = new Method("endsWith", "(" + TEXT + ")Z");
-    private static final Method CONCAT = new Method("concat", "(" + TEXT + ")" + TEXT);
+    private static final String STRING_TEST = "(" + TEXT + ")Z";
+    private static final String OBJECT_TEST = "(Ljava/lang/Object;)Z";
 
     private MarketAdminDisplayPatch() {}
 
-    static void checkProducers(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) {
-        require(BASE.equals(stock.name) && BASE.equals(overlay.name), "wrong administrator producer class");
+    static void checkOrdinaryBinding(String key, String owner, String method, String desc, int ordinal) {
+        boolean base = (PRODUCER_OWNER.equals(owner) && PRODUCER_METHOD.equals(method))
+                || (BASE.equals(owner) && "updateSupplyAndDemandModifiers".equals(method));
+        boolean fuel = (FUEL_OWNER.equals(owner) && FUEL_METHOD.equals(method))
+                || (FUEL.equals(owner) && "apply".equals(method));
+        boolean market = (MARKET_OWNER.equals(owner) && MARKET_METHOD.equals(method))
+                || (MARKET.equals(owner) && "createImpl".equals(method));
+        boolean commodity = (COMMODITY_OWNER.equals(owner) && COMMODITY_METHOD.equals(method))
+                || (COMMODITY.equals(owner) && "createImpl".equals(method));
+        require(!List.of("starfarer.api.jar#001369", "starfarer.api.jar#001370",
+                        "starfarer_obf.jar#001474", "starfarer_obf.jar#001475").contains(key)
+                && !(base && "()V".equals(desc) && (ordinal == 20 || ordinal == 23 || ordinal == 35 || ordinal == 38))
+                && !(fuel && "()V".equals(desc) && ordinal >= 0 && ordinal < 64)
+                && !(commodity && DISPLAY_DESC.equals(desc) && ordinal >= 387 && ordinal <= 493)
+                && !(market && DISPLAY_DESC.equals(desc) && ordinal >= 420 && ordinal <= 450),
+                "reserved administrator input: " + key);
+    }
+
+    static void producers(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) {
+        identity(map, PRODUCER_OWNER, BASE, stock, overlay);
         var original = map.method(stock, PRODUCER_METHOD, "()V");
         var target = map.method(overlay, PRODUCER_METHOD, "()V");
-        requireStockShape(original, target, ops(original).size());
-        checkProducer(original, "supply_bonus");
-        checkProducer(original, "demand_reduction");
-        checkProducer(target, "supply_bonus");
-        checkProducer(target, "demand_reduction");
+        requireStockShape(original, target, 57);
+        baseSites(original);
+        baseSites(target).forEach(site -> site.cst = CHINESE);
     }
 
-    static void checkFuel(ClassNode stock, ClassNode overlay) {
-        // The public API class is referenced by the helper, not patched or remapped here.
-        var before = fuelApply(stock);
-        var after = fuelApply(overlay);
-        requireStockShape(before, after, ops(before).size());
-        checkProducer(before, "fuel_supply_bonus");
-        checkProducer(after, "fuel_supply_bonus");
-    }
-
-    private static MethodNode fuelApply(ClassNode node) {
-        require(FUEL.equals(node.name), "wrong FuelProduction class");
-        return only(node.methods.stream().filter(m -> m.name.equals("apply") && m.desc.equals("()V")).toList(),
-                "FuelProduction.apply");
-    }
-
-    static void checkProducer(MethodNode method, String key) {
+    private static List<LdcInsnNode> baseSites(MethodNode method) {
+        // Loading a campaign runs Economy.tripleStep -> Market.reapplyIndustries. Both saved
+        // maps are cleared here, before the same source slots are repopulated (even for equal values).
         var code = ops(method);
-        var reads = code.stream().filter(n -> literal(n, key)).toList();
-        require(reads.size() == 1, "expected one administrator producer key: " + key);
-        var zero = next(reads.get(0));
-        var read = next(zero);
-        var text = next(read);
-        require(zero != null && zero.getOpcode() == FCONST_0
-                && call(read, "com/fs/starfarer/api/util/DynamicStatsAPI", "getValue", "(" + TEXT + "F)F")
-                && modifyFlat(next(text)), "administrator producer shape drift: " + key);
-        require(literal(text, ENGLISH), "administrator raw description must stay English (" + key
-                + "); exclude starfarer.api.jar#001369–001370 from ordinary writes; keep FuelProduction unchanged");
+        require(method.name.equals("updateSupplyAndDemandModifiers")
+                && statField(code.get(1), BASE, "supplyBonus") && call(code.get(2), STAT, "unmodify", "()V")
+                && statField(code.get(4), BASE, "demandReduction") && call(code.get(5), STAT, "unmodify", "()V"),
+                "administrator bonus reset drift");
+        return List.of(producer(code, 23, BASE, "supplyBonus", ICONST_1, "supply_bonus"),
+                producer(code, 38, BASE, "demandReduction", ICONST_1, "demand_reduction"));
+    }
+
+    static void fuel(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) {
+        identity(map, FUEL_OWNER, FUEL, stock, overlay);
+        require(BASE.equals(stock.superName) && BASE.equals(overlay.superName), "wrong FuelProduction superclass");
+        var before = map.method(stock, FUEL_METHOD, "()V");
+        var after = map.method(overlay, FUEL_METHOD, "()V");
+        requireStockShape(before, after, 64);
+        fuelSite(before);
+        fuelSite(after).cst = CHINESE;
+    }
+
+    private static LdcInsnNode fuelSite(MethodNode method) {
+        var code = ops(method);
+        require(method.name.equals("apply") && code.get(2).getOpcode() == INVOKESPECIAL && call(code.get(2), BASE, "apply", "(Z)V"),
+                "FuelProduction must apply the base bonuses first");
+        require(literal(code.get(23), "volatiles") && literal(code.get(27), "heavy_machinery")
+                && literal(code.get(33), "fuel") && literal(code.get(43), "volatiles") && literal(code.get(54), "fuel"),
+                "FuelProduction commodity key drift");
+        return producer(code, 16, FUEL, "supplyBonus", ICONST_2, "fuel_supply_bonus");
+    }
+
+    private static boolean statField(AbstractInsnNode node, String owner, String name) {
+        return node instanceof FieldInsnNode f && f.getOpcode() == GETFIELD && f.owner.equals(owner)
+                && f.name.equals(name) && f.desc.equals("L" + STAT + ";");
+    }
+
+    private static LdcInsnNode producer(List<AbstractInsnNode> code, int at, String owner, String stat, int slot, String key) {
+        require(statField(code.get(at - 12), owner, stat) && code.get(at - 10).getOpcode() == slot
+                && call(code.get(at - 9), owner, "getModId", "(I)" + TEXT)
+                && code.stream().filter(n -> literal(n, key)).count() == 1 && literal(code.get(at - 3), key)
+                && code.get(at - 2).getOpcode() == FCONST_0
+                && call(code.get(at - 1), "com/fs/starfarer/api/util/DynamicStatsAPI", "getValue", "(" + TEXT + "F)F")
+                && literal(code.get(at), ENGLISH) && modifyFlat(code.get(at + 1)),
+                "administrator producer drift: " + key);
+        return (LdcInsnNode) code.get(at);
+    }
+
+    private static void identity(DisplayShadowMain.ResolvedClass map, String intermediary, String owner,
+                                 ClassNode stock, ClassNode overlay) {
+        require(intermediary.equals(map.intermediary()) && owner.equals(map.source())
+                && owner.equals(stock.name) && owner.equals(overlay.name)
+                && overlay.methods.stream().noneMatch(m -> HELPER.equals(m.name)), "wrong or patched administrator owner");
     }
 
     static void commodity(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) {
+        identity(map, COMMODITY_OWNER, COMMODITY, stock, overlay);
         var original = map.method(stock, COMMODITY_METHOD, DISPLAY_DESC);
         var target = map.method(overlay, COMMODITY_METHOD, DISPLAY_DESC);
-        requireStockShape(original, target, ops(original).size());
+        require(original.name.equals("createImpl"), "wrong commodity method");
+        requireStockShape(original, target, 954);
         commoditySites(original, false);
-        var sites = commoditySites(target, false);
-        inject(overlay, target, sites.bonus(), sites.bonus().end());
+        commoditySites(target, false);
+        var code = ops(target);
+        ((LdcInsnNode) code.get(403)).cst = CHINESE;
+        ((LdcInsnNode) code.get(457)).cst = CHINESE;
     }
 
     static void market(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) {
+        identity(map, MARKET_OWNER, MARKET, stock, overlay);
         var original = map.method(stock, MARKET_METHOD, DISPLAY_DESC);
         var target = map.method(overlay, MARKET_METHOD, DISPLAY_DESC);
-        requireStockShape(original, target, ops(original).size());
+        require(original.name.equals("createImpl"), "wrong market method");
+        requireStockShape(original, target, 875);
         marketSite(original, false);
-        var site = marketSite(target, false);
-        inject(overlay, target, site, next(site.rawDescription()));
+        marketSite(target, false);
     }
 
     // The test probe uses these same anchors to replay exact instruction slices from the real jars.
@@ -107,10 +151,12 @@ final class MarketAdminDisplayPatch {
 
     static CommoditySites commoditySites(MethodNode method, boolean patched) {
         var code = ops(method);
-        var comparisons = code.stream().filter(n -> call(n, STRING, "startsWith", STARTS.getDescriptor())).toList();
-        require(comparisons.size() == 2, "expected two RC9 Administrator predicates");
+        var comparisons = code.stream().filter(n -> call(n, STRING, "startsWith", STRING_TEST)).toList();
+        require(comparisons.size() == 2, "expected two RC10 Administrator predicates");
         require(comparisons.stream().allMatch(n -> literal(previous(n), ENGLISH)),
-                "RC9 Administrator predicate value drift (#001474–001475)");
+                "RC10 Administrator predicate value drift (#001474–001475)");
+        require(code.indexOf(comparisons.get(0)) == 404 && code.indexOf(comparisons.get(1)) == 458,
+                "administrator predicate ordinal drift");
         return new CommoditySites(commoditySite(code, comparisons.get(0), false, false),
                 commoditySite(code, comparisons.get(1), true, patched));
     }
@@ -118,7 +164,8 @@ final class MarketAdminDisplayPatch {
     private static Site commoditySite(List<AbstractInsnNode> code, AbstractInsnNode comparison, boolean bonus,
                                       boolean patched) {
         var tail = code.subList(code.indexOf(comparison) + 1, code.size());
-        var end = tail.stream().filter(MarketAdminDisplayPatch::modifyFlat).findFirst().orElseThrow();
+        var end = tail.stream().filter(MarketAdminDisplayPatch::modifyFlat).findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("missing commodity modifier copy"));
         var descriptionArgument = previous(end);
         var helperCall = descriptionArgument;
         if (patched) {
@@ -139,7 +186,7 @@ final class MarketAdminDisplayPatch {
         var nullCheck = relative(comparison, -7);
         requireTo(nullCheck, IFNULL, merge);
         var endsWith = next(next(next(nullCheck)));
-        require(literal(previous(endsWith), ")") && call(endsWith, STRING, "endsWith", ENDS.getDescriptor()),
+        require(literal(previous(endsWith), ")") && call(endsWith, STRING, "endsWith", STRING_TEST),
                 "administrator existing suffix check drift");
         requireTo(next(endsWith), IFNE, merge);
         var desc = previous(previous(previous(nullCheck)));
@@ -151,7 +198,7 @@ final class MarketAdminDisplayPatch {
             var contains = relative(other, 4);
             require(call(other, INDUSTRY, "getSupplyBonusFromOther", "()L" + STAT + ";")
                     && field(previous(contains), "source", TEXT)
-                    && call(contains, "java/util/HashMap", "containsKey", EQUALS.getDescriptor()),
+                    && call(contains, "java/util/HashMap", "containsKey", OBJECT_TEST),
                     "administrator from-other check drift");
             requireTo(next(contains), IFNE, merge);
         } else {
@@ -159,7 +206,7 @@ final class MarketAdminDisplayPatch {
             require(index >= 0, "missing ind_sb guard");
             var guard = code.subList(index, index + 6);
             require(literal(guard.get(0), "ind_sb") && local(guard.get(1), ALOAD) == mod
-                    && field(guard.get(2), "source", TEXT) && call(guard.get(3), STRING, "equals", EQUALS.getDescriptor()),
+                    && field(guard.get(2), "source", TEXT) && call(guard.get(3), STRING, "equals", OBJECT_TEST),
                     "administrator ind_sb guard drift");
             requireTo(guard.get(4), IFEQ, start);
             requireTo(guard.get(5), GOTO, next(end));
@@ -175,7 +222,8 @@ final class MarketAdminDisplayPatch {
         var bonus = only(code.stream().filter(n -> call(n, INDUSTRY, "getSupplyBonus", "()L" + STAT + ";")).toList(),
                 "market supply bonus producer");
         var tail = code.subList(code.indexOf(bonus) + 1, code.size());
-        var copy = tail.stream().filter(MarketAdminDisplayPatch::modifyFlat).findFirst().orElseThrow();
+        var copy = tail.stream().filter(MarketAdminDisplayPatch::modifyFlat).findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("missing market modifier copy"));
         var loop = code.subList(code.indexOf(bonus) + 1, code.indexOf(copy));
         var desc = only(loop.stream().filter(n -> field(n, "desc", TEXT)).toList(), "market raw bonus description");
         int mod = local(previous(desc), ALOAD);
@@ -191,90 +239,17 @@ final class MarketAdminDisplayPatch {
                 && literal(previous(trim), 290f) && previous(previous(trim)).getOpcode() == GETSTATIC,
                 "market bonus font trim operands drift");
         int industry = industryLocal(code.subList(code.indexOf(start), code.indexOf(end)));
+        require(literal(relative(copy, -9), "bonus_ ") && field(relative(copy, -6), "source", TEXT)
+                && field(relative(copy, -2), "value", "F"), "market bonus copy drift");
         if (patched) checkHelperLoads(helperCall, mod, industry);
         return new Site(start, end, desc, industry, mod, -1);
     }
 
-    private static void inject(ClassNode owner, MethodNode method, Site site, AbstractInsnNode before) {
-        require(owner.methods.stream().noneMatch(m -> m.name.equals(HELPER)), "administrator display helper already present");
-        method.instructions.insertBefore(before, new VarInsnNode(ALOAD, site.mod()));
-        method.instructions.insertBefore(before, new VarInsnNode(ALOAD, site.industry()));
-        method.instructions.insertBefore(before, new MethodInsnNode(INVOKESTATIC, owner.name, HELPER, HELPER_DESC, false));
-        method.maxStack += 2;
-        owner.methods.add(helper(owner.name));
-    }
-
-    static MethodNode helper(String owner) {
-        // Compute frames for the self-contained private helper only; never recalculate the game's method frames.
-        var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
-        writer.visit(V17, ACC_PUBLIC, owner, null, "java/lang/Object", null);
-        var g = new GeneratorAdapter(ACC_PRIVATE | ACC_STATIC | ACC_SYNTHETIC, new Method(HELPER, HELPER_DESC), null, null, writer);
-        var unchanged = g.newLabel();
-        var matchedSlotSuffix = g.newLabel();
-        var translated = g.newLabel();
-        g.push(ENGLISH);
-        g.loadArg(0);
-        g.invokeVirtual(STR, EQUALS);
-        g.ifZCmp(GeneratorAdapter.EQ, unchanged);
-        g.loadArg(2);
-        g.instanceOf(Type.getObjectType(BASE));
-        g.ifZCmp(GeneratorAdapter.EQ, unchanged);
-        g.loadArg(1);
-        g.getField(Type.getObjectType(MOD), "source", STR);
-        int source = g.newLocal(STR);
-        g.storeLocal(source);
-        g.loadLocal(source);
-        g.ifNull(unchanged);
-        g.loadLocal(source);
-        g.push("ind_");
-        g.invokeVirtual(STR, STARTS);
-        g.ifZCmp(GeneratorAdapter.EQ, unchanged);
-        g.loadLocal(source);
-        g.push("_1");
-        g.invokeVirtual(STR, ENDS);
-        g.ifZCmp(GeneratorAdapter.NE, matchedSlotSuffix);
-        g.loadLocal(source);
-        g.push("_2");
-        g.invokeVirtual(STR, ENDS);
-        g.ifZCmp(GeneratorAdapter.EQ, unchanged);
-        g.mark(matchedSlotSuffix);
-        g.push("ind_");
-        g.loadArg(2);
-        g.invokeInterface(Type.getObjectType(INDUSTRY), new Method("getId", "()" + TEXT));
-        g.invokeStatic(STR, new Method("valueOf", "(Ljava/lang/Object;)" + TEXT));
-        g.invokeVirtual(STR, CONCAT);
-        g.push("_");
-        g.invokeVirtual(STR, CONCAT);
-        int prefix = g.newLocal(STR);
-        g.storeLocal(prefix);
-        equalsSlot(g, source, prefix, "1");
-        g.ifZCmp(GeneratorAdapter.NE, translated);
-        g.loadArg(2);
-        g.instanceOf(Type.getObjectType(FUEL));
-        g.ifZCmp(GeneratorAdapter.EQ, unchanged);
-        equalsSlot(g, source, prefix, "2");
-        g.ifZCmp(GeneratorAdapter.EQ, unchanged);
-        g.mark(translated);
-        g.push("管理员");
-        g.returnValue();
-        g.mark(unchanged);
-        g.loadArg(0);
-        g.returnValue();
-        g.endMethod();
-        return DisplayShadowMain.parse(new ClassReader(writer.toByteArray())).methods.get(0);
-    }
-
-    private static void equalsSlot(GeneratorAdapter g, int source, int prefix, String slot) {
-        g.loadLocal(source);
-        g.loadLocal(prefix);
-        g.push(slot);
-        g.invokeVirtual(STR, CONCAT);
-        g.invokeVirtual(STR, EQUALS);
-    }
-
     private static int industryLocal(List<AbstractInsnNode> body) {
-        return local(previous(only(body.stream().filter(n -> call(n, INDUSTRY, "getCurrentName", "()" + TEXT)).toList(),
-                "administrator industry suffix")), ALOAD);
+        var name = only(body.stream().filter(n -> call(n, INDUSTRY, "getCurrentName", "()" + TEXT)).toList(),
+                "administrator industry suffix");
+        require(literal(relative(name, -3), " (") && literal(relative(name, 2), ")"), "administrator suffix delimiters");
+        return local(previous(name), ALOAD);
     }
 
     private static void checkHelperLoads(AbstractInsnNode call, int mod, int industry) {

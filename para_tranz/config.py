@@ -22,7 +22,7 @@ ENABLED_LOADERS = ['jar', 'csv', 'json', 'txt', 'java']
 # 在导出字符串时是否覆盖已导出字符串的翻译stage状态
 OVERRIDE_STRING_STATUS = False
 # 导出词条上下文前缀文本
-EXPORTED_STRING_CONTEXT_PREFIX_PREFIX = '版本：0.98-RC8 词条格式：v2'
+EXPORTED_STRING_CONTEXT_PREFIX_PREFIX = '版本：0.98.5a-RC10 词条格式：v2'
 EXPORTED_STRING_CONTEXT_PREFIX = f'{EXPORTED_STRING_CONTEXT_PREFIX_PREFIX}\n'
 # 在将译文写回游戏文件时，是否跳过上下文前缀与当前上下文前缀不匹配的译文
 IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS = True

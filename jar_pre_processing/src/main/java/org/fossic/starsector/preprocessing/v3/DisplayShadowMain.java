@@ -24,7 +24,7 @@ import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 
-/** RC9-only display ASM for an isolated build. Never distributes to the game. */
+/** RC10-only display ASM for an isolated build. Never distributes to the game. */
 public final class DisplayShadowMain {
     private static final String API = "starfarer.api.jar";
     private static final String OBF = "starfarer_obf.jar";
@@ -32,9 +32,10 @@ public final class DisplayShadowMain {
     private DisplayShadowMain() {}
 
     public static void main(String[] args) throws Exception {
-        boolean beforeOrdinary = args.length == 6 && "--before-ordinary".equals(args[5]);
+        boolean beforeOrdinary = (args.length == 6 || args.length == 7) && "--before-ordinary".equals(args[5]);
         require(args.length == 5 || beforeOrdinary,
-                "usage: stock-dir input-dir api.tiny obf.tiny new-temp-output-dir [--before-ordinary]");
+                "usage: stock-dir input-dir api.tiny obf.tiny new-temp-output-dir [--before-ordinary [unidentified-vessel.txt]]");
+        var vesselCheck = args.length == 7 ? UnidentifiedVesselDisplayPatch.readSentinel(Path.of(args[6])) : null;
         var sites = beforeOrdinary ? new ArrayList<OrdinarySiteEvidence.Row>() : null;
         var stock = Path.of(args[0]).toRealPath();
         var input = Path.of(args[1]).toRealPath();
@@ -50,34 +51,22 @@ public final class DisplayShadowMain {
         var obfMap = Symbols.load(Path.of(args[3]));
         var api = apiMap.owner(SkillDisplayPatch.API_OWNER);
         var skill = obfMap.owner(SkillDisplayPatch.OBF_OWNER);
+        var vessel = obfMap.owner(UnidentifiedVesselDisplayPatch.OWNER);
         var skillHeader = obfMap.owner(SkillTooltipHeaderDisplayPatch.OWNER);
         var picker = obfMap.owner(ModPickerDisplayPatch.OWNER);
-        var adminProducer = apiMap.owner(MarketAdminDisplayPatch.PRODUCER_OWNER);
+        var adminFuel = apiMap.owner(MarketAdminDisplayPatch.FUEL_OWNER);
         var adminCommodity = obfMap.owner(MarketAdminDisplayPatch.COMMODITY_OWNER);
         var adminMarket = obfMap.owner(MarketAdminDisplayPatch.MARKET_OWNER);
         var codex = obfMap.owner(CodexTooltipDisplayPatch.OWNER);
         var bountyProducer = apiMap.owner(BountyMapTargetDisplayPatch.PRODUCER);
-        var bountyPanel = obfMap.owner(BountyMapTargetDisplayPatch.PANEL);
-        var bountyMarker = obfMap.owner(BountyMapTargetDisplayPatch.MARKER);
-        var bountyLabel = obfMap.owner(BountyMapTargetDisplayPatch.LABEL);
         var codexHullmodCaller = obfMap.owner(CodexHullmodTableDisplayPatch.CALLER);
         var codexHullmodTable = obfMap.owner(CodexHullmodTableDisplayPatch.TABLE);
         var stockObf = stock.resolve(OBF);
         var inputObf = input.resolve(OBF);
-        BountyMapTargetDisplayPatch.checkPanel(bountyPanel,
-                parse(new ClassReader(read(stockObf, bountyPanel.entry()))),
-                parse(new ClassReader(read(inputObf, bountyPanel.entry()))), bountyMarker);
-        var hullmodCommonRow = obfMap.owner(HullmodCommonDisplayPatch.OWNER);
-        var hullmodCommonLoader = obfMap.owner(HullmodCommonDisplayPatch.LOADER);
-        HullmodCommonDisplayPatch.checkPicker(hullmodCommonRow,
-                parse(new ClassReader(read(stockObf, picker.entry()))),
-                parse(new ClassReader(read(inputObf, picker.entry()))));
-        HullmodCommonDisplayPatch.checkDefaults(hullmodCommonLoader,
-                parse(new ClassReader(read(stockObf, hullmodCommonLoader.entry()))),
-                parse(new ClassReader(read(inputObf, hullmodCommonLoader.entry()))));
-        HullmodCommonDisplayPatch.checkCodexPredicate(codexHullmodCaller,
-                parse(new ClassReader(read(stockObf, codexHullmodCaller.entry()))),
-                parse(new ClassReader(read(inputObf, codexHullmodCaller.entry()))));
+        var commonHull = obfMap.owner(CommonManufacturerDisplayPatch.HULL);
+        var commonWeapon = obfMap.owner(CommonManufacturerDisplayPatch.WEAPON);
+        var commonMod = obfMap.owner(CommonManufacturerDisplayPatch.HULLMOD);
+        var commonTooltip = obfMap.owner(CommonManufacturerDisplayPatch.TOOLTIP);
         var hullmodReceiver = CodexHullmodTableDisplayPatch.receiverEntry(codexHullmodTable,
                 parse(new ClassReader(read(stockObf, codexHullmodTable.entry()))),
                 parse(new ClassReader(read(inputObf, codexHullmodTable.entry()))));
@@ -87,104 +76,98 @@ public final class DisplayShadowMain {
         var planetTitle = obfMap.owner(MarketPlanetTitleDisplayPatch.OWNER);
         var planetIntel = obfMap.owner(PlanetIntelTitleDisplayPatch.OWNER);
         var playerXp = obfMap.owner(PlayerXpStoryDisplayPatch.OWNER);
-        var codexProducer = obfMap.owner(CodexTooltipDisplayPatch.PRODUCER_OWNER);
         var personNone = obfMap.owner(PersonNoneDisplayPatch.OWNER);
         var crNoun = obfMap.owner(CombatReadinessNounDisplayPatch.OWNER);
         var shipDetail = obfMap.owner(ShipDetailStatDisplayPatch.OWNER);
         var fighterWing = obfMap.owner(FighterWingPhaseDisplayPatch.OWNER);
         var saveManager = obfMap.owner(AutosaveTitleDisplayPatch.MANAGER);
         var saveWidget = obfMap.owner(AutosaveTitleDisplayPatch.WIDGET);
-        var colony = obfMap.owner(ColonyWarningDisplayPatch.OWNER);
-        var colonyTooltip = obfMap.owner(ColonyWarningDisplayPatch.TOOLTIP);
-        var colonyLabel = obfMap.owner(ColonyWarningDisplayPatch.LABEL);
-        var colonyRenderer = obfMap.owner(ColonyWarningDisplayPatch.RENDERER);
-        ColonyWarningDisplayPatch.checkDependencies(colony,
-                parse(new ClassReader(read(input.resolve(OBF), colonyTooltip.entry()))),
-                parse(new ClassReader(read(input.resolve(OBF), colonyLabel.entry()))),
-                parse(new ClassReader(read(stock.resolve("fs.common_obf.jar"), colonyRenderer.entry()))));
-        CodexTooltipDisplayPatch.checkProducer(codexProducer,
-                parse(new ClassReader(read(stock.resolve(OBF), codexProducer.entry()))),
-                parse(new ClassReader(read(input.resolve(OBF), codexProducer.entry()))));
-        MarketAdminDisplayPatch.checkProducers(adminProducer,
-                parse(new ClassReader(read(stock.resolve(API), adminProducer.entry()))),
-                parse(new ClassReader(read(input.resolve(API), adminProducer.entry()))));
-        var fuelEntry = MarketAdminDisplayPatch.FUEL + ".class";
-        MarketAdminDisplayPatch.checkFuel(
-                parse(new ClassReader(read(stock.resolve(API), fuelEntry))),
-                parse(new ClassReader(read(input.resolve(API), fuelEntry))));
+        inspect(stockObf, inputObf, codexHullmodTable, sites, CodexHullmodTableDisplayPatch::table);
+        inspect(stockObf, inputObf, saveManager, sites, AutosaveTitleDisplayPatch::manager);
+        inspect(stockObf, inputObf, saveWidget, sites, AutosaveTitleDisplayPatch::widget);
         SkillDisplayPatch.checkStoryConstant(read(input.resolve(API), SkillDisplayPatch.MISC + ".class"));
         var baseIndustry = apiMap.owner(BaseIndustryShortageDisplayPatch.OWNER);
-        var installReq = apiMap.owner(InstallRequirementDisplayPatch.OWNER);
-        var installReqUi = InstallRequirementDisplayPatch.preflight(obfMap,
-                parse(new ClassReader(read(inputObf, colonyTooltip.entry()))),
-                parse(new ClassReader(read(inputObf, colonyLabel.entry()))),
-                parse(new ClassReader(read(stock.resolve("fs.common_obf.jar"), colonyRenderer.entry()))),
-                parse(new ClassReader(read(input.resolve(API), InstallRequirementDisplayPatch.REPO + ".class"))),
-                parse(new ClassReader(read(inputObf, InstallRequirementDisplayPatch.UI_ELEMENT_PRODUCER + ".class"))),
-                parse(new ClassReader(read(inputObf, InstallRequirementDisplayPatch.CARGO_PRODUCER + ".class"))),
-                parse(new ClassReader(read(inputObf, InstallRequirementDisplayPatch.PLANET_SEARCH_PRODUCER + ".class"))));
-        var monthlyRow = obfMap.owner(MonthlyReportRowDisplayPatch.OWNER);
-        var monthlyPanel = obfMap.owner(MonthlyReportRowDisplayPatch.PANEL);
-        var monthlyLabel = obfMap.owner(MonthlyReportRowDisplayPatch.LABEL);
-        for (var layer : List.of(stock, input)) {
-            var monthlyObf = layer.resolve(OBF);
-            var monthlyApi = layer.resolve(API);
-            MonthlyReportRowDisplayPatch.preflight(monthlyRow,
-                    parse(new ClassReader(read(monthlyObf, monthlyPanel.entry()))),
-                    parse(new ClassReader(read(monthlyObf, monthlyLabel.entry()))),
-                    parse(new ClassReader(read(monthlyApi, MonthlyReportRowDisplayPatch.REPORT + ".class"))),
-                    parse(new ClassReader(read(monthlyApi, MonthlyReportRowDisplayPatch.NODE + ".class"))));
-            MonthlyReportRowDisplayPatch.checkCrewProducer(
-                    parse(new ClassReader(read(monthlyApi, MonthlyReportRowDisplayPatch.CORE_SCRIPT + ".class"))));
-        }
-        var apiEdits = Map.of(
-                api.entry(), bake(stock.resolve(API), input.resolve(API), api, sites,
-                        beforeOrdinary ? SkillDisplayPatch::aptitudeBeforeOrdinary : SkillDisplayPatch::aptitude),
-                bountyProducer.entry(), bake(stock.resolve(API), input.resolve(API), bountyProducer, sites,
-                        (map, before, after) -> BountyMapTargetDisplayPatch.producer(map, before, after, bountyPanel, bountyMarker)),
-                installReq.entry(), bake(stock.resolve(API), input.resolve(API), installReq, sites,
-                        (map, before, after) -> InstallRequirementDisplayPatch.apply(map, before, after, installReqUi)),
-                baseIndustry.entry(), bake(stock.resolve(API), input.resolve(API), baseIndustry, sites,
-                        BaseIndustryShortageDisplayPatch::apply));
-        var obfEdits = Map.ofEntries(
-                Map.entry(playerXp.entry(), bake(stockObf, inputObf, playerXp, sites, PlayerXpStoryDisplayPatch::apply)),
-                Map.entry(monthlyRow.entry(), bake(stockObf, inputObf, monthlyRow, sites,
+        var monthlyCore = apiMap.owner(MonthlyReportRowDisplayPatch.OWNER);
+        var crImpl = apiMap.owner(CombatReadinessNounDisplayPatch.IMPL);
+        var breadcrumb = apiMap.owner(BreadcrumbStarDisplayPatch.OWNER);
+        var honorifics = apiMap.owner(HonorificDisplayPatch.MISC_OWNER);
+        var locatedBounty = apiMap.owner(LocatedStringRegexDisplayPatch.BOUNTY_OWNER);
+        var locatedSurvey = apiMap.owner(LocatedStringRegexDisplayPatch.SURVEY_OWNER);
+        var stockApi = stock.resolve(API);
+        var inputApi = input.resolve(API);
+        inspect(stockApi, inputApi, crImpl, sites, CombatReadinessNounDisplayPatch::implementation);
+        inspect(stockObf, inputObf, crNoun, sites, CombatReadinessNounDisplayPatch::apply);
+        inspect(stockApi, inputApi, apiMap.owner(BaseIndustryShortageDisplayPatch.POPULATION_OWNER), sites,
+                BaseIndustryShortageDisplayPatch::population);
+        inspect(stockApi, inputApi, bountyProducer, sites, BountyMapTargetDisplayPatch::producer);
+        inspect(stockApi, inputApi, api, sites, SkillDisplayPatch::aptitude);
+        inspect(stockObf, inputObf, skill, sites, SkillDisplayPatch::panel);
+        inspect(stockObf, inputObf, playerXp, sites, PlayerXpStoryDisplayPatch::apply);
+        inspect(stockObf, inputObf, picker, sites, ModPickerDisplayPatch::apply);
+        var apiEdits = Map.ofEntries(
+                Map.entry(honorifics.entry(), bake(stockApi, inputApi, honorifics, sites,
+                        HonorificDisplayPatch::apply)),
+                Map.entry(monthlyCore.entry(), bake(stockApi, inputApi, monthlyCore, sites,
                         MonthlyReportRowDisplayPatch::apply)),
-                Map.entry(bountyMarker.entry(), bake(stockObf, inputObf, bountyMarker, sites,
-                        (map, before, after) -> BountyMapTargetDisplayPatch.marker(map, before, after, bountyPanel, bountyLabel))),
-                Map.entry(hullmodCommonRow.entry(), bake(stockObf, inputObf, hullmodCommonRow, sites,
-                        HullmodCommonDisplayPatch::apply)),
-                Map.entry(codexHullmodCaller.entry(), bake(stockObf, inputObf, codexHullmodCaller, sites,
-                        CodexHullmodTableDisplayPatch::caller)),
-                Map.entry(codexHullmodTable.entry(), bake(stockObf, inputObf, codexHullmodTable, sites,
-                        CodexHullmodTableDisplayPatch::table)),
-                Map.entry(skill.entry(), bake(stock.resolve(OBF), input.resolve(OBF), skill, sites, SkillDisplayPatch::panel)),
+                Map.entry(breadcrumb.entry(), bake(stockApi, inputApi, breadcrumb, sites,
+                        BreadcrumbStarDisplayPatch::apply)),
+                Map.entry(baseIndustry.entry(), bake(stockApi, inputApi, baseIndustry, sites,
+                        (map, before, after) -> {
+                            MarketAdminDisplayPatch.producers(map, before, after);
+                            BaseIndustryShortageDisplayPatch.apply(map, before, after);
+                        })),
+                Map.entry(adminFuel.entry(), bake(stockApi, inputApi, adminFuel, sites, MarketAdminDisplayPatch::fuel)),
+                Map.entry(locatedBounty.entry(), bake(stockApi, inputApi, locatedBounty, sites,
+                        LocatedStringRegexDisplayPatch::personBounty)),
+                Map.entry(locatedSurvey.entry(), bake(stockApi, inputApi, locatedSurvey, sites,
+                        LocatedStringRegexDisplayPatch::surveyData)));
+        var productionRow = obfMap.owner(ShipClassSuffixDisplayPatch.PRODUCTION_OWNER);
+        var shipTooltipTitle = obfMap.owner(ShipClassSuffixDisplayPatch.TOOLTIP_OWNER);
+        var saveTitleBg = obfMap.owner(BackgroundShipTitleDisplayPatch.SAVE_OWNER);
+        var combatTitleBg = obfMap.owner(BackgroundShipTitleDisplayPatch.COMBAT_OWNER);
+        var location = obfMap.owner(HyperspaceDisplayPatch.LOCATION);
+        var obfEdits = Map.ofEntries(
+                Map.entry(commonHull.entry(), bake(stockObf, inputObf, commonHull, sites, CommonManufacturerDisplayPatch::apply)),
+                Map.entry(commonWeapon.entry(), bake(stockObf, inputObf, commonWeapon, sites, CommonManufacturerDisplayPatch::apply)),
+                Map.entry(commonMod.entry(), bake(stockObf, inputObf, commonMod, sites, CommonManufacturerDisplayPatch::apply)),
+                Map.entry(commonTooltip.entry(), bake(stockObf, inputObf, commonTooltip, sites, CommonManufacturerDisplayPatch::apply)),
+                Map.entry(codexHullmodCaller.entry(), bake(stockObf, inputObf, codexHullmodCaller, sites, (map, before, after) -> {
+                    CodexHullmodTableDisplayPatch.caller(map, before, after);
+                    CommonManufacturerDisplayPatch.apply(map, before, after);
+                })),
+                Map.entry(location.entry(), bake(stockObf, inputObf, location, sites, HyperspaceDisplayPatch::apply)),
+                Map.entry(productionRow.entry(), bake(stockObf, inputObf, productionRow, sites,
+                        ShipClassSuffixDisplayPatch::applyProductionRow)),
+                Map.entry(shipTooltipTitle.entry(), bake(stockObf, inputObf, shipTooltipTitle, sites,
+                        ShipClassSuffixDisplayPatch::applyTooltipTitle)),
+                Map.entry(saveTitleBg.entry(), bake(stockObf, inputObf, saveTitleBg, sites,
+                        BackgroundShipTitleDisplayPatch::applySaveBackground)),
+                Map.entry(combatTitleBg.entry(), bake(stockObf, inputObf, combatTitleBg, sites,
+                        BackgroundShipTitleDisplayPatch::applyCombatBackground)),
+                Map.entry(vessel.entry(), bake(stockObf, inputObf, vessel, sites,
+                        vesselCheck == null ? UnidentifiedVesselDisplayPatch::patch
+                                : (map, before, after) -> UnidentifiedVesselDisplayPatch.patch(map, before, after, vesselCheck))),
                 Map.entry(skillHeader.entry(), bake(stockObf, inputObf, skillHeader, sites,
                         SkillTooltipHeaderDisplayPatch::apply)),
-                Map.entry(picker.entry(), bake(stock.resolve(OBF), input.resolve(OBF), picker, sites, ModPickerDisplayPatch::apply)),
-                Map.entry(adminCommodity.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminCommodity, sites, MarketAdminDisplayPatch::commodity)),
+                Map.entry(adminCommodity.entry(), bake(stockObf, inputObf, adminCommodity, sites, (map, before, after) -> {
+                    MarketAdminDisplayPatch.commodity(map, before, after);
+                    CodexTooltipDisplayPatch.localizeProducer(map, before, after);
+                })),
                 Map.entry(adminMarket.entry(), bake(stock.resolve(OBF), input.resolve(OBF), adminMarket, sites, MarketAdminDisplayPatch::market)),
                 Map.entry(codex.entry(), bake(stock.resolve(OBF), input.resolve(OBF), codex, sites, CodexTooltipDisplayPatch::apply)),
                 Map.entry(planetTitle.entry(), bake(stock.resolve(OBF), input.resolve(OBF), planetTitle, sites, MarketPlanetTitleDisplayPatch::apply)),
                 Map.entry(planetIntel.entry(), bake(stock.resolve(OBF), input.resolve(OBF), planetIntel, sites, PlanetIntelTitleDisplayPatch::apply)),
-                Map.entry(colony.entry(), bake(stock.resolve(OBF), input.resolve(OBF), colony, sites, ColonyWarningDisplayPatch::apply)),
                 Map.entry(personNone.entry(), bake(stock.resolve(OBF), input.resolve(OBF), personNone, sites, PersonNoneDisplayPatch::apply)),
-                Map.entry(crNoun.entry(), bake(stock.resolve(OBF), input.resolve(OBF), crNoun, sites, CombatReadinessNounDisplayPatch::apply)),
                 Map.entry(shipDetail.entry(), bake(stock.resolve(OBF), input.resolve(OBF), shipDetail, sites, (map, before, after) -> {
                     ShipDetailStatDisplayPatch.apply(map, before, after);
                     ShipDetailPhaseDisplayPatch.apply(map, before, after);
                 })),
                 Map.entry(fighterWing.entry(), bake(stock.resolve(OBF), input.resolve(OBF), fighterWing, sites,
-                        FighterWingPhaseDisplayPatch::apply)),
-                Map.entry(saveManager.entry(), bake(stock.resolve(OBF), input.resolve(OBF), saveManager, sites,
-                        AutosaveTitleDisplayPatch::manager)),
-                Map.entry(saveWidget.entry(), bake(stock.resolve(OBF), input.resolve(OBF), saveWidget, sites,
-                        AutosaveTitleDisplayPatch::widget)));
+                        FighterWingPhaseDisplayPatch::apply)));
         var stage = Files.createTempDirectory(parent, "display-");
         try {
             rewrite(input.resolve(API), stage.resolve(API), apiEdits, Map.of());
-            rewrite(input.resolve(OBF), stage.resolve(OBF), obfEdits, Map.of(
-                    BountyMapTargetDisplayPatch.carrierEntry(bountyMarker), BountyMapTargetDisplayPatch.carrierBytes(bountyMarker)));
+            rewrite(input.resolve(OBF), stage.resolve(OBF), obfEdits, Map.of());
             if (sites != null) OrdinarySiteEvidence.write(stage.resolve("ordinary-site-delta.tsv"), sites);
             Files.move(stage, output); // No replacement; publish only after both staged archives are complete.
         } finally {
@@ -195,13 +178,7 @@ public final class DisplayShadowMain {
                 Files.deleteIfExists(stage);
             }
         }
-        System.out.println("Display ASM verified: " + api.entry() + ", " + skill.entry() + ", " + picker.entry()
-                + ", " + adminCommodity.entry() + ", " + adminMarket.entry() + ", " + codex.entry() + ", " + planetTitle.entry()
-                + ", " + colony.entry() + ", " + personNone.entry() + ", " + crNoun.entry() + ", " + shipDetail.entry()
-                + ", " + fighterWing.entry() + ", " + saveManager.entry() + ", " + saveWidget.entry()
-                + ", " + codexHullmodCaller.entry() + ", " + codexHullmodTable.entry() + ", " + hullmodCommonRow.entry()
-                + ", " + bountyProducer.entry() + ", " + bountyMarker.entry() + ", " + BountyMapTargetDisplayPatch.carrierEntry(bountyMarker)
-                + ", " + installReq.entry() + ", " + baseIndustry.entry() + ", " + monthlyRow.entry() + ", " + skillHeader.entry());
+        System.out.println("Display ASM verified: " + apiEdits.size() + " API classes, " + obfEdits.size() + " OBF classes");
     }
 
     @FunctionalInterface
@@ -240,6 +217,18 @@ public final class DisplayShadowMain {
         }
     }
 
+    // Pin the stock call paths and retain identity evidence without re-emitting these classes.
+    private static void inspect(Path stock, Path overlay, ResolvedClass map,
+                                List<OrdinarySiteEvidence.Row> sites, Edit check) throws Exception {
+        var base = parse(new ClassReader(read(stock, map.entry())));
+        var node = parse(new ClassReader(read(overlay, map.entry())));
+        require(base.name.equals(map.source()) && node.name.equals(map.source()), "jar class identity mismatch");
+        if (sites != null) {
+            sites.addAll(OrdinarySiteEvidence.rebind(overlay.getFileName().toString(), map.intermediary(), node, OrdinarySiteEvidence.capture(node)));
+        }
+        check.apply(map, base, node);
+    }
+
     private static byte[] bake(Path stock, Path overlay, ResolvedClass map,
                                List<OrdinarySiteEvidence.Row> sites, Edit edit) throws Exception {
         var base = parse(new ClassReader(read(stock, map.entry())));
@@ -268,7 +257,7 @@ public final class DisplayShadowMain {
 
     static void requireStockShape(MethodNode stock, MethodNode overlay, int count) {
         require(ops(stock).size() == count && Arrays.equals(shape(stock), shape(overlay)),
-                "unexpected RC9 method structure: " + overlay.name + overlay.desc);
+                "unexpected RC10 method structure: " + overlay.name + overlay.desc);
     }
 
     // Only ordinary string LDC values may differ from the stock method. This also compares branches,

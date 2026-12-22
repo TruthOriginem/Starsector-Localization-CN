@@ -74,7 +74,9 @@ class TxtFile(DataFile):
             )
         ]
 
-    def update_strings(self, strings: List[String]) -> None:
+    def update_strings(
+        self, strings: List[String], *, allow_empty: bool = False
+    ) -> None:
         key = self._key()
         found = False
         for s in strings:
@@ -85,7 +87,7 @@ class TxtFile(DataFile):
                 if not s.context.startswith(EXPORTED_STRING_CONTEXT_PREFIX_PREFIX):
                     self.logger.debug(f'跳过版本前缀不匹配的词条：{key}')
                     continue
-            if not should_write_translation(s):
+            if not should_write_translation(s, allow_empty):
                 continue
             self._translation_text = s.translation
             return

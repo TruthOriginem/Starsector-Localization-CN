@@ -1,6 +1,8 @@
+import base64
 import json
 import tempfile
 import unittest
+from itertools import takewhile
 from pathlib import Path
 
 from para_tranz.jar_loader.v3_catalog import merge_manifest
@@ -9,17 +11,17 @@ from para_tranz.jar_loader.v3_snapshot import export_snapshot, import_snapshot
 ROOT = Path(__file__).resolve().parents[2]
 TINY_API = (
     ROOT
-    / 'jar_pre_processing/mappings/0.98.5a-RC9/windows/display/starfarer.api.jar.tiny'
+    / 'jar_pre_processing/mappings/0.98.5a-RC10/windows/display/starfarer.api.jar.tiny'
 )
 STABLE_API = ROOT / 'para_tranz/jar_v3/stable/starfarer.api.jar.tsv'
 POST_DISPLAY_API = (
     ROOT
-    / 'para_tranz/jar_v3/bindings/0.98.5a-RC9'
+    / 'para_tranz/jar_v3/bindings/0.98.5a-RC10'
     / 'windows/post-display/starfarer.api.jar.tsv'
 )
 LITERAL_PERCENT_API = (
     ROOT
-    / 'para_tranz/jar_v3/bindings/0.98.5a-RC9'
+    / 'para_tranz/jar_v3/bindings/0.98.5a-RC10'
     / 'windows/post-display/starfarer.api.jar.literal-percent.tsv'
 )
 REVIEW_GROUPS_API = ROOT / 'para_tranz/jar_v3/review_groups/starfarer.api.jar.tsv'
@@ -39,9 +41,14 @@ class JarV3CoreMonthEndTest(unittest.TestCase):
         core_idx = tiny_lines.index(
             'c\tcom/fs/starfarer/api/impl/campaign/CoreScript\tshadow/starfarer_api/class_000054'
         )
-        self.assertEqual(
-            tiny_lines[core_idx + 2],
+        core_methods = list(
+            takewhile(
+                lambda line: not line.startswith('c\t'), tiny_lines[core_idx + 1 :]
+            )
+        )
+        self.assertIn(
             '\tm\t()V\treportEconomyMonthEnd\tmethod_000091',
+            core_methods,
         )
 
         stable_rows = {
@@ -104,8 +111,8 @@ class JarV3CoreMonthEndTest(unittest.TestCase):
             export_snapshot(
                 manifest,
                 draft,
-                reference_version='0.98.5a-RC9',
-                include_drafts=True,
+                reference_version='0.98.5a-RC10',
+                include_drafts=False,
             )
             self.assertEqual(
                 import_snapshot(
@@ -117,10 +124,12 @@ class JarV3CoreMonthEndTest(unittest.TestCase):
                 ),
                 0,
             )
+            self.assertEqual(writes.read_text(encoding='utf-8'), '')
 
             rows = json.loads(draft.read_text(encoding='utf-8'))
             for row in rows:
                 if row['key'] in TARGET_TRANSLATIONS:
+                    row['translation'] = TARGET_TRANSLATIONS[row['key']][1]
                     row['stage'] = 3
             reviewed.write_text(json.dumps(rows, ensure_ascii=False), encoding='utf-8')
             self.assertEqual(
@@ -133,11 +142,33 @@ class JarV3CoreMonthEndTest(unittest.TestCase):
                 ),
                 2,
             )
+            saved_writes = writes.read_bytes()
+            decoded_writes = {
+                cols[0]: (
+                    int(cols[4]),
+                    base64.b64decode(cols[5]).decode('utf-8'),
+                    base64.b64decode(cols[6]).decode('utf-8'),
+                )
+                for line in saved_writes.decode('utf-8').splitlines()
+                for cols in [line.split('\t')]
+            }
+            self.assertEqual(
+                decoded_writes,
+                {
+                    key: (ordinal, original, translation)
+                    for key, (
+                        original,
+                        translation,
+                        ordinal,
+                    ) in TARGET_TRANSLATIONS.items()
+                },
+            )
 
             for missing_key in sorted(TARGET_TRANSLATIONS):
                 partial = [dict(row) for row in rows]
                 for row in partial:
                     if row['key'] == missing_key:
+                        row['translation'] = ''
                         row['stage'] = 0
                 partial_path = tmp_dir / f'partial-{missing_key[-6:]}.json'
                 partial_path.write_text(
@@ -147,10 +178,24 @@ class JarV3CoreMonthEndTest(unittest.TestCase):
                     import_snapshot(
                         manifest,
                         partial_path,
-                        tmp_dir / 'partial.writes.tsv',
+                        writes,
                         literal_percent_sites=LITERAL_PERCENT_API,
                         review_groups=REVIEW_GROUPS_API,
                     )
+                self.assertEqual(writes.read_bytes(), saved_writes)
+
+            # Duplicate ordinal in bindings must be rejected by merge_manifest.
+            bad_bindings = tmp_dir / 'bad_bindings.tsv'
+            b_lines = POST_DISPLAY_API.read_text(encoding='utf-8').splitlines()
+            bad_lines = [
+                line.replace('\t248\t', '\t260\t')
+                if line.startswith('starfarer.api.jar#000517\t')
+                else line
+                for line in b_lines
+            ]
+            bad_bindings.write_text('\n'.join(bad_lines) + '\n', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'duplicate use site'):
+                merge_manifest(STABLE_API, bad_bindings, tmp_dir / 'bad_manifest.tsv')
 
 
 if __name__ == '__main__':

@@ -9,25 +9,20 @@ import java.util.List;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
-import org.objectweb.asm.tree.FrameNode;
 import org.objectweb.asm.tree.IincInsnNode;
-import org.objectweb.asm.tree.InsnList;
-import org.objectweb.asm.tree.InsnNode;
 import org.objectweb.asm.tree.JumpInsnNode;
 import org.objectweb.asm.tree.LabelNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
-import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.TypeInsnNode;
 import org.objectweb.asm.tree.VarInsnNode;
 
-/** Translate only the two absent-person-field labels. The comparison still sees the original English fallback. */
+/** Use one localized fallback for both labels and the native duplicate-post comparison. */
 final class PersonNoneDisplayPatch {
     static final String OWNER = "shadow/starfarer_obf/class_000572";
     static final String METHOD = "method_000942";
     static final String DESCRIPTOR = "(FF)V";
     static final String HELPER = "cn$personFieldOrDefault";
-    static final String HELPER_DESC = "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;";
     private static final String PERSON = "shadow/starfarer_obf/class_000435";
     private static final String LABEL = "shadow/starfarer_obf/class_000481";
     private static final String GETTER = "()Ljava/lang/String;";
@@ -55,7 +50,8 @@ final class PersonNoneDisplayPatch {
         fallback(code, 64, rank, 14, 15);
         fallback(code, 79, post, 16, 17);
         check(sameField(code.get(65), code.get(80), overlay.name, "L" + person.source() + ";"), "same Person field");
-        check(english(ops(original).get(75)) && english(ops(original).get(90)), "stock English anchors");
+        var stockCode = ops(original);
+        check(english(stockCode.get(75)) && english(stockCode.get(90)), "stock English anchors");
 
         label(code, 94, 14, construct);
         check(local(code.get(98), ALOAD, 13) && local(code.get(99), ALOAD, 15), "rank font/color");
@@ -69,38 +65,13 @@ final class PersonNoneDisplayPatch {
                 && sameField(code.get(226), code.get(241), overlay.name, "L" + label.source() + ";")
                 && code.get(242).getOpcode() == FCONST_0 && opacity.at(code.get(243)), "post label equality/opacity");
 
-        // Prove these locals have no other consumers before letting them carry the raw getter value.
+        // No other code may depend on the fallback text.
         localUses(code, 14, List.of(67, 70, 72, 76, 97, 237));
         localUses(code, 16, List.of(82, 85, 87, 91, 220, 236));
-        for (int i : new int[]{75, 76, 90, 91}) target.instructions.remove(code.get(i));
-        for (int i : new int[]{97, 220, 236, 237}) {
-            var adapt = new InsnList();
-            adapt.add(new LdcInsnNode(i < 236 ? CHINESE : ENGLISH));
-            adapt.add(new MethodInsnNode(INVOKESTATIC, overlay.name, HELPER, HELPER_DESC, false));
-            target.instructions.insert(code.get(i), adapt);
-        }
-        // Each new load peaks below the original label constructor's eight stack slots.
-        overlay.methods.add(normalizer());
-    }
-
-    static MethodNode normalizer() {
-        var method = new MethodNode(ACC_PRIVATE | ACC_STATIC | ACC_SYNTHETIC, HELPER, HELPER_DESC, null, null);
-        var useFallback = new LabelNode();
-        var code = method.instructions;
-        code.add(new VarInsnNode(ALOAD, 0));
-        code.add(new JumpInsnNode(IFNULL, useFallback));
-        code.add(new VarInsnNode(ALOAD, 0));
-        code.add(new MethodInsnNode(INVOKEVIRTUAL, STR, "isEmpty", "()Z", false));
-        code.add(new JumpInsnNode(IFNE, useFallback));
-        code.add(new VarInsnNode(ALOAD, 0));
-        code.add(new InsnNode(ARETURN));
-        code.add(useFallback);
-        code.add(new FrameNode(F_SAME, 0, null, 0, null));
-        code.add(new VarInsnNode(ALOAD, 1));
-        code.add(new InsnNode(ARETURN));
-        method.maxStack = 1;
-        method.maxLocals = 2;
-        return method;
+        // RC10 rank/post names do not include "无" or "None". Mod names participate in
+        // the same String.equals comparison as the localized fallback.
+        ((LdcInsnNode) code.get(75)).cst = CHINESE;
+        ((LdcInsnNode) code.get(90)).cst = CHINESE;
     }
 
     private static void fallback(List<AbstractInsnNode> code, int start, Call getter, int slot, int color) {
@@ -112,7 +83,7 @@ final class PersonNoneDisplayPatch {
                 && jumps(code, start + 10, IFEQ, start + 15) && english(code.get(start + 11))
                 && local(code.get(start + 12), ASTORE, slot) && gray(code.get(start + 13))
                 && local(code.get(start + 14), ASTORE, color), "getter/fallback for local " + slot);
-        // On the missing-field path the removed store must only be reached via its immediately preceding LDC.
+        // On the missing-field path the store must only be reached via its immediately preceding LDC.
         for (var n = code.get(start + 11).getNext(); n != code.get(start + 12); n = n.getNext()) {
             check(!(n instanceof LabelNode), "entry into fallback store for local " + slot);
         }
@@ -186,6 +157,6 @@ final class PersonNoneDisplayPatch {
     }
 
     private static void check(boolean condition, String part) {
-        require(condition, "unexpected RC9 person rank/post " + part);
+        require(condition, "unexpected RC10 person rank/post " + part);
     }
 }

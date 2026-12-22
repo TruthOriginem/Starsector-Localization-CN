@@ -1,12 +1,11 @@
 package org.fossic.starsector.preprocessing.v3;
 
 import java.util.List;
-import java.util.Set;
 import org.fossic.starsector.preprocessing.FrameSupport;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.*;
 
-/** Projects the first player XP story-point paragraph, never the shared STORY term. */
+/** Guard the player XP story paragraph. All five String operands are ordinary display bindings. */
 public final class PlayerXpStoryDisplayPatch implements Opcodes {
     static final String OWNER = "shadow/starfarer_obf/class_000327";
     private static final String METHOD = "method_000559";
@@ -15,17 +14,12 @@ public final class PlayerXpStoryDisplayPatch implements Opcodes {
     private static final String BUILDER = "java/lang/StringBuilder";
     private static final String MISC = "com/fs/starfarer/api/util/Misc";
     private static final String PLUGIN = "com/fs/starfarer/api/plugins/LevelupPlugin";
-    private static final String PARA = "(Ljava/lang/String;FLjava/awt/Color;[Ljava/lang/String;)Lcom/fs/starfarer/ui/oO0o;";
-    private static final Set<Integer> LOCAL_LITERALS = Set.of(185, 189, 191, 195, 197, 201, 205);
-    private static final Set<String> KEYS = Set.of("starfarer_obf.jar#003068", "starfarer_obf.jar#003069",
-            "starfarer_obf.jar#003070", "starfarer_obf.jar#003071", "starfarer_obf.jar#003072");
+    private static final String PARA = "(Ljava/lang/String;FLjava/awt/Color;[Ljava/lang/String;)Lcom/fs/starfarer/ui/d;";
     private static final String P0 = "You will gain %s ";
     private static final String P1 = " points over the course of each level. ";
     private static final String P2 = "In addition, you will continue to gain ";
     private static final String P3 = " points ";
     private static final String P4 = "after reaching the maximum level.";
-    static final String ORIGINAL = P0 + "story" + P1 + P2 + "story" + P3 + P4;
-    static final String PROJECTED = "每级的经验积累过程中可获得 %s 个故事点。达到最高等级后，仍可继续获得故事点。";
 
     private PlayerXpStoryDisplayPatch() {}
 
@@ -34,33 +28,16 @@ public final class PlayerXpStoryDisplayPatch implements Opcodes {
         var base = map.method(stock, METHOD, DESC);
         var method = map.method(overlay, METHOD, DESC);
         DisplayShadowMain.requireStockShape(base, method, 393);
-        frameAtStoryEntry(stock.name, base);
-        var locals = frameAtStoryEntry(overlay.name, method);
-        var body = DisplayShadowMain.ops(method);
-
-        // Stack after the original toString(): [original receiver, original format].
-        // Keep the original format when a third party uses a different shared term.
-        var keep = new LabelNode();
-        var block = new InsnList();
-        block.add(new InsnNode(DUP));
-        block.add(new LdcInsnNode(ORIGINAL));
-        block.add(new MethodInsnNode(INVOKEVIRTUAL, "java/lang/String", "equals", "(Ljava/lang/Object;)Z", false));
-        block.add(new JumpInsnNode(IFEQ, keep));
-        block.add(new InsnNode(POP));
-        block.add(new LdcInsnNode(PROJECTED));
-        block.add(keep);
-        block.add(new FrameSupport.State(locals, List.of(overlay.name, "java/lang/String")).fullFrame());
-        method.instructions.insert(body.get(199), block);
-        method.maxStack = Math.max(method.maxStack, 4);
+        checkStockParagraph(stock.name, base);
+        checkStockParagraph(overlay.name, method);
     }
 
     static void checkOrdinaryBinding(String key, String owner, String method, String desc, int ordinal) {
-        check(!KEYS.contains(key), "display-owned key cannot be an ordinary binding: " + key);
-        check(!(OWNER.equals(owner) && METHOD.equals(method) && DESC.equals(desc) && LOCAL_LITERALS.contains(ordinal)),
-                "display-owned ordinal cannot be ordinary: " + key + " @" + ordinal);
+        check(!(OWNER.equals(owner) && METHOD.equals(method) && DESC.equals(desc) && (ordinal == 187 || ordinal == 193)),
+                "shared STORY read cannot be ordinary: " + key + " @" + ordinal);
     }
 
-    private static List<Object> frameAtStoryEntry(String owner, MethodNode m) {
+    private static void checkStockParagraph(String owner, MethodNode m) {
         var s = DisplayShadowMain.ops(m);
         check(m.tryCatchBlocks.isEmpty() && (m.access & ACC_STATIC) == 0, "method scope");
         local(s,142,ILOAD,5);
@@ -79,6 +56,10 @@ public final class PlayerXpStoryDisplayPatch implements Opcodes {
                 LONG, LONG, LONG, FLOAT, FLOAT, FLOAT, "java/awt/Color", "java/awt/Color", "java/awt/Color", "java/awt/Color")),
                 "unexpected story frame locals: " + state.locals());
 
+        checkParagraph(owner, s);
+    }
+
+    private static void checkParagraph(String owner, List<AbstractInsnNode> s) {
         local(s,182,ALOAD,0);
         type(s,183,NEW,BUILDER);
         op(s,184,DUP);
@@ -99,7 +80,6 @@ public final class PlayerXpStoryDisplayPatch implements Opcodes {
         call(s,210,INVOKEINTERFACE,PLUGIN,"getStoryPointsPerLevel","()I");
         append(s,211,"I"); call(s,212,INVOKEVIRTUAL,BUILDER,"toString","()" + STR);
         op(s,213,AASTORE); call(s,214,INVOKEVIRTUAL,owner,"addPara",PARA); op(s,215,POP);
-        return state.locals();
     }
 
     private static AbstractInsnNode next(AbstractInsnNode n) {
@@ -129,5 +109,5 @@ public final class PlayerXpStoryDisplayPatch implements Opcodes {
     private static void append(List<AbstractInsnNode> s,int i,String value) {
         call(s,i,INVOKEVIRTUAL,BUILDER,"append","("+value+")Ljava/lang/StringBuilder;");
     }
-    private static void check(boolean ok,String what) { DisplayShadowMain.require(ok,"#003068–#003072: "+what); }
+    private static void check(boolean ok,String what) { DisplayShadowMain.require(ok,"player XP story: "+what); }
 }

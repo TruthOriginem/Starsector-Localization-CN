@@ -10,11 +10,14 @@ from pathlib import Path
 
 PARA_TRANZ_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = PARA_TRANZ_DIR.parent
-if str(PARA_TRANZ_DIR) not in sys.path:
-    sys.path.insert(0, str(PARA_TRANZ_DIR))
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
-from jar_loader import v3_catalog, v3_snapshot  # noqa: E402
+from para_tranz.jar_loader import v3_catalog  # noqa: E402
+from para_tranz.temporary_scripts import legacy_v3_snapshot as v3_snapshot  # noqa: E402
 
+# RC10 post-display: the eight targets from #000587 moved three instructions
+# earlier than in RC9 post-display. Text pairs are stable originals/drafts.
 EXPECTED_TARGETS: dict[str, tuple[int, str, str]] = {
     'starfarer_obf.jar#000579': (53, 'in the ', ' '),
     'starfarer_obf.jar#000580': (67, 'in hyperspace', ' 超空间内'),
@@ -29,36 +32,36 @@ EXPECTED_TARGETS: dict[str, tuple[int, str, str]] = {
         '。其目前的稳定性为 %s 。',
     ),
     'starfarer_obf.jar#000585': (312, 'Available: %s', '库存量： %s'),
-    'starfarer_obf.jar#000587': (533, 'Maximum demand: %s', '最大需求量： %s'),
+    'starfarer_obf.jar#000587': (530, 'Maximum demand: %s', '最大需求量： %s'),
     'starfarer_obf.jar#000588': (
-        659,
+        656,
         'Excess stockpiles: %s units.',
         '库存过剩： %s 单位。',
     ),
     'starfarer_obf.jar#000589': (
-        677,
+        674,
         'Local deficit: %s units.',
         '库存缺口： %s 单位。',
     ),
     'starfarer_obf.jar#000590': (
-        692,
+        689,
         'Can be bought for %s and sold for %s per unit, '
         'assuming a batch of %s units traded.',
         '能以 %s 的价格买进，或以 %s 的价格卖出，按每批交易 %s 单位计算。',
     ),
-    'starfarer_obf.jar#000592': (741, 'Accessibility: %s', '流通性： %s'),
+    'starfarer_obf.jar#000592': (738, 'Accessibility: %s', '流通性： %s'),
     'starfarer_obf.jar#000593': (
-        793,
+        790,
         'Same-faction imports and exports limited to %s units',
         '势力内部的进出口量被限制为 %s 单位',
     ),
     'starfarer_obf.jar#000594': (
-        817,
+        814,
         'Other imports and exports limited to %s units',
         '其他方向的进出口量被限制为 %s 单位',
     ),
     'starfarer_obf.jar#000595': (
-        850,
+        847,
         'Market share of exports multiplied by %s',
         '出口市场份额乘以 %s',
     ),
@@ -115,7 +118,7 @@ class TestJarV3ObfMarketTooltipFactory8(unittest.TestCase):
             PARA_TRANZ_DIR
             / 'jar_v3'
             / 'bindings'
-            / '0.98.5a-RC9'
+            / '0.98.5a-RC10'
             / 'windows'
             / 'post-display'
             / 'starfarer_obf.jar.tsv'
@@ -203,7 +206,7 @@ class TestJarV3ObfMarketTooltipFactory8(unittest.TestCase):
             PARA_TRANZ_DIR
             / 'jar_v3'
             / 'bindings'
-            / '0.98.5a-RC9'
+            / '0.98.5a-RC10'
             / 'windows'
             / 'post-display'
             / 'starfarer_obf.jar.tsv'
@@ -225,7 +228,7 @@ class TestJarV3ObfMarketTooltipFactory8(unittest.TestCase):
             v3_snapshot.export_snapshot(
                 manifest_path,
                 snapshot_path,
-                reference_version='0.98.5a-RC9',
+                reference_version='0.98.5a-RC10',
                 include_drafts=True,
             )
             snapshot_items = json.loads(snapshot_path.read_text(encoding='utf-8'))
@@ -248,12 +251,11 @@ class TestJarV3ObfMarketTooltipFactory8(unittest.TestCase):
             )
             self.assertEqual(imported, 13)
             imported_rows = _read_manifest_rows(imported_path)
-            self.assertEqual(
-                base64.b64decode(imported_rows['starfarer_obf.jar#000579'][6]).decode(
-                    'utf-8'
-                ),
-                ' ',
-            )
+            for key, (ordinal, orig, cand) in EXPECTED_TARGETS.items():
+                cols = imported_rows[key]
+                self.assertEqual(int(cols[4]), ordinal)
+                self.assertEqual(base64.b64decode(cols[5]).decode('utf-8'), orig)
+                self.assertEqual(base64.b64decode(cols[6]).decode('utf-8'), cand)
 
             # Negative 1: empty #000579 triggers group rejection
             bad_partial = json.loads(json.dumps(snapshot_items))

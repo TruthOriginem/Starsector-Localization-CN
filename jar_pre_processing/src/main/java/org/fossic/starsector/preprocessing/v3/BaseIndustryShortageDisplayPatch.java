@@ -6,11 +6,8 @@ import static org.fossic.starsector.preprocessing.v3.DisplayShadowMain.requireSt
 import static org.objectweb.asm.Opcodes.*;
 
 import java.util.List;
-import org.objectweb.asm.ClassReader;
-import org.objectweb.asm.ClassWriter;
-import org.objectweb.asm.Type;
-import org.objectweb.asm.commons.GeneratorAdapter;
-import org.objectweb.asm.commons.Method;
+import java.util.Map;
+import org.fossic.starsector.preprocessing.v3.OrdinaryShadowMain.LiteralChange;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldInsnNode;
@@ -25,12 +22,7 @@ import org.objectweb.asm.tree.TableSwitchInsnNode;
 import org.objectweb.asm.tree.TypeInsnNode;
 import org.objectweb.asm.tree.VarInsnNode;
 
-/**
- * RC9 Windows: narrow predicate projection for legacy API key starfarer.api.jar#001342.
- * Preserves null handling, stock English "shortage" contains semantics (including English Mods),
- * and matches localized getDeficitText outputs ("全面短缺" and suffix " 短缺") without expanding
- * to unrelated descriptions.
- */
+/** RC10: the same getDeficitText token feeds both contains and the SHIPS replaceAll pattern. */
 final class BaseIndustryShortageDisplayPatch {
     static final String OWNER = "shadow/starfarer_api/class_000126";
     static final String SOURCE = "com/fs/starfarer/api/impl/campaign/econ/impl/BaseIndustry";
@@ -40,8 +32,13 @@ final class BaseIndustryShortageDisplayPatch {
     static final String KEY = "starfarer.api.jar#001342";
     static final int ORDINAL = 907;
     static final int STOCK_OP_COUNT = 1139;
-    static final String HELPER = "cn$isShortageDesc";
-    static final String HELPER_DESC = "(Ljava/lang/String;)Z";
+    static final String POPULATION_OWNER = "shadow/starfarer_api/class_000153";
+    static final String POPULATION = "com/fs/starfarer/api/impl/campaign/econ/impl/PopulationAndInfrastructure";
+    static final String DEFICIT_DESC = "(Ljava/lang/String;)Ljava/lang/String;";
+    static final String VARIOUS = "starfarer.api.jar#001360";
+    static final String SUFFIX = "starfarer.api.jar#001361";
+    private static final String DEMAND = "starfarer.api.jar#001532";
+    private static final String CHINESE_TOKEN = "短缺";
 
     private static final String ENGLISH_TOKEN = "shortage";
     private static final String CHINESE_VARIOUS = "全面短缺";
@@ -54,66 +51,140 @@ final class BaseIndustryShortageDisplayPatch {
     private static final String TOOLTIP = "com/fs/starfarer/api/ui/TooltipMakerAPI";
     private static final String MODE = "com/fs/starfarer/api/campaign/econ/Industry$IndustryTooltipMode";
     private static final String RENDER_MODE = "com/fs/starfarer/api/ui/IconRenderMode";
-    private static final Type STR = Type.getType(String.class);
 
     private BaseIndustryShortageDisplayPatch() {}
 
+    // Check both Tiny identities and resolved sites: aliases must not split the coupled writes.
     static void checkOrdinaryBinding(String key, String owner, String method, String desc, int ordinal) {
-        check(!KEY.equals(key) && !(OWNER.equals(owner) && METHOD.equals(method)
-                && DESC.equals(desc) && ordinal == ORDINAL),
+        boolean tooltip = DESC.equals(desc) && (OWNER.equals(owner) && METHOD.equals(method)
+                || SOURCE.equals(owner) && "createTooltip".equals(method));
+        boolean deficit = DEFICIT_DESC.equals(desc) && (OWNER.equals(owner) && "method_000271".equals(method)
+                || SOURCE.equals(owner) && "getDeficitText".equals(method));
+        boolean population = "()V".equals(desc) && (POPULATION_OWNER.equals(owner) && "method_000345".equals(method)
+                || POPULATION.equals(owner) && "apply".equals(method));
+        check(!KEY.equals(key) && !(tooltip && ordinal == ORDINAL)
+                && !(population && List.of(459, 465, 473, 479, 481).contains(ordinal)),
                 "reserved shortage predicate input: " + key + " @" + ordinal);
+        check(VARIOUS.equals(key) == (deficit && ordinal == 2) && SUFFIX.equals(key) == (deficit && ordinal == 15)
+                && DEMAND.equals(key) == (population && ordinal == 482), "source binding: " + key + " @" + ordinal);
     }
 
+    record DerivedWrite(String owner, String method, String desc, int ordinal) {
+        String key() { return SUFFIX; }
+        String expected() { return ENGLISH_TOKEN; }
+        String translated() { return CHINESE_TOKEN; }
+    }
+
+    static List<DerivedWrite> derivedWrites(Map<String, LiteralChange> changes) {
+        var various = changes.get(VARIOUS);
+        var suffix = changes.get(SUFFIX);
+        if (various == null && suffix == null) return List.of();
+        check(new LiteralChange("Various shortages", CHINESE_VARIOUS).equals(various), "missing or changed " + VARIOUS);
+        check(new LiteralChange(" shortage", CHINESE_SUFFIX).equals(suffix), "missing or changed " + SUFFIX);
+        return List.of(new DerivedWrite(SOURCE, "createTooltip", DESC, ORDINAL),
+                new DerivedWrite(POPULATION, "apply", "()V", 481));
+    }
+
+    // Display runs before ordinary. Keep both source LDCs and the original ordinal space intact.
     static void apply(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) {
         check(OWNER.equals(map.intermediary()) && SOURCE.equals(map.source())
                 && SOURCE.equals(stock.name) && SOURCE.equals(overlay.name)
                 && stock.version == overlay.version, "owner identity");
-        check(overlay.methods.stream().noneMatch(m -> HELPER.equals(m.name))
-                && overlay.fields.stream().noneMatch(f -> HELPER.equals(f.name)), "already patched");
-        var original = map.method(stock, METHOD, DESC);
-        var target = map.method(overlay, METHOD, DESC);
-        requireStockShape(original, target, STOCK_OP_COUNT);
-
-        verifyMethod(original);
-        var code = verifyMethod(target);
-
-        target.instructions.set(code.get(ORDINAL),
-                new MethodInsnNode(INVOKESTATIC, overlay.name, HELPER, HELPER_DESC, false));
-        target.instructions.remove(code.get(ORDINAL + 1));
-        overlay.methods.add(helper(overlay.name));
+        guard(map, stock, overlay, METHOD, "createTooltip", DESC, STOCK_OP_COUNT);
+        guard(map, stock, overlay, "method_000271", "getDeficitText", DEFICIT_DESC, 20);
+        verify(stock, Map.of());
+        verify(overlay, Map.of());
     }
 
-    static MethodNode helper(String owner) {
-        var writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
-        writer.visit(V17, ACC_PUBLIC, owner, null, "java/lang/Object", null);
-        var g = new GeneratorAdapter(ACC_PRIVATE | ACC_STATIC | ACC_SYNTHETIC,
-                new Method(HELPER, HELPER_DESC), null, null, writer);
-        var reject = g.newLabel();
-        var accept = g.newLabel();
-        g.visitCode();
-        g.loadArg(0);
-        g.ifNull(reject);
-        g.loadArg(0);
-        g.push(ENGLISH_TOKEN);
-        g.invokeVirtual(STR, new Method("contains", "(Ljava/lang/CharSequence;)Z"));
-        g.ifZCmp(GeneratorAdapter.NE, accept);
-        g.loadArg(0);
-        g.push(CHINESE_VARIOUS);
-        g.invokeVirtual(STR, new Method("equals", "(Ljava/lang/Object;)Z"));
-        g.ifZCmp(GeneratorAdapter.NE, accept);
-        g.loadArg(0);
-        g.push(CHINESE_SUFFIX);
-        g.invokeVirtual(STR, new Method("endsWith", "(Ljava/lang/String;)Z"));
-        g.ifZCmp(GeneratorAdapter.NE, accept);
-        g.mark(reject);
-        g.push(false);
-        g.returnValue();
-        g.mark(accept);
-        g.push(true);
-        g.returnValue();
-        g.endMethod();
-        writer.visitEnd();
-        return DisplayShadowMain.parse(new ClassReader(writer.toByteArray())).methods.get(0);
+    static void population(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) {
+        check(POPULATION_OWNER.equals(map.intermediary()) && POPULATION.equals(map.source())
+                && POPULATION.equals(stock.name) && POPULATION.equals(overlay.name)
+                && stock.version == overlay.version, "population identity");
+        guard(map, stock, overlay, "method_000345", "apply", "()V", 593);
+        verify(stock, Map.of());
+        verify(overlay, Map.of());
+    }
+
+    private static void guard(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay,
+                              String id, String name, String desc, int count) {
+        var original = map.method(stock, id, desc);
+        var target = map.method(overlay, id, desc);
+        check(name.equals(original.name) && desc.equals(original.desc), "method identity " + id);
+        requireStockShape(original, target, count);
+    }
+
+    static void verify(ClassNode node, Map<LdcInsnNode, String> edits) {
+        if (SOURCE.equals(node.name)) {
+            check(node.methods.stream().noneMatch(m -> "cn$isShortageDesc".equals(m.name)), "obsolete helper");
+            var tooltip = verifyMethod(method(node, "createTooltip", DESC));
+            var deficit = deficit(method(node, "getDeficitText", DEFICIT_DESC));
+            var various = edits.get(deficit.get(2));
+            var suffix = edits.get(deficit.get(15));
+            var token = edits.get(tooltip.get(ORDINAL));
+            check(various == null && suffix == null && token == null
+                    || CHINESE_VARIOUS.equals(various) && CHINESE_SUFFIX.equals(suffix) && CHINESE_TOKEN.equals(token),
+                    "inconsistent getDeficitText and contains operands");
+        } else if (POPULATION.equals(node.name)) {
+            var code = ships(method(node, "apply", "()V"));
+            for (int at : List.of(459, 465, 473, 479)) check(!edits.containsKey(code.get(at)), "fleet stat @" + at);
+            var pattern = edits.get(code.get(481));
+            check(pattern == null || CHINESE_TOKEN.equals(pattern), "invalid shortage pattern");
+            var replacement = edits.get(code.get(482));
+            check(replacement == null || !replacement.contains("$") && !replacement.contains("\\"),
+                    "invalid replacement " + DEMAND);
+        }
+    }
+
+    private static MethodNode method(ClassNode node, String name, String desc) {
+        var matches = node.methods.stream().filter(m -> name.equals(m.name) && desc.equals(m.desc)).toList();
+        check(matches.size() == 1, "missing or ambiguous " + name);
+        return matches.get(0);
+    }
+
+    private static List<AbstractInsnNode> deficit(MethodNode method) {
+        var code = ops(method);
+        check(method.access == (ACC_PUBLIC | ACC_STATIC) && method.tryCatchBlocks.isEmpty() && code.size() == 20,
+                "getDeficitText structure");
+        local(code, 0, ALOAD, 0);
+        branch(code, 1, IFNONNULL, 4);
+        literal(code, 2, "Various shortages");
+        opcode(code, 3, ARETURN);
+        call(code, 11, INVOKEINTERFACE, "com/fs/starfarer/api/campaign/econ/CommoditySpecAPI", "getName",
+                "()Ljava/lang/String;");
+        call(code, 12, INVOKEVIRTUAL, STRING, "toLowerCase", "()Ljava/lang/String;");
+        literal(code, 15, " shortage");
+        call(code, 16, INVOKEVIRTUAL, "java/lang/StringBuilder", "append", "(Ljava/lang/String;)Ljava/lang/StringBuilder;");
+        call(code, 17, INVOKEVIRTUAL, "java/lang/StringBuilder", "toString", "()Ljava/lang/String;");
+        call(code, 18, INVOKESTATIC, "com/fs/starfarer/api/util/Misc", "ucFirst", DEFICIT_DESC);
+        opcode(code, 19, ARETURN);
+        return code;
+    }
+
+    private static List<AbstractInsnNode> ships(MethodNode method) {
+        var code = ops(method);
+        check(method.access == ACC_PUBLIC && method.tryCatchBlocks.isEmpty() && code.size() == 593, "apply structure");
+        local(code, 451, FLOAD, 14);
+        opcode(code, 452, FCONST_1);
+        opcode(code, 453, FCMPL);
+        branch(code, 454, IFEQ, 469);
+        for (int at : List.of(465, 479)) {
+            literal(code, at - 6, "combat_fleet_size_mult");
+            local(code, at - 4, ALOAD, 0);
+            opcode(code, at - 3, ICONST_2);
+            call(code, at - 2, INVOKEVIRTUAL, POPULATION, "getModId", "(I)Ljava/lang/String;");
+            local(code, at - 1, FLOAD, 14);
+            literal(code, at, "ships");
+            call(code, at + 1, INVOKESTATIC, POPULATION, "getDeficitText", DEFICIT_DESC);
+        }
+        String bonus = "com/fs/starfarer/api/combat/StatBonus";
+        String mult = "(Ljava/lang/String;FLjava/lang/String;)V";
+        call(code, 467, INVOKEVIRTUAL, bonus, "modifyMult", mult);
+        branch(code, 468, GOTO, 485);
+        literal(code, 481, ENGLISH_TOKEN);
+        literal(code, 482, "demand met");
+        call(code, 483, INVOKEVIRTUAL, STRING, "replaceAll", "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;");
+        call(code, 484, INVOKEVIRTUAL, bonus, "modifyMultAlways", mult);
+        return code;
     }
 
     private static List<AbstractInsnNode> verifyMethod(MethodNode method) {
@@ -246,6 +317,6 @@ final class BaseIndustryShortageDisplayPatch {
     }
 
     private static void check(boolean ok, String message) {
-        require(ok, "BaseIndustry shortage RC9: " + message);
+        require(ok, "BaseIndustry shortage RC10: " + message);
     }
 }

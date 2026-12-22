@@ -387,7 +387,9 @@ class JsonFile(DataFile):
 
         return strings
 
-    def update_strings(self, strings: List[String]) -> None:
+    def update_strings(
+        self, strings: List[String], *, allow_empty: bool = False
+    ) -> None:
         if self._translation_root is None:
             self.logger.warning(
                 f'译文文件不存在，无法更新：{relative_path(self.translation_path)}'
@@ -419,13 +421,15 @@ class JsonFile(DataFile):
                     self.logger.debug(f'跳过版本前缀不匹配的词条：{key}')
                     continue
 
-            if not should_write_translation(pt_string):
+            if not should_write_translation(pt_string, allow_empty):
                 continue
             translation = pt_string.translation
 
             exact_segs = _parse_exact_path(json_path)
 
             if is_key_rename:
+                if not translation:
+                    raise ValueError(f'JSON 键不可为空：{key}')
                 parent_segs = exact_segs[:-1]
                 old_key = str(accessor)
                 trans_parent = _navigate_exact(self._translation_root, parent_segs)

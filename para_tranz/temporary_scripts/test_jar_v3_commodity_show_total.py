@@ -1,3 +1,4 @@
+import base64
 import json
 import tempfile
 import unittest
@@ -10,12 +11,12 @@ ROOT = Path(__file__).resolve().parents[2]
 STABLE_API = ROOT / 'para_tranz/jar_v3/stable/starfarer.api.jar.tsv'
 POST_DISPLAY_API = (
     ROOT
-    / 'para_tranz/jar_v3/bindings/0.98.5a-RC9'
+    / 'para_tranz/jar_v3/bindings/0.98.5a-RC10'
     / 'windows/post-display/starfarer.api.jar.tsv'
 )
 LITERAL_PERCENT_API = (
     ROOT
-    / 'para_tranz/jar_v3/bindings/0.98.5a-RC9'
+    / 'para_tranz/jar_v3/bindings/0.98.5a-RC10'
     / 'windows/post-display/starfarer.api.jar.literal-percent.tsv'
 )
 REVIEW_GROUPS_API = ROOT / 'para_tranz/jar_v3/review_groups/starfarer.api.jar.tsv'
@@ -149,7 +150,7 @@ class JarV3CommodityShowTotalTest(unittest.TestCase):
             count = merge_manifest(STABLE_API, POST_DISPLAY_API, manifest)
             self.assertEqual(count, len(binding_rows))
             export_snapshot(
-                manifest, draft, reference_version='0.98.5a-RC9', include_drafts=True
+                manifest, draft, reference_version='0.98.5a-RC10', include_drafts=False
             )
             self.assertEqual(
                 import_snapshot(
@@ -161,10 +162,12 @@ class JarV3CommodityShowTotalTest(unittest.TestCase):
                 ),
                 0,
             )
+            self.assertEqual(writes.read_text(encoding='utf-8'), '')
 
             rows = json.loads(draft.read_text(encoding='utf-8'))
             for row in rows:
                 if row['key'] in TARGET_ENTRIES:
+                    row['translation'] = TARGET_ENTRIES[row['key']][1]
                     row['stage'] = 3
             reviewed.write_text(json.dumps(rows, ensure_ascii=False), encoding='utf-8')
             self.assertEqual(
@@ -177,12 +180,30 @@ class JarV3CommodityShowTotalTest(unittest.TestCase):
                 ),
                 4,
             )
+            saved_writes = writes.read_bytes()
+            decoded_writes = {
+                cols[0]: (
+                    int(cols[4]),
+                    base64.b64decode(cols[5]).decode('utf-8'),
+                    base64.b64decode(cols[6]).decode('utf-8'),
+                )
+                for line in saved_writes.decode('utf-8').splitlines()
+                for cols in [line.split('\t')]
+            }
+            self.assertEqual(
+                decoded_writes,
+                {
+                    key: (ordinal, original, translation)
+                    for key, (original, translation, ordinal) in TARGET_ENTRIES.items()
+                },
+            )
 
             # Removing any single member must fail group validation.
             for missing_key in sorted(TARGET_ENTRIES):
                 partial = [dict(row) for row in rows]
                 for row in partial:
                     if row['key'] == missing_key:
+                        row['translation'] = ''
                         row['stage'] = 0
                 partial_path = tmp_dir / f'partial-{missing_key[-6:]}.json'
                 partial_path.write_text(
@@ -192,40 +213,64 @@ class JarV3CommodityShowTotalTest(unittest.TestCase):
                     import_snapshot(
                         manifest,
                         partial_path,
-                        tmp_dir / 'partial.writes.tsv',
+                        writes,
                         literal_percent_sites=LITERAL_PERCENT_API,
                         review_groups=REVIEW_GROUPS_API,
                     )
+                self.assertEqual(writes.read_bytes(), saved_writes)
 
-            # Invalid formats (control braces or wrong placeholders) must fail.
+            # Invalid formats (bad placeholders or intentional empty) must fail.
             bad_cases = [
                 (
                     'starfarer.api.jar#002265',
-                    '你的舰队还能储存 {%s} 单位的燃料。',
-                    'unsupported control marker',
+                    '你的舰队还能储存 单位的燃料。',
+                    3,
+                    '格式参数',
                 ),
                 (
-                    'starfarer.api.jar#002271',
-                    '总价为 {%s} 。你有 {%s} 可用。',
-                    'unsupported control marker',
+                    'starfarer.api.jar#002265',
+                    '',
+                    1,
+                    '格式参数',
                 ),
                 (
-                    'starfarer.api.jar#002271',
-                    '总价为 %s 。你有 %d 可用。',
-                    'ordered percent placeholders differ',
+                    'starfarer.api.jar#002265',
+                    '你的舰队还能储存 %<s 单位的燃料。',
+                    3,
+                    '格式参数引用无效',
                 ),
                 (
                     'starfarer.api.jar#002267',
                     '你的舰队船员宿舍还能容纳 %d 名船员。',
-                    'ordered percent placeholders differ',
+                    3,
+                    '格式参数',
+                ),
+                (
+                    'starfarer.api.jar#002269',
+                    '你的舰队还能储存 %s 和 %s 单位的货物。',
+                    3,
+                    '格式参数',
+                ),
+                (
+                    'starfarer.api.jar#002271',
+                    '总价为 %s 。你有 %d 可用。',
+                    3,
+                    '格式参数',
+                ),
+                (
+                    'starfarer.api.jar#002271',
+                    '总价为 %1$s 。你有 %1$s 可用。',
+                    3,
+                    '格式参数',
                 ),
             ]
-            for bad_key, bad_tr, err in bad_cases:
+            for index, (bad_key, bad_tr, bad_stage, err) in enumerate(bad_cases):
                 bad_rows = [dict(row) for row in rows]
                 for row in bad_rows:
                     if row['key'] == bad_key:
                         row['translation'] = bad_tr
-                bad_path = tmp_dir / f'bad-{bad_key[-6:]}.json'
+                        row['stage'] = bad_stage
+                bad_path = tmp_dir / f'bad-{index}-{bad_key[-6:]}.json'
                 bad_path.write_text(
                     json.dumps(bad_rows, ensure_ascii=False), encoding='utf-8'
                 )
@@ -233,10 +278,24 @@ class JarV3CommodityShowTotalTest(unittest.TestCase):
                     import_snapshot(
                         manifest,
                         bad_path,
-                        tmp_dir / 'bad.writes.tsv',
+                        writes,
                         literal_percent_sites=LITERAL_PERCENT_API,
                         review_groups=REVIEW_GROUPS_API,
                     )
+                self.assertEqual(writes.read_bytes(), saved_writes)
+
+            # Duplicate ordinal in bindings must be rejected by merge_manifest.
+            bad_bindings = tmp_dir / 'bad_bindings.tsv'
+            b_lines = POST_DISPLAY_API.read_text(encoding='utf-8').splitlines()
+            bad_lines = [
+                line.replace('\t47\t', '\t76\t')
+                if line.startswith('starfarer.api.jar#002265\t')
+                else line
+                for line in b_lines
+            ]
+            bad_bindings.write_text('\n'.join(bad_lines) + '\n', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'duplicate use site'):
+                merge_manifest(STABLE_API, bad_bindings, tmp_dir / 'bad_manifest.tsv')
 
 
 if __name__ == '__main__':

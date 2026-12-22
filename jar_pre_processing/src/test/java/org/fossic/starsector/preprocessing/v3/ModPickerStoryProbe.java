@@ -13,7 +13,7 @@ import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.tree.*;
 import static org.objectweb.asm.Opcodes.*;
 
-/** Optional integration probe; expects an ordinary RC9 Jar and a display-patched RC9 Jar. */
+/** Replay the stock and localized balance branches without loading the game. */
 public final class ModPickerStoryProbe {
     private static final String SELF = "org/fossic/starsector/preprocessing/v3/ModPickerStoryProbe";
     private static final String ENTRY = "com/fs/starfarer/coreui/refit/ModPickerDialogV3.class";
@@ -21,6 +21,7 @@ public final class ModPickerStoryProbe {
     private static final String COLOR = "Ljava/awt/Color;";
     private static final String DISPLAY = "com/fs/starfarer/api/campaign/MessageDisplayAPI";
     public static final Color ENEMY_SENTINEL = new Color(23, 43, 61);
+    public static String STORY;
     private static List<Object> actual;
 
     public static void capture(String message, Color color) {
@@ -44,12 +45,6 @@ public final class ModPickerStoryProbe {
         return c.methods.stream().filter(m -> m.name.equals("tableRowSelected")
             && m.desc.equals("(Lcom/fs/starfarer/campaign/ui/UITable;Lcom/fs/starfarer/campaign/ui/new;Ljava/lang/Object;)V"))
             .findFirst().orElseThrow();
-    }
-
-    static byte[] canonical(ClassNode c) {
-        var writer = new ClassWriter(0);
-        c.accept(writer);
-        return writer.toByteArray();
     }
 
     static void need(boolean check, Object msg) {
@@ -94,7 +89,14 @@ public final class ModPickerStoryProbe {
             var index = locals.get(op);
             m.instructions.add(index == null ? op.clone(labels) : new VarInsnNode(ILOAD, index));
         }
-        for (var op : code.subList(prefix - 2, prefix + 7)) m.instructions.add(op.clone(labels));
+        for (var op : code.subList(prefix - 2, prefix + 7)) {
+            if (op == code.get(prefix + 2)) {
+                need(op instanceof FieldInsnNode f && f.getOpcode() == GETSTATIC && SkillDisplayPatch.MISC.equals(f.owner)
+                        && "STORY".equals(f.name) && TEXT.equals(f.desc), "lost native STORY read");
+                // Substitute only the field owner in the isolated replay, preserving the mutable GETSTATIC.
+                m.instructions.add(new FieldInsnNode(GETSTATIC, SELF, "STORY", TEXT));
+            } else m.instructions.add(op.clone(labels));
+        }
         var color = (FieldInsnNode) code.get(prefix + 7);
         need(color.owner.equals("com/fs/starfarer/UIColors") && color.name.equals("TEXT_ENEMY") && color.desc.equals(COLOR), "wrong color field");
         m.instructions.add(new FieldInsnNode(GETSTATIC, SELF, "ENEMY_SENTINEL", COLOR));
@@ -114,50 +116,32 @@ public final class ModPickerStoryProbe {
     }
 
     public static void main(String[] args) throws Exception {
-        if (args.length != 2) throw new IllegalArgumentException("usage: ordinary-obf.jar display-obf.jar");
+        if (args.length != 2) throw new IllegalArgumentException("usage: stock-obf.jar localized-obf.jar");
         var before = from(Path.of(args[0]));
         var after = from(Path.of(args[1]));
-        var bm = target(before);
-        var am = target(after);
+        replay(target(before), target(after));
+    }
+
+    static void replay(MethodNode bm, MethodNode am) throws Exception {
         int bn = anchor(bm, "No "), an = anchor(am, "没有");
         need(bn == an, "changed opcode count or order");
         var beforeCases = branchProbe(bm, bn).getMethod("attempt", int.class, int.class, int.class, int.class);
         var afterCases = branchProbe(am, an).getMethod("attempt", int.class, int.class, int.class, int.class);
-        var beforeOps = ops(bm);
-        var afterOps = ops(am);
-        need(beforeOps.size() == afterOps.size(), "changed method size");
-        ((LdcInsnNode) afterOps.get(an)).cst = ((LdcInsnNode) beforeOps.get(bn)).cst;
-        ((LdcInsnNode) afterOps.get(an + 4)).cst = ((LdcInsnNode) beforeOps.get(bn + 4)).cst;
-        am.instructions.set(afterOps.get(an + 2), beforeOps.get(bn + 2).clone(null));
-        need(Arrays.equals(canonical(before), canonical(after)), "restoring the three expected nodes must reproduce the whole class");
-        var settings = Class.forName("com.fs.starfarer.api.SettingsAPI");
-        var global = Class.forName("com.fs.starfarer.api.Global");
-        var fallback = java.lang.reflect.Proxy.newProxyInstance(settings.getClassLoader(), new Class<?>[]{settings},
-            (p, m, a) -> {
-                var type = m.getReturnType();
-                if (type == boolean.class) return false;
-                if (type == float.class) return 0f;
-                if (type == int.class) return 0;
-                if (type == Color.class) return new Color(17, 33, 60);
-                throw new AssertionError("unexpected SettingsAPI call " + m);
-            });
-        global.getMethod("setSettings", settings).invoke(null, fallback);
-        var misc = Class.forName("com.fs.starfarer.api.util.Misc");
-        need(misc.getField("STORY").get(null).equals("story"), "global STORY changed");
-        var expectedColor = ENEMY_SENTINEL;
+        DisplayShadowMain.requireStockShape(bm, am, 409);
         for (int[] scenario : new int[][]{{0, 0, 0, 0}, {3, 3, 0, 0}, {2, 3, 0, 0}, {1, 0, 0, 0}, {0, 0, 1, 0}, {0, 0, 0, 1}}) {
             var inputs = Arrays.stream(scenario).boxed().toArray();
-            actual = null;
-            boolean basePass = (boolean) beforeCases.invoke(null, inputs);
-            var baseMessage = actual;
-            actual = null;
-            boolean nextPass = (boolean) afterCases.invoke(null, inputs);
-            var expected = scenario[0] > scenario[1] || scenario[2] != 0 || scenario[3] != 0;
-            need(basePass == expected && nextPass == expected, "branch mismatch: " + Arrays.toString(scenario));
-            need(Objects.equals(baseMessage, expected ? null : List.of("No story points available", expectedColor)), baseMessage);
-            need(Objects.equals(actual, expected ? null : List.of("没有故事点可用", expectedColor)), actual);
-            System.out.printf("case %s continued=%s message=%s%n", Arrays.toString(scenario), nextPass, actual);
+            var pass = scenario[0] > scenario[1] || scenario[2] != 0 || scenario[3] != 0;
+            checkCase(beforeCases, inputs, pass, "story", "No story points available");
+            checkCase(afterCases, inputs, pass, "故事", "没有故事点可用");
+            checkCase(afterCases, inputs, pass, "chronicle", "没有chronicle点可用");
         }
-        System.out.println("Real RC9 slice: control flow and original color retained; exactly three nodes changed; global STORY=story");
+    }
+
+    private static void checkCase(java.lang.reflect.Method method, Object[] inputs, boolean pass,
+                                  String story, String message) throws Exception {
+        STORY = story;
+        actual = null;
+        need((boolean) method.invoke(null, inputs) == pass, "branch mismatch: " + Arrays.toString(inputs));
+        need(Objects.equals(actual, pass ? null : List.of(message, ENEMY_SENTINEL)), "unexpected message: " + actual);
     }
 }

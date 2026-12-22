@@ -15,7 +15,7 @@
   ISCC_PATH                    - Inno Setup 6 编译器路径，留空则自动搜索常见安装位置（不支持 Inno Setup 5）
   ORIGINAL_GAME_FOLDER         - 原版游戏文件夹路径，用于制作含游戏完整安装包；
                                  请求完整包时必须存在并通过原版文件树校验
-  GAME_VERSION                 - 覆盖游戏版本号（留空则从 localization_version.json 读取）
+  GAME_VERSION                 - 核对游戏版本号（须与 localization_version.json 一致）
   APP_VERSION                  - 覆盖汉化版本号（留空则从 localization_version.json 读取）
   INCLUDE_DATE                 - 文件名是否包含日期后缀，true/false（默认 false）
   BRANCH_VARIANT_<分支名>      - 各分支对应的变体名，如：
@@ -30,7 +30,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from game_integrity import validate_original_game_folder
+from game_integrity import installer_api_hash, validate_original_game_folder
+from rehearsal_settings import design_type_lines
 from package_utils import load_env, load_package_metadata, read_env_bool
 
 PACKAGING_DIR = Path(__file__).parent
@@ -42,8 +43,7 @@ OUTPUT_DIR = PACKAGING_DIR / 'Output'
 # 每次打包重新生成，避免上游改了势力名翻译后片段与之脱节。
 SETTINGS_JSON = LOCALIZATION_DIR / 'data' / 'config' / 'settings.json'
 DESIGN_TYPE_FRAGMENT = PACKAGING_DIR / 'settings_patch' / 'designTypeColors_zh.txt'
-# 首尾标记须与 ss_translation_pack_installer.iss 中的常量一致。安装器靠这两个
-# 标记定位旧块并整段替换——译文来自 ParaTranz，玩家更新汉化包时必须能刷新。
+# 标记用于说明生成片段；独立包安装器逐条补充缺失的键，保留已有颜色。
 FRAGMENT_MARKER = '# CN-DESIGN-TYPE-COLORS'
 FRAGMENT_END_MARKER = '# CN-DESIGN-TYPE-COLORS-END'
 
@@ -121,58 +121,30 @@ def generate_design_type_fragment() -> None:
     设计类型名的译文来自 ParaTranz，上游一改，这里就得跟着变，故每次打包重新
     生成而非手工维护副本。
 
-    提取方式是「块内所有含非 ASCII 字符的行」，不依赖中英条目的先后顺序。
+    只提取非 ASCII 键的单行颜色条目，不依赖中英条目的先后顺序。
     """
     if not SETTINGS_JSON.is_file():
         raise RuntimeError(f'未找到 {SETTINGS_JSON.relative_to(REPO_ROOT)}')
-    src = SETTINGS_JSON.read_text(encoding='utf-8')
-
-    start = src.find('"designTypeColors"')
-    if start < 0:
-        raise RuntimeError(
-            'settings.json 中未找到 designTypeColors（游戏版本可能已变）'
-        )
-    brace = src.find('{', start)
-    if brace < 0:
-        raise RuntimeError('designTypeColors 之后未找到 {')
-    depth = 0
-    end = -1
-    for i in range(brace, len(src)):
-        if src[i] == '{':
-            depth += 1
-        elif src[i] == '}':
-            depth -= 1
-            if depth == 0:
-                end = i
-                break
-    if end < 0:
-        raise RuntimeError('settings.json 的 designTypeColors 块大括号不匹配')
-
-    body = src[brace + 1 : end]
-    cn_lines = [
-        ln.rstrip() for ln in body.splitlines() if any(ord(ch) > 127 for ch in ln)
-    ]
+    try:
+        cn_lines = design_type_lines(SETTINGS_JSON.read_bytes())
+    except ValueError as exc:
+        raise RuntimeError(f'settings.json 颜色片段校验失败：{exc}') from exc
     if not cn_lines:
         raise RuntimeError('settings.json 的 designTypeColors 中未找到中文条目')
-    # 片段若含 } 会提前闭合 designTypeColors 对象，插入后整个文件结构报废
-    for ln in cn_lines:
-        if '}' in ln or '{' in ln:
-            raise RuntimeError(f'提取到的行含大括号，会破坏 JSON 结构：{ln.strip()}')
 
-    # 片段会被原样插进玩家的 settings.json，故抬头只能用 # 注释（游戏的 JSON
-    # 解析器接受）。首行标记同时供安装脚本做幂等判断。
+    # 标记和说明留在生成文件中，不写入玩家配置。
     header = [
         '',
         f'\t\t{FRAGMENT_MARKER}  以下为汉化包安装时插入，请勿手动编辑此段',
         '\t\t# ',
         '\t\t# 本段由 packaging/make_exe.py 从 localization/data/config/settings.json',
-        '\t\t# 的 designTypeColors 中自动提取（取其中含非 ASCII 字符的行），每次打包',
+        '\t\t# 的 designTypeColors 中自动提取非 ASCII 键的颜色条目，每次打包',
         '\t\t# 重新生成。译文源自 ParaTranz，改动请在平台上进行，勿改此处或片段文件',
         '\t\t# packaging/settings_patch/designTypeColors_zh.txt —— 两者都会被覆盖。',
         '\t\t# ',
         '\t\t# 安装器不整体覆盖 settings.json（会丢玩家自定义设置），只就地补三处：',
         '\t\t# cjkMode、showCNTranslationCredits，以及这段中文设计类型颜色映射。',
-        '\t\t# 重装或升级汉化包时，首尾标记之间的内容会被整段替换。',
+        '\t\t# 独立包重装或升级时只增补缺失的颜色，已有颜色保持不变。',
         '',
     ]
     footer = ['', f'\t\t{FRAGMENT_END_MARKER}', '\t\t']
@@ -211,7 +183,8 @@ def build_installers(args: argparse.Namespace) -> None:
             raise RuntimeError(f'原版游戏目录不存在：{game_folder}')
         validate_original_game_folder(game_folder, game_version)
 
-    generate_design_type_fragment()
+    if build_translation:
+        generate_design_type_fragment()
 
     branch = metadata.branch
     variant = metadata.variant
@@ -243,7 +216,11 @@ def build_installers(args: argparse.Namespace) -> None:
 
     if build_translation:
         pack_iss = PACKAGING_DIR / 'ss_translation_pack_installer.iss'
-        run_iscc(iscc, pack_iss, common_defines)
+        run_iscc(
+            iscc,
+            pack_iss,
+            common_defines | {'ApiSha256': installer_api_hash(game_version)},
+        )
 
     if build_full:
         assert game_folder is not None

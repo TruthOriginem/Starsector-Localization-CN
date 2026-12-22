@@ -9,17 +9,17 @@ from para_tranz.jar_loader.v3_snapshot import export_snapshot, import_snapshot
 ROOT = Path(__file__).resolve().parents[2]
 TINY_API = (
     ROOT
-    / 'jar_pre_processing/mappings/0.98.5a-RC9/windows/display/starfarer.api.jar.tiny'
+    / 'jar_pre_processing/mappings/0.98.5a-RC10/windows/display/starfarer.api.jar.tiny'
 )
 STABLE_API = ROOT / 'para_tranz/jar_v3/stable/starfarer.api.jar.tsv'
 POST_DISPLAY_API = (
     ROOT
-    / 'para_tranz/jar_v3/bindings/0.98.5a-RC9'
+    / 'para_tranz/jar_v3/bindings/0.98.5a-RC10'
     / 'windows/post-display/starfarer.api.jar.tsv'
 )
 LITERAL_PERCENT_API = (
     ROOT
-    / 'para_tranz/jar_v3/bindings/0.98.5a-RC9'
+    / 'para_tranz/jar_v3/bindings/0.98.5a-RC10'
     / 'windows/post-display/starfarer.api.jar.literal-percent.tsv'
 )
 REVIEW_GROUPS_API = ROOT / 'para_tranz/jar_v3/review_groups/starfarer.api.jar.tsv'
@@ -45,9 +45,8 @@ PAIR_GROUPS = {
         'starfarer.api.jar#000509',
     ),
 }
-REMAINING_51_KEYS = {f'starfarer.api.jar#{idx:06d}' for idx in range(455, 510)} - set(
-    TARGET_SITES
-)
+UNBOUND_KEY = 'starfarer.api.jar#000481'
+RELATED_KEYS = {f'starfarer.api.jar#{idx:06d}' for idx in range(455, 510)}
 
 
 class JarV3CoreRulePersonHonorific4Test(unittest.TestCase):
@@ -83,9 +82,9 @@ class JarV3CoreRulePersonHonorific4Test(unittest.TestCase):
             self.assertEqual(int(b_row[4]), ordinal)
             self.assertEqual(json.loads(b_row[5]), original)
 
-        # Remaining 51 keys in class_000053/method_000088 must NOT be promoted.
-        self.assertTrue(REMAINING_51_KEYS.isdisjoint(stable_rows))
-        self.assertTrue(REMAINING_51_KEYS.isdisjoint(binding_rows))
+        # The remaining related sites are now bound, except #481.
+        self.assertEqual(RELATED_KEYS - stable_rows.keys(), {UNBOUND_KEY})
+        self.assertEqual(RELATED_KEYS - binding_rows.keys(), {UNBOUND_KEY})
 
         group_map: dict[str, list[str]] = {}
         for line in REVIEW_GROUPS_API.read_text(encoding='utf-8').splitlines()[1:]:
@@ -94,22 +93,12 @@ class JarV3CoreRulePersonHonorific4Test(unittest.TestCase):
         for group_id, members in PAIR_GROUPS.items():
             self.assertEqual(group_map[group_id], sorted(members))
 
-        pending_rows = [
-            line.split('\t')
+        # This file is a historical index; #481 is still unbound today.
+        pending_keys = {
+            line.split('\t')[0]
             for line in PENDING.read_text(encoding='utf-8').splitlines()[1:]
-        ]
-        pending_keys = {cols[0] for cols in pending_rows}
-        self.assertTrue(pending_keys.isdisjoint(TARGET_SITES))
-        self.assertTrue(REMAINING_51_KEYS.issubset(pending_keys))
-        self.assertEqual(len(pending_rows), 662)
-        self.assertEqual(
-            sum(1 for cols in pending_rows if cols[0].startswith('starfarer.api.jar#')),
-            321,
-        )
-        self.assertEqual(
-            sum(1 for cols in pending_rows if cols[0].startswith('starfarer_obf.jar#')),
-            341,
-        )
+        }
+        self.assertIn(UNBOUND_KEY, pending_keys)
 
         with tempfile.TemporaryDirectory() as tmp:
             tmp_dir = Path(tmp)
@@ -119,13 +108,8 @@ class JarV3CoreRulePersonHonorific4Test(unittest.TestCase):
             writes = tmp_dir / 'starfarer.api.jar.writes.tsv'
 
             count = merge_manifest(STABLE_API, POST_DISPLAY_API, manifest)
-            self.assertEqual(count, 7096)
-            export_snapshot(
-                manifest,
-                draft,
-                reference_version='0.98.5a-RC9',
-                include_drafts=True,
-            )
+            self.assertEqual(count, len(stable_rows))
+            export_snapshot(manifest, draft, reference_version='0.98.5a-RC10')
             self.assertEqual(
                 import_snapshot(
                     manifest,
@@ -145,6 +129,7 @@ class JarV3CoreRulePersonHonorific4Test(unittest.TestCase):
                 for row in pair_rows:
                     if row['key'] in members:
                         row['stage'] = 3
+                        row['translation'] = TARGET_SITES[row['key']][1]
                 reviewed.write_text(
                     json.dumps(pair_rows, ensure_ascii=False), encoding='utf-8'
                 )
@@ -164,6 +149,7 @@ class JarV3CoreRulePersonHonorific4Test(unittest.TestCase):
                     for row in partial:
                         if row['key'] == missing_key:
                             row['stage'] = 0
+                            row['translation'] = ''
                     partial_path = tmp_dir / f'partial-{missing_key[-6:]}.json'
                     partial_path.write_text(
                         json.dumps(partial, ensure_ascii=False), encoding='utf-8'
@@ -182,6 +168,7 @@ class JarV3CoreRulePersonHonorific4Test(unittest.TestCase):
             for row in all4:
                 if row['key'] in TARGET_SITES:
                     row['stage'] = 3
+                    row['translation'] = TARGET_SITES[row['key']][1]
             reviewed.write_text(json.dumps(all4, ensure_ascii=False), encoding='utf-8')
             self.assertEqual(
                 import_snapshot(

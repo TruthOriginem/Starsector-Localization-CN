@@ -10,23 +10,26 @@ from pathlib import Path
 
 PARA_TRANZ_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = PARA_TRANZ_DIR.parent
-if str(PARA_TRANZ_DIR) not in sys.path:
-    sys.path.insert(0, str(PARA_TRANZ_DIR))
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
-from jar_loader import v3_catalog, v3_snapshot  # noqa: E402
+from para_tranz.jar_loader import v3_catalog  # noqa: E402
+from para_tranz.temporary_scripts import legacy_v3_snapshot as v3_snapshot  # noqa: E402
 
 GROUP_ID = 'player-xp-bonus-max-mult'
+# RC10 post-display: all 13 targets moved six instructions earlier than in
+# RC9 post-display. Text pairs are stable originals/drafts, not release readback.
 EXPECTED_GROUP_B: dict[str, tuple[int, str, str]] = {
-    'starfarer_obf.jar#003077': (284, 'triples', '三倍'),
-    'starfarer_obf.jar#003078': (290, 'quadruples', '四倍'),
+    'starfarer_obf.jar#003077': (278, 'triples', '三倍'),
+    'starfarer_obf.jar#003078': (284, 'quadruples', '四倍'),
     'starfarer_obf.jar#003079': (
-        296,
+        290,
         'After reaching the maximum level, bonus experience %s your experience '
         'gains instead.',
         '到达最高等级后，额外经验会将您的经验获得提高至原来的 %s 。',
     ),
     'starfarer_obf.jar#003080': (
-        309,
+        303,
         'After reaching the maximum level, bonus experience increases your '
         'experience gains by %s instead.',
         '到达最高等级后，额外经验会将您的经验获取量提高至 %s 。',
@@ -95,7 +98,7 @@ class TestJarV3ObfPlayerXpBonusMaxMult(unittest.TestCase):
             PARA_TRANZ_DIR
             / 'jar_v3'
             / 'bindings'
-            / '0.98.5a-RC9'
+            / '0.98.5a-RC10'
             / 'windows'
             / 'post-display'
             / 'starfarer_obf.jar.tsv'
@@ -131,10 +134,29 @@ class TestJarV3ObfPlayerXpBonusMaxMult(unittest.TestCase):
             self.assertEqual(int(b_row['ordinal']), ordinal)
             self.assertEqual(json.loads(b_row['expected_original_json']), orig)
 
-        # Group A and Group C must NOT be in ordinary stable or bindings.
-        for key in [*PENDING_A_KEYS, *PENDING_C_KEYS]:
-            self.assertNotIn(key, stable_by_key)
-            self.assertNotIn(key, binding_by_key)
+        # The formerly pending groups now have formal bindings and review groups.
+        for group, keys, ordinals in (
+            ('bonus-xp-balance', PENDING_A_KEYS, (225, 229, 252)),
+            ('max-level-bonus-xp', PENDING_C_KEYS, (341, 346, 351, 355, 357, 365)),
+        ):
+            self.assertEqual(
+                [row['key'] for row in group_rows if row['group'] == group], keys
+            )
+            for key, ordinal in zip(keys, ordinals, strict=True):
+                stable = stable_by_key[key]
+                binding = binding_by_key[key]
+                self.assertEqual(stable['owner'], 'shadow/starfarer_obf/class_000327')
+                self.assertEqual(stable['method'], 'method_000559')
+                self.assertEqual(stable['descriptor'], '(Z)V')
+                self.assertEqual(
+                    [binding['owner'], binding['method'], binding['descriptor']],
+                    [stable['owner'], stable['method'], stable['descriptor']],
+                )
+                self.assertEqual(int(binding['ordinal']), ordinal)
+                self.assertEqual(
+                    binding['expected_original_json'], stable['original_json']
+                )
+                self.assertTrue(json.loads(stable['draft_json']))
 
         group_keys = [row['key'] for row in group_rows if row['group'] == GROUP_ID]
         self.assertEqual(group_keys, sorted(EXPECTED_GROUP_B))
@@ -154,7 +176,7 @@ class TestJarV3ObfPlayerXpBonusMaxMult(unittest.TestCase):
             self.assertEqual(row['owner'], 'shadow/starfarer_obf/class_000057')
             self.assertTrue(json.loads(row['draft_json']))
 
-        # Only the nine related keys outside the atomic group remain pending.
+        # The pending index and evidence record a historical review snapshot.
         pending_path = REPO_ROOT / 'docs' / 'paratranz' / 'jar_v3_pending_locations.tsv'
         pending_keys = {row['key'] for row in _read_tsv(pending_path)}
         self.assertEqual(
@@ -186,7 +208,7 @@ class TestJarV3ObfPlayerXpBonusMaxMult(unittest.TestCase):
             PARA_TRANZ_DIR
             / 'jar_v3'
             / 'bindings'
-            / '0.98.5a-RC9'
+            / '0.98.5a-RC10'
             / 'windows'
             / 'post-display'
             / 'starfarer_obf.jar.tsv'
@@ -213,7 +235,7 @@ class TestJarV3ObfPlayerXpBonusMaxMult(unittest.TestCase):
             v3_snapshot.export_snapshot(
                 manifest_path,
                 snapshot_path,
-                reference_version='0.98.5a-RC9',
+                reference_version='0.98.5a-RC10',
                 include_drafts=True,
             )
             snapshot_items = json.loads(snapshot_path.read_text(encoding='utf-8'))

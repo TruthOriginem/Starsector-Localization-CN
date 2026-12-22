@@ -19,6 +19,18 @@ class EnvironmentTest(unittest.TestCase):
                 self.assertEqual(os.environ['EXISTING'], 'caller')
                 self.assertEqual(os.environ['NEW_VALUE'], 'loaded')
 
+    def test_game_version_cannot_relabel_a_different_package(self) -> None:
+        with (
+            tempfile.TemporaryDirectory() as temp,
+            mock.patch.dict(os.environ, {'GAME_VERSION': '0.98.5a-RC9'}, clear=True),
+        ):
+            folder = Path(temp)
+            (folder / 'localization_version.json').write_text(
+                '{"game_version":"0.98a-RC8","version":"2026.12.07"}', encoding='utf-8'
+            )
+            with self.assertRaisesRegex(RuntimeError, 'GAME_VERSION'):
+                package_utils.load_package_metadata(folder, folder)
+
     def test_read_env_bool_is_strict(self) -> None:
         with mock.patch.dict(os.environ, {'FLAG': 'yes'}, clear=True):
             self.assertTrue(package_utils.read_env_bool('FLAG', default=False))

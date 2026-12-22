@@ -2,8 +2,6 @@ package org.fossic.starsector.preprocessing.v3;
 
 import static org.fossic.starsector.preprocessing.v3.DisplayShadowMain.ops;
 import static org.fossic.starsector.preprocessing.v3.PersonNoneDisplayPatch.DESCRIPTOR;
-import static org.fossic.starsector.preprocessing.v3.PersonNoneDisplayPatch.HELPER;
-import static org.fossic.starsector.preprocessing.v3.PersonNoneDisplayPatch.HELPER_DESC;
 import static org.fossic.starsector.preprocessing.v3.PersonNoneDisplayPatch.METHOD;
 import static org.fossic.starsector.preprocessing.v3.PersonNoneDisplayPatch.OWNER;
 import static org.junit.jupiter.api.Assertions.*;
@@ -17,11 +15,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.zip.ZipFile;
 import org.fossic.starsector.preprocessing.BytecodeVerifier;
 import org.junit.jupiter.api.Test;
@@ -39,23 +35,13 @@ import org.objectweb.asm.tree.MethodNode;
 
 public class PersonNoneDisplayPatchTest {
     @TempDir Path temp;
-    private static final List<Integer> AT = List.of(97, 220, 236, 237);
-    private static final Set<Integer> REMOVED = Set.of(75, 76, 90, 91);
     private static final Object[] INPUTS = {null, "", new String("None"), new String("无"), " ", "Captain", "Officer", "舰长"};
 
     @Test
-    void emittedNormalizerDoesNotTranslateDynamicValues() throws Exception {
-        var bytes = fixture("FixtureNormalizer", PersonNoneDisplayPatch.normalizer());
-        var method = define("FixtureNormalizer", bytes).getDeclaredMethod(HELPER, String.class, String.class);
-        method.setAccessible(true);
-        for (String fallback : List.of("None", "无")) {
-            for (Object raw : INPUTS) assertSame(isMissing(raw) ? fallback : raw, method.invoke(null, raw, fallback));
-        }
-    }
-
-    @Test
-    void pinnedRc9RetiresOnlyTwoOldAnchorsAndPreservesRealComparison() throws Exception {
+    void rc10ChangesOnlyThePairedFallbacksAndKeepsStockEquality() throws Exception {
         String stockJar = System.getProperty("personNone.stockObf");
+        String home = System.getenv("ORIGINAL_GAME_FOLDER");
+        if (stockJar == null && home != null) stockJar = Path.of(home, "starsector-core", "starfarer_obf.jar").toString();
         assumeTrue(stockJar != null, "set personNone.stockObf, optionally personNone.overlayObf and personNone.runtimeDir");
         String overlayJar = System.getProperty("personNone.overlayObf", stockJar);
         var owner = mapping().owner(OWNER);
@@ -63,42 +49,27 @@ public class PersonNoneDisplayPatchTest {
         var overlay = read(overlayJar, owner);
         var stockMethod = owner.method(stock, METHOD, DESCRIPTOR);
         var overlayMethod = owner.method(overlay, METHOD, DESCRIPTOR);
-        var anchors = ops(overlayMethod);
-        var before = Arrays.asList(overlayMethod.instructions.toArray());
-        var untouched = classBytes(overlay, overlayMethod);
+        var expected = read(overlayJar, owner);
+        var expectedOps = ops(owner.method(expected, METHOD, DESCRIPTOR));
+        for (int at : List.of(75, 90)) ((LdcInsnNode) expectedOps.get(at)).cst = "无";
         var snapshot = OrdinarySiteEvidence.capture(overlay);
 
         PersonNoneDisplayPatch.apply(owner, stock, overlay);
 
-        assertArrayEquals(untouched, classBytes(overlay, overlayMethod));
-        var adapters = new ArrayList<AbstractInsnNode>();
-        for (int index : AT) {
-            var constant = assertInstanceOf(LdcInsnNode.class, anchors.get(index).getNext());
-            assertEquals(index < 236 ? "无" : "None", constant.cst);
-            var call = assertInstanceOf(MethodInsnNode.class, constant.getNext());
-            assertEquals(INVOKESTATIC, call.getOpcode());
-            assertEquals(overlay.name, call.owner);
-            assertEquals(HELPER, call.name);
-            assertEquals(HELPER_DESC, call.desc);
-            adapters.addAll(List.of(constant, call));
-        }
-        var expected = before.stream().filter(n -> REMOVED.stream().noneMatch(i -> n == anchors.get(i))).toList();
-        assertEquals(expected, Arrays.stream(overlayMethod.instructions.toArray()).filter(n -> !adapters.contains(n)).toList());
-        assertEquals(stockMethod.maxStack, overlayMethod.maxStack);
-        assertEquals(stockMethod.maxLocals, overlayMethod.maxLocals);
+        assertArrayEquals(bytes(expected), bytes(overlay));
         var rebinding = OrdinarySiteEvidence.rebind("starfarer_obf.jar", OWNER, overlay, snapshot);
-        assertEquals(List.of(75, 90), rebinding.stream().filter(r -> r.after() < 0).map(OrdinarySiteEvidence.Row::before).toList());
-        for (int prior : List.of(137, 180, 200)) {
-            assertEquals(List.of(prior - 2), rebinding.stream().filter(r -> r.method().equals(overlayMethod.name)
-                    && r.before() == prior).map(OrdinarySiteEvidence.Row::after).toList());
+        for (var site : rebinding) {
+            if (!site.method().equals(overlayMethod.name) || !site.descriptor().equals(DESCRIPTOR)) continue;
+            int at = site.before();
+            assertEquals(at == 75 || at == 90 ? -1 : at, site.after(), site.source());
         }
-        var helper = overlay.methods.stream().filter(m -> m.name.equals(HELPER)).findFirst().orElseThrow();
         var bytes = bytes(overlay);
         BytecodeVerifier.verify(bytes);
-        verifyWithRc9Loader(overlay.name, bytes, overlayJar);
+        verifyWithRc10Loader(overlay.name, bytes, overlayJar);
 
-        var english = projection("StockPersonFields", stock.name, ops(stockMethod), null);
-        var patched = projection("PatchedPersonFields", overlay.name, anchors, helper);
+        var english = projection("StockPersonFields", ops(stockMethod));
+        var patched = projection("PatchedPersonFields", ops(owner.method(
+                DisplayShadowMain.parse(new ClassReader(bytes)), METHOD, DESCRIPTOR)));
         for (Object rank : INPUTS) for (Object post : INPUTS) {
             var baseline = (Rendered[]) english.invoke(null, rank, post);
             var actual = (Rendered[]) patched.invoke(null, rank, post);
@@ -106,45 +77,38 @@ public class PersonNoneDisplayPatchTest {
             assertEquals(isMissing(rank) ? "None" : rank, baseline[0].text, message);
             assertEquals(isMissing(post) ? "None" : post, baseline[1].text, message);
             assertEquals(baseline[0].text.equals(baseline[1].text) ? 0f : 1f, baseline[1].opacity, message);
-            assertEquals(baseline[1].opacity, actual[1].opacity, message);
+            assertEquals(actual[0].text.equals(actual[1].text) ? 0f : 1f, actual[1].opacity, message);
+            // Only a mod supplying a literal fallback name can change the stock comparison.
+            boolean collision = isMissing(rank) && fallbackName(post) || isMissing(post) && fallbackName(rank);
+            assertEquals(collision, baseline[1].opacity != actual[1].opacity, message);
             assertEquals(isMissing(rank) ? "无" : rank, actual[0].text, message);
             assertEquals(isMissing(post) ? "无" : post, actual[1].text, message);
             if (!isMissing(rank)) assertSame(rank, actual[0].text);
             if (!isMissing(post)) assertSame(post, actual[1].text);
         }
-        // An ordinary replacement will both reveal a formerly hidden post and hide a formerly visible one.
-        var naive = read(stockJar, owner);
-        var naiveOps = ops(owner.method(naive, METHOD, DESCRIPTOR));
-        ((LdcInsnNode) naiveOps.get(75)).cst = "无";
-        ((LdcInsnNode) naiveOps.get(90)).cst = "无";
-        var plainWrite = projection("NaivePersonFields", naive.name, naiveOps, null);
-        assertEquals(0f, ((Rendered[]) english.invoke(null, null, "None"))[1].opacity);
-        assertEquals(1f, ((Rendered[]) plainWrite.invoke(null, null, "None"))[1].opacity);
-        assertEquals(1f, ((Rendered[]) english.invoke(null, null, "无"))[1].opacity);
-        assertEquals(0f, ((Rendered[]) plainWrite.invoke(null, null, "无"))[1].opacity);
         assertThrows(IllegalArgumentException.class, () -> PersonNoneDisplayPatch.apply(owner, stock, overlay));
-        var translated = read(overlayJar, owner);
-        var translatedMethod = owner.method(translated, METHOD, DESCRIPTOR);
-        ((LdcInsnNode) ops(translatedMethod).get(75)).cst = "无";
-        var beforeFailure = bytes(translated);
-        assertThrows(IllegalArgumentException.class, () -> PersonNoneDisplayPatch.apply(owner, stock, translated));
-        assertArrayEquals(beforeFailure, bytes(translated));
-        var drift = read(overlayJar, owner);
-        ((MethodInsnNode) ops(owner.method(drift, METHOD, DESCRIPTOR)).get(243)).name = "notOpacity";
-        assertThrows(IllegalArgumentException.class, () -> PersonNoneDisplayPatch.apply(owner, stock, drift));
+        assertArrayEquals(bytes, bytes(overlay));
+        for (int at : List.of(75, 90, 238, 243)) {
+            var drift = read(overlayJar, owner);
+            var node = ops(owner.method(drift, METHOD, DESCRIPTOR)).get(at);
+            if (node instanceof LdcInsnNode literal) literal.cst = "无";
+            else ((MethodInsnNode) node).name = "changed";
+            var before = bytes(drift);
+            assertThrows(IllegalArgumentException.class, () -> PersonNoneDisplayPatch.apply(owner, stock, drift));
+            assertArrayEquals(before, bytes(drift));
+        }
     }
 
+    private static boolean fallbackName(Object value) { return "None".equals(value) || "无".equals(value); }
     private static boolean isMissing(Object value) { return value == null || "".equals(value); }
 
     // Executes slices of the emitted real method: original missing-field branches, the two text
     // arguments at their constructor boundaries, and the equals/IFEQ/opacity tail. UI and getters
     // outside those slices are replaced by argument inputs and the two lightweight label sinks.
-    private static Method projection(String name, String originalOwner, List<AbstractInsnNode> edges, MethodNode helper)
-            throws Exception {
+    private static Method projection(String name, List<AbstractInsnNode> edges) throws Exception {
         String sink = Type.getInternalName(Rendered.class), sinkType = Type.getDescriptor(Rendered.class);
         var w = new ClassWriter(ClassWriter.COMPUTE_FRAMES);
         w.visit(V17, ACC_PUBLIC, name, null, "java/lang/Object", null);
-        if (helper != null) helper.accept(w);
         var m = new MethodNode(ACC_PUBLIC | ACC_STATIC, "run", "(Ljava/lang/String;Ljava/lang/String;)[" + sinkType, null, null);
         for (int index = 0; index < 2; index++) {
             int slot = index == 0 ? 14 : 16;
@@ -155,18 +119,18 @@ public class PersonNoneDisplayPatchTest {
             var labels = new IdentityHashMap<LabelNode, LabelNode>();
             labels.put(((JumpInsnNode) edges.get(fallback + 1)).label, new LabelNode());
             labels.put(((JumpInsnNode) edges.get(fallback + 4)).label, after);
-            copy(m, name, originalOwner, edges.get(fallback), edges.get(fallback + 7), labels);
+            copy(m, edges.get(fallback), edges.get(fallback + 7), labels);
             m.instructions.add(after);
-            int arg = AT.get(index);
+            int arg = index == 0 ? 97 : 220;
             m.visitTypeInsn(NEW, sink);
             m.visitInsn(DUP);
-            copy(m, name, originalOwner, edges.get(arg), edges.get(arg + 1), Map.of());
+            edges.get(arg).accept(m);
             m.visitMethodInsn(INVOKESPECIAL, sink, "<init>", "(Ljava/lang/String;)V", false);
             m.visitVarInsn(ASTORE, 2 + index);
         }
         var done = new LabelNode();
         var originalBranch = (JumpInsnNode) edges.get(239);
-        copy(m, name, originalOwner, edges.get(236), edges.get(240), Map.of(originalBranch.label, done));
+        copy(m, edges.get(236), edges.get(240), Map.of(originalBranch.label, done));
         m.visitVarInsn(ALOAD, 3); // Stand-in for the actual post field receiver, structurally checked above.
         edges.get(242).accept(m);
         var originalSetter = (MethodInsnNode) edges.get(243);
@@ -188,15 +152,13 @@ public class PersonNoneDisplayPatchTest {
         return define(name, bytes).getDeclaredMethod("run", String.class, String.class);
     }
 
-    private static void copy(MethodNode out, String name, String originalOwner, AbstractInsnNode from, AbstractInsnNode end,
+    private static void copy(MethodNode out, AbstractInsnNode from, AbstractInsnNode end,
                              Map<LabelNode, LabelNode> labels) {
         for (var n = from; n != end; n = n.getNext()) {
             if (n instanceof LabelNode label) {
                 if (labels.containsKey(label)) out.instructions.add(labels.get(label));
             } else if (n.getOpcode() >= 0) {
-                var clone = n.clone(labels);
-                if (clone instanceof MethodInsnNode call && call.owner.equals(originalOwner)) call.owner = name;
-                out.instructions.add(clone);
+                out.instructions.add(n.clone(labels));
             }
         }
     }
@@ -208,23 +170,14 @@ public class PersonNoneDisplayPatchTest {
         public void setOpacity(float opacity) { this.opacity = opacity; }
     }
 
-    private static byte[] fixture(String name, MethodNode method) throws Exception {
-        var writer = new ClassWriter(0);
-        writer.visit(V17, ACC_PUBLIC, name, null, "java/lang/Object", null);
-        method.accept(writer);
-        writer.visitEnd();
-        var bytes = writer.toByteArray();
-        BytecodeVerifier.verify(bytes);
-        return bytes;
-    }
-
     private static Class<?> define(String name, byte[] bytes) {
         return new ClassLoader(PersonNoneDisplayPatchTest.class.getClassLoader()) {
             Class<?> loadFixture() { return defineClass(name, bytes, 0, bytes.length); }
         }.loadFixture();
     }
 
-    private void verifyWithRc9Loader(String owner, byte[] bytes, String overlayJar) throws Exception {
+    private void verifyWithRc10Loader(String owner, byte[] bytes, String overlayJar) throws Exception {
+        // Linking the obfuscated class requires the stock JVM options (some field names contain dots).
         var runtime = System.getProperty("personNone.runtimeDir");
         if (runtime == null) return;
         List<URL> jars = new ArrayList<>();
@@ -266,19 +219,6 @@ public class PersonNoneDisplayPatchTest {
     private static byte[] bytes(ClassNode node) {
         var writer = new ClassWriter(0);
         node.accept(writer);
-        return writer.toByteArray();
-    }
-
-    private static byte[] classBytes(ClassNode node, MethodNode target) {
-        var writer = new ClassWriter(0);
-        node.accept(new org.objectweb.asm.ClassVisitor(ASM9, writer) {
-            @Override
-            public org.objectweb.asm.MethodVisitor visitMethod(int access, String name, String descriptor, String signature,
-                                                               String[] exceptions) {
-                if ((name.equals(target.name) && descriptor.equals(target.desc)) || name.equals(HELPER)) return null;
-                return super.visitMethod(access, name, descriptor, signature, exceptions);
-            }
-        });
         return writer.toByteArray();
     }
 }

@@ -1,3 +1,4 @@
+import base64
 import json
 import tempfile
 import unittest
@@ -9,31 +10,31 @@ from para_tranz.jar_loader.v3_snapshot import export_snapshot, import_snapshot
 ROOT = Path(__file__).resolve().parents[2]
 TINY_API = (
     ROOT
-    / 'jar_pre_processing/mappings/0.98.5a-RC9/windows/display/starfarer.api.jar.tiny'
+    / 'jar_pre_processing/mappings/0.98.5a-RC10/windows/display/starfarer.api.jar.tiny'
 )
 STABLE_API = ROOT / 'para_tranz/jar_v3/stable/starfarer.api.jar.tsv'
 POST_DISPLAY_API = (
     ROOT
-    / 'para_tranz/jar_v3/bindings/0.98.5a-RC9'
+    / 'para_tranz/jar_v3/bindings/0.98.5a-RC10'
     / 'windows/post-display/starfarer.api.jar.tsv'
 )
 LITERAL_PERCENT_API = (
     ROOT
-    / 'para_tranz/jar_v3/bindings/0.98.5a-RC9'
+    / 'para_tranz/jar_v3/bindings/0.98.5a-RC10'
     / 'windows/post-display/starfarer.api.jar.literal-percent.tsv'
 )
 REVIEW_GROUPS_API = ROOT / 'para_tranz/jar_v3/review_groups/starfarer.api.jar.tsv'
 PENDING = ROOT / 'docs/paratranz/jar_v3_pending_locations.tsv'
 
+NEW_TARGET_KEY = 'starfarer.api.jar#007472'
 TARGET_SITES = {
     'starfarer.api.jar#001996': (' Commission', ' 雇佣协议', 8),
     'starfarer.api.jar#001997': (' - Annulled', ' - 已废除', 30),
     'starfarer.api.jar#001998': (' - Annulled', ' - 已废除', 39),
     'starfarer.api.jar#001999': (' - Resigned', ' - 已解除', 48),
     'starfarer.api.jar#002000': (' - Accepted', ' - 已接受', 64),
-    'starfarer.api.jar#900003': (' - Annulled', ' - 已废除', 80),
+    NEW_TARGET_KEY: (' - Annulled', ' - 已废除', 80),
 }
-OLD_TARGET_KEYS = set(TARGET_SITES) - {'starfarer.api.jar#900003'}
 GROUP_ID = 'faction-commission-name'
 
 
@@ -70,7 +71,8 @@ class JarV3FactionCommissionTest(unittest.TestCase):
                 ],
             )
             self.assertEqual(json.loads(s_row[4]), original)
-            self.assertEqual(json.loads(s_row[5]), translation)
+            expected_draft = '' if key == NEW_TARGET_KEY else translation
+            self.assertEqual(json.loads(s_row[5]), expected_draft)
             self.assertTrue(translation.startswith(' '))
             self.assertEqual(b_row[1:4], s_row[1:4])
             self.assertEqual(int(b_row[4]), ordinal)
@@ -92,16 +94,17 @@ class JarV3FactionCommissionTest(unittest.TestCase):
             70,
         )
 
-        # Verify #900003 is unique in the API catalog and bindings.
-        api_900_keys = [k for k in stable_rows if k.startswith('starfarer.api.jar#900')]
+        # Verify #007472 replaced temporary #900xxx keys in catalog and bindings.
         self.assertEqual(
-            sorted(api_900_keys),
-            [
-                'starfarer.api.jar#900001',
-                'starfarer.api.jar#900002',
-                'starfarer.api.jar#900003',
-            ],
+            [k for k in stable_rows if k.startswith('starfarer.api.jar#900')],
+            [],
         )
+        self.assertEqual(
+            [k for k in binding_rows if k.startswith('starfarer.api.jar#900')],
+            [],
+        )
+        self.assertIn(NEW_TARGET_KEY, stable_rows)
+        self.assertIn(NEW_TARGET_KEY, binding_rows)
 
         group_members = [
             cols[1]
@@ -115,7 +118,7 @@ class JarV3FactionCommissionTest(unittest.TestCase):
             line.split('\t', 1)[0]
             for line in PENDING.read_text(encoding='utf-8').splitlines()[1:]
         }
-        self.assertTrue(pending_keys.isdisjoint(OLD_TARGET_KEYS))
+        self.assertTrue(pending_keys.isdisjoint(TARGET_SITES))
 
         with tempfile.TemporaryDirectory() as tmp:
             tmp_dir = Path(tmp)
@@ -129,8 +132,8 @@ class JarV3FactionCommissionTest(unittest.TestCase):
             export_snapshot(
                 manifest,
                 draft,
-                reference_version='0.98.5a-RC9',
-                include_drafts=True,
+                reference_version='0.98.5a-RC10',
+                include_drafts=False,
             )
             self.assertEqual(
                 import_snapshot(
@@ -142,10 +145,12 @@ class JarV3FactionCommissionTest(unittest.TestCase):
                 ),
                 0,
             )
+            self.assertEqual(writes.read_text(encoding='utf-8'), '')
 
             rows = json.loads(draft.read_text(encoding='utf-8'))
             for row in rows:
                 if row['key'] in TARGET_SITES:
+                    row['translation'] = TARGET_SITES[row['key']][1]
                     row['stage'] = 3
             reviewed.write_text(json.dumps(rows, ensure_ascii=False), encoding='utf-8')
             self.assertEqual(
@@ -158,11 +163,29 @@ class JarV3FactionCommissionTest(unittest.TestCase):
                 ),
                 6,
             )
+            saved_writes = writes.read_bytes()
+            decoded_writes = {
+                cols[0]: (
+                    int(cols[4]),
+                    base64.b64decode(cols[5]).decode('utf-8'),
+                    base64.b64decode(cols[6]).decode('utf-8'),
+                )
+                for line in saved_writes.decode('utf-8').splitlines()
+                for cols in [line.split('\t')]
+            }
+            self.assertEqual(
+                decoded_writes,
+                {
+                    key: (ordinal, original, translation)
+                    for key, (original, translation, ordinal) in TARGET_SITES.items()
+                },
+            )
 
             for missing_key in sorted(TARGET_SITES):
                 partial = [dict(row) for row in rows]
                 for row in partial:
                     if row['key'] == missing_key:
+                        row['translation'] = ''
                         row['stage'] = 0
                 partial_path = tmp_dir / f'partial-{missing_key[-6:]}.json'
                 partial_path.write_text(
@@ -172,10 +195,11 @@ class JarV3FactionCommissionTest(unittest.TestCase):
                     import_snapshot(
                         manifest,
                         partial_path,
-                        tmp_dir / 'partial.writes.tsv',
+                        writes,
                         literal_percent_sites=LITERAL_PERCENT_API,
                         review_groups=REVIEW_GROUPS_API,
                     )
+                self.assertEqual(writes.read_bytes(), saved_writes)
 
             # CP mis-anchor negative control: duplicate ordinal in bindings
             # must be rejected by merge_manifest.
@@ -183,7 +207,7 @@ class JarV3FactionCommissionTest(unittest.TestCase):
             b_lines = POST_DISPLAY_API.read_text(encoding='utf-8').splitlines()
             bad_lines = [
                 line.replace('\t80\t', '\t30\t')
-                if line.startswith('starfarer.api.jar#900003\t')
+                if line.startswith(f'{NEW_TARGET_KEY}\t')
                 else line
                 for line in b_lines
             ]

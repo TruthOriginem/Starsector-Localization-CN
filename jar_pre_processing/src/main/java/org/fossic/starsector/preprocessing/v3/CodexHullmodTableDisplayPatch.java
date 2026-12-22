@@ -8,19 +8,14 @@ import static org.objectweb.asm.Opcodes.*;
 import java.util.List;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
-import org.objectweb.asm.tree.FrameNode;
 import org.objectweb.asm.tree.IincInsnNode;
-import org.objectweb.asm.tree.InsnList;
-import org.objectweb.asm.tree.InsnNode;
-import org.objectweb.asm.tree.JumpInsnNode;
-import org.objectweb.asm.tree.LabelNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.TypeInsnNode;
 import org.objectweb.asm.tree.VarInsnNode;
 
-/** RC9 #002422/#002423: isolate the Codex hullmod table's display titles from its column IDs. */
+/** RC10 #002422/#002423: preflight only. Ordinary writes change two titles and hence the random ID prefixes. */
 final class CodexHullmodTableDisplayPatch {
     static final String CALLER = "shadow/starfarer_obf/class_000233";
     static final String TABLE = "shadow/starfarer_obf/class_000532";
@@ -28,14 +23,9 @@ final class CodexHullmodTableDisplayPatch {
     static final String SHOW_DESC = "(Lcom/fs/starfarer/api/impl/codex/CodexEntryPlugin;Lshadow/starfarer_obf/class_000235;)V";
     static final String BEGIN = "patch_codexBeginHullmodTable";
     static final String BEGIN_DESC = "(Ljava/awt/Color;Ljava/awt/Color;Ljava/awt/Color;FZZ[Ljava/lang/Object;)Lcom/fs/starfarer/api/ui/UIPanelAPI;";
-    static final String CLONE = "cn$beginCodexHullmodTable";
-    static final String TITLE = "cn$codexHullmodTitle";
-    static final String TITLE_STABLE = "patch_codexHullmodTitle";
-    static final String TITLE_DESC = "(Ljava/lang/String;I)Ljava/lang/String;";
     static final String HULL_KEY = "starfarer_obf.jar#002422";
     static final String OP_KEY = "starfarer_obf.jar#002423";
     static final int HULL_INPUT = 1592, OP_INPUT = 1601, CALL = 1608;
-    static final int HULL_DISPLAY = 7, OP_DISPLAY = 16;
     static final String HULL = "Hull size", OP = "Ordnance points";
     private static final String FACTORY = "patch_colonyCreateTooltip"; // existing shared stable identity
 
@@ -50,30 +40,16 @@ final class CodexHullmodTableDisplayPatch {
         var target = map.method(overlay, SHOW, SHOW_DESC);
         requireStockShape(base, target, 4306);
         checkCaller(base, begin, factory);
-        var at = checkCaller(target, begin, factory);
-        // Same owner, descriptor and invocation opcode. No frame/ordinal shifts in the caller.
-        at.name = CLONE;
+        checkCaller(target, begin, factory);
     }
 
     static void table(DisplayShadowMain.ResolvedClass map, ClassNode stock, ClassNode overlay) {
         owner(map, TABLE, stock, overlay);
-        check(!collides(stock) && !collides(overlay), "helper/clone name collision");
-        check(ref(map, TITLE_STABLE, TITLE_DESC).name().equals(TITLE), "generated title mapping mismatch");
         var base = map.method(stock, BEGIN, BEGIN_DESC);
         var original = map.method(overlay, BEGIN, BEGIN_DESC);
         requireStockShape(base, original, 93);
         checkBegin(base);
         checkBegin(original);
-        var copy = new MethodNode(original.access | ACC_SYNTHETIC, CLONE, original.desc, null, null);
-        original.accept(copy);
-        var titleOnly = new InsnList();
-        titleOnly.add(new VarInsnNode(ILOAD, 9));
-        titleOnly.add(new MethodInsnNode(INVOKESTATIC, overlay.name, TITLE, TITLE_DESC, false));
-        copy.instructions.insert(ops(copy).get(52), titleOnly);
-        // Existing frames are unchanged. This straight-line splice adds one transient word.
-        copy.maxStack = Math.max(copy.maxStack, 4);
-        overlay.methods.add(copy);
-        overlay.methods.add(titleMethod());
     }
 
     /** Read-only preflight: resolve and pin the concrete receiver allocated by the existing factory. */
@@ -97,21 +73,20 @@ final class CodexHullmodTableDisplayPatch {
         var begin = ref(map, BEGIN, BEGIN_DESC);
         for (var node : List.of(stock, overlay)) {
             check(entry.equals(node.name + ".class") && map.source().equals(node.superName)
-                    && !collides(node) && node.methods.stream().noneMatch(m -> begin.name.equals(m.name)
-                    && begin.desc.equals(m.desc)), "tooltip implementation overrides beginTable or collides");
+                    && node.methods.stream().noneMatch(m -> begin.name.equals(m.name)
+                    && begin.desc.equals(m.desc)), "tooltip implementation overrides beginTable");
         }
     }
 
     static void checkOrdinaryBinding(String key, String owner, String method, String desc, int ordinal) {
-        boolean helper = TABLE.equals(owner) && TITLE_STABLE.equals(method) && TITLE_DESC.equals(desc);
-        check(HULL_KEY.equals(key) == (helper && ordinal == HULL_DISPLAY)
-                && OP_KEY.equals(key) == (helper && ordinal == OP_DISPLAY)
-                && (!helper || ordinal == HULL_DISPLAY || ordinal == OP_DISPLAY), "display-only binding: " + key);
-        check(!(CALLER.equals(owner) && SHOW.equals(method) && SHOW_DESC.equals(desc)
-                && (ordinal == HULL_INPUT || ordinal == OP_INPUT)), "original English column ID input: " + key);
+        boolean show = CALLER.equals(owner) && SHOW.equals(method) && SHOW_DESC.equals(desc)
+                || "com/fs/starfarer/codex2/CodexDetailPanel".equals(owner) && "showDetail".equals(method)
+                && "(Lcom/fs/starfarer/api/impl/codex/CodexEntryPlugin;Lcom/fs/starfarer/codex2/CodexDialog;)V".equals(desc);
+        check(HULL_KEY.equals(key) == (show && ordinal == HULL_INPUT)
+                && OP_KEY.equals(key) == (show && ordinal == OP_INPUT), "unexpected header binding: " + key);
     }
 
-    private static MethodInsnNode checkCaller(MethodNode method, Ref begin, Ref factory) {
+    private static void checkCaller(MethodNode method, Ref begin, Ref factory) {
         var a = ops(method);
         check(call(a, 1571, INVOKESTATIC, factory) && local(a, 1572, ASTORE, 30) && local(a, 1581, ALOAD, 30)
                 && op(a, 1586, ICONST_1) && op(a, 1587, ICONST_1) && op(a, 1588, ICONST_4)
@@ -120,7 +95,6 @@ final class CodexHullmodTableDisplayPatch {
                 && call(a, CALL, INVOKEVIRTUAL, begin) && op(a, 1609, POP)
                 && a.stream().filter(n -> n instanceof MethodInsnNode c && begin.matches(c)).count() == 1,
                 "Codex hullmod table call/English inputs");
-        return (MethodInsnNode) a.get(CALL);
     }
 
     private static boolean column(List<AbstractInsnNode> a, int at, int slot, String label) {
@@ -130,9 +104,7 @@ final class CodexHullmodTableDisplayPatch {
 
     private static void checkBegin(MethodNode method) {
         var a = ops(method);
-        check((method.access & (ACC_PUBLIC | ACC_STATIC | ACC_ABSTRACT | ACC_NATIVE | ACC_SYNCHRONIZED
-                | ACC_PRIVATE | ACC_PROTECTED)) == ACC_PUBLIC && method.signature == null && method.exceptions.isEmpty()
-                && method.attrs == null, "beginTable method flags");
+        check((method.access & (ACC_PUBLIC | ACC_STATIC)) == ACC_PUBLIC, "beginTable method flags");
         check(a.get(0) instanceof TypeInsnNode h && h.getOpcode() == NEW
                 && op(a, 7, ICONST_0) && local(a, 8, ISTORE, 9)
                 && local(a, 10, ALOAD, 7) && local(a, 11, ILOAD, 9) && op(a, 12, AALOAD)
@@ -142,36 +114,13 @@ final class CodexHullmodTableDisplayPatch {
                 && call(a, 51, INVOKEVIRTUAL, new Ref("java/lang/StringBuilder", "toString", "()Ljava/lang/String;"))
                 && local(a, 52, ALOAD, 10) && local(a, 53, FLOAD, 11) && op(a, 54, ICONST_0)
                 && call(a, 55, INVOKEVIRTUAL, new Ref(h.desc, "addColumn", "(Ljava/lang/Object;Ljava/lang/String;FZ)V"))
-                && a.get(56) instanceof IincInsnNode i && i.var == 9 && i.incr == 2 && op(a, 68, ACONST_NULL),
+                && a.get(56) instanceof IincInsnNode i && i.var == 9 && i.incr == 2
+                && op(a, 68, ACONST_NULL) && op(a, 81, ICONST_0)
+                && a.get(82) instanceof MethodInsnNode select && select.name.equals("setItemsSelectable")
+                && select.desc.equals("(Z)V"),
                 "beginTable ID/title split, index or sort setup");
         check(a.stream().noneMatch(n -> n instanceof LdcInsnNode l && l.cst instanceof String),
                 "beginTable unexpectedly embeds a string");
-    }
-
-    private static MethodNode titleMethod() {
-        var m = new MethodNode(ACC_PRIVATE | ACC_STATIC | ACC_SYNTHETIC, TITLE, TITLE_DESC, null, null);
-        titleCase(m.instructions, ICONST_0, HULL);
-        titleCase(m.instructions, ICONST_2, OP);
-        m.instructions.add(new VarInsnNode(ALOAD, 0));
-        m.instructions.add(new InsnNode(ARETURN));
-        m.maxLocals = 2;
-        m.maxStack = 2;
-        return m;
-    }
-
-    private static void titleCase(InsnList code, int slot, String expected) {
-        var next = new LabelNode();
-        code.add(new VarInsnNode(ILOAD, 1));
-        code.add(new InsnNode(slot));
-        code.add(new JumpInsnNode(IF_ICMPNE, next));
-        code.add(new LdcInsnNode(expected)); // original English predicate, not writable
-        code.add(new VarInsnNode(ALOAD, 0));
-        code.add(new MethodInsnNode(INVOKEVIRTUAL, "java/lang/String", "equals", "(Ljava/lang/Object;)Z", false));
-        code.add(new JumpInsnNode(IFEQ, next));
-        code.add(new LdcInsnNode(expected)); // independent ordinary display slot @7 or @16
-        code.add(new InsnNode(ARETURN));
-        code.add(next);
-        code.add(new FrameNode(F_SAME, 0, null, 0, null));
     }
 
     private static Ref factory(DisplayShadowMain.ResolvedClass map) {
@@ -199,11 +148,6 @@ final class CodexHullmodTableDisplayPatch {
     }
 
     private static boolean op(List<AbstractInsnNode> a, int i, int opcode) { return a.get(i).getOpcode() == opcode; }
-
-    private static boolean collides(ClassNode owner) {
-        return owner.methods.stream().anyMatch(m -> m.name.equals(CLONE) || m.name.equals(TITLE))
-                || owner.fields.stream().anyMatch(f -> f.name.equals(CLONE) || f.name.equals(TITLE));
-    }
 
     private static void owner(DisplayShadowMain.ResolvedClass map, String stable, ClassNode stock, ClassNode overlay) {
         check(stable.equals(map.intermediary()) && stock != overlay && map.source().equals(stock.name)

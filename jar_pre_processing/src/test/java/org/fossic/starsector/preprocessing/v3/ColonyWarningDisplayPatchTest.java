@@ -1,197 +1,181 @@
 package org.fossic.starsector.preprocessing.v3;
 
+import static org.fossic.starsector.preprocessing.v3.ColonyWarningDisplayPatch.*;
 import static org.fossic.starsector.preprocessing.v3.DisplayShadowMain.ops;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
-import static org.objectweb.asm.Opcodes.*;
+import static org.objectweb.asm.Opcodes.INVOKEVIRTUAL;
 
-import java.io.IOException;
-import java.lang.reflect.Method;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Objects;
+import java.util.Map;
 import java.util.zip.ZipFile;
 import org.fossic.starsector.preprocessing.BytecodeVerifier;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassWriter;
-import org.objectweb.asm.Type;
+import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
+import org.objectweb.asm.tree.MethodNode;
 
-public class ColonyWarningDisplayPatchTest {
-    private static final String PREFIX = "该星系由";
-    private static final String BRIDGE = "控制。在这里建立的殖民地很可能在";
+class ColonyWarningDisplayPatchTest {
+    private static final String BRIDGE = "控制着该星系。";
     private static final String RISK = "短期内被摧毁";
-    private static final List<Integer> TARGETS = List.of(177, 182, 184, 209);
-    @TempDir Path temp;
+    private static final String SUFFIX = "在这里建立的殖民地很可能在" + RISK + "。";
+    private static final Map<Integer, String> TARGETS = Map.of(182, BRIDGE, 184, SUFFIX, 209, RISK);
 
     @Test
-    void emittedHelperColorsOnlyBothSlotsAtTheirLaidOutOffsets() throws Exception {
-        var call = emittedHelper();
-        var inputs = List.of("霸主", "短期内被摧毁", "该星系由", "自由的 Independent 殖民地",
-                "The Independent Federal Interstellar Coalition", "空格\t联合 组织", "ꞵ联合\uD840\uDC00");
-        for (var name : inputs) {
-            // ASCII, CJK and a surrogate pair, with breaks inserted through both color spans.
-            for (int width : List.of(3, 5, 7, 13, 60)) {
-                var plain = PREFIX + name + BRIDGE + RISK + "。";
-                var layout = new StringBuilder();
-                StringBuilder expectedFaction = new StringBuilder();
-                StringBuilder expectedRisk = new StringBuilder();
-                for (int i = 0, step; i < plain.length(); i += step) {
-                    if (i != 0 && i % width == 0) layout.append("\n ");
-                    step = Character.charCount(plain.codePointAt(i));
-                    if (!Character.isWhitespace(plain.charAt(i))) {
-                        layout.append(plain, i, i + step);
-                        if (i >= PREFIX.length() && i < PREFIX.length() + name.length()) {
-                            expectedFaction.append(plain, i, i + step);
-                        } else if (i >= plain.length() - RISK.length() - 1 && i < plain.length() - 1) {
-                            expectedRisk.append(plain, i, i + step);
-                        }
-                    }
-                }
-                var label = new TestLabel(layout.toString());
-                call.invoke(null, label, new String[]{name, RISK});
-                assertEquals(List.of("clear", "mask", "indices"), label.renderer.events);
-                assertEquals(layout.length(), label.renderer.mask.length);
-                assertEquals(layout.length(), label.renderer.indices.length);
-                StringBuilder faction = new StringBuilder(), risk = new StringBuilder();
-                for (int i = 0; i < layout.length(); i++) if (label.renderer.mask[i]) {
-                    int color = label.renderer.indices[i];
-                    assertTrue(color == 0 || color == 1);
-                    if (!Character.isWhitespace(layout.charAt(i))) (color == 0 ? faction : risk).append(layout.charAt(i));
-                }
-                assertEquals(expectedFaction.toString(), faction.toString(), name);
-                assertEquals(expectedRisk.toString(), risk.toString(), name);
-            }
+    void riskHasExactlyOneMatchInTheTextAfterTheFaction() {
+        checkText(BRIDGE, SUFFIX, RISK);
+        checkText("占据这里。", "殖民地将被摧毁。", "被摧毁");
+        for (String risk : List.of("", "　", "很快被摧毁")) {
+            assertThrows(IllegalArgumentException.class, () -> checkText(BRIDGE, SUFFIX, risk));
         }
+        assertThrows(IllegalArgumentException.class, () -> checkText(RISK + BRIDGE, SUFFIX, RISK));
     }
 
     @Test
-    void emittedHelperClearsOnNonWhitespaceDriftAndDoesNotInventMissingNameSpan() throws Exception {
-        var call = emittedHelper();
-        for (var layout : new String[]{null, "不相干", PREFIX + "其他势力" + BRIDGE + RISK + "。"}) {
-            var label = new TestLabel(layout);
-            call.invoke(null, label, new String[]{"原势力", RISK});
-            assertEquals(List.of("clear"), label.renderer.events);
-            assertNull(label.renderer.mask);
-        }
-        var noName = new TestLabel(PREFIX + " " + BRIDGE + RISK + "。");
-        call.invoke(null, noName, new String[]{" ", RISK});
-        assertEquals(List.of("clear", "mask", "indices"), noName.renderer.events);
-        for (int i = 0; i < noName.renderer.mask.length; i++) {
-            if (noName.renderer.mask[i]) assertEquals(1, noName.renderer.indices[i]);
-        }
-    }
-
-    @Test
-    void pinnedRc9ChecksActualCallChainAndOnlyRetiresFourOrdinaryAnchors() throws Exception {
-        var raw = System.getProperty("colony.stockObf");
-        assumeTrue(raw != null, "set colony.stockObf, colony.overlayObf and colony.common for the RC9 fixture");
-        var overlayPath = Objects.requireNonNull(System.getProperty("colony.overlayObf"));
-        var common = Objects.requireNonNull(System.getProperty("colony.common"));
-        var symbols = symbols(resource());
-        var owner = symbols.owner(ColonyWarningDisplayPatch.OWNER);
-        var stock = read(raw, owner);
-        var overlay = read(overlayPath, owner);
-        ColonyWarningDisplayPatch.checkDependencies(owner, read(overlayPath, symbols.owner(ColonyWarningDisplayPatch.TOOLTIP)),
-                read(overlayPath, symbols.owner(ColonyWarningDisplayPatch.LABEL)),
-                read(common, symbols.owner(ColonyWarningDisplayPatch.RENDERER)));
-        var before = owner.method(overlay, "method_000336", "()V");
-        var old = ops(before);
+    void rc10OrdinaryTranslationLeavesTheCommissionBranchAndBothHighlightCallsIntact() throws Exception {
+        var stock = read("colony.stockObf");
+        var overlay = read("colony.overlayObf");
+        var original = create(stock);
+        var target = create(overlay);
+        DisplayShadowMain.requireStockShape(original, target, 422);
+        var code = ops(target);
+        var edits = edits(code);
         var snapshot = OrdinarySiteEvidence.capture(overlay);
-        ColonyWarningDisplayPatch.apply(owner, stock, overlay);
-        var now = ops(before);
-        assertEquals(old.size(), now.size());
-        var diff = OrdinarySiteEvidence.rebind("starfarer_obf.jar", owner.intermediary(), overlay, snapshot);
-        assertEquals(TARGETS, diff.stream().filter(row -> row.after() < 0).map(OrdinarySiteEvidence.Row::before).toList());
-        assertTrue(diff.stream().filter(row -> row.after() >= 0).allMatch(row -> row.before() == row.after()));
-        for (int i = 0; i < old.size(); i++) {
-            if (i != 211) assertSame(old.get(i), now.get(i), "@" + i);
+        var before = bytes(overlay);
+        derive(stock, Map.of());
+        derive(overlay, edits);
+        assertEquals(4, edits.size());
+        assertEquals("", edits.get(code.get(177)));
+        assertArrayEquals(before, bytes(overlay));
+        var rows = OrdinarySiteEvidence.rebind("starfarer_obf.jar", "shadow/starfarer_obf/class_000195", overlay, snapshot);
+        assertTrue(rows.stream().allMatch(row -> row.before() == row.after()));
+        edits.forEach((literal, value) -> literal.cst = value);
+        BytecodeVerifier.verify(bytes(overlay));
+        checkResult(stock, overlay);
+        var observed = DisplayShadowMain.parse(new ClassReader(bytes(overlay)));
+        var readBack = ops(create(observed));
+        restore(observed);
+        assertEquals("This star system is claimed by ", text(readBack, 177));
+        TARGETS.forEach((at, value) -> {
+            assertEquals(value, text(readBack, at));
+            ((LdcInsnNode) readBack.get(at)).cst = text(ops(original), at);
+        });
+        assertArrayEquals(before, bytes(observed));
+        if (System.getProperty("colony.localizedObf") != null) checkResult(stock, read("colony.localizedObf"));
+    }
+
+    private static void checkResult(ClassNode stock, ClassNode localized) {
+        assertEquals(stock.methods.size(), localized.methods.size());
+        DisplayShadowMain.requireStockShape(create(stock), create(localized), 422);
+        var code = ops(create(localized));
+        assertEquals("", text(code, 177));
+        TARGETS.forEach((at, value) -> assertEquals(value, text(code, at), "@" + at));
+        assertEquals(INVOKEVIRTUAL, code.get(211).getOpcode());
+        assertEquals("setHighlight", ((MethodInsnNode) code.get(211)).name);
+        assertEquals("setHighlightColors", ((MethodInsnNode) code.get(224)).name);
+        for (var faction : List.of("该星系由", "霸主", RISK, "The Independents", "自由的 Independent 殖民地")) {
+            String paragraph = text(code, 177) + faction + text(code, 182) + text(code, 184);
+            assertEquals(faction + "控制着该星系。在这里建立的殖民地很可能在短期内被摧毁。", paragraph);
+            assertEquals(paragraph.length() - RISK.length() - 1, paragraph.indexOf(text(code, 209), faction.length()));
         }
-        assertEquals(PREFIX, ((LdcInsnNode) now.get(177)).cst);
-        assertEquals(BRIDGE, ((LdcInsnNode) now.get(182)).cst);
-        assertEquals(RISK + "。", ((LdcInsnNode) now.get(184)).cst);
-        assertEquals(RISK, ((LdcInsnNode) now.get(209)).cst);
-        assertEquals(INVOKESTATIC, now.get(211).getOpcode());
-        assertEquals(overlay.name, ((MethodInsnNode) now.get(211)).owner);
-        assertEquals(2, overlay.methods.size() - stock.methods.size());
+    }
+
+    @Test
+    void rc10RejectsSplitGroupsWrongBranchesAndSearchDriftBeforeWriting() throws Exception {
+        var node = read("colony.overlayObf");
+        var code = ops(create(node));
+        var commission = Map.of((LdcInsnNode) code.get(151), "委任分支", (LdcInsnNode) code.get(156), "，");
+        var before = bytes(node);
+        derive(node, commission);
+        restore(node);
+        for (String prefix : List.of("", "该星系由", " ")) {
+            var explicit = edits(code);
+            explicit.put((LdcInsnNode) code.get(177), prefix);
+            assertThrows(IllegalArgumentException.class, () -> derive(node, explicit));
+            assertThrows(IllegalArgumentException.class, () -> derive(node, Map.of((LdcInsnNode) code.get(177), prefix)));
+        }
+        for (int at : TARGETS.keySet()) {
+            var noOp = edits(code);
+            noOp.put((LdcInsnNode) code.get(at), text(code, at));
+            assertThrows(IllegalArgumentException.class, () -> derive(node, noOp));
+            assertFalse(noOp.containsKey(code.get(177)));
+        }
+        for (String risk : List.of("", "　", "很快被摧毁")) {
+            var invalid = edits(code);
+            invalid.put((LdcInsnNode) code.get(209), risk);
+            assertThrows(IllegalArgumentException.class, () -> derive(node, invalid));
+            assertFalse(invalid.containsKey(code.get(177)));
+        }
+        for (int missing : TARGETS.keySet()) {
+            var changes = edits(code);
+            changes.putAll(commission);
+            changes.remove(code.get(missing));
+            assertThrows(IllegalArgumentException.class, () -> derive(node, changes));
+            assertFalse(changes.containsKey(code.get(177)));
+        }
+        assertArrayEquals(before, bytes(node));
+        for (int at : List.of(180, 205, 211, 218, 222, 224)) {
+            var call = (MethodInsnNode) code.get(at);
+            var name = call.name;
+            call.name = "drift";
+            assertThrows(IllegalArgumentException.class, () -> derive(node, edits(code)), "@" + at);
+            call.name = name;
+        }
+        ((LdcInsnNode) code.get(209)).cst = "drift";
+        assertThrows(IllegalArgumentException.class, () -> derive(node, edits(code)));
+    }
+
+    @Test
+    void rc10CanonicalRestoreRejectsMissingSpuriousOrCorruptDerivedWrites() throws Exception {
+        var node = read("colony.overlayObf");
+        var code = ops(create(node));
+        var prefix = (LdcInsnNode) code.get(177);
+        prefix.cst = "";
+        assertThrows(IllegalArgumentException.class, () -> restore(node));
+        assertThrows(IllegalArgumentException.class, () -> derive(node, edits(code)));
+        edits(code).forEach((literal, value) -> literal.cst = value);
+        for (String invalid : List.of("This star system is claimed by ", "该星系由", " ")) {
+            prefix.cst = invalid;
+            assertThrows(IllegalArgumentException.class, () -> restore(node));
+            assertEquals(invalid, prefix.cst);
+        }
+        prefix.cst = "";
+        ((LdcInsnNode) code.get(209)).cst = "eradicated in short order";
+        assertThrows(IllegalArgumentException.class, () -> restore(node));
+    }
+
+    private static Map<LdcInsnNode, String> edits(List<AbstractInsnNode> code) {
+        var changes = new HashMap<LdcInsnNode, String>();
+        TARGETS.forEach((at, value) -> changes.put((LdcInsnNode) code.get(at), value));
+        return changes;
+    }
+
+    private static String text(List<AbstractInsnNode> code, int at) {
+        return (String) ((LdcInsnNode) code.get(at)).cst;
+    }
+
+    private static MethodNode create(ClassNode node) {
+        return node.methods.stream().filter(m -> m.name.equals("createUI") && m.desc.equals("()V")).findFirst().orElseThrow();
+    }
+
+    private static ClassNode read(String property) throws Exception {
+        var path = System.getProperty(property);
+        assumeTrue(path != null, "set " + property + " for the RC10 fixture");
+        try (var zip = new ZipFile(path); var in = zip.getInputStream(zip.getEntry(SOURCE + ".class"))) {
+            var node = DisplayShadowMain.parse(new ClassReader(in));
+            assertEquals(SOURCE, node.name);
+            return node;
+        }
+    }
+
+    private static byte[] bytes(ClassNode node) {
         var writer = new ClassWriter(0);
-        overlay.accept(writer);
-        BytecodeVerifier.verify(writer.toByteArray());
-        assertThrows(IllegalArgumentException.class, () -> ColonyWarningDisplayPatch.apply(owner, stock, overlay));
-        var drift = read(overlayPath, owner);
-        ((LdcInsnNode) ops(owner.method(drift, "method_000336", "()V")).get(184)).cst = "already translated";
-        assertThrows(IllegalArgumentException.class, () -> ColonyWarningDisplayPatch.apply(owner, stock, drift));
-        assertEquals(stock.methods.size(), drift.methods.size());
-        var shapeDrift = read(overlayPath, owner);
-        ((MethodInsnNode) ops(owner.method(shapeDrift, "method_000336", "()V")).get(224)).name = "otherCall";
-        assertThrows(IllegalArgumentException.class, () -> ColonyWarningDisplayPatch.apply(owner, stock, shapeDrift));
-    }
-
-    private Method emittedHelper() throws Exception {
-        var tiny = resource();
-        var labelType = Type.getInternalName(TestLabel.class);
-        var rendererType = Type.getInternalName(TestRenderer.class);
-        tiny = tiny.replace("com/fs/starfarer/ui/oO0o", labelType)
-                .replaceAll("com/fs/graphics/[^;\\t\\r\\n]+/C", java.util.regex.Matcher.quoteReplacement(rendererType))
-                .replace("\tint\tpatch_colonyLayout", "\tlayout\tpatch_colonyLayout");
-        var map = symbols(tiny).owner(ColonyWarningDisplayPatch.OWNER);
-        var owner = "fixture/WarningHelpers";
-        var writer = new ClassWriter(0);
-        writer.visit(V17, ACC_PUBLIC, owner, null, "java/lang/Object", null);
-        for (var m : ColonyWarningDisplayPatch.helpers(owner, map)) m.accept(writer);
-        writer.visitEnd();
-        var bytes = writer.toByteArray();
-        BytecodeVerifier.verify(bytes);
-        var generated = new ClassLoader(getClass().getClassLoader()) {
-            Class<?> define() { return defineClass("fixture.WarningHelpers", bytes, 0, bytes.length); }
-        }.define();
-        var m = generated.getDeclaredMethod("cn$colonyWarningHighlights", TestLabel.class, String[].class);
-        m.setAccessible(true); // Test harness only; emitted game methods use direct calls.
-        return m;
-    }
-
-    private DisplayShadowMain.Symbols symbols(String tiny) throws Exception {
-        var path = temp.resolve("fixture.tiny");
-        Files.writeString(path, tiny, StandardCharsets.UTF_8);
-        return DisplayShadowMain.Symbols.load(path);
-    }
-
-    private static String resource() throws IOException {
-        try (var in = ColonyWarningDisplayPatchTest.class.getResourceAsStream("/v3/ColonyWarningDisplayPatch.tiny")) {
-            return new String(Objects.requireNonNull(in).readAllBytes(), StandardCharsets.UTF_8);
-        }
-    }
-
-    private static ClassNode read(String path, DisplayShadowMain.ResolvedClass clazz) throws IOException {
-        try (var jar = new ZipFile(path); var in = jar.getInputStream(Objects.requireNonNull(jar.getEntry(clazz.entry())))) {
-            return DisplayShadowMain.parse(new ClassReader(in));
-        }
-    }
-
-    public static class TestLabel {
-        final TestRenderer renderer;
-        TestLabel(String layout) { renderer = new TestRenderer(layout); }
-        public TestRenderer getRenderer() { return renderer; }
-        public void setHighlight(int start, int end) {
-            assertEquals(-1, start); assertEquals(-1, end);
-            renderer.events.add("clear"); renderer.mask = null;
-        }
-    }
-
-    public static class TestRenderer {
-        final String text;
-        final List<String> events = new java.util.ArrayList<>();
-        boolean[] mask = {true};
-        int[] indices;
-        TestRenderer(String text) { this.text = text; }
-        public String layout() { return text; }
-        public void o00000(boolean[] mask) { events.add("mask"); this.mask = mask; }
-        public void o00000(int[] indices) { events.add("indices"); this.indices = indices; }
+        node.accept(writer);
+        return writer.toByteArray();
     }
 }

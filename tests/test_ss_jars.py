@@ -1,0 +1,319 @@
+import io
+import json
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from para_tranz.jar_loader.v3_catalog import merge_manifest
+from para_tranz.jar_loader.v3_snapshot import export_snapshot
+from ss_tool.jars import _check_numbering, _run_java, build_jars, validate_jars
+
+REPO = Path(__file__).resolve().parents[1]
+
+
+class JarAdapterTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory(prefix='test-jars-')
+        cls.root = Path(cls.temp.name)
+        cls.snapshot = cls.root / 'snapshot'
+        cls.snapshot.mkdir()
+        data = REPO / 'para_tranz/jar_v3'
+        bindings = data / 'bindings/0.98.5a-RC10/windows/post-display'
+        for jar in ('starfarer.api.jar', 'starfarer_obf.jar'):
+            manifest = cls.root / f'{jar}.tsv'
+            merge_manifest(
+                data / 'stable' / f'{jar}.tsv', bindings / f'{jar}.tsv', manifest
+            )
+            export_snapshot(
+                manifest,
+                cls.snapshot / f'{jar.removesuffix(".jar")}.json',
+                reference_version='0.98.5a-RC10',
+            )
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temp.cleanup()
+
+    def test_jar_local_names_and_real_display_bindings(self):
+        contexts = {
+            row['key']: row['context']
+            for file in self.snapshot.iterdir()
+            for row in json.loads(file.read_text(encoding='utf-8'))
+        }
+        for key, symbol, original in [
+            (
+                'starfarer.api.jar#000049',
+                'starfarer_api.class_000006#method_000011',
+                'com.fs.starfarer.api.campaign.impl.items.BaseSpecialItemPlugin$1.getNoun',
+            ),
+            (
+                'starfarer_obf.jar#000027',
+                'starfarer_obf.class_000006#method_000011',
+                'com.fs.starfarer.campaign.CampaignClock.getMonthString',
+            ),
+            (
+                'starfarer.api.jar#003099',
+                'starfarer_api.class_000275#method_000759',
+                'com.fs.starfarer.api.impl.campaign.intel.events.BaseEventIntel$2.createTooltip',
+            ),
+            (
+                'starfarer_obf.jar#000897',
+                'starfarer_obf.class_000095#method_000188',
+                'com.fs.starfarer.campaign.save.CampaignGameManager.o00000',
+            ),
+            (
+                'starfarer_obf.jar#002422',
+                'starfarer_obf.class_000233#method_000411',
+                'com.fs.starfarer.codex2.CodexDetailPanel.showDetail',
+            ),
+            (
+                'starfarer_obf.jar#003191',
+                'starfarer_obf.hullmodCommonRow#patch_hullmodCommonCreateRow',
+                'com.fs.starfarer.coreui.refit.L.createRow',
+            ),
+        ]:
+            self.assertEqual(
+                contexts[key],
+                f'版本：0.98.5a-RC10/v3\n中间名：{symbol}\n原始名：{original}',
+            )
+
+    def test_current_control_ids_are_retired_but_display_neighbors_stay_bound(self):
+        # 同一窗口内，存档契约、判等和显示文本可能共用相同的英文字面量。
+        cases = {
+            'starfarer.api.jar': (
+                {
+                    625,
+                    626,
+                    627,
+                    *range(1018, 1024),
+                    1370,
+                    1691,
+                    1742,
+                    3021,
+                    3055,
+                    3056,
+                    3065,
+                    3089,
+                    3090,
+                    3093,
+                    3094,
+                    *range(4775, 4779),
+                    *range(5108, 5114),
+                    *range(5855, 5864),
+                    5865,
+                    5866,
+                    5868,
+                },
+                {857, 4027, 4028, 4030, 4032, 4034, 4036, 5864, 5867, 5869},
+            ),
+            'starfarer_obf.jar': (
+                {
+                    1,  # 启动日志
+                    5,  # 抗锯齿采样日志
+                    126,
+                    129,
+                    712,
+                    1227,
+                    1268,
+                    1474,
+                    1951,
+                    2051,
+                    2052,
+                    2053,
+                    *range(2066, 2072),
+                    2161,
+                    2184,
+                    2248,
+                    2419,
+                    3865,
+                    3866,
+                    4450,
+                    4574,
+                    4635,
+                    4671,
+                    4716,
+                    4934,
+                    *range(5044, 5048),
+                    *range(5065, 5069),
+                },
+                {127, 128, 835, 836, 897, 924, *range(2072, 2077), 4740},
+            ),
+        }
+        for jar, (controls, displays) in cases.items():
+            with self.subTest(jar=jar):
+                book = REPO / 'para_tranz/jar_v3/numbering' / f'{jar}.json'
+                retired = json.loads(book.read_text(encoding='utf-8'))['retired']
+                snapshot = self.snapshot / f'{jar.removesuffix(".jar")}.json'
+                active = {
+                    row['key']
+                    for row in json.loads(snapshot.read_text(encoding='utf-8'))
+                }
+                self.assertLessEqual({f'{n:06}' for n in controls}, set(retired))
+                self.assertTrue(active.isdisjoint(f'{jar}#{n:06}' for n in controls))
+                self.assertLessEqual({f'{jar}#{n:06}' for n in displays}, active)
+
+    def test_rc10_distinct_display_sites(self):
+        rows = {
+            key: (owner, method, int(ordinal))
+            for jar in ('starfarer.api.jar', 'starfarer_obf.jar')
+            for line in (self.root / f'{jar}.tsv')
+            .read_text(encoding='utf-8')
+            .splitlines()
+            for key, owner, method, _, ordinal, _, _ in [line.split('\t')]
+        }
+        picker = ('shadow/starfarer_obf/class_000343', 'method_000592')
+        self.assertEqual(rows['starfarer_obf.jar#003226'], (*picker, 286))
+        self.assertEqual(rows['starfarer_obf.jar#005060'], (*picker, 105))
+        panel = ('shadow/starfarer_obf/class_000106', '<init>')
+        for number, ordinal in [(1148, 595), (5061, 575), (5062, 559), (5063, 570)]:
+            self.assertEqual(rows[f'starfarer_obf.jar#{number:06}'], (*panel, ordinal))
+        self.assertEqual(
+            rows['starfarer_obf.jar#005064'],
+            ('shadow/starfarer_obf/class_000368', 'method_000627', 167),
+        )
+        for number in range(5065, 5069):
+            self.assertNotIn(f'starfarer_obf.jar#{number:06}', rows)
+        self.assertFalse(
+            any(method == 'patch_intelTagDisplay' for _, method, _ in rows.values())
+        )
+        for owner, method, sites in [
+            (95, 'method_000188', [(897, 366), (924, 652), (949, 1091)]),
+            (119, 'method_000228', [(1231, 145), (1237, 532)]),
+            (132, 'method_000243', [(1269, 102), (1283, 901)]),
+            (214, 'method_000373', [(2160, 358), (2165, 418)]),
+            (216, 'method_000377', [(2183, 375), (2247, 1627), (2263, 1767)]),
+            (233, 'method_000411', [(2422, 1592), (2423, 1601)]),
+            (282, '<init>', [(2807, 31)]),
+            (282, 'method_000491', [(2808, 373)]),
+            (316, 'method_000542', [(2972, 268)]),
+            (327, 'method_000559', [(3073, 217), (3086, 365)]),
+            (447, 'method_000746', [(3828, 2)]),
+            (510, 'method_000843', [(4554, 294), (4568, 1564)]),
+            (525, 'method_000863', [(4718, 686), (4743, 2780)]),
+            (572, 'method_000942', [(5034, 137), (5036, 200)]),
+        ]:
+            for number, ordinal in sites:
+                self.assertEqual(
+                    rows[f'starfarer_obf.jar#{number:06}'],
+                    (f'shadow/starfarer_obf/class_{owner:06}', method, ordinal),
+                )
+        for ordinal in (42, 155):
+            self.assertNotIn(
+                ('shadow/starfarer_obf/class_000094', '<init>', ordinal), rows.values()
+            )
+        header = ('shadow/starfarer_obf/class_000525', 'method_000863')
+        for number, ordinal in [(4726, 1394), (4729, 1559)]:
+            self.assertNotIn(f'starfarer_obf.jar#{number:06}', rows)
+            self.assertNotIn((*header, ordinal), rows.values())
+        self.assertEqual(
+            rows['starfarer.api.jar#000061'],
+            ('shadow/starfarer_api/class_000010', 'method_000017', 99),
+        )
+        self.assertNotIn('starfarer.api.jar#004976', rows)
+        bounty = ('shadow/starfarer_api/class_000220', 'method_000534')
+        self.assertNotIn((*bounty, 38), rows.values())
+        self.assertEqual(rows['starfarer.api.jar#007477'], (*bounty, 45))
+        self.assertEqual(
+            rows['starfarer.api.jar#007478'],
+            ('shadow/starfarer_api/sdRaoSupportTooltip', 'createRaoSupportTooltip', 56),
+        )
+
+    def test_validate_checks_both_plans(self):
+        with patch('ss_tool.jars._run_java') as java:
+            validate_jars(REPO, self.snapshot, self.root / 'validate')
+            java.assert_called_once()
+        self.assertFalse(list((self.root / 'validate').rglob('*.jar')))
+        for path in (self.root / 'validate/writes').iterdir():
+            self.assertEqual(path.read_text(encoding='utf-8'), '')
+        for path in self.snapshot.iterdir():
+            rows = json.loads(path.read_text(encoding='utf-8'))
+            self.assertTrue(rows)
+            self.assertTrue(all(row['translation'] == '' for row in rows))
+
+    def test_numbering_requires_disjoint_complete_jar_local_ids(self):
+        manifest = self.root / 'entries.tsv'
+        ledger = self.root / 'numbers.json'
+        data = dict(nextEntryId='000004', retired=['000001'], reserved=['000002'])
+        ledger.write_text(json.dumps(data), encoding='utf-8')
+        jar = 'sample.jar'
+        for key in (
+            'sample.jar#000001',
+            'sample.jar#000002',
+            'sample.jar#000004',
+            'sample.jar#000000',
+            'another.jar#000003',
+        ):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                manifest.write_text(key + '\t...\n', encoding='utf-8')
+                _check_numbering(jar, manifest, ledger)
+        manifest.write_text('sample.jar#000003\t...\n', encoding='utf-8')
+        _check_numbering(jar, manifest, ledger)
+        for bad in (
+            {'reserved': []},
+            {'retired': ['000002']},
+            {'nextEntryId': 4},
+            {'reserved': '000002'},
+            {'nextEntryId': '000005'},
+            {'retired': ['０００００１']},
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                ledger.write_text(json.dumps(data | bad), encoding='utf-8')
+                _check_numbering(jar, manifest, ledger)
+
+    def test_only_explicit_java_warnings_reach_the_console_once(self):
+        work = self.root / 'warnings'
+        boot = work / 'boot'
+        boot.mkdir(parents=True)
+        (boot / 'plexus-classworlds-test.jar').touch()
+        with (
+            patch('ss_tool.jars._cached_maven', return_value=work / 'bin/mvn'),
+            patch('ss_tool.jars.shutil.which', return_value='java'),
+            patch('ss_tool.jars.subprocess.run') as run,
+            patch('sys.stderr', new_callable=io.StringIO) as stderr,
+        ):
+            run.return_value.returncode = 0
+            message = 'starfarer.api.jar#002265：请核对高亮'
+            run.return_value.stdout = 'Maven output\n' + f'SS_WARN: {message}\n' * 2
+            for main in ('SnapshotPlanCheck', 'Rc9BuildMain'):
+                _run_java(REPO, work, work, main, [], compile=False)
+            self.assertEqual(stderr.getvalue(), f'警告：{message}\n')
+
+    def test_incomplete_snapshot_stops_before_java(self):
+        bad = self.root / 'bad'
+        bad.mkdir()
+        for file in self.snapshot.iterdir():
+            (bad / file.name).write_bytes(file.read_bytes())
+        path = bad / 'starfarer.api.json'
+        rows = json.loads(path.read_text(encoding='utf-8'))
+        rows.pop()
+        path.write_text(json.dumps(rows, ensure_ascii=False), encoding='utf-8')
+        with patch('ss_tool.jars._run_java') as java:
+            with self.assertRaisesRegex(ValueError, 'Jar 快照校验失败'):
+                validate_jars(REPO, bad, self.root / 'bad-work')
+            java.assert_not_called()
+
+    @unittest.skipUnless(
+        os.environ.get('SS_JARS_INTEGRATION') == '1', '完整构建需显式启用'
+    )
+    def test_real_stock_build(self):
+        game_path = os.environ.get('ORIGINAL_GAME_FOLDER')
+        if not game_path:
+            self.fail('请通过 ORIGINAL_GAME_FOLDER 指定 RC10 原版目录')
+        game = Path(game_path)
+        output = build_jars(REPO, game, self.snapshot, self.root / 'build')
+        self.assertEqual(
+            {p.name for p in output.glob('*.jar')},
+            {
+                'starfarer.api.jar',
+                'starfarer_obf.jar',
+                'fs.common_obf.jar',
+                'fs.sound_obf.jar',
+            },
+        )
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -31,18 +31,18 @@ import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 
-/** Self-contained fixture for the pinned RC9 window; does not require a game installation. */
+/** Self-contained fixture for the pinned RC10 window; does not require a game installation. */
 public class FighterWingPhaseDisplayPatchTest {
     private static final String PANEL = "fixture/FighterWingPanel";
     private static final String RAW_METHOD = "renderWingFixture";
     private static final String SHIELD = "com/fs/starfarer/api/combat/ShieldAPI$ShieldType";
     private static final String SHIP = "com/fs/starfarer/combat/entities/Ship";
     private static final String SYSTEM = "com/fs/starfarer/combat/systems/F";
-    private static final String SPEC = "com/fs/starfarer/loading/specs/do";
-    private static final String TABLE = "com/fs/starfarer/ui/Z";
-    private static final String ROW = "com/fs/starfarer/ui/Z$o";
+    private static final String SPEC = "com/fs/starfarer/loading/specs/oO0O";
+    private static final String TABLE = "com/fs/starfarer/ui/_";
+    private static final String ROW = "com/fs/starfarer/ui/_$o";
     private static final String EN = "Phase Cloak", ZH = "相位线圈";
-    private static final String FULL = "cloak cloak spec name", ID = FULL + " id";
+    private static final String FULL = "cloak cloak spec name";
 
     @TempDir Path temp;
     private DisplayShadowMain.ResolvedClass map;
@@ -59,7 +59,7 @@ public class FighterWingPhaseDisplayPatchTest {
     }
 
     @Test
-    void preservesStockClassificationExceptForTheLocalizedBuiltinName() throws Exception {
+    void classifiesByLocalizedNameWithoutReadingSystemIds() throws Exception {
         var original = read(stock);
         // Run against an overlay with ordinary title writes already applied.
         ((LdcInsnNode) ops(method(original)).get(358)).cst = "防御方式";
@@ -69,15 +69,13 @@ public class FighterWingPhaseDisplayPatchTest {
         var before = load(original);
         var after = load(patched);
         for (var scenario : List.of(
-                new Case(null, null, "防御方式", EN, "防御方式", ZH, "cloak", "cloak", false),
-                new Case("phasecloak", EN, "防御方式", EN, "防御方式", ZH, FULL, ID, false),
-                new Case("phasecloak", ZH, "特殊系统", ZH, "防御方式", ZH, FULL, ID, false),
-                new Case("phasecloak", "Voile de phase", "特殊系统", "Voile de phase", "特殊系统", "Voile de phase", FULL, FULL, true),
-                new Case("mod_cloak", EN, "防御方式", EN, "防御方式", EN, FULL, ID, true),
-                new Case("mod_cloak", new String(EN), "防御方式", EN, "防御方式", EN, FULL, ID, true),
-                new Case("mod_cloak", ZH, "特殊系统", ZH, "特殊系统", ZH, FULL, ID, true),
-                new Case("mod_cloak", new String(ZH), "特殊系统", ZH, "特殊系统", ZH, FULL, ID, true),
-                new Case("mod_cloak", "Quantum Veil", "特殊系统", "Quantum Veil", "特殊系统", "Quantum Veil", FULL, FULL, true))) {
+                new Case(null, null, "防御方式", "防御方式"),
+                new Case("phasecloak", EN, "防御方式", "特殊系统"),
+                new Case("phasecloak", ZH, "特殊系统", "防御方式"),
+                new Case("mod_cloak", new String(EN), "防御方式", "特殊系统"),
+                new Case("mod_cloak", new String(ZH), "特殊系统", "防御方式"),
+                new Case("phasecloak", ZH + " ", "特殊系统", "特殊系统"),
+                new Case("mod_cloak", "Quantum Veil", "特殊系统", "特殊系统"))) {
             checkRow(before, scenario, false);
             checkRow(after, scenario, true);
         }
@@ -86,8 +84,8 @@ public class FighterWingPhaseDisplayPatchTest {
             var first = new SystemFixture(trace, new Spec(trace, "phasecloak", ZH));
             var second = new SystemFixture(trace, new Spec(trace, "mod_cloak", EN));
             var run = new Run(version, new Ship(trace, first, second), Kind.PHASE, new Object());
-            assertEquals(new Row(6, 9, "防御方式", EN), run.render().get(0));
-            assertEquals(version == after ? ID : FULL, String.join(" ", trace));
+            assertEquals(new Row(6, 9, version == after ? "特殊系统" : "防御方式", EN), run.render().get(0));
+            assertEquals(FULL, String.join(" ", trace));
 
             // Three distinct nulls are not the null-cloak fallback.
             assertOriginalNpe(version, trace, null, "cloak cloak");
@@ -103,29 +101,23 @@ public class FighterWingPhaseDisplayPatchTest {
     }
 
     @Test
-    void preservesPredicateAndOtherInstructionsIncludingFrames() {
+    void onlyFallbackAndComparisonChangeIncludingAfterSerialization() {
         var overlay = read(stock);
         var target = method(overlay);
         var old = ops(target);
         var before = bytes(overlay);
         var ordinary = OrdinarySiteEvidence.capture(overlay);
-        int stack = target.maxStack, fields = overlay.fields.size(), methods = overlay.methods.size();
         FighterWingPhaseDisplayPatch.apply(map, read(stock), overlay);
         var patched = ops(target);
-        assertSame(old.get(361), patched.get(363));
-        assertSame(old.get(362), patched.get(364));
-        assertEquals(EN, ((LdcInsnNode) patched.get(363)).cst);
         var shifts = OrdinarySiteEvidence.rebind("starfarer_obf.jar", OWNER, overlay, ordinary);
-        assertEquals(List.of(-1, 360, 363, 366), shifts.stream().map(OrdinarySiteEvidence.Row::after).toList());
+        assertEquals(List.of(-1, 358, -1, 364), shifts.stream().map(OrdinarySiteEvidence.Row::after).toList());
         BytecodeVerifier.verify(bytes(overlay));
-
-        target.instructions.set(patched.get(348), old.get(348));
-        target.instructions.remove(old.get(356).getPrevious());
-        target.instructions.remove(old.get(356).getNext());
-        target.instructions.remove(old.get(371).getNext());
-        target.maxStack = stack;
-        overlay.fields.subList(fields, overlay.fields.size()).clear();
-        overlay.methods.subList(methods, overlay.methods.size()).clear();
+        for (int index : List.of(348, 361)) {
+            assertSame(old.get(index), patched.get(index));
+            var literal = (LdcInsnNode) patched.get(index);
+            assertEquals(ZH, literal.cst);
+            literal.cst = EN;
+        }
         assertArrayEquals(before, bytes(overlay));
     }
 
@@ -159,17 +151,16 @@ public class FighterWingPhaseDisplayPatchTest {
         assertArrayEquals(before, bytes(overlay));
     }
 
-    private record Case(String id, String name, String oldTitle, String oldValue, String newTitle, String newValue,
-                        String oldReads, String newReads, boolean sameReference) {}
+    private record Case(String id, String name, String oldTitle, String newTitle) {}
 
     private static void checkRow(Class<?> panel, Case scenario, boolean patched) throws Exception {
         var trace = new ArrayList<String>();
         var system = scenario.id == null ? null : new SystemFixture(trace, new Spec(trace, scenario.id, scenario.name));
         var run = new Run(panel, new Ship(trace, system, system), Kind.PHASE, new Object());
-        assertEquals(List.of(new Row(6, 9, patched ? scenario.newTitle : scenario.oldTitle,
-                patched ? scenario.newValue : scenario.oldValue)), run.render());
-        assertEquals(patched ? scenario.newReads : scenario.oldReads, String.join(" ", trace));
-        if (scenario.sameReference) assertSame(scenario.name, run.table.rows.get(0).value);
+        String value = system == null ? (patched ? ZH : EN) : scenario.name;
+        assertEquals(List.of(new Row(6, 9, patched ? scenario.newTitle : scenario.oldTitle, value)), run.render());
+        assertEquals(system == null ? "cloak" : FULL, String.join(" ", trace));
+        if (system != null) assertSame(scenario.name, run.table.rows.get(0).value);
     }
 
     private static void assertOriginalNpe(Class<?> panel, List<String> trace, SystemFixture second, String reads) throws Exception {
@@ -288,7 +279,7 @@ public class FighterWingPhaseDisplayPatchTest {
         var nonPhase = new Label();
         var title = new Label();
         var row = new Label();
-        // RC9 @340–374: branches, loads, row increment and exact consumers.
+        // RC10 @340–374: branches, loads, row increment and exact consumers.
         v.visitVarInsn(ALOAD, 8);
         v.visitJumpInsn(IFNULL, end);
         v.visitVarInsn(ALOAD, 9);
