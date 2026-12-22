@@ -151,6 +151,14 @@ def _extracted(files):
     return result
 
 
+def _vessel_fallback(name: str, entries: dict[str, String]) -> frozenset[str]:
+    if Path(name) == unidentified_vessel.SNAPSHOT and (
+        unidentified_vessel.predicate(entries) == unidentified_vessel.ENGLISH.lower()
+    ):
+        return unidentified_vessel.KEYS
+    return frozenset()
+
+
 def render_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
     repo, game, snapshot, dest = map(Path, (repo, game, snapshot, dest))
     if dest.resolve().is_relative_to(game.resolve()):
@@ -163,6 +171,7 @@ def render_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
             missing = sorted(expected.keys() - entries.keys())[:5]
             extra = sorted(entries.keys() - expected.keys())[:5]
             raise ValueError(f'词条清单不匹配 {name}：缺少 {missing}，多出 {extra}')
+        fallback = _vessel_fallback(name, entries)
         by_file = defaultdict(list)
         for key, (obj, current) in expected.items():
             entry = entries[key]
@@ -173,7 +182,8 @@ def render_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
                     key,
                     current.original,
                     entry.translation
-                    if has_translation(entry.translation, entry.stage)
+                    if key not in fallback
+                    and has_translation(entry.translation, entry.stage)
                     else current.original,
                     1,
                     current.context,
@@ -247,6 +257,7 @@ def export_texts(repo: Path, game: Path, localization: Path, dest: Path) -> None
                     obj.translation_path.read_bytes().decode('utf-8'),
                     relevant,
                 )
+        fallback = _vessel_fallback(name, old)
         strings = []
         for key, (obj, entry) in extracted.items():
             previous = old[key]
@@ -260,8 +271,9 @@ def export_texts(repo: Path, game: Path, localization: Path, dest: Path) -> None
             )
             if isinstance(obj, TxtFile):
                 rendered = obj._translation_text
-            if rendered == entry.original and not has_translation(
-                previous.translation, previous.stage
+            if rendered == entry.original and (
+                key in fallback
+                or not has_translation(previous.translation, previous.stage)
             ):
                 entry.translation = previous.translation
             else:

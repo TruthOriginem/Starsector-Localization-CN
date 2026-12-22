@@ -172,18 +172,8 @@ class V3TransitionTest(unittest.TestCase):
         self.assertEqual(current_rows[0]['original'], _NEW_ORIGINAL)
         self.assertEqual(current_rows[0]['translation'], _OLD_TRANSLATION)
         self.assertEqual(current_rows[0]['stage'], 0)
-        self.assertEqual(import_snapshot(current, draft, writes), 1)
-        self.assertEqual(
-            writes.read_bytes(),
-            _write_line(
-                _OLD_KEY,
-                _NEW_OWNER,
-                'method_000112',
-                19,
-                _NEW_ORIGINAL,
-                _OLD_TRANSLATION,
-            ),
-        )
+        self.assertEqual(import_snapshot(current, draft, writes), 0)
+        self.assertEqual(writes.read_bytes(), b'')
 
         current_rows[0].update(stage=1, translation=_NEW_TRANSLATION)
         approved = self.root / 'approved.json'
@@ -200,18 +190,8 @@ class V3TransitionTest(unittest.TestCase):
                 _NEW_TRANSLATION,
             ),
         )
-        self.assertEqual(import_snapshot(current, draft, writes), 1)
-        self.assertEqual(
-            writes.read_bytes(),
-            _write_line(
-                _OLD_KEY,
-                _NEW_OWNER,
-                'method_000112',
-                19,
-                _NEW_ORIGINAL,
-                _OLD_TRANSLATION,
-            ),
-        )
+        self.assertEqual(import_snapshot(current, draft, writes), 0)
+        self.assertEqual(writes.read_bytes(), b'')
 
     def test_move_to_other_jar_keeps_old_history_and_uses_current_snapshot(
         self,
@@ -249,18 +229,8 @@ class V3TransitionTest(unittest.TestCase):
         self.assertEqual(current_rows[0]['key'], _NEW_JAR_KEY)
         self.assertEqual(current_rows[0]['translation'], _OLD_TRANSLATION)
         self.assertEqual(current_rows[0]['stage'], 0)
-        self.assertEqual(import_snapshot(current, draft, writes), 1)
-        self.assertEqual(
-            writes.read_bytes(),
-            _write_line(
-                _NEW_JAR_KEY,
-                _NEW_JAR_OWNER,
-                'method_000074',
-                8,
-                _OLD_ORIGINAL,
-                _OLD_TRANSLATION,
-            ),
-        )
+        self.assertEqual(import_snapshot(current, draft, writes), 0)
+        self.assertEqual(writes.read_bytes(), b'')
         for path, content in history.items():
             self.assertEqual(path.read_bytes(), content)
 

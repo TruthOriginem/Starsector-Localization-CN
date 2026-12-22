@@ -27,24 +27,29 @@ SHIPS = frozenset(
         'ziggurat',
     }
 )
+KEYS = frozenset(f"descriptions.csv#('{ship}', 'SHIP')$text2" for ship in SHIPS)
 
 
 def predicate(entries: dict[str, String]) -> str:
     """同一组只能整体回退或整体汉化，判据取原版 toLowerCase 后的值。"""
     captions = set()
-    for ship in SHIPS:
-        key = f"descriptions.csv#('{ship}', 'SHIP')$text2"
+    pending = False
+    for key in KEYS:
         entry = entries.get(key)
         if entry is None or entry.original != ENGLISH:
             raise ValueError(f'不明舰船词条缺失或原文不符：{key}')
+        if entry.stage == 0 and entry.translation:
+            pending = True
+            continue
         captions.add(
             entry.translation
             if has_translation(entry.translation, entry.stage)
             else entry.original
         )
-    if captions not in ({CHINESE}, {ENGLISH}):
+    if captions and captions not in ({CHINESE}, {ENGLISH}):
         raise ValueError('不明舰船的 12 条 SHIP.text2 必须全中或全英')
-    return captions.pop().lower()
+    # 只有一个判据。未译完时已审核的同组词条也暂缓写入，不改快照。
+    return ENGLISH.lower() if pending else captions.pop().lower()
 
 
 # Description.setText1/2 使用 String.trim()，只去掉 U+0020 及以下字符。

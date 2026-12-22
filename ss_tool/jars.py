@@ -12,7 +12,11 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from para_tranz.jar_loader.v3_catalog import merge_manifest
-from para_tranz.jar_loader.v3_snapshot import export_snapshot, import_snapshot
+from para_tranz.jar_loader.v3_snapshot import (
+    SnapshotFiles,
+    export_snapshot,
+    import_snapshots,
+)
 from ss_tool import texts, unidentified_vessel
 from ss_tool.files import temporary_root, unique_members
 from ss_tool.stock import GAME_VERSION, PLATFORM
@@ -190,18 +194,22 @@ def validate_jars(repo: Path, snapshot: Path, work: Path) -> None:
     writes = work / 'writes'
     writes.mkdir()
     try:
+        sources = []
         for jar in TRANSLATABLE:
             manifest = work / f'{jar}.manifest.tsv'
             merge_manifest(
                 data / 'stable' / f'{jar}.tsv', bindings / f'{jar}.tsv', manifest
             )
             _check_numbering(jar, manifest, data / 'numbering' / f'{jar}.json')
-            import_snapshot(
-                manifest,
-                snapshot / f'{jar.removesuffix(".jar")}.json',
-                writes / f'{jar}.writes.tsv',
-                review_groups=data / 'review_groups' / f'{jar}.tsv',
+            sources.append(
+                SnapshotFiles(
+                    manifest,
+                    snapshot / f'{jar.removesuffix(".jar")}.json',
+                    writes / f'{jar}.writes.tsv',
+                    review_groups=data / 'review_groups' / f'{jar}.tsv',
+                )
             )
+        import_snapshots(sources)
         if (snapshot / 'data').exists():
             entries = texts._entries(snapshot / unidentified_vessel.SNAPSHOT)
             (writes / unidentified_vessel.PLAN).write_text(

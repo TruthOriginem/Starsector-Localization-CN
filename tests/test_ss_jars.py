@@ -221,6 +221,54 @@ class JarAdapterTest(unittest.TestCase):
             ('shadow/starfarer_api/sdRaoSupportTooltip', 'createRaoSupportTooltip', 56),
         )
 
+    def test_story_draft_in_either_jar_defers_only_the_shared_unit(self):
+        # Include the older groups that share Misc.STORY with story-* fragments.
+        tables = REPO / 'para_tranz/jar_v3/review_groups'
+        story = set()
+        snapshots = {}
+        for path in self.snapshot.iterdir():
+            snapshots[path.name] = json.loads(path.read_text(encoding='utf-8'))
+            table = tables / f'{path.stem}.jar.tsv'
+            for line in table.read_text(encoding='utf-8').splitlines()[1:]:
+                group, key = line.split('\t')
+                if group.startswith('story-') or group in {
+                    'elite-skill-cost',
+                    'retrain-cost',
+                    'bonus-xp-balance',
+                    'max-level-bonus-xp',
+                    'recover-one-point',
+                    'recovery-bonus-xp',
+                    'difficult-recovery-cost',
+                }:
+                    story.add(key)
+        self.assertEqual(len(story), 163)
+        self.assertEqual(sum(k.startswith('starfarer.api.jar#') for k in story), 35)
+        independent = 'starfarer_obf.jar#004546'
+        for pending in ('starfarer.api.jar#006029', 'starfarer_obf.jar#003081', None):
+            with (
+                self.subTest(pending=pending),
+                tempfile.TemporaryDirectory(dir=self.root) as tmp,
+            ):
+                snap = Path(tmp)
+                for name, rows in snapshots.items():
+                    for row in rows:
+                        if row['key'] in story or row['key'] == independent:
+                            row.update(
+                                stage=0 if row['key'] == pending else 1,
+                                translation='译' + row['original'],
+                            )
+                    (snap / name).write_text(json.dumps(rows), encoding='utf-8')
+                with patch('ss_tool.jars._run_java'):
+                    validate_jars(REPO, snap, snap / 'work')
+                written = {
+                    line.split('\t')[0]
+                    for path in (snap / 'work/writes').glob('*.writes.tsv')
+                    for line in path.read_text(encoding='utf-8').splitlines()
+                }
+                self.assertEqual(
+                    written, {independent} if pending else story | {independent}
+                )
+
     def test_validate_checks_both_plans(self):
         with patch('ss_tool.jars._run_java') as java:
             validate_jars(REPO, self.snapshot, self.root / 'validate')
