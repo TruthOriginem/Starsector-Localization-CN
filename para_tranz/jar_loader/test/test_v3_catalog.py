@@ -147,7 +147,8 @@ class CatalogTest(unittest.TestCase):
         for old, new in zip(old_rows, new_rows, strict=True):
             self.assertNotEqual(old['context'], new['context'])
             self.assertEqual(old | {'context': new['context']}, new)
-        self.assertEqual(import_snapshot(self.output, snapshot, writes), 1)
+        self.assertEqual(import_snapshot(self.output, snapshot, writes), 0)
+        self.assertEqual(writes.read_bytes(), b'')
         before['stage'] = 3
         _write(snapshot, json.dumps(old_rows, ensure_ascii=False))
         self.assertEqual(import_snapshot(self.output, snapshot, writes), 1)
@@ -173,10 +174,8 @@ class CatalogTest(unittest.TestCase):
         rows = json.loads(snapshot.read_text(encoding='utf-8'))
         self.assertEqual([row['translation'] for row in rows], ['旧译', ''])
         self.assertEqual([row['stage'] for row in rows], [0, 0])
-        self.assertEqual(import_snapshot(self.output, snapshot, writes), 1)
-        self.assertEqual(
-            writes.read_bytes(), _manifest_row(_KEY, 7, 'Text', '旧译').encode('utf-8')
-        )
+        self.assertEqual(import_snapshot(self.output, snapshot, writes), 0)
+        self.assertEqual(writes.read_bytes(), b'')
         rows[0].update(stage=1, translation='确认译文')
         _write(snapshot, json.dumps(rows, ensure_ascii=False))
         self.assertEqual(import_snapshot(self.output, snapshot, writes), 1)

@@ -165,9 +165,11 @@ class CsvFile(DataFile):
                     f'{self.id_column_name}="{row_id}"，请删除该行或同步原文文件'
                 )
             original_row = self.original_id_data[row_id]
-            # 检查译文是否包含中文引号
+            # 原版英文也会用弯引号。逐格原样回退时不把原文当作译文。
             for col, translated_value in translated_row.items():
-                if '“' in translated_value or '”' in translated_value:
+                if translated_value != original_row.get(col) and (
+                    '“' in translated_value or '”' in translated_value
+                ):
                     raise ValueError(
                         f'key="{self.generate_string_key(row_id, col)}" 的词条中译文数'
                         f'据包含中文引号，请移除后再保存'

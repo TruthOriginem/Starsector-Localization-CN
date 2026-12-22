@@ -57,7 +57,7 @@ class TextsTest(unittest.TestCase):
                 entry.translation = ''
             DataFile.write_json_strings(self.snapshot / name, entries)
 
-    def test_render_all_stages_and_export_metadata(self):
+    def test_draft_renders_original_and_exports_preserved_metadata(self):
         self.assertIn('starsector-core/data/*.txt', text_inputs(self.repo))
         for path in self.snapshot.rglob('*.json'):
             entries = json.loads(path.read_text(encoding='utf-8'))
@@ -73,7 +73,7 @@ class TextsTest(unittest.TestCase):
             'data/test.txt',
             'data/Code.java',
         ):
-            self.assertIn('你好', (self.dest / name).read_text(encoding='utf-8'))
+            self.assertIn('Hello', (self.dest / name).read_text(encoding='utf-8'))
         self.assertEqual(
             (self.dest / 'settings.json').read_text(encoding='utf-8'), '保留'
         )
@@ -81,7 +81,26 @@ class TextsTest(unittest.TestCase):
         export_texts(self.repo, self.game, self.dest, out)
         for path in out.rglob('*.json'):
             entry = json.loads(path.read_text(encoding='utf-8'))[0]
-            self.assertEqual((entry['stage'], entry['context']), (0, '保留备注'))
+            self.assertEqual(
+                (entry['translation'], entry['stage'], entry['context']),
+                ('你好', 0, '保留备注'),
+            )
+
+    def test_stock_quotes_survive_fallback_but_translated_quotes_are_rejected(self):
+        (self.core / 'data/test.csv').write_text(
+            'id,name\na,“Hello”\n', encoding='utf-8'
+        )
+        path = self.snapshot / 'data/test.json'
+        (row,) = json.loads(path.read_text(encoding='utf-8'))
+        row.update(original='“Hello”', translation='“你好”', stage=0)
+        path.write_text(json.dumps([row]), encoding='utf-8')
+        render_texts(self.repo, self.game, self.snapshot, self.dest)
+        self.assertIn(
+            '“Hello”', (self.dest / 'data/test.csv').read_text(encoding='utf-8')
+        )
+        path.write_text(json.dumps([dict(row, stage=1)]), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, '中文引号'):
+            render_texts(self.repo, self.game, self.snapshot, self.dest)
 
     def test_rejects_mismatched_original(self):
         path = self.snapshot / 'text.json'
@@ -120,7 +139,9 @@ class TextsTest(unittest.TestCase):
                         )
                     render_texts(self.repo, self.game, self.snapshot, self.dest)
                     expected_value = (
-                        translation if translation or stage in (1, 5) else 'Hello'
+                        translation
+                        if (stage != 0 and translation) or stage in (1, 5)
+                        else 'Hello'
                     )
                     self.assertEqual(
                         (self.dest / 'data/test.txt').read_text(encoding='utf-8'),
@@ -259,7 +280,7 @@ class TextsTest(unittest.TestCase):
         entries = json.loads(path.read_text(encoding='utf-8'))
         for entry in entries:
             if entry['key'].endswith('$options'):
-                entry['translation'] = 'other_option: 前往'
+                entry.update(translation='other_option: 前往', stage=1)
         path.write_text(json.dumps(entries, ensure_ascii=False), encoding='utf-8')
         with self.assertRaisesRegex(ValueError, '选项ID'):
             render_texts(self.repo, self.game, self.snapshot, self.dest)
@@ -280,6 +301,8 @@ class SettingsTest(unittest.TestCase):
             key = 'data/config/settings.json$.designTypeColors.' + name + '#key'
             return key, String(key, name, translation, stage, '备注')
 
+        draft = settings.render(stock, dict((row('One', '一', 0), row('Two', '', 0))))
+        self.assertNotIn('"一"', draft)
         rows = dict((row('One', '一', -1), row('Two', '', 9)))
         result = settings.render(stock, rows)
         self.assertIn('"One"', result)

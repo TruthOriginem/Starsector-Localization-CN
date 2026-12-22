@@ -179,10 +179,8 @@ class SnapshotTest(unittest.TestCase):
         self.assertEqual(
             json.loads(self.snapshot.read_text(encoding='utf-8')), [expected]
         )
-        self.assertEqual(import_snapshot(self.manifest, self.snapshot, self.writes), 1)
-        self.assertEqual(
-            self.writes.read_bytes(), _tsv(original, '旧稿').encode('utf-8')
-        )
+        self.assertEqual(import_snapshot(self.manifest, self.snapshot, self.writes), 0)
+        self.assertEqual(self.writes.read_bytes(), b'')
 
     def test_refresh_exact_overload_and_unknown_notes_is_lossless(self):
         self.put_manifest(_tsv('Name'))
@@ -367,7 +365,7 @@ class SnapshotTest(unittest.TestCase):
             def run(values: tuple[str, str, str]) -> int:
                 self.put_snapshot(
                     [
-                        _row(original, value, 0, key=k)
+                        _row(original, value, 2, key=k)
                         for k, value in zip(keys, values, strict=True)
                     ]
                 )
@@ -417,7 +415,7 @@ class SnapshotTest(unittest.TestCase):
                 self.manifest, self.snapshot, self.writes, review_groups=self.groups
             )
 
-        for stage, count in ((0, 2), (1, 2)):
+        for stage, count in ((0, 0), (1, 2)):
             self.put_snapshot(
                 [_row('Deploy', '出击', stage, key=k) for k in (lookup, button)]
             )
@@ -500,7 +498,7 @@ class SnapshotTest(unittest.TestCase):
         self.put_review_group()
         for stage in (-1, 0, 1, 2, 3, 5, 9):
             self.put_snapshot(
-                [_row('The ', '', stage), _row('Name', ' ', 0, key=_OTHER)]
+                [_row('The ', '', stage), _row('Name', ' ', 1, key=_OTHER)]
             )
             args = self.manifest, self.snapshot, self.writes
             self.assertEqual(import_snapshot(*args), 2 if stage in (1, 5) else 1)
@@ -518,11 +516,17 @@ class SnapshotTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '格式参数'):
             import_snapshot(self.manifest, self.snapshot, self.writes)
 
-    def test_all_stages_use_nonempty_translation(self) -> None:
+    def test_only_stage_zero_defers_nonempty_translation(self) -> None:
         self.put_manifest(_tsv('新版 %s'))
         for stage in (-1, 0, 1, 2, 3, 5, 9):
             with self.subTest(stage=stage):
                 self.put_snapshot([_row('新版 %s', '旧译 %s', stage)])
+                if stage == 0:
+                    self.assertEqual(
+                        import_snapshot(self.manifest, self.snapshot, self.writes), 0
+                    )
+                    self.assertEqual(self.writes.read_bytes(), b'')
+                    continue
                 self.assertEqual(
                     import_snapshot(self.manifest, self.snapshot, self.writes), 1
                 )
@@ -550,7 +554,7 @@ class SnapshotTest(unittest.TestCase):
         ):
             with self.subTest(original=original):
                 self.put_manifest(_tsv(original))
-                self.put_snapshot([_row(original, translation, 0)])
+                self.put_snapshot([_row(original, translation, 1)])
                 self.assertEqual(
                     import_snapshot(self.manifest, self.snapshot, self.writes), 1
                 )
@@ -568,7 +572,7 @@ class SnapshotTest(unittest.TestCase):
         ):
             with self.subTest(original=original, translation=translation):
                 self.put_manifest(_tsv(original))
-                self.put_snapshot([_row(original, translation, 0)])
+                self.put_snapshot([_row(original, translation, 1)])
                 self.writes.write_bytes(b'previous')
                 with self.assertRaisesRegex(ValueError, '格式参数'):
                     import_snapshot(self.manifest, self.snapshot, self.writes)
@@ -604,7 +608,7 @@ class SnapshotTest(unittest.TestCase):
             )
             self.put_manifest(manifest)
             rows = [
-                _row(a, b, 0, key=k)
+                _row(a, b, 1, key=k)
                 for a, b, k in zip(source, target, keys, strict=True)
             ]
             self.put_snapshot(rows[::-1])
@@ -659,10 +663,21 @@ class SnapshotTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, '格式参数'):
                     import_snapshot(self.manifest, self.snapshot, self.writes)
 
-    def test_review_group_uses_all_stages_and_is_atomic(self) -> None:
+    def test_review_group_waits_for_draft_and_activates_atomically(self) -> None:
         self.put_manifest(_tsv('Name') + _tsv('OK', key=_OTHER, ordinal=123))
         self.put_review_group()
-        self.put_snapshot([_row('Name', '名称', 0), _row('OK', '确认', 2, key=_OTHER)])
+        for draft in (' ', '名称', '错误 %s'):
+            self.put_snapshot(
+                [_row('Name', draft, 0), _row('OK', '确认', 2, key=_OTHER)]
+            )
+            self.assertEqual(
+                import_snapshot(
+                    self.manifest, self.snapshot, self.writes, review_groups=self.groups
+                ),
+                0,
+            )
+            self.assertEqual(self.writes.read_bytes(), b'')
+        self.put_snapshot([_row('Name', '名称', 1), _row('OK', '确认', 2, key=_OTHER)])
         self.assertEqual(
             import_snapshot(
                 self.manifest, self.snapshot, self.writes, review_groups=self.groups
@@ -670,7 +685,7 @@ class SnapshotTest(unittest.TestCase):
             2,
         )
         before = self.writes.read_bytes()
-        self.put_snapshot([_row('Name', '名称', 0), _row('OK', '', 2, key=_OTHER)])
+        self.put_snapshot([_row('Name', '名称', 1), _row('OK', '', 2, key=_OTHER)])
         with self.assertRaisesRegex(ValueError, '联审组'):
             import_snapshot(
                 self.manifest, self.snapshot, self.writes, review_groups=self.groups
@@ -721,7 +736,7 @@ class SnapshotTest(unittest.TestCase):
                 ),
                 0,
             )
-        self.assertEqual(self.writes.read_bytes(), _tsv('Name', '草稿').encode('utf-8'))
+        self.assertEqual(self.writes.read_bytes(), b'')
         self.assertEqual(
             {path.name for path in self.root.iterdir()},
             {self.manifest.name, self.snapshot.name, self.writes.name},

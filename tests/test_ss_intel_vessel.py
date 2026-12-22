@@ -65,7 +65,7 @@ class IntelAndVesselTest(unittest.TestCase):
         entries = texts._entries(self.desc)
         for key, entry in entries.items():
             if entry.original == vessel.ENGLISH and "'SHIP'" in key:
-                entry.translation = translation
+                entry.translation, entry.stage = translation, 1 if translation else 0
         DataFile.write_json_strings(self.desc, list(entries.values()))
         return entries
 
@@ -80,7 +80,7 @@ class IntelAndVesselTest(unittest.TestCase):
         ):
             entry = rows[f'{intel_tags.PATH}$.{name}.name']
             self.assertEqual(entry.original, name)
-            entry.translation = label
+            entry.translation, entry.stage = label, 1 if label else 0
         DataFile.write_json_strings(self.tags, list(rows.values()))
         self.render()
         result = (self.loc / intel_tags.PATH).read_text(encoding='utf-8')
@@ -139,10 +139,33 @@ class IntelAndVesselTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, '误命中.*other'):
                     texts.export_texts(self.repo, self.game, self.loc, self.export)
 
+    def test_draft_defers_vessel_group_without_erasing_reviewed_captions(self):
+        entries = self.captions(vessel.CHINESE)
+        for i, key in enumerate(sorted(vessel.KEYS)):
+            entries[key].stage = 0 if i < 6 else 5
+        DataFile.write_json_strings(self.desc, list(entries.values()))
+        self.assertEqual(vessel.predicate(entries), 'unidentified vessel')
+        self.render()
+        vessel.verify(self.loc / vessel.PATH, 'unidentified vessel')
+        texts.export_texts(self.repo, self.game, self.loc, self.export)
+        self.assertEqual(texts._entries(self.export / vessel.SNAPSHOT), entries)
+        for key in vessel.KEYS:
+            if entries[key].stage == 0:
+                entries[key].stage = 1
+        DataFile.write_json_strings(self.desc, list(entries.values()))
+        self.render()
+        vessel.verify(self.loc / vessel.PATH, vessel.CHINESE)
+
     def test_rejects_wrong_source_mixed_languages_and_intentional_empty(self):
         entries = self.captions('不明舰船')
         key = "descriptions.csv#('aspect', 'SHIP')$text2"
-        for translation, stage in [('', 0), ('', 5), ('不明', 0), (' 不明舰船', 0)]:
+        for translation, stage in [
+            ('', 0),
+            ('', 2),
+            ('', 5),
+            ('不明', 1),
+            (' 不明舰船', 1),
+        ]:
             entries[key].translation, entries[key].stage = translation, stage
             with self.assertRaisesRegex(ValueError, '全中或全英'):
                 vessel.predicate(entries)
@@ -157,7 +180,7 @@ class IntelAndVesselTest(unittest.TestCase):
         with (
             patch.object(jars, 'merge_manifest'),
             patch.object(jars, '_check_numbering'),
-            patch.object(jars, 'import_snapshot'),
+            patch.object(jars, 'import_snapshots'),
             patch.object(jars, '_prepare_java'),
             patch.object(jars, '_run_java') as java,
         ):
@@ -189,7 +212,7 @@ class IntelAndVesselTest(unittest.TestCase):
         with (
             patch.object(jars, 'merge_manifest'),
             patch.object(jars, '_check_numbering'),
-            patch.object(jars, 'import_snapshot'),
+            patch.object(jars, 'import_snapshots'),
             patch.object(jars, '_prepare_java'),
             patch.object(jars, '_run_java', side_effect=run),
         ):

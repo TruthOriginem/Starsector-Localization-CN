@@ -1,4 +1,4 @@
-"""Isolated ParaTranz v3 pilot: one Jar, one shadow manifest, no platform I/O."""
+"""Validate local ParaTranz v3 snapshots and generate per-Jar write plans."""
 
 import argparse
 import base64
@@ -508,6 +508,76 @@ def export_snapshot(
     return len(rows)
 
 
+@dataclass(frozen=True)
+class SnapshotFiles:
+    manifest: Path
+    snapshot: Path
+    output: Path
+    review_groups: Path | None = None
+    literal_percent_sites: Path | None = None
+
+
+# RC10 的 Misc.STORY 由两个 Jar 共用。下列旧组和以 story- 开头的组
+# 也属于同一原子单元；Java 端仍按真实指令位置独立检查完整性。
+_STORY_GROUPS = {
+    'elite-skill-cost',
+    'retrain-cost',
+    'bonus-xp-balance',
+    'max-level-bonus-xp',
+    'recover-one-point',
+    'recovery-bonus-xp',
+    'difficult-recovery-cost',
+}
+
+
+def import_snapshots(sources: list[SnapshotFiles]) -> int:
+    """先核对所有身份，再按联审组选择生效值。草稿不改变快照或相邻键的状态。"""
+    plans = []
+    inputs = set()
+    outputs = set()
+    story = set()
+    pending = set()
+    for source in sources:
+        inputs.update(
+            path.resolve()
+            for path in (
+                source.manifest,
+                source.snapshot,
+                source.review_groups,
+                source.literal_percent_sites,
+            )
+            if path is not None
+        )
+        outputs.add(source.output.resolve())
+        sites = _read_manifest(source.manifest)
+        if source.literal_percent_sites is not None:
+            _read_display_percent_sites(source.literal_percent_sites, sites)
+        rows = _snapshot_rows(source.snapshot, sites)
+        groups = {}
+        if source.review_groups is not None:
+            groups = _read_review_groups(source.review_groups, sites)
+            for group, members in groups.items():
+                if group.startswith('story-') or group in _STORY_GROUPS:
+                    story.update(members)
+        # 只为保留的非空草稿暂缓同组写入；空译造成的半组写入仍按原规则报错。
+        pending.update(
+            row['key'] for row in rows if row['stage'] == 0 and row['translation']
+        )
+        plans.append((source, sites, rows, groups))
+    if len(outputs) != len(sources) or outputs & inputs:
+        raise ValueError('output must be distinct from every input and other output')
+    if len(sources) > 1 and pending.intersection(story):
+        pending.update(story)
+    for _, _, _, groups in plans:
+        for members in groups.values():
+            if pending.intersection(members):
+                pending.update(members)
+    rendered = [_render_plan(*plan, pending) for plan in plans]
+    for source, (writes, _) in zip(sources, rendered, strict=True):
+        _write_output(source.output, writes)
+    return sum(count for _, count in rendered)
+
+
 def import_snapshot(
     manifest: Path,
     snapshot: Path,
@@ -516,26 +586,34 @@ def import_snapshot(
     literal_percent_sites: Path | None = None,
     review_groups: Path | None = None,
 ) -> int:
-    """Emit BuildShadow TSV for active changes; check the whole snapshot first.
+    """Single-Jar preview. Use import_snapshots for cross-Jar dependencies."""
+    return import_snapshots(
+        [
+            SnapshotFiles(
+                manifest, snapshot, output, review_groups, literal_percent_sites
+            )
+        ]
+    )
 
-    Stages 1 and 5 can intentionally write empty strings.
-    If any group member changes, all members must emit writes.
-    The legacy literal-percent binding argument is validated but is not required.
-    The snapshot must cover exactly the keys of the single-Jar manifest.
-    """
-    sites = _read_manifest(manifest)
-    if literal_percent_sites is not None:
-        _read_display_percent_sites(literal_percent_sites, sites)
+
+def _render_plan(
+    source: SnapshotFiles,
+    sites: dict[str, _Site],
+    rows: list[dict[str, Any]],
+    groups: dict[str, list[str]],
+    pending: set[str],
+) -> tuple[str, int]:
+    review_groups = source.review_groups
     translations = {
         row['key']: row['translation']
-        for row in _snapshot_rows(snapshot, sites)
-        if has_translation(row['translation'], row['stage'])
+        for row in rows
+        if row['key'] not in pending
+        and has_translation(row['translation'], row['stage'])
         and row['translation'] != row['original']
     }
     _validate_translations(sites, translations)
     _validate_rc9_controls(sites, translations)
     if review_groups is not None:
-        groups = _read_review_groups(review_groups, sites)
         for name, (_, keys) in _EXACT_LOOKUPS.items():
             if name not in groups and keys.intersection(translations):
                 raise ValueError(f'{review_groups}: 缺少判等组 {name}')
@@ -557,13 +635,7 @@ def import_snapshot(
         for key, site in sites.items()
         if key in translations
     )
-    inputs = (manifest, snapshot)
-    if literal_percent_sites is not None:
-        inputs += (literal_percent_sites,)
-    if review_groups is not None:
-        inputs += (review_groups,)
-    _write_output(output, writes, *inputs)
-    return len(translations)
+    return writes, len(translations)
 
 
 def main(argv: list[str] | None = None) -> int:

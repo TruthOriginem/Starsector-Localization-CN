@@ -412,7 +412,9 @@ class PrepareJarTest(unittest.TestCase):
                     _read_manifest(manifest).keys(), {row['key'] for row in rows}
                 )
 
-    def test_current_import_rejects_historical_stage_quarantine(self) -> None:
+    def test_current_import_defers_drafts_but_requires_complete_lookup_groups(
+        self,
+    ) -> None:
         for jar in EXPECTED:
             with self.subTest(jar=jar):
                 self.fixture(jar)
@@ -420,15 +422,20 @@ class PrepareJarTest(unittest.TestCase):
                     quarantine, 'import_snapshot', current_import_snapshot
                 ):
                     # The historical API fixture only includes the producer of 'no'.
-                    error = (
-                        '缺少判等组 fleet-casualty-zero'
-                        if jar == API
-                        else 'Preview drift'
-                    )
-                    with self.assertRaisesRegex(ValueError, error):
-                        quarantine.prepare_jar(
+                    if jar == API:
+                        with self.assertRaisesRegex(
+                            ValueError, '缺少判等组 fleet-casualty-zero'
+                        ):
+                            quarantine.prepare_jar(
+                                jar, self.formal, self.tmp, self.candidate
+                            )
+                    else:
+                        report = quarantine.prepare_jar(
                             jar, self.formal, self.tmp, self.candidate
                         )
+                        self.assertEqual(report['candidate_writes'], 1)
+                        writes = self.candidate / 'writes' / f'{jar}.writes.tsv'
+                        self.assertEqual(set(_read_manifest(writes)), {f'{jar}#999999'})
 
     def test_prepare_rejects_drift(self) -> None:
         for case in ('binding', 'preview', 'draft', 'hold'):
