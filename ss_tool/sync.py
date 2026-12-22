@@ -334,7 +334,9 @@ def _commit_directories(
             _rmtree(loc_backup)
 
 
-def sync(repo: Path, game: Path, source: Path | None = None) -> None:
+def sync(
+    repo: Path, game: Path, source: Path | None = None, *, project: int | None = None
+) -> None:
     """在隔离目录校验与生成全部同步产物，成功后一并替换工作区目录。"""
     repo_root = Path(repo)
     game_root = Path(game)
@@ -364,13 +366,23 @@ def sync(repo: Path, game: Path, source: Path | None = None) -> None:
 
             input_dir = work_root / 'download'
             input_dir.mkdir()
-            if not download_paratranz_export(dest=input_dir):
+            if not download_paratranz_export(dest=input_dir, project=project):
                 raise RuntimeError('从 ParaTranz 平台下载词条导出失败')
         else:
+            print(
+                f'离线同步：{source_dir}，校验通过后将更新本地快照和汉化文本。',
+                flush=True,
+            )
             input_dir = source_dir
 
         staged_snapshot = work_root / 'snapshot'
         _prepare_snapshot(input_dir, manifest, staged_snapshot)
+        count = sum(map(len, manifest.values()))
+        print(
+            f'已核对 {len(manifest)} 个有效文件、{count:,} 条词条，'
+            '正在校验 Jar 并生成汉化文本…',
+            flush=True,
+        )
 
         jars_work = work_root / 'jars_work'
         jars_work.mkdir()

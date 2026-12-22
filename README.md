@@ -42,7 +42,8 @@ uv run --locked ss search 'Unknown Location'
 |---|---|
 | `uv run ss check` | 按版本清单校验原版依赖；`--full` 校验整树。 |
 | `uv run ss export` | 从本地汉化文本和快照生成独立导出目录，不上传。 |
-| `uv run ss sync` | 手动下载并校验词条，成功后更新工作区快照和汉化文本。`--from-dir PATH` 改用本地输入，同样会更新工作区。 |
+| `uv run ss extract --key '完整 Jar 键'` | 从已审核的映射提取一条状态 0 空译，写入本地快照，不上传。 |
+| `uv run ss sync` | 下载并校验词条，更新工作区快照和汉化文本。`--project ID` 核对配置并只用新导出；`--from-dir PATH` 从本地同步，同样会写工作区。 |
 | `uv run ss entries add` / `delete` | 仅供已切换到目标版本的项目日常补词或清理误建空项。预览也会读取平台，须先获授权，确认后才写入。 |
 | `uv run ss build` | 用干净检出的当前提交和原版重新构建，输出到 `build/`。 |
 | `uv run ss package` | 自动构建，默认在 `dist/` 生成三种字体的独立 EXE 和 ZIP；`--full` 单独生成含游戏的完整包。 |

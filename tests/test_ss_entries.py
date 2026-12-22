@@ -148,6 +148,57 @@ class EntriesTest(unittest.TestCase):
             self.run_action(confirm=saved['confirm'])
         self.assertEqual(len(self.writes), 1)
 
+    def test_verification_never_rewrites_or_accepts_drift(self):
+        code = self.plan()['confirm']
+        with self.assertRaises(ValueError):
+            self.run_action(verify_only=True)
+        self.run_action(confirm=code)
+        self.request.reset_mock()
+        logs = {p.name: p.read_bytes() for p in self.folder.iterdir()}
+        self.run_action(verify_only=True)
+        with self.assertRaises(ValueError):
+            self.run_action(verify_only=True, confirm=code)
+        with self.assertRaises(ValueError):
+            self.run_action(verify_only=True, key='other')
+        self.rows[103].update(stage=1, translation='新译文')
+        with self.assertRaisesRegex(ValueError, '状态 1'):
+            self.run_action(verify_only=True)
+        self.rows[101]['translation'] = '另一条'
+        with self.assertRaisesRegex(ValueError, '非预期变化'):
+            self.run_action(verify_only=True)
+        self.assertTrue(
+            all(call.args[0] == 'GET' for call in self.request.call_args_list)
+        )
+        self.assertEqual(logs, {p.name: p.read_bytes() for p in self.folder.iterdir()})
+        self.assertEqual(len(self.writes), 1)
+
+    def test_interrupted_readback_can_be_verified_without_resending(self):
+        code = self.plan()['confirm']
+        before = entries._snapshot(21794, 42)
+        with (
+            patch.object(
+                entries, '_snapshot', side_effect=[before, RuntimeError('第 3 页中断')]
+            ),
+            self.assertRaisesRegex(RuntimeError, '第 3 页中断.*--verify-only'),
+        ):
+            self.run_action(confirm=code)
+        self.run_action(verify_only=True)
+        self.assertEqual(len(self.writes), 1)
+        self.assertFalse((self.folder / 'verified.json').exists())
+
+    def test_exact_multiline_original_from_local_only_when_adding(self):
+        text = '    "Zeke" (testing)\n    Mathieu (testing)'
+        self.local.write_text(
+            json.dumps([self.item | dict(original=text)]), encoding='utf-8'
+        )
+        with self.assertRaisesRegex(ValueError, '--original'):
+            self.run_action(**(self.delete | dict(original=None)))
+        self.request.assert_not_called()
+        saved = self.plan(original=None)
+        self.assertEqual(saved['plan']['target']['original'], text)
+        self.run_action(original=None, confirm=saved['confirm'])
+        self.assertEqual(self.rows[103]['original'], text)
+
     def test_rejects_unreviewed_source_and_active_deletion(self):
         for change in [
             dict(stage=1),

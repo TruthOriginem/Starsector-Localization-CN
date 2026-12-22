@@ -47,6 +47,14 @@ def make_parser():
     commands = parser.add_subparsers(
         dest='command', title='功能', metavar='命令', parser_class=Parser
     )
+    extract = commands.add_parser(
+        'extract',
+        help='从已审核的 Jar 映射补一条本地空译，不访问平台',
+        allow_abbrev=False,
+    )
+    extract.add_argument(
+        '--key', required=True, help='新绑定的完整 Jar 键，如 starfarer_obf.jar#005106'
+    )
     entries = commands.add_parser(
         'entries', help='预览或确认单条补词、误建空项删除', allow_abbrev=False
     )
@@ -54,12 +62,27 @@ def make_parser():
     entries.add_argument('--project', type=int, required=True, help='目标项目 ID')
     entries.add_argument('--file', required=True, help='平台完整文件名')
     entries.add_argument('--key', required=True, help='完整词条键')
-    entries.add_argument('--original', required=True, help='精确原文')
+    entries.add_argument(
+        '--original', help='新增默认读取本地快照；删除必须提供精确原文'
+    )
     entries.add_argument('--id', type=int, dest='entry_id', help='删除时必填的词条 ID')
     entries.add_argument('--journal', required=True, help='仓库与原版外的单次操作目录')
-    entries.add_argument('--confirm', help='核对预览后原样追加确认码；省略时只读')
+    mode = entries.add_mutually_exclusive_group()
+    mode.add_argument('--confirm', help='核对预览后原样追加确认码；省略时只读')
+    mode.add_argument(
+        '--verify-only', action='store_true', help='用写入日志只读复核，不重发请求'
+    )
     sync = commands.add_parser('sync', help='同步译文', description='同步译文')
-    sync.add_argument('--from-dir', metavar='PATH', help='从本地目录模拟同步')
+    source = sync.add_mutually_exclusive_group()
+    source.add_argument(
+        '--from-dir', metavar='PATH', help='从本地目录同步，也会更新工作区'
+    )
+    source.add_argument(
+        '--project',
+        type=int,
+        default=argparse.SUPPRESS,
+        help='核对配置的项目 ID 并要求新导出，禁止回退旧包',
+    )
     export = commands.add_parser('export', help='导出词条', description='导出词条')
     export.add_argument('--output', metavar='PATH', help='指定导出目录')
     build = commands.add_parser(

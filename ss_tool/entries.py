@@ -100,9 +100,19 @@ def _snapshot(project, fid):
     total = None
     while True:
         query = urlencode(dict(file=fid, mode=4, orderBy='id', pageSize=100, page=page))
-        data = _request('GET', f'/projects/{project}/strings?{query}')
+        path = f'/projects/{project}/strings?{query}'
+        try:
+            data = _request('GET', path)
+        except RuntimeError as exc:
+            raise RuntimeError(f'读取平台文件第 {page} 页失败：{exc}') from exc
         if total is None:
             total = data['rowCount']
+        if page == 1 or page % 10 == 0 or page == data['pageCount']:
+            print(
+                f'正在核对平台文件（含隐藏项）：第 {page}/{data["pageCount"]} 页，'
+                f'共 {total} 条',
+                flush=True,
+            )
         if (
             data['page'] != page
             or total != data['rowCount']
@@ -188,7 +198,8 @@ def _local_target(repo, operation, file, key, original):
         raise ValueError('请先在有效快照中确认唯一的新增键')
     target = {k: matches[0][k] for k in _FIELDS}
     if (
-        target['original'] != original
+        not target['original'].strip()
+        or (original is not None and target['original'] != original)
         or target['stage'] != 0
         or target['translation'] != ''
     ):
@@ -204,10 +215,11 @@ def maintain(
     project,
     file,
     key,
-    original,
+    original=None,
     journal,
     entry_id=None,
     confirm=None,
+    verify_only=False,
 ):
     if project not in PROJECTS or operation not in ('add', 'delete'):
         raise ValueError('未知项目或操作')
@@ -215,17 +227,24 @@ def maintain(
         not file.strip()
         or not key.strip()
         or len(key) > MAX_STRING_KEY_LENGTH
-        or not original.strip()
+        or (original is not None and not original.strip())
     ):
         raise ValueError('请提供完整文件名、合法键和非空原文')
     if operation == 'delete':
+        if original is None:
+            raise ValueError('删除必须提供 --original 精确原文和 --id 词条 ID')
         _positive_id(entry_id)
     elif entry_id is not None:
         raise ValueError('新增不能指定已有 ID')
-    target = _local_target(repo, operation, file, key, original)
     folder = Path(journal).resolve()
     if any(folder.is_relative_to(root.resolve()) for root in (repo, game)):
         raise ValueError('操作目录必须位于仓库与原版之外')
+    if verify_only:
+        if confirm is not None:
+            raise ValueError('只读复核不能带确认码')
+        _audit(folder, project, file, operation, key, original, entry_id)
+        return
+    target = _local_target(repo, operation, file, key, original)
     if confirm is None:
         if folder.exists():
             raise ValueError('预览请使用全新目录')
@@ -234,6 +253,8 @@ def maintain(
 
     _authorize(project)
     fid = _file_id(project, file)
+    label = '测试' if project == 21794 else '正式'
+    print(f'已核实 jnxyp-agent · {label}项目 {project} · {file}（{fid}）', flush=True)
     before = _snapshot(project, fid)
     for row in before.values():
         if not is_retired(row) and (
@@ -267,10 +288,11 @@ def maintain(
             'plan',
             dict(plan=plan, confirm=code, time=datetime.now(UTC).isoformat()),
         )
-        print(
-            f'仅预览，未写入。请核对 {folder / "plan.json"} 的 target 和文件备份。'
-            f'确认后原命令追加 --confirm {code}'
-        )
+        action = '新增空译' if operation == 'add' else f'永久删除 ID {entry_id}'
+        print(f'仅预览，未写入。{action}：{key}（状态 0）')
+        print(f'原文（含空白）：{json.dumps(target["original"], ensure_ascii=False)}')
+        print(f'请核对目标和文件备份：{folder / "plan.json"}')
+        print(f'确认后在原命令末尾追加：--confirm {code}')
         return
     saved = json.loads(
         (folder / 'plan.json').read_text(encoding='utf-8'),
@@ -286,29 +308,87 @@ def maintain(
     )
     path = f'/projects/{project}/strings'
     try:
-        expected = before.copy()
         if operation == 'add':
             reply = _request('POST', path, dict(target, fileId=fid))
-            _save(folder, 'reply', reply)
-            entry_id = _positive_id(reply['id'])
-            if any(row['id'] == entry_id for row in before.values()):
-                raise ValueError('新增请求返回了已有词条 ID')
-            row = _detail(project, fid, entry_id)
-            if any(row[k] != target[k] for k in _FIELDS):
-                raise ValueError('新增词条回读不一致')
         else:
             reply = _request('DELETE', f'{path}/{entry_id}')
-            _save(folder, 'reply', reply)
-            del expected[key]
-        after = _snapshot(project, fid)
-        _save(folder, 'after', after)
-        if operation == 'add':
-            added = after.pop(key)
-            if added['id'] != entry_id or any(added[k] != target[k] for k in _FIELDS):
-                raise ValueError('新增词条文件回读不一致')
-        if expected != after:
-            raise ValueError('词条列表存在非预期变化')
-        _save(folder, 'verified', dict(time=datetime.now(UTC).isoformat(), id=entry_id))
-    except Exception as exc:
-        raise RuntimeError(f'写入结果未确认，请人工回读，禁止重试：{folder}') from exc
+        _save(folder, 'reply', reply)
+        entry_id = _verify_result(plan, reply, folder)
+    except (Exception, KeyboardInterrupt) as exc:
+        reason = (
+            str(exc)
+            if isinstance(exc, (ValueError, RuntimeError))
+            else type(exc).__name__
+        )
+        raise RuntimeError(
+            f'写入结果未确认（{reason}），禁止重试写入。'
+            f'请将 --confirm 及确认码换成 --verify-only 只读复核：{folder}'
+        ) from exc
     print(f'已回读核对：项目 {project}，文件 {fid}，词条 {entry_id}，日志 {folder}')
+
+
+def _verify_result(plan, reply, folder=None):
+    project, fid, target = plan['project'], plan['fileId'], plan['target']
+    expected = plan['before'].copy()
+    key = target['key']
+    adding = plan['operation'] == 'add'
+    if adding:
+        entry_id = _positive_id(reply['id'])
+        if any(row['id'] == entry_id for row in expected.values()):
+            raise ValueError('新增请求返回了已有词条 ID')
+        row = _detail(project, fid, entry_id)
+    else:
+        entry_id = _positive_id(target['id'])
+        if expected.pop(key)['id'] != entry_id:
+            raise ValueError('删除目标与备份 ID 不符')
+    after = _snapshot(project, fid)
+    if folder is not None:
+        _save(folder, 'after', after)
+    added = after.pop(key, None) if adding else None
+    if expected != after:
+        raise ValueError('词条列表存在非预期变化，请核对文件备份')
+    if adding:
+        if (
+            not added
+            or added['id'] != entry_id
+            or any(added[k] != row[k] for k in _FIELDS)
+        ):
+            raise ValueError('新增词条详情与文件回读不一致')
+        if any(row[k] != target[k] for k in _FIELDS):
+            raise ValueError(
+                f'其余词条一致，但新增 ID {entry_id} 的当前值与预览不一致'
+                f'（状态 {row["stage"]}），请核对编辑历史'
+            )
+    if folder is not None:
+        _save(folder, 'verified', dict(time=datetime.now(UTC).isoformat(), id=entry_id))
+    return entry_id
+
+
+def _audit(folder, project, file, operation, key, original, entry_id):
+    """只读核对，既不重发写请求，也不覆盖当时的核验记录。"""
+
+    def load(name):
+        return json.loads(
+            (folder / name).read_text(encoding='utf-8'),
+            object_pairs_hook=unique_members,
+        )
+
+    if not (folder / 'intent.json').is_file() or not (folder / 'reply.json').is_file():
+        raise ValueError(
+            '没有完整的写入意图和平台回执，无法确认结果。请按键人工查证，禁止重试写入'
+        )
+    plan = load('plan.json')['plan']
+    target = plan['target']
+    if (
+        (plan['agent'], plan['project'], plan['file'], plan['operation'], target['key'])
+        != (_AGENT, project, file, operation, key)
+        or (original is not None and target['original'] != original)
+        or target.get('id') != entry_id
+    ):
+        raise ValueError('复核参数与操作日志不一致')
+    _authorize(project)
+    if _file_id(project, file) != plan['fileId']:
+        raise ValueError('复核文件 ID 与操作日志不一致')
+    print(f'只读复核：项目 {project} · {file} · {key}，不会重发写请求。', flush=True)
+    number = _verify_result(plan, load('reply.json'))
+    print(f'只读复核通过：词条 {number} 当前结果符合预览，其他词条不变。')

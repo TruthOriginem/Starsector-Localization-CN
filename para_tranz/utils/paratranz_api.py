@@ -4,15 +4,12 @@ import re
 import stat
 import time
 import zipfile
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from para_tranz import config as _config
-from para_tranz.utils.util import make_logger
-
-logger = make_logger('ParaTranzAPI')
 
 _BASE_URL = 'https://paratranz.cn/api'
 _POLL_INTERVAL = 10  # 轮询间隔（秒）
@@ -44,50 +41,52 @@ def _is_reparse_point(path: Path) -> bool:
 
 def _request(path: str, method: str = 'GET') -> dict:
     req = Request(f'{_BASE_URL}{path}', method=method)
-    req.add_header('Authorization', f'Bearer {_api_key()}')
-    with urlopen(req) as resp:
+    req.add_unredirected_header('Authorization', f'Bearer {_api_key()}')
+    with urlopen(req, timeout=120) as resp:
         data = resp.read()
         return json.loads(data) if data else {}
 
 
-def _get_artifact() -> dict:
-    response = _request(f'/projects/{_project_id()}/artifacts')
-    # ParaTranz 旧版接口直接返回最新 artifact；新版返回按时间倒序的分页列表。
-    # 在这里统一成单个 artifact，避免轮询一直读不到顶层 createdAt 而等待到超时。
-    results = response.get('results')
-    if isinstance(results, list):
-        return results[0] if results else {}
-    return response
-
-
-def _trigger_export() -> bool:
-    """触发平台导出。返回 True 表示触发成功，False 表示权限不足。"""
+def _new_artifact(project: int, *, required: bool) -> int | None:
+    """以平台任务时间判断新鲜度，不依赖本机时钟；锁定通过核对的导出 ID。"""
+    base = f'/projects/{project}/artifacts'
     try:
-        _request(f'/projects/{_project_id()}/artifacts', method='POST')
-        logger.info('已触发平台导出')
-        return True
-    except HTTPError as e:
-        if e.code in (401, 403):
-            logger.info('当前用户无管理员权限，跳过触发导出，将直接下载最新导出文件')
-            return False
-        raise
-
-
-def _poll_until_new_artifact(trigger_time: datetime) -> bool:
-    """轮询直到出现比 trigger_time 更新的 artifact。超时返回 False。"""
-    logger.info(f'等待平台导出完成（最多 {_POLL_TIMEOUT} 秒）...')
+        job = _request(base, method='POST')
+    except HTTPError as exc:
+        if exc.code != 403:
+            raise
+        if required:
+            raise ValueError(
+                f'无权触发项目 {project} 的新导出，已停止，未使用旧包'
+            ) from None
+        print('没有导出权限，将下载已有导出，可能不包含最近修改。', flush=True)
+        return None
+    if job.get('project') != project or not job.get('createdAt'):
+        raise ValueError('平台导出任务缺少时间或项目不符，已停止同步')
+    start = datetime.fromisoformat(job['createdAt'])
+    print(f'等待平台导出（最多 {_POLL_TIMEOUT} 秒）…', flush=True)
     deadline = time.monotonic() + _POLL_TIMEOUT
     while time.monotonic() < deadline:
-        artifact = _get_artifact()
-        created_at_str = artifact.get('createdAt', '')
-        if created_at_str:
-            created_at = datetime.fromisoformat(created_at_str.replace('Z', '+00:00'))
-            if created_at > trigger_time:
-                logger.info('导出已完成')
-                return True
+        response = _request(base)
+        results = response.get('results')
+        artifact = (
+            (results[0] if results else {}) if isinstance(results, list) else response
+        )
+        if (
+            artifact.get('createdAt')
+            and datetime.fromisoformat(artifact['createdAt']) >= start
+        ):
+            number = artifact.get('id')
+            if (
+                artifact.get('project') != project
+                or type(number) is not int
+                or number <= 0
+            ):
+                raise ValueError('平台导出项目或编号不符，已停止同步')
+            print(f'已生成导出 #{number}，正在下载…', flush=True)
+            return number
         time.sleep(_POLL_INTERVAL)
-    logger.error(f'等待导出超时（{_POLL_TIMEOUT} 秒）')
-    return False
+    raise RuntimeError('等待平台新导出超时，未使用旧包，请检查平台导出任务')
 
 
 def _parse_member_parts(member: zipfile.ZipInfo) -> tuple[bool, list[str]]:
@@ -183,41 +182,23 @@ def _extract_zip(zip_bytes: bytes, dest: Path) -> None:
                     stream.write(data)
 
 
-def _download_and_extract(dest: Path) -> None:
-    """下载导出 zip 并安全解压到目标目录。"""
-    target_dir = Path(dest)
-    logger.info('正在下载导出文件...')
-    req = Request(f'{_BASE_URL}/projects/{_project_id()}/artifacts/download')
-    req.add_header('Authorization', f'Bearer {_api_key()}')
-    with urlopen(req) as resp:
-        zip_bytes = resp.read()
-    logger.info(f'下载完成（{len(zip_bytes) / 1024:.1f} KB），正在解压...')
-    _extract_zip(zip_bytes, target_dir)
-    logger.info(f'已解压到 {target_dir}')
-
-
-def download_paratranz_export(dest: Path) -> bool:
-    """
-    从 ParaTranz 平台下载项目导出文件并解压到目标目录。
-
-    流程：
-    1. 尝试触发导出（需要管理员权限）
-    2. 若触发成功，轮询等待新导出完成后下载
-    3. 若权限不足，直接下载最新已有导出
-    4. 安全校验并解压到目标目录
-
-    返回是否成功。
-    """
-    if not _project_id() or not _api_key():
-        logger.error(
-            '未配置 PARATRANZ_PROJECT_ID 或 PARATRANZ_API_KEY，请检查 .env 文件'
-        )
-        return False
-
-    trigger_time = datetime.now(timezone.utc)
-    triggered = _trigger_export()
-    if triggered and not _poll_until_new_artifact(trigger_time):
-        return False
-
-    _download_and_extract(dest=dest)
+def download_paratranz_export(dest: Path, *, project: int | None = None) -> bool:
+    """指定项目时要求配置匹配且导出成功；未指定时允许只读用户获取已有导出。"""
+    configured = _project_id()
+    if configured <= 0 or not _api_key():
+        raise ValueError('请配置 PARATRANZ_PROJECT_ID 和 PARATRANZ_API_KEY')
+    if project is not None and project != configured:
+        raise ValueError(f'指定项目 {project} 与配置的 {configured} 不一致，未访问平台')
+    print(
+        f'在线同步：ParaTranz 项目 {configured}，校验通过后将更新本地快照和汉化文本。',
+        flush=True,
+    )
+    number = _new_artifact(configured, required=project is not None)
+    suffix = '' if number is None else f'?id={number}'
+    req = Request(f'{_BASE_URL}/projects/{configured}/artifacts/download{suffix}')
+    # 平台可能重定向到签名下载地址，不向对象存储转发凭据。
+    req.add_unredirected_header('Authorization', f'Bearer {_api_key()}')
+    with urlopen(req, timeout=120) as resp:
+        data = resp.read()
+    _extract_zip(data, Path(dest))
     return True
