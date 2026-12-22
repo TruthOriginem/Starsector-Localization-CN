@@ -1,0 +1,23 @@
+tiny	2	0	obf	intermediary
+c	com/fs/starfarer/api/impl/campaign/CoreScript	shadow/starfarer_api/class_000054
+	m	(I)V	reportEconomyTick	method_000092
+c	com/fs/starfarer/api/impl/campaign/econ/impl/ItemEffectsRepo$1$12	shadow/starfarer_api/class_000138
+	m	(Lcom/fs/starfarer/api/campaign/econ/Industry;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/SpecialItemData;Lcom/fs/starfarer/api/campaign/econ/InstallableIndustryItemPlugin$InstallableItemDescriptionMode;Ljava/lang/String;F)V	addItemDescriptionImpl	method_000312
+c	com/fs/starfarer/api/impl/campaign/econ/impl/Waystation	shadow/starfarer_api/class_000159
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/econ/Industry$AICoreDescriptionMode;)V	addAlphaCoreDescription	method_000369
+c	com/fs/starfarer/api/impl/campaign/intel/PromoteOfficerIntel	shadow/starfarer_api/class_000222
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	createSmallDescription	method_000546
+c	com/fs/starfarer/api/impl/campaign/intel/events/PiracyRespiteScript	shadow/starfarer_api/class_000328
+	m	()V	sendExpiredMessage	method_000847
+c	com/fs/starfarer/api/impl/campaign/intel/events/ttcr/TriTachyonCommerceRaiding	shadow/starfarer_api/class_000379
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/comm/IntelInfoPlugin$ListInfoMode;ZLjava/awt/Color;F)V	addBulletPoints	method_000933
+c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/Objectives$2	shadow/starfarer_api/class_000575
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/CargoAPI;Lcom/fs/starfarer/api/campaign/CargoStackAPI;ZLcom/fs/starfarer/api/campaign/CargoAPI;)V	recreateTextPanel	method_001514
+c	com/fs/starfarer/api/impl/campaign/skills/DerelictContingent$Level0	shadow/starfarer_api/class_000668
+	m	()Ljava/lang/String;	getString	method_001652
+c	com/fs/starfarer/api/impl/campaign/skills/FieldRepairs$Level5B	shadow/starfarer_api/class_000691
+	m	(F)Ljava/lang/String;	getEffectDescription	method_001676
+c	com/fs/starfarer/api/impl/campaign/skills/PolarizedArmor$Level0	shadow/starfarer_api/class_000780
+	m	()Ljava/lang/String;	getString	method_001787
+c	com/fs/starfarer/api/impl/campaign/skills/WolfpackTactics$Level1A	shadow/starfarer_api/class_000853
+	m	(F)Ljava/lang/String;	getEffectDescription	method_001869

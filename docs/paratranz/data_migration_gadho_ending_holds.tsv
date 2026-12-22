@@ -1,0 +1,8 @@
+rule_id	scope	disposition	control_witness	note
+gaDHOendingHeBelievesOut	exit_rule	frozen_commented_lastword	$global.gaDHO_completed = true; Call $global.gaDHO_ref updateStage; $ignorePlayerCommRequests = true 7; #FireBest gaDHOendingLastWord	退出控制保持原版且不重开已写入的 LastWord
+gaDHOendingHeBelievesOutAbyss	exit_rule	frozen_commented_lastword	$global.gaDHO_completed = true; Call $global.gaDHO_ref updateStage; $ignorePlayerCommRequests = true 7; #FireBest gaDHOendingLastWord	深渊优先退出控制保持原版且不重开已写入的 LastWord
+gaDHOendingWrapUp3b	exit_rule	frozen_commented_lastword	$global.gaDHO_completed = true; Call $global.gaDHO_ref updateStage; $ignorePlayerCommRequests = true 7; #FireBest gaDHOendingLastWord	收尾退出控制保持原版且不重开已写入的 LastWord
+gaDHOendingWrapUp3bAbyss	exit_rule	frozen_commented_lastword	$global.gaDHO_completed = true; Call $global.gaDHO_ref updateStage; $ignorePlayerCommRequests = true 7; #FireBest gaDHOendingLastWord	深渊优先收尾退出控制保持原版且不重开已写入的 LastWord
+gaDHOendingLastWordA..E	unreachable_bucket	already_written_never_reopened	trigger=gaDHOendingLastWord; 0 non-comment callers in 10627 rules	既有 5 条 LastWord 译文保持原样，守卫禁止取消注释或重新派发
+ZGRpostGADHOconfrontOpt	zgr_unlock	control_frozen	PopulateOptions ($id==glamor_rotanev, $global.gaDHO_elekRevealedZGRasPatron)	原版解锁条件与后续选项保持不变，原生探针已实测触发
+gaDHOvisitElek*;gaDHOabyssEnd*	adjacent_clusters	separated_untouched	control fields == stock; 0 writes in this batch	与 visitElek、abyssEnd 明确切开，本批零改动

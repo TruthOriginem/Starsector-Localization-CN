@@ -1,0 +1,5 @@
+legacy_key	conditions	stable_script
+rules.csv#bairdIntro_outro2$text	$option == bairdIntro_outro2	EndConversation NO_CONTINUE
+rules.csv#gaMeetingEnd$text	$option == gaMeetingEnd	EndConversation NO_CONTINUE
+rules.csv#npcCommsDecline$text	$option == declineNPCComm	EndConversation
+rules.csv#sdtuMercSeeRao$text	$option == sdtu_mercSeeRao	EndConversation NO_CONTINUE

@@ -1,0 +1,15 @@
+key	RC9原指令	状态	验证落点
+starfarer_obf.jar#002967	getRequirementsText @180	已验证：JRE需求分支	与002968合成中文整句，花费分支字段@187
+starfarer_obf.jar#002968	getRequirementsText @184	已验证：JRE需求分支	并入正文，不保留独立后缀；正文含一次故事点
+starfarer_obf.jar#002969	getRequirementsText @195	已验证：真实Highlights与匹配器	@199收到故事点和故事选项色；槽0覆盖正文索引5..7
+starfarer_obf.jar#002970	getRequirementsText @246	已验证：JRE需求分支	较早的无故事点分支，字段@253、负色@256、@258返回
+starfarer_obf.jar#002971	getRequirementsText @250	已验证：JRE需求分支	并入较早分支整句；高亮数组为空
+starfarer_obf.jar#002977	getRequirementsText @308	已验证：JRE需求分支	走末尾回退，字段@315、负色@318、@320返回
+starfarer_obf.jar#002978	getRequirementsText @312	已验证：JRE需求分支	并入末尾回退整句；高亮数组为空
+starfarer_obf.jar#002984	int.class @186	已验证：JRE捕获构造实参	计数构件构造调用@192收到标题故事点，第二文字参数仍为空、原两色保留；未绘制
+starfarer_obf.jar#002996	ÕØ0000 @54	已验证：JRE捕获对话框正文	第一段送达原@81调用边界，嵌入故事点，保留未获额外经验表述
+starfarer_obf.jar#002997	ÕØ0000 @58	已验证：JRE捕获对话框正文	并入第一段、无孤立花括号，保留第一处LF-LF
+starfarer_obf.jar#002998	ÕØ0000 @60	已验证：JRE捕获对话框正文	第二段送达原@81调用边界，保留取消分配的精英技能再次升级免费语义
+starfarer_obf.jar#002999	ÕØ0000 @64	已验证：JRE捕获对话框正文	并入第二段、无孤立花括号，保留第二处LF-LF
+starfarer_obf.jar#003003	ÕØ0000 @105	已验证：真实匹配器槽0	高亮输入故事点，正文索引12..14、颜色槽0故事选项色
+starfarer_obf.jar#003004	ÕØ0000 @116	已验证：真实匹配器槽1	高亮输入故事点，正文索引46..48、颜色槽1故事选项色；未重复命中第一处

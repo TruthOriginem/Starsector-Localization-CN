@@ -1,0 +1,398 @@
+{
+  "batch": "B5_pending_script_SetTooltip_only_and_HL",
+  "total_candidates": 47,
+  "approved_count": 39,
+  "held_count": 8,
+  "approved": [
+    {
+      "index": 827,
+      "key": "rules.csv#marketAddOptionRepair1$script",
+      "id": "marketAddOptionRepair1",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetTooltip marketRepair \"Full repairs require $global.repairSupplyCost supplies. $player.supplies supplies are available.\"\nSetTooltipHighlightColors marketRepair buttonShortcut buttonShortcut\nSetTooltipHighlights marketRepair $global.repairSupplyCost $player.supplies\nSetShortcut marketRepair \"A\" true",
+      "translation": "SetTooltip marketRepair \"完全维修需要消耗 $global.repairSupplyCost 补给。你有 $player.supplies 补给可用。\"\nSetTooltipHighlightColors marketRepair buttonShortcut buttonShortcut\nSetTooltipHighlights marketRepair $global.repairSupplyCost $player.supplies\nSetShortcut marketRepair \"A\" true"
+    },
+    {
+      "index": 829,
+      "key": "rules.csv#marketAddOptionRepair2$script",
+      "id": "marketAddOptionRepair2",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetTooltip marketRepair \"Your $shipOrFleet does not require any repairs.\"\nSetShortcut marketRepair \"A\" true\nSetEnabled marketRepair false",
+      "translation": "SetTooltip marketRepair \"你的$shipOrFleet不需要维修。\"\nSetShortcut marketRepair \"A\" true\nSetEnabled marketRepair false"
+    },
+    {
+      "index": 831,
+      "key": "rules.csv#marketAddOptionRepair3$script",
+      "id": "marketAddOptionRepair3",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetTooltip marketRepair \"Full repairs require $repairSupplyCost supplies. Only $supplies supplies are available.\"\nSetTooltipHighlightColors marketRepair buttonShortcut buttonShortcut\nSetTooltipHighlights marketRepair $global.repairSupplyCost $player.supplies\nSetShortcut marketRepair \"A\" true\nSetEnabled marketRepair false",
+      "translation": "SetTooltip marketRepair \"完全维修需要消耗 $repairSupplyCost 补给。你只有 $supplies 补给可用。\"\nSetTooltipHighlightColors marketRepair buttonShortcut buttonShortcut\nSetTooltipHighlights marketRepair $global.repairSupplyCost $player.supplies\nSetShortcut marketRepair \"A\" true\nSetEnabled marketRepair false"
+    },
+    {
+      "index": 837,
+      "key": "rules.csv#marketOptionRepairAll$script",
+      "id": "marketOptionRepairAll",
+      "subcat": "script_SetTooltip_only",
+      "source": "RepairAll\nSetTextHighlights $global.repairSupplyCost\nSetEnabled marketRepair false\nSetTooltip marketRepair \"Your $shipOrFleet does not require any repairs.\"",
+      "translation": "RepairAll\nSetTextHighlights $global.repairSupplyCost\nSetEnabled marketRepair false\nSetTooltip marketRepair \"你的$shipOrFleet不需要修理。\""
+    },
+    {
+      "index": 1204,
+      "key": "rules.csv#customsInspectionConvStart$script",
+      "id": "customsInspectionConvStart",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetTooltip ciAgree \"The scan will compute the value of your fleets and the goods it's carrying, and a toll will be assessed.\\n\\nIf your $shipOrFleet is carrying illegal goods, there's a chance these will be detected. The chance is lower if you're also carrying legal goods, and if your relationship with the faction is positive. If contraband is detected, it will be confiscated, and a fine will be assessed.\"",
+      "translation": "SetTooltip ciAgree \"扫描将计算你舰队及其所载货物的价值，并据此征收关税。\\n\\n如果你的$shipOrFleet载有违禁品，则有可能会被发现。如果你同时也载有合法货物，并且你与该势力关系良好，那么违禁品被发现的几率就会降低。如果违禁品被发现，则将被没收并被处以罚款。\""
+    },
+    {
+      "index": 1248,
+      "key": "rules.csv#ngcPickSecondShip$script",
+      "id": "ngcPickSecondShip",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetTooltip ngcKite \"The Kite-class is a light and nimble ship with limited armament.\\n\\nNot capable of doing much damage itself, it is however capable of being a persistent distraction, especially in the hands of an officer with the right set of defensive skills.\"\nSetTooltip ngcShepherd \"The Shepherd is not a combat ship, being both slow and fragile, although its drones are capable of providing decent support to another ship.\\n\\nIts true value, however, lies in a generous cargo hold and numerous salvaging-and-surveying-oriented hull features.\\n\\nIts cargo of heavy machinery is also useful in running salvage and surveying operations.\"",
+      "translation": "SetTooltip ngcKite \"风筝-级 是一种轻便灵活但武装有限的穿梭机。\\n\\n它本身并不能造成很大的伤害，但是它能够持续地扰乱敌人的注意力，特别是在擅长防御技能的军官掌控之下时。\"\nSetTooltip ngcShepherd \"牧羊人-级 不是一艘战舰，它缓慢而脆弱，不过它的无人机能够为其他舰船提供一些支援。\\n\\n然而它真正的价值在于其宽敞的货舱和多个有利于打捞/探测的船体特性上。\\n\\n其携带的重型机械也能运用至打捞与探测作业中。\""
+    },
+    {
+      "index": 1252,
+      "key": "rules.csv#ngcDifficulty$script",
+      "id": "ngcDifficulty",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetTooltip ngcEasy \"- Your ships take 25% less damage\\n- Sensor range increased by 500 units\\n- Salvage increased by 50%\"\nSetTooltipHighlightColors ngcEasy hColor hColor hColor\nSetTooltipHighlights ngcEasy \"25%\" \"500\" \"50%\"\nSetTooltip ngcNormal \"Default settings balanced for a challenging experience.\"",
+      "translation": "SetTooltip ngcEasy \"- 你的舰船获得 25% 的伤害减免\\n- 探测范围增加 500 单位\\n- 打捞收益增加 50%\"\nSetTooltipHighlightColors ngcEasy hColor hColor hColor\nSetTooltipHighlights ngcEasy \"25%\" \"500\" \"50%\"\nSetTooltip ngcNormal \"经过平衡的默认设置，能带来充满挑战的游戏体验。\""
+    },
+    {
+      "index": 2061,
+      "key": "rules.csv#lppHesperusShrineOptionCheck$script",
+      "id": "lppHesperusShrineOptionCheck",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetEnabled lpp_hesperusVisitStart false\nSetTooltip lpp_hesperusVisitStart \"You have been declared unwelcome by the Knights of Ludd. The heavy batteries of Hesperus track your $shipOrFleet, discouraging casual visitation.\"",
+      "translation": "SetEnabled lpp_hesperusVisitStart false\nSetTooltip lpp_hesperusVisitStart \"你已被卢德骑士团列为不受欢迎者。Hesperus 的重型炮台正锁定你的$shipOrFleet，谢绝随意造访。\""
+    },
+    {
+      "index": 2949,
+      "key": "rules.csv#LKEbornanewPrepMarinesOff$script",
+      "id": "LKEbornanewPrepMarinesOff",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetTooltip lke_prepMarines \"Requires at least 6 marines.\"\nSetTooltipHighlights lke_prepMarines 6\nSetEnabled lke_prepMarines false",
+      "translation": "SetTooltip lke_prepMarines \"需要至少 6 名陆战队员。\"\nSetTooltipHighlights lke_prepMarines 6\nSetEnabled lke_prepMarines false"
+    },
+    {
+      "index": 3333,
+      "key": "rules.csv#BFFImmBornBuyerOptHubB2$script",
+      "id": "BFFImmBornBuyerOptHubB2",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetTooltip bffi_mmBornBuyerPoor \"It's a waste of money, $global.jethroName.\"",
+      "translation": "SetTooltip bffi_mmBornBuyerPoor \"这是在浪费钱，$global.jethroName。\""
+    },
+    {
+      "index": 3336,
+      "key": "rules.csv#BFFImmBornBuyerOptHubC$script",
+      "id": "BFFImmBornBuyerOptHubC",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetTooltip bffi_mmBornBuyerColony \"Owning a colony would demonstrate capital investment that might be leveraged in business dealings.\" ",
+      "translation": "SetTooltip bffi_mmBornBuyerColony \"拥有一块殖民地代表着一笔庞大的资本投资，这在商业交易中可以成为你的重要筹码。\""
+    },
+    {
+      "index": 3420,
+      "key": "rules.csv#BFFIapStartOptionRaidCheck2$script",
+      "id": "BFFIapStartOptionRaidCheck2",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetEnabled bffi_attendPartyIntro1 false\nSetTooltip bffi_attendPartyIntro1 \"You need at least 100 marines in order to execute the raid on Menes Yaribay's compound.\"\nSetTooltipHighlights 100",
+      "translation": "SetEnabled bffi_attendPartyIntro1 false\nSetTooltip bffi_attendPartyIntro1 \"你至少需要 100 名陆战队员对 Menes Yaribay 的据点发动劫掠。\"\nSetTooltipHighlights 100"
+    },
+    {
+      "index": 3836,
+      "key": "rules.csv#BFFIulmusPrestart3$script",
+      "id": "BFFIulmusPrestart3",
+      "subcat": "script_SetTooltip_only",
+      "source": "ShowLargePlanet\nSetTooltip bffi_ulmusPondYouBad \"Due to his criminal background, $global.jethroName must be familiar with the art of intimidation. He would perform the role well.\"\nSetTooltip bffi_ulmusPondMeBad \"In consideration of his criminal background, you don't want to put $global.jethroName back into playing a role he's worked so hard to leave behind.\"",
+      "translation": "ShowLargePlanet\nSetTooltip bffi_ulmusPondYouBad \"鉴于 $global.jethroName 有过前科，想必他深谙威逼胁迫之道。这个角色他定能胜任。\"\nSetTooltip bffi_ulmusPondMeBad \"鉴于 $global.jethroName 的案底，你不会愿意让他重蹈覆辙，去扮演那个他好不容易才摆脱的角色。\""
+    },
+    {
+      "index": 4099,
+      "key": "rules.csv#BFFIpsRuseNiceAoptCheck$script",
+      "id": "BFFIpsRuseNiceAoptCheck",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetEnabled bffi_psRuseNiceA false\nSetTooltip bffi_psRuseNiceA \"Requires 50,000 credits.\"\nSetTooltipHighlights bffi_psRuseNiceA 50,000",
+      "translation": "SetEnabled bffi_psRuseNiceA false\nSetTooltip bffi_psRuseNiceA \"需要 50,000 星币\"\nSetTooltipHighlights bffi_psRuseNiceA 50,000"
+    },
+    {
+      "index": 4594,
+      "key": "rules.csv#dstr_updateCrewOption$script",
+      "id": "dstr_updateCrewOption",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetTooltip dstrCrew \"Your $shipOrFleet does not have room to take on any more crew.\"\nSetEnabled dstrCrew false",
+      "translation": "SetTooltip dstrCrew \"你的$shipOrFleet没有足够的空间来接纳这些船员。\"\nSetEnabled dstrCrew false"
+    },
+    {
+      "index": 6857,
+      "key": "rules.csv#gaATGluddicScanSupplyCheck$script",
+      "id": "gaATGluddicScanSupplyCheck",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetEnabled gaATG_luddicScan32 false\nSetTooltip gaATG_luddicScan32  \"You do not have enough supplies.\"",
+      "translation": "SetEnabled gaATG_luddicScan32 false\nSetTooltip gaATG_luddicScan32 \"你没有足够的补给。\""
+    },
+    {
+      "index": 7429,
+      "key": "rules.csv#gaDataNotEnoughSuppliesForDistraction$script",
+      "id": "gaDataNotEnoughSuppliesForDistraction",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetEnabled gaData_getAvoidCombat false\nSetTooltip gaData_getAvoidCombat \"Requires 10 supplies. You have $player.supplies supplies.\"\nSetTooltipHighlights gaData_getAvoidCombat 10 $player.supplies\nSetTooltipHighlightColors gaData_getAvoidCombat highlight bad",
+      "translation": "SetEnabled gaData_getAvoidCombat false\nSetTooltip gaData_getAvoidCombat \"需要 10 补给。你拥有 $player.supplies 补给。\"\nSetTooltipHighlights gaData_getAvoidCombat 10 $player.supplies\nSetTooltipHighlightColors gaData_getAvoidCombat highlight bad"
+    },
+    {
+      "index": 7798,
+      "key": "rules.csv#gaOpPlanetRogueAICanNotRaid$script",
+      "id": "gaOpPlanetRogueAICanNotRaid",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetTooltip gaOp_raid \"Requires at least 5 marines.\"\nSetTooltipHighlights gaOp_raid 5\nSetEnabled gaOp_raid false",
+      "translation": "SetTooltip gaOp_raid \"需要至少 5 名陆战队员。\"\nSetTooltipHighlights gaOp_raid 5\nSetEnabled gaOp_raid false"
+    },
+    {
+      "index": 8758,
+      "key": "rules.csv#LOCRMofferTransportColonyCheck$script",
+      "id": "LOCRMofferTransportColonyCheck",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetEnabled locrm_myColony false\nSetTooltip locrm_myColony \"Requires that you have at least one colony.\"",
+      "translation": "SetEnabled locrm_myColony false\nSetTooltip locrm_myColony \"需要你至少有一个殖民地。\""
+    },
+    {
+      "index": 8834,
+      "key": "rules.csv#LOCRPraidCheck$script",
+      "id": "LOCRPraidCheck",
+      "subcat": "script_SetTooltip_and_Highlights",
+      "source": "SetEnabled locrp_raidStart false\nSetTooltip locrp_raidStart \"You don't have enough marines to take on the pirates. ($player.marines of 3 required)\"\nSetTooltipHighlights locrp_raidStart \"$player.marines of 3\"\nSetTooltipHighlightColors locrp_raidStart highlight bad",
+      "translation": "SetEnabled locrp_raidStart false\nSetTooltip locrp_raidStart \"你没有足够的陆战队员来拿下这帮海盗 (你有 $player.marines / 3 名)\"\nSetTooltipHighlights locrp_raidStart \"$player.marines / 3\"\nSetTooltipHighlightColors locrp_raidStart highlight bad"
+    },
+    {
+      "index": 8851,
+      "key": "rules.csv#LOCRPofferTransportCheckA$script",
+      "id": "LOCRPofferTransportCheckA",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetEnabled locrp_transportShuttle false\nSetTooltip locrp_transportShuttle \"You don't have enough crew accomodations to transport the miners. ($player.crewRoomStr of 54 required)\"\nSetTooltipHighlights locrp_transportShuttle $player.crewRoomStr 54\nSetTooltipHighlightColors locrp_transportShuttle highlight bad\nSetEnabled locrp_transportNoRoom true",
+      "translation": "SetEnabled locrp_transportShuttle false\nSetTooltip locrp_transportShuttle \"你没有足够的船员宿舍来转移矿工们 (你有 $player.crewRoomStr / 54 个)\"\nSetTooltipHighlights locrp_transportShuttle $player.crewRoomStr 54\nSetTooltipHighlightColors locrp_transportShuttle highlight bad\nSetEnabled locrp_transportNoRoom true"
+    },
+    {
+      "index": 8920,
+      "key": "rules.csv#LOCRLFmissionBringNewsMaybe$script",
+      "id": "LOCRLFmissionBringNewsMaybe",
+      "subcat": "script_SetTooltip_and_Highlights",
+      "source": "SetTooltip locrlf_bringNewsPath \"Why should the Church claim new recruits ripe for the light of the Luddic Path?\"\nSetTooltipHighlights locrlf_bringNewsPath \"Luddic Path\"\nSetTooltipHighlightColors locrlf_bringNewsPath luddic_path",
+      "translation": "SetTooltip locrlf_bringNewsPath \"为什么教会要宣称新教徒已经准备好接受 卢德左径 的指引？\"\nSetTooltipHighlights locrlf_bringNewsPath \"卢德左径\"\nSetTooltipHighlightColors locrlf_bringNewsPath luddic_path"
+    },
+    {
+      "index": 8923,
+      "key": "rules.csv#LOCRLsayLuddicOpt$script",
+      "id": "LOCRLsayLuddicOpt",
+      "subcat": "script_SetTooltip_and_Highlights",
+      "source": "SetTooltip locrl_sayPather \"Perhaps these heretics' faith may be turned to a truer path; the Luddic Path\"\nSetTooltipHighlights locrl_sayPather \"Luddic Path\"\nSetTooltipHighlightColors locrl_sayPather luddic_path",
+      "translation": "SetTooltip locrl_sayPather \"也许这些异端可以转向 卢德左径 的真正道途\"\nSetTooltipHighlights locrl_sayPather \"卢德左径\"\nSetTooltipHighlightColors locrl_sayPather luddic_path"
+    },
+    {
+      "index": 8925,
+      "key": "rules.csv#LOCRLsayChurchOpt$script",
+      "id": "LOCRLsayChurchOpt",
+      "subcat": "script_SetTooltip_and_Highlights",
+      "source": "SetTooltip locrl_sayChurch \"Perhaps these souls can be saved by returning them to the embrace of the Church of Galactic Redemption\"\nSetTooltipHighlights locrl_sayChurch \"Church of Galactic Redemption\"\nSetTooltipHighlightColors locrl_sayChurch luddic_church",
+      "translation": "SetTooltip locrl_sayChurch \"只要重新回到 银河救赎教会 的怀抱，这些灵魂也许还可以被拯救\"\nSetTooltipHighlights locrl_sayChurch \"银河救赎教会\"\nSetTooltipHighlightColors locrl_sayChurch luddic_church"
+    },
+    {
+      "index": 8932,
+      "key": "rules.csv#LOCRLhubOfferTransportCheckOpt$script",
+      "id": "LOCRLhubOfferTransportCheckOpt",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetEnabled locrl_offerTransport false\nSetTooltip locrl_offerTransport \"You do not have room for an additional 198 crew.\"\nSetTooltipHighlights locrl_offerTransport 198\nSetTooltipHighlightColors locrl_offerTransport highlight bad\nSetEnabled locrl_offerTransportChurch false\nSetTooltip locrl_offerTransportChurch \"You do not have room for an additional 198 crew.\"\nSetTooltipHighlights locrl_offerTransportChurch 198\nSetTooltipHighlightColors locrl_offerTransportChurch highlight bad\nSetEnabled locrl_offerTransportKnights false\nSetTooltip locrl_offerTransportKnights \"You do not have room for an additional 198 crew.\"\nSetTooltipHighlights locrl_offerTransportKnights 198\nSetTooltipHighlightColors locrl_offerTransportKnights highlight bad\nSetEnabled locrl_offerTransportPath false\nSetTooltip locrl_offerTransportPath \"You do not have room for an additional 198 crew.\"\nSetTooltipHighlights locrl_offerTransportPath 198\nSetTooltipHighlightColors locrl_offerTransportPath highlight bad\nSetEnabled locrl_offerTransportColony false\nSetTooltip locrl_offerTransportColony \"You do not have room for an additional 198 crew.\"\nSetTooltipHighlights locrl_offerTransportColony 198\nSetTooltipHighlightColors locrl_offerTransportColony highlight bad",
+      "translation": "SetEnabled locrl_offerTransport false\nSetTooltip locrl_offerTransport \"你没有足够的船员宿舍来容纳新增加的 198 人。\"\nSetTooltipHighlights locrl_offerTransport 198\nSetTooltipHighlightColors locrl_offerTransport highlight bad\nSetEnabled locrl_offerTransportChurch false\nSetTooltip locrl_offerTransportChurch \"你没有足够的船员宿舍来容纳新增加的 198 人。\"\nSetTooltipHighlights locrl_offerTransportChurch 198\nSetTooltipHighlightColors locrl_offerTransportChurch highlight bad\nSetEnabled locrl_offerTransportKnights false\nSetTooltip locrl_offerTransportKnights \"你没有足够的船员宿舍来容纳新增加的 198 人。\"\nSetTooltipHighlights locrl_offerTransportKnights 198\nSetTooltipHighlightColors locrl_offerTransportKnights highlight bad\nSetEnabled locrl_offerTransportPath false\nSetTooltip locrl_offerTransportPath \"你没有足够的船员宿舍来容纳新增加的 198 人。\"\nSetTooltipHighlights locrl_offerTransportPath 198\nSetTooltipHighlightColors locrl_offerTransportPath highlight bad\nSetEnabled locrl_offerTransportColony false\nSetTooltip locrl_offerTransportColony \"你没有足够的船员宿舍来容纳新增加的 198 人。\"\nSetTooltipHighlights locrl_offerTransportColony 198\nSetTooltipHighlightColors locrl_offerTransportColony highlight bad"
+    },
+    {
+      "index": 9103,
+      "key": "rules.csv#MOTRcrewCheck$script",
+      "id": "MOTRcrewCheck",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetEnabled motr_accept false\nSetTooltip motr_accept \"Requires at least $motr_numberOfMarines free crew berths.\"",
+      "translation": "SetEnabled motr_accept false\nSetTooltip motr_accept \"需要至少 $motr_numberOfMarines 的空置船员宿舍。\""
+    },
+    {
+      "index": 9141,
+      "key": "rules.csv#rdsmNotEnoughSuppliesForDistraction$script",
+      "id": "rdsmNotEnoughSuppliesForDistraction",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetEnabled rdsm_getAvoidCombat false\nSetTooltip rdsm_getAvoidCombat \"Requires 10 supplies. You have $player.supplies supplies.\"\nSetTooltipHighlights rdsm_getAvoidCombat 10 $player.supplies\nSetTooltipHighlightColors rdsm_getAvoidCombat highlight bad",
+      "translation": "SetEnabled rdsm_getAvoidCombat false\nSetTooltip rdsm_getAvoidCombat \"需要 10 单位补给，你有 $player.supplies 单位补给。\"\nSetTooltipHighlights rdsm_getAvoidCombat 10 $player.supplies\nSetTooltipHighlightColors rdsm_getAvoidCombat highlight bad"
+    },
+    {
+      "index": 9587,
+      "key": "rules.csv#raoAskDiktatMerc3$script",
+      "id": "raoAskDiktatMerc3",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetTooltip rao_askDiktatMerc4c \"It's all about the money.\"",
+      "translation": "SetTooltip rao_askDiktatMerc4c \"一切都是为了钱。\""
+    },
+    {
+      "index": 10439,
+      "key": "rules.csv#sdtuRamPrepMarinesOff$script",
+      "id": "sdtuRamPrepMarinesOff",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetTooltip sdtu_prepMarines \"Requires at least 6 marines.\"\nSetTooltipHighlights sdtu_prepMarines 6\nSetEnabled sdtu_prepMarines false",
+      "translation": "SetTooltip sdtu_prepMarines \"需要至少 6 名陆战队员。\"\nSetTooltipHighlights sdtu_prepMarines 6\nSetEnabled sdtu_prepMarines false"
+    },
+    {
+      "index": 10847,
+      "key": "rules.csv#sdtuUmbraImoinuWarning$script",
+      "id": "sdtuUmbraImoinuWarning",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetEnabled sdtu_umbraAskAgent false\nSetEnabled sdtu_umbraTrickVIP false\nSetTooltip sdtu_umbraAskAgent \"Imoinu Kato has almost certainly warned $himOrHer about you.\"\nSetTooltip sdtu_umbraTrickVIP \"Imoinu Kato has almost certainly warned $himOrHer about you.\"",
+      "translation": "SetEnabled sdtu_umbraAskAgent false\nSetEnabled sdtu_umbraTrickVIP false\nSetTooltip sdtu_umbraAskAgent \"Imoinu Kato 几乎肯定已经警告过$himOrHer关于你的事。\"\nSetTooltip sdtu_umbraTrickVIP \"Imoinu Kato 几乎肯定已经警告过$himOrHer关于你的事。\""
+    },
+    {
+      "index": 10856,
+      "key": "rules.csv#sdtuUmbraAskAgentQM4$script",
+      "id": "sdtuUmbraAskAgentQM4",
+      "subcat": "script_SetTooltip_only",
+      "source": "$global.sdtu_umbraAgentCoop = true\nSetTooltip  sdtu_umbraImoinuAgent4 \"Maybe you can ensure the agent lives through this...\"\nSetTooltip sdtu_umbraImoinuAgent4lie \"Why risk the mission for one double agent?\"",
+      "translation": "$global.sdtu_umbraAgentCoop = true\nSetTooltip  sdtu_umbraImoinuAgent4 \"也许你能确保那名特工活下去...\"\nSetTooltip sdtu_umbraImoinuAgent4lie \"何必为了一个双面特工而让任务徒增风险？\""
+    },
+    {
+      "index": 11755,
+      "key": "rules.csv#ttVIPCounterRaiding$script",
+      "id": "ttVIPCounterRaiding",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetTooltip ttTriTachProblems \"Discuss possible solutions to Tri-Tachyon sending mercenaries to harass your colonies and fleets.\"",
+      "translation": "SetTooltip ttTriTachProblems \"讨论针对 速子科技 派遣佣兵骚扰你殖民地和舰队的可能解决方案。\"",
+      "conditions_rc8": "$isPerson\n!$player.counterRaidedTriTach\n!$player.hasTriTachDeal\n!$player.brokeTriTachDeal\n!HA_CMD isTTCRInProgress\nHA_CMD isTTRaidingPlayerCommerce\n$faction.id == tritachyon\n!$faction.ttProblemsAsked\n$id != arroyo\n$id != sun",
+      "conditions_rc9": "$isPerson\n!$player.counterRaidedTriTach\n!$player.hasTriTachDeal\n!$player.brokeTriTachDeal\n$personFaction.id == tritachyon\n!$faction.ttProblemsAsked\n$id != arroyo\n$id != sun\n$id != glamor_rotanev\n!HA_CMD isTTCRInProgress\nHA_CMD isTTRaidingPlayerCommerce"
+    },
+    {
+      "index": 11759,
+      "key": "rules.csv#ttArroyoCounterRaiding$script",
+      "id": "ttArroyoCounterRaiding",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetTooltip ttTriTachProblems \"Discuss possible solutions to Tri-Tachyon sending mercenaries to harass your colonies and fleets.\"",
+      "translation": "SetTooltip ttTriTachProblems \"讨论针对 速子科技 派遣佣兵骚扰你殖民地和舰队的可能解决方案。\"",
+      "conditions_rc8": "$isPerson\n$id == arroyo\n!$player.counterRaidedTriTach\n!$player.hasTriTachDeal\n!$player.brokeTriTachDeal\n!HA_CMD isTTCRInProgress\nHA_CMD isTTRaidingPlayerCommerce\n!$ttProblemsAsked",
+      "conditions_rc9": "$id == arroyo\n!$player.counterRaidedTriTach\n!$player.hasTriTachDeal\n!$player.brokeTriTachDeal\n!HA_CMD isTTCRInProgress\nHA_CMD isTTRaidingPlayerCommerce\n!$ttProblemsAsked"
+    },
+    {
+      "index": 12344,
+      "key": "rules.csv#pkSentinelHubLeaveCrewCheck$script",
+      "id": "pkSentinelHubLeaveCrewCheck",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetEnabled pk_sentinelLeaveCrew false\nSetTooltip pk_sentinelLeaveCrew \"Requires that your $shipOrFleet have more than 200 crew.\"",
+      "translation": "SetEnabled pk_sentinelLeaveCrew false\nSetTooltip pk_sentinelLeaveCrew \"只有当你的$shipOrFleet内有 200 名以上的船员时，你才能这样做。\""
+    },
+    {
+      "index": 12443,
+      "key": "rules.csv#PKSentinelOutSequenceIntCrewCheck$script",
+      "id": "PKSentinelOutSequenceIntCrewCheck",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetEnabled pk_sentinelLeaveCrewAlt false\nSetTooltip pk_sentinelLeaveCrewAlt \"Requires that your $shipOrFleet have more than 200 crew.\"",
+      "translation": "SetEnabled pk_sentinelLeaveCrewAlt false\nSetTooltip pk_sentinelLeaveCrewAlt \"需要你的$shipOrFleet内拥有 200 名以上的船员。\""
+    },
+    {
+      "index": 12627,
+      "key": "rules.csv#BarLREend$script",
+      "id": "BarLREend",
+      "subcat": "script_SetTooltip_only",
+      "source": "BarCMD leaveBar\nSetEnabled marketVisitBar false\nSetTooltip marketVisitBar \"Local nets report that the administrator has ordered the spacer bars closed for the next shift due to a minor riot.\"",
+      "translation": "BarCMD leaveBar\nSetEnabled marketVisitBar false\nSetTooltip marketVisitBar \"据当地网络报道，由于发生了一场小规模的骚乱，管理员已下令在接下来的几天关闭太空酒吧。\""
+    },
+    {
+      "index": 12628,
+      "key": "rules.csv#BarLREendPirate$script",
+      "id": "BarLREendPirate",
+      "subcat": "script_SetTooltip_only",
+      "source": "BarCMD leaveBar\nSetEnabled marketVisitBar false\nSetTooltip marketVisitBar \"Comms chatter indicates that the portboss has ordered bars closed to outsiders for the next shift due to a minor riot. The form of public punishment which instigators will endure is a topic of much speculation.\"",
+      "translation": "BarCMD leaveBar\nSetEnabled marketVisitBar false\nSetTooltip marketVisitBar \"通讯中的嘈杂声表明，由于发生了一场小规模的骚乱，港口老大已下令在接下来的几天酒吧对外来者关闭。关于煽动者将受到的公开惩罚形式，人们议论纷纷。\""
+    },
+    {
+      "index": 12629,
+      "key": "rules.csv#BarLREendPather$script",
+      "id": "BarLREendPather",
+      "subcat": "script_SetTooltip_only",
+      "source": "BarCMD leaveBar\nSetEnabled marketVisitBar false\nSetTooltip marketVisitBar \"Comms chatter indicates that the local Pather militants have closed all bars catering to spacers for the next shift in response to a minor riot.\"",
+      "translation": "BarCMD leaveBar\nSetEnabled marketVisitBar false\nSetTooltip marketVisitBar \"通讯中的嘈杂声表明，当地的左径激进分子已经关闭了所有为太空船员服务的酒吧，以应对刚刚发生的小规模的骚乱，这一决定将持续到第二天。\""
+    },
+    {
+      "index": 12666,
+      "key": "rules.csv#bqfsAskForSuppliesOptAgainCheck2$script",
+      "id": "bqfsAskForSuppliesOptAgainCheck2",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetEnabled bqfs_askForSupplies false\nSetTooltip bqfs_askForSupplies \"The $post will only provide supplies to a $shipOrFleet in need and bearing a $faction commission.\"\nSetTooltipHighlights bqfs_askForSupplies \"$faction\"\nSetTooltipHighlightColors bqfs_askForSupplies $faction.id",
+      "translation": "SetEnabled bqfs_askForSupplies false\nSetTooltip bqfs_askForSupplies \"该 $post 只会向和 $faction 有雇佣协议的$shipOrFleet提供补给。\"\nSetTooltipHighlights bqfs_askForSupplies \"$faction\"\nSetTooltipHighlightColors bqfs_askForSupplies $faction.id"
+    }
+  ],
+  "held": [
+    {
+      "index": 3342,
+      "key": "rules.csv#BFFImmBornBuyerOptHubFno$script",
+      "id": "BFFImmBornBuyerOptHubFno",
+      "subcat": "script_SetTooltip_and_Highlights",
+      "source": "SetEnabled bffi_mmBornDoBuyer false\nSetTooltip bffi_mmBornBuyerColony \"Requires at least 500,000 credits or an alternate means of establishing your legitimacy.\"\nSetTooltipHighlights \"500,000 credits\" \"alternate means\"",
+      "legacy_translation": "SetEnabled bffi_mmBornDoBuyer false\nSetTooltip bffi_mmBornBuyerColony \"需要至少{500,000 星币}或能证明你合法身份的{其他凭证}。\"\nSetTooltipHighlights \"500,000 星币\" \"其他凭证\"",
+      "reason": "RC9 原版 SetTooltipHighlights 缺少 optionId 参数；RC8 旧译同时修改该缺参高亮并在 SetTooltip 插入未剥离的 {} 花括号，且 SetEnabled(bffi_mmBornDoBuyer) 与 SetTooltip(bffi_mmBornBuyerColony) 目标不一致"
+    },
+    {
+      "index": 7375,
+      "key": "rules.csv#asebScholarshipCredCheck1$script",
+      "id": "asebScholarshipCredCheck1",
+      "subcat": "script_SetTooltip_and_Highlights",
+      "source": "SetEnabled aseb_scholarship100k false\nSetTooltip bffi_mmBornBuyerColony \"Requires at least 100,000 credits.\"\nSetTooltipHighlights \"100,000\"",
+      "legacy_translation": "SetEnabled aseb_scholarship100k false\nSetTooltip bffi_mmBornBuyerColony \"需要至少 100,000 星币。\"\nSetTooltipHighlights \"100,000 星币\"",
+      "reason": "RC9 原版 SetTooltipHighlights 缺少 optionId 参数且 SetTooltip 指向 bffi_mmBornBuyerColony（与 SetEnabled aseb_scholarship100k 不一致）；RC8 旧译修改了缺参 SetTooltipHighlights 首参"
+    },
+    {
+      "index": 7376,
+      "key": "rules.csv#asebScholarshipCredCheck2$script",
+      "id": "asebScholarshipCredCheck2",
+      "subcat": "script_SetTooltip_and_Highlights",
+      "source": "SetEnabled aseb_scholarship200k false\nSetTooltip bffi_mmBornBuyerColony \"Requires at least 200,000 credits.\"\nSetTooltipHighlights \"200,000 credits\"",
+      "legacy_translation": "SetEnabled aseb_scholarship200k false\nSetTooltip bffi_mmBornBuyerColony \"需要至少 200,000 星币。\"\nSetTooltipHighlights \"200,000 星币\"",
+      "reason": "RC9 原版 SetTooltipHighlights 缺少 optionId 参数且 SetTooltip 指向 bffi_mmBornBuyerColony（与 SetEnabled aseb_scholarship200k 不一致）；RC8 旧译修改了缺参 SetTooltipHighlights 首参"
+    },
+    {
+      "index": 7377,
+      "key": "rules.csv#asebScholarshipCredCheck3$script",
+      "id": "asebScholarshipCredCheck3",
+      "subcat": "script_SetTooltip_and_Highlights",
+      "source": "SetEnabled aseb_scholarship500k false\nSetTooltip bffi_mmBornBuyerColony \"Requires at least 500,000 credits.\"\nSetTooltipHighlights \"500,000 credits\"",
+      "legacy_translation": "SetEnabled aseb_scholarship500k false\nSetTooltip bffi_mmBornBuyerColony \"需要至少 500,000 星币。\"\nSetTooltipHighlights \"500,000 星币\"",
+      "reason": "RC9 原版 SetTooltipHighlights 缺少 optionId 参数且 SetTooltip 指向 bffi_mmBornBuyerColony（与 SetEnabled aseb_scholarship500k 不一致）；RC8 旧译修改了缺参 SetTooltipHighlights 首参"
+    },
+    {
+      "index": 8757,
+      "key": "rules.csv#LOCRMofferTransportCrewCheck$script",
+      "id": "LOCRMofferTransportCrewCheck",
+      "subcat": "script_SetTooltip_only",
+      "source": "SetEnabled locrm_myColony false\nSetTooltip locrm_myColony \"You don't have enough crew accomodations to transport the miners. ($player.crewRoomStr of 136 required)\"\nSetTooltipHighlights locrm_myColony $player.crewRoomStr 136\nSetTooltipHighlightColors locrm_myColony highlight bad\nSetEnabled locrm_offerTransport false\nSetTooltip locrm_offerTransport \"You don't have enough crew accomodations to transport the miners. ($player.crewRoomStr of 136 required)\"\nSetTooltipHighlights locrm_offerTransport $player.crewRoomStr 136\nSetTooltipHighlightColors locrm_offerTransport highlight bad",
+      "legacy_translation": "SetEnabled locrm_myColony false\nSetTooltip locrm_myColony \"你没有足够的船员宿舍来运送矿工。(需要 136 $player.crewRoomStr)\"\nSetTooltipHighlights locrm_myColony $player.crewRoomStr 136\nSetTooltipHighlightColors locrm_myColony highlight bad\nSetEnabled locrm_offerTransport false\nSetTooltip locrm_offerTransport \"你没有足够的船员宿舍来运送矿工。(需要 136 $player.crewRoomStr)\"\nSetTooltipHighlights locrm_offerTransport $player.crewRoomStr 136\nSetTooltipHighlightColors locrm_offerTransport highlight bad",
+      "reason": "RC8 旧译 \"(需要 136 $player.crewRoomStr)\" 颠倒变量与 136 语序并漏译斜杠，导致 RC9 顺序高亮先命中末尾 $player.crewRoomStr 后漏掉 136"
+    },
+    {
+      "index": 8945,
+      "key": "rules.csv#LOCRLjudgeOptionLast$script",
+      "id": "LOCRLjudgeOptionLast",
+      "subcat": "script_SetTooltip_and_Highlights",
+      "source": "SetTooltip locrl_judgeOptB \"Judge, or forgive. What would Ludd do?\"\nSetTooltip locrl_judgeOptC \"Typical Luddie fools. No common sense at all.\"\nSetTooltip locrl_judgeOptD \"The true Luddic Path would never have allowed them to stray.\"\nSetTooltipHighlights locrl_judgeOptD \"Luddic Path\"\nSetTooltipHighlightColors locrl_judgeOptD luddic_path\nSetTooltip locrl_judgeOptE \"Maybe a little pleasure. It feels good to be right. $HeOrShe doesn't need to know that.\"\nSetTooltip locrl_judgeOptF \"It always comes down to relying on someone willing to pull a trigger, doesn't it.\"",
+      "legacy_translation": "SetTooltip locrl_judgeOptB \"审判，或是宽恕？卢德会怎么做？\"\nSetTooltip locrl_judgeOptC \"经典的卢德佬蠢货。没有一点基本常识。\"\nSetTooltip locrl_judgeOptD \"真正的 \"卢德循径派\" 绝不会允许他们迷失。\"\nSetTooltipHighlights locrl_judgeOptD \"卢德循径派\"\nSetTooltipHighlightColors locrl_judgeOptD luddic_path\nSetTooltip locrl_judgeOptE \"也不是完全乐不起来，保持正确的感觉真不错。$HeOrShe不需要知道这些。\"\nSetTooltip locrl_judgeOptF \"归根结底，还是需要有人愿意扣动扳机，不是吗？\"",
+      "reason": "RC8 旧译 SetTooltip 含未转义双引号被 RC9 解析器拆为 4 参并截断正文为 \"真正的 \"，且 SetTooltipHighlights \"卢德循径派\" 0 命中并偏离标准译名 \"卢德左径\""
+    },
+    {
+      "index": 11791,
+      "key": "rules.csv#lcSacredProtectorsGiveSuppliesFaith$script",
+      "id": "lcSacredProtectorsGiveSuppliesFaith",
+      "subcat": "script_SetTooltip_and_Highlights",
+      "source": "SetTooltip LCP_comply \"Hand over $SP_supplies units of supplies.\"\nSetTooltipHighlights LCP_comply \"$SP_supplies units\"",
+      "legacy_translation": "SetTooltip LCP_comply \"交出 $SP_supplies 单位的补给。\"\nSetTooltipHighlights LCP_comply \"$SP_supplies 单位\"",
+      "reason": "RC8 旧译 \"交出 $SP_supplies 单位的补给。\" 中 \"$SP_supplies 单位\" 后紧接中文 \"的\" 无词界，RC9 高亮渲染器判定 0 命中"
+    },
+    {
+      "index": 12665,
+      "key": "rules.csv#bqfsAskForSuppliesOptAgainCheck$script",
+      "id": "bqfsAskForSuppliesOptAgainCheck",
+      "subcat": "script_SetTooltip_and_Highlights",
+      "source": "SetEnabled bqfs_askForSupplies false\nSetTooltip bqfs_askForSupplies \"You must wait another $daysLeft days before you may be allocated emergency supplies due to your $faction commission.\"\nSetTooltipHighlights bqfs_askForSupplies \"$daysLeft days\" \"$faction\"\nSetTooltipHighlightColors bqfs_askForSupplies hColor $faction.id",
+      "legacy_translation": "SetEnabled bqfs_askForSupplies false\nSetTooltip bqfs_askForSupplies \"根据你和 $faction 的雇佣协议，你还需要等待 $daysLeft 天 方可获得紧急补给。\"\nSetTooltipHighlights bqfs_askForSupplies \"$daysLeft 天\" \"$faction\"\nSetTooltipHighlightColors bqfs_askForSupplies hColor $faction.id",
+      "reason": "RC8 旧译将 $faction 置于 $daysLeft 天之前，与 SetTooltipHighlights(\"$daysLeft 天\", \"$faction\")及颜色顺序相反，RC9 顺序匹配先命中 \"$daysLeft 天\" 后漏高亮 $faction"
+    }
+  ]
+}

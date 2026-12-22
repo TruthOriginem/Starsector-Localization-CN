@@ -1,0 +1,65 @@
+[
+  {
+    "index": 5642,
+    "key": "rules.csv#gaFCProbe2InvestigationStart$script",
+    "id": "gaFCProbe2InvestigationStart",
+    "source": "AddTextSmall \"Found 2 of 3 probes\" highlight\n$global.gaFC_probesDone++\nDespawnEntity",
+    "translation": "AddTextSmall \"找到了 3 个探测器中的 2 个\" highlight\n$global.gaFC_probesDone++\nDespawnEntity"
+  },
+  {
+    "index": 6618,
+    "key": "rules.csv#gaATGcontactYaribay4$script",
+    "id": "gaATGcontactYaribay4",
+    "source": "unset $global.gaATG_goTalkToYaribay\n$player.metHorusYaribay = true\nAddTextSmall \"Received Gens Yaribay diplomatic credentials\" highlight\n$player.gotYaribayCredentials = true \n$global.gaATG_goTalkToDaud = true\nCall $global.gaATG_ref updateStage",
+    "translation": "unset $global.gaATG_goTalkToYaribay\n$player.metHorusYaribay = true\nAddTextSmall \"获得了 Yaribay 氏族的外交证件\" highlight\n$player.gotYaribayCredentials = true \n$global.gaATG_goTalkToDaud = true\nCall $global.gaATG_ref updateStage"
+  },
+  {
+    "index": 6732,
+    "key": "rules.csv#gaATGdaudMeetingHubA1$script",
+    "id": "gaATGdaudMeetingHubA1",
+    "source": "$askedA = true 0\nAddTextSmall \"Delivered Gens Yaribay comm codes to Daud\" highlight\n$player.gaveDaudYaribayContact = true\n$answered++\n$option = gaATG_daudMeetingHub 0\nFireBest DialogOptionSelected",
+    "translation": "$askedA = true 0\nAddTextSmall \"已将 Yaribay 氏族的通讯代码交给了 Daud\" highlight\n$player.gaveDaudYaribayContact = true\n$answered++\n$option = gaATG_daudMeetingHub 0\nFireBest DialogOptionSelected"
+  },
+  {
+    "index": 6785,
+    "key": "rules.csv#gaATGhegFleetScanTransmit3$script",
+    "id": "gaATGhegFleetScanTransmit3",
+    "source": "Call $global.gaATG_ref sentHegemonyScan\nAddTextSmall \"Gate scan data transmitted to Hegemony fleet\" highlight\nunset $GAATGhegSendScan\nFireAll PopulateGateOptions",
+    "translation": "Call $global.gaATG_ref sentHegemonyScan\nAddTextSmall \"已将扫描数据传输给 霸主 舰队\" highlight\nunset $GAATGhegSendScan\nFireAll PopulateGateOptions"
+  },
+  {
+    "index": 6806,
+    "key": "rules.csv#gaATGttScanFleet2accept$script",
+    "id": "gaATGttScanFleet2accept",
+    "source": "RemoveCommodity credits $gaATG_ttScanCost\nAdjustRepActivePerson COOPERATIVE 10\nAddTextSmall \"Received Gate scan data\" highlight\n$global.numGatesScanned++\nCall $global.gaATG_ref boughtTTscan\nFireBest GAATGBoughtTTFinalScan\nunset $entity.gaATG_ttScanFleet\n$entity.ignorePlayerCommRequests = true\nMakeOtherFleetGoAway true\nShowDefaultVisual\nEndConversation NO_CONTINUE",
+    "translation": "RemoveCommodity credits $gaATG_ttScanCost\nAdjustRepActivePerson COOPERATIVE 10\nAddTextSmall \"获得了星门扫描数据\" highlight\n$global.numGatesScanned++\nCall $global.gaATG_ref boughtTTscan\nFireBest GAATGBoughtTTFinalScan\nunset $entity.gaATG_ttScanFleet\n$entity.ignorePlayerCommRequests = true\nMakeOtherFleetGoAway true\nShowDefaultVisual\nEndConversation NO_CONTINUE"
+  },
+  {
+    "index": 6945,
+    "key": "rules.csv#gaATGjanusPrototype4$script",
+    "id": "gaATGjanusPrototype4",
+    "source": "unset $global.gaATG_returnWithScans\nunset $global.gaATG_returnWithDeal\nunset $global.gaATG_nowGoScan\nAddTextSmall \"Received Prototype Janus Device\" highlight\n$global.gaATG_useJanusPrototype = true\nCall $global.gaATG_ref updateStage",
+    "translation": "unset $global.gaATG_returnWithScans\nunset $global.gaATG_returnWithDeal\nunset $global.gaATG_nowGoScan\nAddTextSmall \"获得了 '双面神' 装置 原型\" highlight\n$global.gaATG_useJanusPrototype = true\nCall $global.gaATG_ref updateStage"
+  },
+  {
+    "index": 7009,
+    "key": "rules.csv#gaATGzalMissionHubD2$script",
+    "id": "gaATGzalMissionHubD2",
+    "source": "$global.gaATG_gotKantaToken = true\nunset $global.gaATG_getMissionFromCoureuse\nAddTextSmall \"Received Kanta gang digital token\" highlight\nFireAll GAATGzalMissionStartHub2",
+    "translation": "$global.gaATG_gotKantaToken = true\nunset $global.gaATG_getMissionFromCoureuse\nAddTextSmall \"获得了 Kanta 帮派的数字令牌\" highlight\nFireAll GAATGzalMissionStartHub2"
+  },
+  {
+    "index": 7058,
+    "key": "rules.csv#gaATGkantaRaidFinishedB$script",
+    "id": "gaATGkantaRaidFinishedB",
+    "source": "AdjustRepPerson kanta VENGEFUL -20\nAddTextSmall \"Rescued Elissa Zal\" highlight\nunset $global.gaATG_workingForKanta\n$global.gaATG_foundZal = true\n$global.gaATG_gotZalViaRaid = true\nCall $global.gaATG_ref updateStage",
+    "translation": "AdjustRepPerson kanta VENGEFUL -20\nAddTextSmall \"已营救 Elissa Zal\" highlight\nunset $global.gaATG_workingForKanta\n$global.gaATG_foundZal = true\n$global.gaATG_gotZalViaRaid = true\nCall $global.gaATG_ref updateStage"
+  },
+  {
+    "index": 7087,
+    "key": "rules.csv#gaATGcottonRaidFinishedB$script",
+    "id": "gaATGcottonRaidFinishedB",
+    "source": "AddTextSmall \"Acquired clone Loke\" highlight\n$global.gaATG_foundLoke = true\n$global.gaATG_gotLokeViaRaid = true\n$global.bairdWillTalk = false\nCall $global.gaATG_ref updateStage",
+    "translation": "AddTextSmall \"获得克隆人 Loke\" highlight\n$global.gaATG_foundLoke = true\n$global.gaATG_gotLokeViaRaid = true\n$global.bairdWillTalk = false\nCall $global.gaATG_ref updateStage"
+  }
+]

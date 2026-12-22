@@ -1,0 +1,2 @@
+key	status	rc8_ldc	rc9_ldc	rc9_consumer	why	next
+starfarer.api.jar#000612	hold_display_overwrite	1738	1744	RECOVERY_SELECT → showFleetMemberRecoveryDialog 第 1 实参 → FleetMemberRecoveryDialog 构造器 232/242/245、advance(float) 551–627（javap 偏移）	构造器将标题挂到界面，但 advance 每次根据已选数将同一标签改为固定文字或带计数文字。RC8 也有覆盖；当前 RC9 正常界面的刷新文案已译。离屏切片证实名单与构造实参可达，未证实构造标题有独立可见帧。原英文保留，未写入增量。	只在需要确认首帧或要支持 Mod 自定义标题持久显示时，单独验证渲染顺序及第三方参数；若需改变行为，在显示边界另审专补，保留名单、费用、确认及计数更新。

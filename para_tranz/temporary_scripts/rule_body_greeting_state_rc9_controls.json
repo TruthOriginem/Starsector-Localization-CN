@@ -1,0 +1,38 @@
+{
+  "dcall_openComms": {
+    "id": "dcall_openComms",
+    "trigger": "OpenCommLink",
+    "conditions": "RepIsAtWorst $faction.id SUSPICIOUS\n!$distressTalkedToPlayerBefore\n$faction.id != pirates\n$entity.distressResponse score:1000",
+    "script": "$distressTalkedToPlayerBefore = true\n$cutCommLinkPolite = true 0\n$entity.distressNoHail = true\nDistressResponse init\nFireBest DCallShowAidOptions",
+    "text": "\"Must be a relief we showed instead of some pirates, eh?\"\n\n\"Now, what was it you needed?\"",
+    "options": "",
+    "notes": ""
+  },
+  "greetingDefaultFriendly": {
+    "id": "greetingDefaultFriendly",
+    "trigger": "OpenCommLink",
+    "conditions": "$faction.friendlyToPlayer",
+    "script": "$menuState = fleetConvMain 0\nFireAll PopulateOptions",
+    "text": "\"Acknowledging receipt of AIS code. Good to see you, $playerName.\"",
+    "options": "",
+    "notes": ""
+  },
+  "greetingNoComms": {
+    "id": "greetingNoComms",
+    "trigger": "OpenCommLink",
+    "conditions": "$entity.ignorePlayerCommRequests score:10000",
+    "script": "ShowDefaultVisual\nEndConversation NO_CONTINUE",
+    "text": "You try to establish a comm link, but get only static.",
+    "options": "",
+    "notes": ""
+  },
+  "greetingPirateHostileWeaker": {
+    "id": "greetingPirateHostileWeaker",
+    "trigger": "OpenCommLink",
+    "conditions": "$faction.id == pirates\n$entity.isHostile\n$entity.relativeStrength < 0",
+    "script": "$entity.ignorePlayerCommRequests = true 1",
+    "text": "\"Greetings, honorable commander! We are a humble League merchant trading fleet headed for resupply. We would be honored to assist you in any way.\"\nOR\n\"I must have left my transponder off; silly me. Here, I'll just be on my way...\"",
+    "options": "cutCommLink:Cut the comm link",
+    "notes": ""
+  }
+}

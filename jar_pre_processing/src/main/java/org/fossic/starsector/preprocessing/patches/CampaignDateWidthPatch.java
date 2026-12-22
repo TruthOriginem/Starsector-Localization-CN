@@ -4,6 +4,7 @@ import org.fossic.starsector.preprocessing.AsmUtil;
 import org.fossic.starsector.preprocessing.JarPatch;
 import org.fossic.starsector.preprocessing.JarWorkspace;
 import org.fossic.starsector.preprocessing.PatchContext;
+import org.fossic.starsector.preprocessing.PatchException;
 import org.fossic.starsector.preprocessing.PatchGroup;
 import org.fossic.starsector.preprocessing.PatchResult;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -16,7 +17,19 @@ import java.util.List;
 import java.util.Set;
 
 public final class CampaignDateWidthPatch implements JarPatch {
-    private static final String TARGET_CLASS = "com/fs/starfarer/campaign/ui/Oo0o.class";
+    private final String targetClass;
+    private final String setSizeDescriptor;
+
+    public CampaignDateWidthPatch() {
+        this("com/fs/starfarer/campaign/ui/Oo0o", "com/fs/starfarer/ui/OO0O");
+    }
+
+    /** Game-internal class names resolved from the target version's symbol mapping. */
+    public CampaignDateWidthPatch(String targetClass, String positionClass) {
+        this.targetClass = targetClass;
+        this.setSizeDescriptor = "(FF)L" + positionClass + ";";
+    }
+
     @Override
     public String id() {
         return "campaign-date-width";
@@ -34,11 +47,14 @@ public final class CampaignDateWidthPatch implements JarPatch {
 
     @Override
     public Set<String> targetClasses() {
-        return Set.of(TARGET_CLASS);
+        return Set.of(targetClass + ".class");
     }
 
     @Override
     public PatchResult applyAndVerify(ClassNode classNode, PatchContext context) {
+        if (!targetClass.equals(classNode.name)) {
+            throw new PatchException(id() + " received unexpected class " + classNode.name);
+        }
         int applied = 0;
         int verified = 0;
         for (MethodNode method : classNode.methods) {
@@ -96,7 +112,7 @@ public final class CampaignDateWidthPatch implements JarPatch {
         return false;
     }
 
-    private static int replaceWidthBeforeSetSize(MethodNode method, float from, float to) {
+    private int replaceWidthBeforeSetSize(MethodNode method, float from, float to) {
         List<AbstractInsnNode> nodes = AsmUtil.instructions(method);
         int count = 0;
         for (int i = 0; i < nodes.size(); i++) {
@@ -108,7 +124,7 @@ public final class CampaignDateWidthPatch implements JarPatch {
         return count;
     }
 
-    private static int countWidthBeforeSetSize(MethodNode method, float value, int max) {
+    private int countWidthBeforeSetSize(MethodNode method, float value, int max) {
         List<AbstractInsnNode> nodes = AsmUtil.instructions(method);
         int count = 0;
         for (int i = 0; i < nodes.size(); i++) {
@@ -119,12 +135,12 @@ public final class CampaignDateWidthPatch implements JarPatch {
         return Math.min(count, max);
     }
 
-    private static boolean hasSetSizeCallSoon(List<AbstractInsnNode> nodes, int start) {
+    private boolean hasSetSizeCallSoon(List<AbstractInsnNode> nodes, int start) {
         int limit = Math.min(nodes.size(), start + 6);
         for (int i = start + 1; i < limit; i++) {
             if (nodes.get(i) instanceof MethodInsnNode call
                     && "setSize".equals(call.name)
-                    && "(FF)Lcom/fs/starfarer/ui/OO0O;".equals(call.desc)) {
+                    && setSizeDescriptor.equals(call.desc)) {
                 return true;
             }
         }

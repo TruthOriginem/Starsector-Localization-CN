@@ -1,0 +1,399 @@
+{
+  "rows": {
+    "BFFIarrestCurate1": [
+      "DialogOptionSelected",
+      "$option == bffi_arrestCurate1",
+      "ShowLargePlanet",
+      [
+        "bffi_idolTalkIntro1"
+      ]
+    ],
+    "BFFIarrestOption": [
+      "PopulateOptions",
+      "!$isPerson\n$market.bffi_arrestTheCurate\nCall $global.bffi_ref updateData\n$bffi_stage == ARREST_THE_CURATE",
+      "",
+      [
+        "2:bffi_arrestCurate1"
+      ]
+    ],
+    "LKEmazTestOptionD": [
+      "DEVlkeMazTestMenuOptions",
+      "",
+      "",
+      [
+        "DEV_mazTestUnrest"
+      ]
+    ],
+    "LKEmazTestSetting1": [
+      "DEVlkeMazTestMenuOptions",
+      "!$player.gotYaribayCredentials",
+      "",
+      [
+        "LKE_mazTest1a"
+      ]
+    ],
+    "LKEmazTestSetting2": [
+      "DEVlkeMazTestMenuOptions",
+      "!$player.metSiyavong",
+      "",
+      [
+        "LKE_mazTest2a"
+      ]
+    ],
+    "LKEmazTestSetting3": [
+      "DEVlkeMazTestMenuOptions",
+      "",
+      "",
+      [
+        "LKE_mazTest3a"
+      ]
+    ],
+    "LKEmazTestSetting4": [
+      "DEVlkeMazTestMenuOptions",
+      "#$player.luddicAttitudePather < 10",
+      "",
+      [
+        "LKE_mazTestOut"
+      ]
+    ],
+    "RaoPitchChurchMaybe": [
+      "DialogOptionSelected",
+      "$option == rao_pitchTest\n$player.fcm_faction == luddic_church score:2\nRepGTE hegemony WELCOMING",
+      "$pitchApprove = true 0",
+      [
+        "rao_pitchOffer",
+        "rao_pitchNopeGentle",
+        "rao_pitchChurchDisrespect"
+      ]
+    ],
+    "RaoPitchChurchMaybeGuns": [
+      "DialogOptionSelected",
+      "$option == rao_pitchTest\n$player.fcm_faction == luddic_church score:2\n$player.gaveStandfastGuns > 0",
+      "$pitchApprove = true 0",
+      [
+        "rao_pitchOffer",
+        "rao_pitchNopeGentle",
+        "rao_pitchChurchDisrespect"
+      ]
+    ],
+    "RaoPitchHubOptA": [
+      "RaoPitchHubOpts",
+      "!$saidWhatNeed",
+      "",
+      [
+        "rao_pitchOptWhatNeed"
+      ]
+    ],
+    "RaoPitchHubOptB": [
+      "RaoPitchHubOpts",
+      "$saidWhatNeed\n!$saidRespect",
+      "",
+      [
+        "rao_pitchOptRespect"
+      ]
+    ],
+    "RaoPitchHubOptC": [
+      "RaoPitchHubOpts",
+      "$saidWhatNeed\n!$saidCircumstances",
+      "",
+      [
+        "rao_pitchOptCircumstances"
+      ]
+    ],
+    "RaoPitchHubOptD": [
+      "RaoPitchHubOpts",
+      "$saidCircumstances\n!$saidTakeDiktat",
+      "",
+      [
+        "rao_pitchOptTakeDiktat"
+      ]
+    ],
+    "RaoPitchHubOptE": [
+      "RaoPitchHubOpts",
+      "$saidTakeDiktat\n!$saidPersonal",
+      "",
+      [
+        "rao_pitchOptPersonal"
+      ]
+    ],
+    "RaoPitchHubOptF": [
+      "RaoPitchHubOpts",
+      "",
+      "",
+      [
+        "rao_pitchAccept"
+      ]
+    ],
+    "RaoPitchHubOptG": [
+      "RaoPitchHubOpts",
+      "",
+      "",
+      [
+        "rao_pitchNopeGentle"
+      ]
+    ],
+    "RaoPitchLeagueYaribay2": [
+      "DialogOptionSelected",
+      "$option == rao_pitchYaribay2",
+      "",
+      [
+        "rao_pitchOffer",
+        "rao_pitchNopeGentle"
+      ]
+    ],
+    "RaoPitchOffer": [
+      "DialogOptionSelected",
+      "$option == rao_pitchOffer",
+      "FireAll RaoPitchHubOpts",
+      []
+    ],
+    "RaoPitchTestGAKAbluff": [
+      "DialogOptionSelected",
+      "$option == rao_pitchTest\n$player.gaKAbluffedViaOrcusRao",
+      "",
+      [
+        "rao_pitchOffer"
+      ]
+    ],
+    "RaoPitchTestSDTU": [
+      "DialogOptionSelected",
+      "$option == rao_pitchTest\n$global.sdtu_hintedRaoInvolvement ",
+      "",
+      [
+        "rao_pitchOffer"
+      ]
+    ],
+    "RaoPitchTestSwords": [
+      "DialogOptionSelected",
+      "$option == rao_pitchTest\n$player.talkedSwordsWithOrcus\n$player.soe_wonDuel",
+      "",
+      [
+        "rao_pitchOffer"
+      ]
+    ],
+    "RaoPitchTestSwords2": [
+      "DialogOptionSelected",
+      "$option == rao_pitchTest\n$player.talkedSwordsWithOrcus\n$player.soe_lostDuel",
+      "",
+      [
+        "rao_pitchOffer"
+      ]
+    ],
+    "devSDTUchooseWeapon": [
+      "SDdevOptionHub",
+      "",
+      "SetTooltip dev_qarasChooseWeapon \"This will shunt you to Qaras dev options. Don't worry, you can just back out of those normally and everything will be fine.\"",
+      [
+        "dev_qarasChooseWeapon"
+      ]
+    ],
+    "devSDTUhyderOptions": [
+      "SDdevOptionHub",
+      "",
+      "",
+      [
+        "devSDTU_hyderOptsStart"
+      ]
+    ],
+    "devSDTUhyderOptsA": [
+      "SDdevOptionHubHyder",
+      "",
+      "",
+      [
+        "devSDTU_setMetHyder",
+        "devSDTU_setGotHyderTrust",
+        "devSDTU_toldCadenMacarioBacksHyder",
+        "devSDTU_toldCadenHyderBacksHyder",
+        "devSDTU_toldMacarioHyderBacksHyder",
+        "devSDTU_toldMacarioHyderWantsToDefect",
+        "devSDSE_hyderBelievesAboutFiles",
+        "sd_openDevOptions1",
+        "devSDSE_hyderContactedFiles"
+      ]
+    ],
+    "lkeDevMazMenuOption": [
+      "PopulateOptions",
+      "$id == mazalot\n$global.isDevMode",
+      "SetOptionColor lkeDev_optionsMenu gray",
+      [
+        "200:lkeDev_optionsMenu"
+      ]
+    ],
+    "lkeDevOptionsMenu": [
+      "DialogOptionSelected",
+      "$option == lkeDev_optionsMenu",
+      "FireAll DEVlkeMazTestMenuOptions",
+      []
+    ],
+    "sdDevOptionHubA": [
+      "SDdevOptionHub",
+      "!$global.sdtu_missionCompleted",
+      "",
+      [
+        "sdtu_startDev"
+      ]
+    ],
+    "sdDevOptionHubB": [
+      "SDdevOptionHub",
+      "!$global.sdtu_missionCompleted",
+      "",
+      [
+        "sdtu_setCompleted"
+      ]
+    ],
+    "sdDevOptionHubC": [
+      "SDdevOptionHub",
+      "!$global.sdtu_toldCadenPlayerBacksHim",
+      "",
+      [
+        "sdtu_setToldBackedCaden"
+      ]
+    ],
+    "sdDevOptionHubC2": [
+      "SDdevOptionHub",
+      "!$global.sdtu_toldCadenPlayerBacksHimLie",
+      "",
+      [
+        "sdtu_setToldBackedCadenLie"
+      ]
+    ],
+    "sdDevOptionHubC3": [
+      "SDdevOptionHub",
+      "!$global.sdtu_setCadenOffAboutMacario",
+      "",
+      [
+        "sdtu_setCadenOffAboutMacario"
+      ]
+    ],
+    "sdDevOptionHubD": [
+      "SDdevOptionHub",
+      "!$global.sdtu_enragedCaden",
+      "",
+      [
+        "sdtu_setEnragedCaden"
+      ]
+    ],
+    "sdDevOptionHubE": [
+      "SDdevOptionHub",
+      "!$global.didSDBarRaid",
+      "",
+      [
+        "sdbr_devStart2"
+      ]
+    ],
+    "sdDevOptionHubMacExec": [
+      "SDdevOptionHub",
+      "!$player.sdtu_gotExecutorFromMacario",
+      "",
+      [
+        "dev_SDTUmacarioGaveExecutor"
+      ]
+    ],
+    "sdDevOptionHubOut": [
+      "SDdevOptionHub",
+      "",
+      "",
+      [
+        "sd_devOptionsBack"
+      ]
+    ],
+    "sdOpenDevOptions": [
+      "PopulateOptions",
+      "$menuState == main\n$faction.id == sindrian_diktat\n$hasMarket\n$global.isDevMode",
+      "SetOptionColor sd_openDevOptions1 gray",
+      [
+        "180:sd_openDevOptions1"
+      ]
+    ],
+    "sdOpenDevOptions1": [
+      "DialogOptionSelected",
+      "$option == sd_openDevOptions1",
+      "FireAll SDdevOptionHub",
+      []
+    ]
+  },
+  "layer_scripts": {},
+  "routes": {
+    "bffi_arrestCurate1": [
+      "BFFIarrestCurate1"
+    ],
+    "lkeDev_optionsMenu": [
+      "lkeDevOptionsMenu"
+    ],
+    "sd_openDevOptions1": [
+      "sdOpenDevOptions1"
+    ],
+    "rao_pitchOffer": [
+      "RaoPitchOffer"
+    ]
+  },
+  "prefix_routes": {
+    "bffi_arrestCurate1": [
+      "BFFIarrestCurate1"
+    ],
+    "lkeDev_optionsMenu": [
+      "lkeDevOptionsMenu"
+    ],
+    "sd_openDevOptions1": [
+      "sdOpenDevOptions1"
+    ],
+    "rao_pitchOffer": [
+      "RaoPitchOffer"
+    ]
+  },
+  "publishers": {
+    "bffi_arrestCurate1": [
+      "BFFIarrestOption"
+    ],
+    "lkeDev_optionsMenu": [
+      "lkeDevMazMenuOption"
+    ],
+    "sd_openDevOptions1": [
+      "sdOpenDevOptions",
+      "devSDTUhyderOptsA"
+    ],
+    "rao_pitchOffer": [
+      "RaoPitchTestSDTU",
+      "RaoPitchTestGAKAbluff",
+      "RaoPitchTestSwords",
+      "RaoPitchTestSwords2",
+      "RaoPitchLeagueYaribay2",
+      "RaoPitchChurchMaybe",
+      "RaoPitchChurchMaybeGuns"
+    ]
+  },
+  "buckets": {
+    "DEVlkeMazTestMenuOptions": [
+      "LKEmazTestSetting1",
+      "LKEmazTestSetting2",
+      "LKEmazTestSetting3",
+      "LKEmazTestOptionD",
+      "LKEmazTestSetting4"
+    ],
+    "SDdevOptionHub": [
+      "sdDevOptionHubA",
+      "sdDevOptionHubB",
+      "sdDevOptionHubC",
+      "sdDevOptionHubC2",
+      "sdDevOptionHubC3",
+      "sdDevOptionHubD",
+      "sdDevOptionHubE",
+      "sdDevOptionHubMacExec",
+      "devSDTUhyderOptions",
+      "devSDTUchooseWeapon",
+      "sdDevOptionHubOut"
+    ],
+    "RaoPitchHubOpts": [
+      "RaoPitchHubOptA",
+      "RaoPitchHubOptB",
+      "RaoPitchHubOptC",
+      "RaoPitchHubOptD",
+      "RaoPitchHubOptE",
+      "RaoPitchHubOptF",
+      "RaoPitchHubOptG"
+    ]
+  },
+  "held": {
+    "lptOfferTextBarRich": "contact_acceptBar:Accept\ncontact_declineBarNoContinue:Decline"
+  }
+}

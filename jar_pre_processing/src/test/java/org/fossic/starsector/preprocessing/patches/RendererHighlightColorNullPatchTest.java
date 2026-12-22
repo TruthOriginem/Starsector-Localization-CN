@@ -6,6 +6,8 @@ import org.fossic.starsector.preprocessing.PatchGroup;
 import org.fossic.starsector.preprocessing.PatchResult;
 import org.junit.jupiter.api.Test;
 import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.commons.ClassRemapper;
+import org.objectweb.asm.commons.SimpleRemapper;
 import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -16,6 +18,8 @@ import org.objectweb.asm.tree.MethodNode;
 
 import java.awt.Color;
 import java.nio.file.Path;
+import java.util.Map;
+import java.util.Set;
 import java.util.zip.ZipFile;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
@@ -87,6 +91,24 @@ final class RendererHighlightColorNullPatchTest {
                 .normalizeHighlightColorsTemplate(new Color[]{null}, null);
 
         assertArrayEquals(new Color[]{Color.WHITE}, normalized);
+    }
+
+    @Test
+    void normalizesUsingResolvedSetterAndColorFields() throws Exception {
+        ClassNode source = readRealRenderer();
+        ClassNode renamed = new ClassNode();
+        String owner = source.name;
+        source.accept(new ClassRemapper(renamed, new SimpleRemapper(Map.of(
+                owner, "test/Renderer", owner + ".o00000([Ljava/awt/Color;)V", "storeColors",
+                owner + ".Ô00000", "defaultColor", owner + ".ØÓ0000", "colors"))));
+        var patch = new RendererHighlightColorNullPatch(new RendererHighlightColorNullPatch.Target(
+                "test/Renderer", "storeColors", "defaultColor", "colors"));
+        var context = context(renamed);
+        assertEquals(Set.of(context.classPath()), patch.targetClasses());
+        patch.applyAndVerify(renamed, context).requireSuccess();
+        assertEquals(1, countCalls(renamed, "test/Renderer", RendererHighlightColorNullPatch.INJECTED_METHOD,
+                RendererHighlightColorNullPatch.NORMALIZE_COLORS_DESC));
+        assertThrows(PatchException.class, () -> patch.applyAndVerify(renamed, context));
     }
 
     @Test

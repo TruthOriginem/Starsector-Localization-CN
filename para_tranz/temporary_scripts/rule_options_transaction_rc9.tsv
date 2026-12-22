@@ -1,0 +1,11 @@
+old_key	expected_options_json	approved_options_json
+rules.csv#gaDataMissionTextBasicOrPirates$options	"""aseb_accept:Accept\naseb_decline:Decline"""	"""aseb_accept:接受\naseb_decline:拒绝"""
+rules.csv#pwiOpenComm$options	"""cutCommLink:Decline, close comms\npwi_bluff:Bluff to get rid of the pirate\npwi_accept:Accept, and eject the technology package"""	"""cutCommLink:拒绝，切断通讯\npwi_bluff:虚张声势以摆脱海盗\npwi_accept:接受，并弹出技术制品包裹"""
+rules.csv#ttwiOpenComm$options	"""ttwi_accept:Accept the deal\nttwi_decline:Decline the deal"""	"""ttwi_accept:接受交易\nttwi_decline:拒绝交易"""
+rules.csv#gaRRMissionTextPirate3$options	"""gaRR_accept:Accept\naseb_decline:Decline"""	"""gaRR_accept:接受\naseb_decline:拒绝"""
+rules.csv#gaRRMissionTextChurch3$options	"""gaRR_accept:Accept\naseb_decline:Decline"""	"""gaRR_accept:接受\naseb_decline:拒绝"""
+rules.csv#hmdfOfferTextContactAristo$options	"""hmdf_look:Ask for detailed info on the freighter\ncontact_decline:Decline"""	"""hmdf_look:询问这艘旧货船的详细信息\ncontact_decline:婉言拒绝"""
+rules.csv#lptOfferTextBarPoor$options	"""contact_acceptBar:Accept\ncontact_declineBarNoContinue:Decline"""	"""contact_acceptBar:接受\ncontact_declineBarNoContinue:拒绝"""
+rules.csv#dhiOfferTextBar$options	"""contact_acceptBar:Accept\ncontact_declineBarNoContinue:Decline"""	"""contact_acceptBar:接受\ncontact_declineBarNoContinue:拒绝"""
+rules.csv#dhiOfferTextBarPirate$options	"""contact_acceptBar:Accept\ncontact_declineBarNoContinue:Decline"""	"""contact_acceptBar:接受\ncontact_declineBarNoContinue:拒绝"""
+rules.csv#fwtOpenCommGenericAggroNoPay$options	"""cutCommLink:Decline, close comms, and power up weapons\nfwt_accept:Hand over $entity.fwt_theThing"""	"""cutCommLink:拒绝，关闭通讯，并开始给武器充能\nfwt_accept:交出 $entity.fwt_theThing"""

@@ -1,0 +1,391 @@
+{
+  "moves": [
+    {
+      "old": "RaoAskDiktatDolosOptsA",
+      "new": "RaoAskDolosOptsA",
+      "old_id": "rao_askDiktatDolosOptA",
+      "new_id": "rao_askDolosOptAsel1",
+      "english": "\"He... recruited me into his scheme and one thing led to another. I'm not really sure.\"",
+      "chinese": "\"他...将我纳入他的计划，事情便一发不可收拾。我自己也不太清楚。\""
+    },
+    {
+      "old": "RaoAskDiktatDolosOptsB",
+      "new": "RaoAskDolosOptsB",
+      "old_id": "rao_askDiktatDolosOptB",
+      "new_id": "rao_askDolosOptBsel1",
+      "english": "\"He paid me in credits and hardware for some jobs. I have no loyalty to him.\"",
+      "chinese": "\"他只是为某些任务支付星币和装备作为报酬。我对他毫无忠诚可言。\""
+    },
+    {
+      "old": "RaoAskDiktatDolosOptsC",
+      "new": "RaoAskDolosOptsC",
+      "old_id": "rao_askDiktatDolosOptC",
+      "new_id": "rao_askDolosOptCsel1",
+      "english": "\"I gained his trust in order to sabotage and betray him. To help you, the Hegemony.\"",
+      "chinese": "\"我取得他的信任是为了暗中破坏并背叛他，也是为了帮助你们 霸主。\""
+    },
+    {
+      "old": "RaoAskDiktatDolosOptsD",
+      "new": "RaoAskDolosOptsD",
+      "old_id": "rao_askDiktatDolosOptD",
+      "new_id": "rao_askDolosOptDsel1",
+      "english": "\"To bring the Diktat down from the inside. Are you going to help or not?\"",
+      "chinese": "\"是为了从内部瓦解辛达强权的统治，你会来帮忙吗？\""
+    },
+    {
+      "old": "RaoAskDiktatDolosOptsE",
+      "new": "RaoAskDolosOptsE",
+      "old_id": "rao_askDiktatDolosOptE",
+      "new_id": "rao_askDolosOptEsel1",
+      "english": "\"I figure I could take over the Sindrian Diktat if I played this right.\"",
+      "chinese": "\"我认为如果运作得当，说不定能直接接管 辛达强权 的政权。\""
+    },
+    {
+      "old": "RaoAskDiktatDolosOptsF",
+      "new": "RaoAskDolosOptsF",
+      "old_id": "rao_askDiktatDolosOptF",
+      "new_id": "rao_askDolosOptFsel1",
+      "english": "\"I'm not answering that.\"",
+      "chinese": "\"我拒绝回答。\""
+    },
+    {
+      "old": "RaoAskDiktatDolosOptsEsel",
+      "new": "RaoAskDolosOptsEsel1",
+      "old_id": "rao_askDiktatDolosOptE2",
+      "new_id": "rao_askDolosOptEsel2",
+      "english": "Continue",
+      "chinese": "继续"
+    }
+  ],
+  "rc8_rows": {
+    "RaoAskDiktatDolosOptsA": {
+      "id": "RaoAskDiktatDolosOptsA",
+      "trigger": "RaoAskDiktatDolosOpts",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "rao_askDiktatDolosOptA:\"He... recruited me into his scheme and one thing led to another. I'm not really sure.\"",
+      "notes": ""
+    },
+    "RaoAskDiktatDolosOptsB": {
+      "id": "RaoAskDiktatDolosOptsB",
+      "trigger": "RaoAskDiktatDolosOpts",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "rao_askDiktatDolosOptB:\"He paid me in credits and hardware for some jobs. I have no loyalty to him.\"",
+      "notes": ""
+    },
+    "RaoAskDiktatDolosOptsC": {
+      "id": "RaoAskDiktatDolosOptsC",
+      "trigger": "RaoAskDiktatDolosOpts",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "rao_askDiktatDolosOptC:\"I gained his trust in order to sabotage and betray him. To help you, the Hegemony.\"",
+      "notes": ""
+    },
+    "RaoAskDiktatDolosOptsD": {
+      "id": "RaoAskDiktatDolosOptsD",
+      "trigger": "RaoAskDiktatDolosOpts",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "rao_askDiktatDolosOptD:\"To bring the Diktat down from the inside. Are you going to help or not?\"",
+      "notes": ""
+    },
+    "RaoAskDiktatDolosOptsE": {
+      "id": "RaoAskDiktatDolosOptsE",
+      "trigger": "RaoAskDiktatDolosOpts",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "rao_askDiktatDolosOptE:\"I figure I could take over the Sindrian Diktat if I played this right.\"",
+      "notes": ""
+    },
+    "RaoAskDiktatDolosOptsF": {
+      "id": "RaoAskDiktatDolosOptsF",
+      "trigger": "RaoAskDiktatDolosOpts",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "rao_askDiktatDolosOptF:\"I'm not answering that.\"",
+      "notes": ""
+    },
+    "RaoAskDiktatDolosOptsEsel": {
+      "id": "RaoAskDiktatDolosOptsEsel",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == rao_askDiktatDolosOptE",
+      "script": "",
+      "text": "\"Really?\" He looks legitimately perplexed. \"An outsider with no connection to the ruling clique or official ideology swoops in and claims executive control based on... what, force alone?\"\n\nRao taps his chin, considering. \"I see where you got the idea, of course. But warfleets aside, you do lack connections with certain factions of the local elite. And you've not benefited from 20 cycles of the Hegemony propaganda machine building you up as the savior of human civilization.\"",
+      "options": "rao_askDiktatDolosOptE2:Continue",
+      "notes": ""
+    },
+    "raoAskDiktatDolos2": {
+      "id": "raoAskDiktatDolos2",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == rao_askDiktatName",
+      "script": "FireAll RaoAskDiktatDolosOpts",
+      "text": "\"Maybe he's an admirer of my talent?\"\n\n\"Speaking of interests.\" Rao's posture improves dramatically, and now he adopts the posture of the admiral he is. \"I'm interested in why you're having such intimate conversations with Dolos Macario.\"",
+      "options": "",
+      "notes": ""
+    },
+    "RaoAskDiktatDolosOptsE2": {
+      "id": "RaoAskDiktatDolosOptsE2",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == rao_askDiktatDolosOptE2",
+      "script": "",
+      "text": "\"No.\" He shakes his head. \"I don't think so.\"\n\n\"If you were lucky you could be another Loke or Leonis. But they never built anything, they only destroyed. And how they died...\"\n\nRao gives you a look- is that how you want to end up?",
+      "options": "",
+      "notes": ""
+    }
+  },
+  "rc9_rows": {
+    "raoAskDiktatDolos": {
+      "id": "raoAskDiktatDolos",
+      "trigger": "PopulateOptions",
+      "conditions": "$id == rao score\n$player.macarioMentionedOrcusRao\n!$saidWhyDolosInterested\n!$global.askoniaStandoffCompleted",
+      "script": "",
+      "text": "",
+      "options": "6:rao_askDiktatName:\"Dolos Macario mentioned your name. Why is he interested in you specifically?\"",
+      "notes": ""
+    },
+    "raoAskDiktatDolos2": {
+      "id": "raoAskDiktatDolos2",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == rao_askDiktatName",
+      "script": "FireBest SetHegTitle\nFireAll RaoAskDiktatDolosOpts1",
+      "text": "\"Maybe he admires my fashion sense,\" he says breezily.\n\n\"Speaking of interests.\" Rao adjusts himself in his seat, posture improving dramatically to reflect the rank of admiral which he holds.\n\n\"I'm interested in why you're having such intimate conversations with Dolos Macario.\"",
+      "options": "",
+      "notes": ""
+    },
+    "SetHegTitleA": {
+      "id": "SetHegTitleA",
+      "trigger": "SetHegTitle",
+      "conditions": "$player.fcm_faction == hegemony",
+      "script": "$titleHeg = \"captain-auxiliary\" 0\n$TitleHeg = \"Captain-auxiliary\" 0",
+      "text": "",
+      "options": "",
+      "notes": ""
+    },
+    "SetHegTitleB": {
+      "id": "SetHegTitleB",
+      "trigger": "SetHegTitle",
+      "conditions": "",
+      "script": "$titleHeg = captain 0\n$TitleHeg = Captain 0",
+      "text": "",
+      "options": "",
+      "notes": ""
+    },
+    "RaoAskDolosOptsA": {
+      "id": "RaoAskDolosOptsA",
+      "trigger": "RaoAskDiktatDolosOpts1",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "rao_askDolosOptAsel1:\"He... recruited me into his scheme and one thing led to another. I'm not really sure.\"",
+      "notes": ""
+    },
+    "RaoAskDolosOptsB": {
+      "id": "RaoAskDolosOptsB",
+      "trigger": "RaoAskDiktatDolosOpts1",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "rao_askDolosOptBsel1:\"He paid me in credits and hardware for some jobs. I have no loyalty to him.\"",
+      "notes": ""
+    },
+    "RaoAskDolosOptsC": {
+      "id": "RaoAskDolosOptsC",
+      "trigger": "RaoAskDiktatDolosOpts1",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "rao_askDolosOptCsel1:\"I gained his trust in order to sabotage and betray him. To help you, the Hegemony.\"",
+      "notes": ""
+    },
+    "RaoAskDolosOptsD": {
+      "id": "RaoAskDolosOptsD",
+      "trigger": "RaoAskDiktatDolosOpts1",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "rao_askDolosOptDsel1:\"To bring the Diktat down from the inside. Are you going to help or not?\"",
+      "notes": ""
+    },
+    "RaoAskDolosOptsE": {
+      "id": "RaoAskDolosOptsE",
+      "trigger": "RaoAskDiktatDolosOpts1",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "rao_askDolosOptEsel1:\"I figure I could take over the Sindrian Diktat if I played this right.\"",
+      "notes": ""
+    },
+    "RaoAskDolosOptsF": {
+      "id": "RaoAskDolosOptsF",
+      "trigger": "RaoAskDiktatDolosOpts1",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "rao_askDolosOptFsel1:\"I'm not answering that.\"",
+      "notes": ""
+    },
+    "RaoAskDolosOptsEsel1": {
+      "id": "RaoAskDolosOptsEsel1",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == rao_askDolosOptEsel1",
+      "script": "",
+      "text": "\"Really?\" He looks legitimately perplexed. \"An outsider with no connection to the ruling clique or official ideology swoops in and claims executive control based on... what, force alone?\"\n\nRao taps his chin, considering.\n\n\"I see where you got the idea. But warfleets aside, you do lack connections with the local elite. And you've not benefited from twenty cycles of the Hegemony propaganda machine building you up as the savior of human civilization itself.\"",
+      "options": "rao_askDolosOptEsel2:Continue",
+      "notes": ""
+    },
+    "RaoAskDolosOptsAsel1": {
+      "id": "RaoAskDolosOptsAsel1",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == rao_askDolosOptAsel1",
+      "script": "",
+      "text": "\"So you just... went along?\"\n\nHe shakes his head.",
+      "options": "rao_askDolosOptAsel2:\"There were credits. Experimental weapons. And implied threats. And...\"\nrao_askDolosOptAsel2b:\"Mistakes were made!\"",
+      "notes": ""
+    },
+    "RaoAskDolosOptsBsel1": {
+      "id": "RaoAskDolosOptsBsel1",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == rao_askDolosOptBsel1",
+      "script": "$player.ethosMerc++\nFireAll RaoAskDiktatDolosOpts2",
+      "text": "He nods.\n\n\"You understand why someone in my position might view such association with the Sindrian Mutiny with a bit of skepticism, I trust. I won't belabor that point.\"\n\nHe leans forwards, hands together.\n\n\"I'm familiar with the facts of the matter. For the most part, $titleHeg. I'm more interested in where you stand.\"",
+      "options": "",
+      "notes": ""
+    },
+    "RaoAskDolosOptsCsel1": {
+      "id": "RaoAskDolosOptsCsel1",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == rao_askDolosOptCsel1",
+      "script": "$saidMakeMeLikeYou = true 0\n$option = rao_askDolosOptCsel1opts 0\nFireBest DialogOptionSelected",
+      "text": "He gives a nod, though a skeptical look remains.\n\n\"I should hope you're not simply saying that because you think it'll make me like you.\"",
+      "options": "",
+      "notes": ""
+    },
+    "RaoAskDolosOptsDsel1": {
+      "id": "RaoAskDolosOptsDsel1",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == rao_askDolosOptDsel1",
+      "script": "$player.preSD7S_interestDownfall = true",
+      "text": "He raises an eyebrow. \"You think a lone spacer can bring down the Sindrian Diktat?\"",
+      "options": "rao_askDolosOptDsel2a:\"It wouldn't be easy. That's why I need your help.\"\nrao_askDolosOptDsel2b:\"No. That's why I need to work as part of something larger than myself.\"\nrao_askDolosOptDsel2c:\"Sure. So are you onboard or are you wasting my time?\"",
+      "notes": ""
+    },
+    "RaoAskDolosOptsFsel1": {
+      "id": "RaoAskDolosOptsFsel1",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == rao_askDolosOptFsel1",
+      "script": "AdjustRepActivePerson -1\n$saidWhyDolosInterested = true\nFireAll PopulateOptions",
+      "text": "\"Then you will receive no answer in return,\" he says. \"Now don't try to ask again, I don't abide a pest.\"",
+      "options": "",
+      "notes": ""
+    },
+    "RaoAskDolosOptsEsel2": {
+      "id": "RaoAskDolosOptsEsel2",
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == rao_askDolosOptEsel2",
+      "script": "",
+      "text": "\"So no.\" He shakes his head. \"I don't think so.\"\n\n\"If you were lucky you could be another Loke or Leonis. But they never built anything, they only destroyed. And how they died?\"\n\nRao gives you a look- is that how you want to end up?",
+      "options": "rao_askDiktatDolosYourTurnSel:\"You asked. Now it's your turn. Why is Macario interested in you?\"",
+      "notes": ""
+    },
+    "RaoAskDolosOpts2heg": {
+      "id": "RaoAskDolosOpts2heg",
+      "trigger": "RaoAskDiktatDolosOpts2",
+      "conditions": "$player.fcm_faction == hegemony",
+      "script": "",
+      "text": "",
+      "options": "rao_askDolosOptCsel2a:\"I bear a commission to the Hegemony. My loyalty should be without question.\"",
+      "notes": ""
+    },
+    "RaoAskDolosOpts2a": {
+      "id": "RaoAskDolosOpts2a",
+      "trigger": "RaoAskDiktatDolosOpts2",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "rao_askDolosCreditsA:\"I'll do what keeps me alive and in credits.\"",
+      "notes": ""
+    },
+    "RaoAskDolosOpts2b": {
+      "id": "RaoAskDolosOpts2b",
+      "trigger": "RaoAskDiktatDolosOpts2",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "rao_askDolosCreditsB:\"I'll do what keeps me alive and in credits. The Hegemony is the best guarantor of both.\"",
+      "notes": ""
+    },
+    "RaoAskDolosOpts2bCheck": {
+      "id": "RaoAskDolosOpts2bCheck",
+      "trigger": "RaoAskDiktatDolosOpts2",
+      "conditions": "$player.fcm_faction != hegemony",
+      "script": "SetEnabled rao_askDolosCreditsB false\nSetTooltip rao_askDolosCreditsB \"You do not have a Hegemony commission.\"",
+      "text": "",
+      "options": "",
+      "notes": ""
+    },
+    "RaoAskDolosOpts2c": {
+      "id": "RaoAskDolosOpts2c",
+      "trigger": "RaoAskDiktatDolosOpts2",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "rao_askDolosOptCsel2b:\"I don't need your approval to do what is right.\"",
+      "notes": ""
+    },
+    "RaoAskDolosOpts2d": {
+      "id": "RaoAskDolosOpts2d",
+      "trigger": "RaoAskDiktatDolosOpts2",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "rao_askDolosOptDsel1:\"I'm going to bring down the Diktat. Are you going to help or not?\"",
+      "notes": ""
+    },
+    "RaoAskDolosOpts2e": {
+      "id": "RaoAskDolosOpts2e",
+      "trigger": "RaoAskDiktatDolosOpts2",
+      "conditions": "",
+      "script": "",
+      "text": "",
+      "options": "rao_askDolosOptFsel1:\"I'm not answering that.\"",
+      "notes": ""
+    }
+  },
+  "held": [
+    {
+      "old": "RaoAskDiktatDolosOptsAsel",
+      "new": "RaoAskDolosOptsAsel1",
+      "old_english": "\"So you just... went along?\"\n\nHe shakes his head, looking perplexed.",
+      "old_chinese": "\"所以你就...跟着做了？\"\n\n他摇着头，看起来很迷茫。",
+      "new_english": "\"So you just... went along?\"\n\nHe shakes his head."
+    },
+    {
+      "old": "RaoAskDiktatDolosOptsEsel",
+      "new": "RaoAskDolosOptsEsel1",
+      "old_english": "\"Really?\" He looks legitimately perplexed. \"An outsider with no connection to the ruling clique or official ideology swoops in and claims executive control based on... what, force alone?\"\n\nRao taps his chin, considering. \"I see where you got the idea, of course. But warfleets aside, you do lack connections with certain factions of the local elite. And you've not benefited from 20 cycles of the Hegemony propaganda machine building you up as the savior of human civilization.\"",
+      "old_chinese": "\"当真吗？\" 他看上去真的很困惑，\"一个与统治集团或官方意识形态毫无关联的外来者，仅凭...武力就想夺取行政控制权？\"\n\nRao 轻点着下巴，一边思忖着，\"我当然明白你这种想法的由来。但且不论舰队实力，你确实与当地精英的某些势力缺乏联系。比方像 霸主 这种势力就没有花 20 个星历年来把你宣传成人类文明的救世主。\"",
+      "new_english": "\"Really?\" He looks legitimately perplexed. \"An outsider with no connection to the ruling clique or official ideology swoops in and claims executive control based on... what, force alone?\"\n\nRao taps his chin, considering.\n\n\"I see where you got the idea. But warfleets aside, you do lack connections with the local elite. And you've not benefited from twenty cycles of the Hegemony propaganda machine building you up as the savior of human civilization itself.\""
+    },
+    {
+      "old": "RaoAskDiktatDolosOptsE2",
+      "new": "RaoAskDolosOptsEsel2",
+      "old_english": "\"No.\" He shakes his head. \"I don't think so.\"\n\n\"If you were lucky you could be another Loke or Leonis. But they never built anything, they only destroyed. And how they died...\"\n\nRao gives you a look- is that how you want to end up?",
+      "old_chinese": "\"不。\" 他摇头道，\"我认为不可能。\"\n\n\"你如果走运的话，或许能成为另一个 Loke 或 Leonis。但他们从未建设过什么，只会毁灭，再看看他们的结局...\"\n\nRao投来一瞥 —— 你也想落得那般下场吗？",
+      "new_english": "\"So no.\" He shakes his head. \"I don't think so.\"\n\n\"If you were lucky you could be another Loke or Leonis. But they never built anything, they only destroyed. And how they died?\"\n\nRao gives you a look- is that how you want to end up?"
+    },
+    {
+      "old": "RaoAskDiktatDolosOptsFsel",
+      "new": "RaoAskDolosOptsFsel1",
+      "old_english": "\"Then you will have no answers in return,\" he says.",
+      "old_chinese": "\"那么你也不会得到任何回答，\" 他说道。",
+      "new_english": "\"Then you will receive no answer in return,\" he says. \"Now don't try to ask again, I don't abide a pest.\""
+    }
+  ]
+}

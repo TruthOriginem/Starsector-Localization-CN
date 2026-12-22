@@ -1,0 +1,734 @@
+audit_row_zero_based	key	action	reason	translation_json
+488	rules.csv#abyssalLight_whatSel2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、FireAll，脚本字段本批不写	
+500	rules.csv#abyssalLight_maxSensorsSel$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「sh」→现「dr」；旧「」→现「v」；其余1处差异；需按新原文复译或核对	
+503	rules.csv#shroudedSubstrateBegin$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：ShowImageVisual、SetStoryOption，脚本字段本批不写	
+550	rules.csv#ShroudedHullmodItemRCMantle6$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、DwellerCMD，脚本字段本批不写	
+558	rules.csv#ShroudedHullmodItemRCTH4$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、DwellerCMD，脚本字段本批不写	
+567	rules.csv#ShroudedHullmodItemRCL4$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「ormal」；需按新原文复译或核对	
+569	rules.csv#ShroudedHullmodItemRCL5$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、DwellerCMD，脚本字段本批不写	
+582	rules.csv#abyssalPlanetoidMiningOp2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「 」；需按新原文复译或核对	
+588	rules.csv#GS_AI_CORES_cont2Sel$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值，脚本字段本批不写	
+597	rules.csv#GS_TRI_TACHYON_cont3Sel$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值，脚本字段本批不写	
+608	rules.csv#GS_ADVENTURERS_cont2Sel$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值，脚本字段本批不写	
+609	rules.csv#GS_ADVENTURERS_cont2Sel$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「 a」；需按新原文复译或核对	
+617	rules.csv#GS_OPIS_cont3Sel$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值，脚本字段本批不写	
+624	rules.csv#GS_PIRATES_cont2Sel$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值，脚本字段本批不写	
+639	rules.csv#GS_ZGR_MERC_cont5Sel$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值，脚本字段本批不写	
+660	rules.csv#GS_ACADEMY_cont7Sel$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值，脚本字段本批不写	
+661	rules.csv#GS_ACADEMY_cont7Sel$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「s」；需按新原文复译或核对	
+671	rules.csv#gsVambraceSample$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、SetPersonHidden、FireAll，脚本字段本批不写	
+740	rules.csv#StrandedInDeepSpace2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights，脚本字段本批不写	
+741	rules.csv#StrandedInDeepSpace2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「-」；需按新原文复译或核对	
+773	rules.csv#gh_activateSel$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「s」→现「」；需按新原文复译或核对	
+777	rules.csv#gateHaulerStart4$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「-」；需按新原文复译或核对	
+782	rules.csv#gh_deployGateSel$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+804	rules.csv#marketPostOpenNoTrade$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、变量赋值、FireBest，脚本字段本批不写	
+808	rules.csv#marketPostOpenNoTradeOffOpen$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、变量赋值、FireBest，脚本字段本批不写	
+810	rules.csv#marketPostOpenToOffPatrols$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddText、FireBest，脚本字段本批不写	
+827	rules.csv#marketAddOptionRepair1$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip、SetTooltipHighlightColors、SetTooltipHighlights、SetShortcut，脚本字段本批不写	
+829	rules.csv#marketAddOptionRepair2$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip、SetShortcut、SetEnabled，脚本字段本批不写	
+831	rules.csv#marketAddOptionRepair3$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip、SetTooltipHighlightColors、SetTooltipHighlights、SetShortcut、SetEnabled，脚本字段本批不写	
+837	rules.csv#marketOptionRepairAll$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：RepairAll、SetTextHighlights、SetEnabled、SetTooltip，脚本字段本批不写	
+863	rules.csv#TTmarketWeirdModsOutro$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、SetPersonHidden，脚本字段本批不写	
+891	rules.csv#CGRpatrolWeirdModsUnknownEnd$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、AdjustRep、MakeOtherFleetHostile、MakeOtherFleetAggressive、变量赋值、EndConversation、ShowDefaultVisual，脚本字段本批不写	
+893	rules.csv#CGRpatrolWeirdModsUnknownEndWeaker$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、AdjustRep、MakeOtherFleetHostile、MakeOtherFleetGoAway、MakeOtherFleetAllowDisengage、变量赋值、EndConversation、ShowDefaultVisual，脚本字段本批不写	
+895	rules.csv#CGRpatrolWeirdModsUnknownEndTrade$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、AdjustRep、MakeOtherFleetHostile、MakeOtherFleetGoAway、MakeOtherFleetAllowDisengage、变量赋值、EndConversation、ShowDefaultVisual，脚本字段本批不写	
+916	rules.csv#CGRpatrolWeirdModsEnd3$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AdjustRep、AddTextSmall、变量赋值、EndConversation、ShowDefaultVisual，脚本字段本批不写	
+918	rules.csv#CGRpatrolWeirdModsEnd3b$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AdjustRep、AddTextSmall、变量赋值、EndConversation、ShowDefaultVisual，脚本字段本批不写	
+933	rules.csv#PathFleetWeirdModsUnknownEnd$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、AdjustRep、MakeOtherFleetHostile、MakeOtherFleetAggressive、变量赋值、EndConversation、ShowDefaultVisual，脚本字段本批不写	
+935	rules.csv#PathFleetWeirdModsUnknownEndWeaker$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、AdjustRep、MakeOtherFleetHostile、MakeOtherFleetGoAway、MakeOtherFleetAllowDisengage、变量赋值、EndConversation、ShowDefaultVisual，脚本字段本批不写	
+937	rules.csv#PathFleetWeirdModsUnknownEndTrade$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、AdjustRep、MakeOtherFleetHostile、MakeOtherFleetGoAway、MakeOtherFleetAllowDisengage、变量赋值、EndConversation、ShowDefaultVisual，脚本字段本批不写	
+943	rules.csv#PathFleetWeirdModsEnd4$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AdjustRep、AddTextSmall、EndConversation、ShowDefaultVisual，脚本字段本批不写	
+945	rules.csv#PathFleetWeirdModsEnd4b$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AdjustRep、AddTextSmall、EndConversation、ShowDefaultVisual，脚本字段本批不写	
+1010	rules.csv#TTpatrolWeirdMods6$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、SetPersonHidden，脚本字段本批不写	
+1018	rules.csv#greetingDiktatHostileStronger$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「The comms flicker into being. \n\n」；旧「」→现「 Persean」；其余8处差异；需按新原文复译或核对	
+1020	rules.csv#greetingDiktatNeutral$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「, saying」→现「.」；旧「」→现「$heOrShe says 」；其余1处差异；需按新原文复译或核对	
+1037	rules.csv#LPTitheCheck$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddText，脚本字段本批不写	
+1045	rules.csv#payMegaTitheConfirmSel$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：MakeNearbyFleetsNonHostile、HA_CMD、变量赋值、MakeOtherFleetNonHostile、AddText、ShowDefaultVisual、EndConversation，脚本字段本批不写	
+1048	rules.csv#LPTithePay$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：#AddText、AddRemoveCommodity、变量赋值、MakeOtherFleetNonHostile、AddText、ShowDefaultVisual、EndConversation，脚本字段本批不写	
+1142	rules.csv#relLevelSuspiciousDiktat$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 state」→现「n」；旧「」→现「y of the polit」；需按新原文复译或核对	
+1145	rules.csv#relLevelVengefulDiktat$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 state」→现「n」；旧「」→现「y of the polit」；需按新原文复译或核对	
+1203	rules.csv#customsInspectionScan$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：MakeOtherFleetHostile、MakeOtherFleetAggressive、变量赋值、AddText，脚本字段本批不写	
+1204	rules.csv#customsInspectionConvStart$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip，脚本字段本批不写	
+1207	rules.csv#customsInspectionAgree$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：EndConversation、Wait、MakePlayerImmediatelyAttackable、GiveOtherFleetAssignment、变量赋值，脚本字段本批不写	
+1246	rules.csv#ngcMercPicked$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：NGCAddShip、NGCAddCredits、变量赋值、AddTextSmall、SetTextHighlights、FireBest，脚本字段本批不写；旧脚本与当前脚本有差异：旧「All」→现「Best」；旧「」→现「Select」；其余1处差异	
+1248	rules.csv#ngcPickSecondShip$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip，脚本字段本批不写	
+1251	rules.csv#ngcKitePicked$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：NGCAddShip、AddTextSmall、SetTextHighlights、变量赋值、FireBest，脚本字段本批不写；旧脚本与当前脚本有差异：旧「All」→现「Best」；旧「」→现「Select」；其余1处差异	
+1252	rules.csv#ngcDifficulty$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip、SetTooltipHighlightColors、SetTooltipHighlights，脚本字段本批不写	
+1261	rules.csv#convDefault$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText、FireBest，脚本字段本批不写	
+1292	rules.csv#convEnd2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「You cut the comm link.」→现「」；需按新原文复译或核对	
+1301	rules.csv#generic_refuseToDealKnownInhospitable$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、ShowPersonVisual、SetShortcut，脚本字段本批不写	
+1304	rules.csv#mpm_greetingNeedTOff$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、ShowPersonVisual、SetShortcut，脚本字段本批不写	
+1314	rules.csv#mpm_hasEnoughOptionSelected$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText、CallEvent、FireAll，脚本字段本批不写	
+1315	rules.csv#mpm_hasEnoughOptionSelectedBonus$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText、CallEvent、FireAll，脚本字段本批不写	
+1316	rules.csv#mpm_pirateEncounter$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：MakeOtherFleetHostile、MakeOtherFleetAggressive、变量赋值、AddText，脚本字段本批不写	
+1321	rules.csv#mpm_handOverOptionSel$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：CallEvent、AddText、MakeOtherFleetHostile、MakeOtherFleetNonHostile、FireAll，脚本字段本批不写	
+1338	rules.csv#ome_askSkillsSelNoSkillAdmin$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText、变量赋值、FireAll、unset，脚本字段本批不写；已有逐键证据 已提交留审:docs/paratranz/data_migration_officer_hire_dispositions.tsv:16 | 已提交留审:para_tranz/temporary_scripts/rule_nonbody_ome_rc9_holds.tsv:2，证据不自动放行	
+1340	rules.csv#ome_askHireSelMerc$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText、SetTextHighlightColors、SetTextHighlights、FireBest，脚本字段本批不写；已有逐键证据 已提交留审:docs/paratranz/data_migration_officer_hire_dispositions.tsv:18 | 已提交留审:para_tranz/temporary_scripts/rule_nonbody_ome_rc9_holds.tsv:3，证据不自动放行	
+1350	rules.csv#tOffPatrolBegin$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、#MakeOtherFleetPreventDisengage、MakeOtherFleetAggressive、unset、AddText、OpenComms，脚本字段本批不写	
+1351	rules.csv#tOffPatrolOpenComm$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText、AdjustRep、AdjustRepActivePerson、SetStoryOption，脚本字段本批不写	
+1353	rules.csv#tOffPatrolOpenCommUnknown$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText、AdjustRep、AdjustRepActivePerson、SetStoryOption，脚本字段本批不写	
+1355	rules.csv#tOffPatrolOpenCommTOn$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText、AdjustRep、AdjustRepActivePerson、SetStoryOption，脚本字段本批不写	
+1357	rules.csv#tOffPatrolOpenCommNotFirstTime$script	hold	"显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText""\""I、AdjustRep、AdjustRepActivePerson、AddText、变量赋值、unset、#MakeHostileWhileTOff、MakeOtherFleetHostile，脚本字段本批不写"	
+1364	rules.csv#tOffCargoScan$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText、CargoScan、FireBest，脚本字段本批不写	
+1369	rules.csv#tOffCargoScanClean$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+1378	rules.csv#cargoScanInitial$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、MakeOtherFleetPreventDisengage、#MakeOtherFleetAggressive、MakeOtherFleetAggressive、unset、AddText、OpenComms，脚本字段本批不写	
+1379	rules.csv#cargoScanFirstComms$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText、SetStoryOption，脚本字段本批不写	
+1381	rules.csv#cargoScanStart$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText、CargoScan、FireBest，脚本字段本批不写	
+1392	rules.csv#ise_greetingTOn$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、ShowPersonVisual、SetShortcut，脚本字段本批不写	
+1402	rules.csv#ise_offerBribeAmountSel$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText、SubCredits、CallEvent、SetShortcut，脚本字段本批不写	
+1404	rules.csv#igr_greetingTOn$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、ShowPersonVisual、SetShortcut，脚本字段本批不写	
+1418	rules.csv#igr_offerBribeAmountSel$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText、SubCredits、CallEvent、FireBest，脚本字段本批不写	
+1424	rules.csv#sal_tutorial_storyPointUse1$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：ShowDefaultVisual、AddText、SetTextHighlightColors、SetTextHighlights，脚本字段本批不写	
+1431	rules.csv#sal_noHostileNearby$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、FireAll，脚本字段本批不写	
+1437	rules.csv#sal_wreckDetailsFromGhost$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：unset、ShowDefaultVisual、PrintWreckDescription、AddText，脚本字段本批不写	
+1466	rules.csv#pods_stabilizeSel$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：CargoPods、AddText、SetTextHighlights、ShowResCost、FireBest，脚本字段本批不写	
+1529	rules.csv#lppHookCurateInfoDump$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写；已有逐键证据 已提交留审:docs/paratranz/data_migration_lpphook_non_text_holds.tsv:4，证据不自动放行	
+1574	rules.csv#lppBeholderOpenDialog$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：PrintDescription、AddText、ShowDefaultVisual、FireAll、ShrineCMD，脚本字段本批不写	
+1583	rules.csv#lppBeholderShrineGiveOffering$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText、AddRemoveCommodity、AdjustRep、变量赋值、FireBest，脚本字段本批不写	
+1602	rules.csv#lppGileadShrineVisitAgainEndB2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「 」；需按新原文复译或核对	
+1610	rules.csv#lppGileadShrineStartHubTextC$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「so willfully scorn t」；旧「av」→现「」；其余2处差异；需按新原文复译或核对	
+1711	rules.csv#lppJaspisBaird1$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+1734	rules.csv#lppJaspisWrapUp5$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：EndConversation、变量赋值、ShowLargePlanet、FireAll、SetPersonHidden、AddStoryPoints、AddTextSmall，脚本字段本批不写	
+1754	rules.csv#lppVolturnOfficialResponseLie$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+1815	rules.csv#lppVolturnCurateDrinkTea$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「e」→现「」；需按新原文复译或核对；已有逐键证据 已提交留审:docs/paratranz/data_migration_rc9_volturn_holds.tsv:21，证据不自动放行	
+1867	rules.csv#lppVolturnShrineRevisit2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「\n\nThe small shrine's centerpiece is set in an open space under …」→现「」；需按新原文复译或核对；已有逐键证据 已提交留审:docs/paratranz/data_migration_rc9_volturn_holds.tsv:27，证据不自动放行	
+1873	rules.csv#lppVolturnShrineRevisitRazed$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「he antechamber of t」；旧「」→现「as lonely as a coffin 」；其余10处差异；需按新原文复译或核对；已有逐键证据 已提交留审:docs/paratranz/data_migration_rc9_volturn_holds.tsv:2，证据不自动放行	
+2061	rules.csv#lppHesperusShrineOptionCheck$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip，脚本字段本批不写	
+2084	rules.csv#lppHesperusExcubitorWait2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「to 」→现「」；旧「」→现「 you cool;」；其余3处差异；需按新原文复译或核对	
+2258	rules.csv#lkeChalcedonVIPoptsHostile5$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+2284	rules.csv#LKEchalcedonThreatSedge2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、Call，脚本字段本批不写	
+2301	rules.csv#lkeChalcedonLookingRecruiterB$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、Call，脚本字段本批不写	
+2307	rules.csv#lkeChalcedonLookingRecruiterC2b$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、Call，脚本字段本批不写	
+2327	rules.csv#lkeChalcedonLookingBornanewA3$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、Call、unset，脚本字段本批不写	
+2344	rules.csv#lkeChalcedonAskBarRespC$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、AddText、DoCanAffordCheck，脚本字段本批不写	
+2347	rules.csv#lkeChalcedonAskBarRespD$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、AddText、DoCanAffordCheck，脚本字段本批不写	
+2352	rules.csv#lkeChalcedonBarBribeWalk$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、DoCanAffordCheck，脚本字段本批不写	
+2355	rules.csv#lkeChalcedonBarBribeWalkB$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AdjustRep、SetTextHighlights、DoCanAffordCheck，脚本字段本批不写	
+2480	rules.csv#lkeSedgeEnd2Outside$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「r」；需按新原文复译或核对	
+2497	rules.csv#lkePatherFleetRespK$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+2525	rules.csv#LKEmazTest3a$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：BeginMission、AddTextSmall、变量赋值、Call、FireAll，脚本字段本批不写	
+2542	rules.csv#LKEmazalotAskPMYaribay$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「g」→现「G」；需按新原文复译或核对	
+2558	rules.csv#LKEmazalotPMquietly$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、SetPersonHidden、变量赋值、Call、FireAll，脚本字段本批不写	
+2572	rules.csv#LKEmazQMTryYaribayA3b$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、SetPersonHidden、变量赋值、Call，脚本字段本批不写	
+2606	rules.csv#LKEmazAdminAskBornanewPL2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddTextSmall、SetPersonHidden、Call，脚本字段本批不写	
+2632	rules.csv#LKEaskMazalotBar2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、AddText、DoCanAffordCheck，脚本字段本批不写	
+2643	rules.csv#lkeMazBarAgentOptSiyavong$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+2651	rules.csv#lkeMazBarAgentHelp1$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、SetPersonHidden、变量赋值、Call，脚本字段本批不写	
+2654	rules.csv#lkeMazBarAgentRespArchcurate$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、AdjustRep、变量赋值、AddText、FireAll，脚本字段本批不写	
+2682	rules.csv#lkeMazBarAgentRespBribe4$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AdjustRep、AddTextSmall、SetPersonHidden、变量赋值、Call，脚本字段本批不写	
+2695	rules.csv#lkeMazBarAgentRespSiyavong4$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、AddTextSmall、SetPersonHidden、变量赋值、Call，脚本字段本批不写	
+2705	rules.csv#LKEmazalotFreebieAdvance3$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、SetPersonHidden、变量赋值、Call、FireAll，脚本字段本批不写	
+2866	rules.csv#lkeVirensRaidStart$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddRaidObjective、ShowImageVisual，脚本字段本批不写	
+2870	rules.csv#lkeVirensRaidFinishedB$script	hold	"脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：MarketCMD、AdjustRepPerson、AddTextSmall、变量赋值、Call，脚本字段本批不写；旧脚本与当前脚本有差异：旧「」→现「MarketCMD addUnrest mazalot 8 ""Ongoing strikes and protests in re…」"	
+2949	rules.csv#LKEbornanewPrepMarinesOff$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip、SetTooltipHighlights、SetEnabled，脚本字段本批不写	
+3167	rules.csv#BFINaskConflicts$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、变量赋值，脚本字段本批不写	
+3170	rules.csv#BFINaskConflicts2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、FireAll，脚本字段本批不写	
+3333	rules.csv#BFFImmBornBuyerOptHubB2$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip，脚本字段本批不写	
+3336	rules.csv#BFFImmBornBuyerOptHubC$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip，脚本字段本批不写	
+3338	rules.csv#BFFImmBornBuyerOptHubD$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip，脚本字段本批不写；旧脚本与当前脚本有差异：旧「」→现「on」	
+3342	rules.csv#BFFImmBornBuyerOptHubFno$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip、SetTooltipHighlights，脚本字段本批不写	
+3391	rules.csv#BFFImmBornDoRaid2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights，脚本字段本批不写	
+3420	rules.csv#BFFIapStartOptionRaidCheck2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip、SetTooltipHighlights，脚本字段本批不写	
+3559	rules.csv#BFFImpBuyerHub3OptF$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+3577	rules.csv#BFFImpBuyerHub3OptE2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「on」；需按新原文复译或核对	
+3670	rules.csv#BFFIpartyBeginRaid$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddRaidObjective、ShowImageVisual、RemoveOption，脚本字段本批不写	
+3733	rules.csv#BFFIpartyOutro1buyer$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：unset、变量赋值、AddTextSmall、BeginConversation、FireBest，脚本字段本批不写	
+3836	rules.csv#BFFIulmusPrestart3$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：ShowLargePlanet、SetTooltip，脚本字段本批不写	
+3920	rules.csv#BFFIulmusSedge3$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、HideSecondPerson、变量赋值、FireBest，脚本字段本批不写	
+4093	rules.csv#BFFIpsRuseNiceOption$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+4099	rules.csv#BFFIpsRuseNiceAoptCheck$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip、SetTooltipHighlights，脚本字段本批不写	
+4100	rules.csv#BFFIpsRuseNiceA$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、FireAll、AddTextSmall，脚本字段本批不写	
+4121	rules.csv#BFFIpsRuseMeanOption$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+4146	rules.csv#BFFIpatherStationDefeated$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、Call，脚本字段本批不写	
+4150	rules.csv#BFFIpatherStationRaidStart$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddRaidObjective、ShowImageVisual，脚本字段本批不写	
+4153	rules.csv#BFFIpatherStationRaidStartNoBorn$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddRaidObjective、ShowImageVisual，脚本字段本批不写	
+4157	rules.csv#BFFIpatherStationRaidOutro2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、Call，脚本字段本批不写	
+4168	rules.csv#BFFIpsDestroyed3$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「u」；需按新原文复译或核对	
+4174	rules.csv#BFFIpsDestroyed6$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、EndConversation、ShowDefaultVisual，脚本字段本批不写	
+4266	rules.csv#BFFIarrestNoMove0$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「Keepfaith lunges for the carbine. 」；旧「K」→现「h」；其余1处差异；需按新原文复译或核对	
+4272	rules.csv#BFFIarrestShotBorn0$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：PauseMusic、Call、AddTextSmall、HideSecondPerson、变量赋值，脚本字段本批不写	
+4295	rules.csv#BFFIarrestShotShove0$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：PauseMusic、Call、AddTextSmall，脚本字段本批不写	
+4413	rules.csv#BFFIdeliverToOakBody2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、AddStoryPoints，脚本字段本批不写	
+4457	rules.csv#BFFIproblemCheckFundingLie$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「on」；需按新原文复译或核对	
+4461	rules.csv#BFFIproblemCheckRaided$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「on」；需按新原文复译或核对	
+4529	rules.csv#CMSNTextSuitedPart1_hegemony$text	hold	"正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「""」；旧「」→现「""」；其余3处差异；需按新原文复译或核对"	
+4540	rules.csv#CMSNTextSuitedPart1_tritachyon$text	hold	"正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「""」；旧「」→现「$hisOrHer e」；其余21处差异；需按新原文复译或核对"	
+4541	rules.csv#CMSNTextSuitedPart2_tritachyon$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「fingerprin」→现「」；旧「」→现「ouch」；其余2处差异；需按新原文复译或核对	
+4542	rules.csv#CMSNTextWelcomePart1_tritachyon$text	hold	"正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「into contractual service 」；旧「 」→现「""」；其余2处差异；需按新原文复译或核对"	
+4544	rules.csv#CMSNTextChangeMind_tritachyon$text	hold	"正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「""」；旧「」→现「""」；需按新原文复译或核对"	
+4551	rules.csv#CMSNTextSuitedPart1_persean$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「,」→现「.」；旧「y」→现「Y」；其余5处差异；需按新原文复译或核对	
+4555	rules.csv#CMSNTextChangeMind_persean$text	hold	"正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「""」；旧「」→现「""」；需按新原文复译或核对"	
+4557	rules.csv#CMSNResignConfirmed_persean$text	hold	"正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「""」；旧「」→现「""」；需按新原文复译或核对"	
+4562	rules.csv#CMSNTextSuitedPart1_sindrian_diktat$text	hold	"正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「""」；旧「」→现「""」；其余2处差异；需按新原文复译或核对"	
+4588	rules.csv#dstr_normalStart$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText、变量赋值，脚本字段本批不写	
+4589	rules.csv#dstr_openComms$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：CallEvent、AddText、SetTextHighlights、变量赋值、FireBest，脚本字段本批不写	
+4590	rules.csv#dstr_openCommsLuddic$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：CallEvent、AddText、SetTextHighlights、变量赋值、FireBest，脚本字段本批不写	
+4591	rules.csv#dstr_openCommsRepeat$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：CallEvent、AddText、SetTextHighlights、FireBest，脚本字段本批不写	
+4594	rules.csv#dstr_updateCrewOption$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip、SetEnabled，脚本字段本批不写	
+4596	rules.csv#dstr_sellFuel$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：CallEvent、AddText、FireAll，脚本字段本批不写	
+4597	rules.csv#dstr_sellFuelLuddic$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：CallEvent、AddText、FireAll，脚本字段本批不写	
+4598	rules.csv#dstr_sellFuelTookCrew$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：CallEvent、AddText、变量赋值、FireAll，脚本字段本批不写	
+4599	rules.csv#dstr_giveFuel$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：CallEvent、AddText、FireAll，脚本字段本批不写	
+4600	rules.csv#dstr_giveFuelTookCrew$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：CallEvent、AddText、变量赋值、FireAll，脚本字段本批不写	
+4607	rules.csv#dstr_acceptCrewSel$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：CallEvent、变量赋值、AddText、FireAll，脚本字段本批不写	
+4611	rules.csv#dstr_scaredSel$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：CallEvent、AddText、EndConversation，脚本字段本批不写	
+4613	rules.csv#dcall_normalStart$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText、变量赋值，脚本字段本批不写	
+4615	rules.csv#dcall_openComms$text	hold	"正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「""」；旧「」→现「""」；需按新原文复译或核对"	
+4628	rules.csv#dcall_paymentOptions$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText、SetTextHighlights、FireBest，脚本字段本批不写	
+4645	rules.csv#tut_mainGetDataGoDark$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、SetTextHighlights、AddAbility，脚本字段本批不写	
+4648	rules.csv#tut_mainGetDataEBurn$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、AddAbility，脚本字段本批不写	
+4657	rules.csv#tut_mainContactReturnData$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：ShowPersonVisual、AddRemoveCommodity、AdjustRep、AdjustRepActivePerson、AddText，脚本字段本批不写	
+4664	rules.csv#tut_mainContactProbe3$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、AddAbility、CallEvent、SetShortcut，脚本字段本批不写	
+4687	rules.csv#tut_mainContactStabilized2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、AddAbility，脚本字段本批不写	
+4740	rules.csv#cob_disableActivateOnly$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、Objectives、AddText，脚本字段本批不写	
+4768	rules.csv#scavBuyHTDataSel2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlightColors、Highlight、DoCanAffordCheck，脚本字段本批不写；旧脚本与当前脚本有差异：旧「」→现「\nDoCanAffordCheck $ht_dataCost buyHTDataConfirm true」	
+4814	rules.csv#ttli_noRepaymentMessage$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：CallEvent、AddText，脚本字段本批不写	
+4816	rules.csv#ttli_noRepaymentMessageMajor$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：CallEvent、AddText，脚本字段本批不写	
+4818	rules.csv#ttli_bountyHunterHail$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText、变量赋值，脚本字段本批不写	
+4836	rules.csv#cTap_printEffect$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、FireBest，脚本字段本批不写	
+4844	rules.csv#mercs_checkLeavingInDebt$text	hold	"正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「""」；旧「」→现「""」；需按新原文复译或核对"	
+4845	rules.csv#mercs_leavingOptions$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+4855	rules.csv#dmi_bountyHunterHail$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddText、变量赋值，脚本字段本批不写	
+4864	rules.csv#psi_disableIfCanNotPay$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTextHighlightColors、SetTextHighlights、AddText，脚本字段本批不写	
+4893	rules.csv#salRuins_noHostileNearby$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SalvageGenFromSeed、变量赋值，脚本字段本批不写	
+4898	rules.csv#zig_encounterDescScanned$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「m」→现「M」；需按新原文复译或核对	
+4899	rules.csv#zig_encounterDesc1$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddTextSmall，脚本字段本批不写	
+4900	rules.csv#zig_encounterDesc1$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「m」→现「M」；需按新原文复译或核对	
+4947	rules.csv#gaMeetHegLieutenantOnCoatlSel$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「e」→现「」；需按新原文复译或核对	
+4966	rules.csv#goToGA_barEvent1a$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「 」；需按新原文复译或核对	
+4968	rules.csv#goToGA_barEvent1b$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「,」→现「.」；旧「h」→现「H」；其余1处差异；需按新原文复译或核对	
+4993	rules.csv#gaMeetingScholarship$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+5022	rules.csv#bairdIntroHubWhyShould$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「a」→现「redit」；旧「h」→现「」；其余1处差异；需按新原文复译或核对	
+5032	rules.csv#bairdIntro_whatSel$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+5037	rules.csv#bairdIntro7$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+5081	rules.csv#gaKAArroyoProvostSel2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+5094	rules.csv#gaKAArroyoVisitBreakIn$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；旧「So w」→现「W」；需按新原文复译或核对	
+5107	rules.csv#gaKAArroyoVisit4$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、AddTextSmall、FireAll，脚本字段本批不写	
+5108	rules.csv#gaKAArroyoVisit4$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；旧「the」→现「a」；需按新原文复译或核对	
+5132	rules.csv#gaKAGargoyleExplain$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+5186	rules.csv#gaKAPatrol1$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+5189	rules.csv#gaKAPatrolWarrant$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+5192	rules.csv#gaKAPatrolRefuse$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+5213	rules.csv#gaKAReturnToAcademy2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「* * *\n\n」；需按新原文复译或核对	
+5225	rules.csv#GAKABairdHubASel$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「s」；需按新原文复译或核对	
+5259	rules.csv#GAKARayanArroyo_expensesSel$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销	
+5261	rules.csv#GAKAGargoyleGreeting_GET_HACK_HARDWARE$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「 comms」；需按新原文复译或核对	
+5263	rules.csv#GAKAGargoyleGreeting_INSTALL_HACK$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「 comms」；需按新原文复译或核对	
+5272	rules.csv#GAKABairdGreeting_RETREIVE_ARCHIVE_Sel$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；旧「:」→现「,」；需按新原文复译或核对	
+5379	rules.csv#gaFCFikenhildBotherVIPoptA4yes$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddTextSmall、FireAll，脚本字段本批不写；已有逐键证据 partial_native_or_individual_hold:C:\Users\jinan\AppData\Local\Temp\rc9-gafcf-independent-f7791b22\reanchored-51.tsv，证据不自动放行	
+5441	rules.csv#gaFCFikenhildBioneB2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddTextSmall、MovePersonToMarket、SetPersonHidden，脚本字段本批不写；旧脚本与当前脚本有差异：旧「SetPersonHidden siyavong false\n」→现「」；旧「」→现「\nMovePersonToMarket siyavong fikenhild true\nSetPersonHidden siy…」；已有逐键证据 partial_native_or_individual_hold:C:\Users\jinan\AppData\Local\Temp\rc9-gafcf-independent-f7791b22\reanchored-51.tsv，证据不自动放行	
+5455	rules.csv#gaFCFikenhildCavinStartInterrupt$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「 $TitlePL」；需按新原文复译或核对；已有逐键证据 partial_native_or_individual_hold:C:\Users\jinan\AppData\Local\Temp\rc9-gafcf-independent-f7791b22\reanchored-51.tsv，证据不自动放行	
+5456	rules.csv#gaFCFikenhildCavinStartInterruptPL$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「You'v」→现「$Titl」；旧「 made your point, Demarchon」→现「PL」；其余12处差异；需按新原文复译或核对；已有逐键证据 partial_native_or_individual_hold:C:\Users\jinan\AppData\Local\Temp\rc9-gafcf-independent-f7791b22\reanchored-51.tsv，证据不自动放行	
+5457	rules.csv#gaFCFikenhildCavinStartInterruptPL2$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 partial_native_or_individual_hold:C:\Users\jinan\AppData\Local\Temp\rc9-gafcf-independent-f7791b22\reanchored-51.tsv | 已提交留审:docs/paratranz/data_migration_siyavong_stonewall_dispositions.tsv:2，证据不自动放行	
+5461	rules.csv#gaFCFikenhildSiyavongInterruptA$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「cap」→现「$」；旧「a」→现「」；其余1处差异；需按新原文复译或核对；已有逐键证据 partial_native_or_individual_hold:C:\Users\jinan\AppData\Local\Temp\rc9-gafcf-independent-f7791b22\reanchored-51.tsv，证据不自动放行	
+5462	rules.csv#gaFCFikenhildSiyavongInterruptA-PL$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 partial_native_or_individual_hold:C:\Users\jinan\AppData\Local\Temp\rc9-gafcf-independent-f7791b22\reanchored-51.tsv | 已提交留审:docs/paratranz/data_migration_siyavong_stonewall_dispositions.tsv:3，证据不自动放行	
+5463	rules.csv#gaFCFikenhildSiyavongInterruptB$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「cap」→现「$」；旧「a」→现「」；其余1处差异；需按新原文复译或核对；已有逐键证据 partial_native_or_individual_hold:C:\Users\jinan\AppData\Local\Temp\rc9-gafcf-independent-f7791b22\reanchored-51.tsv，证据不自动放行	
+5464	rules.csv#gaFCFikenhildSiyavongInterruptB-PL$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 partial_native_or_individual_hold:C:\Users\jinan\AppData\Local\Temp\rc9-gafcf-independent-f7791b22\reanchored-51.tsv | 已提交留审:docs/paratranz/data_migration_siyavong_stonewall_dispositions.tsv:4，证据不自动放行	
+5466	rules.csv#gaFCFikenhildSiyavongInterruptEnd$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：ShowPersonVisual、变量赋值、AddTextSmall、MovePersonToMarket、SetPersonHidden，脚本字段本批不写；旧脚本与当前脚本有差异：旧「\nSetPersonHidden siyavong false」→现「」；旧「」→现「\nMovePersonToMarket siyavong fikenhild true\nSetPersonHidden siy…」；已有逐键证据 partial_native_or_individual_hold:C:\Users\jinan\AppData\Local\Temp\rc9-gafcf-independent-f7791b22\reanchored-51.tsv，证据不自动放行	
+5483	rules.csv#gaFCFikenhildCavinB2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddTextSmall、SetPersonHidden、SetPersonPortrait，脚本字段本批不写；已有逐键证据 partial_native_or_individual_hold:C:\Users\jinan\AppData\Local\Temp\rc9-gafcf-independent-f7791b22\reanchored-51.tsv，证据不自动放行	
+5496	rules.csv#gaFCFikenhildCavinD$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddTextSmall、SetPersonHidden、SetPersonPortrait，脚本字段本批不写；已有逐键证据 partial_native_or_individual_hold:C:\Users\jinan\AppData\Local\Temp\rc9-gafcf-independent-f7791b22\reanchored-51.tsv，证据不自动放行	
+5517	rules.csv#gaFCFikenhildCavinLeave3End$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、MovePersonToMarket、SetPersonHidden、变量赋值、FireBest，脚本字段本批不写；旧脚本与当前脚本有差异：旧「」→现「\nMovePersonToMarket siyavong fikenhild true」；已有逐键证据 partial_native_or_individual_hold:C:\Users\jinan\AppData\Local\Temp\rc9-gafcf-independent-f7791b22\reanchored-51.tsv，证据不自动放行	
+5553	rules.csv#GAFCSiyavongFikenhildGreet1$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「Cap」→现「$Ti」；旧「ain」→现「lePL」；其余2处差异；需按新原文复译或核对	
+5554	rules.csv#GAFCSiyavongFikenhildGreet1PL$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 已提交留审:docs/paratranz/data_migration_siyavong_stonewall_dispositions.tsv:5，证据不自动放行	
+5564	rules.csv#GAFCSiyavongFikenhildLongEnough$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；旧「re」→现「gl」；其余3处差异；需按新原文复译或核对	
+5566	rules.csv#GAFCSiyavongFikenhildLongEnoPL$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；旧「re」→现「gl」；其余3处差异；需按新原文复译或核对	
+5567	rules.csv#GAFCSiyavongFikenhildWhereScylla$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 Agent」→现「」；需按新原文复译或核对	
+5605	rules.csv#GAFCSiyavongStonewallGreeting$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 已提交留审:docs/paratranz/data_migration_siyavong_stonewall_dispositions.tsv:6，证据不自动放行	
+5639	rules.csv#gaFCProbe1Investigation3$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、DespawnEntity，脚本字段本批不写	
+5642	rules.csv#gaFCProbe2InvestigationStart$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、DespawnEntity，脚本字段本批不写	
+5666	rules.csv#gaFCScavengerWait3$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、Call、变量赋值、#Call、MakeOtherFleetGoAway、MakeOtherFleetNonHostile、MakeOtherFleetAvoidContact，脚本字段本批不写；旧脚本与当前脚本有差异：旧「」→现「\n$entity.ignorePlayerCommRequests = true 」	
+5675	rules.csv#gaFCScavengerThreaten2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、AdjustRepActivePerson、AdjustRep、Call、MakeOtherFleetGoAway、MakeOtherFleetNonHostile、MakeOtherFleetAvoidContact、变量赋值，脚本字段本批不写；旧脚本与当前脚本有差异：旧「」→现「\n$entity.ignorePlayerCommRequests = true 」	
+5685	rules.csv#gaFCPatherAmbushGreeting$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption、Call，脚本字段本批不写	
+5944	rules.csv#gaFCLaicaileVisitStartAlamangYes$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「'」→现「」；需按新原文复译或核对	
+5979	rules.csv#gaFCReturnToAcademy2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「* * *\n\n」；需按新原文复译或核对	
+5992	rules.csv# gaFCReturnHubLeague$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「can 」→现「」；旧「 best」→现「」；需按新原文复译或核对	
+6131	rules.csv#GAPZSellFakesOpts3$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+6335	rules.csv#GAPZHegHub4$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+6432	rules.csv#gaPZDiktatEncounterOnlyZig2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「the 」→现「」；旧「intelligence ministry」→现「INTSEC」；需按新原文复译或核对	
+6437	rules.csv#GAPZDiktatHub4$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+6566	rules.csv#gaATGIntroWrap1$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、变量赋值、BeginMission，脚本字段本批不写	
+6583	rules.csv#gaATGgetScanner4$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+6586	rules.csv#gaATGgetScanner5$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、AddTextSmall、Call、变量赋值、SetPersonHidden，脚本字段本批不写	
+6601	rules.csv#gaATGcontactYaribayStart$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+6610	rules.csv#gaATGcontactYaribay1$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「O」→现「o」；旧「...」→现「-」；其余3处差异；需按新原文复译或核对	
+6618	rules.csv#gaATGcontactYaribay4$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：unset、变量赋值、AddTextSmall、Call，脚本字段本批不写	
+6630	rules.csv#gaATGcontactYaribayA3$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+6631	rules.csv#gaATGcontactYaribayA4$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+6632	rules.csv#gaATGcontactYaribayB1$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「Horus looks to the side, and y」→现「Y」；旧「, 」→现「.\n\n」；需按新原文复译或核对	
+6685	rules.csv#gaATGdaudMeeting3c$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「you 」→现「」；需按新原文复译或核对	
+6691	rules.csv#gaATGdaudMeeting6$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「then 」→现「」；旧「s」→现「ing」；需按新原文复译或核对	
+6697	rules.csv#gaATGdaudMeeting8a$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「the s」；旧「」→现「me」；其余8处差异；需按新原文复译或核对	
+6732	rules.csv#gaATGdaudMeetingHubA1$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddTextSmall、FireBest，脚本字段本批不写	
+6737	rules.csv#gaATGdaudMeetingHubD2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「, not asks」→现「」；需按新原文复译或核对	
+6740	rules.csv#gaATGdaudMeetingHubEnd$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「\n\nAs if on cue, the High Hegemon's small entourage returns with…」→现「」；需按新原文复译或核对	
+6775	rules.csv#gaATGhegFleetStory3$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+6785	rules.csv#gaATGhegFleetScanTransmit3$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Call、AddTextSmall、unset、FireAll，脚本字段本批不写	
+6806	rules.csv#gaATGttScanFleet2accept$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：RemoveCommodity、AdjustRepActivePerson、AddTextSmall、变量赋值、Call、FireBest、unset、MakeOtherFleetGoAway等，脚本字段本批不写	
+6850	rules.csv#gaATGluddicScan41$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、SetStoryOption、FireBest，脚本字段本批不写	
+6857	rules.csv#gaATGluddicScanSupplyCheck$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip，脚本字段本批不写	
+6874	rules.csv#gaATGpirateScanReason2$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+6931	rules.csv#gaATGtalkToBairdNeedScans$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 and Baird speaks, 」→现「.\n\n」；旧「 」→现「\n\n」；其余1处差异；需按新原文复译或核对	
+6933	rules.csv#gaATGtalkToBairdNeedScans2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「face 」→现「」；旧「, 」→现「.\n\n」；其余2处差异；需按新原文复译或核对	
+6945	rules.csv#gaATGjanusPrototype4$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：unset、AddTextSmall、变量赋值、Call，脚本字段本批不写	
+6962	rules.csv#gaATGgateJanusUseResult$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「-」；需按新原文复译或核对	
+7009	rules.csv#gaATGzalMissionHubD2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、unset、AddTextSmall、FireAll，脚本字段本批不写	
+7032	rules.csv#gaATGkantaMeeting2$text	hold	"正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「f」→现「F」；旧「 」→现「""\n\n""」；其余5处差异；需按新原文复译或核对"	
+7036	rules.csv#gaATGkantaServicesForZal1$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「and 」→现「」；旧「es」→现「ing」；其余1处差异；需按新原文复译或核对	
+7054	rules.csv#gaATGkantasDenRaidStart$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddRaidObjective、ShowImageVisual，脚本字段本批不写	
+7058	rules.csv#gaATGkantaRaidFinishedB$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AdjustRepPerson、AddTextSmall、unset、变量赋值、Call，脚本字段本批不写	
+7061	rules.csv#gaATGkantaRaidFinished2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「ed」→现「ing」；需按新原文复译或核对	
+7083	rules.csv#gaATGcottonRaidStart$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddRaidObjective、ShowImageVisual，脚本字段本批不写	
+7087	rules.csv#gaATGcottonRaidFinishedB$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、Call，脚本字段本批不写	
+7139	rules.csv#gaATGmeetCottonStart$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：FireBest、BarCMD、AddText，脚本字段本批不写	
+7203	rules.csv#gaATGmeetCottonEnd4$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、BeginConversation、unset、变量赋值、Call，脚本字段本批不写	
+7221	rules.csv#gaATGreturnLokeZalShows2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Call、#AddText，脚本字段本批不写	
+7229	rules.csv#gaATGreturnLokeAirlock1a$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、FireBest，脚本字段本批不写	
+7231	rules.csv#gaATGreturnLokeAirlock1b$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、AdjustRepPerson、FireBest，脚本字段本批不写	
+7233	rules.csv#gaATGkillLokeKantaCheck$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：KantaCMD、#AddTextSmall，脚本字段本批不写	
+7256	rules.csv#gaATGMagecGateJanus$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、FireAll，脚本字段本批不写	
+7300	rules.csv#gaATGbairdBetrayal1$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「s」→现「」；需按新原文复译或核对	
+7320	rules.csv#gaATGconclusion$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、Call、SetPersonHidden、AddStoryPoints、AddTextSmall，脚本字段本批不写；已有逐键证据 已提交留审:para_tranz/temporary_scripts/rule_adonya_scylla_rc9_holds.tsv:4，证据不自动放行	
+7353	rules.csv#asebOpenMHOptionText$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetOptionText，脚本字段本批不写	
+7363	rules.csv#asebGivePlayerNDetectorOnAccept$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、unset、AddAbility，脚本字段本批不写	
+7369	rules.csv#asebScholarshipPitch$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、FireAll、Highlight，脚本字段本批不写；旧脚本与当前脚本有差异：旧「 c」→现「St」；旧「edits」→现「C」	
+7370	rules.csv#asebScholarshipPitch$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 c」→现「St」；旧「edits」→现「C」；需按新原文复译或核对	
+7372	rules.csv#asebScholarshipPitchAgainSel$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：FireAll、Highlight，脚本字段本批不写；旧脚本与当前脚本有差异：旧「 c」→现「St」；旧「edits」→现「C」	
+7373	rules.csv#asebScholarshipPitchAgainSel$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 c」→现「St」；旧「edits」→现「C」；需按新原文复译或核对	
+7375	rules.csv#asebScholarshipCredCheck1$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip、SetTooltipHighlights，脚本字段本批不写	
+7376	rules.csv#asebScholarshipCredCheck2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip、SetTooltipHighlights，脚本字段本批不写	
+7377	rules.csv#asebScholarshipCredCheck3$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip、SetTooltipHighlights，脚本字段本批不写	
+7392	rules.csv#asebScholarshipCauseCsel$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；旧「 once,」→现「;」；需按新原文复译或核对	
+7393	rules.csv#asebScholarshipCauseDsel$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；旧「 once,」→现「;」；需按新原文复译或核对	
+7414	rules.csv#gaDataMissionTextBasicOrPirates$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+7415	rules.csv#gaDataMissionTextBasicOrPirates$text	hold	当前字段不一致：当前 CSV 字段与审计目标不一致，需重锚；暂留，不推断可写	
+7419	rules.csv#gaDataMissionTextRemnants2$script	hold	其他脚本与控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Call，脚本字段本批不写	
+7422	rules.csv#gaDataMissionTextDeciv$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+7425	rules.csv#gaDataMissionTextPulsar$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+7429	rules.csv#gaDataNotEnoughSuppliesForDistraction$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip、SetTooltipHighlights、SetTooltipHighlightColors，脚本字段本批不写	
+7433	rules.csv#gaDataDecivInteractionRaidOptions$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：ShowDefaultVisual、变量赋值、AddRaidObjective、SetShortcut、SetStoryOption、FireAll，脚本字段本批不写	
+7438	rules.csv#gaDataPirateFleetEncounter$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、FleetDesc、AddText，脚本字段本批不写	
+7440	rules.csv#gaDataPirateConvBeforeGotData$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetStoryOption，脚本字段本批不写	
+7443	rules.csv#gaDataPirateConvAfterGotData$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetStoryOption，脚本字段本批不写	
+7446	rules.csv#gaDataGiveCoordsSel$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、Call、MakeOtherFleetNonHostile、MakeOtherFleetDoThing、MakeOtherFleetGoAway，脚本字段本批不写	
+7454	rules.csv#gaDataGiveDataNegotiateAcceptCoords$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddCredits、变量赋值、Call、MakeOtherFleetNonHostile、MakeOtherFleetDoThing、MakeOtherFleetGoAway、EndConversation、ShowDefaultVisual，脚本字段本批不写	
+7463	rules.csv#gaDAMissionTextBasic$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+7468	rules.csv#gaDAMissionTextRemnants2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、变量赋值、Call，脚本字段本批不写	
+7493	rules.csv#gaDAPirateOpenComm$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetStoryOption，脚本字段本批不写	
+7518	rules.csv#gaDAScavOpenComm$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetStoryOption，脚本字段本批不写	
+7542	rules.csv#gaCOMissionTextBasic$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+7545	rules.csv#gaCOMissionTextBasicSlipUp$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+7554	rules.csv#gaCOMissionTextBasicHoloarts$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+7559	rules.csv#gaCOMissionTextBasicPulsarCont$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、Call，脚本字段本批不写	
+7568	rules.csv#gaCOPatherOpenComm$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetStoryOption，脚本字段本批不写	
+7595	rules.csv#gaProbeMissionTextBasic1$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+7598	rules.csv#gaProbeMissionTextBasic2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+7651	rules.csv#gaProbeScavCommBefore$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+7672	rules.csv#gaVIPBlurbMissionTextBasic$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+7679	rules.csv#gaVIPBlurbMissionTextKanta2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、Call，脚本字段本批不写	
+7694	rules.csv#gaVIPPirateOpenComm$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetStoryOption，脚本字段本批不写	
+7717	rules.csv#gaVIPMercOption6$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+7751	rules.csv#gaVIPRevengeStoryNotWeaker$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+7766	rules.csv#gaOpMissionText$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+7789	rules.csv#gaOpPlanetRogueAIProject0$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值，脚本字段本批不写；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-gaopplanet-independent-496482bd\per-key.tsv，证据不自动放行	
+7790	rules.csv#gaOpPlanetRogueAIProject1$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值，脚本字段本批不写；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-gaopplanet-independent-496482bd\per-key.tsv，证据不自动放行	
+7791	rules.csv#gaOpPlanetRogueAIProject2$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值，脚本字段本批不写；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-gaopplanet-independent-496482bd\per-key.tsv，证据不自动放行	
+7792	rules.csv#gaOpPlanetRogueAIProject3$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值，脚本字段本批不写；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-gaopplanet-independent-496482bd\per-key.tsv，证据不自动放行	
+7793	rules.csv#gaOpPlanetRogueAIProject4$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值，脚本字段本批不写；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-gaopplanet-independent-496482bd\per-key.tsv，证据不自动放行	
+7794	rules.csv#gaOpPlanetRogueAIProject5$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值，脚本字段本批不写；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-gaopplanet-independent-496482bd\per-key.tsv，证据不自动放行	
+7795	rules.csv#gaOpPlanetRogueAIProject6$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值，脚本字段本批不写；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-gaopplanet-independent-496482bd\per-key.tsv，证据不自动放行	
+7798	rules.csv#gaOpPlanetRogueAICanNotRaid$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip、SetTooltipHighlights、SetEnabled，脚本字段本批不写；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-gaopplanet-independent-496482bd\per-key.tsv，证据不自动放行	
+7811	rules.csv#gaOpPlanetRogueAINegotiate3$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：FireBest、SetStoryOption，脚本字段本批不写；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-gaopplanet-independent-496482bd\per-key.tsv，证据不自动放行	
+7848	rules.csv#gaBAMissionTextPirate1$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、Call，脚本字段本批不写	
+7851	rules.csv#gaBAMissionTextPather$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 the」→现「」；需按新原文复译或核对	
+7855	rules.csv#gaBAMissionTextPather2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、Call，脚本字段本批不写	
+7861	rules.csv#GABAPatherMainOptions$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：ShowPersonVisual、SetStoryOption、Highlight、变量赋值、DoCanAffordCheck、AddRaidObjective、FireBest，脚本字段本批不写	
+7888	rules.csv#GABAPirateMainOptions$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：ShowPersonVisual、SetStoryOption、Highlight、变量赋值、DoCanAffordCheck、AddRaidObjective、FireBest，脚本字段本批不写	
+7916	rules.csv#pwiOpenComm$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetStoryOption，脚本字段本批不写	
+7917	rules.csv#pwiOpenComm$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「-」→现「」；需按新原文复译或核对	
+7927	rules.csv#pwi2OpenComm$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetStoryOption，脚本字段本批不写	
+7938	rules.csv#pwi2_accept1$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「-」→现「」；需按新原文复译或核对	
+7940	rules.csv#ttwiOpenComm$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「-」→现「」；需按新原文复译或核对	
+7961	rules.csv#gaRRMissionTextPirate3$script	hold	其他脚本与控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Call，脚本字段本批不写	
+7962	rules.csv#gaRRMissionTextPirate3$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「apparently 」→现「」；旧「 by this」→现「」；其余1处差异；需按新原文复译或核对	
+7966	rules.csv#gaRRMissionTextChurch1$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、Call，脚本字段本批不写	
+7971	rules.csv#gaRRMissionTextChurch3$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「apparently 」→现「」；旧「 by this」→现「」；其余1处差异；需按新原文复译或核对	
+7977	rules.csv#gaRRChurchGreeting1faithful$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 you」→现「」；需按新原文复译或核对	
+7979	rules.csv#gaRRChurchGreeting2$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption、DoCanAffordCheck，脚本字段本批不写	
+7986	rules.csv#gaRRChurchAccept3$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「f」；旧「leas」→现「」；其余7处差异；需按新原文复译或核对	
+7997	rules.csv#GARRPirateMainOptions$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：ShowPersonVisual、SetStoryOption、Highlight、变量赋值、DoCanAffordCheck、AddRaidObjective、FireBest，脚本字段本批不写	
+8037	rules.csv#gaTJMissionText4$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、Call，脚本字段本批不写；旧脚本与当前脚本有差异：旧「」→现「Highlight $gaTJ_dist\n」	
+8040	rules.csv#gaTJMissionText5$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、FireBest，脚本字段本批不写	
+8041	rules.csv#gaTJMissionText5$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「-」；需按新原文复译或核对	
+8058	rules.csv#gaTJPlanetContact3$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Call、SetTextHighlights、变量赋值、FireBest，脚本字段本批不写	
+8060	rules.csv#gaTJPlanetContact4response1$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights，脚本字段本批不写	
+8063	rules.csv#gaTJPlanetContactHaveTJ$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、Call、#、AddAbility，脚本字段本批不写	
+8080	rules.csv#gaIntro2surveyOpenAgainText$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddText，脚本字段本批不写	
+8081	rules.csv#gaIntro2surveyOpenAgain2$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：ShowDefaultVisual、PrintDescription、FireBest、FireAll、AddText，脚本字段本批不写	
+8083	rules.csv#gaIntro2start2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+8112	rules.csv#gaIntro2returnElekReward$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Call、AddCredits、变量赋值、FireAll、AddText，脚本字段本批不写	
+8124	rules.csv#gaIntro2returnSeb5$text	hold	"正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「""\n\n""」；需按新原文复译或核对"	
+8189	rules.csv#soeHouseRaoUnsure1$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 and influence」→现「」；需按新原文复译或核对	
+8314	rules.csv#soeDuelPrepResponseStudied$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+8324	rules.csv#soeDuelPrepStudied$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、FireAll，脚本字段本批不写	
+8337	rules.csv#soeDuelPrepLeaveDatingSim$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+8401	rules.csv#contactGreetingAristo$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「,」；旧「S」→现「Your manner of s」；其余3处差异；需按新原文复译或核对	
+8407	rules.csv#contactOpenMHOptionText$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：#SetOptionText，脚本字段本批不写	
+8409	rules.csv#contactNoMissions$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「A」→现「Perhaps a」；旧「 perhaps」→现「」；需按新原文复译或核对	
+8420	rules.csv#contactPrintAcceptTextAristo$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「little 」→现「」；旧「」→现「. I'm sure it'll serve well」；其余19处差异；需按新原文复译或核对	
+8427	rules.csv#genericGreetingNeedTOff$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、ShowPersonVisual，脚本字段本批不写	
+8445	rules.csv#cheapComTextRemote$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、Call，脚本字段本批不写	
+8448	rules.csv#cheapComTextRemoteBar$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、Call，脚本字段本批不写	
+8449	rules.csv#cheapComTextRemoteBar$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 $cheapCom_personPost」→现「,」；需按新原文复译或核对	
+8454	rules.csv#proComBlurbAristo$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「T」→现「I 」；旧「」→现「av」；其余15处差异；需按新原文复译或核对	
+8464	rules.csv#proComTextRemote$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、Call，脚本字段本批不写	
+8466	rules.csv#proComTextRemoteUnderworld$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、Call，脚本字段本批不写	
+8470	rules.csv#proComTextRemoteBar$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、Call，脚本字段本批不写	
+8472	rules.csv#proComTextRemoteBarUnderworld$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、Call，脚本字段本批不写	
+8485	rules.csv#hmdfBlurbAristo$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「Fath」→现「I'v」；旧「r has demanded I rid myself of」→现「」；其余19处差异；需按新原文复译或核对	
+8491	rules.csv#hmdfOfferTextContactAristo$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「s」→现「d」；旧「it'」→现「woul」；其余21处差异；需按新原文复译或核对	
+8497	rules.csv#hmdfLookAtFreighterAristo$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「a」；旧「omp」→现「hi」；其余15处差异；需按新原文复译或核对	
+8507	rules.csv#dcomOfferTextBar2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlightColors、SetTextHighlights、Call，脚本字段本批不写	
+8510	rules.csv#dcomOfferTextContact$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlightColors、SetTextHighlights、Call，脚本字段本批不写	
+8513	rules.csv#dcomOpenMarket$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Call、AddRaidObjective、变量赋值、FireBest，脚本字段本批不写	
+8584	rules.csv#psbOfferTextContact$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+8589	rules.csv#psbOfferTextBar2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、Call，脚本字段本批不写	
+8614	rules.csv#ssatOfferTextBar2$script	hold	其他脚本与控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Call，脚本字段本批不写	
+8617	rules.csv#ssatOfferTextContact$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+8620	rules.csv#ssatOfferTextBarUW$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+8623	rules.csv#ssatOfferTextContactUW$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+8644	rules.csv#extrOfferTextBar1$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlightColors、Highlight、Call，脚本字段本批不写	
+8647	rules.csv#extrOfferTextContact1$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlightColors、Highlight、Call，脚本字段本批不写	
+8650	rules.csv#extrOfferTextBar2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlightColors、Highlight、Call，脚本字段本批不写	
+8653	rules.csv#extrOfferTextContact2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlightColors、Highlight、Call，脚本字段本批不写	
+8656	rules.csv#extrOfferTextBar3$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、Highlight、Call，脚本字段本批不写	
+8659	rules.csv#extrOfferTextContact3$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlightColors、Highlight、Call，脚本字段本批不写	
+8662	rules.csv#extrOpenMarket1$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddRaidObjective、变量赋值、FireBest，脚本字段本批不写	
+8663	rules.csv#extrOpenMarket2$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddRaidObjective、变量赋值、FireBest，脚本字段本批不写	
+8664	rules.csv#extrOpenMarket3$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddRaidObjective、变量赋值、FireBest，脚本字段本批不写	
+8670	rules.csv#extr_barPickUp$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption、Highlight、DoCanAffordCheck，脚本字段本批不写	
+8692	rules.csv#mcbOfferTextContact$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 $post」→现「」；需按新原文复译或核对	
+8693	rules.csv#mcbOfferTextBar$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「the 」→现「」；旧「r」→现「R」；需按新原文复译或核对	
+8701	rules.csv#CBPirateAristo$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「can't 」→现「」；旧「」→现「 can't」；其余2处差异；需按新原文复译或核对	
+8703	rules.csv#CBPather1Aristo$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「use re」；旧「pp」→现「」；其余1处差异；需按新原文复译或核对	
+8731	rules.csv#LOCRMremoveBecauseColony$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：unset、Highlight，脚本字段本批不写	
+8734	rules.csv#LOCRMremoveBecauseColony2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、AddPopGrowth、变量赋值、FireAll，脚本字段本批不写	
+8742	rules.csv#LOCRMcontact2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、Highlight、FireAll，脚本字段本批不写	
+8747	rules.csv#LOCRMcontact2again$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、FireAll，脚本字段本批不写	
+8757	rules.csv#LOCRMofferTransportCrewCheck$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip、SetTooltipHighlights、SetTooltipHighlightColors，脚本字段本批不写	
+8758	rules.csv#LOCRMofferTransportColonyCheck$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip，脚本字段本批不写	
+8761	rules.csv#LOCRMaskPayment$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、变量赋值、FireAll，脚本字段本批不写	
+8766	rules.csv#LOCRMsurveyOre$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、变量赋值、FireAll，脚本字段本批不写	
+8768	rules.csv#LOCRMsurveyVolatiles$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、变量赋值、FireAll，脚本字段本批不写	
+8770	rules.csv#LOCRMsurveyOrganics$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、变量赋值、FireAll，脚本字段本批不写	
+8772	rules.csv#LOCRMsurveyRareOre$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、变量赋值、FireAll，脚本字段本批不写	
+8779	rules.csv#LOCRMoffloadMiners$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+8783	rules.csv#LOCRMoffloadMinersOwnColony$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+8787	rules.csv#LOCRPremoveBecauseColony$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：unset、Highlight，脚本字段本批不写	
+8790	rules.csv#LOCRPremoveBecauseColony2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、AddPopGrowth、FireBest，脚本字段本批不写；旧脚本与当前脚本有差异：旧「$menuState = main 0\n」→现「」；旧「All」→现「Best」；其余4处差异	
+8834	rules.csv#LOCRPraidCheck$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip、SetTooltipHighlights、SetTooltipHighlightColors，脚本字段本批不写	
+8843	rules.csv#LOCRPofferTransportSpace$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、Highlight、FireAll，脚本字段本批不写	
+8845	rules.csv#LOCRPofferWorkSpace$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、Highlight、FireAll，脚本字段本批不写	
+8851	rules.csv#LOCRPofferTransportCheckA$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip、SetTooltipHighlights、SetTooltipHighlightColors，脚本字段本批不写	
+8853	rules.csv#LOCRPtransportLie$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、unset、AdjustRepPerson、EndConversation，脚本字段本批不写	
+8859	rules.csv#LOCRPraidStart$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddRaidObjective、ShowImageVisual，脚本字段本批不写	
+8863	rules.csv#LOCRPraidFinishedB$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、AdjustRepPerson、unset、EndConversation、FireAll，脚本字段本批不写	
+8866	rules.csv#LOCRPoffloadPirates$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+8869	rules.csv#LOCRPoffloadPiratesNext$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：unset、Highlight，脚本字段本批不写	
+8874	rules.csv#LOCRPoffloadPiratesLuddic$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+8888	rules.csv#LOCRPimprisonPiratesAristo$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「;」→现「:」；旧「,」→现「.」；需按新原文复译或核对	
+8901	rules.csv#LOCRLremoveBecauseColonyA$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+8904	rules.csv#LOCRLremoveBecauseColonyA2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：unset、AddTextSmall、AddPopGrowth、FireBest，脚本字段本批不写；旧脚本与当前脚本有差异：旧「$menuState = main 0\n」→现「」；旧「All」→现「Best」；其余4处差异	
+8906	rules.csv#LOCRLremoveBecauseColonyB$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+8909	rules.csv#LOCRLremoveBecauseColonyB2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：unset、AddTextSmall、AddPopGrowth、FireBest，脚本字段本批不写；旧脚本与当前脚本有差异：旧「$menuState = main 0\n」→现「」；旧「All」→现「Best」；其余4处差异	
+8917	rules.csv#LOCRLFmissionFound$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddText、Call，脚本字段本批不写	
+8920	rules.csv#LOCRLFmissionBringNewsMaybe$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip、SetTooltipHighlights、SetTooltipHighlightColors，脚本字段本批不写	
+8923	rules.csv#LOCRLsayLuddicOpt$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip、SetTooltipHighlights、SetTooltipHighlightColors，脚本字段本批不写	
+8925	rules.csv#LOCRLsayChurchOpt$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip、SetTooltipHighlights、SetTooltipHighlightColors，脚本字段本批不写	
+8932	rules.csv#LOCRLhubOfferTransportCheckOpt$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip、SetTooltipHighlights、SetTooltipHighlightColors，脚本字段本批不写	
+8945	rules.csv#LOCRLjudgeOptionLast$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip、SetTooltipHighlights、SetTooltipHighlightColors，脚本字段本批不写	
+8978	rules.csv#LOCRLoffloadToChurch$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+8982	rules.csv#LOCRLoffloadToChurchSecular$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+8985	rules.csv#LOCRLoffloadToChurchSecular2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「s」；需按新原文复译或核对	
+8986	rules.csv#LOCRLoffloadToPathMarket$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+9008	rules.csv#locrlfOfferTextBarAgain$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、Highlight、SetTooltip、FireAll、Call，脚本字段本批不写；旧脚本与当前脚本有差异：旧「」→现「$missionId = locrlf\n」；旧「Best」→现「All」；其余3处差异	
+9013	rules.csv#locrlfOfferTextBar$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「false and 」→现「」；旧「, 」→现「.\n\n」；需按新原文复译或核对	
+9015	rules.csv#locrlfOfferTextBar2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、FireAll、Call，脚本字段本批不写；旧脚本与当前脚本有差异：旧「S」→现「Fir」；旧「tToo」→现「A」；其余4处差异	
+9022	rules.csv#locrlfOfferTextContact2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、FireAll、Call，脚本字段本批不写；旧脚本与当前脚本有差异：旧「S」→现「Fir」；旧「tToo」→现「A」；其余6处差异	
+9056	rules.csv#lptOfferTextBarRich$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+9057	rules.csv#lptOfferTextBarRich$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「$lpt_vi」；旧「h」→现「itTa」；其余8处差异；需按新原文复译或核对	
+9059	rules.csv#lptOfferTextBarPoor$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+9060	rules.csv#lptOfferTextBarPoor$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「$lpt_vi」；旧「h」→现「itTa」；其余1处差异；需按新原文复译或核对	
+9062	rules.csv#lptPostAccept$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：#AddTextSmall，脚本字段本批不写	
+9068	rules.csv#LPTcheckCompletionContRich$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「$」；旧「oc」→现「pt_visitT」；其余2处差异；需按新原文复译或核对	
+9070	rules.csv#LPTcheckCompletionContRichOneOff$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「$lpt_vi」；旧「」→现「itTargetNameS」；其余2处差异；需按新原文复译或核对	
+9074	rules.csv#LPTcheckNonMarketContGeneric$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「Ludd」→现「$lpt_v」；旧「c 」→现「」；其余3处差异；需按新原文复译或核对	
+9076	rules.csv#LPTcheckNonMarketContRich$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「$」；旧「oc」→现「pt_visitT」；其余2处差异；需按新原文复译或核对	
+9087	rules.csv#AVIPTtextBar2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+9103	rules.csv#MOTRcrewCheck$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip，脚本字段本批不写	
+9122	rules.csv#rdsmOfferTextContact$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+9125	rules.csv#rdsmOfferTextContactDeciv$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+9141	rules.csv#rdsmNotEnoughSuppliesForDistraction$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip、SetTooltipHighlights、SetTooltipHighlightColors，脚本字段本批不写	
+9145	rules.csv#rdsmDecivInteractionRaidOptions$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：ShowDefaultVisual、变量赋值、AddRaidObjective、SetShortcut、SetStoryOption、FireAll，脚本字段本批不写	
+9147	rules.csv#rdsmFinishedRaid$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddTextSmall、Call、ShowImageVisual，脚本字段本批不写	
+9156	rules.csv#rdsmPlanetGetDataDistraction2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddTextSmall、Call，脚本字段本批不写	
+9160	rules.csv#rdsmreturnToContact2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddTextSmall、Call、FireAll，脚本字段本批不写	
+9164	rules.csv#RSOMofferTextContact$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、Call，脚本字段本批不写	
+9173	rules.csv#RSOMfakeAccept$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、FireBest，脚本字段本批不写	
+9175	rules.csv#rsomRaidOptions$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：ShowDefaultVisual、变量赋值、AddRaidObjective、SetShortcut、SetStoryOption、FireAll，脚本字段本批不写	
+9179	rules.csv#rsomDidRaidOutro$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、AddCommodity、Call、FireAll、ShowDefaultVisual，脚本字段本批不写	
+9207	rules.csv#rsomAvoidCombatOutro$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddTextSmall、AddCommodity、Call、FireAll、ShowDefaultVisual，脚本字段本批不写	
+9213	rules.csv#smugOfferTextBar$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、ShowRemainingCapacity、Call，脚本字段本批不写	
+9216	rules.csv#smugOfferTextContact$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlights、ShowRemainingCapacity、Call，脚本字段本批不写	
+9222	rules.csv#smug_checkCompletionNotSneaking$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlightColors、Highlight、FireBest，脚本字段本批不写	
+9229	rules.csv#dhiOfferTextBar$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、Highlight、Call，脚本字段本批不写	
+9230	rules.csv#dhiOfferTextBar$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「.」；需按新原文复译或核对	
+9232	rules.csv#dhiOfferTextBarPirate$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、Highlight、Call，脚本字段本批不写	
+9233	rules.csv#dhiOfferTextBarPirate$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「.」；需按新原文复译或核对	
+9235	rules.csv#dhiOfferTextContact$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、Highlight、Call，脚本字段本批不写	
+9249	rules.csv#dspOfferTextBar3$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、Call，脚本字段本批不写	
+9252	rules.csv#dspOfferTextContact$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、Highlight、Call，脚本字段本批不写	
+9261	rules.csv#taboOfferTextBar$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、Highlight、Call，脚本字段本批不写	
+9264	rules.csv#taboOfferTextContact$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、Highlight、Call，脚本字段本批不写	
+9308	rules.csv#hijackOperation3Bar$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「 」；需按新原文复译或核对	
+9316	rules.csv#jabrOfferTextBar1$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlightColors、Highlight、Call，脚本字段本批不写	
+9319	rules.csv#jabrOfferTextContact1$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTextHighlightColors、Highlight、Call，脚本字段本批不写	
+9322	rules.csv#jabrOpenMarket1$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddRaidObjective、变量赋值、FireBest，脚本字段本批不写	
+9325	rules.csv#jabrBarEventSel$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption、Highlight、DoCanAffordCheck，脚本字段本批不写	
+9336	rules.csv#ddroOfferTextBar1$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、Highlight、Call，脚本字段本批不写	
+9339	rules.csv#ddroOfferTextContact1$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、Highlight、Call，脚本字段本批不写	
+9372	rules.csv#fwtOpenCommGenericAggroNoPay$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「-」→现「」；旧「abl」→现「」；需按新原文复译或核对	
+9382	rules.csv#fwtOpenCommPirates$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、MakeOtherFleetImportant、Highlight、SetStoryOption，脚本字段本批不写	
+9391	rules.csv#fwtOpenCommPatherAggroNoPay$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、MakeOtherFleetImportant、SetStoryOption，脚本字段本批不写	
+9432	rules.csv#defaultGargoyleGreeting$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「 comms」；旧「 」→现「\n\n」；需按新原文复译或核对	
+9435	rules.csv#defaultJaspisGreeting$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「the 」；需按新原文复译或核对	
+9456	rules.csv#defaultDaudHolo2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddTextSmall、FireAll，脚本字段本批不写	
+9482	rules.csv#defaultRaoGreeting$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「b」→现「insignific」；旧「ckwa」→现「n」；其余1处差异；需按新原文复译或核对	
+9486	rules.csv#raoWarHero1$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「-」→现「.」；旧「f」→现「F」；需按新原文复译或核对	
+9581	rules.csv#raoNerieneConvOut3$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+9585	rules.csv#raoAskDiktatMerc2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+9587	rules.csv#raoAskDiktatMerc3$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip，脚本字段本批不写	
+9588	rules.csv#raoAskDiktatMerc3$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 still」→现「」；需按新原文复译或核对	
+9594	rules.csv#raoAskDiktatMerc4b$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「a 」→现「」；旧「」→现「in his eye - there are n」；其余2处差异；需按新原文复译或核对	
+9608	rules.csv#raoAskDiktatDolos2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「's an」→现「」；旧「r of」→现「s」；其余18处差异；需按新原文复译或核对	
+9615	rules.csv#RaoAskDiktatDolosOptsAsel$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销	
+9616	rules.csv#RaoAskDiktatDolosOptsEsel$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销	
+9618	rules.csv#RaoAskDiktatDolosOptsE2$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销	
+9619	rules.csv#RaoAskDiktatDolosOptsFsel$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销	
+9621	rules.csv#RaoPitchTestTooSoon$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「'」→现「 ha」；旧「 got」→现「」；需按新原文复译或核对	
+9626	rules.csv#RaoPitchTestSwords$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「'」→现「 ha」；旧「 got」→现「」；需按新原文复译或核对	
+9628	rules.csv#RaoPitchTestSwords2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「'」→现「 ha」；旧「 got」→现「」；需按新原文复译或核对	
+9677	rules.csv#RaoPitchOptRespect$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「ey'」→现「at fool is an hono」；旧「」→现「abl」；其余1处差异；需按新原文复译或核对	
+9680	rules.csv#RaoPitchOptWhatNeed2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「associate wit」；旧「ave」→现「」；其余1处差异；需按新原文复译或核对	
+9681	rules.csv#RaoPitchOptTakeCircumstances$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「a」→现「his」；旧「Slowly g」→现「G」；需按新原文复译或核对	
+9685	rules.csv#RaoPitchAccept$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「a」→现「his」；需按新原文复译或核对	
+9696	rules.csv#gaATGkantasDenHostileOverride1$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：ClearText、AddText，脚本字段本批不写	
+9713	rules.csv#kdSKConvoStart$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「\n\n」；需按新原文复译或核对	
+9767	rules.csv#kdLandingDeniedTransponder$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+9768	rules.csv#kdLandingDeniedMust$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「Th」→现「You g」；旧「y pu」→现「」；其余2处差异；需按新原文复译或核对	
+9769	rules.csv#kdLandingDeniedStopMe$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+9776	rules.csv#kdKantaFirstIntro1$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；旧「 」→现「\n\n」；其余1处差异；需按新原文复译或核对	
+9786	rules.csv#kdKantaFirstIntro4stand$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+9805	rules.csv#YaribayFollowupNotDone$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销	
+9808	rules.csv#YaribayFollowup1$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「t」→现「f」；旧「 enjoy the f」→现「」；其余6处差异；需按新原文复译或核对	
+9826	rules.csv#DevHYaribayUnhideOptionSel$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销	
+9869	rules.csv#RHannanMsgFollowupHub$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+9887	rules.csv#RHannanMsgFollowHorusYaribayD$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「 as that」；旧「I」→现「Besides, i」；需按新原文复译或核对	
+9894	rules.csv#RayanArroyoDefaultGreeting$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「. The animated logo of some Tri-Tachyon sub-department makes half…」→现「」；旧「 」→现「\n\n」；其余9处差异；需按新原文复译或核对	
+9947	rules.csv#ZGRpostGADHOimply3b$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「fo」→现「acq」；旧「n」→现「ire」；其余5处差异；需按新原文复译或核对	
+9960	rules.csv#ZGRpostGADHOelekHowKnow$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 curtly」→现「」；旧「ir」→现「y」；其余7处差异；需按新原文复译或核对	
+10010	rules.csv#ZGRtechTurnInResponseFirst$text	hold	"正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「\n\n""I have an agent, an analyst; Faro Inesis, assigned to Achama…」；需按新原文复译或核对"	
+10036	rules.csv#ZGRpreFirstVisitGreeting$text	hold	"正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「""」；旧「」→现「""」；需按新原文复译或核对"	
+10111	rules.csv#ZGRacknowledgeTTcom$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「,」→现「.」；旧「Well, 」→现「」；其余2处差异；需按新原文复译或核对	
+10119	rules.csv#ZGRstartPitch0OMKI$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、变量赋值、FireBest，脚本字段本批不写；已有逐键证据 isolated_three_way:C:\Users\jinan\AppData\Local\Temp\rc9-zgr-union-38b79ffa\report.md，证据不自动放行	
+10121	rules.csv#ZGRstartPitch0OMKIb$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、变量赋值、FireBest，脚本字段本批不写；已有逐键证据 atomic_wording_hold:C:\Users\jinan\AppData\Local\Temp\rc9-zgr-pitch-focused-64e8b16a\report.md，证据不自动放行	
+10154	rules.csv#ZGRstartPitch4$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「?」→现「;」；旧「A」→现「a」；需按新原文复译或核对；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-zgr-pitch-audit-05cd7fa6\per-key.tsv，证据不自动放行	
+10157	rules.csv#ZGRstartPitch4OMKI$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、SetTextHighlightColors、FireAll，脚本字段本批不写；已有逐键证据 isolated_three_way:C:\Users\jinan\AppData\Local\Temp\rc9-zgr-union-38b79ffa\report.md，证据不自动放行	
+10159	rules.csv#ZGRstartPitch4OMKIelek$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、SetTextHighlightColors、FireAll，脚本字段本批不写；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-zgr-pitch-audit-05cd7fa6\per-key.tsv，证据不自动放行	
+10206	rules.csv#ZGRmakePitch9both2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、FireBest，脚本字段本批不写	
+10209	rules.csv#ZGRstartPitch9both3$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddCredits、变量赋值、AddText，脚本字段本批不写；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-zgr-pitch-audit-05cd7fa6\per-key.tsv，证据不自动放行	
+10212	rules.csv#ZGRstartPitch9both3z$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddCredits、变量赋值、AddText，脚本字段本批不写；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-zgr-pitch-audit-05cd7fa6\per-key.tsv，证据不自动放行	
+10217	rules.csv#ZGRstartPitch9threat2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、FireBest，脚本字段本批不写；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-zgr-pitch-audit-05cd7fa6\per-key.tsv，证据不自动放行	
+10218	rules.csv#ZGRstartPitch9threat2OMKI$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、FireBest，脚本字段本批不写；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-zgr-pitch-audit-05cd7fa6\per-key.tsv，证据不自动放行	
+10226	rules.csv#ZGRstartPitch9dweller2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、FireBest，脚本字段本批不写；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-zgr-pitch-audit-05cd7fa6\per-key.tsv，证据不自动放行	
+10332	rules.csv#andradaOfficeServe2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值，脚本字段本批不写	
+10340	rules.csv#defaultHyderGreeting$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销	
+10342	rules.csv#defaultHyderGreetingHostile$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销	
+10344	rules.csv#postSDTUHyderGreeting$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销	
+10346	rules.csv#postSDTUHyderGreetingTrust$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销	
+10348	rules.csv#defaultCadenGreetingPreSDTU$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销	
+10352	rules.csv#defaultCadenGreetHostile$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 without waiting for your reply」→现「」；需按新原文复译或核对	
+10358	rules.csv#defaultCadenGreetPostSDTUcommission$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销	
+10360	rules.csv#defaultCadenGreetPostSDTUbacker$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；旧「 \n\nWithout waiting for a reply, the connection is terminated.」→现「」；需按新原文复译或核对	
+10376	rules.csv#sdBarRaid2thanksNice$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「,」→现「.」；旧「」→现「\n\nIf」；其余6处差异；需按新原文复译或核对	
+10439	rules.csv#sdtuRamPrepMarinesOff$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip、SetTooltipHighlights、SetEnabled，脚本字段本批不写	
+10546	rules.csv#sdtuMacIntroAnswerCourseTrue$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；旧「mak」→现「produc」；需按新原文复译或核对	
+10583	rules.csv#sdtuPatrolAgainDidWarrantOpen$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「er」；需按新原文复译或核对	
+10590	rules.csv#sdtuPatrolOptionMutiny$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption、SetTooltip，脚本字段本批不写	
+10592	rules.csv#sdtuPatrolOptionHelpYou$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption、SetTooltip、SetTooltipHighlights，脚本字段本批不写	
+10612	rules.csv#sdtuTraitorPatrolDefeated$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddTextSmall、AddRemoveAnyItem、Call、unset，脚本字段本批不写	
+10626	rules.csv#sdtuHyderOfficerSmuggling$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+10631	rules.csv#sdtuHyderTalk1DServeHeg$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+10632	rules.csv#sdtuHyderTalk1DontApprove$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+10660	rules.csv#sdtuHyderTalk2TransferPromise$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 in the Persean Sector」→现「」；需按新原文复译或核对	
+10692	rules.csv#sdtuHyderTalk2BattleLieC2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「morsel of 」；旧「 piece of」→现「」；需按新原文复译或核对	
+10698	rules.csv#sdtuHyderTalk3Start2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+10719	rules.csv#sdtuHyderTalk3HegemonyB$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；旧「i」→现「doe」；其余2处差异；需按新原文复译或核对	
+10730	rules.csv#sdtuHyderTalkBossC$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「'」；旧「」→现「'」；其余2处差异；需按新原文复译或核对	
+10732	rules.csv#sdtuHyderTalkBossPromotionA$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「h」；旧「h」→现「」；需按新原文复译或核对	
+10733	rules.csv#sdtuHyderTalkBossPromotionB$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+10744	rules.csv#sdtuHyderTalk3Leadership$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「 joyless,」；旧「itself 」→现「」；需按新原文复译或核对	
+10746	rules.csv#sdtuHyderTalk3LeadershipCaden$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「, 」→现「.\n\n」；需按新原文复译或核对	
+10756	rules.csv#sdtuMacarioPostHyderGreeting$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：BeginConversation、变量赋值、AddCredits、AddText、FireBest，脚本字段本批不写	
+10764	rules.csv#sdtuPostHyderPrisonerRespA$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddTextSmall、AdjustRep、FireAll，脚本字段本批不写；旧脚本与当前脚本有差异：旧「」→现「$global.sdtu_didPatrolTraitorTransfer = true\n$global.sdtu_renege…」	
+10771	rules.csv#sdtuPostHyderPrisonerRespC3$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AdjustRepPerson、FireAll、AddTextSmall，脚本字段本批不写	
+10801	rules.csv#sdtuPostHyderHateRespE$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「,」→现「.」；旧「!」→现「.」；需按新原文复译或核对	
+10807	rules.csv#sdtuPostHyderLieBacksCaden$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「...」；旧「」→现「.」；其余1处差异；需按新原文复译或核对	
+10808	rules.csv#sdtuPostHyderLieBacksMacario$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「..」；需按新原文复译或核对	
+10813	rules.csv#sdtuPostHyderLieWantsToDefect$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「R」→现「D」；旧「o」→现「ud」；其余1处差异；需按新原文复译或核对	
+10815	rules.csv#sdtuPostHyderUsefulnessCheckA$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+10817	rules.csv#sdtuPostHyderUsefulnessCheckC$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 very」→现「」；旧「 」→现「\n\n」；需按新原文复译或核对	
+10821	rules.csv#sdtuPostHyderMission2a$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+10822	rules.csv#sdtuPostHyderMission2b$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+10823	rules.csv#sdtuPostHyderMission2c$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+10830	rules.csv#sdtuUmbraRaidStart$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddRaidObjective、ShowImageVisual，脚本字段本批不写	
+10831	rules.csv#sdtuUmbraRaidStart$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「nti」→现「NTI」；需按新原文复译或核对	
+10834	rules.csv#sdtuUmbraRaidFinishedB$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddTextSmall、FireAll，脚本字段本批不写	
+10847	rules.csv#sdtuUmbraImoinuWarning$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip，脚本字段本批不写	
+10851	rules.csv#sdtuUmbraAskAgentQM2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+10854	rules.csv#sdtuUmbraAskAgentQM3$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「, with a look of grave concern,」→现「」；旧「」→现「, her expression grim」；需按新原文复译或核对	
+10856	rules.csv#sdtuUmbraAskAgentQM4$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTooltip，脚本字段本批不写	
+10859	rules.csv#sdtuUmbraAskAgentQM5$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：EndConversation、AddTextSmall、FireAll、ShowDefaultVisual，脚本字段本批不写	
+10861	rules.csv#sdtuUmbraAskAgentSD$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 at first」→现「」；需按新原文复译或核对	
+10893	rules.csv#sdtuUmbraTrickVIPOptionG2$text	hold	"正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「,」→现「.」；旧「 」→现「""\n\n""」；其余3处差异；需按新原文复译或核对"	
+10898	rules.csv#sdtuUmbraTrickVIPending1$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「Can 」；旧「g」→现「da」；其余1处差异；需按新原文复译或核对	
+10900	rules.csv#sdtuUmbraTrickVIPending2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、EndConversation、AddTextSmall、FireAll、ShowDefaultVisual，脚本字段本批不写	
+10908	rules.csv#sdtuUmbraReleaseArcAgentLet$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「in」→现「from」；旧「a」→现「the」；其余4处差异；需按新原文复译或核对	
+10916	rules.csv#sdtuCadenGreetingSD$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「,」→现「 up.」；旧「 」→现「\n\n」；需按新原文复译或核对	
+10920	rules.csv#sdtuCadenTalk1$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「, 」→现「.\n\n」；需按新原文复译或核对	
+10950	rules.csv#sdtuCadenAgentMacarioSecondLie2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「s」→现「」；旧「」→现「\n\nHis hand lowers considerably.」；需按新原文复译或核对	
+10954	rules.csv#sdtuCadenAgentMacarioSecondLie3b$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AdjustRepActivePerson、AddTextSmall，脚本字段本批不写	
+10955	rules.csv#sdtuCadenAgentMacarioSecondLie3b$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「bullying 」；需按新原文复译或核对	
+10972	rules.csv#sdtuCadenMacPuppet2a$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「a」；旧「et」→现「low」；其余2处差异；需按新原文复译或核对	
+10982	rules.csv#sdtuCadenMacFreelancer1$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「 personal」；需按新原文复译或核对	
+10987	rules.csv#sdtuCadenExecRepliesB2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「 Nonetheless...」；旧「」→现「 He frowns, examining you once more.」；需按新原文复译或核对	
+11007	rules.csv#sdtuCadenPledgeVsMacarioText$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；旧「g」→现「s」；其余1处差异；需按新原文复译或核对	
+11061	rules.csv#sdtuPostCaden1$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「Orcus 」；需按新原文复译或核对	
+11066	rules.csv#sdtuPostCadenInt2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights、AddTextSmall、Call，脚本字段本批不写	
+11138	rules.csv#sdtuReturnNewsEnd$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「!」→现「.」；需按新原文复译或核对	
+11176	rules.csv#anhDiktatPatrolGreeting$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Call、SetStoryOption，脚本字段本批不写	
+11177	rules.csv#anhDiktatPatrolGreeting$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「s」→现「」；需按新原文复译或核对	
+11195	rules.csv#anhDiktatPatrolAgainOptionC$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+11198	rules.csv#anhDiktatPatrolRights$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+11201	rules.csv#anhDiktatPatrolSearch$script	hold	其他脚本与控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：ApplyCRDamage，脚本字段本批不写	
+11214	rules.csv#anhDiktatPatrolMixedEnd$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、Call、变量赋值、AddCredits、AdjustRepActivePerson、AdjustRep、MakeOtherFleetGoAway、MakeOtherFleetNonHostile等，脚本字段本批不写	
+11223	rules.csv#anhDiktatPatrolQuestEnd$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、Call、FireAll，脚本字段本批不写；旧脚本与当前脚本有差异：旧「」→现「\nFireAll ANHcheckSDRupdate」	
+11241	rules.csv#ImoinuUmbraGreeting$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「After a short wait and a burst of static the makeshift comms netw…」→现「」；需按新原文复译或核对	
+11243	rules.csv#ImoinuUmbraGreetingSupplied$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 individual_hold:C:\Users\jinan\AppData\Local\Temp\starsector-rc9-imoinu-research-333d6430\imoinu_11_missing_keys_audit.tsv，证据不自动放行	
+11245	rules.csv#ImoinuUmbraGreetingsLiar$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 individual_hold:C:\Users\jinan\AppData\Local\Temp\starsector-rc9-imoinu-research-333d6430\imoinu_11_missing_keys_audit.tsv，证据不自动放行	
+11246	rules.csv#ImoinuUmbraGreetingsLiarAgain$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 individual_hold:C:\Users\jinan\AppData\Local\Temp\starsector-rc9-imoinu-research-333d6430\imoinu_11_missing_keys_audit.tsv，证据不自动放行	
+11251	rules.csv#ImoinuKatoSDcomConfront2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「s」；需按新原文复译或核对	
+11253	rules.csv#ImoinuKatoUmbraSupportedCheck$script	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 individual_hold:C:\Users\jinan\AppData\Local\Temp\starsector-rc9-imoinu-research-333d6430\imoinu_11_missing_keys_audit.tsv，证据不自动放行	
+11317	rules.csv#ImoinuUmbraGoVolturn$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「either 」→现「」；旧「or」→现「and」；其余5处差异；需按新原文复译或核对；已有逐键证据 已提交留审:docs/paratranz/data_migration_rc9_imoinu_holds.tsv:3，证据不自动放行	
+11325	rules.csv#ImoinuKantoUmbraMother1liar$text	hold	"正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；旧「""\n\n""」→现「 」；需按新原文复译或核对"	
+11362	rules.csv#imoinuUmbraOfferHelpTooSoon$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「arranging 」；旧「」→现「o」；其余13处差异；需按新原文复译或核对	
+11363	rules.csv#imoinuUmbraOfferHelp$script	hold	其他脚本与控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：FireAll，脚本字段本批不写；旧脚本与当前脚本有差异：旧「$player.offe」→现「Fi」；旧「dHe」→现「A」；其余7处差异	
+11366	rules.csv#imoinuUmbraOfferHelpCheckArms$script	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 individual_hold:C:\Users\jinan\AppData\Local\Temp\starsector-rc9-imoinu-research-333d6430\imoinu_11_missing_keys_audit.tsv，证据不自动放行	
+11367	rules.csv#imoinuUmbraOfferHelpCheckCredits$script	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 individual_hold:C:\Users\jinan\AppData\Local\Temp\starsector-rc9-imoinu-research-333d6430\imoinu_11_missing_keys_audit.tsv，证据不自动放行	
+11368	rules.csv#imoinuUmbraOfferHelpCheckSup$script	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 individual_hold:C:\Users\jinan\AppData\Local\Temp\starsector-rc9-imoinu-research-333d6430\imoinu_11_missing_keys_audit.tsv，证据不自动放行	
+11369	rules.csv#imoinuUmbraOfferHelpCredits$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 individual_hold:C:\Users\jinan\AppData\Local\Temp\starsector-rc9-imoinu-research-333d6430\imoinu_11_missing_keys_audit.tsv，证据不自动放行	
+11370	rules.csv#imoinuUmbraOfferHelpSupplies$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；旧「」→现「, and to the underground resistance fighters」；需按新原文复译或核对	
+11371	rules.csv#imoinuUmbraOfferHelpWeapons$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「from the st」；旧「nd」→现「rt -」；其余1处差异；需按新原文复译或核对	
+11372	rules.csv#imoinuUmbraOfferHelpBack$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 individual_hold:C:\Users\jinan\AppData\Local\Temp\starsector-rc9-imoinu-research-333d6430\imoinu_11_missing_keys_audit.tsv，证据不自动放行	
+11377	rules.csv#kpAudience1$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-kanta-options-independent-53ca0637-g\README.md，证据不自动放行	
+11379	rules.csv#kpAudience1Bluffs$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-kanta-options-independent-53ca0637-g\README.md，证据不自动放行	
+11381	rules.csv#kpAudience1Bluffs2$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-kanta-options-independent-53ca0637-g\README.md，证据不自动放行	
+11383	rules.csv#kpAudience1StoleZal$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「strange d」→现「D」；旧「」→现「 Cydonia, spittle flying」；其余3处差异；需按新原文复译或核对	
+11384	rules.csv#kpAudience1StoleZalRaid$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「the strange d」→现「D」；旧「,」→现「 Cydonia.」；其余6处差异；需按新原文复译或核对	
+11385	rules.csv#kpAudience1StoleZal2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；需按新原文复译或核对	
+11387	rules.csv#kpAudience2$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-kanta-options-independent-53ca0637-g\README.md，证据不自动放行	
+11418	rules.csv#kpCorruptedForgeSel$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「He's either ignorant or lying about the rarity and value of even …」；需按新原文复译或核对	
+11439	rules.csv#kpFavor$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+11458	rules.csv#KantaFavorCourierHail2$script	hold	其他脚本与控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Call，脚本字段本批不写	
+11482	rules.csv#pirateSKGreetingUntrustedBad$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+11485	rules.csv#pirateStationKingBusinessSel$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、FireAll，脚本字段本批不写	
+11487	rules.csv#pirateStationKingBusinessSelUntrusted$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、FireAll，脚本字段本批不写	
+11489	rules.csv#pirateStationKingBusinessSelUntrustedBad$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+11492	rules.csv#pirateStationKingBusinessSelEndedFaceToFace$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+11523	rules.csv#plEnforcerComplySel$script	hold	其他脚本与控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：ShowImageVisual、MakeOtherFleetPreventDisengage、ApplyCRDamage，脚本字段本批不写	
+11545	rules.csv#plArmadaComms$script	hold	脚本变量赋值：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、ShowPersonVisual、ShowMapMarker，脚本字段本批不写	
+11579	rules.csv#plReynardHannanJoinSelNo$script	hold	"其他脚本与控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：空，脚本字段本批不写；旧脚本与当前脚本有差异：旧「ShowDefaultVisual\nAddTextSmall ""Joining the Persean League requi…」→现「」"	
+11580	rules.csv#plReynardHannanJoinSelNo$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；旧「\n\nHe completes the motion, leaving you to contemplate the choic…」→现「」；需按新原文复译或核对	
+11582	rules.csv#plReynardHannanJoinSelNoDev$script	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-reynard-independent-28472acc\seven.json，证据不自动放行	
+11583	rules.csv#plReynardHannanJoinSelNoDev$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-reynard-independent-28472acc\seven.json，证据不自动放行	
+11585	rules.csv#plReynardHannanJoinSelYesDev$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「l」；需按新原文复译或核对	
+11595	rules.csv#plReynardHannanJoinSelYes$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「up」；旧「 」→现「\n\n」；需按新原文复译或核对	
+11609	rules.csv#PLDealArgumentsHannanNanoforge$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+11621	rules.csv#rh_continueToGoodDealSel$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、变量赋值，脚本字段本批不写	
+11624	rules.csv#rh_continueToGoodDealSelWeary$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、变量赋值，脚本字段本批不写	
+11647	rules.csv#re_leaveConfirmSel1rh$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-reynard-independent-28472acc\seven.json，证据不自动放行	
+11649	rules.csv#re_leaveConfirmSel2rh$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销；已有逐键证据 static_only:C:\Users\jinan\AppData\Local\Temp\rc9-reynard-independent-28472acc\seven.json，证据不自动放行	
+11655	rules.csv#PLLeaveThreatsC$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlightColors、Highlight，脚本字段本批不写	
+11657	rules.csv#PLLeaveThreatsD$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlightColors、Highlight，脚本字段本批不写	
+11664	rules.csv#PLLeaveThreatsC2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AdjustRepActivePerson、SetTextHighlightColors、Highlight，脚本字段本批不写	
+11666	rules.csv#PLLeaveThreatsD2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AdjustRepActivePerson、SetTextHighlightColors、Highlight，脚本字段本批不写	
+11741	rules.csv#ttMakeDealOptSelContact2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights，脚本字段本批不写	
+11750	rules.csv#ttMakeDealOptSelContactArroyo2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights，脚本字段本批不写	
+11755	rules.csv#ttVIPCounterRaiding$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip，脚本字段本批不写	
+11759	rules.csv#ttArroyoCounterRaiding$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip，脚本字段本批不写	
+11791	rules.csv#lcSacredProtectorsGiveSuppliesFaith$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip、SetTooltipHighlights，脚本字段本批不写	
+11795	rules.csv#lcSacredProtectorsNotEnoughLie$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+11823	rules.csv#lcMakeDealSelAgainReview$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTooltip、SetTooltipHighlights、SetTooltipHighlightColors、AddTextSmall，脚本字段本批不写	
+11826	rules.csv#lcMakeDealSel$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlights，脚本字段本批不写	
+11853	rules.csv#lcMakeDealProposal2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、SetTooltip、SetTooltipHighlights、SetTooltipHighlightColors、AddTextSmall，脚本字段本批不写	
+11910	rules.csv#sdPunExSayEconWar$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「」；需按新原文复译或核对	
+11922	rules.csv#sdPunExCommsSDcomLiarPoint$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销	
+11923	rules.csv#sdPunExCommsSDcomLiarPointB$text	hold	缺锚：当前原版与数据层均无此规则 ID，静态缺锚；仅能暂留，不据此判定未加载或核销	
+11929	rules.csv#SDMakeDealSel$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall，脚本字段本批不写	
+11940	rules.csv#SDMakeDealSelCom2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、FireAll，脚本字段本批不写	
+11950	rules.csv#SDHAmakeDealSelComReject2$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Commission、AddTextSmall、AdjustRepActivePerson、AdjustRep，脚本字段本批不写	
+11980	rules.csv#hegInvestigatorComplySelWk$script	hold	其他脚本与控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：ShowImageVisual、MakeOtherFleetPreventDisengage、ApplyCRDamage，脚本字段本批不写	
+11985	rules.csv#hegInvestigatorComplySel$script	hold	其他脚本与控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：ShowImageVisual、MakeOtherFleetPreventDisengage、ApplyCRDamage，脚本字段本批不写	
+12019	rules.csv#hegTalkInspectDaudVictoryC$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「returns 」→现「」；需按新原文复译或核对	
+12031	rules.csv#PSKMercOptionsStory$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption，脚本字段本批不写	
+12114	rules.csv#PKHackMenuSel$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetStoryOption、FireBest，脚本字段本批不写	
+12270	rules.csv#PKGiveToDiktat3$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「0」；需按新原文复译或核对	
+12272	rules.csv#pk_diktatComplySel$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「,」→现「」；旧「」→现「 A weapon such as this... it will ensure the reign of the Sindria…」；其余3处差异；需按新原文复译或核对	
+12274	rules.csv#pk_diktatComplyHappySel$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「A weapon such as this... it will ensure the reign of the Sindrian…」；旧「jus」→现「add a li」；其余2处差异；需按新原文复译或核对	
+12284	rules.csv#pk_executorInsistSel2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、AdjustRep、AdjustRepActivePerson、变量赋值、MakeNearbyFleetsNonHostile，脚本字段本批不写	
+12287	rules.csv#pk_executorSpecialSel$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、AdjustRep、AdjustRepActivePerson、变量赋值、MakeNearbyFleetsNonHostile，脚本字段本批不写	
+12344	rules.csv#pkSentinelHubLeaveCrewCheck$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip，脚本字段本批不写；已有逐键证据 已提交留审:para_tranz/temporary_scripts/rule_sentinel_skiron_rc9_holds.tsv:14，证据不自动放行	
+12357	rules.csv#PKSentinelHubConfInB$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 established」→现「」；需按新原文复译或核对；已有逐键证据 已提交留审:para_tranz/temporary_scripts/rule_sentinel_skiron_rc9_holds.tsv:4，证据不自动放行	
+12386	rules.csv#PKSentinelTakeMedicalCases$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「are」→现「is」；需按新原文复译或核对；已有逐键证据 已提交留审:para_tranz/temporary_scripts/rule_sentinel_skiron_rc9_holds.tsv:7，证据不自动放行	
+12443	rules.csv#PKSentinelOutSequenceIntCrewCheck$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip，脚本字段本批不写；已有逐键证据 已提交留审:para_tranz/temporary_scripts/rule_sentinel_skiron_rc9_holds.tsv:15，证据不自动放行	
+12627	rules.csv#BarLREend$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：BarCMD、SetEnabled、SetTooltip，脚本字段本批不写	
+12628	rules.csv#BarLREendPirate$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：BarCMD、SetEnabled、SetTooltip，脚本字段本批不写	
+12629	rules.csv#BarLREendPather$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：BarCMD、SetEnabled、SetTooltip，脚本字段本批不写	
+12665	rules.csv#bqfsAskForSuppliesOptAgainCheck$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip、SetTooltipHighlights、SetTooltipHighlightColors，脚本字段本批不写	
+12666	rules.csv#bqfsAskForSuppliesOptAgainCheck2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetEnabled、SetTooltip、SetTooltipHighlights、SetTooltipHighlightColors，脚本字段本批不写	
+12668	rules.csv#bqfsAskedForSuppliesFirstNoLuddic$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：SetTextHighlightColors、Highlight、变量赋值、FireAll，脚本字段本批不写	
+12708	rules.csv#salSRBWopsRespA$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「l」；旧「l」→现「」；需按新原文复译或核对	
+12710	rules.csv#salSRBWopsRespB$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「l」；旧「l」→现「」；需按新原文复译或核对	
+12712	rules.csv#salSRBWopsRespC$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「l」；旧「l」→现「」；需按新原文复译或核对	
+12762	rules.csv#mk1_wreckDetails$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「.」；需按新原文复译或核对	
+12763	rules.csv#mk1_exploreFirstTime$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「s」；需按新原文复译或核对	
+12782	rules.csv#mk1_explore7$script	hold	显示脚本与控制混用：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：变量赋值、AddTextSmall、AddText、MiscCMD，脚本字段本批不写	
+12785	rules.csv#mk1_explore8$script	hold	显示或选项脚本：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、SalvageSpecialInteraction，脚本字段本批不写	
+12789	rules.csv#gaDHOhookStartDev$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+12792	rules.csv#gaDHOhookStart$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+12807	rules.csv#gaDHOhook3$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写	
+12845	rules.csv#gaDHOvisitElekHubSelA$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「for 」→现「」；需按新原文复译或核对；已有逐键证据 已提交留审:para_tranz/temporary_scripts/rule_gadho_visit_elek_rc9_holds.tsv:3，证据不自动放行	
+12893	rules.csv#gaDHOvisitElekAgainDecline$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「,」→现「.」；旧「t」→现「T」；其余4处差异；需按新原文复译或核对；已有逐键证据 已提交留审:para_tranz/temporary_scripts/rule_gadho_visit_elek_rc9_holds.tsv:5，证据不自动放行	
+12916	rules.csv#gaDHO_mk1explore8interrupt3d$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「'」；旧「'」→现「」；需按新原文复译或核对	
+12920	rules.csv#gaDHO_mk1explore8interruptC$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「'」；旧「'」→现「」；需按新原文复译或核对	
+13023	rules.csv#gaDHOjustFoundArray2$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「\n」→现「」；需按新原文复译或核对	
+13025	rules.csv#gaDHOjustFoundArray3$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「」→现「s」；需按新原文复译或核对	
+13033	rules.csv#gaDHOjustFoundArray5$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：AddTextSmall、变量赋值、BeginMission，脚本字段本批不写；旧脚本与当前脚本有差异：旧「\n」→现「」	
+13038	rules.csv#gaDHOjustFoundArrayEndAbyss$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「eir」→现「at」；旧「c」→现「m」；其余1处差异；需按新原文复译或核对	
+13095	rules.csv#gaDHOvisitElekAltIntroA2b$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「 」→现「\n\n」；旧「 dangerous」→现「」；需按新原文复译或核对；已有逐键证据 已提交留审:para_tranz/temporary_scripts/rule_gadho_visit_elek_rc9_holds.tsv:7，证据不自动放行	
+13107	rules.csv#gaDHOvisitElekAltIntroBusiness$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、变量赋值，脚本字段本批不写；已有逐键证据 已提交留审:para_tranz/temporary_scripts/rule_gadho_visit_elek_rc9_holds.tsv:14，证据不自动放行	
+13110	rules.csv#gaDHOvisitElekAltIntroBusiness100k$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写；已有逐键证据 已提交留审:para_tranz/temporary_scripts/rule_gadho_visit_elek_rc9_holds.tsv:15，证据不自动放行	
+13134	rules.csv#gaDHOvisitElekAltAboutThatPayment$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight、变量赋值、FireAll，脚本字段本批不写；已有逐键证据 已提交留审:para_tranz/temporary_scripts/rule_gadho_visit_elek_rc9_holds.tsv:16，证据不自动放行	
+13141	rules.csv#gaDHOvisitElekAltNoPayment$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「l」→现「」；需按新原文复译或核对；已有逐键证据 已提交留审:para_tranz/temporary_scripts/rule_gadho_visit_elek_rc9_holds.tsv:8，证据不自动放行	
+13142	rules.csv#gaDHOvisitElekAltNoPaymentLie$text	hold	正文原文改动：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；旧原文与当前原文存在差异：旧「l」→现「」；需按新原文复译或核对；已有逐键证据 已提交留审:para_tranz/temporary_scripts/rule_gadho_visit_elek_rc9_holds.tsv:9，证据不自动放行	
+13185	rules.csv#adonyaTell2$script	hold	脚本高亮或颜色控制：当前原版及数据层同键字段与审计目标一致（按换行编码比较）；script 命令/赋值：Highlight，脚本字段本批不写；已有逐键证据 已提交留审:para_tranz/temporary_scripts/rule_adonya_scylla_rc9_holds.tsv:7，证据不自动放行	

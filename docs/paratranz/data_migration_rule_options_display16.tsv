@@ -1,0 +1,17 @@
+id	trigger	action	receivers_in_order	rc8_to_rc9_changed_fields	reason
+BFFIapRaidOutro9	DialogOptionSelected	defaultLeave	defaultLeave,salRuins_leaveToMenu	script	Bornanew raid: leave orbit after already-resolved raid
+BFFIulmusTalkPcGood1b	DialogOptionSelected	bffi_ulmusTalkGood1a,bffi_ulmusTalkSwitch1	BFFIulmusTalkPcGood1a,BFFIulmusTalkSwitch1	-	Ulmus: two conversation answers; preserve inactive comment and $global.jethroName
+BFFIulmusSedge6	DialogOptionSelected	bffi_ulmusSedge7	BFFIulmusSedge7	script	Ulmus/Sedge: continue to shuttle scene; pre-display flags and loss of contact stay intact
+gaFCFikenhildBioneB2	DialogOptionSelected	gaFC_fikenhildBioneLeave	gaFCFikenhildBioneLeave	script	Fikenhild: leave Bione for transport hub; keep Siyavong contact/market setup
+gaFCProbeEmpty1	DialogOptionSelected	defaultLeave	defaultLeave,salRuins_leaveToMenu	script	Galatia probe: leave after inspecting an empty probe, default branch
+gaFCProbeEmpty1Dropped	DialogOptionSelected	defaultLeave	defaultLeave,salRuins_leaveToMenu	script	Galatia probe: leave after inspecting the scavengers’ dropped probe
+gaFCProbeInvestigaitonWrapUp3	DialogOptionSelected	defaultLeave	defaultLeave,salRuins_leaveToMenu	script	Galatia probe: leave after cleanup; keep the stage callback and all unsets
+gaFC_relayObjectInteraction	COB_AddOptions	gaFC_installHack	gaFC_relayInstallHack0	conditions	Isirah relay: stage-gated display label, first click opens briefing rather than installing
+gaATGdaudMeeting10a	DialogOptionSelected	gaATG_daudMeeting11	gaATGdaudMeeting11	conditions,script	Daud: continue following the humanitarian answer; ethos increment stays in the publisher
+raoGreetingFastOne	PickGreeting	rao_fastOneA,rao_fastOneB	raoFastOneA,raoFastOneB	conditions	Rao greeting: two conversation answers; preserve state, SetHegTitle and all gates
+gaDHOabyssEndElekStart	PopulateOptions	gaDHO_visitElekStart2	gaDHOvisitElekStart2,gaDHOvisitElekStart2b	conditions	Elek office: two story branches share ID; fixed priority 3; no payment or negotiation
+PKHackStoryWhatDoGiveDiktat0	PKHackStoryWhatDo	pk_hackStoryWhatDoGiveDiktat	PKHackStoryWhatDoGiveDiktat	conditions	Planetkiller: hypothetical answer to the AI; no actual handoff or reward
+PKHackStoryEnd	DialogOptionSelected	defaultLeave	defaultLeave,salRuins_leaveToMenu	script	Planetkiller: leave after data callback; keep RC9 data flags and updateStage
+mk1_exploreFirstTime	CheckSalvageSpecial	mk1_continue0	mk1_explore0	script,text	Onslaught Mk.I: continue to description/image; preserve exploration and ZGR flags
+ZGRstartPitch7	DialogOptionSelected	zgr_makePitch8	ZGRstartPitch8	script	ZGR: continue to gated pitch-8 menu; protect pre-display flag and nine-row option bucket
+gaTJMissionText4	DialogOptionSelected	gaTJ_briefing5	gaTJMissionText5	script	Sebestyen: Continue after accepting; map and distance highlights fixed, next FireBest stays fixed

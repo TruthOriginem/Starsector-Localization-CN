@@ -1,0 +1,4265 @@
+{
+  "roots": {
+    "lppGileadShrineInfo1": {
+      "gate": "lpp_gileadShrineInfo1",
+      "publishers": [
+        "lppGileadShrineStartHubResponse2"
+      ],
+      "target": "LPPGileadShrineStartHub"
+    },
+    "lkeJaspisInfoHub": {
+      "gate": "lke_jaspisInfo1",
+      "publishers": [
+        "lkeJaspisMissionInfoOption"
+      ],
+      "target": "LKEJaspisInfoAsk"
+    },
+    "lkeChalcedonSedgeRespKill": {
+      "gate": "lke_chalcedonSedgeRespKill",
+      "publishers": [
+        "lkeChalcedonBarSedgeOptKill2"
+      ],
+      "target": "LKEchalcedonSedgeKillResps"
+    },
+    "LKEchalcedonSedgeKillOptB": {
+      "gate": "lke_chalcedonSedgeKillOptB",
+      "publishers": [
+        "LKEchalcedonSedgeKillRespsB"
+      ],
+      "target": "LKEchalcedonBarSedgeOpts"
+    },
+    "LKEchalcedonSedgeKillOptC": {
+      "gate": "lke_chalcedonSedgeKillOptC",
+      "publishers": [
+        "LKEchalcedonSedgeKillRespsC"
+      ],
+      "target": "LKEchalcedonBarSedgeOpts"
+    },
+    "LKEvirensWhyInvite": {
+      "gate": "lke_virensWhyInvite",
+      "publishers": [
+        "LKEvirensConvOptB"
+      ],
+      "target": "LKEvirensConvOpts"
+    },
+    "LKEvirensThreatenWithMarines2": {
+      "gate": "lke_virensThreatenWithMarines2",
+      "publishers": [
+        "LKEvirensThreatenWithMarines"
+      ],
+      "target": "LKEvirensEndingOpts"
+    },
+    "BFFIonBoardAskRelic5a": {
+      "gate": "BFFI_onBoardAskRelic5a",
+      "publishers": [
+        "BFFIonBoardAskRelic4"
+      ],
+      "target": "BFFIonBoardMenesOpts"
+    },
+    "BFFIonBoardAskRelic5b": {
+      "gate": "BFFI_onBoardAskRelic5b",
+      "publishers": [
+        "BFFIonBoardAskRelic4"
+      ],
+      "target": "BFFIonBoardMenesOpts"
+    },
+    "BFFIonBoardAskRelic5e": {
+      "gate": "bffi_onBoardAskRelic5e",
+      "publishers": [
+        "BFFIonBoardAskRelic5d"
+      ],
+      "target": "BFFIonBoardMenesOpts"
+    },
+    "BFFIonBoardAskTart4": {
+      "gate": "BFFI_onBoardAskTart4",
+      "publishers": [
+        "BFFIonBoardMenesOpt4"
+      ],
+      "target": "BFFIonBoardMenesOpts"
+    },
+    "BFFItalkHorusParty1": {
+      "gate": "bffi_talkHorusParty1",
+      "publishers": [
+        "BFFItalkHorusParty"
+      ],
+      "target": "BFFItalkHorusPartyOpts"
+    },
+    "BFFIidolTalkIdolators": {
+      "gate": "bffi_idolTalkIdolators",
+      "publishers": [
+        "BFFIidolTalkHubOptE"
+      ],
+      "target": "BFFIidolTalkHubOpts"
+    },
+    "bairdIntro4": {
+      "gate": "bairdIntroC4",
+      "publishers": [
+        "bairdIntro3"
+      ],
+      "target": "BairdIntroHub"
+    },
+    "gaKAArroyoVisitGargoyle": {
+      "gate": "gaKA_arroyoGargoyle",
+      "publishers": [
+        "gaKAArroyoVisitGargoyleOpt"
+      ],
+      "target": "GAKAArroyoHub1"
+    },
+    "gaKAArroyoVisitBairdWhat": {
+      "gate": "gaKA_arroyoBairdWhat",
+      "publishers": [
+        "gaKAArroyoVisitBairdWhatOpt"
+      ],
+      "target": "GAKAArroyoHub1"
+    },
+    "gaKAGargoyle2WhatIfIJustLeaveYouSel": {
+      "gate": "gaKA_gargoyleWhatIf",
+      "publishers": [
+        "gaKAGargoyle2WhatIfIJustLeaveYou"
+      ],
+      "target": "GAKAGargoyleHub"
+    },
+    "gaKAReturnToAcademy6": {
+      "gate": "gaKA_return6",
+      "publishers": [
+        "gaKAReturnToAcademy5"
+      ],
+      "target": "GAKABairdHub"
+    },
+    "gaFCFikenhildCavinIntro1": {
+      "gate": "gaFC_fikenhildCavinIntro",
+      "publishers": [
+        "gaFCFikenhildCavinKnock"
+      ],
+      "target": "FikenhildCavinHub"
+    },
+    "gaFCFikenhildCavinC": {
+      "gate": "gaFC_fikenhildCavinC",
+      "publishers": [
+        "gaFCFikenhildCavinHubResponse3"
+      ],
+      "target": "FikenhildCavinHubC"
+    },
+    "GAFCSiyavongFikenhildHubB": {
+      "gate": "gaFC_fikenhildSiyavongHubB",
+      "publishers": [
+        "GAFCSiyavongFikenhildContactZal"
+      ],
+      "target": "GAFCsiyavongFikenhildHubBopts"
+    },
+    "GAFCSiyavongFikenhildNo": {
+      "gate": "gaFC_fikenhildSiyavongNo",
+      "publishers": [
+        "GAFCSiyavongFikenhildHelp"
+      ],
+      "target": "GAFCsiyavongFikenhildHubBopts"
+    },
+    "GAFCSiyavongFikenhildJustTellingMe": {
+      "gate": "gaFC_fikenhildSiyavongJustTellingMe",
+      "publishers": [
+        "GAFCSiyavongFikenhildSortOf2",
+        "GAFCSiyavongFikenhildRevealOpt2"
+      ],
+      "target": "GAFCSiyavongFikenhildRevealOptions"
+    },
+    "GAFCSiyavongFikenhildHowKnowBaird": {
+      "gate": "gaFC_fikenhildSiyavongHowKnowBaird",
+      "publishers": [
+        "GAFCSiyavongFikenhildSortOf2",
+        "GAFCSiyavongFikenhildRevealOpt1"
+      ],
+      "target": "GAFCSiyavongFikenhildRevealOptions"
+    },
+    "gaFCIsirahMercWhatInfo": {
+      "gate": "gaFC_isirahMercWhatInfo",
+      "publishers": [
+        "gaFCIsirahMercHubOption1"
+      ],
+      "target": "GAFCIsirahMercHubOptions"
+    },
+    "gaFCIsirahMercRespondThreats": {
+      "gate": "gaFC_isirahMercRespondThreats",
+      "publishers": [
+        "gaFCIsirahMercHubOption4"
+      ],
+      "target": "GAFCIsirahMercHubOptions"
+    },
+    "gaATGIntroAsk2": {
+      "gate": "gaATG_introAsk2",
+      "publishers": [
+        "gaATGIntroHub1option2",
+        "gaATGIntroHub1option2PL"
+      ],
+      "target": "gaATGIntroHub1Options"
+    },
+    "gaATGcontactYaribayB2": {
+      "gate": "gaATG_contactYaribayB2",
+      "publishers": [
+        "gaATGcontactYaribayB1"
+      ],
+      "target": "GAATGcontactYaribayHub"
+    },
+    "gaATGcontactYaribayC2": {
+      "gate": "gaATG_contactYaribayC2",
+      "publishers": [
+        "gaATGcontactYaribayC1"
+      ],
+      "target": "GAATGcontactYaribayHub"
+    },
+    "gaATGcontactYaribayC4": {
+      "gate": "gaATG_contactYaribayC4",
+      "publishers": [
+        "gaATGcontactYaribayC1"
+      ],
+      "target": "GAATGcontactYaribayHub"
+    },
+    "gaATGzalMissionBetterPlan2": {
+      "gate": "gaATG_zalMissionBetterPlan2",
+      "publishers": [
+        "gaATGzalMissionBetterPlan"
+      ],
+      "target": "GAATGzalMissionStartHub2"
+    },
+    "soeHouseRao6": {
+      "gate": "soe_houseRao6",
+      "publishers": [
+        "soeHouseRao5"
+      ],
+      "target": "SOEBallEntranceGoal"
+    },
+    "soeDuelLegal": {
+      "gate": "soe_duelLegal",
+      "publishers": [
+        "soeDuelResponseLegal"
+      ],
+      "target": "SOEDuelResponses"
+    },
+    "soeDuelSpace": {
+      "gate": "soe_duelSpace",
+      "publishers": [
+        "soeDuelResponseSpace"
+      ],
+      "target": "SOEDuelResponses"
+    },
+    "LOCRPwhyAreYouHere": {
+      "gate": "locrp_whyAreYouHere",
+      "publishers": [
+        "LOCRPhubAskWhyHere"
+      ],
+      "target": "LOCRPhubOptions"
+    },
+    "LOCRPwhoIsFenius2": {
+      "gate": "locrp_whoIsFenius2",
+      "publishers": [
+        "LOCRPwhoIsFenius"
+      ],
+      "target": "LOCRPhubOptions"
+    },
+    "LOCRPnotLuddies": {
+      "gate": "locrp_luddicCorrection",
+      "publishers": [
+        "LOCRPhubLuddicCorrection"
+      ],
+      "target": "LOCRPhubOptions"
+    },
+    "LOCRPareYouPiratesAre": {
+      "gate": "locrp_areYouPiratesAre",
+      "publishers": [
+        "LOCRPareYouPirates"
+      ],
+      "target": "LOCRPhubOptions"
+    },
+    "LOCRPareYouPiratesNot": {
+      "gate": "locrp_areYouPiratesNot",
+      "publishers": [
+        "LOCRPareYouPirates"
+      ],
+      "target": "LOCRPhubOptions"
+    },
+    "LOCRPofferToPrisonRaidCancel": {
+      "gate": "locrp_raidCancel",
+      "publishers": [
+        "LOCRPofferToPrison2"
+      ],
+      "target": "LOCRPhubOptions"
+    },
+    "RaoPitchOptTakeDiktat": {
+      "gate": "rao_pitchOptTakeDiktat",
+      "publishers": [
+        "RaoPitchHubOptD"
+      ],
+      "target": "RaoPitchHubOpts"
+    },
+    "RaoPitchOptPersonal": {
+      "gate": "rao_pitchOptPersonal",
+      "publishers": [
+        "RaoPitchHubOptE"
+      ],
+      "target": "RaoPitchHubOpts"
+    },
+    "DardanKatoAskImoinu2": {
+      "gate": "dardanKato_metImoinu",
+      "publishers": [
+        "DardanKatoAskImoinu"
+      ],
+      "target": "DardanKatoAskImoinuOpts"
+    },
+    "HYaribayAskReynardRespA": {
+      "gate": "yaribay_askReynardA",
+      "publishers": [
+        "HYaribayAskReynardA"
+      ],
+      "target": "YaribayAskReynardHubOpts"
+    },
+    "HYaribayAskReynardRespB": {
+      "gate": "yaribay_askReynardB",
+      "publishers": [
+        "HYaribayAskReynardB"
+      ],
+      "target": "YaribayAskReynardHubOpts"
+    },
+    "RHannanMsgFollowOfferServices": {
+      "gate": "RHannan_msgFollowOfferServices",
+      "publishers": [
+        "RHannanMsgFollowupOfferServices"
+      ],
+      "target": "RHannanMsgFollowHub"
+    },
+    "RHannanMsgFollowDiscussFuture": {
+      "gate": "RHannan_msgFollowDiscussFuture",
+      "publishers": [
+        "RHannanMsgFollowupDiscussFuture"
+      ],
+      "target": "RHannanMsgFollowHub"
+    },
+    "ZGRtalkPostGADHOreturn1": {
+      "gate": "ZGR_postGADHOreturn1",
+      "publishers": [
+        "ZGRtalkPostGADHOreturnOpt"
+      ],
+      "target": "ZGRpostGADHOelekHubOpts"
+    },
+    "ZGRstartPitch8": {
+      "gate": "zgr_makePitch8",
+      "publishers": [
+        "ZGRstartPitch7"
+      ],
+      "target": "ZGRstartPitch8opts"
+    },
+    "sdtuHyderOfficerMutiny": {
+      "gate": "sdtu_hyderOfficerMutiny",
+      "publishers": [
+        "SDTUHyderTalkRound1Option5"
+      ],
+      "target": "SDTUHyderTalk1OfficerResponses"
+    },
+    "sdtuPostHyderPrisonerRespB": {
+      "gate": "sdtu_postHyderPrisonerOptB",
+      "publishers": [
+        "sdtuPostHyderPrisonerOptB"
+      ],
+      "target": "SDTUPostHyderReports"
+    },
+    "sdtuPostHyderHatesYou": {
+      "gate": "sdtu_postHyderHatesYou",
+      "publishers": [
+        "sdtuPostHyderReportA"
+      ],
+      "target": "SDTUPostHyderHatesYouOpts"
+    },
+    "sdtuPostCadenTrust": {
+      "gate": "sdtu_postCadenTrust",
+      "publishers": [
+        "sdtuMacarioPostCadenGreeting"
+      ],
+      "target": "SDTUPostCadenTrustOpts"
+    },
+    "sdtuPostCadenTrustLie": {
+      "gate": "sdtu_postCadenTrustLie",
+      "publishers": [
+        "sdtuMacarioPostCadenGreeting"
+      ],
+      "target": "SDTUPostCadenTrustLieOpts"
+    },
+    "sdtuPostCadenNoTrustLie": {
+      "gate": "sdtu_postCadenNoTrustLie",
+      "publishers": [
+        "sdtuMacarioPostCadenGreeting"
+      ],
+      "target": "SDTUPostCadenNoTrustLieOpts"
+    },
+    "ImoinuKatoUmbraDardan1": {
+      "gate": "imoinuKato_sayDardan",
+      "publishers": [
+        "ImoinuKatoUmbraOptDardan"
+      ],
+      "target": "ImoinuKantoUmbraDardanOpts"
+    },
+    "PLArmadaWhy2": {
+      "gate": "PLArmada_why2",
+      "publishers": [
+        "PLArmadaWhyBlockade",
+        "PLArmadaWhyBlockadeDemand",
+        "PLArmadaWhyBlockadeStrongarm"
+      ],
+      "target": "PLArmadaHubOptions"
+    },
+    "PLArmadaThisIsPiracy2a": {
+      "gate": "PLArmada_thisIsPiracy2a",
+      "publishers": [
+        "PLArmadaThisIsPiracy"
+      ],
+      "target": "PLArmadaHubOptions"
+    },
+    "shrineConvAskVolturn": {
+      "gate": "shrineConv_askVolturn",
+      "publishers": [
+        "shrineConvShrineResponseVolturn"
+      ],
+      "target": "ShrineFleetConvOptions"
+    },
+    "shrineConvAskKillaEnd": {
+      "gate": "shrineConv_askKillaEnd",
+      "publishers": [
+        "shrineConvAskKillaFriendly",
+        "shrineConvAskKillaPK",
+        "shrineConvAskKillaVisit",
+        "shrineConvAskKilla"
+      ],
+      "target": "ShrineFleetConvOptions"
+    },
+    "gaDHOvisitElekAskPatron2a": {
+      "gate": "gaDHO_visitElekAskPatron2a",
+      "publishers": [
+        "gaDHOvisitElekAskPatron"
+      ],
+      "target": "gaDHOvisitElekHub"
+    }
+  },
+  "buckets": {
+    "LPPGileadShrineStartHub": [
+      "lppGileadShrineStartHubResponse1",
+      "lppGileadShrineStartHubResponse2",
+      "lppGileadShrineStartHubResponse3"
+    ],
+    "LKEJaspisInfoAsk": [
+      "lkeJaspisInfoAsk1",
+      "lkeJaspisInfoAsk2",
+      "lkeJaspisInfoAsk3",
+      "lkeJaspisInfoAsk4"
+    ],
+    "LKEchalcedonSedgeKillResps": [
+      "LKEchalcedonSedgeKillRespsA",
+      "LKEchalcedonSedgeKillRespsB",
+      "LKEchalcedonSedgeKillRespsC",
+      "LKEchalcedonSedgeKillRespsD",
+      "LKEchalcedonSedgeKillRespsE"
+    ],
+    "LKEchalcedonBarSedgeOpts": [
+      "lkeChalcedonBarSedgeOptKill2",
+      "lkeChalcedonBarSedgeOptB",
+      "lkeChalcedonBarSedgeOptC",
+      "lkeChalcedonBarSedgeOptA",
+      "lkeChalcedonBarSedgeOptA2",
+      "lkeChalcedonBarSedgeOptD",
+      "lkeChalcedonBarSedgeOptD2",
+      "lkeChalcedonBarSedgeOptE",
+      "lkeChalcedonBarSedgeSmashA",
+      "lkeChalcedonBarSedgeSmashB",
+      "lkeChalcedonSedgeOptMurder",
+      "lkeChalcedonSedgeOptFaithA",
+      "lkeChalcedonSedgeOptFaithB",
+      "lkeChalcedonSedgeOptFaithC",
+      "lkeChalcedonSedgeOptFaithD"
+    ],
+    "LKEvirensConvOpts": [
+      "LKEvirensConvOptB",
+      "LKEvirensConvOptA",
+      "LKEvirensConvOptC",
+      "LKEvirensConvOptD",
+      "LKEvirensConvOptE",
+      "LKEvirensConvOptF"
+    ],
+    "LKEvirensEndingOpts": [
+      "LKEvirensEndingOptI",
+      "LKEvirensEndingOptA",
+      "LKEvirensEndingOptB",
+      "LKEvirensEndingOptC",
+      "LKEvirensEndingOptD",
+      "LKEvirensEndingOptE",
+      "LKEvirensEndingOptF",
+      "LKEvirensEndingOptG",
+      "LKEvirensEndingOptH"
+    ],
+    "BFFIonBoardMenesOpts": [
+      "BFFIonBoardMenesOpt1",
+      "BFFIonBoardMenesOpt2",
+      "BFFIonBoardMenesOpt3",
+      "BFFIonBoardMenesOpt4",
+      "BFFIonBoardMenesOpt5",
+      "BFFIonBoardMenesOptYou"
+    ],
+    "BFFItalkHorusPartyOpts": [
+      "BFFItalkHorusPartyOptA",
+      "BFFItalkHorusPartyOptB",
+      "BFFItalkHorusPartyOptC"
+    ],
+    "BFFIidolTalkHubOpts": [
+      "BFFIidolTalkHubOptB",
+      "BFFIidolTalkHubOptC",
+      "BFFIidolTalkHubOptD",
+      "BFFIidolTalkHubOptE",
+      "BFFIidolTalkHubOptF"
+    ],
+    "BairdIntroHub": [
+      "bairdIntroHubA1",
+      "bairdIntroHubA2",
+      "bairdIntroHubB1",
+      "bairdIntroHubB2",
+      "bairdIntroHubC",
+      "bairdIntroHubD"
+    ],
+    "GAKAArroyoHub1": [
+      "gaKAArroyoVisitGargoyleOpt",
+      "gaKAArroyoVisitBairdWhatOpt",
+      "gaKAArroyoVisitLeaveOpt"
+    ],
+    "GAKAGargoyleHub": [
+      "gaKAGargoyle2WhoIsAfterYou",
+      "gaKAGargoyle2DoYouHaveArchive",
+      "gaKAGargoyle2WhatIfIJustLeaveYou",
+      "gaKAGargoyle2OrderAShuttle"
+    ],
+    "GAKABairdHub": [
+      "GAKABairdHubA",
+      "GAKABairdHubB",
+      "GAKABairdHubC"
+    ],
+    "FikenhildCavinHub": [
+      "gaFCFikenhildCavinHubResponse1",
+      "gaFCFikenhildCavinHubResponse2",
+      "gaFCFikenhildCavinHubResponse3",
+      "gaFCFikenhildCavinHubResponse4",
+      "gaFCFikenhildCavinHubResponse5"
+    ],
+    "FikenhildCavinHubC": [
+      "gaFCFikenhildCavinCHub1",
+      "gaFCFikenhildCavinCHub2",
+      "gaFCFikenhildCavinCHub3"
+    ],
+    "GAFCsiyavongFikenhildHubBopts": [
+      "GAFCSiyavongFikenhildHubB1",
+      "GAFCSiyavongFikenhildHubB2",
+      "GAFCSiyavongFikenhildHubB3",
+      "GAFCSiyavongFikenhildHubB4",
+      "GAFCSiyavongFikenhildHubB5",
+      "GAFCSiyavongFikenhildHubB6"
+    ],
+    "GAFCSiyavongFikenhildRevealOptions": [
+      "GAFCSiyavongFikenhildRevealOpt1",
+      "GAFCSiyavongFikenhildRevealOpt2",
+      "GAFCSiyavongFikenhildRevealOpt3"
+    ],
+    "GAFCIsirahMercHubOptions": [
+      "gaFCIsirahMercHubOption1",
+      "gaFCIsirahMercHubOption2",
+      "gaFCIsirahMercHubOption3",
+      "gaFCIsirahMercHubOption4",
+      "gaFCIsirahMercHubOption5"
+    ],
+    "gaATGIntroHub1Options": [
+      "gaATGIntroHub1option3daud",
+      "gaATGIntroHub1optionPL",
+      "gaATGIntroHub1option1",
+      "gaATGIntroHub1option1PL",
+      "gaATGIntroHub1option2",
+      "gaATGIntroHub1option2PL",
+      "gaATGIntroHub1option3",
+      "gaATGIntroHub1option4"
+    ],
+    "GAATGcontactYaribayHub": [
+      "gaATGcontactYaribayHubA",
+      "gaATGcontactYaribayHubB",
+      "gaATGcontactYaribayHubC",
+      "gaATGcontactYaribayHubD"
+    ],
+    "GAATGzalMissionStartHub2": [
+      "gaATGzalMissionStartHub2e",
+      "gaATGzalMissionStartHub2a",
+      "gaATGzalMissionStartHub2b",
+      "gaATGzalMissionStartHub2c",
+      "gaATGzalMissionStartHub2d",
+      "gaATGzalMissionStartHub2f"
+    ],
+    "SOEBallEntranceGoal": [
+      "soeHouseRaoGoalSchmooze",
+      "soeHouseRaoGoalParty",
+      "soeHouseRaoGoalRevenge",
+      "soeHouseRaoGoalUnsure"
+    ],
+    "SOEDuelResponses": [
+      "soeDuelResponseAccept",
+      "soeDuelResponseScared",
+      "soeDuelResponseLegal",
+      "soeDuelResponseSpace",
+      "soeDuelResponseNo"
+    ],
+    "LOCRPhubOptions": [
+      "LOCRPhubAskWhyHere",
+      "LOCRPhubAskArePirate",
+      "LOCRPhubAskFenius",
+      "LOCRPhubAskMarlowe",
+      "LOCRPhubLuddicCorrection",
+      "LOCRPhubAskTreasure",
+      "LOCRPhubOfferToPrison",
+      "LOCRPhubOfferToPrison2",
+      "LOCRPhubOfferToPirate",
+      "LOCRPhubOfferToPirateLie",
+      "LOCRPhubOfferToColony",
+      "LOCRPhubCutComms"
+    ],
+    "RaoPitchHubOpts": [
+      "RaoPitchHubOptA",
+      "RaoPitchHubOptB",
+      "RaoPitchHubOptC",
+      "RaoPitchHubOptD",
+      "RaoPitchHubOptE",
+      "RaoPitchHubOptF",
+      "RaoPitchHubOptG"
+    ],
+    "DardanKatoAskImoinuOpts": [
+      "DardanKatoAskImoinuOptsA",
+      "DardanKatoAskImoinuOptsB",
+      "DardanKatoAskImoinuOptsC"
+    ],
+    "YaribayAskReynardHubOpts": [
+      "SDSEyaribayAskReynardSupportOpt",
+      "HYaribayAskReynardA",
+      "HYaribayAskReynardB",
+      "HYaribayAskReynardC",
+      "HYaribayAskReynardD",
+      "HYaribayAskReynardAskonia",
+      "HYaribayAskReynardBack"
+    ],
+    "RHannanMsgFollowHub": [
+      "RHannanMsgFollowupDoYouEven",
+      "RHannanMsgFollowupJoinLeague",
+      "RHannanMsgFollowupOfferServices",
+      "RHannanMsgFollowupDiscussFuture",
+      "RHannanMsgFollowupDiscussFuture2",
+      "RHannanMsgFollowupHorusYaribay",
+      "RHannanMsgFollowupNeverMind"
+    ],
+    "ZGRpostGADHOelekHubOpts": [
+      "ZGRpostGADHOelekHubOptA",
+      "ZGRpostGADHOelekHubOptB",
+      "ZGRpostGADHOelekHubOptC",
+      "ZGRpostGADHOelekHubOptD",
+      "ZGRpostGADHOelekHubOptE"
+    ],
+    "ZGRstartPitch8opts": [
+      "ZGRstartPitch8OMKIknow",
+      "ZGRstartPitch8elek",
+      "ZGRstartPitch8OMKIbuy",
+      "ZGRstartPitch8respA",
+      "ZGRstartPitch8respB",
+      "ZGRstartPitch8respC",
+      "ZGRstartPitch8respD",
+      "ZGRstartPitch8respE",
+      "ZGRstartPitch8respF"
+    ],
+    "SDTUHyderTalk1OfficerResponses": [
+      "sdtuHyderTalk1OfficerResponsesA",
+      "sdtuHyderTalk1OfficerResponsesB",
+      "sdtuHyderTalk1OfficerResponsesF",
+      "sdtuHyderTalk1OfficerResponsesG",
+      "sdtuHyderTalk1OfficerResponsesC",
+      "sdtuHyderTalk1OfficerResponsesD",
+      "sdtuHyderTalk1OfficerResponsesE"
+    ],
+    "SDTUPostHyderReports": [
+      "sdtuPostHyderReportA",
+      "sdtuPostHyderReportHeg",
+      "sdtuPostHyderReportB",
+      "sdtuPostHyderReportC",
+      "sdtuPostHyderReportD",
+      "sdtuPostHyderReportE",
+      "sdtuPostHyderReportF",
+      "sdtuPostHyderReportLies"
+    ],
+    "SDTUPostHyderHatesYouOpts": [
+      "sdtuPostHyderHatesYouOptA",
+      "sdtuPostHyderHatesYouOptB",
+      "sdtuPostHyderHatesYouOptC",
+      "sdtuPostHyderHatesYouOptD",
+      "sdtuPostHyderHatesYouOptE",
+      "sdtuPostHyderHatesYouOptF"
+    ],
+    "SDTUPostCadenTrustOpts": [
+      "sdtuPostCadenTrustOptsA",
+      "sdtuPostCadenTrustOptsB",
+      "sdtuPostCadenTrustOptsC",
+      "sdtuPostCadenTrustOptsD"
+    ],
+    "SDTUPostCadenTrustLieOpts": [
+      "sdtuPostCadenTrustLieOptsA",
+      "sdtuPostCadenTrustLieOptsB",
+      "sdtuPostCadenTrustLieOptsC",
+      "sdtuPostCadenTrustLieOptsD"
+    ],
+    "SDTUPostCadenNoTrustLieOpts": [
+      "sdtuPostCadenNoTrustLieOptsA",
+      "sdtuPostCadenNoTrustLieOptsB",
+      "sdtuPostCadenNoTrustLieOptsC",
+      "sdtuPostCadenNoTrustLieOptsD"
+    ],
+    "ImoinuKantoUmbraDardanOpts": [
+      "ImoinuKatoUmbraDardanOptA",
+      "ImoinuKatoUmbraDardanOptB",
+      "ImoinuKatoUmbraDardanOptC"
+    ],
+    "PLArmadaHubOptions": [
+      "PLArmadaHubOptionA",
+      "PLArmadaHubOptionC",
+      "PLArmadaHubOptionD",
+      "PLArmadaHubOptionE",
+      "PLArmadaHubOptionF",
+      "PLArmadaHubOptionG"
+    ],
+    "ShrineFleetConvOptions": [
+      "shrineFleetConvAskAboutJob",
+      "shrineFleetConvAskShrineDetails",
+      "shrineFleetConvAskShrineQuestA",
+      "shrineFleetConvAskShrineQuestB",
+      "shrineFleetConvOutDefault",
+      "shrineFleetConvHostile2",
+      "shrineFleetConvHostile3",
+      "shrineFleetConvOutHostile"
+    ],
+    "gaDHOvisitElekHub": [
+      "gaDHOvisitElekHubOptC",
+      "gaDHOvisitElekHubOptA",
+      "gaDHOvisitElekHubOptA2",
+      "gaDHOvisitElekHubOptB",
+      "gaDHOvisitElekHubOptAccept",
+      "gaDHOvisitElekHubOptDecline",
+      "gaDHOvisitElekHubOptDeclineTT"
+    ],
+    "FireAllIntercept": [
+      "gaATGkantasDenHostileOverride1"
+    ]
+  },
+  "publishers": {
+    "SDTUPostCadenTrustLieOpts": [],
+    "imoinuKato_sayDardan": [
+      "ImoinuKatoUmbraOptDardan"
+    ],
+    "RHannan_msgFollowOfferServices": [
+      "RHannanMsgFollowupOfferServices"
+    ],
+    "ZGRstartPitch8opts": [],
+    "BFFI_onBoardAskRelic5a": [
+      "BFFIonBoardAskRelic4"
+    ],
+    "ZGRpostGADHOelekHubOpts": [],
+    "GAFCsiyavongFikenhildHubBopts": [],
+    "BFFIidolTalkHubOpts": [],
+    "locrp_areYouPiratesAre": [
+      "LOCRPareYouPirates"
+    ],
+    "lke_chalcedonSedgeKillOptC": [
+      "LKEchalcedonSedgeKillRespsC"
+    ],
+    "LOCRPhubOptions": [],
+    "gaDHOvisitElekHub": [],
+    "dardanKato_metImoinu": [
+      "DardanKatoAskImoinu"
+    ],
+    "BFFItalkHorusPartyOpts": [],
+    "SOEBallEntranceGoal": [],
+    "lke_chalcedonSedgeRespKill": [
+      "lkeChalcedonBarSedgeOptKill2"
+    ],
+    "gaFC_fikenhildSiyavongHubB": [
+      "GAFCSiyavongFikenhildContactZal"
+    ],
+    "RHannanMsgFollowHub": [],
+    "gaATG_zalMissionBetterPlan2": [
+      "gaATGzalMissionBetterPlan"
+    ],
+    "RHannan_msgFollowDiscussFuture": [
+      "RHannanMsgFollowupDiscussFuture"
+    ],
+    "rao_pitchOptTakeDiktat": [
+      "RaoPitchHubOptD"
+    ],
+    "YaribayAskReynardHubOpts": [],
+    "bffi_idolTalkIdolators": [
+      "BFFIidolTalkHubOptE"
+    ],
+    "LKEvirensEndingOpts": [],
+    "sdtu_postHyderHatesYou": [
+      "sdtuPostHyderReportA"
+    ],
+    "FikenhildCavinHub": [],
+    "ShrineFleetConvOptions": [],
+    "lke_virensWhyInvite": [
+      "LKEvirensConvOptB"
+    ],
+    "gaATG_contactYaribayC2": [
+      "gaATGcontactYaribayC1"
+    ],
+    "LKEchalcedonBarSedgeOpts": [],
+    "PLArmadaHubOptions": [],
+    "soe_duelLegal": [
+      "soeDuelResponseLegal"
+    ],
+    "GAKABairdHub": [],
+    "gaATG_contactYaribayB2": [
+      "gaATGcontactYaribayB1"
+    ],
+    "SOEDuelResponses": [],
+    "yaribay_askReynardB": [
+      "HYaribayAskReynardB"
+    ],
+    "lpp_gileadShrineInfo1": [
+      "lppGileadShrineStartHubResponse2"
+    ],
+    "ZGR_postGADHOreturn1": [
+      "ZGRtalkPostGADHOreturnOpt"
+    ],
+    "GAATGzalMissionStartHub2": [],
+    "GAKAGargoyleHub": [],
+    "SDTUPostCadenNoTrustLieOpts": [],
+    "SDTUHyderTalk1OfficerResponses": [],
+    "gaFC_isirahMercRespondThreats": [
+      "gaFCIsirahMercHubOption4"
+    ],
+    "locrp_luddicCorrection": [
+      "LOCRPhubLuddicCorrection"
+    ],
+    "SDTUPostHyderReports": [],
+    "gaKA_arroyoBairdWhat": [
+      "gaKAArroyoVisitBairdWhatOpt"
+    ],
+    "shrineConv_askKillaEnd": [
+      "shrineConvAskKillaFriendly",
+      "shrineConvAskKillaPK",
+      "shrineConvAskKillaVisit",
+      "shrineConvAskKilla"
+    ],
+    "gaFC_fikenhildCavinC": [
+      "gaFCFikenhildCavinHubResponse3"
+    ],
+    "SDTUPostCadenTrustOpts": [],
+    "gaKA_return6": [
+      "gaKAReturnToAcademy5"
+    ],
+    "yaribay_askReynardA": [
+      "HYaribayAskReynardA"
+    ],
+    "zgr_makePitch8": [
+      "ZGRstartPitch7"
+    ],
+    "lke_chalcedonSedgeKillOptB": [
+      "LKEchalcedonSedgeKillRespsB"
+    ],
+    "sdtu_postCadenTrustLie": [
+      "sdtuMacarioPostCadenGreeting"
+    ],
+    "gaFC_fikenhildSiyavongJustTellingMe": [
+      "GAFCSiyavongFikenhildSortOf2",
+      "GAFCSiyavongFikenhildRevealOpt2"
+    ],
+    "DardanKatoAskImoinuOpts": [],
+    "bffi_talkHorusParty1": [
+      "BFFItalkHorusParty"
+    ],
+    "locrp_whoIsFenius2": [
+      "LOCRPwhoIsFenius"
+    ],
+    "PLArmada_why2": [
+      "PLArmadaWhyBlockade",
+      "PLArmadaWhyBlockadeDemand",
+      "PLArmadaWhyBlockadeStrongarm"
+    ],
+    "sdtu_postCadenTrust": [
+      "sdtuMacarioPostCadenGreeting"
+    ],
+    "gaFC_fikenhildSiyavongNo": [
+      "GAFCSiyavongFikenhildHelp"
+    ],
+    "LKEchalcedonSedgeKillResps": [],
+    "gaFC_fikenhildSiyavongHowKnowBaird": [
+      "GAFCSiyavongFikenhildSortOf2",
+      "GAFCSiyavongFikenhildRevealOpt1"
+    ],
+    "gaDHO_visitElekAskPatron2a": [
+      "gaDHOvisitElekAskPatron"
+    ],
+    "locrp_whyAreYouHere": [
+      "LOCRPhubAskWhyHere"
+    ],
+    "BFFIonBoardMenesOpts": [],
+    "locrp_areYouPiratesNot": [
+      "LOCRPareYouPirates"
+    ],
+    "soe_houseRao6": [
+      "soeHouseRao5"
+    ],
+    "FikenhildCavinHubC": [],
+    "soe_duelSpace": [
+      "soeDuelResponseSpace"
+    ],
+    "LKEJaspisInfoAsk": [],
+    "LPPGileadShrineStartHub": [],
+    "GAKAArroyoHub1": [],
+    "gaKA_gargoyleWhatIf": [
+      "gaKAGargoyle2WhatIfIJustLeaveYou"
+    ],
+    "ImoinuKantoUmbraDardanOpts": [],
+    "BFFI_onBoardAskRelic5b": [
+      "BFFIonBoardAskRelic4"
+    ],
+    "lke_virensThreatenWithMarines2": [
+      "LKEvirensThreatenWithMarines"
+    ],
+    "PLArmada_thisIsPiracy2a": [
+      "PLArmadaThisIsPiracy"
+    ],
+    "GAATGcontactYaribayHub": [],
+    "GAFCSiyavongFikenhildRevealOptions": [],
+    "bairdIntroC4": [
+      "bairdIntro3"
+    ],
+    "LKEvirensConvOpts": [],
+    "BairdIntroHub": [],
+    "GAFCIsirahMercHubOptions": [],
+    "gaKA_arroyoGargoyle": [
+      "gaKAArroyoVisitGargoyleOpt"
+    ],
+    "gaATG_contactYaribayC4": [
+      "gaATGcontactYaribayC1"
+    ],
+    "gaATGIntroHub1Options": [],
+    "sdtu_postCadenNoTrustLie": [
+      "sdtuMacarioPostCadenGreeting"
+    ],
+    "sdtu_hyderOfficerMutiny": [
+      "SDTUHyderTalkRound1Option5"
+    ],
+    "bffi_onBoardAskRelic5e": [
+      "BFFIonBoardAskRelic5d"
+    ],
+    "gaATG_introAsk2": [
+      "gaATGIntroHub1option2",
+      "gaATGIntroHub1option2PL"
+    ],
+    "shrineConv_askVolturn": [
+      "shrineConvShrineResponseVolturn"
+    ],
+    "locrp_raidCancel": [
+      "LOCRPofferToPrison2"
+    ],
+    "sdtu_postHyderPrisonerOptB": [
+      "sdtuPostHyderPrisonerOptB"
+    ],
+    "SDTUPostHyderHatesYouOpts": [],
+    "BFFI_onBoardAskTart4": [
+      "BFFIonBoardMenesOpt4"
+    ],
+    "gaFC_fikenhildCavinIntro": [
+      "gaFCFikenhildCavinKnock"
+    ],
+    "gaFC_isirahMercWhatInfo": [
+      "gaFCIsirahMercHubOption1"
+    ],
+    "lke_jaspisInfo1": [
+      "lkeJaspisMissionInfoOption"
+    ],
+    "rao_pitchOptPersonal": [
+      "RaoPitchHubOptE"
+    ],
+    "RaoPitchHubOpts": []
+  },
+  "refs": {
+    "SDTUPostCadenTrustLieOpts": [
+      "sdtuPostCadenTrustLie"
+    ],
+    "imoinuKato_sayDardan": [],
+    "RHannan_msgFollowOfferServices": [],
+    "ZGRstartPitch8opts": [
+      "ZGRstartPitch4OMKI",
+      "ZGRstartPitch4OMKIelek",
+      "ZGRstartPitch8"
+    ],
+    "BFFI_onBoardAskRelic5a": [],
+    "ZGRpostGADHOelekHubOpts": [
+      "ZGRpostGADHOimply3a",
+      "ZGRpostGADHOimply3b",
+      "ZGRpostGADHOimply3c",
+      "ZGRtalkPostGADHOreturn1",
+      "ZGRpostGADHOelekPrefer3",
+      "ZGRpostGADHOelekPrefer3found",
+      "ZGRpostGADHOelekHowKnow"
+    ],
+    "GAFCsiyavongFikenhildHubBopts": [
+      "GAFCSiyavongFikenhildWhereScylla",
+      "GAFCSiyavongFikenhildHubB",
+      "GAFCSiyavongFikenhildNo"
+    ],
+    "BFFIidolTalkHubOpts": [
+      "BFFIidolTalkIntro2",
+      "BFFIidolTalkHubIntroBB",
+      "BFFIidolTalkMundanianMore",
+      "BFFIidolTalkMundanianMoreBB",
+      "BFFIidolTalkIneffablistMore",
+      "BFFIidolTalkIneffablistMoreBB",
+      "BFFIidolTalkIdolators",
+      "BFFIidolTalkNameCallingOut",
+      "BFFIidolTalkNameCallingOut2"
+    ],
+    "locrp_areYouPiratesAre": [],
+    "lke_chalcedonSedgeKillOptC": [],
+    "LOCRPhubOptions": [
+      "LOCRPcontact1",
+      "LOCRPcontact1again",
+      "LOCRPcontact1againTransport",
+      "LOCRPwhyAreYouHere",
+      "LOCRPwhoIsFenius2",
+      "LOCRPwhoIsMarlowe2",
+      "LOCRPofferForFeniusD",
+      "LOCRPnotLuddies",
+      "LOCRPareYouPiratesHonest",
+      "LOCRPareYouPiratesAre",
+      "LOCRPareYouPiratesNot",
+      "LOCRPaskTreasure",
+      "LOCRPofferToPrison",
+      "LOCRPofferToPrisonRaidCancel",
+      "LOCRPtransportNoRoom",
+      "LOCRPtransportReconsider",
+      "LOCRPraidCancel"
+    ],
+    "gaDHOvisitElekHub": [
+      "gaDHOvisitElekIntro8",
+      "gaDHOvisitElekHubSelA",
+      "gaDHOvisitElekHubSelA2a",
+      "gaDHOvisitElekHubSelA4a",
+      "gaDHOvisitElekHubSelA5b",
+      "gaDHOvisitElekHubSelA6a",
+      "gaDHOvisitElekHubSelA6b",
+      "gaDHOvisitElekHubSelZGRa",
+      "gaDHOvisitElekHubSelZGRb",
+      "gaDHOvisitElekHubSelZGRc",
+      "gaDHOvisitElekAskPatron2a",
+      "gaDHOvisitElekAskPatron3",
+      "gaDHOvisitElekHubSelC2c"
+    ],
+    "dardanKato_metImoinu": [],
+    "BFFItalkHorusPartyOpts": [
+      "BFFItalkHorusParty1"
+    ],
+    "SOEBallEntranceGoal": [
+      "soeHouseRao6"
+    ],
+    "lke_chalcedonSedgeRespKill": [],
+    "gaFC_fikenhildSiyavongHubB": [],
+    "RHannanMsgFollowHub": [
+      "RHannanMsgFollowupHub",
+      "RHannanMsgFollowOfferServices",
+      "RHannanMsgFollowDiscussFuture",
+      "RHannanMsgFollowDiscussFuture2",
+      "RHannanMsgFollowHorusYaribayA",
+      "RHannanMsgFollowHorusYaribayB",
+      "RHannanMsgFollowHorusYaribayC"
+    ],
+    "gaATG_zalMissionBetterPlan2": [],
+    "RHannan_msgFollowDiscussFuture": [],
+    "rao_pitchOptTakeDiktat": [],
+    "YaribayAskReynardHubOpts": [
+      "HYaribayAskReynardHub",
+      "HYaribayAskReynardHubAgain",
+      "SDSEhorusSelectSideMehA",
+      "SDSEhorusSelectSideMehB",
+      "HYaribayAskReynardRespA",
+      "HYaribayAskReynardRespB"
+    ],
+    "bffi_idolTalkIdolators": [],
+    "LKEvirensEndingOpts": [
+      "LKEvirensThreatenWithMarines2",
+      "LKEvirensEndingA1"
+    ],
+    "sdtu_postHyderHatesYou": [],
+    "FikenhildCavinHub": [
+      "gaFCFikenhildCavinIntro1"
+    ],
+    "ShrineFleetConvOptions": [
+      "shrineFleetConvOptionSelAtrocities",
+      "shrineFleetConvOptionSelHostile",
+      "shrineFleetConvOptionSelNeutral",
+      "shrineFleetConvOptionSelFriend",
+      "shrineFleetConvShrineQuestA1",
+      "shrineFleetConvShrineQuestB1",
+      "shrineConvJobResponse",
+      "shrineConvAskVolturn",
+      "shrineConvAskJangala2",
+      "shrineConvShrineResponseOut",
+      "shrineConvAskKillaEnd"
+    ],
+    "lke_virensWhyInvite": [],
+    "gaATG_contactYaribayC2": [],
+    "LKEchalcedonBarSedgeOpts": [
+      "lkeChalcedonBarDrinkLotsMore5",
+      "lkeChalcedonBarReturnNextDay6",
+      "lkeChalcedonBarSedge1",
+      "lkeAskSedgeSmashA",
+      "lkeAskSedgeSmashB",
+      "lkeSedgeFaithA",
+      "lkeSedgeFaithB",
+      "lkeAskSedgeMurderA",
+      "lkeAskSedgeMurderB",
+      "lkeAskSedgeMurderD",
+      "lkeAskSedgeMurderE",
+      "lkeChalcedonBarSedgeRespA",
+      "lkeChalcedonBarSedgeRespA2",
+      "lkeChalcedonBarSedgeRespB",
+      "lkeChalcedonBarSedgeRespB2",
+      "lkeChalcedonBarSedgeRespC",
+      "lkeChalcedonBarSedgeRespTea",
+      "lkeChalcedonBarSedgeRespTea3",
+      "lkeChalcedonBarSedgeCheersA",
+      "lkeChalcedonBarSedgeCheersC",
+      "LKEchalcedonSedgeKillOptA",
+      "LKEchalcedonSedgeKillOptB",
+      "LKEchalcedonSedgeKillOptC",
+      "LKEchalcedonSedgeKillOptD",
+      "LKEchalcedonSedgeKillOptE"
+    ],
+    "PLArmadaHubOptions": [
+      "PLArmadaWhy2",
+      "PLArmadaStickIt",
+      "PLArmadaThisIsPiracy2a",
+      "PLArmadaThisIsPiracy2b",
+      "PLArmadaThisIsPiracy2c"
+    ],
+    "soe_duelLegal": [],
+    "GAKABairdHub": [
+      "gaKAReturnToAcademy6",
+      "GAKABairdHubASel",
+      "GAKABairdHubBSel"
+    ],
+    "gaATG_contactYaribayB2": [],
+    "SOEDuelResponses": [
+      "soeDuelIntroCaspian",
+      "soeDuelIntroDrink",
+      "soeDuelScared",
+      "soeDuelLegal",
+      "soeDuelSpace"
+    ],
+    "yaribay_askReynardB": [],
+    "lpp_gileadShrineInfo1": [],
+    "ZGR_postGADHOreturn1": [],
+    "GAATGzalMissionStartHub2": [
+      "gaATGzalMissionHubD2",
+      "gaATGzalMissionBetterPlan2",
+      "gaATGzalMissionCreditsTake",
+      "gaATGzalMissionCreditsKeep",
+      "gaATGzalMissionShoot2"
+    ],
+    "GAKAGargoyleHub": [
+      "gaKAGargoyle2Greeting2",
+      "gaKAGargoyle2WhoIsAfterYouSel",
+      "gaKAGargoyle2DoYouHaveArchiveSel",
+      "gaKAGargoyle2WhatIfIJustLeaveYouSel"
+    ],
+    "SDTUPostCadenNoTrustLieOpts": [
+      "sdtuPostCadenNoTrustLie"
+    ],
+    "SDTUHyderTalk1OfficerResponses": [
+      "sdtuHyderOfficerForAPrice",
+      "sdtuHyderOfficerMutiny"
+    ],
+    "gaFC_isirahMercRespondThreats": [],
+    "locrp_luddicCorrection": [],
+    "SDTUPostHyderReports": [
+      "sdtuPostHyderPrisonerRespA",
+      "sdtuPostHyderPrisonerRespB",
+      "sdtuPostHyderPrisonerRespC1",
+      "sdtuPostHyderPrisonerRespC2",
+      "sdtuPostHyderPrisonerRespC3",
+      "sdtuPostHyderPrisonerRespD",
+      "sdtuPostHyderReportHub",
+      "sdtuPostHyderHateRespF",
+      "sdtuPostHyderPromotion",
+      "sdtuPostHyderCaden",
+      "sdtuPostHyderHerLead",
+      "sdtuPostHyderSupply",
+      "sdtuPostHyderHegemonyOut2"
+    ],
+    "gaKA_arroyoBairdWhat": [],
+    "shrineConv_askKillaEnd": [],
+    "gaFC_fikenhildCavinC": [],
+    "SDTUPostCadenTrustOpts": [
+      "sdtuPostCadenTrust"
+    ],
+    "gaKA_return6": [],
+    "yaribay_askReynardA": [],
+    "zgr_makePitch8": [],
+    "lke_chalcedonSedgeKillOptB": [],
+    "sdtu_postCadenTrustLie": [],
+    "gaFC_fikenhildSiyavongJustTellingMe": [],
+    "DardanKatoAskImoinuOpts": [
+      "DardanKatoAskImoinu2"
+    ],
+    "bffi_talkHorusParty1": [],
+    "locrp_whoIsFenius2": [],
+    "PLArmada_why2": [],
+    "sdtu_postCadenTrust": [],
+    "gaFC_fikenhildSiyavongNo": [],
+    "LKEchalcedonSedgeKillResps": [
+      "lkeChalcedonSedgeRespKill"
+    ],
+    "gaFC_fikenhildSiyavongHowKnowBaird": [],
+    "gaDHO_visitElekAskPatron2a": [],
+    "locrp_whyAreYouHere": [],
+    "BFFIonBoardMenesOpts": [
+      "BFFIonBoardYarb3",
+      "BFFIonBoardAskChalcedon",
+      "BFFIonBoardAskChalcedonShot",
+      "BFFIonBoardAskMenes2",
+      "BFFIonBoardAskInCharge",
+      "BFFIonBoardAskRelic5a",
+      "BFFIonBoardAskRelic5b",
+      "BFFIonBoardAskRelic5e",
+      "BFFIonBoardAskRelic5f",
+      "BFFIonBoardAskTart4"
+    ],
+    "locrp_areYouPiratesNot": [],
+    "soe_houseRao6": [],
+    "FikenhildCavinHubC": [
+      "gaFCFikenhildCavinC"
+    ],
+    "soe_duelSpace": [],
+    "LKEJaspisInfoAsk": [
+      "lkeJaspisInfoHub"
+    ],
+    "LPPGileadShrineStartHub": [
+      "lppGileadShrineStartHubTextA",
+      "lppGileadShrineInfo1"
+    ],
+    "GAKAArroyoHub1": [
+      "gaKAArroyoVisit4",
+      "gaKAArroyoVisitGargoyle",
+      "gaKAArroyoVisitBairdWhat"
+    ],
+    "gaKA_gargoyleWhatIf": [],
+    "ImoinuKantoUmbraDardanOpts": [
+      "ImoinuKatoUmbraDardan1"
+    ],
+    "BFFI_onBoardAskRelic5b": [],
+    "lke_virensThreatenWithMarines2": [],
+    "PLArmada_thisIsPiracy2a": [],
+    "GAATGcontactYaribayHub": [
+      "gaATGcontactYaribay5",
+      "gaATGcontactYaribayA2",
+      "gaATGcontactYaribayA2daud",
+      "gaATGcontactYaribayA3",
+      "gaATGcontactYaribayA4",
+      "gaATGcontactYaribayB2",
+      "gaATGcontactYaribayC2",
+      "gaATGcontactYaribayC3",
+      "gaATGcontactYaribayC4"
+    ],
+    "GAFCSiyavongFikenhildRevealOptions": [
+      "GAFCSiyavongFikenhildSerious",
+      "GAFCSiyavongFikenhildJustTellingMe",
+      "GAFCSiyavongFikenhildHowKnowBaird",
+      "GAFCSiyavongFikenhildOtherPeople2",
+      "GAFCSiyavongFikenhildCoureuseIsirah"
+    ],
+    "bairdIntroC4": [],
+    "LKEvirensConvOpts": [
+      "LKEvirensStartA",
+      "LKEvirensStartB",
+      "LKEvirensWhyInvite",
+      "LKEvirensPoliteSedgeMoreD",
+      "LKEvirensKillSedgeOut",
+      "LKEvirensKillSedgeBrute2A",
+      "LKEvirensKillSedgeBrute2B-A",
+      "LKEvirensKillSedgeBrute2B-B",
+      "LKEvirensKillSedgeBrute2C2",
+      "LKEvirensKillSedgePurity2bL",
+      "LKEvirensKillSedgePurity2b"
+    ],
+    "BairdIntroHub": [
+      "bairdIntro4",
+      "bairdIntroHubWhyMe",
+      "bairdIntroHubWhyShould",
+      "bairdIntroHubWhyShouldPost2AC",
+      "bairdIntroHubWillSee"
+    ],
+    "GAFCIsirahMercHubOptions": [
+      "gaFCIsirahMercGreeting",
+      "gaFCIsirahMercHubReturn",
+      "gaFCIsirahMercWhatInfo",
+      "gaFCIsirahMercRespondThreats",
+      "gaFCIsirahMercWhoWorkFor"
+    ],
+    "gaKA_arroyoGargoyle": [],
+    "gaATG_contactYaribayC4": [],
+    "gaATGIntroHub1Options": [
+      "gaATGIntro7",
+      "GAATGintroAsk3daudA",
+      "GAATGintroAsk3daudB",
+      "GAATGintroAsk3daudC",
+      "gaATGintroAskMePL",
+      "gaATGIntroAsk1",
+      "gaATGIntroAsk1PL",
+      "gaATGIntroAsk2",
+      "gaATGIntroAsk3",
+      "gaATGIntroAsk3daud"
+    ],
+    "sdtu_postCadenNoTrustLie": [],
+    "sdtu_hyderOfficerMutiny": [],
+    "bffi_onBoardAskRelic5e": [],
+    "gaATG_introAsk2": [],
+    "shrineConv_askVolturn": [],
+    "locrp_raidCancel": [],
+    "sdtu_postHyderPrisonerOptB": [],
+    "SDTUPostHyderHatesYouOpts": [
+      "sdtuPostHyderHatesYou"
+    ],
+    "BFFI_onBoardAskTart4": [],
+    "gaFC_fikenhildCavinIntro": [],
+    "gaFC_isirahMercWhatInfo": [],
+    "lke_jaspisInfo1": [],
+    "rao_pitchOptPersonal": [],
+    "RaoPitchHubOpts": [
+      "RaoPitchOffer",
+      "RaoPitchOptRespect",
+      "RaoPitchOptWhatNeed2",
+      "RaoPitchOptTakeCircumstances",
+      "RaoPitchOptTakeDiktat",
+      "RaoPitchOptPersonal",
+      "RaoPitchOptCourtMartial"
+    ]
+  },
+  "fields": {
+    "BFFIidolTalkHubIntroBB": [
+      "DialogOptionSelected",
+      "$option == bffi_idolTalkIntro2\n$global.bornanewBadBoy > 1",
+      "BeginConversation bornanew\nFireAll BFFIidolTalkHubOpts",
+      ""
+    ],
+    "BFFIidolTalkHubOptB": [
+      "BFFIidolTalkHubOpts",
+      "$askedMundanian",
+      "",
+      "bffi_idolTalkTrouble:\"Are you telling me there is going to be trouble?\""
+    ],
+    "BFFIidolTalkHubOptC": [
+      "BFFIidolTalkHubOpts",
+      "!$askedMundanian",
+      "",
+      "bffi_idolTalkMundanianMore:\"So what's wrong with the 'Mundanians'?\""
+    ],
+    "BFFIidolTalkHubOptD": [
+      "BFFIidolTalkHubOpts",
+      "!$askedIneffablist",
+      "",
+      "bffi_idolTalkIneffablistMore:\"What distinguishes the Ineffablist doctrine?\""
+    ],
+    "BFFIidolTalkHubOptE": [
+      "BFFIidolTalkHubOpts",
+      "!$askedIdolators\n$mentionedIdolators",
+      "",
+      "bffi_idolTalkIdolators:\"'Idolators', huh. And what do they call you?\""
+    ],
+    "BFFIidolTalkHubOptF": [
+      "BFFIidolTalkHubOpts",
+      "",
+      "",
+      "bffi_idolTalkBoring:\"You fight over this? It sounds interminable.\""
+    ],
+    "BFFIidolTalkIdolators": [
+      "DialogOptionSelected",
+      "$option == bffi_idolTalkIdolators",
+      "$askedIdolators = true 0\nFireAll BFFIidolTalkHubOpts",
+      ""
+    ],
+    "BFFIidolTalkIneffablistMore": [
+      "DialogOptionSelected",
+      "$option == bffi_idolTalkIneffablistMore",
+      "$mentionedIdolators = true 0\n$askedIneffablist = true 0\nFireAll BFFIidolTalkHubOpts",
+      ""
+    ],
+    "BFFIidolTalkIneffablistMoreBB": [
+      "DialogOptionSelected",
+      "$option == bffi_idolTalkIneffablistMore\n$global.bornanewBadBoy > 1",
+      "$mentionedIdolators = true 0\n$askedIneffablist = true 0\nFireAll BFFIidolTalkHubOpts",
+      ""
+    ],
+    "BFFIidolTalkIntro2": [
+      "DialogOptionSelected",
+      "$option == bffi_idolTalkIntro2",
+      "BeginConversation bornanew\nFireAll BFFIidolTalkHubOpts",
+      ""
+    ],
+    "BFFIidolTalkMundanianMore": [
+      "DialogOptionSelected",
+      "$option == bffi_idolTalkMundanianMore",
+      "$askedMundanian = true 0\nFireAll BFFIidolTalkHubOpts",
+      ""
+    ],
+    "BFFIidolTalkMundanianMoreBB": [
+      "DialogOptionSelected",
+      "$option == bffi_idolTalkMundanianMore\n$global.bornanewBadBoy > 1",
+      "$askedMundanian = true 0\n$mentionedIdolators = true 0\nFireAll BFFIidolTalkHubOpts",
+      ""
+    ],
+    "BFFIidolTalkNameCallingOut": [
+      "DialogOptionSelected",
+      "$option == bffi_idolTalkNameCalling",
+      "$didNameCallOut = true 0\nFireAll FireAll BFFIidolTalkHubOpts",
+      ""
+    ],
+    "BFFIidolTalkNameCallingOut2": [
+      "DialogOptionSelected",
+      "$option == bffi_idolTalkNameCalling\n$didNameCallOut",
+      "FireAll FireAll BFFIidolTalkHubOpts",
+      ""
+    ],
+    "BFFIonBoardAskChalcedon": [
+      "DialogOptionSelected",
+      "$option == BFFI_onBoardAskChalcedon",
+      "$askedChalcedon = true 0\nFireAll BFFIonBoardMenesOpts",
+      ""
+    ],
+    "BFFIonBoardAskChalcedonShot": [
+      "DialogOptionSelected",
+      "$player.shotSedge\n$option == BFFI_onBoardAskChalcedon",
+      "$askedChalcedon = true 0\nFireAll BFFIonBoardMenesOpts",
+      ""
+    ],
+    "BFFIonBoardAskInCharge": [
+      "DialogOptionSelected",
+      "$option == BFFI_onBoardAskInCharge",
+      "$askedOlinadu = true 0\nFireAll BFFIonBoardMenesOpts",
+      ""
+    ],
+    "BFFIonBoardAskMenes2": [
+      "DialogOptionSelected",
+      "$option == BFFI_onBoardAskMenes2",
+      "FireAll BFFIonBoardMenesOpts",
+      ""
+    ],
+    "BFFIonBoardAskRelic4": [
+      "DialogOptionSelected",
+      "$option == BFFI_onBoardAskRelic4",
+      "$player.sawBornanewGoBeastMode = true",
+      "BFFI_onBoardAskRelic5a:\"Let's try to focus on the matter, ah, at hand.\"\nBFFI_onBoardAskRelic5b:\"No need to apologize. I can't help but agree.\"\nbffi_onBoardAskRelic5d:\"But magic isn't real. So what harm is focusing on a glove, fake relic or not?\""
+    ],
+    "BFFIonBoardAskRelic5a": [
+      "DialogOptionSelected",
+      "$option == BFFI_onBoardAskRelic5a",
+      "FireAll BFFIonBoardMenesOpts",
+      ""
+    ],
+    "BFFIonBoardAskRelic5b": [
+      "DialogOptionSelected",
+      "$option == BFFI_onBoardAskRelic5b",
+      "FireAll BFFIonBoardMenesOpts",
+      ""
+    ],
+    "BFFIonBoardAskRelic5d": [
+      "DialogOptionSelected",
+      "$option == bffi_onBoardAskRelic5d",
+      "#FireBest BFFIonBoardAskRelic5dCheck",
+      "bffi_onBoardAskRelic5e:Continue"
+    ],
+    "BFFIonBoardAskRelic5e": [
+      "DialogOptionSelected",
+      "$option == bffi_onBoardAskRelic5e",
+      "FireAll BFFIonBoardMenesOpts",
+      ""
+    ],
+    "BFFIonBoardAskRelic5f": [
+      "DialogOptionSelected",
+      "$option == bffi_onBoardAskRelic5f",
+      "FireAll BFFIonBoardMenesOpts",
+      ""
+    ],
+    "BFFIonBoardAskTart4": [
+      "DialogOptionSelected",
+      "$option == BFFI_onBoardAskTart4",
+      "$saidTartessus = true 0\nFireAll BFFIonBoardMenesOpts",
+      ""
+    ],
+    "BFFIonBoardMenesOpt1": [
+      "BFFIonBoardMenesOpts",
+      "!$askedMenes ",
+      "",
+      "BFFI_onBoardAskMenes:\"You've done your research. Tell me about Menes Yaribay himself.\""
+    ],
+    "BFFIonBoardMenesOpt2": [
+      "BFFIonBoardMenesOpts",
+      "!$askedOlinadu",
+      "",
+      "BFFI_onBoardAskInCharge:\"How did a Kazeron aristocrat get put in charge of Olinadu?\""
+    ],
+    "BFFIonBoardMenesOpt3": [
+      "BFFIonBoardMenesOpts",
+      "!$askedRelic",
+      "",
+      "BFFI_onBoardAskRelic:\"Tell me more about the relic at the center of this. What is it?\""
+    ],
+    "BFFIonBoardMenesOpt4": [
+      "BFFIonBoardMenesOpts",
+      "$askedRelic\n!$saidTartessus",
+      "",
+      "BFFI_onBoardAskTart4:\"Wait, why's the real glove on Tartessus if Ludd removed it on Gilead?\""
+    ],
+    "BFFIonBoardMenesOpt5": [
+      "BFFIonBoardMenesOpts",
+      "$askedRelic",
+      "",
+      "BFFI_onBoardAskPlan:\"What's the plan? Ask Menes nicely for the glove?\""
+    ],
+    "BFFIonBoardMenesOptYou": [
+      "BFFIonBoardMenesOpts",
+      "!$askedChalcedon",
+      "",
+      "BFFI_onBoardAskChalcedon:\"Kumari Kandam? You were on Chalcedon. With the Path.\""
+    ],
+    "BFFIonBoardYarb3": [
+      "DialogOptionSelected",
+      "$option == BFFI_onBoardingYarb3",
+      "Highlight \"Olinadu\"\nFireAll BFFIonBoardMenesOpts",
+      ""
+    ],
+    "BFFItalkHorusParty": [
+      "PopulateOptions",
+      "$id == horus_yaribay\nCall $global.bffi_ref updateData\n$bffi_stage == TALK_TO_HORUS\n$bffi_talkToHorusAboutMenesParty",
+      "",
+      "bffi_talkHorusParty1:\"I'd like to discuss a matter involving Menes Yaribay.\""
+    ],
+    "BFFItalkHorusParty1": [
+      "DialogOptionSelected",
+      "$option == bffi_talkHorusParty1",
+      "FireAll BFFItalkHorusPartyOpts",
+      ""
+    ],
+    "BFFItalkHorusPartyOptA": [
+      "BFFItalkHorusPartyOpts",
+      "",
+      "",
+      "bffi_talkHorusPartyOptA:\"He might spark a religious conflict that could tear the Sector apart.\""
+    ],
+    "BFFItalkHorusPartyOptB": [
+      "BFFItalkHorusPartyOpts",
+      "",
+      "",
+      "bffi_talkHorusPartyOptB:\"He bought a sacred Luddic relic for his personal collection.\""
+    ],
+    "BFFItalkHorusPartyOptC": [
+      "BFFItalkHorusPartyOpts",
+      "",
+      "",
+      "bffi_talkHorusPartyOptC:\"How do you get on with Menes? Not well?\""
+    ],
+    "DardanKatoAskImoinu": [
+      "PopulateOptions",
+      "$id == dardan_kato\n$player.metImoinuKato\n!$mentionedImoinu",
+      "",
+      "50:dardanKato_metImoinu:\"I believe I met your sister on Umbra.\""
+    ],
+    "DardanKatoAskImoinu2": [
+      "DialogOptionSelected",
+      "$option == dardanKato_metImoinu",
+      "$mentionedImoinu = true\nFireAll DardanKatoAskImoinuOpts",
+      ""
+    ],
+    "DardanKatoAskImoinuOptsA": [
+      "DardanKatoAskImoinuOpts",
+      "",
+      "",
+      "dardanKato_askImoinuOptA:\"My impression was that she wishes to stay where she is.\""
+    ],
+    "DardanKatoAskImoinuOptsB": [
+      "DardanKatoAskImoinuOpts",
+      "",
+      "",
+      "dardanKato_askImoinuOptB:\"I gave her material support for the ARC. She seems capable of looking after herself.\""
+    ],
+    "DardanKatoAskImoinuOptsC": [
+      "DardanKatoAskImoinuOpts",
+      "",
+      "",
+      "dardanKato_askImoinuOptC:\"Let's talk about something else.\""
+    ],
+    "GAATGintroAsk3daudA": [
+      "DialogOptionSelected",
+      "$option == gaATG_introAsk3daudA",
+      "FireAll gaATGIntroHub1Options",
+      ""
+    ],
+    "GAATGintroAsk3daudB": [
+      "DialogOptionSelected",
+      "$option == gaATG_introAsk3daudB",
+      "FireAll gaATGIntroHub1Options",
+      ""
+    ],
+    "GAATGintroAsk3daudC": [
+      "DialogOptionSelected",
+      "$option == gaATG_introAsk3daudC",
+      "FireAll gaATGIntroHub1Options",
+      ""
+    ],
+    "GAFCSiyavongFikenhildContactZal": [
+      "DialogOptionSelected",
+      "$option == gaFC_fikenhildSiyavongContactZal",
+      "",
+      "gaFC_fikenhildSiyavongZal:Transmit the comms ID of Elissa Zal\ngaFC_fikenhildSiyavongHubB:\"I don't think so.\""
+    ],
+    "GAFCSiyavongFikenhildCoureuseIsirah": [
+      "DialogOptionSelected",
+      "$option == gaFC_fikenhildSiyavongCoureuseIsirah",
+      "$global.gaFC_searchIsirah = true\n$global.gaFC_gotIsirahLeadFromSiyavong = true\nCall $global.gaFC_ref updateStage\nFireAll GAFCSiyavongFikenhildRevealOptions\n$global.gaFC_isirahClues++",
+      ""
+    ],
+    "GAFCSiyavongFikenhildHelp": [
+      "DialogOptionSelected",
+      "$option == gaFC_fikenhildSiyavongHelp",
+      "$saidWantToHelpScylla = true",
+      "gaFC_fikenhildSiayvongSerious:\"I'm quite serious.\"\ngaFC_fikenhildSiyavongSortOf:\"I am... from a certain point of view.\"\ngaFC_fikenhildSiyavongSortOf2:\"No, but it seems like what people like to hear.\"\ngaFC_fikenhildSiyavongNo:\"Obviously not.\"\n"
+    ],
+    "GAFCSiyavongFikenhildHowKnowBaird": [
+      "DialogOptionSelected",
+      "$option == gaFC_fikenhildSiyavongHowKnowBaird",
+      "$askedHowKnowBaird = true 0\nFireAll GAFCSiyavongFikenhildRevealOptions",
+      ""
+    ],
+    "GAFCSiyavongFikenhildHubB": [
+      "DialogOptionSelected",
+      "$option == gaFC_fikenhildSiyavongHubB",
+      "FireAll GAFCsiyavongFikenhildHubBopts",
+      ""
+    ],
+    "GAFCSiyavongFikenhildHubB1": [
+      "GAFCsiyavongFikenhildHubBopts",
+      "!$saidWantToHelpScylla",
+      "",
+      "gaFC_fikenhildSiyavongHelp:\"I want to help Scylla.\""
+    ],
+    "GAFCSiyavongFikenhildHubB2": [
+      "GAFCsiyavongFikenhildHubBopts",
+      "",
+      "",
+      "gaFC_fikenhildSiyavongFindHer:\"I can't disclose the reason. I intend to find her with or without your help.\""
+    ],
+    "GAFCSiyavongFikenhildHubB3": [
+      "GAFCsiyavongFikenhildHubBopts",
+      "!$askedOtherPeople",
+      "",
+      "gaFC_fikenhildSiyavongOtherPeople:\"Other people seem to think she's important.\""
+    ],
+    "GAFCSiyavongFikenhildHubB4": [
+      "GAFCsiyavongFikenhildHubBopts",
+      "",
+      "",
+      "gaFC_fikenhildSiyavongBaird:\"I'm helping Provost Anahita Baird with some kind of secret project.\"\n"
+    ],
+    "GAFCSiyavongFikenhildHubB5": [
+      "GAFCsiyavongFikenhildHubBopts",
+      "$global.gaFC_gotZalContactFromCavin ",
+      "",
+      "gaFC_fikenhildSiyavongContactZal:\"I can put you in contact with Elissa Zal.\""
+    ],
+    "GAFCSiyavongFikenhildHubB6": [
+      "GAFCsiyavongFikenhildHubBopts",
+      "$player.isLeagueMember",
+      "",
+      "gaFC_fikenhildSiyavongLeague:\"As a demarchon of the League, you work for me. Remember?\""
+    ],
+    "GAFCSiyavongFikenhildJustTellingMe": [
+      "DialogOptionSelected",
+      "$option == gaFC_fikenhildSiyavongJustTellingMe",
+      "$askedJustTellingMe = true 0\nFireAll GAFCSiyavongFikenhildRevealOptions",
+      ""
+    ],
+    "GAFCSiyavongFikenhildNo": [
+      "DialogOptionSelected",
+      "$option == gaFC_fikenhildSiyavongNo",
+      "FireAll GAFCsiyavongFikenhildHubBopts",
+      ""
+    ],
+    "GAFCSiyavongFikenhildOtherPeople2": [
+      "DialogOptionSelected",
+      "$option == gaFC_fikenhildSiyavongOtherPeople2",
+      "$global.gaFC_searchIsirah = true\n$global.gaFC_gotIsirahLeadFromSiyavong = true\nCall $global.gaFC_ref updateStage\nFireAll GAFCSiyavongFikenhildRevealOptions\n$global.gaFC_isirahClues++",
+      ""
+    ],
+    "GAFCSiyavongFikenhildRevealOpt1": [
+      "GAFCSiyavongFikenhildRevealOptions",
+      "!$askedHowKnowBaird\n!$saidBaird",
+      "",
+      "gaFC_fikenhildSiyavongHowKnowBaird:\"How do you know about Baird?\""
+    ],
+    "GAFCSiyavongFikenhildRevealOpt2": [
+      "GAFCSiyavongFikenhildRevealOptions",
+      "!$askedJustTellingMe",
+      "",
+      "gaFC_fikenhildSiyavongJustTellingMe:\"You're just telling me where she is?\""
+    ],
+    "GAFCSiyavongFikenhildRevealOpt3": [
+      "GAFCSiyavongFikenhildRevealOptions",
+      "$askedJustTellingMe\n#$askedHowKnowBaird",
+      "",
+      "gaFC_fikenhildSiyavongWrapUp:\"What is your endgame here? Why help me?\""
+    ],
+    "GAFCSiyavongFikenhildSerious": [
+      "DialogOptionSelected",
+      "$option == gaFC_fikenhildSiayvongSerious",
+      "$global.gaFC_searchIsirah = true\n$global.gaFC_gotIsirahLeadFromSiyavong = true\nCall $global.gaFC_ref updateStage\n$askedHowKnowBaird = true 0\nFireAll GAFCSiyavongFikenhildRevealOptions\n$player.ethosHumanitarian++\n$global.gaFC_isirahClues++",
+      ""
+    ],
+    "GAFCSiyavongFikenhildSortOf2": [
+      "DialogOptionSelected",
+      "$option == gaFC_fikenhildSiyavongSortOf2",
+      "$global.gaFC_searchIsirah = true\n$global.gaFC_gotIsirahLeadFromSiyavong = true\nCall $global.gaFC_ref updateStage",
+      "gaFC_fikenhildSiyavongJustTellingMe:\"You're just telling me where she is?\"\ngaFC_fikenhildSiyavongHowKnowBaird:\"How do you know about Baird?\""
+    ],
+    "GAFCSiyavongFikenhildWhereScylla": [
+      "DialogOptionSelected",
+      "$option == gaFC_fikenhildSiyavongWhereScylla",
+      "FireAll GAFCsiyavongFikenhildHubBopts",
+      ""
+    ],
+    "GAFCSiyavongStonewall1": [
+      "DialogOptionSelected",
+      "$siyavongStonewall",
+      "unset $siyavongStonewall",
+      "cutCommLinkNoText:Cut the comm link"
+    ],
+    "GAFCSiyavongStonewall1mem": [
+      "DialogOptionSelected",
+      "$siyavongStonewall\n$player.isLeagueMember",
+      "unset $siyavongStonewall",
+      "cutCommLinkNoText:Cut the comm link"
+    ],
+    "GAKABairdHubA": [
+      "GAKABairdHub",
+      "!$gaKA_returnWhatWillHegDo",
+      "",
+      "gaKA_returnWhatWillHegDo:\"What will you do if the Hegemony suspects you're behind the hack?\""
+    ],
+    "GAKABairdHubASel": [
+      "DialogOptionSelected",
+      "$option == gaKA_returnWhatWillHegDo",
+      "$gaKA_returnWhatWillHegDo = true 0\nFireAll GAKABairdHub",
+      ""
+    ],
+    "GAKABairdHubB": [
+      "GAKABairdHub",
+      "!$gaKA_returnThinkOfGargoyle ",
+      "",
+      "gaKA_returnThinkOfGargoyle:\"So what do you think of Gargoyle?\""
+    ],
+    "GAKABairdHubBSel": [
+      "DialogOptionSelected",
+      "$option == gaKA_returnThinkOfGargoyle",
+      "$gaKA_returnThinkOfGargoyle = true 0\nFireAll GAKABairdHub",
+      ""
+    ],
+    "GAKABairdHubC": [
+      "GAKABairdHub",
+      "",
+      "",
+      "gaKA_return7:Say nothing"
+    ],
+    "HYaribayAskReynardA": [
+      "YaribayAskReynardHubOpts",
+      "!$gaveOpinionOnReynard ",
+      "",
+      "yaribay_askReynardA:\"I can see why he's the man who leads the Persean League.\""
+    ],
+    "HYaribayAskReynardAskonia": [
+      "YaribayAskReynardHubOpts",
+      "$global.sd7s_decryptViaYaribay\n!$askedReynardAskonia\n!$global.sdse_missionCompleted",
+      "",
+      "yaribay_askReynardAskonia:\"You mentioned Reynard is backing the Sindrian Diktat. And you're opposed.\""
+    ],
+    "HYaribayAskReynardB": [
+      "YaribayAskReynardHubOpts",
+      "!$gaveOpinionOnReynard ",
+      "",
+      "yaribay_askReynardB:\"He's an insufferable egotist.\""
+    ],
+    "HYaribayAskReynardBack": [
+      "YaribayAskReynardHubOpts",
+      "",
+      "",
+      "hyaribay_askReynardBack:\"Let's talk about something else.\""
+    ],
+    "HYaribayAskReynardC": [
+      "YaribayAskReynardHubOpts",
+      "!$askedReynardC",
+      "",
+      "yaribay_askReynardC:\"What do you think of Reynard Hannan?\""
+    ],
+    "HYaribayAskReynardD": [
+      "YaribayAskReynardHubOpts",
+      "!$askedReynardD",
+      "",
+      "yaribay_askReynardD:\"How can you let that man run the League like it's his own fiefdom?\""
+    ],
+    "HYaribayAskReynardHub": [
+      "DialogOptionSelected",
+      "$option == hyaribay_askReynardHub",
+      "FireAll YaribayAskReynardHubOpts\n$player.talkedToHorusYaribayAboutReynard = true\nFireBest SetPLtitle",
+      ""
+    ],
+    "HYaribayAskReynardHubAgain": [
+      "DialogOptionSelected",
+      "$option == hyaribay_askReynardHub\n$player.talkedToHorusYaribayAboutReynard",
+      "FireAll YaribayAskReynardHubOpts\nFireBest SetPLtitle",
+      ""
+    ],
+    "HYaribayAskReynardRespA": [
+      "DialogOptionSelected",
+      "$option == yaribay_askReynardA",
+      "$gaveOpinionOnReynard = true\nFireAll YaribayAskReynardHubOpts",
+      ""
+    ],
+    "HYaribayAskReynardRespB": [
+      "DialogOptionSelected",
+      "$option == yaribay_askReynardB",
+      "$gaveOpinionOnReynard = true\nFireAll YaribayAskReynardHubOpts",
+      ""
+    ],
+    "ImoinuKatoUmbraDardan1": [
+      "DialogOptionSelected",
+      "$option == imoinuKato_sayDardan",
+      "$saidDardan = true\nFireAll ImoinuKantoUmbraDardanOpts",
+      ""
+    ],
+    "ImoinuKatoUmbraDardanOptA": [
+      "ImoinuKantoUmbraDardanOpts",
+      "$global.angeredDardanKato",
+      "",
+      "ImoinuKanto_dardanOptAsel:\"He is. He became... rather angry at me.\""
+    ],
+    "ImoinuKatoUmbraDardanOptB": [
+      "ImoinuKantoUmbraDardanOpts",
+      "$player.gotVirensContactFromDardan",
+      "",
+      "ImoinuKanto_dardanOptBsel:\"He is. He was helpful.\""
+    ],
+    "ImoinuKatoUmbraDardanOptC": [
+      "ImoinuKantoUmbraDardanOpts",
+      "",
+      "",
+      "ImoinuKanto_dardanOptCsel:\"He is. He seems unhappy in his current post.\""
+    ],
+    "ImoinuKatoUmbraOptDardan": [
+      "ImoinuKantoUmbraOpts",
+      "$player.metDardanKato\n!$saidDardan",
+      "",
+      "imoinuKato_sayDardan:\"I met Dardan. Is he your brother?\""
+    ],
+    "LKEchalcedonSedgeKillOptA": [
+      "DialogOptionSelected",
+      "$option == lke_chalcedonSedgeKillOptA",
+      "FireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "LKEchalcedonSedgeKillOptB": [
+      "DialogOptionSelected",
+      "$option == lke_chalcedonSedgeKillOptB",
+      "FireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "LKEchalcedonSedgeKillOptC": [
+      "DialogOptionSelected",
+      "$option == lke_chalcedonSedgeKillOptC",
+      "FireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "LKEchalcedonSedgeKillOptD": [
+      "DialogOptionSelected",
+      "$option == lke_chalcedonSedgeKillOptD",
+      "$player.luddicAttitudePather++\n$player.ethosRuthless++\n$agreedWithMurder = true 0\nFireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "LKEchalcedonSedgeKillOptE": [
+      "DialogOptionSelected",
+      "$option == lke_chalcedonSedgeKillOptE",
+      "$player.ethosRuthless++\n$agreedWithMurder = true 0\nFireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "LKEchalcedonSedgeKillRespsA": [
+      "LKEchalcedonSedgeKillResps",
+      "",
+      "",
+      "lke_chalcedonSedgeKillOptA:\"That led me to you. Will you shoot me as well?\""
+    ],
+    "LKEchalcedonSedgeKillRespsB": [
+      "LKEchalcedonSedgeKillResps",
+      "",
+      "",
+      "lke_chalcedonSedgeKillOptB:\"I could kill you.\""
+    ],
+    "LKEchalcedonSedgeKillRespsC": [
+      "LKEchalcedonSedgeKillResps",
+      "",
+      "",
+      "lke_chalcedonSedgeKillOptC:\"I could have you killed.\""
+    ],
+    "LKEchalcedonSedgeKillRespsD": [
+      "LKEchalcedonSedgeKillResps",
+      "",
+      "",
+      "lke_chalcedonSedgeKillOptD:\"Yes, you did him a mercy.\""
+    ],
+    "LKEchalcedonSedgeKillRespsE": [
+      "LKEchalcedonSedgeKillResps",
+      "",
+      "",
+      "lke_chalcedonSedgeKillOptE:\"He drank too much anyway.\""
+    ],
+    "LKEvirensConvOptA": [
+      "LKEvirensConvOpts",
+      "",
+      "",
+      "lke_virensLookingBornanew:\"I'm looking for a man called Jethro Bornanew.\""
+    ],
+    "LKEvirensConvOptB": [
+      "LKEvirensConvOpts",
+      "$global.lke_gotVirensContactFreebie\n!$askedWhyInvite",
+      "",
+      "lke_virensWhyInvite:\"Why did you invite me here?\""
+    ],
+    "LKEvirensConvOptC": [
+      "LKEvirensConvOpts",
+      "$player.shotSedge\n!$askedWhySidearm\n!$askedWhyKillSedge",
+      "",
+      "lke_virensAskSidearm:\"Why did you take my sidearm?\""
+    ],
+    "LKEvirensConvOptD": [
+      "LKEvirensConvOpts",
+      "!$askedWhyKillSedge",
+      "",
+      "lke_virensPoliteSedge:\"You're a lot more polite than Sedge.\""
+    ],
+    "LKEvirensConvOptE": [
+      "LKEvirensConvOpts",
+      "$askedWhyKillSedge\n!$askedWhySedgeAlly",
+      "",
+      "lke_virensAskSedgeAlly:\"How does a man like you ally yourself with a man like Sedge?\""
+    ],
+    "LKEvirensConvOptF": [
+      "LKEvirensConvOpts",
+      "$didNotSit",
+      "",
+      "lke_virensSitForTea:Sit and take a cup of tea"
+    ],
+    "LKEvirensEndingA1": [
+      "DialogOptionSelected",
+      "$option == lke_virensEndingA1",
+      "FireAll LKEvirensEndingOpts",
+      ""
+    ],
+    "LKEvirensEndingOptA": [
+      "LKEvirensEndingOpts",
+      "$player.mostLuddicEthosFaithful ",
+      "",
+      "lke_virensEndingOptAResp1:\"Why help the Church? Are you not of a... wayward sect?\""
+    ],
+    "LKEvirensEndingOptB": [
+      "LKEvirensEndingOpts",
+      "$player.mostLuddicEthosPather ",
+      "",
+      "lke_virensEndingOptBResp1:\"How does this serve the Path, for me to find Bornanew for the Church?\""
+    ],
+    "LKEvirensEndingOptC": [
+      "LKEvirensEndingOpts",
+      "$player.mostLuddicEthosAtheistic",
+      "",
+      "lke_virensEndingOptCResp1:\"That's it? Nothing about 'the Path'?\""
+    ],
+    "LKEvirensEndingOptD": [
+      "LKEvirensEndingOpts",
+      "",
+      "",
+      "lke_virensEndingOptDResp1:\"Why would you, a Pather, help me with this?\""
+    ],
+    "LKEvirensEndingOptE": [
+      "LKEvirensEndingOpts",
+      "!$madeBigThreat\n$player.mostLuddicEthosFaithful ",
+      "",
+      "lke_virensEndingOptEResp1:\"You have my thanks; may a path of peace lay before you.\""
+    ],
+    "LKEvirensEndingOptF": [
+      "LKEvirensEndingOpts",
+      "!$player.mostLuddicEthosPather ",
+      "",
+      "lke_virensEndingOptFResp1:\"Just like that? Is this some kind of trap?\""
+    ],
+    "LKEvirensEndingOptG": [
+      "LKEvirensEndingOpts",
+      "$player.jaspisCottonBook",
+      "",
+      "lke_virensEndingOptGResp1:\"One more thing- I need to find Brother Cotton.\""
+    ],
+    "LKEvirensEndingOptH": [
+      "LKEvirensEndingOpts",
+      "",
+      "",
+      "lke_virensEndingOptHResp1:\"Thank you. And for the tea.\""
+    ],
+    "LKEvirensEndingOptI": [
+      "LKEvirensEndingOpts",
+      "$madeBigThreat",
+      "",
+      "lke_virensEndingOptIResp1:\"That wasn't so hard, was it.\""
+    ],
+    "LKEvirensKillSedgeBrute2A": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeBruteA",
+      "FireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensKillSedgeBrute2B-A": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeBruteB-A",
+      "FireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensKillSedgeBrute2B-B": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeBruteB-B",
+      "FireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensKillSedgeBrute2C2": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeBruteC2",
+      "AdjustRepActivePerson INHOSPITABLE -1\nFireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensKillSedgeOut": [
+      "DialogOptionSelected",
+      "$option == lke_virensWhyKillSedgeOut",
+      "FireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensKillSedgePurity2b": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgePurity2b\n!$sedgeKillLie",
+      "$player.ethosRuthless++\nFireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensKillSedgePurity2bL": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgePurity2b\n$sedgeKillLie",
+      "FireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensPoliteSedgeMoreD": [
+      "DialogOptionSelected",
+      "$option == lke_virensWhyKillSedge\n!$player.shotSedge",
+      "$askedWhyKillSedge = true 0\nFireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensStartA": [
+      "DialogOptionSelected",
+      "$option == lke_virensStartSit",
+      "FireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensStartB": [
+      "DialogOptionSelected",
+      "$option == lke_virensStartStand",
+      "AdjustRepActivePerson INHOSPITABLE -1\n$didNotSit = true 0\nFireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensThreatenWithMarines": [
+      "DialogOptionSelected",
+      "$option == lke_virensThreatenWithMarines",
+      "AdjustRepActivePerson INHOSPITABLE -10\n$player.ethosRuthless++",
+      "lke_virensThreatenWithMarines2:\"And why is that.\""
+    ],
+    "LKEvirensThreatenWithMarines2": [
+      "DialogOptionSelected",
+      "$option == lke_virensThreatenWithMarines2",
+      "$madeBigThreat = true 0\nFireAll LKEvirensEndingOpts",
+      ""
+    ],
+    "LKEvirensWhyInvite": [
+      "DialogOptionSelected",
+      "$option == lke_virensWhyInvite",
+      "$askedWhyInvite = true 0\nFireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LOCRPareYouPirates": [
+      "DialogOptionSelected",
+      "$option == locrp_areYouPirates",
+      "$askedArePirates = true",
+      "locrp_areYouPiratesHonest:\"So you're... honest pirates.\"\nlocrp_areYouPiratesAre:\"So you're pirates.\"\nlocrp_areYouPiratesNot:\"So you're not pirates.\""
+    ],
+    "LOCRPareYouPiratesAre": [
+      "DialogOptionSelected",
+      "$option == locrp_areYouPiratesAre",
+      "FireAll LOCRPhubOptions",
+      ""
+    ],
+    "LOCRPareYouPiratesHonest": [
+      "DialogOptionSelected",
+      "$option == locrp_areYouPiratesHonest",
+      "AdjustRepPerson locr_pirate_contact FRIENDLY 5\n$areHonestPirates = true\nFireAll LOCRPhubOptions",
+      ""
+    ],
+    "LOCRPareYouPiratesNot": [
+      "DialogOptionSelected",
+      "$option == locrp_areYouPiratesNot",
+      "$pretendingNotPirates = true\nFireAll LOCRPhubOptions",
+      ""
+    ],
+    "LOCRPaskTreasure": [
+      "DialogOptionSelected",
+      "$option == locrp_askTreasure",
+      "$askedTreasure = true\nFireAll LOCRPhubOptions",
+      "locrp_askTreasure2:Continue"
+    ],
+    "LOCRPcontact1": [
+      "DialogOptionSelected",
+      "$option == locrp_contact1",
+      "$metAlready = true\nFireAll LOCRPhubOptions",
+      ""
+    ],
+    "LOCRPcontact1again": [
+      "DialogOptionSelected",
+      "$option == locrp_contact1\n$metAlready",
+      "FireAll LOCRPhubOptions",
+      ""
+    ],
+    "LOCRPcontact1againTransport": [
+      "DialogOptionSelected",
+      "$option == locrp_contact1\n$metAlready\n$madeFirstTransportOffer",
+      "FireAll LOCRPhubOptions",
+      ""
+    ],
+    "LOCRPhubAskArePirate": [
+      "LOCRPhubOptions",
+      "!$askedArePirates",
+      "",
+      "locrp_areYouPirates:\"Are you pirates?\""
+    ],
+    "LOCRPhubAskFenius": [
+      "LOCRPhubOptions",
+      "$askedWhyHere\n!$askedFenius\n!$player.knowsAboutFenius",
+      "",
+      "locrp_whoIsFenius:\"So who's this Fenius?\""
+    ],
+    "LOCRPhubAskMarlowe": [
+      "LOCRPhubOptions",
+      "$askedFenius\n!$askedMarlowe\n!$player.knowsAboutMarlowe",
+      "",
+      "locrp_whoIsMarlowe:\"So who's this Marlowe?\""
+    ],
+    "LOCRPhubAskTreasure": [
+      "LOCRPhubOptions",
+      "$askedMarlowe\n!$askedTreasure",
+      "",
+      "locrp_askTreasure:\"Tell me about Old Marlowe's treasure.\""
+    ],
+    "LOCRPhubAskWhyHere": [
+      "LOCRPhubOptions",
+      "!$askedWhyHere",
+      "",
+      "locrp_whyAreYouHere:\"What are you doing on this... rock?\""
+    ],
+    "LOCRPhubCutComms": [
+      "LOCRPhubOptions",
+      "",
+      "",
+      "100:cutCommLink:Cut the comm link"
+    ],
+    "LOCRPhubLuddicCorrection": [
+      "LOCRPhubOptions",
+      "!$didLuddicCorrection\n$player.luddicAttitudeFaithfulOrPather",
+      "",
+      "locrp_luddicCorrection:\"It's 'Luddic Faithful', not 'Luddie.\""
+    ],
+    "LOCRPhubOfferToColony": [
+      "LOCRPhubOptions",
+      "$askedWhyHere\n$askedFenius",
+      "",
+      "locrp_offerWork:Offer them a place in your own fleet"
+    ],
+    "LOCRPhubOfferToPirate": [
+      "LOCRPhubOptions",
+      "$askedWhyHere\n$askedFenius",
+      "",
+      "locrp_offerToPirate:Offer to transport them to a pirate world"
+    ],
+    "LOCRPhubOfferToPirateLie": [
+      "LOCRPhubOptions",
+      "$askedWhyHere\n$askedFenius",
+      "",
+      "locrp_offerToPirateLie:Offer to transport them to a pirate world (lie)"
+    ],
+    "LOCRPhubOfferToPrison": [
+      "LOCRPhubOptions",
+      "$askedWhyHere\n!$didPrisonOffer\n$askedFenius",
+      "",
+      "locrp_offerToPrison:Offer to transport them... to prison"
+    ],
+    "LOCRPhubOfferToPrison2": [
+      "LOCRPhubOptions",
+      "$didPrisonOffer",
+      "",
+      "locrp_offerToPrison2:\"About going to prison? I'm telling you, not asking.\""
+    ],
+    "LOCRPnotLuddies": [
+      "DialogOptionSelected",
+      "$option == locrp_luddicCorrection",
+      "$didLuddicCorrection = true\nFireAll LOCRPhubOptions",
+      ""
+    ],
+    "LOCRPofferForFeniusD": [
+      "DialogOptionSelected",
+      "$option == locrp_offerTransportMaybe",
+      "unset $player.madeDealToFindFenius\nFireAll LOCRPhubOptions",
+      ""
+    ],
+    "LOCRPofferToPrison": [
+      "DialogOptionSelected",
+      "$option == locrp_offerToPrison",
+      "$didPrisonOffer = true\nFireAll LOCRPhubOptions",
+      ""
+    ],
+    "LOCRPofferToPrison2": [
+      "DialogOptionSelected",
+      "$option == locrp_offerToPrison2",
+      "FireAll LOCRPraidMarineCheck",
+      "locrp_raidStart:\"This one.\" (prepare a raid)\nlocrp_raidCancel:\"Mind your tone. I'm the one with warships in orbit.\""
+    ],
+    "LOCRPofferToPrisonRaidCancel": [
+      "DialogOptionSelected",
+      "$option == locrp_raidCancel",
+      "FireAll LOCRPhubOptions",
+      ""
+    ],
+    "LOCRPraidCancel": [
+      "LOCRPraidCancel",
+      "",
+      "EndConversation DO_NOT_FIRE\nFireAll PopulateOptions\n#ShowPersonVisual\n#FireAll LOCRPhubOptions",
+      ""
+    ],
+    "LOCRPtransportNoRoom": [
+      "DialogOptionSelected",
+      "$option == locrp_transportNoRoom",
+      "FireAll LOCRPhubOptions",
+      ""
+    ],
+    "LOCRPtransportReconsider": [
+      "DialogOptionSelected",
+      "$option == locrp_transportReconsider",
+      "unset $player.liedToStrandedPirates\nunset $player.offeredLostPiratesWork\nFireAll LOCRPhubOptions",
+      ""
+    ],
+    "LOCRPwhoIsFenius": [
+      "DialogOptionSelected",
+      "$option == locrp_whoIsFenius",
+      "$askedFenius = true\n$player.knowsAboutFenius = true",
+      "locrp_whoIsFenius2:\"Not at all, I'm sure.\""
+    ],
+    "LOCRPwhoIsFenius2": [
+      "DialogOptionSelected",
+      "$option == locrp_whoIsFenius2",
+      "FireAll LOCRPhubOptions",
+      ""
+    ],
+    "LOCRPwhoIsMarlowe2": [
+      "DialogOptionSelected",
+      "$option == locrp_whoIsMarlowe2",
+      "FireAll LOCRPhubOptions",
+      ""
+    ],
+    "LOCRPwhyAreYouHere": [
+      "DialogOptionSelected",
+      "$option == locrp_whyAreYouHere",
+      "$askedWhyHere = true\nFireAll LOCRPhubOptions",
+      ""
+    ],
+    "PLArmadaHubOptionA": [
+      "PLArmadaHubOptions",
+      "!$player.didPLApiracyTalk",
+      "",
+      "PLArmada_thisIsPiracy:\"This is piracy! You can't just blockade any system you want!\""
+    ],
+    "PLArmadaHubOptionC": [
+      "PLArmadaHubOptions",
+      "!$player.toldPLAblockadeToStickIt\n$player.metReynardHannan",
+      "",
+      "PLArmada_stickIt:Explain where Reynard Hannan can stick the League Armada"
+    ],
+    "PLArmadaHubOptionD": [
+      "PLArmadaHubOptions",
+      "",
+      "",
+      "PLArmada_idealisticNo:\"True, strength is necessary to protect freedom... from thugs like you and your bosses on Kazeron.\""
+    ],
+    "PLArmadaHubOptionE": [
+      "PLArmadaHubOptions",
+      "",
+      "",
+      "PLArmada_idealisticYes:\"True, strength is necessary to protect freedom... and we're stronger together.\""
+    ],
+    "PLArmadaHubOptionF": [
+      "PLArmadaHubOptions",
+      "",
+      "",
+      "PLArmada_cynicalNo:\"You've described a protection racket... and I'll have no part in your banditry.\""
+    ],
+    "PLArmadaHubOptionG": [
+      "PLArmadaHubOptions",
+      "",
+      "",
+      "PLArmada_cynicalYes:\"You've described a protection racket... and I want to be on the winning team.\""
+    ],
+    "PLArmadaStickIt": [
+      "DialogOptionSelected",
+      "$option == PLArmada_stickIt",
+      "$player.ethosSarcastic++\n$player.toldPLAblockadeToStickIt = true\nFireAll PLArmadaHubOptions",
+      ""
+    ],
+    "PLArmadaThisIsPiracy": [
+      "DialogOptionSelected",
+      "$option == PLArmada_thisIsPiracy",
+      "$player.didPiracyTalkWithPLA = true",
+      "PLArmada_thisIsPiracy2a:\"I assume the question is hypothetical.\"\nPLArmada_thisIsPiracy2b:\"What of freedom, rights, and prosperity? Do those ideals mean nothing?\"\nPLArmada_thisIsPiracy2c:\"No- I'm building a new sector free of your tyranny.\"\nPLArmada_thisIsPiracy2d:\"You'll have to pluck that treasure from my cold, dead hands.\""
+    ],
+    "PLArmadaThisIsPiracy2a": [
+      "DialogOptionSelected",
+      "$option == PLArmada_thisIsPiracy2a",
+      "FireAll PLArmadaHubOptions",
+      ""
+    ],
+    "PLArmadaThisIsPiracy2b": [
+      "DialogOptionSelected",
+      "$option == PLArmada_thisIsPiracy2b",
+      "$player.ethosHumanitarian++\nFireAll PLArmadaHubOptions",
+      ""
+    ],
+    "PLArmadaThisIsPiracy2c": [
+      "DialogOptionSelected",
+      "$option == PLArmada_thisIsPiracy2c",
+      "$player.ethosFreedom++\nFireAll PLArmadaHubOptions",
+      ""
+    ],
+    "PLArmadaWhy2": [
+      "DialogOptionSelected",
+      "$option == PLArmada_why2",
+      "FireAll PLArmadaHubOptions",
+      ""
+    ],
+    "PLArmadaWhyBlockade": [
+      "DialogOptionSelected",
+      "$option == PLArmada_whyBlockade",
+      "$saidBlockage = true 0",
+      "PLArmada_why2:Continue"
+    ],
+    "PLArmadaWhyBlockadeDemand": [
+      "DialogOptionSelected",
+      "$option == PLArmada_whyBlockadeDemand",
+      "$saidDemand = true 0",
+      "PLArmada_why2:Continue"
+    ],
+    "PLArmadaWhyBlockadeStrongarm": [
+      "DialogOptionSelected",
+      "$option == PLArmada_whyBlockadeStrongarm",
+      "$saidStrongarm = true 0",
+      "PLArmada_why2:Continue"
+    ],
+    "RHannanMsgFollowDiscussFuture": [
+      "DialogOptionSelected",
+      "$option == RHannan_msgFollowDiscussFuture",
+      "$followedUpOnAnyMessage = true\n$askedToDiscussFuture = true\nFireAll RHannanMsgFollowHub",
+      ""
+    ],
+    "RHannanMsgFollowDiscussFuture2": [
+      "DialogOptionSelected",
+      "$option == RHannan_msgFollowDiscussFuture2",
+      "AdjustRepActivePerson INHOSPITABLE -1\n$askedToDiscussFuture2 = true\nFireAll RHannanMsgFollowHub",
+      ""
+    ],
+    "RHannanMsgFollowHorusYaribayA": [
+      "DialogOptionSelected",
+      "$option == RHannan_msgFollowHorusYaribayA",
+      "FireBest RHannanHorusKeyCheck\nFireAll RHannanMsgFollowHub",
+      ""
+    ],
+    "RHannanMsgFollowHorusYaribayB": [
+      "DialogOptionSelected",
+      "$option == RHannan_msgFollowHorusYaribayB",
+      "FireBest RHannanHorusKeyCheck\nFireAll RHannanMsgFollowHub",
+      ""
+    ],
+    "RHannanMsgFollowHorusYaribayC": [
+      "DialogOptionSelected",
+      "$option == RHannan_msgFollowHorusYaribayC",
+      "FireBest RHannanHorusKeyCheck\nFireAll RHannanMsgFollowHub",
+      ""
+    ],
+    "RHannanMsgFollowOfferServices": [
+      "DialogOptionSelected",
+      "$option == RHannan_msgFollowOfferServices",
+      "$followedUpOnAnyMessage = true\n$askedAboutOfferServices = true\nFireAll RHannanMsgFollowHub",
+      ""
+    ],
+    "RHannanMsgFollowupDiscussFuture": [
+      "RHannanMsgFollowHub",
+      "$leftMessageDiscussFuture\n!$askedToDiscussFuture",
+      "",
+      "RHannan_msgFollowDiscussFuture:\"I have important information to discuss concerning the future of the Persean Sector itself!\""
+    ],
+    "RHannanMsgFollowupDiscussFuture2": [
+      "RHannanMsgFollowHub",
+      "$askedToDiscussFuture\n!$askedToDiscussFuture2",
+      "",
+      "RHannan_msgFollowDiscussFuture2:\"This information is very important, it concerns the Gate system and the Galatia Academy.\" (explain)"
+    ],
+    "RHannanMsgFollowupDoYouEven": [
+      "RHannanMsgFollowHub",
+      "!$askedDoYouEvenReadYourMessages\n$followedUpOnAnyMessage",
+      "",
+      "RHannan_msgDoYouEven:\"Do you even read your messages?\""
+    ],
+    "RHannanMsgFollowupHorusYaribay": [
+      "RHannanMsgFollowHub",
+      "$leftMessageHorusYaribay\n!$player.talkedAboutNarcingOnHorusYaribay",
+      "",
+      "RHannan_msgFollowHorusYaribay:\"I wish to discuss... a delicate matter involving Horus Yaribay's activities.\""
+    ],
+    "RHannanMsgFollowupHub": [
+      "DialogOptionSelected",
+      "$option == RHannan_msgFollowup",
+      "$followedUpOnAnyMessage = true 0\nFireAll RHannanMsgFollowHub",
+      ""
+    ],
+    "RHannanMsgFollowupJoinLeague": [
+      "RHannanMsgFollowHub",
+      "$leftMessageJoinLeague\n!$player.isLeagueMember",
+      "",
+      "RHannan_msgFollowJoinLeague:\"I inquired about joining the Persean League.\""
+    ],
+    "RHannanMsgFollowupNeverMind": [
+      "RHannanMsgFollowHub",
+      "",
+      "",
+      "RHannan_msgBack:\"Never mind.\" (back)"
+    ],
+    "RHannanMsgFollowupOfferServices": [
+      "RHannanMsgFollowHub",
+      "$leftMessageOfferServices\n!$askedAboutOfferServices",
+      "",
+      "RHannan_msgFollowOfferServices:\"I said I would offer my services to Gens Hannan.\""
+    ],
+    "RaoPitchHubOptA": [
+      "RaoPitchHubOpts",
+      "!$saidWhatNeed",
+      "",
+      "rao_pitchOptWhatNeed:\"What sort of work do you need done?\""
+    ],
+    "RaoPitchHubOptB": [
+      "RaoPitchHubOpts",
+      "$saidWhatNeed\n!$saidRespect",
+      "",
+      "rao_pitchOptRespect:\"You show little respect for your fellow officers of the Hegemony.\""
+    ],
+    "RaoPitchHubOptC": [
+      "RaoPitchHubOpts",
+      "$saidWhatNeed\n!$saidCircumstances",
+      "",
+      "rao_pitchOptCircumstances:\"What are these 'unique circumstances'? What is your goal?\""
+    ],
+    "RaoPitchHubOptD": [
+      "RaoPitchHubOpts",
+      "$saidCircumstances\n!$saidTakeDiktat",
+      "",
+      "rao_pitchOptTakeDiktat:\"Is this about taking down the Sindrian Diktat?\""
+    ],
+    "RaoPitchHubOptE": [
+      "RaoPitchHubOpts",
+      "$saidTakeDiktat\n!$saidPersonal",
+      "",
+      "rao_pitchOptPersonal:\"Why is it personal with Andrada?\""
+    ],
+    "RaoPitchHubOptF": [
+      "RaoPitchHubOpts",
+      "",
+      "",
+      "rao_pitchAccept:\"I accept.\""
+    ],
+    "RaoPitchHubOptG": [
+      "RaoPitchHubOpts",
+      "",
+      "",
+      "rao_pitchNopeGentle:\"I'm not so sure about this.\""
+    ],
+    "RaoPitchOffer": [
+      "DialogOptionSelected",
+      "$option == rao_pitchOffer",
+      "FireAll RaoPitchHubOpts",
+      ""
+    ],
+    "RaoPitchOptCourtMartial": [
+      "DialogOptionSelected",
+      "$option == rao_pitchOptCourtMartial",
+      "$saidCourtMartial = true\nFireAll RaoPitchHubOpts",
+      ""
+    ],
+    "RaoPitchOptPersonal": [
+      "DialogOptionSelected",
+      "$option == rao_pitchOptPersonal",
+      "$saidPersonal = true\nFireAll RaoPitchHubOpts",
+      ""
+    ],
+    "RaoPitchOptRespect": [
+      "DialogOptionSelected",
+      "$option == rao_pitchOptRespect",
+      "$saidRespect = true 0\nFireAll RaoPitchHubOpts",
+      ""
+    ],
+    "RaoPitchOptTakeCircumstances": [
+      "DialogOptionSelected",
+      "$option == rao_pitchOptCircumstances",
+      "$saidCircumstances = true\nFireAll RaoPitchHubOpts",
+      ""
+    ],
+    "RaoPitchOptTakeDiktat": [
+      "DialogOptionSelected",
+      "$option == rao_pitchOptTakeDiktat",
+      "$saidTakeDiktat = true\nFireAll RaoPitchHubOpts",
+      ""
+    ],
+    "RaoPitchOptWhatNeed2": [
+      "DialogOptionSelected",
+      "$option == rao_pitchOptWhatNeed2",
+      "$saidWhatNeed = true\nFireAll RaoPitchHubOpts",
+      ""
+    ],
+    "SDSEhorusSelectSideMehA": [
+      "DialogOptionSelected",
+      "$option == sdse_horusAskReySelectSide\n$player.fcm_faction != persean",
+      "FireBest SDSEhorusSelectSideComment\n$global.sdse_horusPickedSide = true\nFireAll YaribayAskReynardHubOpts",
+      ""
+    ],
+    "SDSEhorusSelectSideMehB": [
+      "DialogOptionSelected",
+      "$option == sdse_horusAskReySelectSide\n$player.fcm_faction == persean\n!$isContact",
+      "FireBest SDSEhorusSelectSideComment\n$global.sdse_horusPickedSide = true\nFireAll YaribayAskReynardHubOpts",
+      ""
+    ],
+    "SDSEyaribayAskReynardSupportOpt": [
+      "YaribayAskReynardHubOpts",
+      "$global.sdse_reynardDoneFirstTalk\n!$global.sdse_horusPickedSide\n$isContact\n$global.sdr_proReynard\n$player.sdse_yaribayToHannanDone\n!$global.sdr_horusBacksReynard \n!$global.sdse_horusPickedSide\n!$global.askoniaStandoffCompleted",
+      "",
+      "sdse_yarAskReySupportSel:\"You should back the Prime Demarchon against Fortuna Kato's scheme for Achilles.\""
+    ],
+    "SDTUHyderTalkRound1Option5": [
+      "SDTUHyderTalkRound1Options",
+      "$global.sdtu_gotPatrolCrewToMutiny",
+      "",
+      "sdtu_hyderOfficerMutiny:\"The crew mutinied and handed the officer over without a fight.\""
+    ],
+    "ZGRpostGADHOelekHowKnow": [
+      "DialogOptionSelected",
+      "$option == ZGR_postGADHOelekHowKnow",
+      "$askedElekHowKnow = true\nFireAll ZGRpostGADHOelekHubOpts",
+      ""
+    ],
+    "ZGRpostGADHOelekHubOptA": [
+      "ZGRpostGADHOelekHubOpts",
+      "!$saidElekPrefer",
+      "",
+      "ZGR_postGADHOelekPrefer:\"Elek prefers his science abstract and very far away, I think.\""
+    ],
+    "ZGRpostGADHOelekHubOptB": [
+      "ZGRpostGADHOelekHubOpts",
+      "!$askedElekHowKnow ",
+      "",
+      "ZGR_postGADHOelekHowKnow:\"You prompted him. How did you know what that sensor array found?\""
+    ],
+    "ZGRpostGADHOelekHubOptC": [
+      "ZGRpostGADHOelekHubOpts",
+      "$global.foundOneslaught\n!$offeredToSellOneslaught\n!$global.gaveZGRoneslaughtAccess",
+      "",
+      "zgr_makePitch9OMKIbuy:\"Do you want to buy the Onslaught Mk.I from me?\""
+    ],
+    "ZGRpostGADHOelekHubOptD": [
+      "ZGRpostGADHOelekHubOpts",
+      "$global.foundOneslaught\n$offeredToSellOneslaught\n!$global.gaveZGRoneslaughtAccess",
+      "",
+      "ZGR_omkiScanOfferRedux:\"I've been thinking about your offer concerning the Onslaught Mk.I.\""
+    ],
+    "ZGRpostGADHOelekHubOptE": [
+      "ZGRpostGADHOelekHubOpts",
+      "",
+      "",
+      "ZGR_postGADHOout:\"Let's talk about something else.\""
+    ],
+    "ZGRpostGADHOelekPrefer3": [
+      "DialogOptionSelected",
+      "$option == ZGR_postGADHOelekPrefer3",
+      "$broughtUpOMKI = true 0\nFireAll ZGRpostGADHOelekHubOpts",
+      ""
+    ],
+    "ZGRpostGADHOelekPrefer3found": [
+      "DialogOptionSelected",
+      "$option == ZGR_postGADHOelekPrefer3\n$global.gaveZGRoneslaughtAccess",
+      "FireAll ZGRpostGADHOelekHubOpts",
+      ""
+    ],
+    "ZGRpostGADHOimply3a": [
+      "DialogOptionSelected",
+      "$option == ZGR_postGADHOimply3\n!$global.gaveZGRoneslaughtAccess\nPlayerFleetHasShipWithBaseHull onslaught_mk1",
+      "FireAll ZGRpostGADHOelekHubOpts",
+      ""
+    ],
+    "ZGRpostGADHOimply3b": [
+      "DialogOptionSelected",
+      "$option == ZGR_postGADHOimply3\n$global.gaveZGRoneslaughtAccess",
+      "FireAll ZGRpostGADHOelekHubOpts",
+      "\n"
+    ],
+    "ZGRpostGADHOimply3c": [
+      "DialogOptionSelected",
+      "$option == ZGR_postGADHOimply3\n!$global.gaveZGRoneslaughtAccess",
+      "FireAll ZGRpostGADHOelekHubOpts",
+      ""
+    ],
+    "ZGRstartPitch4OMKI": [
+      "DialogOptionSelected",
+      "$option == zgr_makePitch4\n$global.foundOneslaught score:2",
+      "Highlight \"Threat\"\nSetTextHighlightColors bad\nFireAll ZGRstartPitch8opts",
+      ""
+    ],
+    "ZGRstartPitch4OMKIelek": [
+      "DialogOptionSelected",
+      "$option == zgr_makePitch4\n$global.foundOneslaught score:2\n$global.gaDHO_missionCompleted",
+      "Highlight \"Threat\"\nSetTextHighlightColors bad\nFireAll ZGRstartPitch8opts",
+      ""
+    ],
+    "ZGRstartPitch7": [
+      "DialogOptionSelected",
+      "$option == zgr_makePitch7",
+      "$global.gaDHO_zgrHintedButDidNotNameThreat = true",
+      "zgr_makePitch8:Continue"
+    ],
+    "ZGRstartPitch8": [
+      "DialogOptionSelected",
+      "$option == zgr_makePitch8",
+      "FireAll ZGRstartPitch8opts",
+      ""
+    ],
+    "ZGRstartPitch8OMKIbuy": [
+      "ZGRstartPitch8opts",
+      "$global.foundOneslaught",
+      "",
+      "zgr_makePitch9OMKIbuy:\"...You want to buy the Onslaught Mk.I from me?\""
+    ],
+    "ZGRstartPitch8OMKIknow": [
+      "ZGRstartPitch8opts",
+      "$global.foundOneslaught\n!$saidPitchKnow",
+      "",
+      "zgr_makePitch9know:\"You know a lot about what I've been doing.\""
+    ],
+    "ZGRstartPitch8elek": [
+      "ZGRstartPitch8opts",
+      "$global.gaDHO_missionCompleted\n!$saidPitchElek",
+      "",
+      "zgr_makePitch9elek:\"You've been prompting Elek. How'd you know where to make him look?\""
+    ],
+    "ZGRstartPitch8respA": [
+      "ZGRstartPitch8opts",
+      "!$player.encounteredWeird\n!$global.foundOneslaught",
+      "",
+      "zgr_makePitch9a:\"But what IS it?\""
+    ],
+    "ZGRstartPitch8respB": [
+      "ZGRstartPitch8opts",
+      "!$player.encounteredWeird\n!$global.foundOneslaught",
+      "",
+      "zgr_makePitch9b:\"How will I know when I find it?\""
+    ],
+    "ZGRstartPitch8respC": [
+      "ZGRstartPitch8opts",
+      "$player.encounteredThreat\n!$player.encounteredDweller\n!$global.foundOneslaught ",
+      "",
+      "zgr_makePitch9threat:\"I've seen them. Ancient, automated warfleets deep in the Abyss.\""
+    ],
+    "ZGRstartPitch8respD": [
+      "ZGRstartPitch8opts",
+      "$player.encounteredDweller\n!$player.encounteredThreat\n!$global.foundOneslaught ",
+      "",
+      "zgr_makePitch9dweller:\"I've encountered... entities in the Abyss. Non-material, high energy. Hostile.\""
+    ],
+    "ZGRstartPitch8respE": [
+      "ZGRstartPitch8opts",
+      "$player.encounteredDweller\n$player.encounteredThreat\n!$global.foundOneslaught ",
+      "",
+      "zgr_makePitch9both:\"I've seen ancient warfleets deep in the abyss. And... non-material hostile entities.\""
+    ],
+    "ZGRstartPitch8respF": [
+      "ZGRstartPitch8opts",
+      "$player.encounteredWeird\n!$global.foundOneslaught",
+      "",
+      "zgr_makePitch9lie:\"I've never encountered such a thing.\" (lie)"
+    ],
+    "ZGRtalkPostGADHOreturn1": [
+      "DialogOptionSelected",
+      "$option == ZGR_postGADHOreturn1",
+      "$didGADHOtalk = true\nFireAll ZGRpostGADHOelekHubOpts",
+      ""
+    ],
+    "ZGRtalkPostGADHOreturnOpt": [
+      "PopulateOptions",
+      "$id == glamor_rotanev\n$saidPitchElek\n!$didGADHOtalk",
+      "",
+      "ZGR_postGADHOreturn1:\"Academician Elek. You funded his research. And directed it.\""
+    ],
+    "bairdIntro3": [
+      "DialogOptionSelected",
+      "$option == bairdIntroC3",
+      "",
+      "bairdIntroC4:\"And what is this 'great work'?\""
+    ],
+    "bairdIntro4": [
+      "DialogOptionSelected",
+      "$option == bairdIntroC4",
+      "FireAll BairdIntroHub",
+      ""
+    ],
+    "bairdIntroHubA1": [
+      "BairdIntroHub",
+      "!$bairdIntro_whyShould",
+      "",
+      "0:bairdIntro_tellMeMore:\"Tell me more.\""
+    ],
+    "bairdIntroHubA2": [
+      "BairdIntroHub",
+      "$bairdIntro_whyShould",
+      "",
+      "0:bairdIntro_tellMeMore:Let her continue her speech"
+    ],
+    "bairdIntroHubB1": [
+      "BairdIntroHub",
+      "!$bairdIntro_whyMe\n!$bairdIntro_whyShould",
+      "",
+      "1:bairdIntro_whyMe:\"What do you need me for?\""
+    ],
+    "bairdIntroHubB2": [
+      "BairdIntroHub",
+      "!$bairdIntro_whyMe\n$bairdIntro_whyShould",
+      "",
+      "1:bairdIntro_whyMe:\"Point made. What do you need me for?\""
+    ],
+    "bairdIntroHubC": [
+      "BairdIntroHub",
+      "!$bairdIntro_whyShould",
+      "",
+      "3:bairdIntro_whyShould:\"And why should I help you?\""
+    ],
+    "bairdIntroHubD": [
+      "BairdIntroHub",
+      "!$bairdIntro_willSee\n$bairdIntro_whyShould",
+      "",
+      "2:bairdIntro_willSee:\"I guess we'll just have to see.\""
+    ],
+    "bairdIntroHubWhyMe": [
+      "DialogOptionSelected",
+      "$option == bairdIntro_whyMe",
+      "$bairdIntro_whyMe = true 0\nFireAll BairdIntroHub",
+      ""
+    ],
+    "bairdIntroHubWhyShould": [
+      "DialogOptionSelected",
+      "$option == bairdIntro_whyShould",
+      "$bairdIntro_whyShould = true 0\nFireAll BairdIntroHub",
+      ""
+    ],
+    "bairdIntroHubWhyShouldPost2AC": [
+      "DialogOptionSelected",
+      "$option == bairdIntro_whyShould\n$global.sd7s_missionCompleted",
+      "$bairdIntro_whyShould = true 0\nFireAll BairdIntroHub",
+      ""
+    ],
+    "bairdIntroHubWillSee": [
+      "DialogOptionSelected",
+      "$option == bairdIntro_willSee",
+      "$bairdIntro_willSee = true 0\nFireAll BairdIntroHub",
+      ""
+    ],
+    "gaATGIntro7": [
+      "DialogOptionSelected",
+      "$option == gaATG_introCont7",
+      "FireBest gaATGintroCont7PL\nFireAll gaATGIntroHub1Options",
+      ""
+    ],
+    "gaATGIntroAsk1": [
+      "DialogOptionSelected",
+      "$option == gaATG_introAsk1",
+      "$askedWhoYaribay = true 0\nFireAll gaATGIntroHub1Options",
+      ""
+    ],
+    "gaATGIntroAsk1PL": [
+      "DialogOptionSelected",
+      "$option == gaATG_introAsk1\n$player.isLeagueMember",
+      "$askedWhoYaribay = true 0\nFireAll gaATGIntroHub1Options",
+      ""
+    ],
+    "gaATGIntroAsk2": [
+      "DialogOptionSelected",
+      "$option == gaATG_introAsk2",
+      "$askedWhyHelp = true 0\nFireAll gaATGIntroHub1Options",
+      ""
+    ],
+    "gaATGIntroAsk3": [
+      "DialogOptionSelected",
+      "$option == gaATG_introAsk3",
+      "$askedNotDirectly = true 0\nFireAll gaATGIntroHub1Options",
+      ""
+    ],
+    "gaATGIntroAsk3daud": [
+      "DialogOptionSelected",
+      "$option == gaATG_introAsk3",
+      "$askedNotDirectly = true 0\nFireAll gaATGIntroHub1Options",
+      ""
+    ],
+    "gaATGIntroHub1option1": [
+      "gaATGIntroHub1Options",
+      "!$askedWhoYaribay\n!$player.isLeagueMember",
+      "",
+      "gaATG_introAsk1:\"What's the Yaribay faction?\"  "
+    ],
+    "gaATGIntroHub1option1PL": [
+      "gaATGIntroHub1Options",
+      "!$askedWhoYaribay\n$player.isLeagueMember",
+      "",
+      "gaATG_introAsk1:\"What's your take on Gens Yaribay?\"  "
+    ],
+    "gaATGIntroHub1option2": [
+      "gaATGIntroHub1Options",
+      "!$askedWhyHelp\n!$player.isLeagueMember",
+      "",
+      "gaATG_introAsk2:\"Why would this Yaribay person help me? Or you?\""
+    ],
+    "gaATGIntroHub1option2PL": [
+      "gaATGIntroHub1Options",
+      "!$askedWhyHelp\n$player.isLeagueMember",
+      "",
+      "gaATG_introAsk2:\"Why would Gens Yaribay help you?\""
+    ],
+    "gaATGIntroHub1option3": [
+      "gaATGIntroHub1Options",
+      "!$askedNotDirectly\n!$player.metDaud",
+      "",
+      "gaATG_introAsk3:\"Why can't you talk directly to the Hegemon?\""
+    ],
+    "gaATGIntroHub1option3daud": [
+      "gaATGIntroHub1Options",
+      "$player.metDaud\n!$saidDaud1",
+      "",
+      "gaATG_introAsk3daud:\"I've met with Daud before. It was a tense conversation.\""
+    ],
+    "gaATGIntroHub1option4": [
+      "gaATGIntroHub1Options",
+      "",
+      "",
+      "gaATG_introGotIt:\"Get credentials from Yaribay, talk to the Hegemon. Got it.\""
+    ],
+    "gaATGIntroHub1optionPL": [
+      "gaATGIntroHub1Options",
+      "!$askedWhyNotMe\n$player.isLeagueMember",
+      "",
+      "gaATG_introAskMePL:\"I'm technically a demarchon of the League. I could speak with Daud.\""
+    ],
+    "gaATGcontactYaribay5": [
+      "DialogOptionSelected",
+      "$option == gaATG_contactYaribay5",
+      "AddTextSmall \"Received Gens Yaribay comm codes for Daud\" highlight\nFireAll GAATGcontactYaribayHub",
+      ""
+    ],
+    "gaATGcontactYaribayA2": [
+      "DialogOptionSelected",
+      "$option == gaATG_contactYaribayA2",
+      "AdjustRepPerson horus_yaribay COOPERATIVE 3\nFireAll GAATGcontactYaribayHub",
+      ""
+    ],
+    "gaATGcontactYaribayA2daud": [
+      "DialogOptionSelected",
+      "$option == gaATG_contactYaribayA2\n$player.discussedHegemonyDefeat",
+      "AdjustRepPerson horus_yaribay COOPERATIVE 1\nFireAll GAATGcontactYaribayHub",
+      ""
+    ],
+    "gaATGcontactYaribayA3": [
+      "DialogOptionSelected",
+      "$option == gaATG_contactYaribayA3",
+      "FireAll GAATGcontactYaribayHub",
+      ""
+    ],
+    "gaATGcontactYaribayA4": [
+      "DialogOptionSelected",
+      "$option == gaATG_contactYaribayA4",
+      "AdjustRepPerson horus_yaribay INHOSPITABLE -2\nFireAll GAATGcontactYaribayHub",
+      ""
+    ],
+    "gaATGcontactYaribayB1": [
+      "DialogOptionSelected",
+      "$option == gaATG_contactYaribayB1",
+      "$didOptionB = true",
+      "gaATG_contactYaribayB2:Continue"
+    ],
+    "gaATGcontactYaribayB2": [
+      "DialogOptionSelected",
+      "$option == gaATG_contactYaribayB2",
+      "FireAll GAATGcontactYaribayHub",
+      ""
+    ],
+    "gaATGcontactYaribayC1": [
+      "DialogOptionSelected",
+      "$option == gaATG_contactYaribayC1",
+      "$didOptionC = true",
+      "gaATG_contactYaribayC2:\"I try not to get involved in local politics.\"\ngaATG_contactYaribayC3:\"Certainly. It's a noble goal.\"\ngaATG_contactYaribayC4:\"This Sector hasn't done much for me lately.\""
+    ],
+    "gaATGcontactYaribayC2": [
+      "DialogOptionSelected",
+      "$option == gaATG_contactYaribayC2",
+      "FireAll GAATGcontactYaribayHub",
+      ""
+    ],
+    "gaATGcontactYaribayC3": [
+      "DialogOptionSelected",
+      "$option == gaATG_contactYaribayC3",
+      "AdjustRepPerson horus_yaribay COOPERATIVE 2\nFireAll GAATGcontactYaribayHub\n$player.ethosOrder++",
+      ""
+    ],
+    "gaATGcontactYaribayC4": [
+      "DialogOptionSelected",
+      "$option == gaATG_contactYaribayC4",
+      "FireAll GAATGcontactYaribayHub",
+      ""
+    ],
+    "gaATGcontactYaribayHubA": [
+      "GAATGcontactYaribayHub",
+      "!$didOptionA",
+      "",
+      "gaATG_contactYaribayA1:\"How can you be sure the High Hegemon wants to talk to you?\""
+    ],
+    "gaATGcontactYaribayHubB": [
+      "GAATGcontactYaribayHub",
+      "!$didOptionB",
+      "",
+      "gaATG_contactYaribayB1:\"Do you really believe the League can reconcile with the Hegemony?\""
+    ],
+    "gaATGcontactYaribayHubC": [
+      "GAATGcontactYaribayHub",
+      "!$didOptionC",
+      "",
+      "gaATG_contactYaribayC1:\"I don't imagine the Yaribay outlook is popular on Kazeron.\""
+    ],
+    "gaATGcontactYaribayHubD": [
+      "GAATGcontactYaribayHub",
+      "",
+      "",
+      "cutCommLink:\"I'm off to see the High Hegemon.\""
+    ],
+    "gaATGintroAskMePL": [
+      "DialogOptionSelected",
+      "$option == gaATG_introAskMePL",
+      "$askedWhyNotMe = true 0\nFireAll gaATGIntroHub1Options",
+      ""
+    ],
+    "gaATGkantasDenHostileOverride1": [
+      "FireAllIntercept",
+      "$fireAllTrigger == PopulateOptions\n$menuState == main\n$market.id == kantas_den\nCall $global.gaATG_ref updateData\n$gaATG_stage == GO_TO_MAGEC_GATE score:1000",
+      "ClearText\nAddText \"Your $shipOrFleet maintains its position near $entityName.\"\nAddText \"The armored asteroid-station bristles with weapons, targeting arrays active and hungry. Small warships flit about like hornets, and the comms channels are flooded with the screech of electronic warfare.\"\nAddText \"Doing any kind of business here will not be possible until things calm down.\"",
+      "marketConsiderHostile:Consider your military options\ndefaultLeave:Leave"
+    ],
+    "gaATGzalMissionBetterPlan": [
+      "DialogOptionSelected",
+      "$option == gaATG_zalMissionBetterPlan",
+      "",
+      "gaATG_zalMissionBetterPlan2:\"Sure. What's your point?\""
+    ],
+    "gaATGzalMissionBetterPlan2": [
+      "DialogOptionSelected",
+      "$option == gaATG_zalMissionBetterPlan2",
+      "$askNicely = true 0\nFireAll GAATGzalMissionStartHub2",
+      ""
+    ],
+    "gaATGzalMissionCreditsKeep": [
+      "DialogOptionSelected",
+      "$option == gaATG_zalMissionCreditsKeep",
+      "$credits = true 0\nFireAll GAATGzalMissionStartHub2",
+      ""
+    ],
+    "gaATGzalMissionCreditsTake": [
+      "DialogOptionSelected",
+      "$option == gaATG_zalMissionCreditsTake",
+      "$player.ethosMercenary++\n$credits = true 0\nAddCommodity credits $gaATG_coureuseCredits\nAdjustRepPerson gargoyle INHOSPITABLE -5\nFireAll GAATGzalMissionStartHub2",
+      ""
+    ],
+    "gaATGzalMissionHubD2": [
+      "DialogOptionSelected",
+      "$option == gaATG_zalMissionHubD2",
+      "$global.gaATG_gotKantaToken = true\nunset $global.gaATG_getMissionFromCoureuse\nAddTextSmall \"Received Kanta gang digital token\" highlight\nFireAll GAATGzalMissionStartHub2",
+      ""
+    ],
+    "gaATGzalMissionShoot2": [
+      "DialogOptionSelected",
+      "$option == gaATG_zalMissionShoot2",
+      "FireAll GAATGzalMissionStartHub2",
+      ""
+    ],
+    "gaATGzalMissionStartHub2a": [
+      "GAATGzalMissionStartHub2",
+      "!$askNicely",
+      "",
+      "gaATG_zalMissionBetterPlan:\"We're going to need a better plan than 'ask nicely'.\""
+    ],
+    "gaATGzalMissionStartHub2b": [
+      "GAATGzalMissionStartHub2",
+      "!$creditsHelp",
+      "",
+      "gaATG_zalMissionCredits:\"Credits could help. How much are we talking about?\""
+    ],
+    "gaATGzalMissionStartHub2c": [
+      "GAATGzalMissionStartHub2",
+      "!$intuition",
+      "",
+      "gaATG_zalMissionMakeItUp:\"I'll just make it up as I go along. Intuition hasn't failed me yet.\""
+    ],
+    "gaATGzalMissionStartHub2d": [
+      "GAATGzalMissionStartHub2",
+      "!$shoot\n$askNicely",
+      "",
+      "gaATG_zalMissionShoot:\"Why not just shoot my way in and bust Zal out?\""
+    ],
+    "gaATGzalMissionStartHub2e": [
+      "GAATGzalMissionStartHub2",
+      "$askNicely",
+      "",
+      "gaATG_zalMissionGotPlan:\"So Kanta wants something found and returned. I could do that.\""
+    ],
+    "gaATGzalMissionStartHub2f": [
+      "GAATGzalMissionStartHub2",
+      "$shoot",
+      "",
+      "gaATG_zalMissionShootPlan:\"A quick strike and it'll be over before you know it.\""
+    ],
+    "gaDHOvisitElekAskPatron": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekHubSelB",
+      "$askedWhoFriend = true 0",
+      "gaDHO_visitElekAskPatron2a:\"More noble, by far, is your willingness to take up this cause.\" (lie)\ngaDHO_visitElekAskPatron2b:\"As I am key to this expedition, I'd like to know more of your patron and my benefactor.\""
+    ],
+    "gaDHOvisitElekAskPatron2a": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekAskPatron2a",
+      "$askedWhoFriend2 = true 0\nFireAll gaDHOvisitElekHub",
+      ""
+    ],
+    "gaDHOvisitElekAskPatron3": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekAskPatron3",
+      "Highlight \"Zunya Glamor-Rotanev\"\n$global.gaDHO_elekRevealedZGRasPatron = true\n$global.gaDHO_elekRevealedTriTachyonAsPatron\nFireAll gaDHOvisitElekHub",
+      ""
+    ],
+    "gaDHOvisitElekHubOptA": [
+      "gaDHOvisitElekHub",
+      "!$askedVastFortune",
+      "",
+      "gaDHO_visitElekHubSelA:\"In your message, you mentioned a reward. The words 'vast fortune' were used.\""
+    ],
+    "gaDHOvisitElekHubOptA2": [
+      "gaDHOvisitElekHub",
+      "$askedVastFortune\n!$askedVastFortune2",
+      "",
+      "gaDHO_visitElekHubSelA2:\"I didn't get a clear answer about this reward. How much is it?\""
+    ],
+    "gaDHOvisitElekHubOptAccept": [
+      "gaDHOvisitElekHub",
+      "",
+      "",
+      "gaDHO_visitElekAccept:\"I accept.\""
+    ],
+    "gaDHOvisitElekHubOptB": [
+      "gaDHOvisitElekHub",
+      "!$askedWhoFriend\n!$global.gaDHO_elekRevealedZGRasPatron",
+      "",
+      "gaDHO_visitElekHubSelB:\"Who exactly is this 'friend' of yours?\""
+    ],
+    "gaDHOvisitElekHubOptC": [
+      "gaDHOvisitElekHub",
+      "!$askedWhatLookingFor",
+      "",
+      "gaDHO_visitElekHubSelC:\"Why is this data so important? What did this sensor array find?\""
+    ],
+    "gaDHOvisitElekHubOptDecline": [
+      "gaDHOvisitElekHub",
+      "!$saidNoToTT",
+      "",
+      "gaDHO_visitElekNotInterested:\"I'm not interested right now.\""
+    ],
+    "gaDHOvisitElekHubOptDeclineTT": [
+      "gaDHOvisitElekHub",
+      "$saidNoToTT",
+      "",
+      "gaDHO_visitElekNotInterested:\"I told you, I'm not working for Tri-Tachyon.\""
+    ],
+    "gaDHOvisitElekHubSelA": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekHubSelA",
+      "$askedVastFortune = true\nFireAll gaDHOvisitElekHub",
+      ""
+    ],
+    "gaDHOvisitElekHubSelA2a": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekHubSelA2a",
+      "$global.gaDHO_playerAgreedTo20k = true\n$player.ethosGenerous++\nFireAll gaDHOvisitElekHub",
+      ""
+    ],
+    "gaDHOvisitElekHubSelA4a": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekHubSelA4a",
+      "$global.gaDHO_playerAgreedTo50k = true\nFireAll gaDHOvisitElekHub",
+      ""
+    ],
+    "gaDHOvisitElekHubSelA5b": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekHubSelA5b",
+      "$global.gaDHO_playerAgreedTo100k = true\nFireAll gaDHOvisitElekHub",
+      ""
+    ],
+    "gaDHOvisitElekHubSelA6a": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekHubSelA6a",
+      "$global.gaDHO_playerAgreedTo200k = true\nFireAll gaDHOvisitElekHub",
+      ""
+    ],
+    "gaDHOvisitElekHubSelA6b": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekHubSelA6b",
+      "Highlight \"200,000\"\n$saidNoToTT = true 0\n$global.gaDHO_elekRevealedZGRasPatron = true\n$global.gaDHO_playerAgreedTo200k = true\nFireAll gaDHOvisitElekHub",
+      ""
+    ],
+    "gaDHOvisitElekHubSelC2c": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekHubSelC3",
+      "$askedWhatLookingFor = true 0\nFireAll gaDHOvisitElekHub",
+      ""
+    ],
+    "gaDHOvisitElekHubSelZGRa": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekHubSelZGRa 0",
+      "$global.gaDHO_playerAgreedTo100k = true\nFireAll gaDHOvisitElekHub",
+      ""
+    ],
+    "gaDHOvisitElekHubSelZGRb": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekHubSelZGRb 0",
+      "$global.gaDHO_playerAgreedTo200k = true\nFireAll gaDHOvisitElekHub",
+      ""
+    ],
+    "gaDHOvisitElekHubSelZGRc": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekHubSelZGRc 0",
+      "Highlight \"200,000\"\n$saidNoToTT = true 0\n$global.gaDHO_playerAgreedTo200k = true\nFireAll gaDHOvisitElekHub",
+      ""
+    ],
+    "gaDHOvisitElekIntro8": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekIntro8",
+      "FireAll gaDHOvisitElekHub",
+      ""
+    ],
+    "gaFCFikenhildCavinC": [
+      "DialogOptionSelected",
+      "$option == gaFC_fikenhildCavinC",
+      "FireAll FikenhildCavinHubC",
+      ""
+    ],
+    "gaFCFikenhildCavinCHub1": [
+      "FikenhildCavinHubC",
+      "",
+      "",
+      "gaFC_fikenhildCavinB:\"I just want to help Scylla.\""
+    ],
+    "gaFCFikenhildCavinCHub2": [
+      "FikenhildCavinHubC",
+      "$global.gaFC_knowFinlaysName",
+      "",
+      "gaFC_fikenhildCavinC2:\"Just making our friend Finlay's work more interesting.\""
+    ],
+    "gaFCFikenhildCavinCHub3": [
+      "FikenhildCavinHubC",
+      "$global.gaFC_knowElissasName ",
+      "",
+      "gaFC_fikenhildCavinD:\"I'm looking for Elissa Zal. I think she can help Scylla.\""
+    ],
+    "gaFCFikenhildCavinHubResponse1": [
+      "FikenhildCavinHub",
+      "!$global.knowSiyavongContact",
+      "",
+      "gaFC_fikenhildCavinA:\"Who else was asking questions about Coureuse?\""
+    ],
+    "gaFCFikenhildCavinHubResponse2": [
+      "FikenhildCavinHub",
+      "",
+      "",
+      "\ngaFC_fikenhildCavinB:\"I want to help Scylla. Do you know where she is?\""
+    ],
+    "gaFCFikenhildCavinHubResponse3": [
+      "FikenhildCavinHub",
+      "$siyavongDidInterrupt",
+      "",
+      "gaFC_fikenhildCavinC:\"You know that the Fleet intel spies have your commsplate hacked, right?\""
+    ],
+    "gaFCFikenhildCavinHubResponse4": [
+      "FikenhildCavinHub",
+      "$global.gaFC_knowElissasName ",
+      "",
+      "gaFC_fikenhildCavinD:\"I was told Elissa could help me find Scylla. Know where she is?\" (lie)"
+    ],
+    "gaFCFikenhildCavinHubResponse5": [
+      "FikenhildCavinHub",
+      "!$siyavongDidInterrupt ",
+      "",
+      "\n\n\ngaFC_fikenhildCavinE:Just act extremely conspicuous for anyone watching"
+    ],
+    "gaFCFikenhildCavinIntro1": [
+      "DialogOptionSelected",
+      "$option == gaFC_fikenhildCavinIntro",
+      "FireAll FikenhildCavinHub",
+      ""
+    ],
+    "gaFCFikenhildCavinKnock": [
+      "DialogOptionSelected",
+      "$option == gaFC_fikenhildCavinKnock",
+      "ShowPersonVisual true cavin_pharoh\n$player.metCavin = true",
+      "gaFC_fikenhildCavinIntro:\"I assume you're Cavin Pharoh?\""
+    ],
+    "gaFCIsirahMercGreeting": [
+      "OpenCommLink",
+      "$entity.gaFC_isirahMerc score:1000",
+      "Call $entity.gaFC_ref makeUnimportant\nFireAll GAFCIsirahMercHubOptions",
+      ""
+    ],
+    "gaFCIsirahMercHubOption1": [
+      "GAFCIsirahMercHubOptions",
+      "!$askedWhatInfo",
+      "",
+      "gaFC_isirahMercWhatInfo:\"What information is that?\""
+    ],
+    "gaFCIsirahMercHubOption2": [
+      "GAFCIsirahMercHubOptions",
+      "!$letsDeal",
+      "",
+      "gaFC_isirahMercLetsDeal:\"Let's talk about making a deal.\""
+    ],
+    "gaFCIsirahMercHubOption3": [
+      "GAFCIsirahMercHubOptions",
+      "!$whoWorkFor",
+      "",
+      "gaFC_isirahMercWhoWorkFor:\"Who exactly is this employer?\""
+    ],
+    "gaFCIsirahMercHubOption4": [
+      "GAFCIsirahMercHubOptions",
+      "!$threatsResponded",
+      "",
+      "gaFC_isirahMercRespondThreats:\"I don't respond well to threats.\""
+    ],
+    "gaFCIsirahMercHubOption5": [
+      "GAFCIsirahMercHubOptions",
+      "",
+      "",
+      "gaFC_isirahMercGetNothing:\"You'll get nothing from me.\""
+    ],
+    "gaFCIsirahMercHubReturn": [
+      "DialogOptionSelected",
+      "$option == gaFC_isirahMercHubReturn",
+      "FireAll GAFCIsirahMercHubOptions",
+      ""
+    ],
+    "gaFCIsirahMercRespondThreats": [
+      "DialogOptionSelected",
+      "$option == gaFC_isirahMercRespondThreats",
+      "$threatsResponded = true\nFireAll GAFCIsirahMercHubOptions",
+      ""
+    ],
+    "gaFCIsirahMercWhatInfo": [
+      "DialogOptionSelected",
+      "$option == gaFC_isirahMercWhatInfo",
+      "$askedWhatInfo = true\nFireAll GAFCIsirahMercHubOptions",
+      ""
+    ],
+    "gaFCIsirahMercWhoWorkFor": [
+      "DialogOptionSelected",
+      "$option == gaFC_isirahMercWhoWorkFor",
+      "$whoWorkFor = true\nFireAll GAFCIsirahMercHubOptions",
+      ""
+    ],
+    "gaKAArroyoVisit4": [
+      "DialogOptionSelected",
+      "$option == gaKA_arroyoVisit4",
+      "SetTextHighlights Gargoyle\nAddTextSmall \"Received comms ID for Gargoyle\" highlight\nFireAll GAKAArroyoHub1",
+      ""
+    ],
+    "gaKAArroyoVisitBairdWhat": [
+      "DialogOptionSelected",
+      "$option == gaKA_arroyoBairdWhat",
+      "$gaKA_askedBaird = true 0\nFireAll GAKAArroyoHub1",
+      ""
+    ],
+    "gaKAArroyoVisitBairdWhatOpt": [
+      "GAKAArroyoHub1",
+      "!$gaKA_askedBaird",
+      "",
+      "gaKA_arroyoBairdWhat:\"What's Baird got on you anyway?\""
+    ],
+    "gaKAArroyoVisitGargoyle": [
+      "DialogOptionSelected",
+      "$option == gaKA_arroyoGargoyle",
+      "$gaKA_askedGargoyle = true 0\nFireAll GAKAArroyoHub1",
+      ""
+    ],
+    "gaKAArroyoVisitGargoyleOpt": [
+      "GAKAArroyoHub1",
+      "!$gaKA_askedGargoyle",
+      "",
+      "gaKA_arroyoGargoyle:\"Can you tell me more about this 'Gargoyle'?\""
+    ],
+    "gaKAArroyoVisitLeaveOpt": [
+      "GAKAArroyoHub1",
+      "",
+      "",
+      "gaKA_arroyoLeave:Leave"
+    ],
+    "gaKAGargoyle2DoYouHaveArchive": [
+      "GAKAGargoyleHub",
+      "!$askedDoYouHave",
+      "",
+      "gaKA_gargoyleDoYouHave:\"Do you have the Kallichore Archive?\""
+    ],
+    "gaKAGargoyle2DoYouHaveArchiveSel": [
+      "DialogOptionSelected",
+      "$option == gaKA_gargoyleDoYouHave",
+      "$askedDoYouHave = true 0\nFireAll GAKAGargoyleHub",
+      ""
+    ],
+    "gaKAGargoyle2Greeting2": [
+      "DialogOptionSelected",
+      "$option == gaKA_gargoyle2Greeting2",
+      "FireAll GAKAGargoyleHub",
+      ""
+    ],
+    "gaKAGargoyle2OrderAShuttle": [
+      "GAKAGargoyleHub",
+      "",
+      "",
+      "gaKA_gargoyleOrderShuttle:Order a shuttle to pick up Gargoyle"
+    ],
+    "gaKAGargoyle2WhatIfIJustLeaveYou": [
+      "GAKAGargoyleHub",
+      "!$askedWhatIf",
+      "",
+      "gaKA_gargoyleWhatIf:\"What if I just leave you here?\""
+    ],
+    "gaKAGargoyle2WhatIfIJustLeaveYouSel": [
+      "DialogOptionSelected",
+      "$option == gaKA_gargoyleWhatIf",
+      "$askedWhatIf = true 0\nFireAll GAKAGargoyleHub",
+      ""
+    ],
+    "gaKAGargoyle2WhoIsAfterYou": [
+      "GAKAGargoyleHub",
+      "!$askedWho",
+      "",
+      "gaKA_gargoyleWhoIsAfterYou:\"Wait, who is after you?\""
+    ],
+    "gaKAGargoyle2WhoIsAfterYouSel": [
+      "DialogOptionSelected",
+      "$option == gaKA_gargoyleWhoIsAfterYou",
+      "$askedWho = true 0\nFireAll GAKAGargoyleHub",
+      ""
+    ],
+    "gaKAReturnToAcademy5": [
+      "DialogOptionSelected",
+      "$option == gaKA_return5",
+      "HideSecondPerson\nHideThirdPerson",
+      "gaKA_return6:Continue"
+    ],
+    "gaKAReturnToAcademy6": [
+      "DialogOptionSelected",
+      "$option == gaKA_return6",
+      "FireAll GAKABairdHub",
+      ""
+    ],
+    "lkeAskSedgeMurderA": [
+      "DialogOptionSelected",
+      "$option == lke_askSedgeMurderA",
+      "FireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "lkeAskSedgeMurderB": [
+      "DialogOptionSelected",
+      "$option == lke_askSedgeMurderB",
+      "$player.ethosOrder++\nFireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "lkeAskSedgeMurderD": [
+      "DialogOptionSelected",
+      "$option == lke_askSedgeMurderD",
+      "$player.ethosHumanitarian++\n$player.gotSedgeFaithSpeech = true\nFireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "lkeAskSedgeMurderE": [
+      "DialogOptionSelected",
+      "$option == lke_askSedgeMurderE",
+      "$player.ethosRuthless++\n$player.luddicAttitudePather++\nFireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "lkeAskSedgeSmashA": [
+      "DialogOptionSelected",
+      "$option == lke_askSedgeSmashA",
+      "$didSmashAsk = true 0\n$player.gotSedgeFaithSpeech = true\n$player.ethosHumanitarian++\nFireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "lkeAskSedgeSmashB": [
+      "DialogOptionSelected",
+      "$option == lke_askSedgeSmashB",
+      "$didSmashAsk = true 0\n$player.gotSedgeFaithSpeech = true\nFireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "lkeChalcedonBarDrinkLotsMore5": [
+      "DialogOptionSelected",
+      "$option == lke_barMammoniteDrink6",
+      "BeginConversation sedge\nCall $global.lke_ref playMusicSedge\n$market.talkingOutside = true 0\n$global.lke_sedgeKilledMammonite = true 0\nFireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "lkeChalcedonBarReturnNextDay6": [
+      "DialogOptionSelected",
+      "$option == lke_chalcedonBarNextday6",
+      "BeginConversation sedge\nCall $global.lke_ref playMusicSedge\nFireAll LKEchalcedonBarSedgeOpts\n$market.talkingOutside = true 0\n$global.lke_sedgeKilledMammonite = true 0",
+      ""
+    ],
+    "lkeChalcedonBarSedge1": [
+      "DialogOptionSelected",
+      "$option == lke_chalcedonBarSedge1",
+      "$global.lke_sedgeDrankYourTea = true\nBeginConversation sedge\nCall $global.lke_ref playMusicSedge\nFireAll LKEchalcedonBarSedgeOpts\n$market.talkingAtBar = true 0",
+      ""
+    ],
+    "lkeChalcedonBarSedgeCheersA": [
+      "DialogOptionSelected",
+      "$option == lke_chalcedonBarSedgeCheersA",
+      "FireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "lkeChalcedonBarSedgeCheersC": [
+      "DialogOptionSelected",
+      "$option == lke_chalcedonBarSedgeCheersC",
+      "FireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "lkeChalcedonBarSedgeOptA": [
+      "LKEchalcedonBarSedgeOpts",
+      "!$askedJethro",
+      "",
+      "lke_chalcedonBarSedgeRespA:\"I'm looking for a man called Jethro Bornanew.\""
+    ],
+    "lkeChalcedonBarSedgeOptA2": [
+      "LKEchalcedonBarSedgeOpts",
+      "$askedJethro",
+      "",
+      "lke_sedgeShowPic:Show a picture of Jethro Bornanew, \"Recognize him?\""
+    ],
+    "lkeChalcedonBarSedgeOptB": [
+      "LKEchalcedonBarSedgeOpts",
+      "!$saidRecruiter",
+      "",
+      "lke_chalcedonBarSedgeRespB:\"And who are you?\""
+    ],
+    "lkeChalcedonBarSedgeOptC": [
+      "LKEchalcedonBarSedgeOpts",
+      "!$saidRecruiter",
+      "",
+      "lke_chalcedonBarSedgeRespC:\"You're the recruiter.\""
+    ],
+    "lkeChalcedonBarSedgeOptD": [
+      "LKEchalcedonBarSedgeOpts",
+      "$market.talkingAtBar\n!$saidTea\n!$gotTeapot",
+      "",
+      "lke_chalcedonBarSedgeRespTea:\"You drank my tea.\""
+    ],
+    "lkeChalcedonBarSedgeOptD2": [
+      "LKEchalcedonBarSedgeOpts",
+      "$saidTea\n!$saidTea2",
+      "",
+      "lke_chalcedonBarSedgeRespTea2:\"You can't just drink people's tea.\""
+    ],
+    "lkeChalcedonBarSedgeOptE": [
+      "LKEchalcedonBarSedgeOpts",
+      "$market.talkingAtBar\n!$gotTeapot",
+      "",
+      "lke_chalcedonBarSedgeRespE:Signal for something stronger from the proprietor."
+    ],
+    "lkeChalcedonBarSedgeOptKill2": [
+      "LKEchalcedonBarSedgeOpts",
+      "$market.lkePlayerKidnapped\n!$hadShotTalk\n$global.lke_sedgeKilledMammonite",
+      "",
+      "lke_chalcedonSedgeRespKill:\"Why did you kill him?\""
+    ],
+    "lkeChalcedonBarSedgeRespA": [
+      "DialogOptionSelected",
+      "$option == lke_chalcedonBarSedgeRespA\n$market.talkingAtBar",
+      "$askedJethro = true 0\nFireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "lkeChalcedonBarSedgeRespA2": [
+      "DialogOptionSelected",
+      "$option == lke_chalcedonBarSedgeRespA\n$market.talkingOutside",
+      "$askedJethro = true 0\nFireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "lkeChalcedonBarSedgeRespB": [
+      "DialogOptionSelected",
+      "$option == lke_chalcedonBarSedgeRespB",
+      "$saidRecruiter = true 0\nFireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "lkeChalcedonBarSedgeRespB2": [
+      "DialogOptionSelected",
+      "$option == lke_chalcedonBarSedgeRespB2",
+      "$saidRecruiter = true 0\nFireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "lkeChalcedonBarSedgeRespC": [
+      "DialogOptionSelected",
+      "$option == lke_chalcedonBarSedgeRespC",
+      "$saidRecruiter = true 0\nFireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "lkeChalcedonBarSedgeRespTea": [
+      "DialogOptionSelected",
+      "$option == lke_chalcedonBarSedgeRespTea",
+      "$saidTea = true 0\nFireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "lkeChalcedonBarSedgeRespTea3": [
+      "DialogOptionSelected",
+      "$option == lke_chalcedonBarSedgeRespTea3",
+      "$global.sedgeSmashedTea = true 0\nFireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "lkeChalcedonBarSedgeSmashA": [
+      "LKEchalcedonBarSedgeOpts",
+      "$global.sedgeSmashedTea\n!$didSmashAsk",
+      "",
+      "lke_askSedgeSmashA:\"They're afraid. So might-makes-right and terror rules. You think this is righteous?\""
+    ],
+    "lkeChalcedonBarSedgeSmashB": [
+      "LKEchalcedonBarSedgeOpts",
+      "$global.sedgeSmashedTea\n!$didSmashAsk",
+      "",
+      "lke_askSedgeSmashB:\"They respect you. Because you are willing to do what needs to be done.\""
+    ],
+    "lkeChalcedonSedgeOptFaithA": [
+      "LKEchalcedonBarSedgeOpts",
+      "$player.gotSedgeFaithSpeech \n$global.lke_sedgeKilledMammonite\n!$saidFaithResponse",
+      "",
+      "lke_sedgeFaithA:\"You murder because you feel like its right? That's insane.\""
+    ],
+    "lkeChalcedonSedgeOptFaithB": [
+      "LKEchalcedonBarSedgeOpts",
+      "$player.gotSedgeFaithSpeech\n$global.lke_sedgeKilledMammonite\n!$saidFaithResponse",
+      "",
+      "lke_sedgeFaithB:\"What you say about faith alone, not deeds, it... makes sense.\""
+    ],
+    "lkeChalcedonSedgeOptFaithC": [
+      "LKEchalcedonBarSedgeOpts",
+      "$player.gotSedgeFaithSpeech \n$global.sedgeSmashedTea\n!$saidFaithResponse",
+      "",
+      "lke_sedgeFaithA:\"You do what you want and think faith makes it good? That's insane.\""
+    ],
+    "lkeChalcedonSedgeOptFaithD": [
+      "LKEchalcedonBarSedgeOpts",
+      "$player.gotSedgeFaithSpeech\n$global.sedgeSmashedTea\n!$saidFaithResponse",
+      "",
+      "lke_sedgeFaithB:\"What you say about following faith alone, it... makes sense.\""
+    ],
+    "lkeChalcedonSedgeOptMurder": [
+      "LKEchalcedonBarSedgeOpts",
+      "$saidRecruiter\n$saidMurder\n!$agreedWithMurder\n!$player.gotSedgeFaithSpeech",
+      "",
+      "lke_askSedgeMurder:\"How can you murder a man in cold blood and think yourself righteous?\""
+    ],
+    "lkeChalcedonSedgeRespKill": [
+      "DialogOptionSelected",
+      "$option == lke_chalcedonSedgeRespKill",
+      "$hadShotTalk = true 0\nFireAll LKEchalcedonSedgeKillResps",
+      ""
+    ],
+    "lkeJaspisInfoAsk1": [
+      "LKEJaspisInfoAsk",
+      "",
+      "",
+      "lke_jaspisInfoReply1:\"You mentioned payment for the job.\""
+    ],
+    "lkeJaspisInfoAsk2": [
+      "LKEJaspisInfoAsk",
+      "",
+      "",
+      "lke_jaspisInfoReply2:\"What if I can't find him? What if he is dead?\""
+    ],
+    "lkeJaspisInfoAsk3": [
+      "LKEJaspisInfoAsk",
+      "",
+      "",
+      "lke_jaspisInfoReply3:\"This could be dangerous. I need more details.\""
+    ],
+    "lkeJaspisInfoAsk4": [
+      "LKEJaspisInfoAsk",
+      "",
+      "",
+      "lke_jaspisInfoReply4:Ask about something else"
+    ],
+    "lkeJaspisInfoHub": [
+      "DialogOptionSelected",
+      "$option == lke_jaspisInfo1",
+      "FireAll LKEJaspisInfoAsk",
+      ""
+    ],
+    "lkeJaspisMissionInfoOption": [
+      "PopulateOptions",
+      "$id == jaspis score:1000\n$global.jaspisMadeOffer\n!$global.lke_inProgress\n!$global.lke_missionCompleted",
+      "",
+      "lke_jaspisInfo1:\"I want to talk about your proposal, about the missing agent.\""
+    ],
+    "lkeSedgeFaithA": [
+      "DialogOptionSelected",
+      "$option == lke_sedgeFaithA",
+      "AdjustRepActivePerson HOSTILE -1\n$saidFaithResponse = true 0\n$player.luddicAttitudePather--\nFireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "lkeSedgeFaithB": [
+      "DialogOptionSelected",
+      "$option == lke_sedgeFaithB",
+      "$saidFaithResponse = true 0\n$player.luddicAttitudePather++\nAdjustRepActivePerson WELCOMING 3\nAdjustRep luddic_path WELCOMING 1\n$player.agreedWithSedgeTheology = true\nFireAll LKEchalcedonBarSedgeOpts",
+      ""
+    ],
+    "lppGileadShrineInfo1": [
+      "DialogOptionSelected",
+      "$option == lpp_gileadShrineInfo1",
+      "$askedShrine = true 0\nFireAll LPPGileadShrineStartHub",
+      ""
+    ],
+    "lppGileadShrineStartHubResponse1": [
+      "LPPGileadShrineStartHub",
+      "",
+      "",
+      "lpp_gileadShrineVisit:Visit the shrine"
+    ],
+    "lppGileadShrineStartHubResponse2": [
+      "LPPGileadShrineStartHub",
+      "!$askedShrine",
+      "",
+      "lpp_gileadShrineInfo1:Ask about the shrine"
+    ],
+    "lppGileadShrineStartHubResponse3": [
+      "LPPGileadShrineStartHub",
+      "",
+      "",
+      "lpp_gileadShrineEarlyLeave:Leave"
+    ],
+    "lppGileadShrineStartHubTextA": [
+      "LPPGileadShrineStartHubA",
+      "$player.atrocities <= 1",
+      "FireAll LPPGileadShrineStartHub",
+      ""
+    ],
+    "sdtuHyderOfficerForAPrice": [
+      "DialogOptionSelected",
+      "$option == sdtu_hyderOfficerForAPrice",
+      "FireAll SDTUHyderTalk1OfficerResponses",
+      ""
+    ],
+    "sdtuHyderOfficerMutiny": [
+      "DialogOptionSelected",
+      "$option == sdtu_hyderOfficerMutiny",
+      "FireAll SDTUHyderTalk1OfficerResponses",
+      ""
+    ],
+    "sdtuHyderTalk1OfficerResponsesA": [
+      "SDTUHyderTalk1OfficerResponses",
+      "",
+      "",
+      "sdtu_hyderTalk1JustJob:\"Look, I just did the job. Your laws and your ethics are your business.\""
+    ],
+    "sdtuHyderTalk1OfficerResponsesB": [
+      "SDTUHyderTalk1OfficerResponses",
+      "$global.sdtu_promisedToHelpPatrolLeader",
+      "",
+      "sdtu_hyderTalk1Harsh:\"That seems harsh. It is Macario who manufactured the dilemma.\""
+    ],
+    "sdtuHyderTalk1OfficerResponsesC": [
+      "SDTUHyderTalk1OfficerResponses",
+      "$global.sdtu_gotPatrolCrewToMutiny",
+      "",
+      "sdtu_hyderTalk1HarshCrew:\"The crew merely intended to uphold the law; it is Macario who manufactured the dilemma.\""
+    ],
+    "sdtuHyderTalk1OfficerResponsesD": [
+      "SDTUHyderTalk1OfficerResponses",
+      "$global.sdtu_gotPatrolCrewToMutiny",
+      "",
+      "sdtu_hyderTalk1Unacceptable:\"You're right. Mutiny is absolutely unacceptable in a warfleet.\""
+    ],
+    "sdtuHyderTalk1OfficerResponsesE": [
+      "SDTUHyderTalk1OfficerResponses",
+      "$global.sdtu_gotPatrolCrewToMutiny",
+      "",
+      "sdtu_hyderTalk1UnacceptableLie:\"You're right. Mutiny is absolutely unacceptable in a warfleet.\" (lie)"
+    ],
+    "sdtuHyderTalk1OfficerResponsesF": [
+      "SDTUHyderTalk1OfficerResponses",
+      "$global.sdtu_promisedToHelpPatrolLeader",
+      "",
+      "sdtu_hyderTalk1Unacceptable:\"You're right, a true officer would stand by their position, even unto death.\""
+    ],
+    "sdtuHyderTalk1OfficerResponsesG": [
+      "SDTUHyderTalk1OfficerResponses",
+      "$global.sdtu_promisedToHelpPatrolLeader",
+      "",
+      "sdtu_hyderTalk1UnacceptableLie:\"You're right, a true officer would stand by their position, even unto death.\" (lie)"
+    ],
+    "sdtuMacarioPostCadenGreeting": [
+      "PickGreeting",
+      "$id == macario score:1000\nCall $global.sdtu_ref updateData\n$sdtu_stage == AGAIN_WTH_MACARIO",
+      "BeginConversation macario\nAddCredits 15000\nFireAll SDTUMacPostCadOptCheck1\nCall $global.sdtu_ref playMusicMacario",
+      "sdtu_postCadenTrust:\"He trusts you. You have nothing to worry about.\"\nsdtu_postCadenTrustLie:\"He trusts you. You have nothing to worry about.\" (lie)\nsdtu_postCadenNoTrust:\"He doesn't trust you...\"\nsdtu_postCadenNoTrustLie:\"He doesn't trust you...\" (lie)"
+    ],
+    "sdtuPostCadenNoTrustLie": [
+      "DialogOptionSelected",
+      "$option == sdtu_postCadenNoTrustLie",
+      "FireAll SDTUPostCadenNoTrustLieOpts",
+      ""
+    ],
+    "sdtuPostCadenNoTrustLieOptsA": [
+      "SDTUPostCadenNoTrustLieOpts",
+      "$global.sdtu_knowMacarioWasLuddic",
+      "",
+      "sdtu_postCadenLuddic:\"Caden told me you were raised by Luddics.\""
+    ],
+    "sdtuPostCadenNoTrustLieOptsB": [
+      "SDTUPostCadenNoTrustLieOpts",
+      "!$global.sdtu_toldCadenMacarioBacksHyder ",
+      "",
+      "sdtu_postCadenHydCadLie:\"Hyder has his backing for Supreme Executor. So he said.\""
+    ],
+    "sdtuPostCadenNoTrustLieOptsC": [
+      "SDTUPostCadenNoTrustLieOpts",
+      "!$global.sdtu_setCadenOffAboutMacario",
+      "",
+      "sdtu_postCadenLieBoring:\"He thinks you are unreliable in terms of loyalty to the, uh, ideology of Philip Andrada.\""
+    ],
+    "sdtuPostCadenNoTrustLieOptsD": [
+      "SDTUPostCadenNoTrustLieOpts",
+      "",
+      "",
+      "sdtu_postCadenOverstepped:\"He's latched onto the idea that you want to become Supreme Executor.\""
+    ],
+    "sdtuPostCadenTrust": [
+      "DialogOptionSelected",
+      "$option == sdtu_postCadenTrust",
+      "FireAll SDTUPostCadenTrustOpts",
+      ""
+    ],
+    "sdtuPostCadenTrustLie": [
+      "DialogOptionSelected",
+      "$option == sdtu_postCadenTrustLie",
+      "FireAll SDTUPostCadenTrustLieOpts",
+      ""
+    ],
+    "sdtuPostCadenTrustLieOptsA": [
+      "SDTUPostCadenTrustLieOpts",
+      "$global.sdtu_knowMacarioWasLuddic",
+      "",
+      "sdtu_postCadenLuddic:\"Caden told me you were raised by Luddics.\""
+    ],
+    "sdtuPostCadenTrustLieOptsB": [
+      "SDTUPostCadenTrustLieOpts",
+      "!$global.sdtu_toldCadenMacarioBacksHyder ",
+      "",
+      "sdtu_postCadenLieBoring:\"I told him you are committed to taking down his rivals, particularly Hyder.\""
+    ],
+    "sdtuPostCadenTrustLieOptsC": [
+      "SDTUPostCadenTrustLieOpts",
+      "!$global.sdtu_toldCadenMacarioWantsToPuppet",
+      "",
+      "sdtu_postCadenLieSecretAdmire:\"I told him that you secretly admire his ideological commitment.\""
+    ],
+    "sdtuPostCadenTrustLieOptsD": [
+      "SDTUPostCadenTrustLieOpts",
+      "!$global.sdtu_setCadenOffAboutMacario",
+      "",
+      "sdtu_postCadenToldCadHydForMac:\"I told him you embody the Andradan virtues and possess unquestionable loyalty.\""
+    ],
+    "sdtuPostCadenTrustOptsA": [
+      "SDTUPostCadenTrustOpts",
+      "$global.sdtu_knowMacarioWasLuddic",
+      "",
+      "sdtu_postCadenLuddic:\"Caden told me you were raised by Luddics.\""
+    ],
+    "sdtuPostCadenTrustOptsB": [
+      "SDTUPostCadenTrustOpts",
+      "$global.sdtu_toldCadenHyderBacksHyder",
+      "",
+      "sdtu_postCadenToldHyderSE:\"I told Caden that Hyder wants to become Supreme Executor.\""
+    ],
+    "sdtuPostCadenTrustOptsC": [
+      "SDTUPostCadenTrustOpts",
+      "$global.sdtu_toldCadenPlayerBacksHim",
+      "",
+      "sdtu_postCadenToldSupportSE:\"I told Caden that I would support him becoming Supreme Executor.\""
+    ],
+    "sdtuPostCadenTrustOptsD": [
+      "SDTUPostCadenTrustOpts",
+      "",
+      "",
+      "sdtu_postCaden1:Say nothing"
+    ],
+    "sdtuPostHyderCaden": [
+      "DialogOptionSelected",
+      "$option == sdtu_postHyderCaden",
+      "$saidCaden = true 0\nFireAll SDTUPostHyderReports\n$saidStuff++\n$global.sdtu_gotMacarioOpinionOfCaden = true",
+      ""
+    ],
+    "sdtuPostHyderHateRespF": [
+      "DialogOptionSelected",
+      "$option == sdtu_postHyderHatesRespF",
+      "RemoveOption sdtu_postHyderHatesRespF\nFireAll SDTUPostHyderReports\n$saidStuff++",
+      ""
+    ],
+    "sdtuPostHyderHatesYou": [
+      "DialogOptionSelected",
+      "$option == sdtu_postHyderHatesYou",
+      "$saidHates = true 0\nFireAll SDTUPostHyderHatesYouOpts",
+      ""
+    ],
+    "sdtuPostHyderHatesYouOptA": [
+      "SDTUPostHyderHatesYouOpts",
+      "$global.sdtu_HyderSaidMacarioFuelsWithLies",
+      "",
+      "sdtu_postHyderHateRespA:\"She said you would fuel starships and feed crews with only lies, if you could.\""
+    ],
+    "sdtuPostHyderHatesYouOptB": [
+      "SDTUPostHyderHatesYouOpts",
+      "$global.sdtu_HyderSaidMacarioHasNoConcept",
+      "",
+      "sdtu_postHyderHateRespB:\"She said you cannot comprehend the concepts of honor, duty, and discipline.\""
+    ],
+    "sdtuPostHyderHatesYouOptC": [
+      "SDTUPostHyderHatesYouOpts",
+      "$global.sdtu_HyderCalledMacarioWorm",
+      "",
+      "sdtu_postHyderHatesRespC:\"She called you a meddlesome worm.\""
+    ],
+    "sdtuPostHyderHatesYouOptD": [
+      "SDTUPostHyderHatesYouOpts",
+      "$global.sdtu_HyderBlamedMacarioForResistance",
+      "",
+      "sdtu_postHyderHatesRespD:\"She said you've allowed the Volturnian Resistance to continue because you're incompetent and distracted.\""
+    ],
+    "sdtuPostHyderHatesYouOptE": [
+      "SDTUPostHyderHatesYouOpts",
+      "$global.sdtu_HyderSaidMacarioOpsTreason",
+      "",
+      "sdtu_postHyderHatesRespE:\"She says that half of the operations you authorize are treasonous.\""
+    ],
+    "sdtuPostHyderHatesYouOptF": [
+      "SDTUPostHyderHatesYouOpts",
+      "",
+      "",
+      "sdtu_postHyderHatesRespF:\"I'm just being thorough.\""
+    ],
+    "sdtuPostHyderHegemonyOut2": [
+      "DialogOptionSelected",
+      "$option == sdtu_postHyderHegemonyOut2",
+      "$saidStuff++\n$global.sdtu_toldMacarioHyderWantsToDefect = true\nFireAll SDTUPostHyderReports",
+      ""
+    ],
+    "sdtuPostHyderHerLead": [
+      "DialogOptionSelected",
+      "$option == sdtu_postHyderHerLead",
+      "$saidHyderNoLead = true 0\nFireAll SDTUPostHyderReports\n$saidStuff++",
+      ""
+    ],
+    "sdtuPostHyderPrisonerOptB": [
+      "SDTUPostHyderPrisonerOpt",
+      "",
+      "",
+      "sdtu_postHyderPrisonerOptB:\"I promised to let the prisoner go free on an independent world.\""
+    ],
+    "sdtuPostHyderPrisonerRespA": [
+      "DialogOptionSelected",
+      "$option == sdtu_postHyderPrisonerOptA",
+      "$global.sdtu_didPatrolTraitorTransfer = true\n$global.sdtu_renegedOnPromisePatrolLeader = true\n$player.ethosDishonorable++\nAddTextSmall \"'Traitor' officer transferred to Sindrian Diktat INTSEC custody\" highlight\nAdjustRep sindrian_diktat 1\nFireAll SDTUPostHyderReports",
+      ""
+    ],
+    "sdtuPostHyderPrisonerRespB": [
+      "DialogOptionSelected",
+      "$option == sdtu_postHyderPrisonerOptB",
+      "FireAll SDTUPostHyderReports",
+      ""
+    ],
+    "sdtuPostHyderPrisonerRespC1": [
+      "DialogOptionSelected",
+      "$option == sdtu_postHyderPrisonerOptC1",
+      "AdjustRepPerson macario VENGEFUL -1\nFireAll SDTUPostHyderReports",
+      ""
+    ],
+    "sdtuPostHyderPrisonerRespC2": [
+      "DialogOptionSelected",
+      "$option == sdtu_postHyderPrisonerOptC2",
+      "AdjustRepPerson macario VENGEFUL -1\nFireAll SDTUPostHyderReports",
+      ""
+    ],
+    "sdtuPostHyderPrisonerRespC3": [
+      "DialogOptionSelected",
+      "$option == sdtu_postHyderPrisonerOptC3",
+      "AdjustRepPerson macario VENGEFUL -1\nFireAll SDTUPostHyderReports\nAddTextSmall \"'Traitor' officer transferred to Sindrian Diktat INTSEC custody\" highlight",
+      ""
+    ],
+    "sdtuPostHyderPrisonerRespD": [
+      "DialogOptionSelected",
+      "$option == sdtu_postHyderPrisonerOptD",
+      "$player.ethosLiar++\nFireAll SDTUPostHyderReports",
+      ""
+    ],
+    "sdtuPostHyderPromotion": [
+      "DialogOptionSelected",
+      "$option == sdtu_postHyderPromotion",
+      "$saidPromotion = true 0\nFireAll SDTUPostHyderReports\n$saidStuff++",
+      ""
+    ],
+    "sdtuPostHyderReportA": [
+      "SDTUPostHyderReports",
+      "!$saidHates",
+      "",
+      "sdtu_postHyderHatesYou:\"Well, she hates you.\""
+    ],
+    "sdtuPostHyderReportB": [
+      "SDTUPostHyderReports",
+      "$global.sdtu_knowHyderHeldBackFromPromotion\n!$saidPromotion",
+      "",
+      "sdtu_postHyderPromotion:\"She says you've conspired to hold back her promotion to Grand Star Marshal.\""
+    ],
+    "sdtuPostHyderReportC": [
+      "SDTUPostHyderReports",
+      "$global.sdtu_knowHyderWontBackCaden\n!$saidCaden",
+      "",
+      "sdtu_postHyderCaden:\"She doesn't believe Caden can successfully lead the Sindrian Diktat.\""
+    ],
+    "sdtuPostHyderReportD": [
+      "SDTUPostHyderReports",
+      "$global.sdtu_knowHyderIsAFollower\n!$saidHyderNoLead",
+      "",
+      "sdtu_postHyderHerLead:\"She doesn't want to lead the Sindrian Diktat.\""
+    ],
+    "sdtuPostHyderReportE": [
+      "SDTUPostHyderReports",
+      "$global.sdtu_hyderBlamesMacarioForSupplyProblem\n!$saidHyderSupply",
+      "",
+      "sdtu_postHyderSupply:\"She blames you for the navy's supply problems.\""
+    ],
+    "sdtuPostHyderReportF": [
+      "SDTUPostHyderReports",
+      "#$saidStuff > 1",
+      "",
+      "sdtu_postHyderMission1:\"That's all I have to say.\""
+    ],
+    "sdtuPostHyderReportHeg": [
+      "SDTUPostHyderReports",
+      "$global.sdtu_offeredHyderHegemonyOut\n!$saidHegemonyOut",
+      "",
+      "sdtu_postHyderHegemonyOut:\"I offered to arrange for her defection back to the Hegemony.\""
+    ],
+    "sdtuPostHyderReportHub": [
+      "DialogOptionSelected",
+      "$option == sdtu_postHyderReportHub",
+      "FireAll SDTUPostHyderReports",
+      ""
+    ],
+    "sdtuPostHyderReportLies": [
+      "SDTUPostHyderReports",
+      "!$toldBigLie",
+      "",
+      "sdtu_postHyderReportLies:Consider some lies to tell Macario"
+    ],
+    "sdtuPostHyderSupply": [
+      "DialogOptionSelected",
+      "$option == sdtu_postHyderSupply",
+      "$saidHyderSupply = true 0\nFireAll SDTUPostHyderReports\n$saidStuff++",
+      ""
+    ],
+    "shrineConvAskJangala2": [
+      "DialogOptionSelected",
+      "$option == shrineConv_askJangala2",
+      "FireAll ShrineFleetConvOptions",
+      ""
+    ],
+    "shrineConvAskKilla": [
+      "DialogOptionSelected",
+      "$option == shrineConv_askKilla",
+      "",
+      "shrineConv_askKillaEnd:Continue"
+    ],
+    "shrineConvAskKillaEnd": [
+      "DialogOptionSelected",
+      "$option == shrineConv_askKillaEnd",
+      "FireAll ShrineFleetConvOptions",
+      ""
+    ],
+    "shrineConvAskKillaFriendly": [
+      "DialogOptionSelected",
+      "$player.atrocities < 1\n$faction.friendlyToPlayer\n$option == shrineConv_askKilla",
+      "",
+      "shrineConv_askKillaVisit:\"Can you tell me how to find it?\"\nshrineConv_askKillaPK:\"Tell me more about this 'planet-killer'.\"\nshrineConv_askKillaEnd:Continue"
+    ],
+    "shrineConvAskKillaPK": [
+      "DialogOptionSelected",
+      "$option == shrineConv_askKillaPK",
+      "",
+      "shrineConv_askKillaEnd:Continue"
+    ],
+    "shrineConvAskKillaVisit": [
+      "DialogOptionSelected",
+      "$option == shrineConv_askKillaVisit",
+      "",
+      "shrineConv_askKillaEnd:Continue"
+    ],
+    "shrineConvAskVolturn": [
+      "DialogOptionSelected",
+      "$option == shrineConv_askVolturn",
+      "FireAll ShrineFleetConvOptions",
+      ""
+    ],
+    "shrineConvJobResponse": [
+      "DialogOptionSelected",
+      "$option == shrineConv_jobResponse",
+      "$askedAboutJob = true 0\nFireAll ShrineFleetConvOptions",
+      ""
+    ],
+    "shrineConvShrineResponseOut": [
+      "ShrineConvDetailsResponses",
+      "",
+      "FireAll ShrineFleetConvOptions",
+      ""
+    ],
+    "shrineConvShrineResponseVolturn": [
+      "ShrineConvDetailsResponses",
+      "$fleet.destShrine == volturn",
+      "",
+      "shrineConv_askVolturn:\"Volturn? The Sindrian Diktat allows you to visit the shrine?\""
+    ],
+    "shrineFleetConvAskAboutJob": [
+      "ShrineFleetConvOptions",
+      "!$showHostileResponses\n!$askedAboutJob",
+      "",
+      "shrineConv_jobResponse:\"Is there good money in running pilgrims?\""
+    ],
+    "shrineFleetConvAskShrineDetails": [
+      "ShrineFleetConvOptions",
+      "!$showHostileResponses\n!$askedForShrineDetails",
+      "",
+      "shrineConv_shrineDetailsResponse:\"Tell me about the shrine you are travelling to.\""
+    ],
+    "shrineFleetConvAskShrineQuestA": [
+      "ShrineFleetConvOptions",
+      "!$showHostileResponses\n!$saidSecular\n!$saidFaithful",
+      "",
+      "shrineConv_shrineQuestResponseA:\"I've been visiting the shrines. Just visiting.\""
+    ],
+    "shrineFleetConvAskShrineQuestB": [
+      "ShrineFleetConvOptions",
+      "!$showHostileResponses\n!$saidSecular\n!$saidFaithful\n$global.lpp_inProgress",
+      "",
+      "shrineConv_shrineQuestResponseB:\"I too am on a pilgrimage of sorts.\""
+    ],
+    "shrineFleetConvHostile2": [
+      "ShrineFleetConvOptions",
+      "$showHostileResponses",
+      "",
+      "shrineConvOut:\"We shall see.\""
+    ],
+    "shrineFleetConvHostile3": [
+      "ShrineFleetConvOptions",
+      "$showHostileResponses",
+      "",
+      "shrineConvHostile3Response:\"What? I'm no monster.\""
+    ],
+    "shrineFleetConvOptionSelAtrocities": [
+      "DialogOptionSelected",
+      "$player.atrocities > 1\n$option == shrineQuestion",
+      "$showHostileResponses = true 0\nFireAll ShrineFleetConvOptions",
+      ""
+    ],
+    "shrineFleetConvOptionSelFriend": [
+      "DialogOptionSelected",
+      "$faction.friendlyToPlayer\n$option == shrineQuestion",
+      "FireAll ShrineFleetConvOptions",
+      ""
+    ],
+    "shrineFleetConvOptionSelHostile": [
+      "DialogOptionSelected",
+      "$entity.isHostile\n$option == shrineQuestion",
+      "$showHostileResponses = true 0\nFireAll ShrineFleetConvOptions",
+      ""
+    ],
+    "shrineFleetConvOptionSelNeutral": [
+      "DialogOptionSelected",
+      "$option == shrineQuestion",
+      "FireAll ShrineFleetConvOptions",
+      ""
+    ],
+    "shrineFleetConvOutDefault": [
+      "ShrineFleetConvOptions",
+      "!$showHostileResponses",
+      "",
+      "shrineConvOut:Talk about something else"
+    ],
+    "shrineFleetConvOutHostile": [
+      "ShrineFleetConvOptions",
+      "$showHostileResponses",
+      "",
+      "shrineConvOut:\"Enough talk of shrines.\""
+    ],
+    "shrineFleetConvShrineQuestA1": [
+      "DialogOptionSelected",
+      "$option == shrineConv_shrineQuestResponseA",
+      "$saidSecular = true\nAdjustRepActivePerson FRIENDLY 1\nFireBest ShrineFleetConvAttitudeAdjustment\nFireAll ShrineFleetConvOptions",
+      ""
+    ],
+    "shrineFleetConvShrineQuestB1": [
+      "DialogOptionSelected",
+      "$option == shrineConv_shrineQuestResponseB",
+      "$saidFaithful = true\nAdjustRepActivePerson FRIENDLY 2\nFireBest ShrineFleetConvAttitudeAdjustment\nFireAll ShrineFleetConvOptions",
+      ""
+    ],
+    "soeDuelIntroCaspian": [
+      "DialogOptionSelected",
+      "$option == soe_duelIntroCaspian",
+      "FireAll SOEDuelResponses\nCall $global.soe_ref crowdGasp",
+      ""
+    ],
+    "soeDuelIntroDrink": [
+      "DialogOptionSelected",
+      "$option == soe_introDrink",
+      "FireAll SOEDuelResponses\nCall $global.soe_ref crowdGasp",
+      ""
+    ],
+    "soeDuelLegal": [
+      "DialogOptionSelected",
+      "$option == soe_duelLegal",
+      "$isThisLegal = true 0\nFireAll SOEDuelResponses",
+      ""
+    ],
+    "soeDuelResponseAccept": [
+      "SOEDuelResponses",
+      "",
+      "",
+      "soe_duelAccept:\"I accept.\""
+    ],
+    "soeDuelResponseLegal": [
+      "SOEDuelResponses",
+      "!$isThisLegal",
+      "",
+      "soe_duelLegal:\"Is this legal?\""
+    ],
+    "soeDuelResponseNo": [
+      "SOEDuelResponses",
+      "",
+      "",
+      "soe_duelNo:\"No, thank you.\""
+    ],
+    "soeDuelResponseScared": [
+      "SOEDuelResponses",
+      "!$scaredSang",
+      "",
+      "soe_duelScared:\"Too scared to fight me yourself, Caspian?\""
+    ],
+    "soeDuelResponseSpace": [
+      "SOEDuelResponses",
+      "!$preferSpace",
+      "",
+      "soe_duelSpace:\"I prefer space combat.\""
+    ],
+    "soeDuelScared": [
+      "DialogOptionSelected",
+      "$option == soe_duelScared",
+      "$scaredSang = true 0\nHideSecondPerson\nFireAll SOEDuelResponses",
+      ""
+    ],
+    "soeDuelSpace": [
+      "DialogOptionSelected",
+      "$option == soe_duelSpace",
+      "$preferSpace = true 0\nFireAll SOEDuelResponses",
+      ""
+    ],
+    "soeHouseRao5": [
+      "DialogOptionSelected",
+      "$option == soe_houseRao5",
+      "Call $global.soe_ref addMusicPlayer",
+      "soe_houseRao6:Continue"
+    ],
+    "soeHouseRao6": [
+      "DialogOptionSelected",
+      "$option == soe_houseRao6",
+      "FireAll SOEBallEntranceGoal",
+      ""
+    ],
+    "soeHouseRaoGoalParty": [
+      "SOEBallEntranceGoal",
+      "$player.soe_goalGoodTime",
+      "",
+      "soa_houseRaoParty:Get the party started! Step 1- find a drink"
+    ],
+    "soeHouseRaoGoalRevenge": [
+      "SOEBallEntranceGoal",
+      "$player.soe_goalDisgraceSang",
+      "",
+      "soa_houseRaoRevenge:Scan the crowd for the insufferable Caspian Sang"
+    ],
+    "soeHouseRaoGoalSchmooze": [
+      "SOEBallEntranceGoal",
+      "$player.soe_goalConnections",
+      "",
+      "soa_houseRaoSchmooze:Introduce yourself to someone important"
+    ],
+    "soeHouseRaoGoalUnsure": [
+      "SOEBallEntranceGoal",
+      "$player.soe_goalOpenMind",
+      "",
+      "soe_houseRaoUnsure:Get a feel for the room before taking any action"
+    ],
+    "ttli_noRepaymentMessageMajor": [
+      "DialogOptionSelected",
+      "CallEvent $global.ttli_unpaidEventRef isMajorLoan\n$option == ttli_continue2",
+      "CallEvent $global.ttli_unpaidEventRef noPaymentMessage\nAddText \"You recall the name immediately, as well as the ageless face of the Tri-Tachyon investor that appears on your screen. \\\"I'm disappointed\\\" is all $heOrShe says before the recording ends.\"",
+      "0:ttli_continue3:Continue"
+    ]
+  }
+}

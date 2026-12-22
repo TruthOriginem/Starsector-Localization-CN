@@ -1,0 +1,474 @@
+{
+  "stock": {
+    "BFFImeetMenesBornanew5": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == BFFI_meetMenesBornanew5",
+      "script": "FireAll BFFImeetMenesBornanewOpts",
+      "text": "\"Nevertheless, that went well. Very well.\""
+    },
+    "BFFImmBornStealOpt": {
+      "trigger": "BFFImeetMenesBornanewOpts",
+      "conditions": "!$proposedStealOption",
+      "options": "bffi_mmBornStealOpt:\"We should steal the glove.\"",
+      "notes": "# Jethro wont like this"
+    },
+    "BFFImmBornStealOptAgain": {
+      "trigger": "BFFImeetMenesBornanewOpts",
+      "conditions": "$proposedStealOption",
+      "options": "bffi_mmBornStealOpt:\"Let's discuss the heist option again.\""
+    },
+    "BFFImmBornBuyerOpt": {
+      "trigger": "BFFImeetMenesBornanewOpts",
+      "conditions": "!$proposedBuyerOption\n$global.bffi_preproposedBuyerOption",
+      "options": "bffi_mmBornBuyerOpt:\"I'll pretend to be a collector looking to buy a unique item.\""
+    },
+    "BFFImmBornBuyerOptB": {
+      "trigger": "BFFImeetMenesBornanewOpts",
+      "conditions": "!$proposedBuyerOption\n!$global.bffi_preproposedBuyerOption",
+      "options": "bffi_mmBornBuyerOptB:\"I could pretend to have a relic to sell. Any ideas?\""
+    },
+    "BFFImmBornBuyerOptAgain": {
+      "trigger": "BFFImeetMenesBornanewOpts",
+      "conditions": "$proposedBuyerOption",
+      "options": "bffi_mmBornBuyerOpt:\"Let's discuss me posing as a buyer again.\""
+    },
+    "BFFImmBornInviteHorusOpt": {
+      "trigger": "BFFImeetMenesBornanewOpts",
+      "conditions": "$player.metHorusYaribay\n!$proposedHorusOption",
+      "options": "bffi_mmBornOptHorusInvitePropose:\"I should invite Horus Yaribay to this 'gathering'.\"",
+      "notes": "# if PC has Horus as a contact"
+    },
+    "BFFImmBornInviteHorusOptAgain": {
+      "trigger": "BFFImeetMenesBornanewOpts",
+      "conditions": "$proposedHorusOption",
+      "options": "bffi_mmBornOptHorusInvitePropose:\"Let's discuss inviting Horus Yaribay to this party.\""
+    },
+    "BFFImmBornRaidOpt": {
+      "trigger": "BFFImeetMenesBornanewOpts",
+      "conditions": "!$proposedRaidOption",
+      "options": "bffi_mmBornRaidOpt:\"I'll simply send my marines in to seize the relic.\"",
+      "notes": "# Jethro is gonna REALLY hate this"
+    },
+    "BFFImmBornRaidOptAgain": {
+      "trigger": "BFFImeetMenesBornanewOpts",
+      "conditions": "$proposedRaidOption",
+      "options": "bffi_mmBornRaidOptAgain:\"Let's discuss the raid option again.\""
+    },
+    "BFFImeetMenesOptInviteHtalkBack": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornOptsBack",
+      "script": "FireAll BFFImeetMenesBornanewOpts",
+      "text": "Bornanew nods, putting his hand back on his book as if drawing knowledge from it.\nOR\n\"Of course, captain,\" Bornanew says.\nOR\nBornanew looks down at his notebook and turns a page, then turns it back. \"Of course, yes.\""
+    },
+    "BFFImeetMenesOptInviteHtalk1": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornOptHorusInvite1",
+      "text": "He nods as you lay out your reasoning. The Hegemony wants a stable Luddic population. Horus wants a stable Hegemony in order to negotiate a peaceful settlement.\n\n\"If Horus intervenes to defuse the situation before a greater conflict is fomented... Horus the peace-maker...\" Bornanew drums his fingers on his notebook.\n\n\"Which is exactly what he wants to be, if what you say is true. This could be over quickly. And quietly.\" He closes his eyes and holds his hands together as if saying a quiet prayer.",
+      "options": "BFFI_mmBornDoInviteHorus:\"Then it's decided. I'll speak with Horus first.\"\nbffi_mmBornOptsBack:\"Let's discuss other options.\""
+    },
+    "BFFImmBornInviteHorusAgain": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornOptHorusInvitePropose\n$proposedHorusOption",
+      "text": "\"If you can persuade Horus to intervene in the situation before it gets out of hand-\" Bornanew sighs loudly, catching himself. \"Forgive my choice of word; jocularity is not my intent.\"\n\nHe begins again, \"If Horus sees it in his interest to force Menes to surrender the glove - and its source - then all might be resolved peaceably.\"",
+      "options": "BFFI_mmBornDoInviteHorus:\"Then it's decided. I'll speak with Horus first.\"\nbffi_mmBornOptsBack:\"Let's discuss other options.\""
+    },
+    "BFFImeetMenesBornOptSteal4d": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == BFFI_meetMenesBornOptSteal4d",
+      "script": "$abortedHeistDiscussion = true 0\nFireAll BFFImeetMenesBornanewOpts",
+      "text": "Bornanew nods, still looking a bit as though he's eaten something foul."
+    },
+    "BFFImmStealOptEnd": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmStealOptEnd",
+      "text": "Your tactical officer has already spearheaded an effort to discreetly collect what public information is available on Menes Yaribay's compound. Sensors has arranged passive scans to correlate with on-record plans of the structure. Comms found a PR puff-piece holo in which Menes gives a personal tour of part of his 'collection'.  \n\nAll you really need to do is get yourself invited into the inner sanctum.",
+      "options": "bffi_mmBornDoSteal:\"Then it's decided. I'll have tools, it'll be fine.\"\nbffi_mmBornOptsBack:\"Let's discuss other options before deciding.\""
+    },
+    "BFFImmBornOptStealAgainB": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$abortedHeistDiscussion\n$option == bffi_mmBornStealOpt\n$proposedStealOption",
+      "script": "unset $abortedHeistDiscussion",
+      "text": "Your tactical officer has already spearheaded an effort to discreetly collect what public information is available on Menes Yaribay's compound. Sensors has arranged passive scans to correlate with on-record plans of the structure. Comms found a PR puff-piece holo in which Menes gives a personal tour of part of his 'collection'.  \n\nAll you really need to do is get yourself invited into the inner sanctum.",
+      "options": "bffi_mmBornDoSteal:\"I've got the tools and the intel. I'll steal that glove.\"\nbffi_mmBornOptsBack:\"Let's discuss other options.\""
+    },
+    "BFFImmBornOptStealAgain": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornStealOpt\n$proposedStealOption",
+      "text": "A holo of the complex spins in ghostly form in the shared visual workspace.\n\nYour tools are multitude. All you really need to do is get yourself invited into the inner sanctum.",
+      "options": "bffi_mmBornDoSteal:\"It's decided. I'll steal that glove.\"\nbffi_mmBornOptsBack:\"Let's discuss other options.\""
+    },
+    "BFFImmBornBuyerOptSel": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornBuyerOpt",
+      "script": "$proposedBuyerOption = true 0",
+      "text": "\"Well. Menes likes you,\" he says. \"He likes people who are rich and exciting, and important. He wants you to like him. He wants to be associated with people who are like what he imagines you are.\"\n\n\"Offering to buy his 'relic'... he would like that, I think.\"",
+      "options": "bffi_mmBornBuyerOpt3:\"It could be expensive, however.\""
+    },
+    "BFFImmBornBuyerOptBSel": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornBuyerOptB",
+      "script": "$proposedBuyerOption = true 0",
+      "text": "\"To what end? We want Menes to reveal from whom he acquired the duplicate.\" He taps his notebook, thinking. Then looks back at you.\n\n\"What if you were a buyer.\"",
+      "options": "bffi_mmBornBuyerOpt2:\"What if I was?\""
+    },
+    "BFFImmBornBuyerOpt2": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornBuyerOpt2",
+      "text": "\"Menes likes you,\" he says. \"He likes people who are rich and exciting. He wants you to like him. I suspect he could be persuaded to reveal his source. Or, if not, we could discover it if we had possession of the false relic...\"",
+      "options": "bffi_mmBornBuyerOpt3:\"Buy the relic from Menes? That could be expensive.\""
+    },
+    "BFFImmBornBuyerOpt3": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornBuyerOpt3",
+      "script": "FireAll BFFImmBornBuyerOptHub",
+      "text": "\"It could be,\" he says. \"And before you ask, the Church will not approve additional funding. The Reverend Archcurate herself has spent her covert budget too freely on my case already.\""
+    },
+    "BFFImmBornBuyerOptHubPayPlan": {
+      "trigger": "BFFImmBornBuyerOptHub",
+      "conditions": "$saidBuyerPoor\n!$instalmentPlanProposedReaction",
+      "options": "bffi_mmBornBuyerCheat:\"Are you... proposing that I cheat Menes Yaribay?\""
+    },
+    "BFFImmBornBuyerOptHubA": {
+      "trigger": "BFFImmBornBuyerOptHub",
+      "conditions": "!$mmBornBuyerSaidChurch",
+      "options": "bffi_mmBornBuyerChurch:\"If the Church isn't paying... you're asking me to pay.\""
+    },
+    "BFFImmBornBuyerOptHubB": {
+      "trigger": "BFFImmBornBuyerOptHub",
+      "conditions": "!$saidBuyerPoor\n$player.credits < 500000",
+      "options": "bffi_mmBornBuyerPoor:\"I am not exactly overflowing with credits at the moment.\""
+    },
+    "BFFImmBornBuyerOptHubB2": {
+      "trigger": "BFFImmBornBuyerOptHub",
+      "conditions": "!$saidBuyerPoor\n$player.credits > 499999",
+      "script": "SetTooltip bffi_mmBornBuyerPoor \"It's a waste of money, $global.jethroName.\"",
+      "options": "bffi_mmBornBuyerDestroy:\"I may be rich, but you intend to destroy the glove, right?\""
+    },
+    "BFFImmBornBuyerOptHubBalt": {
+      "trigger": "BFFImmBornBuyerOptHub",
+      "conditions": "$saidBuyerPoor",
+      "options": "bffi_mmBornStealOpt:\"It sounds like we should just steal the glove.\""
+    },
+    "BFFImmBornBuyerOptHubC": {
+      "trigger": "BFFImmBornBuyerOptHub",
+      "conditions": "!$saidBuyerColony",
+      "script": "SetTooltip bffi_mmBornBuyerColony \"Owning a colony would demonstrate capital investment that might be leveraged in business dealings.\" ",
+      "options": "bffi_mmBornBuyerColony:\"I may not have credits, but I do operate an independent colony...\""
+    },
+    "BFFImmBornBuyerOptHubCno": {
+      "trigger": "BFFImmBornBuyerOptHub",
+      "conditions": "$player.numColonies == 0",
+      "script": "SetEnabled bffi_mmBornBuyerColony false"
+    },
+    "BFFImmBornBuyerOptHubD": {
+      "trigger": "BFFImmBornBuyerOptHub",
+      "conditions": "!$saidBuyerDemarch",
+      "script": "SetTooltip bffi_mmBornBuyerLeague \"Menes Yaribay is more likely to trust the word - and credit - of someone who is technically a fellow demarchon of the Persean League.\" ",
+      "options": "bffi_mmBornBuyerLeague:\"I may not have credits, but I am a member of the Persean League...\"",
+      "notes": "# handled later, but bring up the possibility now..."
+    },
+    "BFFImmBornBuyerOptHubDno": {
+      "trigger": "BFFImmBornBuyerOptHub",
+      "conditions": "!$player.isLeagueMember",
+      "script": "SetEnabled bffi_mmBornBuyerLeague false"
+    },
+    "BFFImmBornBuyerOptHubE": {
+      "trigger": "BFFImmBornBuyerOptHub",
+      "conditions": "!$saidArroyo\n$global.metArroyo",
+      "options": "bffi_mmBornArroyo:\"I do happen to know someone extremely rich. Rayan Arroyo.\"",
+      "notes": "# :D "
+    },
+    "BFFImmBornBuyerOptHubF2": {
+      "trigger": "BFFImmBornBuyerOptHub",
+      "options": "bffi_mmBornDoBuyer:\"Let's do it. I'll pretend that I want to buy a 'genuine' relic.\""
+    },
+    "BFFImmBornBuyerOptHubFno": {
+      "trigger": "BFFImmBornBuyerOptHub",
+      "conditions": "$player.credits < 500000\n!$instalmentPlanProposed",
+      "script": "SetEnabled bffi_mmBornDoBuyer false\nSetTooltip bffi_mmBornBuyerColony \"Requires at least 500,000 credits or an alternate means of establishing your legitimacy.\"\nSetTooltipHighlights \"500,000 credits\" \"alternate means\""
+    },
+    "BFFImmBornBuyerOptHubG": {
+      "trigger": "BFFImmBornBuyerOptHub",
+      "options": "bffi_mmBornOptsBack:\"Let's discuss other options first.\""
+    },
+    "BFFImmBornArroyo": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornArroyo",
+      "script": "$saidArroyo = true 0",
+      "text": "Bornanew looks up. \"Do you think he would assist us in this matter?\"",
+      "options": "bffi_mmBornArroyoA:\"Not likely.\"\nbffi_mmBornArroyoB:\"Absolutely not.\"\nbffi_mmBornArroyoC:\"No.\"\nbffi_mmBornArroyoD:\"He'd hate everything about this scheme.\""
+    },
+    "BFFImmBornArroyoA": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornArroyoA",
+      "script": "FireAll BFFImmBornBuyerOptHub",
+      "text": "\"I see,\" he says. \"Perhaps we should consider a different option.\""
+    },
+    "BFFImmBornArroyoB": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornArroyoB",
+      "script": "FireAll BFFImmBornBuyerOptHub",
+      "text": "\"I see,\" he says. \"Perhaps we should consider a different option.\""
+    },
+    "BFFImmBornArroyoC": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornArroyoC",
+      "script": "FireAll BFFImmBornBuyerOptHub",
+      "text": "\"I see,\" he says. \"Perhaps we should consider a different option.\""
+    },
+    "BFFImmBornArroyoD": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornArroyoD",
+      "script": "FireAll BFFImmBornBuyerOptHub",
+      "text": "\"I see,\" he says. \"Perhaps we should consider a different option.\""
+    },
+    "BFFImmBornBuyerChurch": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornBuyerChurch",
+      "script": "$mmBornBuyerSaidChurch = true 0\nFireAll BFFImmBornBuyerOptHub",
+      "text": "You can see the inner conflict on Bornanew's face.\n\nHe knows he is asking far, far too much. But he wants to. If he had the credits, he would give them to the cause of the Church without a second thought. But he is a Knight of Ludd, sworn to poverty but for the allowance granted to him by his order - or by the indulgence of the Reverend Archcurate Jaspis.\n\nHe sees that you see all of this. And, knowing that words can only do harm, he makes the barest movement toward a shrug. A way of saying, you know who I am; what I am; what I need ask. Your choice is yours."
+    },
+    "BFFImmBornBuyerPoor": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornBuyerPoor",
+      "script": "$saidBuyerPoor = true 0\nFireAll BFFImmBornBuyerOptHub",
+      "text": "\"That is a problem,\" Bornanew admits.\n\n\"I don't believe Menes will take an offer seriously unless you demonstrate that you possess immense wealth. A half million credits, at least. To be safe.\" He taps his book, \"Though if you could talk him into accepting payment in the form of installments, you'd only have to pay a fraction of the full price to take possession of the glove...\""
+    },
+    "BFFImmBornBuyerDestroy": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornBuyerDestroy",
+      "script": "$saidBuyerPoor = true 0\nFireAll BFFImmBornBuyerOptHub",
+      "text": "\"Yes,\" Bornanew admits.\n\n\"I don't believe Menes will take an offer seriously unless you can demonstrate that you possess immense wealth. A half million credits, at least. To be safe.\" He taps his book, \"Though if you could talk him into accepting payment in the form of installments, you might only have to pay a fraction of the full price to take possession...\""
+    },
+    "BFFImmBornBuyerColony": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornBuyerColony",
+      "script": "$instalmentPlanProposed = true 0\n$saidBuyerColony = true 0\nFireAll BFFImmBornBuyerOptHub",
+      "text": "\"That's true,\" Bornanew says. \"You might be able to talk Menes into accepting payment in the form of smaller installments. Then if we can resolve the entire matter of the glove quickly, perhaps you would only have to pay the initial deposit...\""
+    },
+    "BFFImmBornBuyerLeague": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornBuyerLeague",
+      "script": "$instalmentPlanProposed = true 0\n$saidBuyerDemarch = true 0\nFireAll BFFImmBornBuyerOptHub",
+      "text": "\"An excellent point,\" Bornanew says, looking hopeful.\n\n\"This gives you exceptional credibility with Menes -- after all, you're a fellow demarch! I would wonder if you couldn't defer payment entirely, or convince him to accept a small percentage as a deposit to be paid later. And then if we resolve the matter of the glove quickly...\""
+    },
+    "BFFImmBornBuyerCheat": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornBuyerCheat",
+      "script": "$instalmentPlanProposedReaction = true 0",
+      "text": "\"I'm, uh...\" Bornanew turns red.\n\n\"I... in the due course of investigation... if - no, not if - when we prove that the glove is a fake we demonstrate that the deal was made on invalid terms. But we need the glove first for physical evidence. It's... yes, it does involve a conscious deception... please don't look at me like that, captain,\" he says, almost indignant.\n\n\"It doesn't involve any killing, at least. I do pray it won't come to that.\"",
+      "options": "bffi_mmBornBuyerCheatA:\"I'm just surprised. It's a good idea, $global.jethroName.\"\nbffi_mmBornBuyerCheatB:\"I too.\"\nbffi_mmBornBuyerCheatC:\"I too.\" (lie)"
+    },
+    "BFFImmBornBuyerCheatA": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornBuyerCheatA",
+      "script": "FireAll BFFImmBornBuyerOptHub",
+      "text": "He sighs. \"I beg you spare me praise in this particular instance.\""
+    },
+    "BFFImmBornBuyerCheatB": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornBuyerCheatB",
+      "script": "$player.ethosMercy++\nFireAll BFFImmBornBuyerOptHub",
+      "text": "He presses his hands together and nods."
+    },
+    "BFFImmBornBuyerCheatC": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornBuyerCheatC",
+      "script": "$player.ethosRuthless++\n$player.ethosLiar++\nFireAll BFFImmBornBuyerOptHub",
+      "text": "He presses his hands together, though gives you a brief, suspicious look."
+    },
+    "BFFImmBornBuyerOptSelAgain": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornBuyerOpt\n$proposedBuyerOption",
+      "script": "FireAll BFFImmBornBuyerOptHub",
+      "text": "\"If you have the credits,\" Bornanew says, \"Or if you can leverage existing assets and status, perhaps you can simply buy the glove from Menes.\""
+    },
+    "BFFImmBornOptRaid4d": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == BFFI_meetMenesBornOptRaid4d",
+      "script": "$proposedRaidOption = true 0",
+      "text": "\"Nonetheless, if you insist, then I shall be forced to concede,\" Bornanew says.\n\n\"If we... if you can execute a raid; if you can do it without implicating the Church; if seizing this fake relic quickly and quietly will lead us to its maker and thereafter to a swift conclusion of the whole matter... then maybe the Church can avoid schism and disaster.\"\n\n\"If, and only if, it is necessary,\" he concludes.",
+      "options": "bffi_mmBornDoRaid:\"It is necessary. I shall make the arrangements.\"\nbffi_mmBornOptsBack:\"Let's discuss other options before deciding.\""
+    },
+    "BFFImmBornOptRaidAgain": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornRaidOptAgain",
+      "text": "Bornanew frowns.\n\n\"If this raid can be executed without implicating the Church, and if seizing this false relic quickly and quietly will lead us to its maker and a swift conclusion to the whole matter... then it may be a worthwhile path.\"",
+      "options": "bffi_mmBornDoRaid:\"It is necessary. I shall make the arrangements.\"\nbffi_mmBornOptsBack:\"Let's discuss other options before deciding.\""
+    },
+    "BFFImmBornDoBuyer": {
+      "trigger": "DialogOptionSelected",
+      "conditions": "$option == bffi_mmBornDoBuyer",
+      "script": "AdjustRepActivePerson COOPERATIVE 2\n$global.bffi_intendToBeBuyer = true\n$option = bffi_mmBornOutro 0\nFireBest DialogOptionSelected",
+      "text": "Bornanew bows his head in thanks, his relief palpable, his hands clasped together."
+    },
+    "asebScholarshipCredCheck1": {
+      "trigger": "ASEBscholarshipCredCheck",
+      "conditions": "$player.credits < 100000",
+      "script": "SetEnabled aseb_scholarship100k false\nSetTooltip bffi_mmBornBuyerColony \"Requires at least 100,000 credits.\"\nSetTooltipHighlights \"100,000\""
+    },
+    "asebScholarshipCredCheck2": {
+      "trigger": "ASEBscholarshipCredCheck",
+      "conditions": "$player.credits < 200000",
+      "script": "SetEnabled aseb_scholarship200k false\nSetTooltip bffi_mmBornBuyerColony \"Requires at least 200,000 credits.\"\nSetTooltipHighlights \"200,000 credits\""
+    },
+    "asebScholarshipCredCheck3": {
+      "trigger": "ASEBscholarshipCredCheck",
+      "conditions": "$player.credits < 500000",
+      "script": "SetEnabled aseb_scholarship500k false\nSetTooltip bffi_mmBornBuyerColony \"Requires at least 500,000 credits.\"\nSetTooltipHighlights \"500,000 credits\""
+    }
+  },
+  "baseline_display": {
+    "BFFImeetMenesBornanew5": {
+      "text": "\"不管怎么说，事情进行得很顺利。非常顺利。\""
+    },
+    "BFFImmBornStealOpt": {
+      "options": "bffi_mmBornStealOpt:\"我们应该偷走那个手套。\""
+    },
+    "BFFImmBornStealOptAgain": {
+      "options": "bffi_mmBornStealOpt:\"我们再讨论一下抢劫的方案吧。\""
+    },
+    "BFFImmBornBuyerOpt": {
+      "options": "bffi_mmBornBuyerOpt:\"我会假装成想购买独特物品的收藏家。\""
+    },
+    "BFFImmBornBuyerOptB": {
+      "options": "bffi_mmBornBuyerOptB:\"我可以假装有件圣物要卖。有什么主意吗？\""
+    },
+    "BFFImmBornBuyerOptAgain": {
+      "options": "bffi_mmBornBuyerOpt:\"我们再讨论一下我扮成买家的事情吧。\""
+    },
+    "BFFImmBornInviteHorusOpt": {
+      "options": "bffi_mmBornOptHorusInvitePropose:\"我应该邀请 Horus Yaribay 参加这个 '聚会'。\""
+    },
+    "BFFImmBornInviteHorusOptAgain": {
+      "options": "bffi_mmBornOptHorusInvitePropose:\"我们讨论一下邀请 Horus Yaribay 参加这个派对的事吧。\""
+    },
+    "BFFImmBornRaidOpt": {
+      "options": "bffi_mmBornRaidOpt:\"我会直接派遣陆战队员夺取圣物。\""
+    },
+    "BFFImmBornRaidOptAgain": {
+      "options": "bffi_mmBornRaidOptAgain:\"我们再讨论一下劫掠的方案吧。\""
+    },
+    "BFFImeetMenesOptInviteHtalk1": {
+      "text": "在你陈述理由时，他点了点头。霸主 需要安定的卢德信徒。而 Horus 需要安定的 霸主，以便协商和平解决方案。\n\n\"如果 Horus 在冲突被煽动得更剧烈之前介入，化解了局势...和平缔造者 Horus...\" Bornanew 用手指敲打着他的笔记本。\n\n\"如果你说的是真话，这正是他想要的。这件事可能很快就可以了结。而且悄无声息。\" 他闭上眼睛，双手合十，像是在默默祈祷。",
+      "options": "BFFI_mmBornDoInviteHorus:\"那就这么定了。我会先和 Horus 谈谈。\"\nbffi_mmBornOptsBack:\"我们讨论一下其他方案吧。\""
+    },
+    "BFFImmBornInviteHorusAgain": {
+      "text": "\"如果你能说服 Horus 在事情脱手之前介入 ——\" Bornanew 大声叹了口气，回过神来，\"请原谅我的措辞；我无意开玩笑。\"\n\n他接着说道，\"如果 Horus 认为强迫 Menes 交出手套 —— 并解释其来源 —— 符合他的利益，那么一切都可能和平解决。\"",
+      "options": "BFFI_mmBornDoInviteHorus:\"那就这么定了。我会先和 Horus 谈谈。\"\nbffi_mmBornOptsBack:\"我们讨论一下其他方案吧。\""
+    },
+    "BFFImmStealOptEnd": {
+      "text": "你的战术军官已经带头谨慎地收集了关于 Menes Yaribay 庄园的公开信息。传感器技官进行了被动扫描，来与记录在案的建筑平面图进行核对。通讯军官则找到了一份公关宣传全息影像，其中 Menes 亲自带领参观了他的部分 '收藏品'。\n\n你所需要做的，就是让自己被邀请进入那个内部密室。",
+      "options": "bffi_mmBornDoSteal:\"那就这么定了。我会带上工具，没问题的。\"\nbffi_mmBornOptsBack:\"在决定之前，我们先讨论一下其他方案。\""
+    },
+    "BFFImmBornOptStealAgainB": {
+      "text": "你的战术军官已经带头谨慎地收集了关于 Menes Yaribay 庄园的公开信息。传感器技官进行了被动扫描，来与记录在案的建筑平面图进行核对。通讯军官则找到了一份公关宣传全息影像，其中 Menes 亲自带领参观了他的部分 '收藏品'。\n\n你所需要做的，就是让自己被邀请进入那个内部密室。",
+      "options": "bffi_mmBornDoSteal:\"我手头上有工具和情报。让我来偷走那个手套。\"\nbffi_mmBornOptsBack:\"我们讨论一下其他方案吧。\""
+    },
+    "BFFImmBornOptStealAgain": {
+      "text": "庄园的全息影像在共享视觉工作区中如幽灵般旋转着。\n\n你有很多工具。你所需要做的就是让自己被邀请进入那个内部密室。",
+      "options": "bffi_mmBornDoSteal:\"就这么定了。我来偷走那个手套。\"\nbffi_mmBornOptsBack:\"我们讨论一下其他方案吧。\""
+    },
+    "BFFImmBornBuyerOptSel": {
+      "text": "\"好的。Menes 喜欢你，\" 他说。\"他喜欢有钱、经历刺激、身份重要的人。他也希望你喜欢他。他希望能和他想象中的你这样的人搞好关系。\"\n\n\"你提出要买他的 '圣物'...他会喜欢的，我觉得。\"",
+      "options": "bffi_mmBornBuyerOpt3:\"不过这可能会很贵。\""
+    },
+    "BFFImmBornBuyerOptBSel": {
+      "text": "\"这是为了什么？我们要的是让 Menes 透露他从谁的手里弄到了那个复制品。\" 他敲了敲笔记本，思考着。然后又抬头看向你。\n\n\"如果你是个买家呢。\"",
+      "options": "bffi_mmBornBuyerOpt2:\"如果我是买家？\""
+    },
+    "BFFImmBornBuyerOpt2": {
+      "text": "\"Menes 喜欢你，\" 他说。\"他喜欢有钱而且经历刺激的人。他也希望你喜欢他。我猜你可以说服他透露他的渠道。或者，如果这行不通，但假如我们得到了那件假圣物，我们就能自己搞明白...\"",
+      "options": "bffi_mmBornBuyerOpt3:\"从 Menes 那里买下圣物？那可能会很贵。\""
+    },
+    "BFFImmBornBuyerOptHubPayPlan": {
+      "options": "bffi_mmBornBuyerCheat:\"你是在...建议我哄骗 Menes Yaribay 吗？\""
+    },
+    "BFFImmBornBuyerOptHubA": {
+      "options": "bffi_mmBornBuyerChurch:\"如果教会不付钱...你是要我付钱。\""
+    },
+    "BFFImmBornBuyerOptHubB": {
+      "options": "bffi_mmBornBuyerPoor:\"我现在手头并不是特别宽裕。\""
+    },
+    "BFFImmBornBuyerOptHubB2": {
+      "options": "bffi_mmBornBuyerDestroy:\"我也许有钱，但你是打算毁掉那个手套的，对吧？\""
+    },
+    "BFFImmBornBuyerOptHubBalt": {
+      "options": "bffi_mmBornStealOpt:\"听起来我们应该直接偷走那个手套。\""
+    },
+    "BFFImmBornBuyerOptHubC": {
+      "options": "bffi_mmBornBuyerColony:\"我也许没那么多星币，但我确实运营着一个独立的殖民地...\""
+    },
+    "BFFImmBornBuyerOptHubE": {
+      "options": "bffi_mmBornArroyo:\"我碰巧认识一个极其有钱的人。Rayan Arroyo。\""
+    },
+    "BFFImmBornBuyerOptHubF2": {
+      "options": "bffi_mmBornDoBuyer:\"就这么办。我会假装我想买一件 '真正的' 圣物。\""
+    },
+    "BFFImmBornBuyerOptHubG": {
+      "options": "bffi_mmBornOptsBack:\"我们先讨论一下其他方案吧。\""
+    },
+    "BFFImmBornArroyo": {
+      "text": "Bornanew 抬起头。\"你觉得他会在这件事上帮我们吗？\"",
+      "options": "bffi_mmBornArroyoA:\"不太可能。\"\nbffi_mmBornArroyoB:\"绝对不会。\"\nbffi_mmBornArroyoC:\"不。\"\nbffi_mmBornArroyoD:\"他会讨厌关于这个计划的一切。\""
+    },
+    "BFFImmBornBuyerCheat": {
+      "text": "\"我，呃...\" Bornanew 脸一红。\n\n\"我...在调查的过程中...如果 —— 不，不是如果 —— 等我们证明手套是假的，也就同时证明了这笔交易的基本条款无效。但我们首先需要手套作为物证。这...对，这确实是一种刻意的欺骗...请别用那种眼神看我，舰长，\" 他说着，语气似乎带着愤慨。\n\n\"至少这不涉及杀戮。我曾真诚祈祷过事情不发展到那一步。\"",
+      "options": "bffi_mmBornBuyerCheatA:\"我只是很惊讶。这是个好主意，$global.jethroName。\"\nbffi_mmBornBuyerCheatB:\"我也是。\"\nbffi_mmBornBuyerCheatC:\"我也是。\" (说谎)"
+    },
+    "BFFImmBornOptRaid4d": {
+      "text": "\"尽管如此，如果你坚持，那么我也不得不让步，\" Bornanew 说。\n\n\"如果我们...如果你能发动一次劫掠；如果你能在不牵连教会的情况下做到；如果迅速而神不知鬼不觉地夺取这个假圣物能引导我们找到它的制造者，从而迅速结束整件事...那么也许教会就能避免分裂和灾难。\"\n\n\"如果，而且仅如果，这是必要的，\" 他总结道。",
+      "options": "bffi_mmBornDoRaid:\"这是必要的。我会安排好。\"\nbffi_mmBornOptsBack:\"在决定之前，我们先讨论一下其他方案。\""
+    },
+    "BFFImmBornOptRaidAgain": {
+      "text": "Bornanew 皱了皱眉。\n\n\"如果这次劫掠可以在不牵连教会的情况下执行，并且如果迅速而神不知鬼不觉地夺取这个假圣物能引导我们找到它的制造者，从而迅速结束整件事...那么这条路也许值得一试。\"",
+      "options": "bffi_mmBornDoRaid:\"这是必要的。我会安排好。\"\nbffi_mmBornOptsBack:\"在决定之前，我们先讨论一下其他方案。\""
+    }
+  },
+  "rc8_script": {
+    "BFFImmBornBuyerOptHubD": "SetTooltip bffi_mmBornBuyerLeague \"Menes Yaribay is more likely to trust the word - and credit - of someone who is technically a fellow demarch of the Persean League.\" "
+  },
+  "donor_script": {
+    "BFFImmBornBuyerOptHubB2": "SetTooltip bffi_mmBornBuyerPoor \"这是在浪费钱，$global.jethroName。\"",
+    "BFFImmBornBuyerOptHubC": "SetTooltip bffi_mmBornBuyerColony \"拥有一块殖民地代表着一笔庞大的资本投资，这在商业交易中可以成为你的重要筹码。\"",
+    "BFFImmBornBuyerOptHubD": "SetTooltip bffi_mmBornBuyerLeague \"Menes Yaribay 更可能相信一个 英仙座联盟 民选统领的话语 —— 以及星币。\"",
+    "BFFImmBornBuyerOptHubFno": "SetEnabled bffi_mmBornDoBuyer false\nSetTooltip bffi_mmBornBuyerColony \"需要至少{500,000 星币}或能证明你合法身份的{其他凭证}。\"\nSetTooltipHighlights \"500,000 星币\" \"其他凭证\"",
+    "asebScholarshipCredCheck1": "SetEnabled aseb_scholarship100k false\nSetTooltip bffi_mmBornBuyerColony \"需要至少 100,000 星币。\"\nSetTooltipHighlights \"100,000 星币\"",
+    "asebScholarshipCredCheck2": "SetEnabled aseb_scholarship200k false\nSetTooltip bffi_mmBornBuyerColony \"需要至少 200,000 星币。\"\nSetTooltipHighlights \"200,000 星币\"",
+    "asebScholarshipCredCheck3": "SetEnabled aseb_scholarship500k false\nSetTooltip bffi_mmBornBuyerColony \"需要至少 500,000 星币。\"\nSetTooltipHighlights \"500,000 星币\""
+  },
+  "approved_zh": {
+    "BFFImmBornBuyerOpt3": "\"可能会，\" 他说。\"而且我得提前说明一下，教会是不会批准额外拨款的。宗师大人已经在我的事情上太过随便地花费了她的秘密预算。\"",
+    "BFFImmBornArroyoA": "\"我明白了，\" 他说道，\"也许我们应该考虑其它方案。\"",
+    "BFFImmBornArroyoB": "\"我明白了，\" 他说道，\"也许我们应该考虑其它方案。\"",
+    "BFFImmBornArroyoC": "\"我明白了，\" 他说道，\"也许我们应该考虑其它方案。\"",
+    "BFFImmBornArroyoD": "\"我明白了，\" 他说道，\"也许我们应该考虑其它方案。\"",
+    "BFFImmBornBuyerChurch": "你可以从 Bornanew 的脸上看出他内心的挣扎。\n\n他知道他要求得实在太多了，但他需要这些。如果他有星币，他会毫不犹豫地把它们贡献给教会的事业。但他是一名卢德骑士，发誓安贫乐道，除了因被指派任务而领到的资金，以及因大祭司 Jaspis 的宽容而得到的津贴外，他一无所有。\n\n他清楚你对这些事情十分了解。而且，他知道言语只会造成伤害，于是只轻微地耸了耸肩。意思是，你知道我是谁；我是什么；我需要什么。选择权在你的手上。",
+    "BFFImmBornBuyerPoor": "\"这是个问题，\" Bornanew 承认道。\n\n\"除非你能证明你拥有巨额财产，否则我不觉得 Menes 会认真对待报价。保险起见，至少得有五十万星币。\" 他敲了敲他的书，\"不过如果你能说服他接受分期付款，你可能只需要支付全价的一小部分就能拿到手套...\"",
+    "BFFImmBornBuyerDestroy": "\"是的，\" Bornanew 承认道。\n\n\"除非你能证明你拥有巨额财产，否则我不觉得 Menes 会认真对待报价。保险起见，至少得有五十万星币。\" 他敲了敲他的书，\"不过，如果你能说服他接受分期付款，你可能只需要支付全价的一小部分就能拿到...\"",
+    "BFFImmBornBuyerColony": "\"那确实，\" Bornanew 说。\"你或许能说服 Menes 接受分期付款。那么如果我们能迅速完全解决手套的问题，也许你就只需要支付首期定金...\"",
+    "BFFImmBornBuyerLeague": "\"这是个很好的切入点，\" Bornanew 说，看起来颇有信心。\n\n\"这让你在 Menes 面前有了极大的信誉 —— 毕竟，你是一位民选统领！我甚至在想你是不是可以完全推迟付款，或者说服他先接受一小部分作为稍后支付的定金。然后如果我们能迅速解决手套的问题...\"",
+    "BFFImmBornBuyerCheatA": "他叹了口气。\"我求你别在这种特殊情况下夸我。\"",
+    "BFFImmBornBuyerCheatB": "他双手合十，点了点头。",
+    "BFFImmBornBuyerCheatC": "他双手合十，但向你投来了短暂的怀疑眼神。",
+    "BFFImmBornBuyerOptSelAgain": "\"如果你星币够多，\" Bornanew 说，\"或者如果你能利用现有的资产和地位，也许你可以直接从 Menes 那里买下手套。\""
+  },
+  "other_script_display": {
+    "lppHesperusShrineWaitCancelShuttle": [
+      "AddText \"You order the shuttle to stand down. It looks like Excubitor Oak is serious about making you wait seven days before you can access the shrine of Hesperus.\"\nFireAll PopulateOptions",
+      "AddText \"你下令取消了穿梭机行程。看起来教卫 Oak 在让你等待七天后再访问圣地的事情上是认真的。\"\nFireAll PopulateOptions"
+    ],
+    "lppHesperusShrineDeniedCancelShuttle": [
+      "AddText \"You order the shuttle to stand down. It looks like Excubitor Oak is serious about denying you access to the shrine of Hesperus until you 'seek redemption', whatever that means.\"\nFireAll PopulateOptions",
+      "AddText \"你下令取消了穿梭机行程。看起来教卫 Oak 铁了心不允许你在 '寻得救赎' 之前访问圣地，无论这救赎意味着什么。\"\nFireAll PopulateOptions"
+    ],
+    "lppHesperusShrineFirstTime1c": [
+      "AddText \"You order the shuttle to stand down. Who knows what these Luddics are on about this time.\"\nFireAll PopulateOptions",
+      "AddText \"你下令取消了穿梭机行程。谁知道这群卢德佬现在在干什么。\"\nFireAll PopulateOptions"
+    ],
+    "gaATGmeetCottonAvoid": [
+      "AddBarEvent gaATG_meetCottonStart2 \"Go to the backgroom and meet Brother Cotton.\" \"The Pather heavies watch you openly and obviously, full cups of tea going cold between them.\"\nBarCMD showOptions",
+      "AddBarEvent gaATG_meetCottonStart2 \"去后面的房间见一见 Cotton 修士。\" \"左径打手们明显在公然盯着你看，他们满满的几杯茶就要凉了。\"\nBarCMD showOptions"
+    ]
+  }
+}

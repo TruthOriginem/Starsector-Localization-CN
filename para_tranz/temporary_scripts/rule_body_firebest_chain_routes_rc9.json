@@ -1,0 +1,620 @@
+{
+  "entries": {
+    "bffi_ulmusPondLoadout1": [
+      "BFFIulmusPrestartLoadout1"
+    ],
+    "lke_virensRaidJethro2a": [
+      "LKEvirensRaidJethro2a",
+      "LKEvirensRaidJethro2b",
+      "LKEvirensRaidJethro2c"
+    ],
+    "rao_nerieneSelWonC2a2a": [
+      "raoNerieneSelWonC2a2a"
+    ],
+    "rao_nerieneSelWonC2a2b": [
+      "raoNerieneSelWonC2a2b"
+    ],
+    "lpp_killaOssuaryOutHappy": [
+      "lppKillaOssuaryOutHappy"
+    ],
+    "lpp_killaOssuaryOutMiddling": [
+      "lppKillaOssuaryOutMiddling"
+    ],
+    "lpp_killaOssuaryOutSad": [
+      "lppKillaOssuaryOutSad"
+    ]
+  },
+  "routes": {
+    "bffi_ulmusPondLoadout1": [
+      "BFFIulmusPrestartLoadout1"
+    ],
+    "lke_virensRaidJethro2a": [
+      "LKEvirensRaidJethro2a",
+      "LKEvirensRaidJethro2b",
+      "LKEvirensRaidJethro2c"
+    ],
+    "rao_nerieneSelWonC2a2a": [
+      "raoNerieneSelWonC2a2a"
+    ],
+    "rao_nerieneSelWonC2a2b": [
+      "raoNerieneSelWonC2a2b"
+    ],
+    "lpp_killaOssuaryOutHappy": [
+      "lppKillaOssuaryOutHappy"
+    ],
+    "lpp_killaOssuaryOutMiddling": [
+      "lppKillaOssuaryOutMiddling"
+    ],
+    "lpp_killaOssuaryOutSad": [
+      "lppKillaOssuaryOutSad"
+    ],
+    "bffi_ulmusPondLoadout2": [
+      "BFFIulmusPrestartLoadout2a",
+      "BFFIulmusPrestartLoadout2b",
+      "BFFIulmusPrestartLoadout2c",
+      "BFFIulmusPrestartLoadout2d",
+      "BFFIulmusPrestartLoadout2e",
+      "BFFIulmusPrestartLoadout2f",
+      "BFFIulmusPrestartLoadout2g"
+    ],
+    "lke_virensRaidJethro3": [
+      "LKEvirensRaidJethro3a",
+      "LKEvirensRaidJethro3b",
+      "LKEvirensRaidJethro3c"
+    ],
+    "rao_nerieneSelWonC3b": [
+      "raoNerieneSelWonC3b"
+    ],
+    "lpp_killaOssuaryOutDone": [
+      "lppKillaOssuaryOutDone"
+    ],
+    "bffi_ulmusPondLoadout2done": [
+      "BFFIulmusPrestartLoadout2done"
+    ],
+    "lke_virensRaidJethro4": [
+      "LKEvirensRaidJethro4"
+    ],
+    "rao_nerieneSelLeftA2": [
+      "raoNerieneSelLeftA2a",
+      "raoNerieneSelLeftA2b",
+      "raoNerieneSelLeftA2bb",
+      "raoNerieneSelLeftA2c"
+    ],
+    "lpp_killaHelpRememberA": [
+      "lppKillaOssuaryHelpRememberA"
+    ],
+    "lpp_killaWillRememberC": [
+      "lppKillaWillRememberC"
+    ],
+    "lpp_killaNoNumberC": [
+      "lppKillaOssuaryThousands2C"
+    ],
+    "lpp_killaHelpRememberB": [
+      "lppKillaOssuaryHelpRememberB"
+    ],
+    "lpp_killaWillRememberA": [
+      "lppKillaWillRememberA"
+    ],
+    "lpp_killaWillRememberB": [
+      "lppKillaWillRememberB"
+    ],
+    "lpp_killaNoNumberA": [
+      "lppKillaOssuaryThousands2A"
+    ],
+    "lpp_killaNoNumberB": [
+      "lppKillaOssuaryThousands2B"
+    ],
+    "lpp_killaDeathComesA": [
+      "lppKillaDeathComesA"
+    ],
+    "lpp_killaDeathComesB": [
+      "lppKillaDeathComesB"
+    ],
+    "lpp_killaDeathComesC": [
+      "lppKillaDeathComesC"
+    ],
+    "lpp_killaHelpAvenge": [
+      "lppKillaOssuaryHelpAvenge"
+    ],
+    "bffi_ulmusPondMeBad": [
+      "BFFIulmusPrestartBornGood"
+    ],
+    "bffi_ulmusPondYouBad": [
+      "BFFIulmusPrestartBornBad"
+    ]
+  },
+  "forward": {
+    "BFFIulmusPrestartLoadout1": "bffi_ulmusPondLoadout2",
+    "LKEvirensRaidJethro2a": "lke_virensRaidJethro3",
+    "LKEvirensRaidJethro2b": "lke_virensRaidJethro3",
+    "LKEvirensRaidJethro2c": "lke_virensRaidJethro3",
+    "raoNerieneSelWonC2a2a": "rao_nerieneSelWonC3b",
+    "raoNerieneSelWonC2a2b": "rao_nerieneSelWonC3b",
+    "lppKillaOssuaryOutHappy": "lpp_killaOssuaryOutDone",
+    "lppKillaOssuaryOutMiddling": "lpp_killaOssuaryOutDone",
+    "lppKillaOssuaryOutSad": "lpp_killaOssuaryOutDone",
+    "BFFIulmusPrestartLoadout2a": "bffi_ulmusPondLoadout2done",
+    "BFFIulmusPrestartLoadout2b": "bffi_ulmusPondLoadout2done",
+    "BFFIulmusPrestartLoadout2c": "bffi_ulmusPondLoadout2done",
+    "BFFIulmusPrestartLoadout2d": "bffi_ulmusPondLoadout2done",
+    "BFFIulmusPrestartLoadout2e": "bffi_ulmusPondLoadout2done",
+    "BFFIulmusPrestartLoadout2f": "bffi_ulmusPondLoadout2done",
+    "BFFIulmusPrestartLoadout2g": "bffi_ulmusPondLoadout2done",
+    "LKEvirensRaidJethro3a": "lke_virensRaidJethro4",
+    "LKEvirensRaidJethro3b": "lke_virensRaidJethro4",
+    "LKEvirensRaidJethro3c": "lke_virensRaidJethro4",
+    "raoNerieneSelWonC3b": "rao_nerieneSelLeftA2"
+  },
+  "fields": {
+    "lppKillaOssuaryHelpRememberA": [
+      "DialogOptionSelected",
+      "$option == lpp_killaHelpRememberA",
+      "$option = lpp_killaOssuaryOutHappy 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "lppKillaOssuaryHelpRememberB": [
+      "DialogOptionSelected",
+      "$option == lpp_killaHelpRememberB",
+      "$option = lpp_killaOssuaryOutMiddling 0\nFireBest DialogOptionSelected\n$player.luddicAttitudeAgnostic++",
+      ""
+    ],
+    "lppKillaDeathComesA": [
+      "DialogOptionSelected",
+      "$option == lpp_killaDeathComesA",
+      "$option = lpp_killaOssuaryOutSad 0\nFireBest DialogOptionSelected\n$player.luddicAttitudeAgnostic++",
+      ""
+    ],
+    "lppKillaDeathComesB": [
+      "DialogOptionSelected",
+      "$option == lpp_killaDeathComesB",
+      "$option = lpp_killaOssuaryOutSad 0\nFireBest DialogOptionSelected\n$player.luddicAttitudeAtheistic++",
+      ""
+    ],
+    "lppKillaDeathComesC": [
+      "DialogOptionSelected",
+      "$option == lpp_killaDeathComesC",
+      "$option = lpp_killaOssuaryOutSad 0\nFireBest DialogOptionSelected\n$player.luddicAttitudeCynical++",
+      ""
+    ],
+    "lppKillaWillRememberA": [
+      "DialogOptionSelected",
+      "$option == lpp_killaWillRememberA",
+      "$option = lpp_killaOssuaryOutMiddling 0\nFireBest DialogOptionSelected\n$player.luddicAttitudeAgnostic++",
+      ""
+    ],
+    "lppKillaWillRememberB": [
+      "DialogOptionSelected",
+      "$option == lpp_killaWillRememberB",
+      "$option = lpp_killaOssuaryOutMiddling 0\nFireBest DialogOptionSelected\n$player.luddicAttitudeAgnostic++",
+      ""
+    ],
+    "lppKillaWillRememberC": [
+      "DialogOptionSelected",
+      "$option == lpp_killaWillRememberC",
+      "$option = lpp_killaOssuaryOutHappy 0\nFireBest DialogOptionSelected\n$player.luddicAttitudeFaithful++",
+      ""
+    ],
+    "lppKillaOssuaryThousands2A": [
+      "DialogOptionSelected",
+      "$option == lpp_killaNoNumberA",
+      "$player.luddicAttitudeSecular++\n$option = lpp_killaOssuaryOutMiddling 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "lppKillaOssuaryThousands2B": [
+      "DialogOptionSelected",
+      "$option == lpp_killaNoNumberB",
+      "$player.luddicAttitudeAgnostic++\n$option = lpp_killaOssuaryOutMiddling 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "lppKillaOssuaryThousands2C": [
+      "DialogOptionSelected",
+      "$option == lpp_killaNoNumberC",
+      "$player.luddicAttitudeAtheistic++\n$option = lpp_killaOssuaryOutHappy 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "lppKillaOssuaryHelpAvenge": [
+      "DialogOptionSelected",
+      "$option == lpp_killaHelpAvenge",
+      "$player.luddicAttitudePather++\n$option = lpp_killaOssuaryOutSad 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "lppKillaOssuaryOutHappy": [
+      "DialogOptionSelected",
+      "$option == lpp_killaOssuaryOutHappy",
+      "$option = lpp_killaOssuaryOutDone 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "lppKillaOssuaryOutMiddling": [
+      "DialogOptionSelected",
+      "$option == lpp_killaOssuaryOutMiddling",
+      "$option = lpp_killaOssuaryOutDone 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "lppKillaOssuaryOutSad": [
+      "DialogOptionSelected",
+      "$option == lpp_killaOssuaryOutSad",
+      "$option = lpp_killaOssuaryOutDone 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "lppKillaOssuaryOutDone": [
+      "DialogOptionSelected",
+      "$option == lpp_killaOssuaryOutDone",
+      "",
+      "lpp_killaShrineStayAWhile:Stay a while\nlpp_killaShrineFirstLeaveStart:Return to your shuttle"
+    ],
+    "LKEvirensRaidJethro2": [
+      "DialogOptionSelected",
+      "$option == lke_virensRaidJethro2",
+      "",
+      "lke_virensRaidJethro2a:\"He met with Sedge.\"\nlke_virensRaidJethro3:Let him tell it"
+    ],
+    "LKEvirensRaidJethro2a": [
+      "DialogOptionSelected",
+      "$option == lke_virensRaidJethro2a",
+      "$option = lke_virensRaidJethro3 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensRaidJethro2b": [
+      "DialogOptionSelected",
+      "$option == lke_virensRaidJethro2a\n$player.shotSedge",
+      "$option = lke_virensRaidJethro3 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensRaidJethro2c": [
+      "DialogOptionSelected",
+      "$option == lke_virensRaidJethro2a\n$player.shotSedge\n$player.shotSedgeOutside",
+      "$option = lke_virensRaidJethro3 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensRaidJethro3a": [
+      "DialogOptionSelected",
+      "$option == lke_virensRaidJethro3",
+      "$option = lke_virensRaidJethro4\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensRaidJethro3b": [
+      "DialogOptionSelected",
+      "$option == lke_virensRaidJethro3\n$gotTea",
+      "$option = lke_virensRaidJethro4\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensRaidJethro3c": [
+      "DialogOptionSelected",
+      "$option == lke_virensRaidJethro3\n$gotTea\n$youPoured",
+      "$option = lke_virensRaidJethro4\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensRaidJethro4": [
+      "DialogOptionSelected",
+      "$option == lke_virensRaidJethro4",
+      "",
+      "lke_virensRaidJethro5:Continue"
+    ],
+    "BFFIulmusPrestartBornGood": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondMeBad",
+      "$player.ethosHumanitarian++\n$player.toldBornanewHeIsGoodGuy = true\n$option = bffi_ulmusPondLoadout1 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIulmusPrestartBornBad": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondYouBad",
+      "$global.bornanewBadBoy++\n$player.ethosRuthless++\n$player.toldBornanewHeIsBadGuy = true\n$option = bffi_ulmusPondLoadout1 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIulmusPrestartLoadout1": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondLoadout1",
+      "$option = bffi_ulmusPondLoadout2\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIulmusPrestartLoadout2a": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondLoadout2\n#$player.sdtu_weaponPistol",
+      "$option = bffi_ulmusPondLoadout2done\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIulmusPrestartLoadout2b": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondLoadout2\n$player.sdtu_weaponGrenade",
+      "$option = bffi_ulmusPondLoadout2done\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIulmusPrestartLoadout2c": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondLoadout2\n$player.sdtu_weaponKnife",
+      "$option = bffi_ulmusPondLoadout2done\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIulmusPrestartLoadout2d": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondLoadout2\n$player.sdtu_weaponSpray",
+      "$option = bffi_ulmusPondLoadout2done\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIulmusPrestartLoadout2e": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondLoadout2\n$player.sdtu_weaponWire",
+      "$option = bffi_ulmusPondLoadout2done\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIulmusPrestartLoadout2f": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondLoadout2\n$player.sdtu_weaponNone",
+      "$option = bffi_ulmusPondLoadout2done\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIulmusPrestartLoadout2g": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondLoadout2\n$player.sdtu_weaponSword",
+      "$option = bffi_ulmusPondLoadout2done\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFIulmusPrestartLoadout2done": [
+      "DialogOptionSelected",
+      "$option == bffi_ulmusPondLoadout2done",
+      "",
+      "bffi_ulmusStart:Continue"
+    ],
+    "ttli_noRepaymentMessageMajor": [
+      "DialogOptionSelected",
+      "CallEvent $global.ttli_unpaidEventRef isMajorLoan\n$option == ttli_continue2",
+      "CallEvent $global.ttli_unpaidEventRef noPaymentMessage\nAddText \"You recall the name immediately, as well as the ageless face of the Tri-Tachyon investor that appears on your screen. \\\"I'm disappointed\\\" is all $heOrShe says before the recording ends.\"",
+      "0:ttli_continue3:Continue"
+    ],
+    "GAFCSiyavongStonewall1mem": [
+      "DialogOptionSelected",
+      "$siyavongStonewall\n$player.isLeagueMember",
+      "unset $siyavongStonewall",
+      "cutCommLinkNoText:Cut the comm link"
+    ],
+    "GAFCSiyavongStonewall1": [
+      "DialogOptionSelected",
+      "$siyavongStonewall",
+      "unset $siyavongStonewall",
+      "cutCommLinkNoText:Cut the comm link"
+    ],
+    "raoNerieneSelWonA2": [
+      "DialogOptionSelected",
+      "$option == rao_nerieneSelWonA2",
+      "$option = rao_nerieneSelLeftA2 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "raoNerieneSelWonC2a": [
+      "DialogOptionSelected",
+      "$option == rao_nerieneSelWonC2a",
+      "",
+      "rao_nerieneSelWonC2a2a:\"I'll keep that in mind.\"\nrao_nerieneSelWonC2a2b:\"What's a 'pawn'?\""
+    ],
+    "raoNerieneSelWonC2a2a": [
+      "DialogOptionSelected",
+      "$option == rao_nerieneSelWonC2a2a",
+      "$option = rao_nerieneSelWonC3b 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "raoNerieneSelWonC2a2b": [
+      "DialogOptionSelected",
+      "$option == rao_nerieneSelWonC2a2b",
+      "$option = rao_nerieneSelWonC3b 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "raoNerieneSelWonC2b": [
+      "DialogOptionSelected",
+      "$option == rao_nerieneSelWonC2b",
+      "$player.ethosCocky++",
+      "rao_nerieneSelWonC3a:\"I'll watch my back.\"\nrao_nerieneSelWonC3b:\"I'll be sure to decline the next invitation to House Rao's seasonal ball.\"\nrao_nerieneSelWonC3c:\"'Perhaps'? I'm counting on it!\""
+    ],
+    "raoNerieneSelWonC3a": [
+      "DialogOptionSelected",
+      "$option == rao_nerieneSelWonC3a",
+      "$option = rao_nerieneSelLeftA2 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "raoNerieneSelWonC3b": [
+      "DialogOptionSelected",
+      "$option == rao_nerieneSelWonC3b",
+      "$option = rao_nerieneSelLeftA2 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "raoNerieneSelLeftAz2": [
+      "DialogOptionSelected",
+      "$option == rao_nerieneSelLeftAz2",
+      "$option = rao_nerieneSelLeftA2 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "raoNerieneSelLeftA2a": [
+      "DialogOptionSelected",
+      "$option == rao_nerieneSelLeftA2\n$player.soe_wasNiceToNeriene",
+      "",
+      "rao_nerieneConvOut2:\"Then she spoke to you... about me?\"\nrao_nerieneConvOut1:\"Not my concern.\""
+    ],
+    "raoNerieneSelLeftA2b": [
+      "DialogOptionSelected",
+      "$option == rao_nerieneSelLeftA2\n$player.soe_wasRudeToNeriene",
+      "",
+      "rao_nerieneConvOut0:\"Bad words?\"\nrao_nerieneConvOut1:\"Not my concern.\""
+    ],
+    "raoNerieneSelLeftA2bb": [
+      "DialogOptionSelected",
+      "$option == rao_nerieneSelLeftA2\n$player.soe_wasRudeToNeriene\n$leftB",
+      "",
+      "rao_nerieneConvOut0:\"Bad words?\"\nrao_nerieneConvOut1:\"Not my concern.\""
+    ],
+    "raoNerieneSelLeftA2c": [
+      "DialogOptionSelected",
+      "$option == rao_nerieneSelLeftA2\n!$player.soe_wasRudeToNeriene\n!$player.soe_wasNiceToNeriene",
+      "",
+      "rao_nerieneConvOut2:\"She spoke to you about... that evening?\"\nrao_nerieneConvOut1:\"Not my concern.\""
+    ],
+    "raoNerieneSelLeftB": [
+      "DialogOptionSelected",
+      "$option == rao_nerieneSelLeftB",
+      "$noPitch = true 0\n$leftB = true 0\n$option = rao_nerieneSelLeftA2 0\nFireBest DialogOptionSelected",
+      "rao_nerieneConvOut4:Continue"
+    ]
+  },
+  "publishers": {
+    "bffi_ulmusPondLoadout1": [],
+    "lke_virensRaidJethro2a": [
+      "LKEvirensRaidJethro2"
+    ],
+    "rao_nerieneSelWonC2a2a": [
+      "raoNerieneSelWonC2a"
+    ],
+    "rao_nerieneSelWonC2a2b": [
+      "raoNerieneSelWonC2a"
+    ],
+    "lpp_killaOssuaryOutHappy": [],
+    "lpp_killaOssuaryOutMiddling": [],
+    "lpp_killaOssuaryOutSad": [],
+    "bffi_ulmusPondLoadout2": [],
+    "lke_virensRaidJethro3": [
+      "LKEvirensRaidJethro2"
+    ],
+    "rao_nerieneSelWonC3b": [
+      "raoNerieneSelWonC2b"
+    ],
+    "lpp_killaOssuaryOutDone": [],
+    "bffi_ulmusPondLoadout2done": [],
+    "lke_virensRaidJethro4": [],
+    "rao_nerieneSelLeftA2": []
+  },
+  "refs": {
+    "bffi_ulmusPondLoadout1": [
+      "BFFIulmusPrestartBornGood",
+      "BFFIulmusPrestartBornBad"
+    ],
+    "lke_virensRaidJethro2a": [],
+    "rao_nerieneSelWonC2a2a": [],
+    "rao_nerieneSelWonC2a2b": [],
+    "lpp_killaOssuaryOutHappy": [
+      "lppKillaOssuaryHelpRememberA",
+      "lppKillaWillRememberC",
+      "lppKillaOssuaryThousands2C"
+    ],
+    "lpp_killaOssuaryOutMiddling": [
+      "lppKillaOssuaryHelpRememberB",
+      "lppKillaWillRememberA",
+      "lppKillaWillRememberB",
+      "lppKillaOssuaryThousands2A",
+      "lppKillaOssuaryThousands2B"
+    ],
+    "lpp_killaOssuaryOutSad": [
+      "lppKillaDeathComesA",
+      "lppKillaDeathComesB",
+      "lppKillaDeathComesC",
+      "lppKillaOssuaryHelpAvenge"
+    ],
+    "bffi_ulmusPondLoadout2": [
+      "BFFIulmusPrestartLoadout1"
+    ],
+    "lke_virensRaidJethro3": [
+      "LKEvirensRaidJethro2a",
+      "LKEvirensRaidJethro2b",
+      "LKEvirensRaidJethro2c"
+    ],
+    "rao_nerieneSelWonC3b": [
+      "raoNerieneSelWonC2a2a",
+      "raoNerieneSelWonC2a2b"
+    ],
+    "lpp_killaOssuaryOutDone": [
+      "lppKillaOssuaryOutHappy",
+      "lppKillaOssuaryOutMiddling",
+      "lppKillaOssuaryOutSad"
+    ],
+    "bffi_ulmusPondLoadout2done": [
+      "BFFIulmusPrestartLoadout2a",
+      "BFFIulmusPrestartLoadout2b",
+      "BFFIulmusPrestartLoadout2c",
+      "BFFIulmusPrestartLoadout2d",
+      "BFFIulmusPrestartLoadout2e",
+      "BFFIulmusPrestartLoadout2f",
+      "BFFIulmusPrestartLoadout2g"
+    ],
+    "lke_virensRaidJethro4": [
+      "LKEvirensRaidJethro3a",
+      "LKEvirensRaidJethro3b",
+      "LKEvirensRaidJethro3c"
+    ],
+    "rao_nerieneSelLeftA2": [
+      "raoNerieneSelWonA2",
+      "raoNerieneSelWonC3a",
+      "raoNerieneSelWonC3b",
+      "raoNerieneSelLeftAz2",
+      "raoNerieneSelLeftB"
+    ]
+  },
+  "stock_bodies": {
+    "lppKillaOssuaryOutHappy": "\"Yes,\" the curate says, and brings a hand down to squeeze your shoulder, \"Yes,\" he says again, and you can hear the smile in his voice.\n\nThen, without a word, he disappears into some shadowy corridor.",
+    "lppKillaOssuaryOutMiddling": "The curate thinks for a moment, then comes to a conclusion. \"You will,\" he says, and brings a hand down to squeeze your shoulder, \"Yes,\" he says again, and you can hear the start of a smile in his voice.\n\nThen, without a word, he disappears into some shadowy corridor.",
+    "lppKillaOssuaryOutSad": "The curate simply looks at you, then, you think, shakes his head. \"Contemplate,\" he says finally.\n\nWith that said, and nothing else, he disappears into some shadowy corridor.",
+    "lppKillaOssuaryOutDone": "You are left among the dead. The webs of ash hanging in the air twitch and flow as movement elsewhere in the labyrinth triggers minor fluctuations in the standing electrostatic charge.",
+    "LKEvirensRaidJethro2a": "He raises an eyebrow. \"Yes. He met with Sedge. I did not know this when he came here, but it was soon confirmed by my people.\"",
+    "LKEvirensRaidJethro2b": "He raises an eyebrow. \"Yes. He met with Sedge. The man you shot in the back, in a teahouse catering to spacers.\"\n\nVirens doesn't seem to infuse his last words with any particular judgment.",
+    "LKEvirensRaidJethro2c": "He raises an eyebrow. \"Yes. He met with Sedge. The man you... saw dead in the alley behind a teahouse catering to spacers.\"\n\nVirens doesn't seem to infuse his last words with any particular judgment.",
+    "LKEvirensRaidJethro3a": "\"I invited Bornanew for tea.\" He pauses, \"You could learn much from the hospitality of the Luddic Faithful.\"",
+    "LKEvirensRaidJethro3b": "\"I invited Bornanew for tea.\" He pauses, \"My hospitality was not quite like yours. We do things differently among the Faithful.\"",
+    "LKEvirensRaidJethro3c": "\"I invited Bornanew for tea.\" He pauses, \"Much like you have invited me, though I must confess that my 'invitation' was gentler by far.\"",
+    "LKEvirensRaidJethro4": "\"Anyway; we spoke. He told me why he came to Mazalot - the real reason - and who sent him.\" He gives you a moment to take that in. \"I did not offer him employment in any respect. Nor, as it happens, did he want it.\"",
+    "BFFIulmusPrestartLoadout1": "Your personal security team has been briefed, and are dressed as a mix of common spacers, local techs, and Luddic laborers. Their arsenal is multitude and well-concealed.",
+    "BFFIulmusPrestartLoadout2a": "Your own hand finds your trusty sidearm, a matte polycarbonate pistol. An ideal firearm for use in tight spaces, its mass rests securely in your holster.",
+    "BFFIulmusPrestartLoadout2b": "You, of course, have your clutch of devilish little grenades built to resist milliradar detection. Fearful and unexpected, they trigger with a practiced twitch from your hand.",
+    "BFFIulmusPrestartLoadout2c": "And you have hidden a vicious ceramic vibroknife on your person. It is not a tool to be underestimated, for when deployed by surprise it can even disable light power-armored opponents.",
+    "BFFIulmusPrestartLoadout2d": "You are protected by a subtler weapon, a tiny capsule of spray-poison within your cuff. Hold your breath as it is deployed with a casual wave, and the target next to you will simply die as if of a massive, unexpected heart-attack.",
+    "BFFIulmusPrestartLoadout2e": "You, of course, have a monomolecular wire hidden in a false fingertip, ready to deploy into an invisible cutting edge with but a short, sharp twist. It is a venerable weapon favored by assassins of a certain class.",
+    "BFFIulmusPrestartLoadout2f": "You, of course, need trust nothing more than your limbs. Starship combat is mass and energy applied at scale; absurdly reduced to the scale of the human body, the mechanics applied are not completely dissimilar.",
+    "BFFIulmusPrestartLoadout2g": "Your hand finds the hilt of your officers' sword at your side, the mass of a steel blade a comfort shared with warriors dating to the primitive conflicts of Old Earth.",
+    "BFFIulmusPrestartLoadout2done": "",
+    "raoNerieneSelWonC2a2a": "He waits a moment, his look grim. As if he might say more. But he holds back, quite deliberately.",
+    "raoNerieneSelWonC2a2b": "\"Someone easily spent when the cost is dear,\" he says. \"They are not generally aware of their status.\"\n\nHe waits out the moment, his look grim. As if he might say more. But he holds back, quite deliberately.",
+    "raoNerieneSelWonC3b": "He laughs. \"Even with Augusta doing her best to spoil it, I recall such times at House Rao fondly. Setting aside the unpleasantness, I'm sure there was some proper revelry.\"",
+    "raoNerieneSelLeftA2a": "He pauses. \"At least, that is how Neriene described it.\"\n\nHe's watching you closely.",
+    "raoNerieneSelLeftA2b": "He pauses a moment. \"Though Neriene doesn't quite see it that way. She had... some words.\"",
+    "raoNerieneSelLeftA2bb": "He pauses a moment. \"And about you- Neriene was not entirely forthcoming. She had... words.\"",
+    "raoNerieneSelLeftA2c": "He pauses. \"At least, that is how Neriene described it.\""
+  },
+  "base_bodies": {
+    "lppKillaOssuaryOutHappy": "\"Yes,\" the curate says, and brings a hand down to squeeze your shoulder, \"Yes,\" he says again, and you can hear the smile in his voice.\n\nThen, without a word, he disappears into some shadowy corridor.",
+    "lppKillaOssuaryOutMiddling": "The curate thinks for a moment, then comes to a conclusion. \"You will,\" he says, and brings a hand down to squeeze your shoulder, \"Yes,\" he says again, and you can hear the start of a smile in his voice.\n\nThen, without a word, he disappears into some shadowy corridor.",
+    "lppKillaOssuaryOutSad": "The curate simply looks at you, then, you think, shakes his head. \"Contemplate,\" he says finally.\n\nWith that said, and nothing else, he disappears into some shadowy corridor.",
+    "lppKillaOssuaryOutDone": "你被留在了茫茫死者之中。这幽幽曲径间的静电荷经久不散，每当它们产生一丝微不可查的涨落，空中悬浮的灰烬便如水网般流转不息。",
+    "LKEvirensRaidJethro2a": "He raises an eyebrow. \"Yes. He met with Sedge. I did not know this when he came here, but it was soon confirmed by my people.\"",
+    "LKEvirensRaidJethro2b": "He raises an eyebrow. \"Yes. He met with Sedge. The man you shot in the back, in a teahouse catering to spacers.\"\n\nVirens doesn't seem to infuse his last words with any particular judgment.",
+    "LKEvirensRaidJethro2c": "He raises an eyebrow. \"Yes. He met with Sedge. The man you... saw dead in the alley behind a teahouse catering to spacers.\"\n\nVirens doesn't seem to infuse his last words with any particular judgment.",
+    "LKEvirensRaidJethro3a": "\"我邀请 Bornanew 来喝过茶。\" 他顿了顿，\"你可以多学学卢德信徒的好客。\"",
+    "LKEvirensRaidJethro3b": "\"我邀请 Bornanew 来喝过茶。\" 他顿了顿，\"我这里的招待与你的不同，信徒之间的规矩是不一样的。\"",
+    "LKEvirensRaidJethro3c": "\"我邀请 Bornanew 来喝过茶。\" 他顿了顿，\"就像你邀请我一样，但是我得承认我的 '邀请' 要温柔得多。\"",
+    "LKEvirensRaidJethro4": "\"不管怎样，我们谈过了。他告诉了我他为什么来到了 Mazalot —— 他真正的目的 —— 还有谁派他来的。\" 他给了你一点时间来理解。\"我并没有给他任何活计。碰巧的是，他也没有开口要。\"",
+    "BFFIulmusPrestartLoadout1": "Your personal security team has been briefed, and are dressed as a mix of common spacers, local techs, and Luddic laborers. Their arsenal is multitude and well-concealed.",
+    "BFFIulmusPrestartLoadout2a": "你伸手握住腰间那把得心应手的随身武器 —— 一把哑光聚碳酸酯材质的手枪。这枪特别适合在狭窄空间内使用，此刻正稳稳地嵌在枪套里。",
+    "BFFIulmusPrestartLoadout2b": "当然，你还揣着几枚小巧却致命的特制手雷，这种手雷能躲开毫米波雷达的探测。只需你手指熟练一动，它们便会出其不意地引爆，叫人防不胜防。",
+    "BFFIulmusPrestartLoadout2c": "你身上还藏着一把锋利无比的高周波陶瓷匕首。这绝非一把可以小觑的武器 —— 一旦出其不意地用出，即便是身着轻型动力装甲的对手，也能被它一击制伏。",
+    "BFFIulmusPrestartLoadout2d": "你还藏着一件更隐蔽的武器 —— 袖口处的一个微型毒液喷雾胶囊。只需不动声色地挥下手，同时屏住呼吸，身旁的目标便会当场毙命，仿佛死于一场突发的急性心脏病。",
+    "BFFIulmusPrestartLoadout2e": "当然，你的仿生指尖里还藏着一根单分子丝 —— 只需短促而用力地一转，它就能伸展开来，化作一道无形的利刃。这是一件备受刺客青睐的经典武器。",
+    "BFFIulmusPrestartLoadout2f": "当然，你最该信任的，莫过于自己的四肢。星舰的战斗，本质是宏观层面的质量与能量运用；而将这套运作机制缩小到人类躯体的尺度，二者的原理也并非全然不同。",
+    "BFFIulmusPrestartLoadout2g": "你伸手握住腰间的军官佩剑剑柄，钢制剑身沉甸甸的分量，恰似一份自旧地球原始冲突起，便为历代战士所共有的慰藉。",
+    "BFFIulmusPrestartLoadout2done": "",
+    "GAFCSiyavongStonewall1mem": "\"$PlayerSirOrMadam ，我对您作为 $player.theFactionName 行政领袖的职务抱有最高的敬意，该成员政体在 英仙座联盟 中享有良好的声誉。若您希望就涉及特定关注对象的情报事务与 英仙座联盟 舰队情报部进行正式协调，那么我必须指引您通过官方渠道进行办理。\"\n\nSiyavong 模仿出的礼貌而官僚化的 \"不予协助\" 姿态可谓完美。他正在搪塞推诿。\n\n他刻意停顿片刻，补充道：\"若我通过非正式渠道讨论可能涉及机密的事务，将严重违反规程。\"",
+    "GAFCSiyavongStonewall1": "\"恐怕我不知道你在说什么。\"\n\nSiyavong 看着你，打着官腔装糊涂，那故作殷勤的做派简直无懈可击。\n\n\"如果你想报告跨势力的犯罪，或在当地政体中涉及非 英仙座联盟 成员国公民的犯罪，我可以把你转给适当的联系人。\"\n\n无论你怎么试探，他都在搪塞。而且他还很擅长这个。",
+    "raoNerieneSelWonC2a2a": "He waits a moment, his look grim. As if he might say more. But he holds back, quite deliberately.",
+    "raoNerieneSelWonC2a2b": "\"Someone easily spent when the cost is dear,\" he says. \"They are not generally aware of their status.\"\n\nHe waits out the moment, his look grim. As if he might say more. But he holds back, quite deliberately.",
+    "raoNerieneSelWonC3b": "他笑了起来。\"就算 Augusta 竭尽全力搞破坏，我仍然怀念在 Rao 家族的那些时光。抛开那些不愉快的事，我确信当时也曾有过真正的欢宴。\"",
+    "raoNerieneSelLeftA2a": "他顿了顿。\"至少，Neriene 是这么描述的。\"\n\n他正仔细观察着你。",
+    "raoNerieneSelLeftA2b": "他停顿片刻。\"不过 Neriene 并不完全这么看。她有些...意见。\"",
+    "raoNerieneSelLeftA2bb": "他停顿片刻。\"至于你 —— Neriene 并没有完全坦白。她有些...意见。\"",
+    "raoNerieneSelLeftA2c": "他顿了顿。\"至少，Neriene 是这么描述的。\""
+  },
+  "carried": {
+    "LKEvirensRaidJethro3a": "\"我邀请 Bornanew 来喝过茶。\" 他顿了顿，\"你可以多学学卢德信徒的好客。\"",
+    "LKEvirensRaidJethro3b": "\"我邀请 Bornanew 来喝过茶。\" 他顿了顿，\"我这里的招待与你的不同，信徒之间的规矩是不一样的。\"",
+    "LKEvirensRaidJethro3c": "\"我邀请 Bornanew 来喝过茶。\" 他顿了顿，\"就像你邀请我一样，但是我得承认我的 '邀请' 要温柔得多。\"",
+    "BFFIulmusPrestartLoadout2a": "你伸手握住腰间那把得心应手的随身武器 —— 一把哑光聚碳酸酯材质的手枪。这枪特别适合在狭窄空间内使用，此刻正稳稳地嵌在枪套里。",
+    "BFFIulmusPrestartLoadout2b": "当然，你还揣着几枚小巧却致命的特制手雷，这种手雷能躲开毫米波雷达的探测。只需你手指熟练一动，它们便会出其不意地引爆，叫人防不胜防。",
+    "BFFIulmusPrestartLoadout2c": "你身上还藏着一把锋利无比的高周波陶瓷匕首。这绝非一把可以小觑的武器 —— 一旦出其不意地用出，即便是身着轻型动力装甲的对手，也能被它一击制伏。",
+    "BFFIulmusPrestartLoadout2d": "你还藏着一件更隐蔽的武器 —— 袖口处的一个微型毒液喷雾胶囊。只需不动声色地挥下手，同时屏住呼吸，身旁的目标便会当场毙命，仿佛死于一场突发的急性心脏病。",
+    "BFFIulmusPrestartLoadout2e": "当然，你的仿生指尖里还藏着一根单分子丝 —— 只需短促而用力地一转，它就能伸展开来，化作一道无形的利刃。这是一件备受刺客青睐的经典武器。",
+    "BFFIulmusPrestartLoadout2f": "当然，你最该信任的，莫过于自己的四肢。星舰的战斗，本质是宏观层面的质量与能量运用；而将这套运作机制缩小到人类躯体的尺度，二者的原理也并非全然不同。",
+    "BFFIulmusPrestartLoadout2g": "你伸手握住腰间的军官佩剑剑柄，钢制剑身沉甸甸的分量，恰似一份自旧地球原始冲突起，便为历代战士所共有的慰藉。",
+    "raoNerieneSelWonC3b": "他笑了起来。\"就算 Augusta 竭尽全力搞破坏，我仍然怀念在 Rao 家族的那些时光。抛开那些不愉快的事，我确信当时也曾有过真正的欢宴。\""
+  }
+}

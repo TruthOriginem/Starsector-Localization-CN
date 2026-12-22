@@ -202,7 +202,12 @@
     "type": "json",
     "path": "data/config/planets.json",
     "text_paths": [
-      "$.*.name"
+      "$.*.name",
+      "$.arid.aOrAn",
+      "$.ice_giant.aOrAn",
+      "$.irradiated.aOrAn",
+      "$.star_orange.aOrAn",
+      "$.star_orange_giant.aOrAn"
     ]
   },
   {
@@ -239,7 +244,12 @@
     "path": "data/strings/tooltips.json",
     "text_paths": [
       "$.*.*.title",
-      "$.*.*.body"
+      "$.*.*.body",
+      "$.logistics.credits",
+      "$.logistics.crew",
+      "$.logistics.marines",
+      "$.misc.jumpPointNormal",
+      "$.misc.jumpPointStar"
     ]
   },
   {
@@ -261,7 +271,8 @@
     "type": "json",
     "path": "data/missions/*/descriptor.json",
     "text_paths": [
-      "$.title"
+      "$.title",
+      "$.difficulty"
     ],
     "combined_output": "data/missions/mission_descriptor_combined.json"
   },

@@ -1,0 +1,520 @@
+{
+  "roots": {
+    "LKEvirensStartA": {
+      "target": "LKEvirensConvOpts",
+      "market": "mazalot",
+      "anchors": [
+        "LKEshuttleToVirens"
+      ]
+    },
+    "LKEvirensKillSedgeBrute2A": {
+      "target": "LKEvirensConvOpts",
+      "market": "mazalot",
+      "anchors": [
+        "LKEshuttleToVirens"
+      ]
+    },
+    "LKEvirensKillSedgeBrute2B-A": {
+      "target": "LKEvirensConvOpts",
+      "market": "mazalot",
+      "anchors": [
+        "LKEshuttleToVirens"
+      ]
+    },
+    "LKEvirensKillSedgeBrute2B-B": {
+      "target": "LKEvirensConvOpts",
+      "market": "mazalot",
+      "anchors": [
+        "LKEshuttleToVirens"
+      ]
+    },
+    "LKEvirensKillSedgePurity2bL": {
+      "target": "LKEvirensConvOpts",
+      "market": "mazalot",
+      "anchors": [
+        "LKEshuttleToVirens"
+      ]
+    },
+    "anhCantinaFeelings2": {
+      "target": "anhCantinaAskHubOptions",
+      "market": "asharu",
+      "anchors": [
+        "anhCantinaStartInBar",
+        "devAnhStartOption"
+      ]
+    },
+    "anhCantinaRobot1": {
+      "target": "anhCantinaAskHubOptions",
+      "market": "asharu",
+      "anchors": [
+        "anhCantinaStartInBar",
+        "devAnhStartOption"
+      ]
+    },
+    "anhCantinaRobot3": {
+      "target": "anhCantinaAskHubOptions",
+      "market": "asharu",
+      "anchors": [
+        "anhCantinaStartInBar",
+        "devAnhStartOption"
+      ]
+    },
+    "anhCantinaRobot4": {
+      "target": "anhCantinaAskHubOptions",
+      "market": "asharu",
+      "anchors": [
+        "anhCantinaStartInBar",
+        "devAnhStartOption"
+      ]
+    },
+    "anhCantinaRobot5": {
+      "target": "anhCantinaAskHubOptions",
+      "market": "asharu",
+      "anchors": [
+        "anhCantinaStartInBar",
+        "devAnhStartOption"
+      ]
+    }
+  },
+  "parents_by_market": {
+    "mazalot": {
+      "LKEvirensStartA": [
+        "LKEvirensStart0a",
+        "LKEvirensStart0b"
+      ],
+      "LKEvirensStart0a": [
+        "LKEvirensStart"
+      ],
+      "LKEvirensStart0b": [
+        "LKEvirensStart"
+      ],
+      "LKEvirensStart": [
+        "LKEshuttleToVirens3"
+      ],
+      "LKEshuttleToVirens3": [
+        "LKEshuttleToVirens2b",
+        "LKEvirensGunCheckA"
+      ],
+      "LKEshuttleToVirens2b": [
+        "LKEshuttleToVirens2"
+      ],
+      "LKEvirensGunCheckA": [
+        "LKEshuttleToVirens2a"
+      ],
+      "LKEshuttleToVirens2": [
+        "LKEshuttleToVirens1"
+      ],
+      "LKEshuttleToVirens2a": [
+        "LKEshuttleToVirens2"
+      ],
+      "LKEshuttleToVirens1": [
+        "LKEshuttleToVirens"
+      ],
+      "LKEshuttleToVirens": [],
+      "LKEvirensKillSedgeBrute2A": [
+        "LKEvirensKillSedgeBrute",
+        "LKEvirensKillSedgeBruteL"
+      ],
+      "LKEvirensKillSedgeBrute": [
+        "LKEvirensAskWhyKillSedgeLieOpts",
+        "LKEvirensAskWhyKillSedgeTruOpts"
+      ],
+      "LKEvirensKillSedgeBruteL": [
+        "LKEvirensAskWhyKillSedgeLieOpts",
+        "LKEvirensAskWhyKillSedgeTruOpts"
+      ],
+      "LKEvirensAskWhyKillSedgeLieOpts": [
+        "LKEvirensWhyKillSedgeLies"
+      ],
+      "LKEvirensAskWhyKillSedgeTruOpts": [
+        "LKEvirensWhyKillSedge",
+        "LKEvirensWhyKillSedgeTruths"
+      ],
+      "LKEvirensWhyKillSedgeLies": [
+        "LKEvirensAskWhyKillSedgeTruOpts"
+      ],
+      "LKEvirensWhyKillSedge": [
+        "LKEvirensAskSidearm",
+        "LKEvirensPoliteSedgeMoreA",
+        "LKEvirensPoliteSedgeMoreB",
+        "LKEvirensPoliteSedgeMoreC"
+      ],
+      "LKEvirensWhyKillSedgeTruths": [
+        "LKEvirensAskWhyKillSedgeLieOpts"
+      ],
+      "LKEvirensAskSidearm": [
+        "LKEvirensConvOptC"
+      ],
+      "LKEvirensPoliteSedgeMoreA": [
+        "LKEvirensPoliteSedge",
+        "LKEvirensPoliteSedgeDidntShoot"
+      ],
+      "LKEvirensPoliteSedgeMoreB": [
+        "LKEvirensPoliteSedge",
+        "LKEvirensPoliteSedgeDidntShoot"
+      ],
+      "LKEvirensPoliteSedgeMoreC": [
+        "LKEvirensPoliteSedge",
+        "LKEvirensPoliteSedgeDidntShoot"
+      ],
+      "LKEvirensConvOptC": [
+        "LKEvirensStartA",
+        "LKEvirensStartB",
+        "LKEvirensWhyInvite",
+        "LKEvirensPoliteSedgeMoreD",
+        "LKEvirensKillSedgeOut",
+        "LKEvirensKillSedgeBrute2A",
+        "LKEvirensKillSedgeBrute2B-A",
+        "LKEvirensKillSedgeBrute2B-B",
+        "LKEvirensKillSedgeBrute2C2",
+        "LKEvirensKillSedgePurity2bL",
+        "LKEvirensKillSedgePurity2b"
+      ],
+      "LKEvirensPoliteSedge": [
+        "LKEvirensConvOptD"
+      ],
+      "LKEvirensPoliteSedgeDidntShoot": [
+        "LKEvirensConvOptD"
+      ],
+      "LKEvirensStartB": [
+        "LKEvirensStart0a",
+        "LKEvirensStart0b"
+      ],
+      "LKEvirensWhyInvite": [
+        "LKEvirensConvOptB"
+      ],
+      "LKEvirensPoliteSedgeMoreD": [
+        "LKEvirensAskSidearm",
+        "LKEvirensPoliteSedgeMoreA",
+        "LKEvirensPoliteSedgeMoreB",
+        "LKEvirensPoliteSedgeMoreC"
+      ],
+      "LKEvirensKillSedgeOut": [
+        "LKEvirensKillSedgeAntiAntiTechA",
+        "LKEvirensKillSedgeAntiAntiTechB",
+        "LKEvirensKillSedgeAntiAntiTechC",
+        "LKEvirensKillSedgeBrute",
+        "LKEvirensKillSedgeBrute2B",
+        "LKEvirensKillSedgeBrute2C",
+        "LKEvirensKillSedgeBruteL",
+        "LKEvirensKillSedgeDidntLike",
+        "LKEvirensKillSedgeDidntLikeL",
+        "LKEvirensKillSedgeKilledMe",
+        "LKEvirensKillSedgeKilledMe3",
+        "LKEvirensKillSedgeKilledMeL",
+        "LKEvirensKillSedgePurity",
+        "LKEvirensKillSedgePurityL",
+        "LKEvirensKillSedgeTea2"
+      ],
+      "LKEvirensKillSedgeBrute2B-A": [
+        "LKEvirensKillSedgeBrute2B"
+      ],
+      "LKEvirensKillSedgeBrute2B-B": [
+        "LKEvirensKillSedgeBrute2B"
+      ],
+      "LKEvirensKillSedgeBrute2C2": [
+        "LKEvirensKillSedgeBrute2C"
+      ],
+      "LKEvirensKillSedgePurity2bL": [
+        "LKEvirensKillSedgePurity",
+        "LKEvirensKillSedgePurity2a",
+        "LKEvirensKillSedgePurityL"
+      ],
+      "LKEvirensKillSedgePurity2b": [
+        "LKEvirensKillSedgePurity",
+        "LKEvirensKillSedgePurity2a",
+        "LKEvirensKillSedgePurityL"
+      ],
+      "LKEvirensConvOptD": [
+        "LKEvirensStartA",
+        "LKEvirensStartB",
+        "LKEvirensWhyInvite",
+        "LKEvirensPoliteSedgeMoreD",
+        "LKEvirensKillSedgeOut",
+        "LKEvirensKillSedgeBrute2A",
+        "LKEvirensKillSedgeBrute2B-A",
+        "LKEvirensKillSedgeBrute2B-B",
+        "LKEvirensKillSedgeBrute2C2",
+        "LKEvirensKillSedgePurity2bL",
+        "LKEvirensKillSedgePurity2b"
+      ],
+      "LKEvirensConvOptB": [
+        "LKEvirensStartA",
+        "LKEvirensStartB",
+        "LKEvirensWhyInvite",
+        "LKEvirensPoliteSedgeMoreD",
+        "LKEvirensKillSedgeOut",
+        "LKEvirensKillSedgeBrute2A",
+        "LKEvirensKillSedgeBrute2B-A",
+        "LKEvirensKillSedgeBrute2B-B",
+        "LKEvirensKillSedgeBrute2C2",
+        "LKEvirensKillSedgePurity2bL",
+        "LKEvirensKillSedgePurity2b"
+      ],
+      "LKEvirensKillSedgeAntiAntiTechA": [
+        "LKEvirensKillSedgeAntiAntiTech",
+        "LKEvirensKillSedgeAntiAntiTechL",
+        "LKEvirensKillSedgePather",
+        "LKEvirensKillSedgePatherL"
+      ],
+      "LKEvirensKillSedgeAntiAntiTechB": [
+        "LKEvirensKillSedgeAntiAntiTech",
+        "LKEvirensKillSedgeAntiAntiTechL",
+        "LKEvirensKillSedgePather",
+        "LKEvirensKillSedgePatherL"
+      ],
+      "LKEvirensKillSedgeAntiAntiTechC": [
+        "LKEvirensKillSedgeAntiAntiTech",
+        "LKEvirensKillSedgeAntiAntiTechL",
+        "LKEvirensKillSedgePather",
+        "LKEvirensKillSedgePatherL"
+      ],
+      "LKEvirensKillSedgeBrute2B": [
+        "LKEvirensKillSedgeBrute",
+        "LKEvirensKillSedgeBruteL"
+      ],
+      "LKEvirensKillSedgeBrute2C": [
+        "LKEvirensKillSedgeBrute",
+        "LKEvirensKillSedgeBruteL"
+      ],
+      "LKEvirensKillSedgeDidntLike": [
+        "LKEvirensAskWhyKillSedgeLieOpts",
+        "LKEvirensAskWhyKillSedgeTfilter0",
+        "LKEvirensAskWhyKillSedgeTruOpts"
+      ],
+      "LKEvirensKillSedgeDidntLikeL": [
+        "LKEvirensAskWhyKillSedgeLieOpts",
+        "LKEvirensAskWhyKillSedgeTfilter0",
+        "LKEvirensAskWhyKillSedgeTruOpts"
+      ],
+      "LKEvirensKillSedgeKilledMe": [
+        "LKEvirensAskWhyKillSedgeLieOpts",
+        "LKEvirensAskWhyKillSedgeTruOpts"
+      ],
+      "LKEvirensKillSedgeKilledMe3": [
+        "LKEvirensKillSedgeKilledMe2",
+        "LKEvirensKillSedgeKilledMe2b"
+      ],
+      "LKEvirensKillSedgeKilledMeL": [
+        "LKEvirensAskWhyKillSedgeLieOpts",
+        "LKEvirensAskWhyKillSedgeTruOpts"
+      ],
+      "LKEvirensKillSedgePurity": [
+        "LKEvirensAskWhyKillSedgeLieOpts",
+        "LKEvirensAskWhyKillSedgeTfilter3",
+        "LKEvirensAskWhyKillSedgeTruOpts"
+      ],
+      "LKEvirensKillSedgePurityL": [
+        "LKEvirensAskWhyKillSedgeLieOpts",
+        "LKEvirensAskWhyKillSedgeTfilter3",
+        "LKEvirensAskWhyKillSedgeTruOpts"
+      ],
+      "LKEvirensKillSedgeTea2": [
+        "LKEvirensKillSedgeTea"
+      ],
+      "LKEvirensKillSedgePurity2a": [
+        "LKEvirensKillSedgePurity",
+        "LKEvirensKillSedgePurityL"
+      ],
+      "LKEvirensKillSedgeAntiAntiTech": [
+        "LKEvirensAskWhyKillSedgeLieOpts",
+        "LKEvirensAskWhyKillSedgeTfilter2",
+        "LKEvirensAskWhyKillSedgeTfilter4",
+        "LKEvirensAskWhyKillSedgeTruOpts"
+      ],
+      "LKEvirensKillSedgeAntiAntiTechL": [
+        "LKEvirensAskWhyKillSedgeLieOpts",
+        "LKEvirensAskWhyKillSedgeTfilter2",
+        "LKEvirensAskWhyKillSedgeTfilter4",
+        "LKEvirensAskWhyKillSedgeTruOpts"
+      ],
+      "LKEvirensKillSedgePather": [
+        "LKEvirensAskWhyKillSedgeLfilter1",
+        "LKEvirensAskWhyKillSedgeLieOpts",
+        "LKEvirensAskWhyKillSedgeTfilter2",
+        "LKEvirensAskWhyKillSedgeTruOpts"
+      ],
+      "LKEvirensKillSedgePatherL": [
+        "LKEvirensAskWhyKillSedgeLfilter1",
+        "LKEvirensAskWhyKillSedgeLieOpts",
+        "LKEvirensAskWhyKillSedgeTfilter2",
+        "LKEvirensAskWhyKillSedgeTruOpts"
+      ],
+      "LKEvirensAskWhyKillSedgeTfilter0": [
+        "LKEvirensWhyKillSedge",
+        "LKEvirensWhyKillSedgeTruths"
+      ],
+      "LKEvirensKillSedgeKilledMe2": [
+        "LKEvirensKillSedgeDidntLike",
+        "LKEvirensKillSedgeDidntLikeL",
+        "LKEvirensKillSedgeKilledMe",
+        "LKEvirensKillSedgeKilledMeL"
+      ],
+      "LKEvirensKillSedgeKilledMe2b": [
+        "LKEvirensKillSedgeTea2"
+      ],
+      "LKEvirensAskWhyKillSedgeTfilter3": [
+        "LKEvirensWhyKillSedge",
+        "LKEvirensWhyKillSedgeTruths"
+      ],
+      "LKEvirensKillSedgeTea": [
+        "LKEvirensAskWhyKillSedgeTfilter1",
+        "LKEvirensAskWhyKillSedgeTruOpts"
+      ],
+      "LKEvirensAskWhyKillSedgeTfilter2": [
+        "LKEvirensWhyKillSedge",
+        "LKEvirensWhyKillSedgeTruths"
+      ],
+      "LKEvirensAskWhyKillSedgeTfilter4": [
+        "LKEvirensWhyKillSedge",
+        "LKEvirensWhyKillSedgeTruths"
+      ],
+      "LKEvirensAskWhyKillSedgeLfilter1": [
+        "LKEvirensWhyKillSedgeLies"
+      ],
+      "LKEvirensAskWhyKillSedgeTfilter1": [
+        "LKEvirensWhyKillSedge",
+        "LKEvirensWhyKillSedgeTruths"
+      ]
+    },
+    "asharu": {
+      "anhCantinaFeelings2": [
+        "anhCantinaFeelings",
+        "anhCantinaFeelings1"
+      ],
+      "anhCantinaFeelings": [
+        "anhCantinaAskFeelings"
+      ],
+      "anhCantinaFeelings1": [
+        "anhCantinaFeelings"
+      ],
+      "anhCantinaAskFeelings": [
+        "anhCantinaAskStart",
+        "anhCantinaAuthorities",
+        "anhCantinaKnowMore",
+        "anhCantinaDontLookTerrorists",
+        "anhCantinaChargeMore",
+        "anhCantinaFeelings2",
+        "anhCantinaRobot1",
+        "anhCantinaRobot3",
+        "anhCantinaRobot4",
+        "anhCantinaRobot5"
+      ],
+      "anhCantinaAskStart": [
+        "anhCantinaStartInBar",
+        "devAnhStartOption"
+      ],
+      "anhCantinaAuthorities": [
+        "anhCantinaTransport"
+      ],
+      "anhCantinaKnowMore": [
+        "anhCantinaAskTerroristB",
+        "anhCantinaKnowMore0"
+      ],
+      "anhCantinaDontLookTerrorists": [
+        "anhCantinaAskTerroristD"
+      ],
+      "anhCantinaChargeMore": [
+        "anhCantinaAskTerroristC"
+      ],
+      "anhCantinaRobot1": [
+        "anhCantinaRobot"
+      ],
+      "anhCantinaRobot3": [
+        "anhCantinaRobot2"
+      ],
+      "anhCantinaRobot4": [
+        "anhCantinaRobot2"
+      ],
+      "anhCantinaRobot5": [
+        "anhCantinaRobot2"
+      ],
+      "anhCantinaStartInBar": [],
+      "devAnhStartOption": [],
+      "anhCantinaTransport": [
+        "anhCantinaAskTransport"
+      ],
+      "anhCantinaAskTerroristB": [
+        "anhCantinaAskStart",
+        "anhCantinaAuthorities",
+        "anhCantinaKnowMore",
+        "anhCantinaDontLookTerrorists",
+        "anhCantinaChargeMore",
+        "anhCantinaFeelings2",
+        "anhCantinaRobot1",
+        "anhCantinaRobot3",
+        "anhCantinaRobot4",
+        "anhCantinaRobot5"
+      ],
+      "anhCantinaKnowMore0": [
+        "anhCantinaAskTerroristA"
+      ],
+      "anhCantinaAskTerroristD": [
+        "anhCantinaAskStart",
+        "anhCantinaAuthorities",
+        "anhCantinaKnowMore",
+        "anhCantinaDontLookTerrorists",
+        "anhCantinaChargeMore",
+        "anhCantinaFeelings2",
+        "anhCantinaRobot1",
+        "anhCantinaRobot3",
+        "anhCantinaRobot4",
+        "anhCantinaRobot5"
+      ],
+      "anhCantinaAskTerroristC": [
+        "anhCantinaAskStart",
+        "anhCantinaAuthorities",
+        "anhCantinaKnowMore",
+        "anhCantinaDontLookTerrorists",
+        "anhCantinaChargeMore",
+        "anhCantinaFeelings2",
+        "anhCantinaRobot1",
+        "anhCantinaRobot3",
+        "anhCantinaRobot4",
+        "anhCantinaRobot5"
+      ],
+      "anhCantinaRobot": [
+        "anhCantinaAskRobot"
+      ],
+      "anhCantinaRobot2": [
+        "anhCantinaRobot"
+      ],
+      "anhCantinaAskTransport": [
+        "anhCantinaAskStart",
+        "anhCantinaAuthorities",
+        "anhCantinaKnowMore",
+        "anhCantinaDontLookTerrorists",
+        "anhCantinaChargeMore",
+        "anhCantinaFeelings2",
+        "anhCantinaRobot1",
+        "anhCantinaRobot3",
+        "anhCantinaRobot4",
+        "anhCantinaRobot5"
+      ],
+      "anhCantinaAskTerroristA": [
+        "anhCantinaAskStart",
+        "anhCantinaAuthorities",
+        "anhCantinaKnowMore",
+        "anhCantinaDontLookTerrorists",
+        "anhCantinaChargeMore",
+        "anhCantinaFeelings2",
+        "anhCantinaRobot1",
+        "anhCantinaRobot3",
+        "anhCantinaRobot4",
+        "anhCantinaRobot5"
+      ],
+      "anhCantinaAskRobot": [
+        "anhCantinaAskStart",
+        "anhCantinaAuthorities",
+        "anhCantinaKnowMore",
+        "anhCantinaDontLookTerrorists",
+        "anhCantinaChargeMore",
+        "anhCantinaFeelings2",
+        "anhCantinaRobot1",
+        "anhCantinaRobot3",
+        "anhCantinaRobot4",
+        "anhCantinaRobot5"
+      ]
+    }
+  }
+}

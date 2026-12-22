@@ -1,0 +1,220 @@
+audit_row_zero_based	key	action	reason	translation_json
+471	rules.csv#devGateCanScanOn$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""200:devGateScanOn:>> (dev) Turn ON \""允许玩家扫描星门\"""""
+472	rules.csv#devGateCanScanOff$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""200:devGateScanOff:>> (dev) Turn OFF \""允许玩家扫描星门\"""""
+473	rules.csv#devGatesActiveOn$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""201:devGateActiveOn:>> (dev) Turn ON \""星门启动\"""""
+474	rules.csv#devGatesActiveOff$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""201:devGateActiveOff:>> (dev) Turn OFF \""星门启动\"""""
+475	rules.csv#devGatesPlayerCanUseOn$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""202:devGateCanUseOn:>> (dev) Turn ON \""玩家可以使用星门\"""""
+476	rules.csv#devGatesPlayerCanUseOff$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""202:devGateCanUseOff:>> (dev) Turn OFF \""玩家可以使用星门\"""""
+477	rules.csv#devGatesExplode$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""210:devGateExplode:>> (dev) 引发星门爆炸"""
+499	rules.csv#abyssalLight_dwellerContSel$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""abyssalLight_maxSensors:下令进行全功率传感器扫描，集中探测异常驱动泡穿透点\nabyssalLight_wait:等待\nabyssalLight_emCon:\""启动最大化能量排放管控！EMCON 零-零 阿尔法，立即执行。\"""""
+710	rules.csv#oyaTanaicaVambrace5-1$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""oyaTanaica_vambrace5-2:继续"""
+795	rules.csv#surveyAddOptionPerformedAlready$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""0:surveyPerform:建立殖民地"""
+817	rules.csv#marketOptTradeMulti$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""10:marketOpenCoreUI:进行货物贸易或雇用船员 [I]，买卖舰船 [F]，或改装舰船 [R]。"""
+866	rules.csv#TTmarketWeirdModsOutro2a$options	hold	旧原文与 RC9 stock options 不同：旧='cutCommLink:Cut the link'；RC9='TTmarket_weirdModsFakeCutOut:Cut the link'	
+868	rules.csv#TTmarketWeirdModsOutro2b$options	hold	旧原文与 RC9 stock options 不同：旧='cutCommLink:Cut the link'；RC9='TTmarket_weirdModsFakeCutOut:Cut the link'	
+872	rules.csv#TTmarketWeirdModsOutro2c$options	hold	旧原文与 RC9 stock options 不同：旧='cutCommLink:Cut the link'；RC9='TTmarket_weirdModsFakeCutOut:Cut the link'	
+1358	rules.csv#tOffPatrolOpenCommNotFirstTime$options	hold	选项行以 # 开头，禁用或注释语义待确认	
+1453	rules.csv#sal_forceRecoveryOpt$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""10:salMakeRecoverable:考虑是否采取特别措施来恢复这艘船"""
+1479	rules.csv#lppHookResponseTroll$options	hold	"旧原文与 RC9 stock options 不同：旧='lpp_hookTroll:""I\'m a strong supporter of AI rights.""'；RC9='lpp_hookTroll:""I\'m a strong supporter of AI rights."" (provoke)'"	
+1736	rules.csv#lppVolturnShrineOption$options	hold	旧原文与 RC9 stock options 不同：旧='3:lpp_volturnVisitStart:Take a shuttle to visit the Luddic shrine'；RC9='21:lpp_volturnVisitStart:Take a shuttle to visit the Luddic shrine'	
+1737	rules.csv#lppVolturnShrineOptionAgain$options	hold	旧原文与 RC9 stock options 不同：旧='3:lpp_volturnVisitStart:Take a shuttle to visit the Luddic shrine'；RC9='21:lpp_volturnVisitStart:Take a shuttle to visit the Luddic shrine'	
+1738	rules.csv#lppVolturnShrineOptionPostLPP$options	hold	RC9 stock 同规则ID匹配数为 0，缺少唯一锚点	
+1868	rules.csv#lppVolturnShrineRevisit2$options	hold	旧原文与 RC9 stock options 不同：旧='lpp_volturnShrineRevisitCandle:Light a candle\nshrineDoLeave:Leave'；RC9='lpp_volturnShrineTalkStandfast:Continue'	
+1870	rules.csv#lppVolturnShrineRevisitCandle$options	hold	旧原文与 RC9 stock options 不同：旧='shrineDoLeave:Leave'；RC9=''	
+1872	rules.csv#lppVolturnShrineRevisitSD2$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""shrineDoLeave:离开"""
+1874	rules.csv#lppVolturnShrineRevisitRazed$options	hold	旧原文与 RC9 stock options 不同：旧='shrineDoLeave:Leave'；RC9='shrineRazedDoLeave:Leave'	
+1937	rules.csv#lppJangalaShrineProtestDev$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""pp_JangalaShrineProtestStart:继续"""
+1989	rules.csv#lppJangalaProtestMarines3$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""lpp_jangalaProtestMarines4:继续"""
+2059	rules.csv#lppHesperusShrineOption$options	hold	旧原文与 RC9 stock options 不同：旧='3:lpp_hesperusVisitStart:Take a shuttle to visit the Luddic shrine'；RC9='21:lpp_hesperusVisitStart:Take a shuttle to visit the Luddic shrine'	
+2060	rules.csv#lppHesperusShrineOptionRevisit$options	hold	旧原文与 RC9 stock options 不同：旧='3:lpp_hesperusVisitStart:Take a shuttle to visit the Luddic shrine'；RC9='21:lpp_hesperusVisitStart:Take a shuttle to visit the Luddic shrine'	
+2062	rules.csv#lppHesperusShrineVisitSneak$options	hold	旧原文与 RC9 stock options 不同：旧='3:lpp_hesperusSneakStart:Secretly take a shuttle to visit the Luddic shrine'；RC9='21:lpp_hesperusSneakStart:Secretly take a shuttle to visit the Luddic shrine'	
+2089	rules.csv#lppHesperusExcubitorDenied1$options	hold	选项行以 # 开头，禁用或注释语义待确认	
+2095	rules.csv#lppHesperusExcubitorJudge1$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	""" lpp_hesperusExcubitorRepCheck:继续"""
+2524	rules.csv#LKEmazTestSetting3$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""LKE_mazTest3a:测试 Bornanew 那端的通讯状况"""
+2634	rules.csv#LKEaskMazalotBar2$options	hold	第2个标签变量、转义、高亮或方括号标记不同：{} → {'{': 1}	
+2645	rules.csv#lkeMazBarAgentOptBribe$options	hold	第1个标签变量、转义、高亮或方括号标记不同：{} → {'{': 1}	
+2783	rules.csv#LKEvirensKillSedgeBrute2B$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""lke_virensKillSedgeBruteB-A:\""别人怎么选又不是我的责任。\""\nlke_virensKillSedgeBruteB-B:\""如果他们选择行凶和恐怖活动，那他们也得死。\""\nlke_virensWhyKillSedgeOut:谈点别的"""
+2872	rules.csv#lkeVirensRaidFinishedB$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""lke_virensRaidFinished2:前往禁闭室"""
+3339	rules.csv#BFFImmBornBuyerOptHubD$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""bffi_mmBornBuyerLeague:\""我也许没那么多星币，但我是 英仙座联盟 的成员...\"""""
+3554	rules.csv#BFFImpBuyerHub3OptB$options	hold	"旧原文与 RC9 stock options 不同：旧='bffi_mpBuyerHub3OptDemarch:""Surely my status as a fellow demarch of the League means something.""'；RC9='bffi_mpBuyerHub3OptDemarch:""Surely my status as a fellow demarchon of the League means something.""'"	
+4031	rules.csv#BFFIstationMedConsultStart$options	hold	旧原文与 RC9 stock options 不同：旧='bffi_psApproachMedConsult1:TODO continue'；RC9=''	
+4494	rules.csv#aem_runSensorPackageOption$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""0:aem_runPackage:运行黑匣子扫描软件包\n100:defaultLeave:离开"""
+4502	rules.csv#cmsn_meetsCriteria2$options	hold	第1个标签变量、转义、高亮或方括号标记不同：{'$factionAOrAn': 1, '$faction': 1} → {'$faction': 1}	
+4570	rules.csv#aiCores_turnInOption$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""10:aiCores_startTurnIn:\""我想上缴我找到的这些 AI 核心...\"""""
+4629	rules.csv#dcall_paymentOptions$options	hold	第1个标签变量、转义、高亮或方括号标记不同：{'[': 1, '$distressPaymentC': 1, ']': 1} → {'$distressPaymentC': 1}	
+4713	rules.csv#RACA_force$options	hold	开发模式标注括号内容变化，需复核	
+4767	rules.csv#scavBuyHTDataSel1$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""buyHTDataConfirm:付款\nbuyHTDataNeverMind:取消"""
+4770	rules.csv#scavBuyHTDataSel2$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""buyHTDataConfirm:依旧付款\nbuyHTDataNeverMind:取消"""
+4842	rules.csv#mercs_leavingInitial$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""mercs_answer:接受通讯请求"""
+4846	rules.csv#mercs_leavingOptions$options	hold	第2个标签变量、转义、高亮或方括号标记不同：{'$himOrHer': 1, '$hisOrHer': 1} → {'$himOrHer': 1}	
+4859	rules.csv#psi_pilotGreeting$options	hold	"旧原文与 RC9 stock options 不同：旧='0:psi_barter:Barter with $personName then consider the price\n1:cutCommLink:""Forget it."" Cut the comm-link'；RC9='0:psi_barter:Barter with $personName then consider the price\n1:cutCommLink:""Forget it."" Cut the comm link'"	
+4861	rules.csv#psi_pilotGreetingTalkedTo$options	hold	"旧原文与 RC9 stock options 不同：旧='0:psi_barter:Barter with $personName, then consider the price\n1:cutCommLink:""Forget it."" Cut the comm-link'；RC9='0:psi_barter:Barter with $personName, then consider the price\n1:cutCommLink:""Forget it."" Cut the comm link'"	
+4985	rules.csv#gaRequestMeeting4noTutorial$options	hold	"旧原文与 RC9 stock options 不同：旧='0:gaRequestMeeting5a:""Knowledge is good for its own sake.""\n1:gaRequestMeeting5b:""Knowledge uplifts the human spirit.""\n2:gaRequestMeeting5c:""Knowledge can also be very profitable.""\n3:gaRequestMeeting5d:""Knowledge brings us closer to the Creator.""\n4:gaRequestMeetingSayNothing:Say nothing'；RC9=''"	
+4987	rules.csv#gaRequestMeeting4$options	hold	"旧原文与 RC9 stock options 不同：旧='0:gaRequestMeeting5a:""Knowledge is good for its own sake.""\n1:gaRequestMeeting5b:""Knowledge uplifts the human spirit.""\n2:gaRequestMeeting5c:""Knowledge can also be very profitable.""\n3:gaRequestMeeting5d:""Knowledge brings us closer to the Creator.""\n4:gaRequestMeetingSayNothing:Say nothing'；RC9=''"	
+5027	rules.csv#bairdIntro_moralitySel$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""bairdIntro_continueToWhat:继续"""
+5029	rules.csv#bairdIntro_safeguardSel$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""bairdIntro_continueToWhat:继续"""
+5468	rules.csv#gaFCFikenhildSiyavongInterruptEnd$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""gaFC_fikenhildCavinLeave:离开 —— 你已经得到了你要的东西\ngaFC_fikenhildCavinKnockAnyway:来都来了，再敲敲门吧"""
+5522	rules.csv#gaFCZalFirstGreeting_INVESTIGATE_FIKENHILD2$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""gaFC_zalRecording0:\""一个叫 Siyavong 的联盟特工告诉了我 Scylla 的位置。\""\ngaFC_zalRecording1:\""Cavin 认为你知道 Scylla 在哪里。\""\ngaFC_zalRecording2:\""你的通讯系统真有意思。\"""""
+5531	rules.csv#gaFCZalFirstGreeting_INVESTIGATE_FIKENHILD$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""gaFC_zalLookingForScylla:\""Cavin 认为你知道 Scylla 在哪里。\""\ngaFC_zalInterestingComms:\""你的通讯系统真有意思。\"""""
+5559	rules.csv#GAFCSiyavongFikenhildHubAopt1$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""gaFC_fikenhildSiyavongWhatDo:\""你到底是做什么工作的？\"""""
+5572	rules.csv#GAFCSiyavongFikenhildHubB4$options	hold	选项行结构不明：第2行为空或末尾换行	
+5668	rules.csv#gaFCScavengerWait3$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""cutCommLink:切断通讯链接"""
+5672	rules.csv#gaFCScavengerBribe2$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""cutCommLinkNoText:继续"""
+5677	rules.csv#gaFCScavengerThreaten2$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""cutCommLinkNoText:继续"""
+6003	rules.csv#gaFCReturnToAcademy9a$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""gaFC_returnLeave:离开"""
+6027	rules.csv#gaFCReturnToAcademy14b$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""gaFC_return15b:\""我想谈谈你对这项科技的意图。\""\ngaFC_returnLeave:离开"""
+6555	rules.csv#gaATGIntroHub1option3$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""gaATG_introAsk3:\""为什么你不亲自去和至高霸主见一面？\"""""
+6672	rules.csv#gaATGdaudMeetingSetupUnwelcome$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""gaATG_daudMeetingSetupEnd:继续"""
+6686	rules.csv#gaATGdaudMeeting3c$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""gaATG_daudMeeting4:继续"""
+6698	rules.csv#gaATGdaudMeeting8a$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""gaATG_daudMeeting9a:\""那正是我想和你说的。\""\ngaATG_daudMeeting9b:\""我正在努力。\""\ngaATG_daudMeeting9:\""不，还没有。\""\ngaATG_daudMeeting9c:\""既然我们都在这里，也许我们可以重新讨论一下我们的协议...\"""""
+6716	rules.csv#gaATGdaudMeeting13a$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""gaATG_daudMeeting14:继续"""
+6720	rules.csv#gaATGdaudMeeting13c$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""gaATG_daudMeeting14:继续"""
+6731	rules.csv#gaATGdaudMeetingHubOptionEnd$options	hold	"旧原文与 RC9 stock options 不同：旧='gaATG_daudMeetingHubEnd:""That\'s everything I wanted to talk about.""'；RC9='gaATG_daudMeetingHubEndSel:""That\'s everything I wanted to talk about.""'"	
+6870	rules.csv#gaATGpirateScanFleetHello$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""gaATG_pirateScanPay:支付贿赂款\ngaATG_pirateScanReason:\""难道知识不是对全人类都有价值吗？你既然是个海盗，那么四舍五入也算个人吧？仔细想想吧，我要做的事对你也有价值。\""\ngaATG_pirateScanThreaten1:\""如果我能把你的舰队炸成灰，是不是就不用付款了？\""\ncutCommLink:\""我正要走呢。好好享受你的星门。\"""""
+7033	rules.csv#gaATGkantaMeeting2$options	hold	"旧原文与 RC9 stock options 不同：旧='gaATG_kantaMeetingThief:""I am no thief. I come openly, having taken this prize from your kin.""\ngaATG_kantaServicesForZal:""I\'ll waste no time. I\'m here for Elissa Zal.""\n'；RC9=''"	
+7035	rules.csv#gaATGkantaMeetingThief$options	hold	"旧原文与 RC9 stock options 不同：旧='gaATG_kantaServicesForZal:""My services. In exchange for Elissa Zal."" \ngaATG_kantaWield:""What does the warlord desire?""'；RC9=''"	
+7323	rules.csv#gaATGpostSebestyenGetPaid$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""gaATG_postSebestyenGetPaid2:\""我坚信 '双面神' 这桩事后，我理应得到报酬。\"""""
+7349	rules.csv#asebFirstTimeGreeting$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""0:aseb_niceToMeetYou:\""很高兴见到你，院士。\""\n1:aseb_notSoNice:\""我们可以开始谈正事了吗？\"""""
+7371	rules.csv#asebScholarshipPitch$options	hold	第1个标签变量、转义、高亮或方括号标记不同：{} → {'}': 1}	
+7374	rules.csv#asebScholarshipPitchAgainSel$options	hold	第1个标签变量、转义、高亮或方括号标记不同：{} → {'}': 1}	
+8062	rules.csv#gaTJPlanetContact4response2$options	hold	选项行结构不明：第3行为空或末尾换行	
+8129	rules.csv#gaIntro2returnSeb7$options	hold	选项行结构不明：第1行缺选项分隔符	
+8451	rules.csv#cheapComPickupGreeting$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""cheapCom_pickup:带上 $cheapCom_commodityName\ncutCommLink:切断通讯链接"""
+8568	rules.csv#cpcOfferTextBarCoilGun$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""cpcOffer_coilGun1a:\""我来的时机看来不太好？\""\ncpcOffer_coilGun1b:\""白痴？嘛，我也受不了那种家伙。\""\ncpcOffer_coilGun1c:\""刚才是在谈生意？\""\ncontact_declineBarNoContinue:后退一步，再四处随意看看"""
+8781	rules.csv#LOCRMoffloadMiners$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""locrm_offloadMiners2:用穿梭机把救出的矿工送到 $name\nlocrm_offloadMiners2no:还不是时候"""
+9010	rules.csv#locrlfOfferTextBarAgain$options	hold	"旧原文与 RC9 stock options 不同：旧='locrlf_offerBarCynicalRewardAsk:""The Church is giving you more than $locrlf_rewardAmount credits for the job, aren\'t they.""\nlocrlf_offerBarAcceptFirst:Accept\ncontact_declineBar:Decline'；RC9=''"	
+9012	rules.csv#locrlfOfferTextBarAgainB$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""locrlf_offerBarAcceptFirst:接受\ncontact_declineBar:拒绝"""
+9017	rules.csv#locrlfOfferTextBar2$options	hold	"旧原文与 RC9 stock options 不同：旧='locrlf_offerBarCynicalRewardAsk:""The Church is giving you more than $locrlf_rewardAmount credits for the job, aren\'t they.""\nlocrlf_offerBarAcceptFirst:Accept\ncontact_declineBar:Decline'；RC9='\n\n'"	
+9024	rules.csv#locrlfOfferTextContact2$options	hold	"旧原文与 RC9 stock options 不同：旧='locrlf_offerCynicalRewardAsk:""The Church is giving you more than $locrlf_rewardAmount credits for the job, aren\'t they.""\nlocrlf_offerAcceptFirstContact:Accept\ncontact_decline:Decline'；RC9=''"	
+9058	rules.csv#lptOfferTextBarRich$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""contact_acceptBar:接受\ncontact_declineBarNoContinue:拒绝"""
+9067	rules.csv#LPTcheckCompletionContGeneric$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""marketCmd_checkDebtContinue:继续"""
+9069	rules.csv#LPTcheckCompletionContRich$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""marketCmd_checkDebtContinue:继续"""
+9079	rules.csv#LPTcheckNonMarketContRichOneOff$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""lpt_endingOut:继续"""
+9089	rules.csv#AVIPTtextBar2$options	hold	第3个标签变量、转义、高亮或方括号标记不同：{} → {'$hisOrHer': 1}	
+9095	rules.csv#AVIPTcheckCompletion$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""avipt_deliverContinue:继续"""
+9226	rules.csv#dhiOfferOption$options	hold	第1个标签变量、转义、高亮或方括号标记不同：{'$dhi_industry': 1, '$dhi_marketOnOrAt': 1, '$dhi_marketName': 1} → {'$dhi_marketName': 1, '$dhi_industry': 1}	
+9284	rules.csv#secoOfferTextBar$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""contact_acceptBar:买下安全码\ncontact_declineBarNoContinue:拒绝"""
+9286	rules.csv#secoOfferTextContact$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""contact_accept:买下安全码\ncontact_decline:拒绝"""
+9294	rules.csv#hijackOfferTextBar$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""hijack_startBar2:\""说吧。\""\ncontact_declineBarNoContinue:拒绝"""
+9296	rules.csv#hijackOfferTextBar2$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""hijack_lookBar:询问目标舰船的细节\ncontact_declineBarNoContinue:拒绝"""
+9298	rules.csv#hijackOfferTextContact$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""hijack_look:询问那艘战舰的细节\ncontact_decline:拒绝"""
+9300	rules.csv#hijackBarLookAtFreighter$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""hijack_op1:同意\ncontact_declineBarNoContinue:拒绝"""
+9302	rules.csv#hijackLookAtFreighter$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""hijack_op1:同意\ncontact_decline:拒绝"""
+9354	rules.csv#sitmOfferTextBar1$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""sitm_contact_acceptBar:接受\ncontact_declineBarNoContinue:拒绝"""
+9483	rules.csv#defaultRaoCommission$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""20:rao_askCommission:\""我想与 $theFaction 签订雇佣协议，担任军职。\"""""
+9584	rules.csv#raoAskDiktatMerc$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""rao_askDiktatMerc2:\""在 Askonia 星系边缘的一名佣兵叫我去趟 Ragnar。我猜测那人的意思是让我来见你。\"""""
+9597	rules.csv#raoAskDiktatMerc4optsC$options	hold	"旧原文与 RC9 stock options 不同：旧='rao_askDiktatMerc5human:""They\'re brutal oppressors, enemies of freedom and life. It\'s a just cause.'；RC9='rao_askDiktatMerc5human:""They\'re brutal oppressors, enemies of freedom and life. It\'s a just cause.""'"	
+9620	rules.csv#RaoLookingForWorkOption$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""1:rao_pitchTest:\""我认为你可能有任务交给我。\"""""
+9702	rules.csv#kdPortmasterAskForKanta$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""kd_OtherPostTalkToKanta:\""我想和 Kanta 谈谈。\"""""
+9703	rules.csv#kdQuartermasterAskForKanta$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""kd_OtherPostTalkToKanta:\""我想和 Kanta 谈谈。\"""""
+9731	rules.csv#kdTrafficControlRevisitBribe$options	hold	旧原文与 RC9 stock options 不同：旧='kd_stationKingStart:Continue'；RC9=''	
+9783	rules.csv#kdKantaFirstIntro4$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""kd_kantaIntro4kneel:跪下\nkd_kantaIntro4stand:站着"""
+9794	rules.csv#kdKantaFirstIntroRouteToGAATG$options	hold	已知 Kanta 缺锚候选，按要求留待单独处理	
+9806	rules.csv#YaribayFollowupNotDone$options	hold	RC9 stock 同规则ID匹配数为 0，缺少唯一锚点	
+9809	rules.csv#YaribayFollowup1$options	hold	旧原文与 RC9 stock options 不同：旧='cutCommLink:Cut the comm link'；RC9=''	
+9811	rules.csv#YaribayFollowup2$options	hold	旧原文与 RC9 stock options 不同：旧='cutCommLink:Cut the comm link'；RC9=''	
+9825	rules.csv#DevHYaribayUnhideOption$options	hold	RC9 stock 同规则ID匹配数为 0，缺少唯一锚点	
+9841	rules.csv#RHannanMessageHubDEV$options	hold	"旧原文与 RC9 stock options 不同：旧='RHannan_startRealDEV:""DEV No, really, I must insist.""'；RC9='50:RHannan_startRealDEV:"">> dev No, really, I must insist.""'"	
+9992	rules.csv#ZGRtechReturn$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""zgr_techReturn:\""我为你找到了一些 '有趣的' 样本...\"""""
+10037	rules.csv#ZGRpreFirstVisitGreeting$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""preVisitZGR_resp1:\""是的，我想听听她的提议。\""\ncutCommLinkPolite:切断通讯链接"""
+10094	rules.csv#ZGRacknowledgeDiktat$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""ZGR_acknowledgeContinue:继续"""
+10096	rules.csv#ZGRacknowledgeDiktatB$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""ZGR_acknowledgeContinue:继续"""
+10108	rules.csv#ZGRacknowledgeArroyo$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""ZGR_acknowledgeContinue:继续"""
+10305	rules.csv#ttContactBribeRep500kAccept$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""cutCommLink:切断通讯链接"""
+10309	rules.csv#ttContactBribeRep1mAccept$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""cutCommLink:切断通讯链接"""
+10316	rules.csv#ttContactBribeRep10mAccept$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""cutCommLink:切断通讯链接"""
+10336	rules.csv#andradaOfficeBook$options	hold	"旧原文与 RC9 stock options 不同：旧='andradaOffice_book2:""Uh, thanks.""\nandradaOffice_book1:""I\'ll be sure to study it. Constantly.""'；RC9='andradaOffice_book2:""Uh, thanks.""\nandradaOffice_book1:""I\'ll be sure to study it. Constantly."" (lie)\nandradaOffice_book1sd:""I\'ll be sure to study it. Constantly.""'"	
+10341	rules.csv#defaultHyderGreeting$options	hold	RC9 stock 同规则ID匹配数为 0，缺少唯一锚点	
+10343	rules.csv#defaultHyderGreetingHostile$options	hold	RC9 stock 同规则ID匹配数为 0，缺少唯一锚点	
+10345	rules.csv#postSDTUHyderGreeting$options	hold	RC9 stock 同规则ID匹配数为 0，缺少唯一锚点	
+10347	rules.csv#postSDTUHyderGreetingTrust$options	hold	RC9 stock 同规则ID匹配数为 0，缺少唯一锚点	
+10355	rules.csv#defaultCadenGreetPostSDTU$options	hold	旧原文与 RC9 stock options 不同：旧='cutCommLink:Cut the comm link'；RC9=''	
+10361	rules.csv#defaultCadenGreetPostSDTUbacker$options	hold	旧原文与 RC9 stock options 不同：旧='cutCommLinkNoText:Continue'；RC9=''	
+10383	rules.csv#sdBarRaidBeating$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""sdbr_beatingTreatment:直接回你的船上吧\nsdbr_beatingRevenge:发誓你会复仇的\nsdbr_beatingHadItComing:承认这是你咎由自取"""
+10393	rules.csv#sdDevOptionHubA$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""sdtu_startDev:开始 篡位者们 任务"""
+10394	rules.csv#sdDevOptionHubB$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""sdtu_setCompleted:设定任务 篡位者们 已完成"""
+10395	rules.csv#sdDevOptionHubC$options	hold	旧原文与 RC9 stock options 不同：旧='sdtu_setToldBackedCaden:set player told Caden they back him'；RC9='sdtu_setToldBackedCaden:set player sdtu_toldCadenPlayerBacksHim'	
+10396	rules.csv#sdDevOptionHubD$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""sdtu_setEnragedCaden:设定玩家已激怒 Caden"""
+10397	rules.csv#sdDevOptionHubE$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""sdbr_devStart2:开始 Ram 的酒吧劫掠事件 (辛达强权 篡权者事件链)"""
+10398	rules.csv#sdDevOptionHubOut$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""sd_devOptionsBack:回到上一段对话"""
+10532	rules.csv#sdtuMacrioIntroHubA3$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""sdtu_macIntroAndradaKnow:\""Andrada 知道这个计划吗？\"""""
+10536	rules.csv#sdtuMacrioIntroHubE$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""sdtu_macIntroCourseLie:\""当然了。我为侍奉辛达强权而活。\"" (说谎)"""
+10537	rules.csv#sdtuMacrioIntroHubF$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""sdtu_macIntroCourseTrue:\""当然了。我为侍奉辛达强权而活。\"""""
+10584	rules.csv#sdtuPatrolAgainDidWarrantOpen$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""sdtu_patrolAgainDidWarrantOpen2:切断通讯链接"""
+10858	rules.csv#sdtuUmbraAskAgentQM4$options	hold	"旧原文与 RC9 stock options 不同：旧='sdtu_umbraImoinuAgent4:""And they\'ll come to no harm.""\nsdtu_umbraImoinuAgent4lie:""And they\'ll definitely come to no harm."" (lie)'；RC9='sdtu_umbraImoinuAgent4:""I\'ll ensure they come to no harm.""\nsdtu_umbraImoinuAgent4lie:""And they\'ll definitely come to no harm."" (lie)'"	
+10878	rules.csv#sdtuUmbraTrickVIPOptionG$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""sdtu_umbraTrickVIPG:\""我来自 英仙座联盟 舰队情报部，我的真名是 'Siyavong'。\"" (说谎)"""
+10899	rules.csv#sdtuUmbraTrickVIPending1$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""sdtu_umbraTrickVIPending2:\""必须的。\"""""
+10941	rules.csv#sdtuCadenAgentMacarioLieB$options	hold	选项行以 # 开头，禁用或注释语义待确认	
+10984	rules.csv#sdtuCadenExecRepliesB$options	hold	"旧原文与 RC9 stock options 不同：旧='sdtu_cadenExecRepliesB:""Yes sir! I already have my copy of \'Quotations from the Supreme Executor\'.""'；RC9='sdtu_cadenExecRepliesBb:""Yes sir! I already have my copy of \'Quotations from the Supreme Executor\'.""'"	
+11064	rules.csv#sdtuPostCadenInterruption$options	hold	"旧原文与 RC9 stock options 不同：旧='sdtu_postCadenInt2:Let him talk.\nsdtu_postCadenIntNotCheap:""My favors don\'t come cheap.""\nsdtu_postCadenIntBegPlease:""Beg? Oh, please proceed.""'；RC9=''"	
+11122	rules.csv#sdtuMercGreetingGotDebrisHeg2b$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""sdtu_mercSeeRao:\""再解释一下 —— 为什么要去 Ragnar 综合设施？\""\ncutCommLink:\""祝你航行无阻。\"""""
+11135	rules.csv#sdtuNewsEndHull$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""sdtu_returnNewsEnd:继续"""
+11139	rules.csv#sdtuReturnNewsEnd$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""sdtu_returnNewsEnd2:关闭通讯链接"""
+11225	rules.csv#anhDiktatPatrolQuestEnd$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""cutCommLink:继续"""
+11239	rules.csv#umbraWarbossHelpFightOption$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""umbra_warbossHelp1:\""我想帮忙抗击辛达强权。有什么我能做的？\"""""
+11252	rules.csv#ImoinuKatoUmbraSupported$options	hold	"旧原文与 RC9 stock options 不同：旧='imoinuUmbra_offerHelp:""I\'d like to talk about how I can help your cause.""'；RC9='imoinuUmbra_offerHelp:""I\'d like to help your cause.""'"	
+11254	rules.csv#ImoinuKatoUmbraAskWhat$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""imoinuKato_askWhatUmbra:\""你不是 Kato 氏族的吗？你在 Umbra 上做什么？\"""""
+11365	rules.csv#imoinuUmbraOfferHelp$options	hold	"旧原文与 RC9 stock options 不同：旧='imoinuUmbra_offerHelpWeapons:Give 10 units of heavy armaments\nimoinuUmbra_offerHelpCredits:Give 25,000 credits\nimoinuUmbra_offerHelpSupplies:Give 100 units of supplies\nimoinuUmbra_offerHelpBack:""Maybe another time.""'；RC9=''"	
+11374	rules.csv#kpAudienceHasProtection$options	hold	RC9 stock 同规则ID匹配数为 0，缺少唯一锚点	
+11376	rules.csv#kpAudienceHadProtection$options	hold	RC9 stock 同规则ID匹配数为 0，缺少唯一锚点	
+11378	rules.csv#kpAudience1$options	hold	RC9 stock 同规则ID匹配数为 0，缺少唯一锚点	
+11380	rules.csv#kpAudience1Bluffs$options	hold	已知 Kanta 缺锚候选，按要求留待单独处理	
+11382	rules.csv#kpAudience1Bluffs2$options	hold	RC9 stock 同规则ID匹配数为 0，缺少唯一锚点	
+11386	rules.csv#kpAudience1StoleZal2$options	hold	旧原文与 RC9 stock options 不同：旧='kpAudience2:Continue'；RC9='kpAudienceStart:Continue'	
+11388	rules.csv#kp100k$options	hold	旧原文与 RC9 stock options 不同：旧='kpGift100k:One hundred thousand credits'；RC9='1:kpGift100k:One hundred thousand credits'	
+11390	rules.csv#kp1mil$options	hold	旧原文与 RC9 stock options 不同：旧='kpGift1mil:One million credits'；RC9='10:kpGift1mil:One million credits'	
+11393	rules.csv#kpLobster$options	hold	旧原文与 RC9 stock options 不同：旧='kpLobster:A thousand units of Volturnian Lobster'；RC9='10:kpLobster:A thousand units of Volturnian Lobster'	
+11396	rules.csv#kpOmega$options	hold	旧原文与 RC9 stock options 不同：旧='kpOmega:A $foundWeaponName, glorious engine of destruction'；RC9='10:kpOmega:A $foundWeaponName, glorious engine of destruction'	
+11399	rules.csv#kpHamatsu$options	hold	旧原文与 RC9 stock options 不同：旧='kpHamatsu:The ISS Hamatsu, a ship of great sentimental value to Callisto Ibrahim'；RC9='10:kpHamatsu:The ISS Hamatsu, a ship of great sentimental value to Callisto Ibrahim'	
+11402	rules.csv#kpZiggurat$options	hold	旧原文与 RC9 stock options 不同：旧='kpZiggurat:A Ziggurat-class starship, the only one of its kind'；RC9='10:kpZiggurat:A Ziggurat-class starship, the only one of its kind'	
+11404	rules.csv#kpZigguratSel$options	hold	选项行以 # 开头，禁用或注释语义待确认	
+11405	rules.csv#kpRemnantCap$options	hold	旧原文与 RC9 stock options 不同：旧='kpRemnantCap:The $foundShipName, a $foundShipClass'；RC9='10:kpRemnantCap:The $foundShipName, a $foundShipClass'	
+11409	rules.csv#kpDroneReplicator$options	hold	旧原文与 RC9 stock options 不同：旧='kpDroneReplicator:A Domain-era Combat Drone Replicator'；RC9='10:kpDroneReplicator:A Domain-era Combat Drone Replicator'	
+11414	rules.csv#kpDealmaker$options	hold	旧原文与 RC9 stock options 不同：旧='kpDealmaker:A Domain-era Dealmaker Holosuite, adaptable for medical experiments'；RC9='10:kpDealmaker:A Domain-era Dealmaker Holosuite, adaptable for medical experiments'	
+11417	rules.csv#kpCorruptedForge$options	hold	旧原文与 RC9 stock options 不同：旧='kpCorruptedForge:A corrupted Domain-era Nanoforge'；RC9='10:kpCorruptedForge:A corrupted Domain-era Nanoforge'	
+11419	rules.csv#kpPlanetkiller$options	hold	旧原文与 RC9 stock options 不同：旧='kpPlanetkiller:A Domain-era Planetkiller'；RC9='10:kpPlanetkiller:A Domain-era Planetkiller'	
+11421	rules.csv#kpPristineForge$options	hold	旧原文与 RC9 stock options 不同：旧='kpPristineForge:A pristine Domain-era Nanoforge, a true rarity'；RC9='10:kpPristineForge:A pristine Domain-era Nanoforge, a true rarity'	
+11427	rules.csv#kpFusionLamp$options	hold	旧原文与 RC9 stock options 不同：旧='kpFusionLamp:An Orbital Fusion Lamp'；RC9='10:kpFusionLamp:An Orbital Fusion Lamp'	
+11434	rules.csv#kpContact$options	hold	旧原文与 RC9 stock options 不同：旧='kpContact:Compromising information on $foundContactName, $foundContactFaction $foundContactPost and trusted contact'；RC9='10:kpContact:Compromising information on $foundContactName, $foundContactFaction $foundContactPost and trusted contact'	
+11479	rules.csv#pirateStationKingGreeting$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""psk_discussBusiness:\""我们有 '生意' 要谈。\""\ncutCommLink:切断通讯链接"""
+11491	rules.csv#pirateStationKingBusinessSelUntrustedBad$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""psk_acceptStory:\""你会拿到我殖民地收入的 10% ，而我也会告诉你为什么你会接受。\""\npsk_decline:\""算了。\"""""
+11494	rules.csv#pirateStationKingBusinessSelEndedFaceToFace$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""psk_acceptStory:\""你会拿到我殖民地收入的 10% ，而我也会告诉你为什么你会接受。\""\npsk_decline:\""算了。\"""""
+11496	rules.csv#pirateStationKingBizOptB$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""psk_businessTooMuchReasonable:\""10% 太多了。你得讲道理。\"""""
+11581	rules.csv#plReynardHannanJoinSelNo$options	hold	旧原文与 RC9 stock options 不同：旧='cutCommLinkNoText2:Slam the comms off\ncutCommLinkNoText:Cut the comm link'；RC9='rh_joinLeagueNoMore:Continue'	
+11584	rules.csv#plReynardHannanJoinSelNoDev$options	hold	RC9 stock 同规则ID匹配数为 0，缺少唯一锚点	
+11610	rules.csv#PLDealArgumentsHannanNanoforge$options	hold	第1个标签变量、转义、高亮或方括号标记不同：{} → {'}': 1}	
+11628	rules.csv#rh_handleHannanPaymentDetails$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""rh_acceptMembership:继续"""
+11637	rules.csv#plLeaveLeague$options	hold	"旧原文与 RC9 stock options 不同：旧='rh_leaveLeague:""My colony is leaving the Persean League. Consider this official notice.""'；RC9='3:rh_leaveLeague:""My colony is leaving the Persean League. Consider this official notice.""'"	
+11638	rules.csv#plLeaveLeagueMulti$options	hold	"旧原文与 RC9 stock options 不同：旧='rh_leaveLeague:""I\'m pulling my colonies out of the Persean League. Consider this official notice.""'；RC9='3:rh_leaveLeague:""I\'m pulling my colonies out of the Persean League. Consider this official notice.""'"	
+11639	rules.csv#plLeaveLeagueRH$options	hold	"旧原文与 RC9 stock options 不同：旧='rh_leaveLeague:""My colony is leaving the Persean League. Consider this official notice.""'；RC9='3:rh_leaveLeague:""My colony is leaving the Persean League. Consider this official notice.""'"	
+11640	rules.csv#plLeaveLeagueMultiRH$options	hold	"旧原文与 RC9 stock options 不同：旧='rh_leaveLeague:""I\'m pulling my colonies out of the Persean League. Consider this official notice.""'；RC9='3:rh_leaveLeague:""I\'m pulling my colonies out of the Persean League. Consider this official notice.""'"	
+11644	rules.csv#re_leaveConfirmSel1$options	hold	旧原文与 RC9 stock options 不同：旧='cutCommLinkPolite:End the conversation'；RC9='cutCommLink:End the conversation'	
+11646	rules.csv#re_leaveConfirmSel2$options	hold	旧原文与 RC9 stock options 不同：旧='cutCommLinkPolite:End the conversation'；RC9='cutCommLink:End the conversation'	
+11648	rules.csv#re_leaveConfirmSel1rh$options	hold	RC9 stock 同规则ID匹配数为 0，缺少唯一锚点	
+11650	rules.csv#re_leaveConfirmSel2rh$options	hold	RC9 stock 同规则ID匹配数为 0，缺少唯一锚点	
+11671	rules.csv#plReynardHannanStopPaying$options	hold	"旧原文与 RC9 stock options 不同：旧='rh_stopPaying:""I\'m stopping the payments to Gens Hannan, effective immediately.""'；RC9='2:rh_stopPaying:""I\'m stopping the payments to Gens Hannan, effective immediately.""'"	
+11676	rules.csv#rh_confirmNoPaySel$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""cutCommLink:切断通讯链接"""
+11724	rules.csv#ttMakeDealOptNotContact$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""ttMakeDeal:\""我最近与 速子科技 发生了一些 '摩擦'。是时候让我们达成一项互利共赢的交易了。\"""""
+11726	rules.csv#ttMakeDealOptContactArroyo$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""ttMakeDeal:\""Rayan，你觉得你能安排一项交易，来解决我与 速子科技 之间持续存在的 '摩擦' 吗？\"""""
+11727	rules.csv#ttMakeDealOptNotContactArroyo$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""ttMakeDeal:\""我想讨论一下是否有可能达成一项交易，来解决我与 速子科技 之间持续存在的 '摩擦'。\"""""
+11756	rules.csv#ttVIPCounterRaiding$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""ttTriTachProblems:\""我想就 速子科技 对我的活动进行干涉一事提出投诉。\"""""
+11760	rules.csv#ttArroyoCounterRaiding$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""ttTriTachProblems:\""看来我引起了 速子科技 的，呃，'关注'。\"""""
+11901	rules.csv#sdPunExComms2$options	hold	"旧原文与 RC9 stock options 不同：旧='sdPunEx_sayProfits:""Wait, so this is just about fuel profits?""\nsdPunEx_sayStopMe:""How do you propose to stop me?""\nsdPunEx_sayDeal:""Let\'s talk about this, maybe work out some kind of deal.""\ncutCommLink:Cut the comm link'；RC9='sdPunEx_sayProfits:""Wait, so this is just about fuel profits?""\nsdPunEx_sayStopMe:""How do you propose to stop me?""\nsdPunEx_sayDirect:""I think you\'ll find my methods quite direct. Tactical, arm weapons.""\nsdPunEx_sayDeal:""Let\'s talk about this, maybe work out some kind of deal.""\ncutCommLink:Cut the comm link'"	
+12232	rules.csv#PKGiveToArroyo$options	hold	"旧原文与 RC9 stock options 不同：旧='pk_turnInArroyo1:""Pssst, do you want a planetkiller?""'；RC9='50:pk_turnInArroyo1:""Pssst, do you want a planetkiller?""'"	
+12271	rules.csv#PKGiveToDiktat3$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""pk_diktatComply:交出行星杀手\npk_diktatComplyHappy:\""乐意之至，我立刻照办，为了最高元首的荣耀！\""\npk_diktatCredits:\""对你那荣耀的狮王来说，一台行星杀手至少值 500,000 星币。\""\npk_diktatExecutor:\""一台行星杀手至少值一艘全新的 执行官-级 战列舰，你不这样认为吗？\""\ncutCommLink:切断通讯链接"""
+12273	rules.csv#pk_diktatComplySel$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""cutCommLink:切断通讯链接"""
+12275	rules.csv#pk_diktatComplyHappySel$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""cutCommLink:切断通讯链接"""
+12660	rules.csv#ttDevMakeArroyoContactOption$options	hold	RC9 stock 同规则ID匹配数为 0，缺少唯一锚点	
+12661	rules.csv#bqfsAskForSuppliesOptionDEV$options	hold	旧原文与 RC9 stock options 不同：旧='bqfs_devResetCounter:DEV unset resupply counter'；RC9='80:bqfs_devResetCounter:DEV unset resupply counter'	
+12663	rules.csv#bqfsAskForSuppliesOptionFirst$options	hold	"旧原文与 RC9 stock options 不同：旧='bqfs_askForSupplies:""Do you have any supplies to spare?""'；RC9='50:bqfs_askForSupplies:""Do you have any supplies to spare?""'"	
+12664	rules.csv#bqfsAskForSuppliesOptionAgain$options	hold	"旧原文与 RC9 stock options 不同：旧='bqfs_askForSupplies:""Do you have any supplies to spare?""'；RC9='50:bqfs_askForSupplies:""Do you have any supplies to spare?""'"	
+12794	rules.csv#gaDHOhookStart$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""gaDHO_hook0:\""帮我转到我的 TriPad 上。\"""""
+12847	rules.csv#gaDHOvisitElekHubSelA2$options	hold	"旧原文与 RC9 stock options 不同：旧='gaDHO_visitElekHubSelA2b:""Are you sure? Sounds low for a trip to the Fringe, much less the Abyss.""\ngaDHO_visitElekHubSelA2a:""Uh, thank you. That seems... sufficient.""\ngaDHO_visitElekHubSelA2c:""That\'s absurdly, even insultingly low.""'；RC9='gaDHO_visitElekHubSelA2b:""Are you sure? Sounds low for a trip to the Fringe, much less the Abyss.""\ngaDHO_visitElekHubSelA2a:""Uh, thank you. That seems... sufficient.""\ngaDHO_visitElekHubSelA2c:""That sounds absurdly, even insultingly low.""'"	
+12894	rules.csv#gaDHOvisitElekAgainDecline$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""0:cutCommLink:切断通讯链接"""
+13035	rules.csv#gaDHOjustFoundArray5$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""gaDHO_justFoundArrayEndElek:先去 Galatia 学院找 Elek 院士谈谈\ngaDHO_justFoundArrayEndAbyss:何必等待？直接前往深渊中的坐标"""
+13067	rules.csv#gaDHOabyssEndRewardPaidB$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""gaDHO_endingAskRewardHazard:\""外加 25% 的危险津贴。\"""""
+13076	rules.csv#gaDHOabyssEndElekMyDiscovery4a$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""gaDHO_endingDataTransfer:\""好，现在传输数据。\""\ngaDHO_endingAskRewardHazard:\""外加 25% 的危险津贴。\"""""
+13078	rules.csv#gaDHOabyssEndElekMyDiscovery4b$options	write	同 ID 原文与 stock/当前层一致；选项 ID、优先级、行序及标记保持，变更限于标签	"""gaDHO_endingDataTransfer:\""好，现在传输数据。\""\ngaDHO_endingAskRewardHaz100:\""外加 25% 的危险津贴。\"""""
+13089	rules.csv#gaDHOvisitElekIntroz$options	hold	RC9 stock 同规则ID匹配数为 0，缺少唯一锚点	
+13109	rules.csv#gaDHOvisitElekAltIntroBusiness$options	hold	第2个标签变量、转义、高亮或方括号标记不同：{} → {'}': 1}	
+13112	rules.csv#gaDHOvisitElekAltIntroBusiness100k$options	hold	第2个标签变量、转义、高亮或方括号标记不同：{} → {'}': 1}	

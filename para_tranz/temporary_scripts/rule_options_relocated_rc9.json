@@ -1,0 +1,26 @@
+[
+  {
+    "old": "GAFCSiyavongStonewallGreetOption1",
+    "new": "gaFCsiyavongStonewallOpt",
+    "rc8": "gaFC_siyavongStonewallScylla:\"I have questions about Scylla Coureuse.\"",
+    "rc9": "gaFC_siyavongStonewallScylla:\"I have questions about Scylla Coureuse.\"",
+    "donor": "gaFC_siyavongStonewallScylla:\"我有几个关于 Scylla Coureuse 的问题。\"",
+    "translation": "gaFC_siyavongStonewallScylla:\"我有几个关于 Scylla Coureuse 的问题。\""
+  },
+  {
+    "old": "ttDevMenuOption",
+    "new": "DEVttMenuOption",
+    "rc8": "200:ttDev_optionsMenu:>> (dev) TT test options menu",
+    "rc9": "200:DEV_ttOptions:>> (dev) TT test options menu",
+    "donor": "200:ttDev_optionsMenu:>> (dev) 开启测试选项菜单",
+    "translation": "200:DEV_ttOptions:>> (dev) TT 测试选项菜单"
+  },
+  {
+    "old": "ttDevMenuOptionClose",
+    "new": "DEVttOptionsBack",
+    "rc8": "200:ttDev_optionsMenuClose:Return",
+    "rc9": "200:defaultBack:Back",
+    "donor": "200:ttDev_optionsMenuClose:返回",
+    "translation": "200:defaultBack:返回"
+  }
+]

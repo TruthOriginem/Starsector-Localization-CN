@@ -1,0 +1,128 @@
+[
+  {
+    "index": 671,
+    "key": "rules.csv#gsVambraceSample$script",
+    "id": "gsVambraceSample",
+    "source": "AddTextSmall \"Acquired derelict structure samples\" highlight\n$player.tookVambraceSamples = true\nSetPersonHidden nanoforge_engineer false\nFireAll gsVambraceHubOpts",
+    "translation": "AddTextSmall \"获得了废弃结构体的样本\" highlight\n$player.tookVambraceSamples = true\nSetPersonHidden nanoforge_engineer false\nFireAll gsVambraceHubOpts"
+  },
+  {
+    "index": 863,
+    "key": "rules.csv#TTmarketWeirdModsOutro$script",
+    "id": "TTmarketWeirdModsOutro",
+    "source": "AddTextSmall \"   Director of Special Acquisitions Zunya Glamor-Rotanev\"\nAddTextSmall \"   Suite 1000, Skyarco II Executive Annex\"\nAddTextSmall \"   Xanadu Geodivision\"\nAddTextSmall \"   Eochu Bres, Hybrasil system\"\nAddTextSmall \"   Persean Sector\"\nAddTextSmall \"Received invitation to speak with VP Glamor-Rotanev on Hybrasil\" highlight\n$player.receivedGlamorRotanevInvite = true\nSetPersonHidden glamor_rotanev false",
+    "translation": "AddTextSmall \"   特殊采购部总监 Zunya Glamor-Rotanev\"\nAddTextSmall \"   Skyarco II 号行政附楼 1000 室\"\nAddTextSmall \"   Xanadu 地质区划\"\nAddTextSmall \"   Hybrasil 星系，Eochu Bres\"\nAddTextSmall \"   英仙座星域\"\nAddTextSmall \"收到了前往 Hybrasil 星系与 Glamor-Rotanev 副总裁会晤的邀请\" highlight\n$player.receivedGlamorRotanevInvite = true\nSetPersonHidden glamor_rotanev false"
+  },
+  {
+    "index": 891,
+    "key": "rules.csv#CGRpatrolWeirdModsUnknownEnd$script",
+    "id": "CGRpatrolWeirdModsUnknownEnd",
+    "source": "AddTextSmall \"Hostility due to use of unusual modifications\" bad\nAdjustRep luddic_church HOSTILE -30\nMakeOtherFleetHostile true\nMakeOtherFleetAggressive true\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual",
+    "translation": "AddTextSmall \"因使用非常规改装而受到敌视\" bad\nAdjustRep luddic_church HOSTILE -30\nMakeOtherFleetHostile true\nMakeOtherFleetAggressive true\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual"
+  },
+  {
+    "index": 893,
+    "key": "rules.csv#CGRpatrolWeirdModsUnknownEndWeaker$script",
+    "id": "CGRpatrolWeirdModsUnknownEndWeaker",
+    "source": "AddTextSmall \"Hostility due to use of unusual modifications\" bad\nAdjustRep luddic_church HOSTILE -30\nMakeOtherFleetHostile true\nMakeOtherFleetGoAway\nMakeOtherFleetAllowDisengage true\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual",
+    "translation": "AddTextSmall \"因使用非常规改装而受到敌视\" bad\nAdjustRep luddic_church HOSTILE -30\nMakeOtherFleetHostile true\nMakeOtherFleetGoAway\nMakeOtherFleetAllowDisengage true\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual"
+  },
+  {
+    "index": 895,
+    "key": "rules.csv#CGRpatrolWeirdModsUnknownEndTrade$script",
+    "id": "CGRpatrolWeirdModsUnknownEndTrade",
+    "source": "AddTextSmall \"Hostility due to use of unusual modifications\" bad\nAdjustRep luddic_church HOSTILE -30\nMakeOtherFleetHostile true\nMakeOtherFleetGoAway\nMakeOtherFleetAllowDisengage true\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual",
+    "translation": "AddTextSmall \"因使用非常规改装而受到敌视\" bad\nAdjustRep luddic_church HOSTILE -30\nMakeOtherFleetHostile true\nMakeOtherFleetGoAway\nMakeOtherFleetAllowDisengage true\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual"
+  },
+  {
+    "index": 916,
+    "key": "rules.csv#CGRpatrolWeirdModsEnd3$script",
+    "id": "CGRpatrolWeirdModsEnd3",
+    "source": "AdjustRep luddic_church HOSTILE -200\nAddTextSmall \"Hostility due to use of unusual modifications\" bad\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual",
+    "translation": "AdjustRep luddic_church HOSTILE -200\nAddTextSmall \"因使用非常规改装而受到敌视\" bad\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual"
+  },
+  {
+    "index": 918,
+    "key": "rules.csv#CGRpatrolWeirdModsEnd3b$script",
+    "id": "CGRpatrolWeirdModsEnd3b",
+    "source": "AdjustRep luddic_church HOSTILE -200\nAddTextSmall \"Hostility due to use of unusual modifications\" bad\nAddTextSmall \"Excommunicated from the Church of Galactic Redemption\" bad\n$player.excommunicatedFromChurch = true\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual",
+    "translation": "AdjustRep luddic_church HOSTILE -200\nAddTextSmall \"因使用非常规改装而受到敌视\" bad\nAddTextSmall \"已被银河救赎教会逐出教门\" bad\n$player.excommunicatedFromChurch = true\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual"
+  },
+  {
+    "index": 933,
+    "key": "rules.csv#PathFleetWeirdModsUnknownEnd$script",
+    "id": "PathFleetWeirdModsUnknownEnd",
+    "source": "AddTextSmall \"Hostility due to use of unusual modifications\" bad\nAdjustRep luddic_path HOSTILE -30\nMakeOtherFleetHostile true\nMakeOtherFleetAggressive true\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual",
+    "translation": "AddTextSmall \"因使用非常规改装而受到敌视\" bad\nAdjustRep luddic_path HOSTILE -30\nMakeOtherFleetHostile true\nMakeOtherFleetAggressive true\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual"
+  },
+  {
+    "index": 935,
+    "key": "rules.csv#PathFleetWeirdModsUnknownEndWeaker$script",
+    "id": "PathFleetWeirdModsUnknownEndWeaker",
+    "source": "AddTextSmall \"Hostility due to use of unusual modifications\" bad\nAdjustRep luddic_path HOSTILE -30\nMakeOtherFleetHostile true\nMakeOtherFleetGoAway\nMakeOtherFleetAllowDisengage true\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual",
+    "translation": "AddTextSmall \"因使用非常规改装而受到敌视\" bad\nAdjustRep luddic_path HOSTILE -30\nMakeOtherFleetHostile true\nMakeOtherFleetGoAway\nMakeOtherFleetAllowDisengage true\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual"
+  },
+  {
+    "index": 937,
+    "key": "rules.csv#PathFleetWeirdModsUnknownEndTrade$script",
+    "id": "PathFleetWeirdModsUnknownEndTrade",
+    "source": "AddTextSmall \"Hostility due to use of unusual modifications\" bad\nAdjustRep luddic_path HOSTILE -30\nMakeOtherFleetHostile true\nMakeOtherFleetGoAway\nMakeOtherFleetAllowDisengage true\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual",
+    "translation": "AddTextSmall \"因使用非常规改装而受到敌视\" bad\nAdjustRep luddic_path HOSTILE -30\nMakeOtherFleetHostile true\nMakeOtherFleetGoAway\nMakeOtherFleetAllowDisengage true\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual"
+  },
+  {
+    "index": 943,
+    "key": "rules.csv#PathFleetWeirdModsEnd4$script",
+    "id": "PathFleetWeirdModsEnd4",
+    "source": "$player.didPathWeirdHullmodReaction = true 180\nAdjustRep luddic_path HOSTILE -200\nAddTextSmall \"Hostility due to use of unusual modifications\" bad\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual",
+    "translation": "$player.didPathWeirdHullmodReaction = true 180\nAdjustRep luddic_path HOSTILE -200\nAddTextSmall \"因使用非常规改装而受到敌视\" bad\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual"
+  },
+  {
+    "index": 945,
+    "key": "rules.csv#PathFleetWeirdModsEnd4b$script",
+    "id": "PathFleetWeirdModsEnd4b",
+    "source": "$player.didPathWeirdHullmodReaction = true 180\nAdjustRep luddic_path HOSTILE -200\nAddTextSmall \"Hostility due to use of unusual modifications\" bad\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual",
+    "translation": "$player.didPathWeirdHullmodReaction = true 180\nAdjustRep luddic_path HOSTILE -200\nAddTextSmall \"因使用非常规改装而受到敌视\" bad\n$entity.ignorePlayerCommRequests = true 0\nEndConversation\nShowDefaultVisual"
+  },
+  {
+    "index": 1734,
+    "key": "rules.csv#lppJaspisWrapUp5$script",
+    "id": "lppJaspisWrapUp5",
+    "source": "EndConversation DO_NOT_FIRE\n$global.jaspisMadeOffer = true\nShowLargePlanet\nFireAll PopulateOptions\nSetPersonHidden jaspis false\nAddStoryPoints 1\nAddTextSmall \"Received comms ID for Sophronia Jaspis\" highlight",
+    "translation": "EndConversation DO_NOT_FIRE\n$global.jaspisMadeOffer = true\nShowLargePlanet\nFireAll PopulateOptions\nSetPersonHidden jaspis false\nAddStoryPoints 1\nAddTextSmall \"获得了 Sophronia Jaspis 的通讯 ID\" highlight"
+  },
+  {
+    "index": 2284,
+    "key": "rules.csv#LKEchalcedonThreatSedge2$script",
+    "id": "LKEchalcedonThreatSedge2",
+    "source": "AddTextSmall \"Received address of spacer bar on Chalcedon\" highlight\n$global.lke_contactRecruiter = true\nCall $global.lke_ref updateStage\n$lke_ignorePlayer = true 30\n$market.lkeBuggedVIPs++\n$market.lkeBuggedVIPs++",
+    "translation": "AddTextSmall \"获得了一家位于 Chalcedon 上的太空佬酒吧的地址\" highlight\n$global.lke_contactRecruiter = true\nCall $global.lke_ref updateStage\n$lke_ignorePlayer = true 30\n$market.lkeBuggedVIPs++\n$market.lkeBuggedVIPs++"
+  },
+  {
+    "index": 2301,
+    "key": "rules.csv#lkeChalcedonLookingRecruiterB$script",
+    "id": "lkeChalcedonLookingRecruiterB",
+    "source": "AddTextSmall \"Received address of spacer bar on Chalcedon\" highlight\n$global.lke_contactRecruiter = true\nCall $global.lke_ref updateStage",
+    "translation": "AddTextSmall \"获得了一家位于 Chalcedon 上的太空佬酒吧的地址\" highlight\n$global.lke_contactRecruiter = true\nCall $global.lke_ref updateStage"
+  },
+  {
+    "index": 2307,
+    "key": "rules.csv#lkeChalcedonLookingRecruiterC2b$script",
+    "id": "lkeChalcedonLookingRecruiterC2b",
+    "source": "AddTextSmall \"Received address of spacer bar on Chalcedon\" highlight\n$global.lke_contactRecruiter = true\nCall $global.lke_ref updateStage",
+    "translation": "AddTextSmall \"获得了一家位于 Chalcedon 上的太空佬酒吧的地址\" highlight\n$global.lke_contactRecruiter = true\nCall $global.lke_ref updateStage"
+  },
+  {
+    "index": 2327,
+    "key": "rules.csv#lkeChalcedonLookingBornanewA3$script",
+    "id": "lkeChalcedonLookingBornanewA3",
+    "source": "AddTextSmall \"Received address of spacer bar on Chalcedon\" highlight\n$global.lke_contactRecruiter = true\nCall $global.lke_ref updateStage\nunset $lke_searchForBornanew",
+    "translation": "AddTextSmall \"获得了一家位于 Chalcedon 上的太空佬酒吧的地址\" highlight\n$global.lke_contactRecruiter = true\nCall $global.lke_ref updateStage\nunset $lke_searchForBornanew"
+  },
+  {
+    "index": 2525,
+    "key": "rules.csv#LKEmazTest3a$script",
+    "id": "LKEmazTest3a",
+    "source": "BeginMission lke\nAddTextSmall \"Received location of Jethro Bornanew\" highlight\n$global.lke_contactBornanew = true\nCall $global.lke_ref updateStage\nFireAll DEVlkeMazTestMenuOptions",
+    "translation": "BeginMission lke\nAddTextSmall \"获得了 Jethro Bornanew 的位置\" highlight\n$global.lke_contactBornanew = true\nCall $global.lke_ref updateStage\nFireAll DEVlkeMazTestMenuOptions"
+  }
+]

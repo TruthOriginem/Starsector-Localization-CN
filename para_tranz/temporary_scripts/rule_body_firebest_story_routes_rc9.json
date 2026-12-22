@@ -1,0 +1,228 @@
+{
+  "entries": {
+    "lpp_hesperusExcubitorRisk": [
+      "lppHesperusExcubitorRisk"
+    ],
+    "lpp_hesperusExcubitorCrime": [
+      "lppHesperusExcubitorCrime"
+    ],
+    "gaDHO_visitElekIntro2y": [
+      "gaDHOvisitElekIntro2y"
+    ],
+    "gaDHO_visitElekAltIntro2a": [
+      "gaDHOvisitElekAltIntroA2a"
+    ]
+  },
+  "forward": {
+    "lppHesperusExcubitorRisk": "lpp_hesperusExcubitorJudge1",
+    "lppHesperusExcubitorCrime": "lpp_hesperusExcubitorJudge1",
+    "gaDHOvisitElekIntro2y": "gaDHO_visitElekAltIntro2",
+    "gaDHOvisitElekAltIntroA2a": "gaDHO_visitElekAltIntro3"
+  },
+  "routes": {
+    "gaDHO_visitElekAltIntro2": [
+      "gaDHOabyssEndElekIntro2",
+      "gaDHOvisitElekIntro2x"
+    ],
+    "gaDHO_visitElekAltIntro2a": [
+      "gaDHOvisitElekAltIntroA2a"
+    ],
+    "gaDHO_visitElekAltIntro3": [
+      "gaDHOabyssEndElekAltIntro3",
+      "gaDHOvisitElekAltIntro3"
+    ],
+    "gaDHO_visitElekIntro2y": [
+      "gaDHOvisitElekIntro2y"
+    ],
+    "lpp_hesperusExcubitorCrime": [
+      "lppHesperusExcubitorCrime"
+    ],
+    "lpp_hesperusExcubitorJudge1": [
+      "lppHesperusExcubitorJudge1"
+    ],
+    "lpp_hesperusExcubitorRisk": [
+      "lppHesperusExcubitorRisk"
+    ]
+  },
+  "publishers": {
+    "gaDHO_visitElekAltIntro2": [],
+    "gaDHO_visitElekAltIntro2a": [
+      "gaDHOabyssEndElekIntro2",
+      "gaDHOvisitElekIntro2x"
+    ],
+    "gaDHO_visitElekAltIntro3": [
+      "gaDHOabyssEndElekIntro",
+      "gaDHOvisitElekAltIntroA2b",
+      "gaDHOvisitElekAltIntroA2c"
+    ],
+    "gaDHO_visitElekIntro2y": [
+      "gaDHOvisitElekIntroRejected",
+      "gaDHOvisitElekIntroArrayFirst",
+      "gaDHOvisitElekIntro2z"
+    ],
+    "lpp_hesperusExcubitorCrime": [
+      "lppHesperusExcubitorDenied1"
+    ],
+    "lpp_hesperusExcubitorJudge1": [],
+    "lpp_hesperusExcubitorRisk": [
+      "lppHesperusExcubitorDenied1"
+    ]
+  },
+  "refs": {
+    "gaDHO_visitElekAltIntro2": [
+      "gaDHOvisitElekIntro2y"
+    ],
+    "gaDHO_visitElekAltIntro2a": [],
+    "gaDHO_visitElekAltIntro3": [
+      "gaDHOvisitElekAltIntroA2a"
+    ],
+    "gaDHO_visitElekIntro2y": [],
+    "lpp_hesperusExcubitorCrime": [],
+    "lpp_hesperusExcubitorJudge1": [
+      "lppHesperusExcubitorRisk",
+      "lppHesperusExcubitorCrime",
+      "lppHesperusExcubitorBribe"
+    ],
+    "lpp_hesperusExcubitorRisk": []
+  },
+  "fields": {
+    "lppHesperusExcubitorDenied1": [
+      "DialogOptionSelected",
+      "$option == lpp_hesperusExcubitorDenied1",
+      "FireBest LPPCheckCanThreatenExcubitor",
+      "lpp_hesperusExcubitorRisk:\"So I need to convince you that I am not a risk?\"\nlpp_hesperusExcubitorCrime:\"Are you accusing me of criminal intent?\"\nlpp_hesperusExcubitorBribe:\"Just tell me how many credits I need to 'tithe'.\"\n#lpp_hesperusExcubitorForce:\"With my fleet, how can you stop me?\""
+    ],
+    "lppHesperusExcubitorRisk": [
+      "DialogOptionSelected",
+      "$option == lpp_hesperusExcubitorRisk",
+      "$option = lpp_hesperusExcubitorJudge1 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "lppHesperusExcubitorCrime": [
+      "DialogOptionSelected",
+      "$option == lpp_hesperusExcubitorCrime",
+      "$option = lpp_hesperusExcubitorJudge1 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "lppHesperusExcubitorBribe": [
+      "DialogOptionSelected",
+      "$option == lpp_hesperusExcubitorBribe",
+      "$option = lpp_hesperusExcubitorJudge1 0\nFireBest DialogOptionSelected\nAdjustRepActivePerson SUSPICIOUS -5\n$triedBribe = true",
+      ""
+    ],
+    "lppHesperusExcubitorJudge1": [
+      "DialogOptionSelected",
+      "$option == lpp_hesperusExcubitorJudge1",
+      "",
+      " lpp_hesperusExcubitorRepCheck:Continue"
+    ],
+    "ttli_noRepaymentMessageMajor": [
+      "DialogOptionSelected",
+      "CallEvent $global.ttli_unpaidEventRef isMajorLoan\n$option == ttli_continue2",
+      "CallEvent $global.ttli_unpaidEventRef noPaymentMessage\nAddText \"You recall the name immediately, as well as the ageless face of the Tri-Tachyon investor that appears on your screen. \\\"I'm disappointed\\\" is all $heOrShe says before the recording ends.\"",
+      "0:ttli_continue3:Continue"
+    ],
+    "GAFCSiyavongStonewall1mem": [
+      "DialogOptionSelected",
+      "$siyavongStonewall\n$player.isLeagueMember",
+      "unset $siyavongStonewall",
+      "cutCommLinkNoText:Cut the comm link"
+    ],
+    "GAFCSiyavongStonewall1": [
+      "DialogOptionSelected",
+      "$siyavongStonewall",
+      "unset $siyavongStonewall",
+      "cutCommLinkNoText:Cut the comm link"
+    ],
+    "gaDHOabyssEndElekIntro": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekIntro\n$global.gaDHO_arrayFirstThenAbyss\nCall $global.gaDHO_ref updateData\n$gaDHO_stage == RETURN_TO_ELEK",
+      "$player.metElek = true",
+      "gaDHO_visitElekAltIntro3:\"I'm $playerName. I found your modified sensor array on the Fringe.\""
+    ],
+    "gaDHOabyssEndElekIntro2": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekAltIntro2\n$global.gaDHO_arrayFirstThenAbyss\n$gaDHO_stage == RETURN_TO_ELEK",
+      "",
+      "gaDHO_abyssEndElekIntro1:\"I don't know about that. But I went into the Abyss, where it scanned.\"\ngaDHO_visitElekAltIntro2a:\"I don't know anything about that. I just found the array.\"\ngaDHO_visitElekAltIntro2b:\"They probably didn't make it. I'm sorry.\"\ngaDHO_visitElekAltIntro2c:\"If they're not back yet, they're probably dead.\""
+    ],
+    "gaDHOabyssEndElekAltIntro3": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekAltIntro3\n$global.gaDHO_arrayFirstThenAbyss\n$gaDHO_stage == RETURN_TO_ELEK",
+      "",
+      "gaDHO_abyssEndElekIntro1:\"Yes. It worked. It gave me coordinates in the Abyss and I went there.\"\ngaDHO_abyssEndIntroPayment:\"Yes. I think this is a good time to discuss payment.\""
+    ],
+    "gaDHOvisitElekIntroRejected": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekIntro\n$player.metElek\n$global.gaDHO_rejectedOfferChangedMind score:3\nCall $global.gaDHO_ref updateData\n$gaDHO_stage == ARRAY_THEN_ELEK",
+      "$gaDHO_askedForPay = false",
+      "gaDHO_visitElekIntro2y:\"I'm $playerName, remember? I've found your sensor array on the Fringe.\""
+    ],
+    "gaDHOvisitElekIntroArrayFirst": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekIntro\n!$player.metElek\n!$global.gaDHO_rejectedOffer\nCall $global.gaDHO_ref updateData\n$gaDHO_stage == ARRAY_THEN_ELEK",
+      "$gaDHO_arrayThenElekThenAbyss = true\n$gaDHO_askedForPay = false\n$player.metElek = true",
+      "gaDHO_visitElekIntro2y:\"I'm $playerName. I found your modified sensor array on the Fringe.\""
+    ],
+    "gaDHOvisitElekIntro2z": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekIntro2z",
+      "",
+      "gaDHO_visitElekIntro2y:\"I found your modified sensor array on the Fringe.\""
+    ],
+    "gaDHOvisitElekIntro2y": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekIntro2y",
+      "$option = gaDHO_visitElekAltIntro2 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "gaDHOvisitElekIntro2x": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekAltIntro2",
+      "",
+      "gaDHO_visitElekAltIntro2a:\"I don't know anything about that. I just found the array.\"\ngaDHO_visitElekAltIntro2b:\"They probably didn't make it. I'm sorry.\"\ngaDHO_visitElekAltIntro2c:\"If they're not back yet, they're probably dead.\""
+    ],
+    "gaDHOvisitElekAltIntroA2a": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekAltIntro2a",
+      "$option = gaDHO_visitElekAltIntro3 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "gaDHOvisitElekAltIntroA2b": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekAltIntro2b",
+      "$player.ethosHumanitarian++",
+      "gaDHO_visitElekAltIntro3:Continue"
+    ],
+    "gaDHOvisitElekAltIntroA2c": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekAltIntro2c",
+      "$player.ethosRuthless++",
+      "gaDHO_visitElekAltIntro3:Continue"
+    ],
+    "gaDHOvisitElekAltIntro3": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekAltIntro3",
+      "",
+      "gaDHO_visitElekAltIntro4:\"Yes. And it worked. It gave me coordinates for something in the Abyss.\"\ngaDHO_visitElekAltIntroPayment:\"Yes. I think this is a good time to discuss payment.\""
+    ]
+  },
+  "stock_bodies": {
+    "GAFCSiyavongStonewall1": "\"I'm afraid I don't know what you're talking about.\"\n\nSiyavong watches you with an impeccable simulation of polite, bureaucratic confusion.\n\n\"If you would like to report a crime in interfactional space, or a crime in the local polity involving non-citizens of this League member-state, I can forward you to the appropriate contact.\"\n\nNo matter what you try, he's stonewalling. And he's good at it.",
+    "GAFCSiyavongStonewall1mem": "\"$PlayerSirOrMadam, I have only the utmost respect for your office as executive leader of $player.theFactionName, a member polity of the Persean League in good standing. If you wish to officially coordinate on matters relating to intelligence concerning an individual of interest with the Persean League Fleet Intelligence Service, I must direct you toward the official channels.\"\n\nSiyavong's simulation of polite, bureaucratic non-helpfulness is immaculate. He's stonewalling.\n\nHe pauses for a significant moment, then adds \"It would be highly irregular if I were to discuss potentially classified matters outside of official channels.\"",
+    "lppHesperusExcubitorJudge1": "He drops a heavy hand like a gavel on his desk. \"I am uninterested in more words. Listen well now, for I speak my judgment on this matter.\"",
+    "gaDHOvisitElekIntro2x": "",
+    "gaDHOabyssEndElekAltIntro3": "\"The array, it was intact? You said it was modified? So they installed it successfully.\"\n\nHe looks up, now, hopefully.",
+    "gaDHOabyssEndElekIntro2": "",
+    "gaDHOvisitElekAltIntro3": "\"The array, it was intact? You said it was modified? So they installed it successfully.\"\n\nHe looks up, now, hopefully."
+  },
+  "base_bodies": {
+    "GAFCSiyavongStonewall1": "\"恐怕我不知道你在说什么。\"\n\nSiyavong 看着你，打着官腔装糊涂，那故作殷勤的做派简直无懈可击。\n\n\"如果你想报告跨势力的犯罪，或在当地政体中涉及非 英仙座联盟 成员国公民的犯罪，我可以把你转给适当的联系人。\"\n\n无论你怎么试探，他都在搪塞。而且他还很擅长这个。",
+    "GAFCSiyavongStonewall1mem": "\"$PlayerSirOrMadam ，我对您作为 $player.theFactionName 行政领袖的职务抱有最高的敬意，该成员政体在 英仙座联盟 中享有良好的声誉。若您希望就涉及特定关注对象的情报事务与 英仙座联盟 舰队情报部进行正式协调，那么我必须指引您通过官方渠道进行办理。\"\n\nSiyavong 模仿出的礼貌而官僚化的 \"不予协助\" 姿态可谓完美。他正在搪塞推诿。\n\n他刻意停顿片刻，补充道：\"若我通过非正式渠道讨论可能涉及机密的事务，将严重违反规程。\"",
+    "lppHesperusExcubitorJudge1": "他像落下拍卖锤一般重重地拍了一下桌子。\"我不想再听下去了。现在，好好听我对这件事的判断吧。\"",
+    "gaDHOvisitElekIntro2x": "",
+    "gaDHOabyssEndElekAltIntro3": "\"那个阵列，它完好无损？你说它被改装过？所以他们成功安装了。\"\n\n他现在抬起头，带着期盼的神色。",
+    "gaDHOabyssEndElekIntro2": "",
+    "gaDHOvisitElekAltIntro3": "\"那个阵列，它是完好无损的？你说它被改装过？所以他们成功装上去了。\" \n\n他抬起头，现在看上去充满期盼。"
+  }
+}

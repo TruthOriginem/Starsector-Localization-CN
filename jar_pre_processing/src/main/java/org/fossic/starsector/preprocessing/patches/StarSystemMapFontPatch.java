@@ -20,6 +20,16 @@ public final class StarSystemMapFontPatch implements JarPatch {
     private static final String SMALL_FROM = "graphics/fonts/victor10.fnt";
     private static final String SMALL_TO   = "graphics/fonts/victor14.fnt";
 
+    private final String targetEntry;
+
+    public StarSystemMapFontPatch() {
+        targetEntry = TARGET_CLASS;
+    }
+
+    public StarSystemMapFontPatch(String targetOwner) {
+        targetEntry = targetOwner + ".class";
+    }
+
     @Override
     public String id() {
         return "star-system-map-font";
@@ -37,7 +47,7 @@ public final class StarSystemMapFontPatch implements JarPatch {
 
     @Override
     public Set<String> targetClasses() {
-        return Set.of(TARGET_CLASS);
+        return Set.of(targetEntry);
     }
 
     @Override

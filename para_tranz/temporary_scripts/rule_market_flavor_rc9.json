@@ -1,0 +1,137 @@
+{
+  "flavorTextMarketGeneric": [
+    "$global.tradePanelMode == MARKET",
+    "AddText \"The port concourse is filled with trader starcraft of every size. Speculators crowd offloading ship captains with deals and peddlers call out to crew, holding wares and projecting personal ad-holos.\" marketFlavorTextColor",
+    "AddText \"港区内挤满了大小各异的贸易星舰。投机者挤在卸货的舰长们身边推销交易，小贩们拿着商品并投射着个人全息广告向船员们叫卖。\" marketFlavorTextColor"
+  ],
+  "flavorTextMarketGenericSmall": [
+    "$global.tradePanelMode == MARKET\n$marketSize < 4\n$stability > 1",
+    "AddText \"The humble port concourse is filled with small freighters and freelancers down or up on their luck, identifiable by the shine or grime of ship armor and volume of cargo on-loading. A handful of speculators who all seem to know each other crowd offloading ship captains as they arrive while peddlers call out to crew, holding wares and projecting personal ad-holos.\" marketFlavorTextColor",
+    "AddText \"简陋的港区内挤满了小型货船和自由职业者。他们的运气好坏，可以通过他们的舰船装甲的光鲜程度，以及船上装载的货物多寡来判断。几个投机者似乎彼此都认识，每当有舰长到港卸货，他们就一拥而上，而小贩们则手持商品并投射着个人全息广告向船员们叫卖。\" marketFlavorTextColor"
+  ],
+  "flavorTextMarketGenericUnstable": [
+    "$global.tradePanelMode == MARKET\n$stability == 1",
+    "AddText \"The port concourse holds only a strew of trader starcraft. A few fidgety-looking speculators seek offloading ship captains with deals. Most peddlers seem to have scurried off - and in a hurry, judging from the detritus, though a few enterprising merchants still do business. The local constabulary appears to have deployed patrols of power-armor units while security drones buzz conspicuously overhead.\" marketFlavorTextColor",
+    "AddText \"港区内只散落着几艘贸易星舰。一些看上去焦躁不安的投机者在寻求与卸货的舰长进行交易。大多数小贩似乎都已溜之大吉 —— 从留下的杂物来看，他们走得还很匆忙。不过仍有少数几个胆大的商人仍然在做生意。当地警方似乎已经部署了动力装甲部队进行巡逻，而安保无人机在上头嗡嗡作响，引人注目。\" marketFlavorTextColor"
+  ],
+  "flavorTextMarketGenericVeryUnstable": [
+    "$global.tradePanelMode == MARKET\n$stability == 0",
+    "AddText \"The port concourse contains only a few ships, and half of those look like warcraft. Armed gangs of crew huddle around each spacecraft, guarding on- and off-loading cargo. A few brave speculators seem to hurry between spaces which offer what they imagine will provide cover as security drones buzz overhead in a rush to some incident or another.\" marketFlavorTextColor",
+    "AddText \"港区里只有几艘舰船，且其中一半看起来是战舰。全副武装的船员班组聚集在各自的飞船周围，守卫着正在装卸的货物。安保无人机在头顶上嗡嗡作响，疲于奔命，而一些勇敢的投机者正忙于穿梭在那些他们认为可以避开监视的地点之间。\" marketFlavorTextColor"
+  ],
+  "flavorTextMarketPirateUnstable": [
+    "$global.tradePanelMode == MARKET\n$stability == 1\n$faction.id == pirates",
+    "AddText \"The port concourse is filled with a few scarred hulls underlit by the flicker of ID-chips being lasered off cargo containers. Armed pirate crews huddle around their ships, glaring and posturing challenges at rival crews.The entire facility look more poorly-maintained than usual with suspicious scorches and stains marring several bulkheads. Heavies of the portboss stare coolly, ready to use their weapons.\" marketFlavorTextColor",
+    "AddText \"港区里只有一些伤痕累累的船只四处停靠着，海盗们烧毁货物集装箱的 ID 芯片的轻微光芒照亮了船体。全副武装的海盗船员们挤在他们的舰船周围，吹胡子瞪眼地向同行们挑衅着。令人疑惧的焦痕和污迹横跨了好几块隔墙，让整个设施看上去缺少维护。港口老大的亲信们冷眼盯着这边，随时准备动用他们的武器。\" marketFlavorTextColor"
+  ],
+  "flavorTextMarketPirateVeryUnstable": [
+    "$global.tradePanelMode == MARKET\n$stability == 0\n$faction.id == pirates",
+    "AddText \"Only one or two brightly-hulled pirate vessels are docked on the port concourse and their point-defense turrets track your shuttle - a clear provocation. A swaggering lieutenant of the portboss approaches, flanked by armed thugs. His request for a bribe is interrupted by muted gunshots; he smiles at your reaction and you quickly realize that he's either high or drunk. The air smells of smoke and high-energy ionization.\" marketFlavorTextColor",
+    "AddText \"只有一两艘船身鲜亮的海盗船只停靠在港区内，它们的点防御炮塔瞄准着你的穿梭机 —— 这是赤裸的挑衅。一个港口老大的副手在武装打手的簇拥下大摇大摆地走了过来。他向你索贿，但几声低沉的枪声打断了他；看着你的反应，他居然笑了起来，让你马上发觉到他不是嗑嗨了就是喝高了。这里的空气总是弥漫着一股烟和高能电离混杂的味道。\" marketFlavorTextColor"
+  ],
+  "flavorTextMarketPerseanLeague": [
+    "$global.tradePanelMode == MARKET\n$faction.id == persean\n$stability > 1",
+    "AddText \"The port concourse is filled with trader starcraft of every size and shape. Speculators crowd offloading ship captains with deals and peddlers call out to crew, holding wares and projecting personal ad-holos. Groups of League Navy spacers and officers are identifiable by their standard uniforms and proclivity for holding formation even when off-duty. Meanwhile, the local constabulary is dressed in obstinate dissimilarity from that of any other League world, though they maintain a universal poise of authority and watchfulness. League emblems are displayed on a few municipal active-surfaces as a bit of an afterthought.\" marketFlavorTextColor",
+    "AddText \"港区内挤满了大小各异的贸易星舰。投机者挤在卸货的舰长们身边推销交易，小贩们拿着商品并投射着个人全息广告向船员们叫卖。成群的联盟海军船员和军官显得格外醒目，因他们都身着整齐划一的制服，以及在不执勤时也保持列队行动的习惯。同时，当地警察的衣着服饰与其他联盟行星的警察截然不同，不过他们都同样保有着共通的威风而机警的举止。联盟的标志出现在一些市政建筑的动态表面上，看起来有点像建好后才加上去的样子。\" marketFlavorTextColor"
+  ],
+  "flavorTextMarketLuddicPath": [
+    "$global.tradePanelMode == MARKET\n$faction.id == luddic_path\n$stability > 1",
+    "AddText \"Shabby trader starcraft huddle along the port concourse alongside scarred Pather raiders, dominating in bright livery. Luddic merchants await meetings with offloading ship captains. Peddlers offer street food and handcrafts to spacer crew while monks pray quietly over begging-bowls. A handful of ranters harangue outsiders under the assured gaze of righteous Pather militants.\" marketFlavorTextColor\nAddText \"Open display of technological vice not strictly necessary for duty and survival is not tolerated here. As such, one quickly learns not to display cybernetic mods and flashy gadgets. The lack of holoprojectors gives the feeling of an ancient history edutainment sim.\" marketFlavorTextColor",
+    "AddText \"港区里挤满了破旧的贸易星舰，旁边则并排停靠着披着艳丽涂装但伤痕累累的左径劫掠船。卢德商人在等待与卸货的舰长们会面。小贩们向宇宙民贩卖着街头食品和手工艺品。而僧侣们则在自己的托钵前安静地祈祷。少数狂热教徒正大声叱责着那些外来者，而那些严肃的左径武装分子也正盯着这边，以防意外发生。\" marketFlavorTextColor\nAddText \"在这里公开展示并非为使命或生存所必需的罪恶科技是无法被容忍的。因此人们很快就学会了不去夸耀自己的生化改装或其他显眼的科技玩意。由于没有全息投影，这里给人一种仿佛身处于描绘古代历史的寓教于乐型模拟游戏中的错觉。\" marketFlavorTextColor"
+  ],
+  "flavorTextMarketTriTachyon": [
+    "$global.tradePanelMode == MARKET\n$faction.id == tritachyon\n$marketSize >= 4",
+    "AddText \"The port concourse is filled with trader starcraft of every size. Speculators crowd offloading ship captains with deals and peddlers call out to crew, holding wares and projecting personal ad-holos.\" marketFlavorTextColor\nAddText \"A Tri-Tachyon franchise official welcomes you and offers to update your PDA with the latest Company rates for the local commodity market.\" marketFlavorTextColor",
+    "AddText \"港区内挤满了大小各异的贸易星舰。投机者挤在卸货的舰长们身边推销交易，小贩们拿着商品并投射着个人全息广告向船员们叫卖。\" marketFlavorTextColor\nAddText \"一位速子科技的特许经销官员招待了你，并主动为你的 PDA 更新了当地商品市场的最新公司报价。\" marketFlavorTextColor"
+  ],
+  "flavorTextMarketPirates": [
+    "$global.tradePanelMode == MARKET\n$faction.id == pirates",
+    "AddText \"The port concourse is filled with scarred hulls underlit by the flicker of ID-chips being lasered off cargo containers. Pirate crews swagger in packs, sizing each other up, while their captains cut deals in smoky back rooms. Flunkies of the portboss look on with weapons unslung.\" marketFlavorTextColor",
+    "AddText \"港区里到处是伤痕累累的舰船，海盗们忙着用激光烧坏货物集装箱的 ID 芯片，产生的闪烁略微照亮了船体。海盗们成群结队，互相打量，他们的舰长则在乌烟瘴气的密室里忙着讨价还价。一群港口老大的马仔则拿着武器在一旁看着。\" marketFlavorTextColor"
+  ],
+  "flavorTextMarketHegemony": [
+    "$global.tradePanelMode == MARKET\n$faction.id == hegemony",
+    "AddText \"Hegemony patrol skiffs slip between looming bulk freighters and the pitted hulls of fighting-traders that fill the port concourse. Offloading ship captains are met crisply by a Hegemony logistics officer, cleared, then released to the crowds of traders, arms merchants, and commodity speculators.\" marketFlavorTextColor\nAddText \"The fiery phoenix of the Hegemony is projected onto a convenient bulkhead, the local Navy recruitment center's comms ID scrolling around the flickering stars of the Domain - 'See the Sector, Serve With Honor, Restore the Human Domain'.\" marketFlavorTextColor",
+    "AddText \"港区内挤满了正在靠港的巨型货船和遍布坑洼的战斗货船，而霸主的巡逻艇也正在其中穿行着。卸货舰船的舰长们被霸主的后勤官员干脆利落地接待，过审，然后被放行到一大群商人、军火商和投机者之中。\" marketFlavorTextColor\nAddText \"在一处临时隔墙上投影着霸主的不死鸟徽标，而在 人之领 的闪星标志周围滚动显示着当地海军招募中心的通讯 ID 和征兵口号：' 游历星域，光荣服役，复兴人之领 '。\" marketFlavorTextColor"
+  ],
+  "flavorTextMarketLuddicChurch": [
+    "$global.tradePanelMode == MARKET\n$faction.id == luddic_church",
+    "AddText \"The port concourse is filled with trader starcraft of every size. Luddic merchants in muted dress await meetings with offloading ship captains. Peddlers offer street food and hand-crafts to spacer crew while monks pray quietly over begging-bowls. Knights in handspun robes of Luddic green, CP-carbines slung, escort away the occasional ranter determined to harangue outsiders who openly flaunt gadgets and cyber-mods. The Church is practical; such sins are tolerated in the trader's district.\" marketFlavorTextColor",
+    "AddText \"港区内挤满了大小各异的贸易星舰。衣着朴素的卢德商人们等待着与卸货的舰长们会面。小贩们向宇宙民贩卖着街头食品和手工艺品。而僧侣们则在自己的托钵前安静地祈祷。偶尔会出现一些狂热教徒，执意要叱责外来者公开展示自身科技物件和生化植入体的行径，但他们很快就会被身披手纺卢德绿袍、背着 CP 卡宾枪的卢德骑士及时送走。教会是务实的；在商贸区，这类罪过尚且可被容忍。\" marketFlavorTextColor"
+  ],
+  "flavorTextMarketPirateUmbra": [
+    "$global.tradePanelMode == MARKET\n$faction.id == pirates\n$market.id == umbra score:100",
+    "AddText \"Pirate vessels dock alongside equally battered warships sprayed with the revolutionary slogans of the Antis. The offloading bays mix the metallic tang of vacuum with strained life support and unwashed humanity. Cargo is inspected - and occasionally expropriated - by Section-leaders flanked by guards eyeing down the offloading spacer crew.\" marketFlavorTextColor",
+    "AddText \"几艘军舰被喷满了 Askonia 革命者委员会的革命口号，与同样战痕累累的海盗船并排停靠在一起。卸货区里充满了真空的金属味，还混有些许维生系统的不堪负荷与人性的龌龊。货物全都会被检查，其中一小部分会被没收。而负责这一切的部门长官正俯视着卸货的太空船员们，身边簇拥着陪同的护卫。\" marketFlavorTextColor"
+  ],
+  "flavorTextMarketCryosanctum": [
+    "$global.tradePanelMode == MARKET\n$market.ind:cryosanctum == true score:100\n$stability > 3",
+    "AddText \"The cavernous landing bays dwarf the few starcraft docked; sensors detect EM whispers from echelons of hidden, sleeping autoturrets, suggesting firepower far in excess of that necessary to ensure the good behavior of the few merchants, mercenaries, and rich eccentrics visiting the cryosanctum. An official meets offloading captains, extending the standard catalogue of cryosleep packages before escorting them to the visitors lounge.\" marketFlavorTextColor",
+    "AddText \"深穴般的登陆台让停靠的寥寥几艘星舰显得格外渺小。传感器探测到隐蔽休眠中的自动炮塔阵列之间那耳语般的电磁波交互，暗示着这里的部署了远超过仅需确保访问低温避难所的少数商人、雇佣兵和有钱的怪胎的行为良好所必需的火力。一位官员会见了卸货的舰长们，把他们领到了访客休息室，并为他们提供了有关标准超低温休眠套餐的服务目录。\" marketFlavorTextColor"
+  ],
+  "flavorTextMarketDecivilized": [
+    "$global.tradePanelMode == MARKET\n$market.mc:decivilized == true score:1000\n$marketSize <= 3",
+    "AddText \"You land at a location arranged via coded transmission. At first all seems quiet, but eventually figures in camo-suits, bearing weapons, emerge from hidden passages. They are suspicious and their manner terse. After some reassurances, a trade manifest is accepted and negotiations allowed to begin.\" marketFlavorTextColor",
+    "AddText \"你们降落在了一个通过加密传输安排的地点。起初，一切似乎都很平静，但随后就有身着迷彩的人带着武器从隐蔽的通道里走出来。他们非常多疑，态度也很不友善。经过一番安抚之后，贸易意向终于被接受，使得谈判最终得以开始。\" marketFlavorTextColor"
+  ],
+  "flavorTextMarketDiktat": [
+    "$global.tradePanelMode == MARKET\n$faction.id == sindrian_diktat",
+    "AddText \"The port concourse is filled with a mix of trader ships and military craft. Offloading ship captains are processed by a dour Diktat logistics officer before being allowed to proceed. Traders in dull suits, loyalty pins displayed on each collar, quietly pass a datapad loaded with cargo manifests amongst themselves.\" marketFlavorTextColor\nAddText \"A holoprojector displays a larger-than-life image of Admiral Andrada, the Lion of Sindria, flanked by Diktat banners waving in simulated wind. His commanding gaze is cast toward a ventilation duct.\" marketFlavorTextColor",
+    "AddText \"商船和军舰交错着塞满了港区。卸货的舰长们都要先接受一个呆板辛达后勤官的审查后才能继续前行。商人们都穿着两侧衣领上别有辛达徽章的沉闷西装，一边安静地互相传递载有货物清单的数据平板。\" marketFlavorTextColor\nAddText \"一个全息投影仪正展示着辛达瑞亚之狮 Andrada 上将的形象，于风中挥舞的辛达旗帜簇拥在他的两侧。在投影仪所营造的比真人更加伟岸的效果下，他那运筹帷幄的目光投向了面前的一个排气管。\" marketFlavorTextColor"
+  ],
+  "flavorTextMarketDiktatHector": [
+    "$global.tradePanelMode == MARKET\n$faction.id == sindrian_diktat\n$global.askoniaStandoffCompleted\n$global.sdse_hectorWon",
+    "AddText \"The port concourse is filled with a mix of trader ships and military craft. Offloading ship captains are processed by a dour Diktat logistics officer before being allowed to proceed. Traders in dull suits, loyalty pins displayed on each collar, quietly pass a datapad loaded with cargo manifests amongst themselves.\" marketFlavorTextColor\nAddText \"A holoprojector displays a larger-than-life image of Hector Andrada, the new Supreme Executor, flanked by Diktat banners waving in simulated wind. His piercing gaze is cast toward a ventilation duct.\" marketFlavorTextColor",
+    null
+  ],
+  "flavorTextMarketDiktatAchilles": [
+    "$global.tradePanelMode == MARKET\n$faction.id == sindrian_diktat\n$global.askoniaStandoffCompleted\n$global.sdse_achillesWon\n$global.sdse_achillesWonNotClient",
+    "AddText \"The port concourse is filled with a mix of trader ships and military craft. Offloading ship captains are processed by a dour Diktat logistics officer before being allowed to proceed. Traders in crisp suits, loyalty pins displayed on each collar, pass a datapad loaded with cargo manifests amongst themselves.\" marketFlavorTextColor\nAddText \"A holoprojector displays a larger-than-life image of Achilles Andrada, the new Supreme Executor, flanked by banners of the reformed Diktat waving in simulated wind. His commanding gaze is cast toward a ventilation duct.\" marketFlavorTextColor",
+    null
+  ],
+  "flavorTextMarketDiktatCruor": [
+    "$global.tradePanelMode == MARKET\n$faction.id == sindrian_diktat\n$market.id == cruor score:100\n$player.transponderOn == true",
+    "AddText \"You land on a free pad in the port segment of the giant tracked city-train that worms forever over the broken plains of Cruor. Upon disembarkation, the scarred decking shifts and rolls almost imperceptibly. A grim-faced Diktat officer flanked by guards takes your credentials and interrogates you about each of the standard information fields as if you were guilty of something, perhaps everything.\" marketFlavorTextColor\nAddText \"Diktat banners jostle limply over the port concourse as other captains endure similar treatment. You wonder idly at the dirty, open-top cages installed at each receiving-bay.\" marketFlavorTextColor",
+    "AddText \"巨大的履带式都市列车永不停歇地在 Cruor 的破碎平原上四处蠕动，你降落在了其中一节港务车段的可用停机坪上。下船后，伤痕累累的甲板以难以察觉的速度平移和转动了起来。一个被卫兵环绕的辛达强权官员面无表情地接过你的证件，对你所填的每一条普通信息都进行了盘问，仿佛你犯了下过世间所有的罪一样。\" marketFlavorTextColor\nAddText \"辛达强权的旗帜和往常一样无精打采地遮满了港区，旗帜下的其他舰长们也遭受着类似的待遇。你不禁暗自琢磨，安装在每个收货区里的那些肮脏的敞口笼子是干什么用的。\" marketFlavorTextColor"
+  ],
+  "flavorTextMarketDiktatCruorSneak": [
+    "$global.tradePanelMode == MARKET\n$faction.id == sindrian_diktat\n$market.id == cruor score:100\n$player.transponderOn == false",
+    "AddText \"Your shuttle lands on a maintenance pad in a utility segment of one of the tracked city-trains that forever crawls over the broken plains of Cruor. The scarred deck shifts and rolls for a tense few minutes, then a locked hatch unbolts to allow your entry. Whatever ruse, favor, or deception you called upon to gain entry has worked.\" marketFlavorTextColor\nAddText \"You and your entourage make your way through a maze of access conduits to emerge into a public corridor. You're greeted by peeling Sindrian Diktat propaganda decals and strange looks from a few subdued off-shift workers.\" marketFlavorTextColor",
+    "AddText \"巨大的履带式都市列车永不停歇地在 Cruor 的破碎平原上四处蠕动，你的穿梭机降落到了其中一节辅助车段的维修平台上。接下来紧张的几分钟内，伤痕累累的甲板经过了一系列的平移和转动，一个锁着的舱门最终开启，放了你进去。不管你是靠着什么阴谋诡计还是熟人照顾来获得了进入的机会，现在都已经成功了。\" marketFlavorTextColor\nAddText \"你和你的随行人员穿过迷宫般的通道，来到了一条公共走廊。迎接你的是剥落的辛达强权宣传海报，还有几个默不作声的下班工人投来的古怪目光。\" marketFlavorTextColor"
+  ],
+  "flavorTextMarketDiktatVolturn": [
+    "$global.tradePanelMode == MARKET\n$faction.id == sindrian_diktat\n$market.id == volturn score:100\n$player.transponderOn == true",
+    "AddText \"The main port of Volturn is built on a flotilla of huge burned-looking barges wallowing in oily water. The smell of ozone and salt assaults you as you disembark. Offloading ship captains are processed by a dour Diktat logistics officer before being allowed to proceed to the public concourse. Traders in dull suits, Diktat pins dutifully displayed on the collar, pass around a datapad loaded with cargo manifests.\" marketFlavorTextColor\nAddText \"A flickering holoprojector displays a larger-than-life image of Admiral Andrada, the Lion of Sindria, flanked by Sindrian Diktat banners that could be waving in the sea wind. His commanding gaze is cast toward the gull-analogs circling above.\" marketFlavorTextColor",
+    "AddText \"Volturn 的主要港口由一系列巨大驳船所组成。驳船满是焦痕，而周围的水面充满了油渍。你一下船，臭氧和海盐的气味就向你扑面袭来。卸货的舰长们都要先接受一个呆板辛达后勤官的审查后才能继续前行。商人们都穿着两侧衣领上别有辛达徽章的沉闷西装，一边安静地互相传递载有货物清单的数据平板。\" marketFlavorTextColor\nAddText \"一个全息投影仪正展示着辛达瑞亚之狮 Andrada 上将的形象，于风中挥舞的辛达旗帜簇拥在他的两侧。在投影仪所营造的比真人更加伟岸的效果下，他那运筹帷幄的目光投向了在上空盘旋的类似海鸥的鸟群。\" marketFlavorTextColor"
+  ],
+  "flavorTextMarketDiktatVolturnHector": [
+    "$global.tradePanelMode == MARKET\n$faction.id == sindrian_diktat\n$global.askoniaStandoffCompleted\n$global.sdse_hectorWon",
+    "AddText \"The main port of Volturn is built on a flotilla of huge burned-looking barges wallowing in oily water. The smell of ozone and salt assaults you as you disembark. Offloading ship captains are processed by a dour Diktat logistics officer before being allowed to proceed to the public concourse. Traders in dull suits, Diktat pins dutifully displayed on the collar, pass around a datapad loaded with cargo manifests.\" marketFlavorTextColor\nAddText \"A flickering holoprojector displays a larger-than-life image of Hector Andrada, the new Supreme Executor, flanked by Sindrian Diktat banners that could be waving in the sea wind. His commanding gaze is cast toward the gull-analogs circling above.\" marketFlavorTextColor",
+    null
+  ],
+  "flavorTextMarketDiktatVolturnAchilles": [
+    "$global.tradePanelMode == MARKET\n$faction.id == sindrian_diktat\n$global.askoniaStandoffCompleted\n$global.sdse_achillesWon\n!$global.sdse_achillesWonPL",
+    "AddText \"The main port of Volturn is built on a flotilla of huge burned-looking barges wallowing in oily water. The smell of ozone and salt assaults you as you disembark. Offloading ship captains are processed by a dour Diktat logistics officer before being allowed to proceed to the public concourse. Traders in crisp suits, Diktat pins dutifully displayed on the collar, pass around a datapad loaded with cargo manifests.\" marketFlavorTextColor\nAddText \"A flickering holoprojector displays a larger-than-life image of Achilles Andrada, the new Supreme Executor, flanked by Sindrian Diktat banners that could be waving in the sea wind. His commanding gaze is cast toward the gull-analogs circling above.\" marketFlavorTextColor",
+    null
+  ],
+  "flavorTextMarketDiktatVolturnSneak": [
+    "$global.tradePanelMode == MARKET\n$faction.id == sindrian_diktat\n$market.id == volturn score:100\n$player.transponderOn == false",
+    "AddText \"Your shuttle lands on an unsteady barge in the dirty backwater of one of the floating slums surrounding a half-submerged processing plant. The smell of ozone, salt, and human waste assaults you as soon as you disembark. The crumbling deck-tiles below you shift and roll off-phase with nearby structures, their vents and masts all askew. This effect, combined with the stench, is singularly nauseating. You hope that whatever ruse, favor, or deception you called upon to make this landing will prove worthwhile.\" marketFlavorTextColor",
+    "AddText \"在一座半潜式加工厂设施附近的浮动贫民窟旁边，一艘不太稳固的驳船漂浮在一滩脏臭的死水里，你的穿梭机降落在了它的上边。你一下船，臭氧，海盐和人类排泄物的气味就向你扑面袭来。你脚下的几块甲板有些摇摇欲坠，且与附近建筑的移动和倾斜并不同步，导致周围的排风口和桅杆看起来总是歪的。这种视觉效果再加上先前提到的恶臭，非常令人作呕。无论你是靠着什么阴谋诡计还是熟人照顾来获得了这次着陆的机会，都希望能证明你自己这么做是值得的。\" marketFlavorTextColor"
+  ],
+  "flavorTextCargoPlaceholder": [
+    "$global.tradePanelMode == CARGO\n",
+    "AddText \"Your quartermaster coordinates records of all crew appointments, armament stores, and trade goods. These reports are kept up-to-date and made available through your TriPad.\" textGrayColor",
+    "AddText \"你的军需官负责统筹所有船员指派、军备库存和货物交易的记录，这些报告都会实时更新到你的 TriPad 上，以供查阅。\" textGrayColor"
+  ],
+  "flavorTextSalvagePlaceholder": [
+    "$global.tradePanelMode == SALVAGE\n",
+    "AddText \"Your space-ops crew, armed with laser cutters and skeletal cargo skiffs, maneuver to disabled hulks and search them for useful commodities, armaments, and valuables.\" textGrayColor",
+    "AddText \"你的太空作业人员装备了激光切割器和框架式货运艇，穿行于船体残骸之间，搜索着可用的货物商品、武器装备和贵重物品。\" textGrayColor"
+  ],
+  "flavorTextAbandonedStation": [
+    "$global.tradePanelMode == MARKET\n$abandonedStation == true score:100",
+    "AddText \"The port concourse is dark and empty but for a few looted hulks. The atmosphere reads out as thin, but there is sufficient power from hardened passive collectors to run basic life support and storage functions.\" marketFlavorTextColor",
+    "AddText \"港区昏暗而空旷，只剩下几具被洗劫过的废船残骸。大气读数几乎为真空，但强化型无源收集器提供的电力尚且还足以维持基础维生与仓储功能。\" marketFlavorTextColor"
+  ]
+}

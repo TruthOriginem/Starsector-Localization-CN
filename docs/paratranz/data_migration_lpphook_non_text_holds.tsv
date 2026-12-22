@@ -1,0 +1,4 @@
+key	id	field	audit_14072_status	note	rc9_json	rc8_json	rc8_zh_json
+rules.csv#lppHookResponseTroll$options	lppHookResponseTroll	options	pending (changed_source)	RC9 拆分为 (provoke)/(truth) 双选项且增设 SetTooltip，非本批正文范围，留人审	"""lpp_hookTroll:\""I'm a strong supporter of AI rights.\"" (provoke)"""	"""lpp_hookTroll:\""I'm a strong supporter of AI rights.\"""""	"""lpp_hookTroll:\""我是赋予 AI 人权提议的坚定支持者。\"""""
+rules.csv#lppHookResponseProAI$options	lppHookResponseProAI	options	unmapped (rc9_new_rule_not_in_old_pending)	RC9 拆分为 (provoke)/(truth) 双选项且增设 SetTooltip，非本批正文范围，留人审	"""lpp_hookProAI:\""Look. I'm a supporter of AI rights, so...\"" (truth)"""	null	null
+rules.csv#lppHookCurateInfoDump$script	lppHookCurateInfoDump	script	pending (review_rule_action_or_markup)	"Highlight ""Pilgrim's Path"" 需与 lppHookCurateInfoDump$text 联合人审，非本批范围"	"""Highlight \""Pilgrim's Path\"""""	"""Highlight \""Pilgrim's Path\"""""	"""Highlight \""朝圣者之路\"""""

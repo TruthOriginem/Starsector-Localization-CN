@@ -1,0 +1,145 @@
+[
+  {
+    "row": 1736,
+    "canonical": [
+      "csv",
+      "data/campaign/rules.csv",
+      "rules.csv#lppVolturnShrineOption$options",
+      "changed_source",
+      "3:lpp_volturnVisitStart:Take a shuttle to visit the Luddic shrine",
+      "3:lpp_volturnVisitStart:乘坐穿梭机前去拜访卢德圣地",
+      "21:lpp_volturnVisitStart:Take a shuttle to visit the Luddic shrine"
+    ],
+    "resolution": {
+      "status": "pending",
+      "target": null,
+      "additional_targets": []
+    },
+    "old": {
+      "id": "lppVolturnShrineOption",
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == volturn\n$market.tag:luddic_shrine\n$menuState == main\n$faction.id == sindrian_diktat\n$global.lpp_inProgress\n!$market.didShrineIntro\n!$justVisitedShrine",
+      "script": "",
+      "text": "",
+      "options": "3:lpp_volturnVisitStart:Take a shuttle to visit the Luddic shrine",
+      "notes": ""
+    },
+    "donor": {
+      "id": "lppVolturnShrineOption",
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == volturn\n$market.tag:luddic_shrine\n$menuState == main\n$faction.id == sindrian_diktat\n$global.lpp_inProgress\n!$market.didShrineIntro\n!$justVisitedShrine",
+      "script": "",
+      "text": "",
+      "options": "3:lpp_volturnVisitStart:乘坐穿梭机前去拜访卢德圣地",
+      "notes": ""
+    },
+    "stock": {
+      "id": "lppVolturnShrineOption",
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == volturn\n$market.tag:luddic_shrine\n$menuState == main\n$global.lpp_inProgress\n!$justVisitedShrine",
+      "script": "",
+      "text": "",
+      "options": "21:lpp_volturnVisitStart:Take a shuttle to visit the Luddic shrine",
+      "notes": "# first visit"
+    },
+    "baseline": {
+      "id": "lppVolturnShrineOption",
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == volturn\n$market.tag:luddic_shrine\n$menuState == main\n$global.lpp_inProgress\n!$justVisitedShrine",
+      "script": "",
+      "text": "",
+      "options": "21:lpp_volturnVisitStart:Take a shuttle to visit the Luddic shrine",
+      "notes": "# first visit"
+    }
+  },
+  {
+    "row": 1737,
+    "canonical": [
+      "csv",
+      "data/campaign/rules.csv",
+      "rules.csv#lppVolturnShrineOptionAgain$options",
+      "changed_source",
+      "3:lpp_volturnVisitStart:Take a shuttle to visit the Luddic shrine",
+      "3:lpp_volturnVisitStart:乘坐穿梭机前去拜访卢德圣地",
+      "21:lpp_volturnVisitStart:Take a shuttle to visit the Luddic shrine"
+    ],
+    "resolution": {
+      "status": "pending",
+      "target": null,
+      "additional_targets": []
+    },
+    "old": {
+      "id": "lppVolturnShrineOptionAgain",
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == volturn\n$market.tag:luddic_shrine\n$faction.id == sindrian_diktat\n$menuState == main\n$global.lpp_inProgress\n$market.didShrineIntro\n!$justVisitedShrine",
+      "script": "",
+      "text": "",
+      "options": "3:lpp_volturnVisitStart:Take a shuttle to visit the Luddic shrine",
+      "notes": ""
+    },
+    "donor": {
+      "id": "lppVolturnShrineOptionAgain",
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == volturn\n$market.tag:luddic_shrine\n$faction.id == sindrian_diktat\n$menuState == main\n$global.lpp_inProgress\n$market.didShrineIntro\n!$justVisitedShrine",
+      "script": "",
+      "text": "",
+      "options": "3:lpp_volturnVisitStart:乘坐穿梭机前去拜访卢德圣地",
+      "notes": ""
+    },
+    "stock": {
+      "id": "lppVolturnShrineOptionAgain",
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == volturn\n$market.tag:luddic_shrine\n$menuState == main\n$global.lpp_missionCompleted\n!$justVisitedShrine",
+      "script": "",
+      "text": "",
+      "options": "21:lpp_volturnVisitStart:Take a shuttle to visit the Luddic shrine",
+      "notes": "# visit again"
+    },
+    "baseline": {
+      "id": "lppVolturnShrineOptionAgain",
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == volturn\n$market.tag:luddic_shrine\n$menuState == main\n$global.lpp_missionCompleted\n!$justVisitedShrine",
+      "script": "",
+      "text": "",
+      "options": "21:lpp_volturnVisitStart:Take a shuttle to visit the Luddic shrine",
+      "notes": "# visit again"
+    }
+  },
+  {
+    "row": 1738,
+    "canonical": [
+      "csv",
+      "data/campaign/rules.csv",
+      "rules.csv#lppVolturnShrineOptionPostLPP$options",
+      "missing_key",
+      "3:lpp_volturnVisitStart:Take a shuttle to visit the Luddic shrine",
+      "3:lpp_volturnVisitStart:乘坐穿梭机前去拜访卢德圣地",
+      null
+    ],
+    "resolution": {
+      "status": "pending",
+      "target": null,
+      "additional_targets": []
+    },
+    "old": {
+      "id": "lppVolturnShrineOptionPostLPP",
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == volturn\n$market.tag:luddic_shrine\n$faction.id == sindrian_diktat\n$menuState == main\n$global.lpp_missionCompleted\n!$justVisitedShrine",
+      "script": "",
+      "text": "",
+      "options": "3:lpp_volturnVisitStart:Take a shuttle to visit the Luddic shrine",
+      "notes": ""
+    },
+    "donor": {
+      "id": "lppVolturnShrineOptionPostLPP",
+      "trigger": "PopulateOptions",
+      "conditions": "$market.id == volturn\n$market.tag:luddic_shrine\n$faction.id == sindrian_diktat\n$menuState == main\n$global.lpp_missionCompleted\n!$justVisitedShrine",
+      "script": "",
+      "text": "",
+      "options": "3:lpp_volturnVisitStart:乘坐穿梭机前去拜访卢德圣地",
+      "notes": ""
+    },
+    "stock": null,
+    "baseline": null
+  }
+]

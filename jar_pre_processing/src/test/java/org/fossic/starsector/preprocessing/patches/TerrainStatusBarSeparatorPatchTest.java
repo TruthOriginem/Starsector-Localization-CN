@@ -11,6 +11,7 @@ import org.objectweb.asm.tree.FrameNode;
 import org.objectweb.asm.tree.LabelNode;
 import org.objectweb.asm.tree.LdcInsnNode;
 import org.objectweb.asm.tree.MethodNode;
+import org.objectweb.asm.tree.TypeInsnNode;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -59,6 +60,26 @@ final class TerrainStatusBarSeparatorPatchTest {
         method.instructions.add(new LdcInsnNode(","));
 
         assertThrows(PatchException.class, () -> apply(classNode));
+    }
+
+    @Test
+    void usesResolvedClassMethodAndLabelType() throws Exception {
+        ClassNode node = readRealClass();
+        MethodNode method = recreate(node);
+        node.name = "mapped/StatusBar";
+        method.name = "refresh";
+        for (var instruction : method.instructions) {
+            if (instruction instanceof TypeInsnNode type
+                    && "com/fs/starfarer/ui/d".equals(type.desc)) {
+                type.desc = "mapped/Label";
+            }
+        }
+        assertThrows(PatchException.class, () -> apply(node));
+        var patch = new TerrainStatusBarSeparatorPatch(node.name, method.name, "mapped/Label");
+        patch.applyAndVerify(node, new PatchContext("starfarer_obf.jar",
+                "mapped/StatusBar.class")).requireSuccess();
+        assertEquals(1, literals(method, " ").size());
+        assertEquals(0, literals(method, ",").size());
     }
 
     private static PatchResult apply(ClassNode classNode) {

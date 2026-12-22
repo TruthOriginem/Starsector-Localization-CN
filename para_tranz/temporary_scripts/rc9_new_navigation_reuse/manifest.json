@@ -1,0 +1,2888 @@
+{
+  "version": "0.98.5a-RC9",
+  "summary": {
+    "total_audited": 124,
+    "approved_count": 104,
+    "locked_count": 5,
+    "hold_count": 15,
+    "batch_counts": {
+      "D": {
+        "approved": 49,
+        "locked": 2,
+        "hold": 11
+      },
+      "E": {
+        "approved": 55,
+        "locked": 3,
+        "hold": 4
+      }
+    }
+  },
+  "approved": [
+    {
+      "key": "rules.csv#abandonedStationDisallowUseExt$options",
+      "rule_id": "abandonedStationDisallowUseExt",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#defaultOpenDialog$options",
+      "donor_rule_id": "defaultOpenDialog",
+      "donor_source": "defaultLeave:Leave",
+      "donor_translation": "defaultLeave:离开",
+      "expected_source": "defaultLeave:Leave",
+      "expected_translation": "defaultLeave:离开",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "defaultLeave",
+          "source_label": "Leave",
+          "donor_option_id": "defaultLeave",
+          "donor_label": "Leave",
+          "translated_label": "离开"
+        }
+      ],
+      "reason": "RC9 已验证同形选项 defaultLeave:Leave -> 离开（99 处零冲突），非 DEV 可达（扩展模式废弃空间站入口）。",
+      "hint": "保留动作 ID defaultLeave，勿改动。"
+    },
+    {
+      "key": "rules.csv#greetingsPirateAskoniaARC$options",
+      "rule_id": "greetingsPirateAskoniaARC",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "arc_pirateAskoniaStanddown:Continue",
+      "expected_translation": "arc_pirateAskoniaStanddown:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "arc_pirateAskoniaStanddown",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID arc_pirateAskoniaStanddown 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID arc_pirateAskoniaStanddown。"
+    },
+    {
+      "key": "rules.csv#greetingsPirateAskoniaARC2$options",
+      "rule_id": "greetingsPirateAskoniaARC2",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#PathFleetWeirdModsAgain2$options",
+      "donor_rule_id": "PathFleetWeirdModsAgain2",
+      "donor_source": "cutCommLink:Cut the comm link",
+      "donor_translation": "cutCommLink:切断通讯链接",
+      "expected_source": "cutCommLink:Cut the comm link",
+      "expected_translation": "cutCommLink:切断通讯链接",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLink",
+          "source_label": "Cut the comm link",
+          "donor_option_id": "cutCommLink",
+          "donor_label": "Cut the comm link",
+          "translated_label": "切断通讯链接"
+        }
+      ],
+      "reason": "RC9 已验证同形选项 cutCommLink:Cut the comm link -> 切断通讯链接（315 处零冲突），紧承 ARC 海盗让路分支。",
+      "hint": "保留动作 ID cutCommLink 与同行 SetShortcut ESCAPE。"
+    },
+    {
+      "key": "rules.csv#tOffPatrolOpenCommWeirdHulls$options",
+      "rule_id": "tOffPatrolOpenCommWeirdHulls",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#CGRpatrolWeirdMods0unknown$options",
+      "donor_rule_id": "CGRpatrolWeirdMods0unknown",
+      "donor_source": "CGRpatrol_weirdModsEnd2unknown:\"Is there a problem, $post?\"",
+      "donor_translation": "CGRpatrol_weirdModsEnd2unknown:\"有什么问题吗，$post？\"",
+      "expected_source": "CGRpatrol_weirdModsEnd2unknown:\"Is there a problem, $post?\"",
+      "expected_translation": "CGRpatrol_weirdModsEnd2unknown:\"有什么问题吗，$post？\"",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "CGRpatrol_weirdModsEnd2unknown",
+          "source_label": "\"Is there a problem, $post?\"",
+          "donor_option_id": "CGRpatrol_weirdModsEnd2unknown",
+          "donor_label": "\"Is there a problem, $post?\"",
+          "translated_label": "\"有什么问题吗，$post？\""
+        }
+      ],
+      "reason": "RC9 已验证同形同语境选项 CGRpatrol_weirdModsEnd2unknown:\"Is there a problem, $post?\" -> \"有什么问题吗，$post？\"。",
+      "hint": "保留动作 ID CGRpatrol_weirdModsEnd2unknown 与变量 $post。"
+    },
+    {
+      "key": "rules.csv#sal_forceRecoveryOptNo$options",
+      "rule_id": "sal_forceRecoveryOptNo",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#sal_forceRecoveryOpt$options",
+      "donor_rule_id": "sal_forceRecoveryOpt",
+      "donor_source": "10:salMakeRecoverable:Consider whether special measures might be taken to recover this ship",
+      "donor_translation": "10:salMakeRecoverable:考虑是否采取特别措施来恢复这艘船",
+      "expected_source": "10:salMakeRecoverableNo:Consider whether special measures might be taken to recover this ship",
+      "expected_translation": "10:salMakeRecoverableNo:考虑是否采取特别措施来恢复这艘船",
+      "line_mappings": [
+        {
+          "priority": "10:",
+          "option_id": "salMakeRecoverableNo",
+          "source_label": "Consider whether special measures might be taken to recover this ship",
+          "donor_option_id": "salMakeRecoverable",
+          "donor_label": "Consider whether special measures might be taken to recover this ship",
+          "translated_label": "考虑是否采取特别措施来恢复这艘船"
+        }
+      ],
+      "reason": "RC9 已验证同位置打捞选项 sal_forceRecoveryOpt 同优先级同标签（10:... -> 考虑是否采取特别措施来恢复这艘船），仅扩展模式禁用时动作 ID 改为 salMakeRecoverableNo。",
+      "hint": "保留优先级 10: 与动作 ID salMakeRecoverableNo。"
+    },
+    {
+      "key": "rules.csv#lppHookProAI$options",
+      "rule_id": "lppHookProAI",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#lppHookJoinPrayer$options",
+      "donor_rule_id": "lppHookJoinPrayer",
+      "donor_source": "lpp_hookCurateStart:Continue",
+      "donor_translation": "lpp_hookCurateStart:继续",
+      "expected_source": "lpp_hookCurateStart:Continue",
+      "expected_translation": "lpp_hookCurateStart:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "lpp_hookCurateStart",
+          "source_label": "Continue",
+          "donor_option_id": "lpp_hookCurateStart",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证同簇 5 条同形选项 lpp_hookCurateStart:Continue -> 继续。",
+      "hint": "保留动作 ID lpp_hookCurateStart。"
+    },
+    {
+      "key": "rules.csv#lppVolturnVisitDenied$options",
+      "rule_id": "lppVolturnVisitDenied",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#lppVolturnVisit$options",
+      "donor_rule_id": "lppVolturnVisit",
+      "donor_source": "lpp_volturnVisitStart2:Continue",
+      "donor_translation": "lpp_volturnVisitStart2:继续",
+      "expected_source": "lpp_volturnVisitStart2:Continue",
+      "expected_translation": "lpp_volturnVisitStart2:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "lpp_volturnVisitStart2",
+          "source_label": "Continue",
+          "donor_option_id": "lpp_volturnVisitStart2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证同入口兄弟规则 lppVolturnVisit 选项 lpp_volturnVisitStart2:Continue -> 继续。",
+      "hint": "保留动作 ID lpp_volturnVisitStart2。"
+    },
+    {
+      "key": "rules.csv#lppVolturnVisitRazedSD$options",
+      "rule_id": "lppVolturnVisitRazedSD",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "lpp_volturnVisitRazed2:Continue",
+      "expected_translation": "lpp_volturnVisitRazed2:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "lpp_volturnVisitRazed2",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID lpp_volturnVisitRazed2 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID lpp_volturnVisitRazed2；与 PostSDRvolturnShrineRevisitStillSD 同条件 4 分并列抽选。"
+    },
+    {
+      "key": "rules.csv#lppVolturnVisitRazedSDfirstTime$options",
+      "rule_id": "lppVolturnVisitRazedSDfirstTime",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "lpp_volturnVisitRazed2:Continue",
+      "expected_translation": "lpp_volturnVisitRazed2:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "lpp_volturnVisitRazed2",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID lpp_volturnVisitRazed2 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID lpp_volturnVisitRazed2。"
+    },
+    {
+      "key": "rules.csv#lppVolturnVisitRazedNotSD$options",
+      "rule_id": "lppVolturnVisitRazedNotSD",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "lpp_volturnVisitRazed2:Continue",
+      "expected_translation": "lpp_volturnVisitRazed2:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "lpp_volturnVisitRazed2",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID lpp_volturnVisitRazed2 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID lpp_volturnVisitRazed2（原表条件 #$global.lpp_volturnShrineRazed 已注释）。"
+    },
+    {
+      "key": "rules.csv#lppVolturnVisitRazedLuddicFirstEver$options",
+      "rule_id": "lppVolturnVisitRazedLuddicFirstEver",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "lpp_volturnVisitRazed2:Continue",
+      "expected_translation": "lpp_volturnVisitRazed2:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "lpp_volturnVisitRazed2",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID lpp_volturnVisitRazed2 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID lpp_volturnVisitRazed2。"
+    },
+    {
+      "key": "rules.csv#lppVolturnVisitRazedLuddicFirstAgain$options",
+      "rule_id": "lppVolturnVisitRazedLuddicFirstAgain",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "lpp_volturnVisitRazed2:Continue",
+      "expected_translation": "lpp_volturnVisitRazed2:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "lpp_volturnVisitRazed2",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID lpp_volturnVisitRazed2 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID lpp_volturnVisitRazed2（原表缺 askoniaStandoffCompleted 限制，与 NotSD 同分并列）。"
+    },
+    {
+      "key": "rules.csv#lppVolturnShrineRevisitRazedLuddicA$options",
+      "rule_id": "lppVolturnShrineRevisitRazedLuddicA",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "postSDR_volturnShrineRevisit3Luddic:Continue",
+      "expected_translation": "postSDR_volturnShrineRevisit3Luddic:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "postSDR_volturnShrineRevisit3Luddic",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID postSDR_volturnShrineRevisit3Luddic 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID postSDR_volturnShrineRevisit3Luddic。"
+    },
+    {
+      "key": "rules.csv#PostSDRvolturnShrineRevisit3Luddic$options",
+      "rule_id": "PostSDRvolturnShrineRevisit3Luddic",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#lppVolturnShrineRevisitRazed$options",
+      "donor_rule_id": "lppVolturnShrineRevisitRazed",
+      "donor_source": "shrineRazedDoLeave:Leave",
+      "donor_translation": "shrineRazedDoLeave:离开",
+      "expected_source": "shrineRazedDoLeave:Leave",
+      "expected_translation": "shrineRazedDoLeave:离开",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "shrineRazedDoLeave",
+          "source_label": "Leave",
+          "donor_option_id": "shrineRazedDoLeave",
+          "donor_label": "Leave",
+          "translated_label": "离开"
+        }
+      ],
+      "reason": "RC9 已验证同语境选项 shrineRazedDoLeave:Leave -> 离开。",
+      "hint": "保留动作 ID shrineRazedDoLeave。"
+    },
+    {
+      "key": "rules.csv#lppVolturnShrineRevisitRazedOther$options",
+      "rule_id": "lppVolturnShrineRevisitRazedOther",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "lpp_volturnRazedLuddicCurate1:Continue",
+      "expected_translation": "lpp_volturnRazedLuddicCurate1:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "lpp_volturnRazedLuddicCurate1",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID lpp_volturnRazedLuddicCurate1 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID lpp_volturnRazedLuddicCurate1。"
+    },
+    {
+      "key": "rules.csv#lppVolturnShrineRevisitRazedLuddic$options",
+      "rule_id": "lppVolturnShrineRevisitRazedLuddic",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "lpp_volturnRazedLuddicCurate1:Continue",
+      "expected_translation": "lpp_volturnRazedLuddicCurate1:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "lpp_volturnRazedLuddicCurate1",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID lpp_volturnRazedLuddicCurate1 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID lpp_volturnRazedLuddicCurate1。"
+    },
+    {
+      "key": "rules.csv#lppVolturnRazedLuddicCurateLookB$options",
+      "rule_id": "lppVolturnRazedLuddicCurateLookB",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "lpp_shrineRazedFirstTime5:Continue",
+      "expected_translation": "lpp_shrineRazedFirstTime5:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "lpp_shrineRazedFirstTime5",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID lpp_shrineRazedFirstTime5 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID lpp_shrineRazedFirstTime5。"
+    },
+    {
+      "key": "rules.csv#lppVolturnRazedLuddicCurateLookBalt$options",
+      "rule_id": "lppVolturnRazedLuddicCurateLookBalt",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "lpp_shrineRazedFirstTime5:Continue",
+      "expected_translation": "lpp_shrineRazedFirstTime5:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "lpp_shrineRazedFirstTime5",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID lpp_shrineRazedFirstTime5 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID lpp_shrineRazedFirstTime5。"
+    },
+    {
+      "key": "rules.csv#lppShrineRazedFirstTime1$options",
+      "rule_id": "lppShrineRazedFirstTime1",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "lpp_shrineRazedFirstTime2:Continue",
+      "expected_translation": "lpp_shrineRazedFirstTime2:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "lpp_shrineRazedFirstTime2",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID lpp_shrineRazedFirstTime2 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID lpp_shrineRazedFirstTime2。"
+    },
+    {
+      "key": "rules.csv#lppShrineRazedFirstTimeLookB$options",
+      "rule_id": "lppShrineRazedFirstTimeLookB",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "lpp_shrineRazedFirstTime5:Continue",
+      "expected_translation": "lpp_shrineRazedFirstTime5:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "lpp_shrineRazedFirstTime5",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID lpp_shrineRazedFirstTime5 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID lpp_shrineRazedFirstTime5。"
+    },
+    {
+      "key": "rules.csv#PostSDRvolturnShrineRevisit$options",
+      "rule_id": "PostSDRvolturnShrineRevisit",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "postSDR_volturnShrineRevisit2:Continue",
+      "expected_translation": "postSDR_volturnShrineRevisit2:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "postSDR_volturnShrineRevisit2",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID postSDR_volturnShrineRevisit2 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID postSDR_volturnShrineRevisit2。"
+    },
+    {
+      "key": "rules.csv#PostSDRvolturnShrineRevisitStillSD$options",
+      "rule_id": "PostSDRvolturnShrineRevisitStillSD",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#lppVolturnVisitUsedCommission$options",
+      "donor_rule_id": "lppVolturnVisitUsedCommission",
+      "donor_source": "lpp_volturnShrineRevisit1:Continue",
+      "donor_translation": "lpp_volturnShrineRevisit1:继续",
+      "expected_source": "lpp_volturnShrineRevisit1:Continue",
+      "expected_translation": "lpp_volturnShrineRevisit1:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "lpp_volturnShrineRevisit1",
+          "source_label": "Continue",
+          "donor_option_id": "lpp_volturnShrineRevisit1",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证同形选项 lpp_volturnShrineRevisit1:Continue -> 继续（3 处零冲突）。",
+      "hint": "保留动作 ID lpp_volturnShrineRevisit1；此规则与 lppVolturnVisitRazedSD 同条件 4 分并列抽选。"
+    },
+    {
+      "key": "rules.csv#PostSDRvolturnShrineRevisitSDhec$options",
+      "rule_id": "PostSDRvolturnShrineRevisitSDhec",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#lppVolturnVisitUsedCommission$options",
+      "donor_rule_id": "lppVolturnVisitUsedCommission",
+      "donor_source": "lpp_volturnShrineRevisit1:Continue",
+      "donor_translation": "lpp_volturnShrineRevisit1:继续",
+      "expected_source": "lpp_volturnShrineRevisit1:Continue",
+      "expected_translation": "lpp_volturnShrineRevisit1:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "lpp_volturnShrineRevisit1",
+          "source_label": "Continue",
+          "donor_option_id": "lpp_volturnShrineRevisit1",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证同形选项 lpp_volturnShrineRevisit1:Continue -> 继续（3 处零冲突）。",
+      "hint": "保留动作 ID lpp_volturnShrineRevisit1。"
+    },
+    {
+      "key": "rules.csv#PostSDRvolturnShrineRevisit2$options",
+      "rule_id": "PostSDRvolturnShrineRevisit2",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "postSDR_volturnShrineRevisit3:Continue",
+      "expected_translation": "postSDR_volturnShrineRevisit3:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "postSDR_volturnShrineRevisit3",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID postSDR_volturnShrineRevisit3 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID postSDR_volturnShrineRevisit3。"
+    },
+    {
+      "key": "rules.csv#aem_runSensorPackageOptionNoScan$options",
+      "rule_id": "aem_runSensorPackageOptionNoScan",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gateLeaveOpt$options",
+      "donor_rule_id": "gateLeaveOpt",
+      "donor_source": "100:defaultLeave:Leave",
+      "donor_translation": "100:defaultLeave:离开",
+      "expected_source": "100:defaultLeave:Leave",
+      "expected_translation": "100:defaultLeave:离开",
+      "line_mappings": [
+        {
+          "priority": "100:",
+          "option_id": "defaultLeave",
+          "source_label": "Leave",
+          "donor_option_id": "defaultLeave",
+          "donor_label": "Leave",
+          "translated_label": "离开"
+        }
+      ],
+      "reason": "RC9 已验证同形带优先级选项 100:defaultLeave:Leave -> 100:defaultLeave:离开（32 处零冲突）。",
+      "hint": "保留优先级 100: 与动作 ID defaultLeave。"
+    },
+    {
+      "key": "rules.csv#tut_stationCommanderComms$options",
+      "rule_id": "tut_stationCommanderComms",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#TTmarketPostWeirdHullmods5$options",
+      "donor_rule_id": "TTmarketPostWeirdHullmods5",
+      "donor_source": "TTmarketWeirdHullmodCheckBegin2z:\"Put them through.\"",
+      "donor_translation": "TTmarketWeirdHullmodCheckBegin2z:\"帮我接通。\"",
+      "expected_source": "tut_talkToCommanderPostDock:\"Put them through.\"",
+      "expected_translation": "tut_talkToCommanderPostDock:\"帮我接通。\"",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "tut_talkToCommanderPostDock",
+          "source_label": "\"Put them through.\"",
+          "donor_option_id": "TTmarketWeirdHullmodCheckBegin2z",
+          "donor_label": "\"Put them through.\"",
+          "translated_label": "\"帮我接通。\""
+        }
+      ],
+      "reason": "RC9 已验证 4 处同语境（通讯官转接来电）\"Put them through.\" 均作 \"帮我接通。\"（stage:5 零冲突），仅动作 ID 为 tut_talkToCommanderPostDock。",
+      "hint": "保留动作 ID tut_talkToCommanderPostDock。"
+    },
+    {
+      "key": "rules.csv#oc_check$options",
+      "rule_id": "oc_check",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#mercs_leavingInitial$options",
+      "donor_rule_id": "mercs_leavingInitial",
+      "donor_source": "mercs_answer:Accept the comm request",
+      "donor_translation": "mercs_answer:接受通讯请求",
+      "expected_source": "officerAnswer:Accept the comm request",
+      "expected_translation": "officerAnswer:接受通讯请求",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "officerAnswer",
+          "source_label": "Accept the comm request",
+          "donor_option_id": "mercs_answer",
+          "donor_label": "Accept the comm request",
+          "translated_label": "接受通讯请求"
+        }
+      ],
+      "reason": "RC9 已验证同语境来电选项 Accept the comm request 均作 接受通讯请求（stage:5 零冲突），仅动作 ID 为 officerAnswer。",
+      "hint": "保留动作 ID officerAnswer。"
+    },
+    {
+      "key": "rules.csv#oc_offerApologySel$options",
+      "rule_id": "oc_offerApologySel",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#PathFleetWeirdModsAgain2$options",
+      "donor_rule_id": "PathFleetWeirdModsAgain2",
+      "donor_source": "cutCommLink:Cut the comm link",
+      "donor_translation": "cutCommLink:切断通讯链接",
+      "expected_source": "cutCommLinkOfficerConv:Cut the comm link",
+      "expected_translation": "cutCommLinkOfficerConv:切断通讯链接",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLinkOfficerConv",
+          "source_label": "Cut the comm link",
+          "donor_option_id": "cutCommLink",
+          "donor_label": "Cut the comm link",
+          "translated_label": "切断通讯链接"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Cut the comm link 作 切断通讯链接（418 处零冲突），仅动作 ID 改为 cutCommLinkOfficerConv 派发至 oc_cutCommLinkOfficerConvSel。",
+      "hint": "保留动作 ID cutCommLinkOfficerConv。"
+    },
+    {
+      "key": "rules.csv#oc_savingOnCombaPaySel$options",
+      "rule_id": "oc_savingOnCombaPaySel",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#PathFleetWeirdModsAgain2$options",
+      "donor_rule_id": "PathFleetWeirdModsAgain2",
+      "donor_source": "cutCommLink:Cut the comm link",
+      "donor_translation": "cutCommLink:切断通讯链接",
+      "expected_source": "cutCommLinkOfficerConv:Cut the comm link",
+      "expected_translation": "cutCommLinkOfficerConv:切断通讯链接",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLinkOfficerConv",
+          "source_label": "Cut the comm link",
+          "donor_option_id": "cutCommLink",
+          "donor_label": "Cut the comm link",
+          "translated_label": "切断通讯链接"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Cut the comm link 作 切断通讯链接（418 处零冲突），仅动作 ID 改为 cutCommLinkOfficerConv 派发至 oc_cutCommLinkOfficerConvSel。",
+      "hint": "保留动作 ID cutCommLinkOfficerConv。"
+    },
+    {
+      "key": "rules.csv#oc_convinceToStaySel$options",
+      "rule_id": "oc_convinceToStaySel",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#PathFleetWeirdModsAgain2$options",
+      "donor_rule_id": "PathFleetWeirdModsAgain2",
+      "donor_source": "cutCommLink:Cut the comm link",
+      "donor_translation": "cutCommLink:切断通讯链接",
+      "expected_source": "cutCommLinkOfficerConv:Cut the comm link",
+      "expected_translation": "cutCommLinkOfficerConv:切断通讯链接",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLinkOfficerConv",
+          "source_label": "Cut the comm link",
+          "donor_option_id": "cutCommLink",
+          "donor_label": "Cut the comm link",
+          "translated_label": "切断通讯链接"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Cut the comm link 作 切断通讯链接（418 处零冲突），仅动作 ID 改为 cutCommLinkOfficerConv 派发至 oc_cutCommLinkOfficerConvSel。",
+      "hint": "保留动作 ID cutCommLinkOfficerConv。"
+    },
+    {
+      "key": "rules.csv#oc_letThemGoSel$options",
+      "rule_id": "oc_letThemGoSel",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#PathFleetWeirdModsAgain2$options",
+      "donor_rule_id": "PathFleetWeirdModsAgain2",
+      "donor_source": "cutCommLink:Cut the comm link",
+      "donor_translation": "cutCommLink:切断通讯链接",
+      "expected_source": "cutCommLinkOfficerConv:Cut the comm link",
+      "expected_translation": "cutCommLinkOfficerConv:切断通讯链接",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLinkOfficerConv",
+          "source_label": "Cut the comm link",
+          "donor_option_id": "cutCommLink",
+          "donor_label": "Cut the comm link",
+          "translated_label": "切断通讯链接"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Cut the comm link 作 切断通讯链接（418 处零冲突），仅动作 ID 改为 cutCommLinkOfficerConv 派发至 oc_cutCommLinkOfficerConvSel。",
+      "hint": "保留动作 ID cutCommLinkOfficerConv。"
+    },
+    {
+      "key": "rules.csv#oc_cutCommLinkOfficerConvSel$options",
+      "rule_id": "oc_cutCommLinkOfficerConvSel",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "endOfficerConvCont:Continue",
+      "expected_translation": "endOfficerConvCont:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "endOfficerConvCont",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID endOfficerConvCont 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID endOfficerConvCont 与同行 SetShortcut ESCAPE。"
+    },
+    {
+      "key": "rules.csv#gaATGcontactYaribay5aHegDef$options",
+      "rule_id": "gaATGcontactYaribay5aHegDef",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "gaATG_contactYaribay5:Continue",
+      "expected_translation": "gaATG_contactYaribay5:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "gaATG_contactYaribay5",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID gaATG_contactYaribay5 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID gaATG_contactYaribay5。"
+    },
+    {
+      "key": "rules.csv#gaATGdaudMeetingSetupHegDef$options",
+      "rule_id": "gaATGdaudMeetingSetupHegDef",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGdaudMeetingSetupCommission$options",
+      "donor_rule_id": "gaATGdaudMeetingSetupCommission",
+      "donor_source": "gaATG_daudMeetingSetupEnd:Continue",
+      "donor_translation": "gaATG_daudMeetingSetupEnd:继续",
+      "expected_source": "gaATG_daudMeetingSetupEnd:Continue",
+      "expected_translation": "gaATG_daudMeetingSetupEnd:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "gaATG_daudMeetingSetupEnd",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_daudMeetingSetupEnd",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证同组兄弟规则选项 gaATG_daudMeetingSetupEnd:Continue -> 继续（3 处零冲突）。",
+      "hint": "保留动作 ID gaATG_daudMeetingSetupEnd。"
+    },
+    {
+      "key": "rules.csv#gaATGdaudMeeting3hegdef$options",
+      "rule_id": "gaATGdaudMeeting3hegdef",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGdaudMeeting3a$options",
+      "donor_rule_id": "gaATGdaudMeeting3a",
+      "donor_source": "gaATG_daudMeeting4:Continue",
+      "donor_translation": "gaATG_daudMeeting4:继续",
+      "expected_source": "gaATG_daudMeeting4:Continue",
+      "expected_translation": "gaATG_daudMeeting4:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "gaATG_daudMeeting4",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_daudMeeting4",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证同组兄弟规则选项 gaATG_daudMeeting4:Continue -> 继续（3 处零冲突）；脚本均立即跳转至 gaATG_daudMeeting4。",
+      "hint": "保留动作 ID gaATG_daudMeeting4。"
+    },
+    {
+      "key": "rules.csv#gaATGdaudMeeting7again$options",
+      "rule_id": "gaATGdaudMeeting7again",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "gaATG_daudMeeting8:Continue",
+      "expected_translation": "gaATG_daudMeeting8:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "gaATG_daudMeeting8",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID gaATG_daudMeeting8 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID gaATG_daudMeeting8。"
+    },
+    {
+      "key": "rules.csv#gaATGdaudMeetingHubEnd$options",
+      "rule_id": "gaATGdaudMeetingHubEnd",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "gaATG_daudMeetingHubEnd2:Continue",
+      "expected_translation": "gaATG_daudMeetingHubEnd2:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "gaATG_daudMeetingHubEnd2",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID gaATG_daudMeetingHubEnd2 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID gaATG_daudMeetingHubEnd2（RC9 新增停顿跳转选项）。"
+    },
+    {
+      "key": "rules.csv#locrlfOfferTextBar2optB$options",
+      "rule_id": "locrlfOfferTextBar2optB",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#locrlfOfferTextBarAgainB$options",
+      "donor_rule_id": "locrlfOfferTextBarAgainB",
+      "donor_source": "locrlf_offerBarAcceptFirst:Accept\ncontact_declineBar:Decline",
+      "donor_translation": "locrlf_offerBarAcceptFirst:接受\ncontact_declineBar:拒绝",
+      "expected_source": "locrlf_offerBarAcceptFirst:Accept",
+      "expected_translation": "locrlf_offerBarAcceptFirst:接受",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "locrlf_offerBarAcceptFirst",
+          "source_label": "Accept",
+          "donor_option_id": "locrlf_offerBarAcceptFirst",
+          "donor_label": "Accept",
+          "translated_label": "接受"
+        }
+      ],
+      "reason": "RC9 已验证同任务（LostOutpostCrewReturnLuddicFind）酒吧分支选项 locrlf_offerBarAcceptFirst:Accept -> 接受。",
+      "hint": "保留动作 ID locrlf_offerBarAcceptFirst。"
+    },
+    {
+      "key": "rules.csv#locrlfOfferTextBar2optC$options",
+      "rule_id": "locrlfOfferTextBar2optC",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#locrlfOfferTextBarAgainB$options",
+      "donor_rule_id": "locrlfOfferTextBarAgainB",
+      "donor_source": "locrlf_offerBarAcceptFirst:Accept\ncontact_declineBar:Decline",
+      "donor_translation": "locrlf_offerBarAcceptFirst:接受\ncontact_declineBar:拒绝",
+      "expected_source": "contact_declineBar:Decline",
+      "expected_translation": "contact_declineBar:拒绝",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "contact_declineBar",
+          "source_label": "Decline",
+          "donor_option_id": "contact_declineBar",
+          "donor_label": "Decline",
+          "translated_label": "拒绝"
+        }
+      ],
+      "reason": "RC9 已验证同任务酒吧分支选项 contact_declineBar:Decline -> 拒绝（零冲突）。",
+      "hint": "保留动作 ID contact_declineBar。"
+    },
+    {
+      "key": "rules.csv#locrlfOfferTextContact2optB$options",
+      "rule_id": "locrlfOfferTextContact2optB",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#locrlfOfferTextBarAgainB$options",
+      "donor_rule_id": "locrlfOfferTextBarAgainB",
+      "donor_source": "locrlf_offerBarAcceptFirst:Accept\ncontact_declineBar:Decline",
+      "donor_translation": "locrlf_offerBarAcceptFirst:接受\ncontact_declineBar:拒绝",
+      "expected_source": "locrlf_offerAcceptFirstContact:Accept",
+      "expected_translation": "locrlf_offerAcceptFirstContact:接受",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "locrlf_offerAcceptFirstContact",
+          "source_label": "Accept",
+          "donor_option_id": "locrlf_offerBarAcceptFirst",
+          "donor_label": "Accept",
+          "translated_label": "接受"
+        }
+      ],
+      "reason": "RC9 已验证同任务酒吧分支 Accept 作 接受，且全表 87 处非贿赂 Accept 均一致，仅动作 ID 为 locrlf_offerAcceptFirstContact。",
+      "hint": "保留动作 ID locrlf_offerAcceptFirstContact。"
+    },
+    {
+      "key": "rules.csv#defaultRaoCommissionWillHelp$options",
+      "rule_id": "defaultRaoCommissionWillHelp",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#defaultRaoCommission$options",
+      "donor_rule_id": "defaultRaoCommission",
+      "donor_source": "20:rao_askCommission:\"I'd like to be commissioned by $theFaction\"",
+      "donor_translation": "20:rao_askCommission:\"我想与 $theFaction 签订雇佣协议，担任军职。\"",
+      "expected_source": "20:rao_askCommission:\"I'd like to be commissioned by $theFaction\"",
+      "expected_translation": "20:rao_askCommission:\"我想与 $theFaction 签订雇佣协议，担任军职。\"",
+      "line_mappings": [
+        {
+          "priority": "20:",
+          "option_id": "rao_askCommission",
+          "source_label": "\"I'd like to be commissioned by $theFaction\"",
+          "donor_option_id": "rao_askCommission",
+          "donor_label": "\"I'd like to be commissioned by $theFaction\"",
+          "translated_label": "\"我想与 $theFaction 签订雇佣协议，担任军职。\""
+        }
+      ],
+      "reason": "RC9 已验证兄弟规则同选项 20:rao_askCommission:\"I'd like to be commissioned by $theFaction\" -> 20:rao_askCommission:\"我想与 $theFaction 签订雇佣协议，担任军职。\"。",
+      "hint": "保留优先级 20:、动作 ID rao_askCommission 与变量 $theFaction。"
+    },
+    {
+      "key": "rules.csv#RaoAskDolosOpts2e$options",
+      "rule_id": "RaoAskDolosOpts2e",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#RaoAskDolosOptsF$options",
+      "donor_rule_id": "RaoAskDolosOptsF",
+      "donor_source": "rao_askDolosOptFsel1:\"I'm not answering that.\"",
+      "donor_translation": "rao_askDolosOptFsel1:\"我拒绝回答。\"",
+      "expected_source": "rao_askDolosOptFsel1:\"I'm not answering that.\"",
+      "expected_translation": "rao_askDolosOptFsel1:\"我拒绝回答。\"",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "rao_askDolosOptFsel1",
+          "source_label": "\"I'm not answering that.\"",
+          "donor_option_id": "rao_askDolosOptFsel1",
+          "donor_label": "\"I'm not answering that.\"",
+          "translated_label": "\"我拒绝回答。\""
+        }
+      ],
+      "reason": "RC9 已验证同组兄弟规则选项 rao_askDolosOptFsel1:\"I'm not answering that.\" -> \"我拒绝回答。\"。",
+      "hint": "保留动作 ID rao_askDolosOptFsel1。"
+    },
+    {
+      "key": "rules.csv#RaoAskDolosCredits4$options",
+      "rule_id": "RaoAskDolosCredits4",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "rao_askDiktatDolosYourTurnSel:Continue",
+      "expected_translation": "rao_askDiktatDolosYourTurnSel:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "rao_askDiktatDolosYourTurnSel",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID rao_askDiktatDolosYourTurnSel 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID rao_askDiktatDolosYourTurnSel。"
+    },
+    {
+      "key": "rules.csv#RaoAskDolosOptsCsel2b$options",
+      "rule_id": "RaoAskDolosOptsCsel2b",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "rao_askDiktatDolosYourTurnSel:Continue",
+      "expected_translation": "rao_askDiktatDolosYourTurnSel:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "rao_askDiktatDolosYourTurnSel",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID rao_askDiktatDolosYourTurnSel 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID rao_askDiktatDolosYourTurnSel。"
+    },
+    {
+      "key": "rules.csv#RaoAskDolosOptsCsel2c$options",
+      "rule_id": "RaoAskDolosOptsCsel2c",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "rao_askDiktatDolosYourTurnSel:Continue",
+      "expected_translation": "rao_askDiktatDolosYourTurnSel:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "rao_askDiktatDolosYourTurnSel",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID rao_askDiktatDolosYourTurnSel 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID rao_askDiktatDolosYourTurnSel。"
+    },
+    {
+      "key": "rules.csv#KDSKgreetingMurderedLoke$options",
+      "rule_id": "KDSKgreetingMurderedLoke",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "kdsk_revisitMurderedLoke2:Continue",
+      "expected_translation": "kdsk_revisitMurderedLoke2:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "kdsk_revisitMurderedLoke2",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID kdsk_revisitMurderedLoke2 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID kdsk_revisitMurderedLoke2。"
+    },
+    {
+      "key": "rules.csv#kdLandingDeniedTransponder$options",
+      "rule_id": "kdLandingDeniedTransponder",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#kdLandingDenied$options",
+      "donor_rule_id": "kdLandingDenied",
+      "donor_source": "kd_landingDeniedMust:\"I really must speak with Kanta.\"\nkd_landingDeniedStopMe:\"Are you going to stop me?\"\nkd_landingDeniedOtherOptions:See what else can be bought on Kanta's Den",
+      "donor_translation": "kd_landingDeniedMust:\"我真的必须跟 Kanta 谈谈\"\nkd_landingDeniedStopMe:\"你打算要阻止我？\"\nkd_landingDeniedOtherOptions:看看在 Kanta 之巢有什么值得买的",
+      "expected_source": "kd_landingDeniedMust:\"I really must speak with Kanta.\"\nkd_landingDeniedStopMe:\"Are you going to stop me?\"\nkd_landingDeniedOtherOptions:See what else can be bought on Kanta's Den",
+      "expected_translation": "kd_landingDeniedMust:\"我真的必须跟 Kanta 谈谈\"\nkd_landingDeniedStopMe:\"你打算要阻止我？\"\nkd_landingDeniedOtherOptions:看看在 Kanta 之巢有什么值得买的",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "kd_landingDeniedMust",
+          "source_label": "\"I really must speak with Kanta.\"",
+          "donor_option_id": "kd_landingDeniedMust",
+          "donor_label": "\"I really must speak with Kanta.\"",
+          "translated_label": "\"我真的必须跟 Kanta 谈谈\""
+        },
+        {
+          "priority": "",
+          "option_id": "kd_landingDeniedStopMe",
+          "source_label": "\"Are you going to stop me?\"",
+          "donor_option_id": "kd_landingDeniedStopMe",
+          "donor_label": "\"Are you going to stop me?\"",
+          "translated_label": "\"你打算要阻止我？\""
+        },
+        {
+          "priority": "",
+          "option_id": "kd_landingDeniedOtherOptions",
+          "source_label": "See what else can be bought on Kanta's Den",
+          "donor_option_id": "kd_landingDeniedOtherOptions",
+          "donor_label": "See what else can be bought on Kanta's Den",
+          "translated_label": "看看在 Kanta 之巢有什么值得买的"
+        }
+      ],
+      "reason": "RC9 已验证同组规则 kdLandingDenied 三行选项 ID 与正文完全一致（仅触发条件增加开应答器且海盗关系≤不友善）。",
+      "hint": "完整复用三行及各自动作 ID，勿改换行与顺序。"
+    },
+    {
+      "key": "rules.csv#SD7SyaribayDiscussStartGive$options",
+      "rule_id": "SD7SyaribayDiscussStartGive",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "donor_rule_id": "gaATGgateScanSummaryLuddic",
+      "donor_source": "gaATG_gateScanSummaryLuddic2:Continue",
+      "donor_translation": "gaATG_gateScanSummaryLuddic2:继续",
+      "expected_source": "sd7s_yaribayDiscussStartGive2:Continue",
+      "expected_translation": "sd7s_yaribayDiscussStartGive2:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "sd7s_yaribayDiscussStartGive2",
+          "source_label": "Continue",
+          "donor_option_id": "gaATG_gateScanSummaryLuddic2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID sd7s_yaribayDiscussStartGive2 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID sd7s_yaribayDiscussStartGive2；脚本跳转的 sd7s_yaribayDiscussStart2a 无规则接管故此选项仍显示，下游规则 ID 含尾空格但原生引擎可匹配。"
+    },
+    {
+      "key": "rules.csv#HorusAskFortunaHubBack$options",
+      "rule_id": "HorusAskFortunaHubBack",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#HYaribayAskReynardBack$options",
+      "donor_rule_id": "HYaribayAskReynardBack",
+      "donor_source": "hyaribay_askReynardBack:\"Let's talk about something else.\"",
+      "donor_translation": "hyaribay_askReynardBack:\"我们还是谈谈别的事吧。\"",
+      "expected_source": "defaultBackConv:\"Let's talk about something else.\"",
+      "expected_translation": "defaultBackConv:\"我们还是谈谈别的事吧。\"",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "defaultBackConv",
+          "source_label": "\"Let's talk about something else.\"",
+          "donor_option_id": "hyaribay_askReynardBack",
+          "donor_label": "\"Let's talk about something else.\"",
+          "translated_label": "\"我们还是谈谈别的事吧。\""
+        }
+      ],
+      "reason": "RC9 已验证同 NPC（Horus Yaribay）对称话题返回选项 \"Let's talk about something else.\" 作 \"我们还是谈谈别的事吧。\"，仅动作 ID 为 defaultBackConv。",
+      "hint": "保留动作 ID defaultBackConv（另 gaATGpostSebestyenBairdBad 曾译 \"还是说点别的吧。\"，此处按 Horus 同角色口径）。"
+    },
+    {
+      "key": "rules.csv#ZGRtechReturnDisableOMKIcheck$options",
+      "rule_id": "ZGRtechReturnDisableOMKIcheck",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#ZGRtechPlayerOMKIbother$options",
+      "donor_rule_id": "ZGRtechPlayerOMKIbother",
+      "donor_source": "zgr_makePitch9OMKIbuy:\"Why? Are you going to make me an offer for it?\"",
+      "donor_translation": "zgr_makePitch9OMKIbuy:\"为什么？难道你要出价买它吗？\"",
+      "expected_source": "1:zgr_makePitch9OMKIbuy:\"Why? Are you going to make me an offer for it?\"",
+      "expected_translation": "1:zgr_makePitch9OMKIbuy:\"为什么？难道你要出价买它吗？\"",
+      "line_mappings": [
+        {
+          "priority": "1:",
+          "option_id": "zgr_makePitch9OMKIbuy",
+          "source_label": "\"Why? Are you going to make me an offer for it?\"",
+          "donor_option_id": "zgr_makePitch9OMKIbuy",
+          "donor_label": "\"Why? Are you going to make me an offer for it?\"",
+          "translated_label": "\"为什么？难道你要出价买它吗？\""
+        }
+      ],
+      "reason": "ZGR 交还分支检查无普通奇物但携有猛攻 Mk.I 时触发，与 RC9 已验证同线同 ID 同文（仅多优先级前缀 1:）",
+      "hint": "保留优先级前缀 1: 与动作 ID zgr_makePitch9OMKIbuy；来源在 RC8 为 stage=1"
+    },
+    {
+      "key": "rules.csv#ZGRacknowledgeDiktatBalt$options",
+      "rule_id": "ZGRacknowledgeDiktatBalt",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#ZGRacknowledgeDiktat$options",
+      "donor_rule_id": "ZGRacknowledgeDiktat",
+      "donor_source": "ZGR_acknowledgeContinue:Continue",
+      "donor_translation": "ZGR_acknowledgeContinue:继续",
+      "expected_source": "ZGR_acknowledgeContinue:Continue",
+      "expected_translation": "ZGR_acknowledgeContinue:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "ZGR_acknowledgeContinue",
+          "source_label": "Continue",
+          "donor_option_id": "ZGR_acknowledgeContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "ZGRbigUps 势利承认流派（$global.sdsw_missionCompleted），与同组已审 RC9 规则同 ID 同文案",
+      "hint": ""
+    },
+    {
+      "key": "rules.csv#ZGRacknowledgeDiktatC$options",
+      "rule_id": "ZGRacknowledgeDiktatC",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#ZGRacknowledgeDiktat$options",
+      "donor_rule_id": "ZGRacknowledgeDiktat",
+      "donor_source": "ZGR_acknowledgeContinue:Continue",
+      "donor_translation": "ZGR_acknowledgeContinue:继续",
+      "expected_source": "ZGR_acknowledgeContinue:Continue",
+      "expected_translation": "ZGR_acknowledgeContinue:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "ZGR_acknowledgeContinue",
+          "source_label": "Continue",
+          "donor_option_id": "ZGR_acknowledgeContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "ZGRbigUps 势利承认流派（支持阿喀琉斯），与同组已审 RC9 规则同 ID 同文案",
+      "hint": ""
+    },
+    {
+      "key": "rules.csv#ZGRacknowledgeDiktatCalt$options",
+      "rule_id": "ZGRacknowledgeDiktatCalt",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#ZGRacknowledgeDiktat$options",
+      "donor_rule_id": "ZGRacknowledgeDiktat",
+      "donor_source": "ZGR_acknowledgeContinue:Continue",
+      "donor_translation": "ZGR_acknowledgeContinue:继续",
+      "expected_source": "ZGR_acknowledgeContinue:Continue",
+      "expected_translation": "ZGR_acknowledgeContinue:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "ZGR_acknowledgeContinue",
+          "source_label": "Continue",
+          "donor_option_id": "ZGR_acknowledgeContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "ZGRbigUps 势利承认流派（支持阿喀琉斯/sdsw），与同组已审 RC9 规则同 ID 同文案",
+      "hint": ""
+    },
+    {
+      "key": "rules.csv#ZGRacknowledgeDiktatD$options",
+      "rule_id": "ZGRacknowledgeDiktatD",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#ZGRacknowledgeDiktat$options",
+      "donor_rule_id": "ZGRacknowledgeDiktat",
+      "donor_source": "ZGR_acknowledgeContinue:Continue",
+      "donor_translation": "ZGR_acknowledgeContinue:继续",
+      "expected_source": "ZGR_acknowledgeContinue:Continue",
+      "expected_translation": "ZGR_acknowledgeContinue:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "ZGR_acknowledgeContinue",
+          "source_label": "Continue",
+          "donor_option_id": "ZGR_acknowledgeContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "ZGRbigUps 势利承认流派（支持赫克托），与同组已审 RC9 规则同 ID 同文案",
+      "hint": ""
+    },
+    {
+      "key": "rules.csv#ZGRacknowledgeDiktatDalt$options",
+      "rule_id": "ZGRacknowledgeDiktatDalt",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#ZGRacknowledgeDiktat$options",
+      "donor_rule_id": "ZGRacknowledgeDiktat",
+      "donor_source": "ZGR_acknowledgeContinue:Continue",
+      "donor_translation": "ZGR_acknowledgeContinue:继续",
+      "expected_source": "ZGR_acknowledgeContinue:Continue",
+      "expected_translation": "ZGR_acknowledgeContinue:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "ZGR_acknowledgeContinue",
+          "source_label": "Continue",
+          "donor_option_id": "ZGR_acknowledgeContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "ZGRbigUps 势利承认流派（支持赫克托/sdsw），与同组已审 RC9 规则同 ID 同文案",
+      "hint": ""
+    },
+    {
+      "key": "rules.csv#ZGRstartPitch10another$options",
+      "rule_id": "ZGRstartPitch10another",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#ZGRstartPitch10$options",
+      "donor_rule_id": "ZGRstartPitch10",
+      "donor_source": "zgr_makePitch11:\"Like the who? Was there another expedition before me?\"",
+      "donor_translation": "zgr_makePitch11:\"像哪些人？难道在我之前还有另一支科考队吗？\"",
+      "expected_source": "zgr_makePitch11:\"Like the who? Was there another expedition before me?\"",
+      "expected_translation": "zgr_makePitch11:\"像哪些人？难道在我之前还有另一支科考队吗？\"",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "zgr_makePitch11",
+          "source_label": "\"Like the who? Was there another expedition before me?\"",
+          "donor_option_id": "zgr_makePitch11",
+          "donor_label": "\"Like the who? Was there another expedition before me?\"",
+          "translated_label": "\"像哪些人？难道在我之前还有另一支科考队吗？\""
+        }
+      ],
+      "reason": "ZGR 首次邀约追问分支（$global.foundOneslaught），与 RC9 已验证 ZGRstartPitch10 同动作 ID 同原文",
+      "hint": "来源在 RC8 为 stage=1，已在 RC9 验证写回；保留动作 ID zgr_makePitch11"
+    },
+    {
+      "key": "rules.csv#HyderGreetDefaultHostile$options",
+      "rule_id": "HyderGreetDefaultHostile",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#tOffCargoScanBoarding2$options",
+      "donor_rule_id": "tOffCargoScanBoarding2",
+      "donor_source": "cutCommLinkNoText:Continue",
+      "donor_translation": "cutCommLinkNoText:继续",
+      "expected_source": "cutCommLinkNoText:Continue",
+      "expected_translation": "cutCommLinkNoText:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLinkNoText",
+          "source_label": "Continue",
+          "donor_option_id": "cutCommLinkNoText",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "Hyder 敌对通讯问候（HyderGreeting），单行通用续行选项与 RC9 stage=5 已审同 ID 同文",
+      "hint": ""
+    },
+    {
+      "key": "rules.csv#SD7SmacarioEarlyCut$options",
+      "rule_id": "SD7SmacarioEarlyCut",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#BFFItalkHorusPartyAttendEnd$options",
+      "donor_rule_id": "BFFItalkHorusPartyAttendEnd",
+      "donor_source": "bffi_talkHorusPartyEnd2:Cut the comms",
+      "donor_translation": "bffi_talkHorusPartyEnd2:切断通讯",
+      "expected_source": "cutCommLink:Cut the comms",
+      "expected_translation": "cutCommLink:切断通讯",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLink",
+          "source_label": "Cut the comms",
+          "donor_option_id": "bffi_talkHorusPartyEnd2",
+          "donor_label": "Cut the comms",
+          "translated_label": "切断通讯"
+        }
+      ],
+      "reason": "SD7S 早期联系 Macario 退出项（SD7SmacarioTryOpts），单行 Cut the comms 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID cutCommLink"
+    },
+    {
+      "key": "rules.csv#SD7SmacarioBringMatter2SDcom$options",
+      "rule_id": "SD7SmacarioBringMatter2SDcom",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#BFFItalkHorusPartyAttendEnd$options",
+      "donor_rule_id": "BFFItalkHorusPartyAttendEnd",
+      "donor_source": "bffi_talkHorusPartyEnd2:Cut the comms",
+      "donor_translation": "bffi_talkHorusPartyEnd2:切断通讯",
+      "expected_source": "cutCommLink:Cut the comms",
+      "expected_translation": "cutCommLink:切断通讯",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLink",
+          "source_label": "Cut the comms",
+          "donor_option_id": "bffi_talkHorusPartyEnd2",
+          "donor_label": "Cut the comms",
+          "translated_label": "切断通讯"
+        }
+      ],
+      "reason": "SD7S 早期以辛达委任身份求见 Macario 被拒后挂断，单行 Cut the comms 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID cutCommLink"
+    },
+    {
+      "key": "rules.csv#SD7SmacarioBringMatter2$options",
+      "rule_id": "SD7SmacarioBringMatter2",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#BFFItalkHorusPartyAttendEnd$options",
+      "donor_rule_id": "BFFItalkHorusPartyAttendEnd",
+      "donor_source": "bffi_talkHorusPartyEnd2:Cut the comms",
+      "donor_translation": "bffi_talkHorusPartyEnd2:切断通讯",
+      "expected_source": "cutCommLink:Cut the comms",
+      "expected_translation": "cutCommLink:切断通讯",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLink",
+          "source_label": "Cut the comms",
+          "donor_option_id": "bffi_talkHorusPartyEnd2",
+          "donor_label": "Cut the comms",
+          "translated_label": "切断通讯"
+        }
+      ],
+      "reason": "SD7S 早期以曾替其办事身份求见 Macario 被拒后挂断，单行 Cut the comms 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID cutCommLink"
+    },
+    {
+      "key": "rules.csv#SD7SmacarioTellFoundSons$options",
+      "rule_id": "SD7SmacarioTellFoundSons",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "sd7s_macarioTellFoundSons2:Continue",
+      "expected_translation": "sd7s_macarioTellFoundSons2:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "sd7s_macarioTellFoundSons2",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "SD7S 告知 Macario 找到私生子首段过渡，单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID sd7s_macarioTellFoundSons2"
+    },
+    {
+      "key": "rules.csv#SD7SmacarioTellFoundSons4$options",
+      "rule_id": "SD7SmacarioTellFoundSons4",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "sd7s_macTellFoundSons5:Continue",
+      "expected_translation": "sd7s_macTellFoundSons5:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "sd7s_macTellFoundSons5",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "SD7S 告知 Macario 找到私生子尾段过渡，单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID sd7s_macTellFoundSons5"
+    },
+    {
+      "key": "rules.csv#SD7SmacarioTellFoundSons5$options",
+      "rule_id": "SD7SmacarioTellFoundSons5",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#GAFCFikenhildSiyavongWrapUp2$options",
+      "donor_rule_id": "GAFCFikenhildSiyavongWrapUp2",
+      "donor_source": "cutCommLink:Cut the comm link",
+      "donor_translation": "cutCommLink:切断通讯链接",
+      "expected_source": "cutCommLink:Cut the comm link",
+      "expected_translation": "cutCommLink:切断通讯链接",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLink",
+          "source_label": "Cut the comm link",
+          "donor_option_id": "cutCommLink",
+          "donor_label": "Cut the comm link",
+          "translated_label": "切断通讯链接"
+        }
+      ],
+      "reason": "SD7S 告知 Macario 找到私生子后挂断，单行 cutCommLink 与 RC9 stage=5 已审同 ID 同文",
+      "hint": ""
+    },
+    {
+      "key": "rules.csv#sdtuPostCadenSDcom$options",
+      "rule_id": "sdtuPostCadenSDcom",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#sdtu_postCadenHydCadLieA$options",
+      "donor_rule_id": "sdtu_postCadenHydCadLieA",
+      "donor_source": "sdtu_postCaden2:Continue",
+      "donor_translation": "sdtu_postCaden2:继续",
+      "expected_source": "sdtu_postCaden2:Continue",
+      "expected_translation": "sdtu_postCaden2:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "sdtu_postCaden2",
+          "source_label": "Continue",
+          "donor_option_id": "sdtu_postCaden2",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "SDTU Caden 会后回报（辛达委任分支），与同组 RC9 stage=5 已审规则同 ID 同文案",
+      "hint": ""
+    },
+    {
+      "key": "rules.csv#sdtuNewsEndHullEagle$options",
+      "rule_id": "sdtuNewsEndHullEagle",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#sdtuNewsEndHull$options",
+      "donor_rule_id": "sdtuNewsEndHull",
+      "donor_source": "sdtu_returnNewsEnd:Continue",
+      "donor_translation": "sdtu_returnNewsEnd:继续",
+      "expected_source": "sdtu_returnNewsEnd:Continue",
+      "expected_translation": "sdtu_returnNewsEnd:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "sdtu_returnNewsEnd",
+          "source_label": "Continue",
+          "donor_option_id": "sdtu_returnNewsEnd",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "SDTU 结局扩展模式分支（$global.extendedMode，给予次级狮卫舰船），与 RC9 stage=5 已审同 ID 同文",
+      "hint": ""
+    },
+    {
+      "key": "rules.csv#sdtuNewsEndGlory$options",
+      "rule_id": "sdtuNewsEndGlory",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#sdtuNewsEndHull$options",
+      "donor_rule_id": "sdtuNewsEndHull",
+      "donor_source": "sdtu_returnNewsEnd:Continue",
+      "donor_translation": "sdtu_returnNewsEnd:继续",
+      "expected_source": "sdtu_returnNewsEnd:Continue",
+      "expected_translation": "sdtu_returnNewsEnd:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "sdtu_returnNewsEnd",
+          "source_label": "Continue",
+          "donor_option_id": "sdtu_returnNewsEnd",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "SDTU 结局向最高执政官致敬分支，与同组 RC9 stage=5 已审规则同 ID 同文案",
+      "hint": ""
+    },
+    {
+      "key": "rules.csv#kpLeonidas_sel$options",
+      "rule_id": "kpLeonidas_sel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#kp1milSel$options",
+      "donor_rule_id": "kp1milSel",
+      "donor_source": "kpLeaveProt:Continue",
+      "donor_translation": "kpLeaveProt:继续",
+      "expected_source": "kpLeaveProt:Continue",
+      "expected_translation": "kpLeaveProt:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "kpLeaveProt",
+          "source_label": "Continue",
+          "donor_option_id": "kpLeaveProt",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "Kanta 献礼交付 Leonidas 克隆体后进入授予庇护，与同组 RC9 stage=5 已审规则同 ID 同文案",
+      "hint": ""
+    },
+    {
+      "key": "rules.csv#ReynardLeavePLconfirmSelA$options",
+      "rule_id": "ReynardLeavePLconfirmSelA",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#re_leaveConfirmSel1$options",
+      "donor_rule_id": "re_leaveConfirmSel1",
+      "donor_source": "cutCommLink:End the conversation",
+      "donor_translation": "cutCommLink:结束谈话",
+      "expected_source": "cutCommLink:End the conversation",
+      "expected_translation": "cutCommLink:结束谈话",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLink",
+          "source_label": "End the conversation",
+          "donor_option_id": "cutCommLink",
+          "donor_label": "End the conversation",
+          "translated_label": "结束谈话"
+        }
+      ],
+      "reason": "与 Reynard Hannan 确认退出英仙座联盟，与同组 RC9 stage=5 已审同 ID 同文",
+      "hint": ""
+    },
+    {
+      "key": "rules.csv#ReynardLeavePLconfirmSelB$options",
+      "rule_id": "ReynardLeavePLconfirmSelB",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#re_leaveConfirmSel1$options",
+      "donor_rule_id": "re_leaveConfirmSel1",
+      "donor_source": "cutCommLink:End the conversation",
+      "donor_translation": "cutCommLink:结束谈话",
+      "expected_source": "cutCommLink:End the conversation",
+      "expected_translation": "cutCommLink:结束谈话",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLink",
+          "source_label": "End the conversation",
+          "donor_option_id": "cutCommLink",
+          "donor_label": "End the conversation",
+          "translated_label": "结束谈话"
+        }
+      ],
+      "reason": "与 Reynard Hannan 确认退出联盟（优惠协议分支），与同组 RC9 stage=5 已审同 ID 同文",
+      "hint": ""
+    },
+    {
+      "key": "rules.csv#barPAA0$options",
+      "rule_id": "barPAA0",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "barPAA_event0b:Continue",
+      "expected_translation": "barPAA_event0b:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "barPAA_event0b",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "海盗酒馆刺客事件开场过渡（barPAAstart 派发），单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID barPAA_event0b"
+    },
+    {
+      "key": "rules.csv#barPAA1$options",
+      "rule_id": "barPAA1",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "barPAA_event1b:Continue",
+      "expected_translation": "barPAA_event1b:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "barPAA_event1b",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "海盗酒馆刺客卡壳后过渡，单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID barPAA_event1b"
+    },
+    {
+      "key": "rules.csv#barPAA2$options",
+      "rule_id": "barPAA2",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AbyssalLightLeave$options",
+      "donor_rule_id": "AbyssalLightLeave",
+      "donor_source": "defaultLeave:Leave",
+      "donor_translation": "defaultLeave:离开",
+      "expected_source": "barPAA_eventEnd:Leave",
+      "expected_translation": "barPAA_eventEnd:离开",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "barPAA_eventEnd",
+          "source_label": "Leave",
+          "donor_option_id": "defaultLeave",
+          "donor_label": "Leave",
+          "translated_label": "离开"
+        }
+      ],
+      "reason": "海盗酒馆刺客事件收尾退出项，单行 Leave 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID barPAA_eventEnd"
+    },
+    {
+      "key": "rules.csv#KOjoveOwe100kOptsCutComms$options",
+      "rule_id": "KOjoveOwe100kOptsCutComms",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#BFFItalkHorusPartyAttendEnd$options",
+      "donor_rule_id": "BFFItalkHorusPartyAttendEnd",
+      "donor_source": "bffi_talkHorusPartyEnd2:Cut the comms",
+      "donor_translation": "bffi_talkHorusPartyEnd2:切断通讯",
+      "expected_source": "cutCommLink:Cut the comms",
+      "expected_translation": "cutCommLink:切断通讯",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLink",
+          "source_label": "Cut the comms",
+          "donor_option_id": "bffi_talkHorusPartyEnd2",
+          "donor_label": "Cut the comms",
+          "translated_label": "切断通讯"
+        }
+      ],
+      "reason": "欠 KO Jove 十万星币追讨菜单退出项（KOjoveOwe100kOpts），单行 Cut the comms 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID cutCommLink"
+    },
+    {
+      "key": "rules.csv#KOjoveOwe100kOptsNoSel$options",
+      "rule_id": "KOjoveOwe100kOptsNoSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#BFFItalkHorusPartyAttendEnd$options",
+      "donor_rule_id": "BFFItalkHorusPartyAttendEnd",
+      "donor_source": "bffi_talkHorusPartyEnd2:Cut the comms",
+      "donor_translation": "bffi_talkHorusPartyEnd2:切断通讯",
+      "expected_source": "cutCommLink:Cut the comms",
+      "expected_translation": "cutCommLink:切断通讯",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLink",
+          "source_label": "Cut the comms",
+          "donor_option_id": "bffi_talkHorusPartyEnd2",
+          "donor_label": "Cut the comms",
+          "translated_label": "切断通讯"
+        }
+      ],
+      "reason": "向 KO Jove 表示暂未凑齐十万星币后被挂断，单行 Cut the comms 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID cutCommLink"
+    },
+    {
+      "key": "rules.csv#KOjoveOwe100kOptsNeverConfirm$options",
+      "rule_id": "KOjoveOwe100kOptsNeverConfirm",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#BFFItalkHorusPartyAttendEnd$options",
+      "donor_rule_id": "BFFItalkHorusPartyAttendEnd",
+      "donor_source": "bffi_talkHorusPartyEnd2:Cut the comms",
+      "donor_translation": "bffi_talkHorusPartyEnd2:切断通讯",
+      "expected_source": "cutCommLink:Cut the comms",
+      "expected_translation": "cutCommLink:切断通讯",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLink",
+          "source_label": "Cut the comms",
+          "donor_option_id": "bffi_talkHorusPartyEnd2",
+          "donor_label": "Cut the comms",
+          "translated_label": "切断通讯"
+        }
+      ],
+      "reason": "向 KO Jove 确认拒不还钱后关系破裂挂断，单行 Cut the comms 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID cutCommLink"
+    },
+    {
+      "key": "rules.csv#BlancCryoAccountsC2$options",
+      "rule_id": "BlancCryoAccountsC2",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "blanc_cryoAccountsC3:Continue",
+      "expected_translation": "blanc_cryoAccountsC3:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "blanc_cryoAccountsC3",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "Nomios 冷冻圣所 Blanc 婉拒后过渡，单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID blanc_cryoAccountsC3"
+    },
+    {
+      "key": "rules.csv#BlancTalkCryoPackageBudgetSel$options",
+      "rule_id": "BlancTalkCryoPackageBudgetSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "blanc_talkCryoPackageDone:Continue",
+      "expected_translation": "blanc_talkCryoPackageDone:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "blanc_talkCryoPackageDone",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "Blanc 购买廉价冷冻套餐确认后过渡，单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID blanc_talkCryoPackageDone"
+    },
+    {
+      "key": "rules.csv#BlancTalkCryoPackageMidSel$options",
+      "rule_id": "BlancTalkCryoPackageMidSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "blanc_talkCryoPackageDone:Continue",
+      "expected_translation": "blanc_talkCryoPackageDone:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "blanc_talkCryoPackageDone",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "Blanc 购买中档冷冻套餐确认后过渡，单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID blanc_talkCryoPackageDone"
+    },
+    {
+      "key": "rules.csv#BlancTalkCryoPackageDeluxeSel$options",
+      "rule_id": "BlancTalkCryoPackageDeluxeSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "blanc_talkCryoPackageDone:Continue",
+      "expected_translation": "blanc_talkCryoPackageDone:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "blanc_talkCryoPackageDone",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "Blanc 购买豪华冷冻套餐确认后过渡，单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID blanc_talkCryoPackageDone"
+    },
+    {
+      "key": "rules.csv#BlancTalkCryoPackageBestSel$options",
+      "rule_id": "BlancTalkCryoPackageBestSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "blanc_talkCryoPackageDone:Continue",
+      "expected_translation": "blanc_talkCryoPackageDone:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "blanc_talkCryoPackageDone",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "Blanc 购买 VIP 顶配冷冻套餐确认后过渡，单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID blanc_talkCryoPackageDone"
+    },
+    {
+      "key": "rules.csv#PersonnelOfficerPicksMade$options",
+      "rule_id": "PersonnelOfficerPicksMade",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#GAFCFikenhildSiyavongWrapUp2$options",
+      "donor_rule_id": "GAFCFikenhildSiyavongWrapUp2",
+      "donor_source": "cutCommLink:Cut the comm link",
+      "donor_translation": "cutCommLink:切断通讯链接",
+      "expected_source": "cutCommLink:Cut the comm link",
+      "expected_translation": "cutCommLink:切断通讯链接",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLink",
+          "source_label": "Cut the comm link",
+          "donor_option_id": "cutCommLink",
+          "donor_label": "Cut the comm link",
+          "translated_label": "切断通讯链接"
+        }
+      ],
+      "reason": "人事官筛完技能后挂断（Java OfficerManagerEvent$1 派发），单行 cutCommLink 与 RC9 stage=5 已审同 ID 同文",
+      "hint": ""
+    },
+    {
+      "key": "rules.csv#csf_normalSel$options",
+      "rule_id": "csf_normalSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "csf_neverMind:Continue",
+      "expected_translation": "csf_neverMind:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "csf_neverMind",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "确认常规派遣支援舰队后返回上层，单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID csf_neverMind"
+    },
+    {
+      "key": "rules.csv#csf_instantSel$options",
+      "rule_id": "csf_instantSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "csf_neverMind:Continue",
+      "expected_translation": "csf_neverMind:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "csf_neverMind",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "消耗故事点快速派遣支援舰队后返回上层，单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID csf_neverMind"
+    },
+    {
+      "key": "rules.csv#sellStuffToFleetSelScavHostile$options",
+      "rule_id": "sellStuffToFleetSelScavHostile",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#BFFItalkHorusPartyAttendEnd$options",
+      "donor_rule_id": "BFFItalkHorusPartyAttendEnd",
+      "donor_source": "bffi_talkHorusPartyEnd2:Cut the comms",
+      "donor_translation": "bffi_talkHorusPartyEnd2:切断通讯",
+      "expected_source": "cutCommLink:Cut the comms",
+      "expected_translation": "cutCommLink:切断通讯",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLink",
+          "source_label": "Cut the comms",
+          "donor_option_id": "bffi_talkHorusPartyEnd2",
+          "donor_label": "Cut the comms",
+          "translated_label": "切断通讯"
+        }
+      ],
+      "reason": "向敌对拾荒舰队推销货物遭拒后挂断，单行 Cut the comms 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID cutCommLink"
+    },
+    {
+      "key": "rules.csv#SellToFleetFinishedSupport$options",
+      "rule_id": "SellToFleetFinishedSupport",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "sellStuffNeverMind:Continue",
+      "expected_translation": "sellStuffNeverMind:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "sellStuffNeverMind",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "向补给舰队售货完成后继续，单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID sellStuffNeverMind"
+    },
+    {
+      "key": "rules.csv#SellToFleetFinishedScav$options",
+      "rule_id": "SellToFleetFinishedScav",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "sellStuffNeverMind:Continue",
+      "expected_translation": "sellStuffNeverMind:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "sellStuffNeverMind",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "向拾荒舰队售货完成后继续，单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID sellStuffNeverMind"
+    },
+    {
+      "key": "rules.csv#taskForceOptionsCutComms$options",
+      "rule_id": "taskForceOptionsCutComms",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#GAFCFikenhildSiyavongWrapUp2$options",
+      "donor_rule_id": "GAFCFikenhildSiyavongWrapUp2",
+      "donor_source": "cutCommLink:Cut the comm link",
+      "donor_translation": "cutCommLink:切断通讯链接",
+      "expected_source": "cutCommLink:Cut the comm link",
+      "expected_translation": "cutCommLink:切断通讯链接",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLink",
+          "source_label": "Cut the comm link",
+          "donor_option_id": "cutCommLink",
+          "donor_label": "Cut the comm link",
+          "translated_label": "切断通讯链接"
+        }
+      ],
+      "reason": "支援特遣舰队菜单退出项（TaskForcePopulateOptions），单行 cutCommLink 与 RC9 stage=5 已审同 ID 同文",
+      "hint": ""
+    },
+    {
+      "key": "rules.csv#csf_followMeSel$options",
+      "rule_id": "csf_followMeSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#GAFCFikenhildSiyavongWrapUp2$options",
+      "donor_rule_id": "GAFCFikenhildSiyavongWrapUp2",
+      "donor_source": "cutCommLink:Cut the comm link",
+      "donor_translation": "cutCommLink:切断通讯链接",
+      "expected_source": "cutCommLink:Cut the comm link",
+      "expected_translation": "cutCommLink:切断通讯链接",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLink",
+          "source_label": "Cut the comm link",
+          "donor_option_id": "cutCommLink",
+          "donor_label": "Cut the comm link",
+          "translated_label": "切断通讯链接"
+        }
+      ],
+      "reason": "命令支援特遣舰队跟随玩家，单行 cutCommLink 与 RC9 stage=5 已审同 ID 同文",
+      "hint": ""
+    },
+    {
+      "key": "rules.csv#csf_staySel$options",
+      "rule_id": "csf_staySel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#GAFCFikenhildSiyavongWrapUp2$options",
+      "donor_rule_id": "GAFCFikenhildSiyavongWrapUp2",
+      "donor_source": "cutCommLink:Cut the comm link",
+      "donor_translation": "cutCommLink:切断通讯链接",
+      "expected_source": "cutCommLink:Cut the comm link",
+      "expected_translation": "cutCommLink:切断通讯链接",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "cutCommLink",
+          "source_label": "Cut the comm link",
+          "donor_option_id": "cutCommLink",
+          "donor_label": "Cut the comm link",
+          "translated_label": "切断通讯链接"
+        }
+      ],
+      "reason": "命令支援特遣舰队驻留原地，单行 cutCommLink 与 RC9 stage=5 已审同 ID 同文",
+      "hint": ""
+    },
+    {
+      "key": "rules.csv#RetireGileadSel$options",
+      "rule_id": "RetireGileadSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "retire_gracefullyConfirm:Continue",
+      "expected_translation": "retire_gracefullyConfirm:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "retire_gracefullyConfirm",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "退休目的地选择后确认继续（retire_gracefullyConfirmSel 消费），单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID retire_gracefullyConfirm"
+    },
+    {
+      "key": "rules.csv#RetireTartessusSel$options",
+      "rule_id": "RetireTartessusSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "retire_gracefullyConfirm:Continue",
+      "expected_translation": "retire_gracefullyConfirm:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "retire_gracefullyConfirm",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "退休目的地选择后确认继续（retire_gracefullyConfirmSel 消费），单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID retire_gracefullyConfirm"
+    },
+    {
+      "key": "rules.csv#RetireQarasSel$options",
+      "rule_id": "RetireQarasSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "retire_gracefullyConfirm:Continue",
+      "expected_translation": "retire_gracefullyConfirm:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "retire_gracefullyConfirm",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "退休目的地选择后确认继续（retire_gracefullyConfirmSel 消费），单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID retire_gracefullyConfirm"
+    },
+    {
+      "key": "rules.csv#RetireChalcedonSel$options",
+      "rule_id": "RetireChalcedonSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "retire_gracefullyConfirm:Continue",
+      "expected_translation": "retire_gracefullyConfirm:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "retire_gracefullyConfirm",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "退休目的地选择后确认继续（retire_gracefullyConfirmSel 消费），单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID retire_gracefullyConfirm"
+    },
+    {
+      "key": "rules.csv#RetireEochuBresSel$options",
+      "rule_id": "RetireEochuBresSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "retire_gracefullyConfirm:Continue",
+      "expected_translation": "retire_gracefullyConfirm:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "retire_gracefullyConfirm",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "退休目的地选择后确认继续（retire_gracefullyConfirmSel 消费），单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID retire_gracefullyConfirm"
+    },
+    {
+      "key": "rules.csv#RetireGalatiaSel$options",
+      "rule_id": "RetireGalatiaSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "retire_gracefullyConfirm:Continue",
+      "expected_translation": "retire_gracefullyConfirm:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "retire_gracefullyConfirm",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "退休目的地选择后确认继续（retire_gracefullyConfirmSel 消费），单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID retire_gracefullyConfirm"
+    },
+    {
+      "key": "rules.csv#RetireFikenhildSel$options",
+      "rule_id": "RetireFikenhildSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "retire_gracefullyConfirm:Continue",
+      "expected_translation": "retire_gracefullyConfirm:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "retire_gracefullyConfirm",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "退休目的地选择后确认继续（retire_gracefullyConfirmSel 消费），单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID retire_gracefullyConfirm"
+    },
+    {
+      "key": "rules.csv#RetireKazeronHannanSel$options",
+      "rule_id": "RetireKazeronHannanSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "retire_gracefullyConfirm:Continue",
+      "expected_translation": "retire_gracefullyConfirm:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "retire_gracefullyConfirm",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "退休目的地选择后确认继续（retire_gracefullyConfirmSel 消费），单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID retire_gracefullyConfirm"
+    },
+    {
+      "key": "rules.csv#RetireKazeronYaribaySel$options",
+      "rule_id": "RetireKazeronYaribaySel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "retire_gracefullyConfirm:Continue",
+      "expected_translation": "retire_gracefullyConfirm:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "retire_gracefullyConfirm",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "退休目的地选择后确认继续（retire_gracefullyConfirmSel 消费），单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID retire_gracefullyConfirm"
+    },
+    {
+      "key": "rules.csv#RetireKazeronKatoSel$options",
+      "rule_id": "RetireKazeronKatoSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "retire_gracefullyConfirm:Continue",
+      "expected_translation": "retire_gracefullyConfirm:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "retire_gracefullyConfirm",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "退休目的地选择后确认继续（retire_gracefullyConfirmSel 消费），单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID retire_gracefullyConfirm"
+    },
+    {
+      "key": "rules.csv#RetireColonySel$options",
+      "rule_id": "RetireColonySel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "retire_gracefullyConfirm:Continue",
+      "expected_translation": "retire_gracefullyConfirm:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "retire_gracefullyConfirm",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "退休目的地选择后确认继续（retire_gracefullyConfirmSel 消费），单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID retire_gracefullyConfirm"
+    },
+    {
+      "key": "rules.csv#RetireDemarchonSel$options",
+      "rule_id": "RetireDemarchonSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "retire_gracefullyConfirm:Continue",
+      "expected_translation": "retire_gracefullyConfirm:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "retire_gracefullyConfirm",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "退休目的地选择后确认继续（retire_gracefullyConfirmSel 消费），单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID retire_gracefullyConfirm"
+    },
+    {
+      "key": "rules.csv#RetireAsharuSel$options",
+      "rule_id": "RetireAsharuSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "retire_gracefullyConfirm:Continue",
+      "expected_translation": "retire_gracefullyConfirm:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "retire_gracefullyConfirm",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "退休目的地选择后确认继续（retire_gracefullyConfirmSel 消费），单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID retire_gracefullyConfirm"
+    },
+    {
+      "key": "rules.csv#RetireNovaMaxiosSel$options",
+      "rule_id": "RetireNovaMaxiosSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "retire_gracefullyConfirm:Continue",
+      "expected_translation": "retire_gracefullyConfirm:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "retire_gracefullyConfirm",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "退休目的地选择后确认继续（retire_gracefullyConfirmSel 消费），单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID retire_gracefullyConfirm"
+    },
+    {
+      "key": "rules.csv#RetireNeutralSel$options",
+      "rule_id": "RetireNeutralSel",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "approved",
+      "donor_key": "rules.csv#AVIPTcheckCompletion$options",
+      "donor_rule_id": "AVIPTcheckCompletion",
+      "donor_source": "avipt_deliverContinue:Continue",
+      "donor_translation": "avipt_deliverContinue:继续",
+      "expected_source": "retire_gracefullyConfirm:Continue",
+      "expected_translation": "retire_gracefullyConfirm:继续",
+      "line_mappings": [
+        {
+          "priority": "",
+          "option_id": "retire_gracefullyConfirm",
+          "source_label": "Continue",
+          "donor_option_id": "avipt_deliverContinue",
+          "donor_label": "Continue",
+          "translated_label": "继续"
+        }
+      ],
+      "reason": "退休目的地选择后确认继续（retire_gracefullyConfirmSel 消费），单行 Continue 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID retire_gracefullyConfirm"
+    }
+  ],
+  "locked": [
+    {
+      "key": "rules.csv#standfastShrineLeave$options",
+      "rule_id": "standfastShrineLeave",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "hold_existing_lock",
+      "lock_guard": "audit_rc9_data_dispositions.STANDFAST_VSDC_RULES",
+      "donor_key": "rules.csv#defaultOpenDialog$options",
+      "expected_source": "standfastShrineLeave:Leave",
+      "reason": "被 audit_rc9_data_dispositions.verify_standfast_retirement 历史专题锁冻结（STANDFAST_VSDC_RULES 须保持 stock==overlay），不得绕过审计写入或导出；解锁交接时可复用 defaultOpenDialog$options（standfastShrineLeave:离开）。",
+      "original_reason": "RC9 已验证标准导航标签 Leave 作 离开（272 处零冲突），仅动作 ID 为 standfastShrineLeave。",
+      "hint": "保留动作 ID standfastShrineLeave。"
+    },
+    {
+      "key": "rules.csv#standfastVSDCOfferDoneB$options",
+      "rule_id": "standfastVSDCOfferDoneB",
+      "source_batch": "D",
+      "original_decision": "reuse",
+      "disposition": "hold_existing_lock",
+      "lock_guard": "audit_rc9_data_dispositions.STANDFAST_VSDC_RULES",
+      "donor_key": "rules.csv#gaATGgateScanSummaryLuddic$options",
+      "expected_source": "standfastVSDC_offerHelpDone2:Continue",
+      "reason": "被 audit_rc9_data_dispositions.verify_standfast_retirement 历史专题锁冻结（STANDFAST_VSDC_RULES 须保持 stock==overlay），不得绕过审计写入或导出；解锁交接时可复用 gaATGgateScanSummaryLuddic$options（standfastVSDC_offerHelpDone2:继续）。",
+      "original_reason": "RC9 已验证标准导航标签 Continue 作 继续（1,369 处 RC9 主表已验证及 588 处 Askonia 复用均作 继续，仅 3 条 Gilead 祈祷条目带句号），动作 ID standfastVSDC_offerHelpDone2 可达且无 SetOptionText 冲突。",
+      "hint": "保留动作 ID standfastVSDC_offerHelpDone2。"
+    },
+    {
+      "key": "rules.csv#gaDHO_mk1explore8interruptCalt$options",
+      "rule_id": "gaDHO_mk1explore8interruptCalt",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "hold_control_unreachable",
+      "lock_guard": "rc9_mk1_interrupt.guards",
+      "donor_key": "rules.csv#gaDHO_mk1explore8interruptC$options",
+      "expected_source": "gaDHO_mk1continue8interruptOutB:Continue",
+      "reason": "被 rc9_mk1_interrupt.guards 与 rc9_revised_reuse.guards 锁定为不可达规则（$global.gaDHO_declinedTwice2 与 $gaDHO_stage == ABYSS_NO_ELEK 不可兼得），永久保持 RC9 原版英文，不得写入亦不得导出。",
+      "original_reason": "gaDHO 探索深渊打断分支（拒 Elek 两次），与同组 RC9 stage=5 已审同 ID 同文案",
+      "hint": ""
+    },
+    {
+      "key": "rules.csv#gaDHOvisitElekCommsStart2$options",
+      "rule_id": "gaDHOvisitElekCommsStart2",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "hold_control_unreachable",
+      "lock_guard": "rc9_elek_comms.guards",
+      "donor_key": "rules.csv#BFFItalkHorusPartyAttendEnd$options",
+      "expected_source": "cutCommLink:Cut the comms",
+      "reason": "被 rc9_elek_comms.guards 锁定为不可达规则（$gaDHO_arrayThenElekThenAbyss 与 $gaDHO_didFirstCommsAttempt 在 RC9 JAR 中不存在），永久保持 RC9 原版英文，不得写入亦不得导出。",
+      "original_reason": "gaDHO 首次远程通讯联系 Elek 被拒后挂断，单行 Cut the comms 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID cutCommLink"
+    },
+    {
+      "key": "rules.csv#gaDHOvisitElekCommsStart2B$options",
+      "rule_id": "gaDHOvisitElekCommsStart2B",
+      "source_batch": "E",
+      "original_decision": "reuse",
+      "disposition": "hold_control_unreachable",
+      "lock_guard": "rc9_elek_comms.guards",
+      "donor_key": "rules.csv#BFFItalkHorusPartyAttendEnd$options",
+      "expected_source": "cutCommLink:Cut the comms",
+      "reason": "被 rc9_elek_comms.guards 锁定为不可达规则（$gaDHO_arrayThenElekThenAbyss 与 $gaDHO_didFirstCommsAttempt 在 RC9 JAR 中不存在），永久保持 RC9 原版英文，不得写入亦不得导出。",
+      "original_reason": "gaDHO 再次远程通讯联系 Elek 被拒后挂断，单行 Cut the comms 可复用 RC9 stage=5 规范导航译文",
+      "hint": "保留目标动作 ID cutCommLink"
+    }
+  ],
+  "held": [
+    {
+      "key": "rules.csv#lppShrineRazedFirstTime5do$options",
+      "rule_id": "lppShrineRazedFirstTime5do",
+      "source_batch": "D",
+      "original_decision": "hold",
+      "disposition": "hold_review",
+      "lock_guard": "",
+      "donor_key": null,
+      "expected_source": "lpp_shrineRazedFirstTimeDone1a:\"It is not just a candle.\"\nlpp_shrineRazedFirstTimeDone1b:\"It is just a candle.\"",
+      "reason": "两行分别匹配 RC9 已验证的 lppVolturnCurateResponses2f（\"这不仅仅是一根蜡烛\"，缺句号）与 lppVolturnCurateResponses2fb（\"这只是一根蜡烛。\"，有句号），无单一整格来源且两源句末标点不一致。",
+      "hint": "需人工复核并统一句末句号；保留动作 ID lpp_shrineRazedFirstTimeDone1a 与 lpp_shrineRazedFirstTimeDone1b。"
+    },
+    {
+      "key": "rules.csv#lppShrineRazedFirstTime5dontB$options",
+      "rule_id": "lppShrineRazedFirstTime5dontB",
+      "source_batch": "D",
+      "original_decision": "hold",
+      "disposition": "hold_review",
+      "lock_guard": "",
+      "donor_key": null,
+      "expected_source": "lpp_shrineRazedFirstTimeDone1b:\"It is just a candle.\"\nlpp_shrineRazedFirstTimeDone1a:\"It is not just a candle.\"",
+      "reason": "两行分别匹配 RC9 已验证的 lppVolturnCurateResponses2fb（\"这只是一根蜡烛。\"）与 lppVolturnCurateResponses2f（\"这不仅仅是一根蜡烛\"，缺句号），无单一整格来源且两源句末标点不一致。",
+      "hint": "需人工复核并统一句末句号；注意本条选项顺序为 1b 在前、1a 在后。"
+    },
+    {
+      "key": "rules.csv#lppVolturnShrineCandleOpt$options",
+      "rule_id": "lppVolturnShrineCandleOpt",
+      "source_batch": "D",
+      "original_decision": "hold",
+      "disposition": "hold_review",
+      "lock_guard": "",
+      "donor_key": "rules.csv#lppVolturnShrineRevisit2$options",
+      "expected_source": "lpp_volturnShrineRevisitCandle:Light a candle",
+      "reason": "RC8 同 ID 选项来自 lppVolturnShrineRevisit2（点亮一支蜡烛），但该来源仅为 stage:1 未审且账本仍 pending，按规不得直接自动复用。",
+      "hint": "复核后可沿用“点亮一支蜡烛”，保留动作 ID lpp_volturnShrineRevisitCandle。"
+    },
+    {
+      "key": "rules.csv#gaRequestMeeting4opts$options",
+      "rule_id": "gaRequestMeeting4opts",
+      "source_batch": "D",
+      "original_decision": "hold",
+      "disposition": "hold_review",
+      "lock_guard": "",
+      "donor_key": "rules.csv#gaRequestMeeting4$options",
+      "expected_source": "gaRequestMeeting5a:\"Knowledge is good for its own sake.\"\ngaRequestMeeting5b:\"Knowledge uplifts the human spirit.\"\ngaRequestMeeting5c:\"Knowledge can also be very profitable.\"\ngaRequestMeeting5d:\"Knowledge brings us closer to the Creator.\"\ngaRequestMeeting5e:\"Knowledge is power.\"\ngaRequestMeetingSayNothing:Say nothing",
+      "reason": "前 4 项与末项同原 RC8 gaRequestMeeting4/4noTutorial（stage:1 未审且账本 pending，RC9 去掉 0:..4: 前缀），并新增第 5 项 gaRequestMeeting5e:\"Knowledge is power.\"。",
+      "hint": "复核前 4 项及末项的旧译，补译新增的第 5 项 \"Knowledge is power.\"；保留全部 6 个动作 ID 且不加数字前缀。"
+    },
+    {
+      "key": "rules.csv#locrlfOfferTextContact2optA$options",
+      "rule_id": "locrlfOfferTextContact2optA",
+      "source_batch": "D",
+      "original_decision": "hold",
+      "disposition": "hold_review",
+      "lock_guard": "",
+      "donor_key": "rules.csv#locrlfOfferTextContact2$options",
+      "expected_source": "locrlf_offerCynicalRewardAsk:\"The Church is giving you more than $locrlf_rewardAmount credits for the job, aren't they.\"",
+      "reason": "仅匹配 RC8 原规则 locrlfOfferTextContact2（stage:1 未审且账本 pending），无 RC9 已验证来源。",
+      "hint": "复核旧译并保留变量 $locrlf_rewardAmount 及动作 ID locrlf_offerCynicalRewardAsk，与同行 SetTooltip 联审。"
+    },
+    {
+      "key": "rules.csv#locrlfOfferTextContact2optC$options",
+      "rule_id": "locrlfOfferTextContact2optC",
+      "source_batch": "D",
+      "original_decision": "hold",
+      "disposition": "hold_review",
+      "lock_guard": "",
+      "donor_key": "rules.csv#locrlfOfferTextContact2$options",
+      "expected_source": "contact_decline:Decline",
+      "reason": "contact_decline:Decline 在 RC9 已验证中存在 拒绝(31)/婉拒(9)/婉言拒绝(2) 三分歧，且原同任务来源 locrlfOfferTextContact2 仅为 stage:1 未审。",
+      "hint": "按任务联系人语境定夺 拒绝/婉拒，保留动作 ID contact_decline。"
+    },
+    {
+      "key": "rules.csv#standfastVSDCofferBack$options",
+      "rule_id": "standfastVSDCofferBack",
+      "source_batch": "D",
+      "original_decision": "hold",
+      "disposition": "hold_review",
+      "lock_guard": "audit_rc9_data_dispositions.STANDFAST_VSDC_RULES",
+      "donor_key": "rules.csv#imoinuUmbraOfferHelp$options",
+      "expected_source": "defaultBackConv:\"Maybe another time.\"",
+      "reason": "\"Maybe another time.\" 仅匹配 RC8 imoinuUmbraOfferHelp 末行（stage:1 未审且账本 pending），且动作 ID 已改为 defaultBackConv。",
+      "hint": "本格仅供复审，Standfast 专题解除冻结前不得写入；保留动作 ID defaultBackConv。"
+    },
+    {
+      "key": "rules.csv#kdKantaAudienceHubNashA$options",
+      "rule_id": "kdKantaAudienceHubNashA",
+      "source_batch": "D",
+      "original_decision": "hold",
+      "disposition": "hold_review",
+      "lock_guard": "",
+      "donor_key": "rules.csv#gaATGkantaMeeting2$options",
+      "expected_source": "gaATG_kantaMeetingThief:\"I am no thief. I come openly, having taken this prize from your kin.\"",
+      "reason": "从 RC8 gaATGkantaMeeting2 拆迁至 Kanta 觐见中心，原条仅为 stage:1 未审且账本 pending。",
+      "hint": "复核旧译语气并保留动作 ID gaATG_kantaMeetingThief。"
+    },
+    {
+      "key": "rules.csv#kdKantaAudienceHubNashB$options",
+      "rule_id": "kdKantaAudienceHubNashB",
+      "source_batch": "D",
+      "original_decision": "hold",
+      "disposition": "hold_review",
+      "lock_guard": "",
+      "donor_key": "rules.csv#gaATGkantaMeetingThief$options",
+      "expected_source": "gaATG_kantaServicesForZal:\"My services. In exchange for Elissa Zal.\" ",
+      "reason": "从 RC8 gaATGkantaMeetingThief 拆迁至 Kanta 觐见中心，原条仅为 stage:1 未审且账本 pending。",
+      "hint": "复核旧译并保留动作 ID gaATG_kantaServicesForZal（注意保留原文尾空格）。"
+    },
+    {
+      "key": "rules.csv#kdKantaAudienceHubNashC$options",
+      "rule_id": "kdKantaAudienceHubNashC",
+      "source_batch": "D",
+      "original_decision": "hold",
+      "disposition": "hold_review",
+      "lock_guard": "",
+      "donor_key": "rules.csv#gaATGkantaMeetingThief$options",
+      "expected_source": "gaATG_kantaWield:\"What does the warlord desire?\"",
+      "reason": "从 RC8 gaATGkantaMeetingThief 拆迁至 Kanta 觐见中心，原条仅为 stage:1 未审且账本 pending。",
+      "hint": "复核旧译并保留动作 ID gaATG_kantaWield。"
+    },
+    {
+      "key": "rules.csv#kdKantaAudienceHubNashD$options",
+      "rule_id": "kdKantaAudienceHubNashD",
+      "source_batch": "D",
+      "original_decision": "hold",
+      "disposition": "hold_review",
+      "lock_guard": "",
+      "donor_key": "rules.csv#gaATGkantaMeeting2$options",
+      "expected_source": "gaATG_kantaServicesForZalb:\"I'll waste no time. I'm here for Elissa Zal.\"",
+      "reason": "同文本仅在 RC8 gaATGkantaMeeting2 出现（stage:1 未审且账本 pending），动作 ID 在 RC9 改为 gaATG_kantaServicesForZalb。",
+      "hint": "复核旧译并保留动作 ID gaATG_kantaServicesForZalb。"
+    },
+    {
+      "key": "rules.csv#sdtuPostCadenInterruptionOptsA$options",
+      "rule_id": "sdtuPostCadenInterruptionOptsA",
+      "source_batch": "E",
+      "original_decision": "hold",
+      "disposition": "hold_review",
+      "lock_guard": "",
+      "donor_key": null,
+      "expected_source": "sdtu_postCadenInt2:Let him talk.\nsdtu_postCadenIntNotCheap:\"My favors don't come cheap.\"\nsdtu_postCadenIntBegPlease:\"Beg? Oh, please proceed.\"",
+      "reason": "三项与 RC8 rules.csv#sdtuPostCadenInterruption$options 完全同源，但该来源仅为 stage=1 未审且在 RC9 台账为 pending，暂挂复核",
+      "hint": "待复核 rules.csv#sdtuPostCadenInterruption$options 后决定复用或重译；须与 sdtuPostCadenInterruptionOptsB 统一前三项"
+    },
+    {
+      "key": "rules.csv#LeavePLcheckSDSEb2yes$options",
+      "rule_id": "LeavePLcheckSDSEb2yes",
+      "source_batch": "E",
+      "original_decision": "hold",
+      "disposition": "hold_review",
+      "lock_guard": "",
+      "donor_key": null,
+      "expected_source": "defaultBack:Close the comms interface",
+      "reason": "RC8 仅 rules.csv#lkeVirensCommsFirstWait$options（stage=1 且 ID 不同）有“关闭通信界面”，comms 与已审“通讯”术语冲突（同 askonia/recheck）",
+      "hint": "参照 askoniaCrisis2.csv#SDSEreynardDenyToWait$options 复核“通信/通讯”术语后再写回；保留动作 ID defaultBack"
+    },
+    {
+      "key": "rules.csv#LeavePLcheckSDSEb2no$options",
+      "rule_id": "LeavePLcheckSDSEb2no",
+      "source_batch": "E",
+      "original_decision": "hold",
+      "disposition": "hold_review",
+      "lock_guard": "",
+      "donor_key": null,
+      "expected_source": "defaultBack:Close the comms interface",
+      "reason": "RC8 仅 rules.csv#lkeVirensCommsFirstWait$options（stage=1 且 ID 不同）有“关闭通信界面”，comms 与已审“通讯”术语冲突（同 askonia/recheck）",
+      "hint": "参照 askoniaCrisis2.csv#SDSEreynardDenyToWait$options 复核“通信/通讯”术语后再写回；保留动作 ID defaultBack"
+    },
+    {
+      "key": "rules.csv#taskForceOpenCommsReturn$options",
+      "rule_id": "taskForceOpenCommsReturn",
+      "source_batch": "E",
+      "original_decision": "hold",
+      "disposition": "hold_review",
+      "lock_guard": "",
+      "donor_key": null,
+      "expected_source": "cutCommLink:\"Burn bright, $rank.\"",
+      "reason": "仅匹配 RC8 stage=1 未审 rules.csv#ttma_bribeConfirmSel$options，且“Burn bright”在库中存在多种译法差异（同 askonia/recheck）",
+      "hint": "待复核是否直接复用 ttma_bribeConfirmSel$options，并与 resupplyOpenCommsAlreadyGave、csf_giveResourcesSel 统一；保留 cutCommLink 与 $rank"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+key	stock_ordinal	release_ordinal	stock_literal	disposition	verification_note
+starfarer_obf.jar#004715	550	550	Level 	asm	保留@550英文与@599 equals；在EQ显示支路@655(含@656调helper)与Codex @669(含@671调helper)投影「等级 」
+starfarer_obf.jar#004716	561	561	Mastery	internal_control	仅作@562 String.equals谓词，从不流向标签显示，保留英文Mastery
+starfarer_obf.jar#004717	564	564	Mastery	asm	保留@564英文与@599 equals；在EQ显示支路@655与Codex @669投影「精通」
+starfarer_obf.jar#004726	1394	1396	.	internal_control	仅作HULLMOD_UNLOCK @1395(release @1397) String.endsWith('.')裁剪末尾ASCII句点谓词，保留英文句点
+starfarer_obf.jar#004729	1559	1561	.	internal_control	仅作ABILITY_UNLOCK @1560(release @1562) String.endsWith('.')裁剪末尾ASCII句点谓词，保留英文句点

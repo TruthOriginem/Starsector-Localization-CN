@@ -1,0 +1,6 @@
+key	rc8_asm	rc9_before	rc9_after	original_json	rc8_localized_json	producer	consumer
+starfarer_obf.jar#003068	185	185	185	"You will gain %s "	"您每升一级将最多可以获得 {%s} 个"	构造器参数；后接 @187 的第一次 Misc.STORY。	@199 StringBuilder.toString 后的完整模板投影；唯一 addPara @214→220；原节点不改写。
+starfarer_obf.jar#003069	189	189	189	" points over the course of each level. "	"点。"	紧跟 @187 共享词，结束第一句。	@199 StringBuilder.toString 后的完整模板投影；唯一 addPara @214→220；原节点不改写。
+starfarer_obf.jar#003070	191	191	191	"In addition, you will continue to gain "	"此外，您到达最高等级后，仍可继续获得"	第二句前缀；后接 @193 的第二次 Misc.STORY。	@199 StringBuilder.toString 后的完整模板投影；唯一 addPara @214→220；原节点不改写。
+starfarer_obf.jar#003071	195	195	195	" points "	"点"	紧跟 @193 共享词；保留首尾空格。	@199 StringBuilder.toString 后的完整模板投影；唯一 addPara @214→220；原节点不改写。
+starfarer_obf.jar#003072	197	197	197	"after reaching the maximum level."	"。"	英文拼接末段，接 @199 toString。	@199 StringBuilder.toString 后的完整模板投影；唯一 addPara @214→220；原节点不改写。

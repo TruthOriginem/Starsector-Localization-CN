@@ -1,0 +1,14 @@
+atomic_group	disposition	stage	condition	keys	rendered_sample	companion_or_exclusion
+desc-visit-array	migrate_all	VISIT_ELEK	foundArrayFirst=true, after RC9 early rejection guard	004779,004780	"与 〈Elek姓名〉 院士商讨关于传感器阵列数据的事宜。"	004781 已入目录：同分支下一段；下一步对应 004799/004800 已入目录
+desc-visit-services	migrate_all	VISIT_ELEK	foundArrayFirst=false, after RC9 early rejection guard	004782,004783,004784	"与 〈Elek姓名〉 院士商讨他所需要的服务。他正位于 Galatia 星系中，环绕 Pontus 轨道运作的 Galatia 学院之内。"	下一步对应 004802/004803 已入目录
+desc-install-array	migrate_all	GO_TO_ARRAY		004785,004786	"在位于 〈星系名称及类型〉 的传感器阵列上安装该改件。"	下一步 004804/004805 只是前往；勿把两段文案混用
+desc-visit-patron-location	migrate_all	GO_TO_LOCATION		004787	"前往深渊深处的地点，寻找 Elek 院士的赞助人所探求的事物。"	下一步对应 004806 已入目录；不得绑定到后半死分支
+desc-array-then-abyss	migrate_all	ARRAY_THEN_ABYSS		004788	"前往深渊深处的地点，查明传感器阵列探测到了什么。"	和 004789 同文不同阶段；两处各保留一个绑定；下一步 004807 已入目录
+desc-abyss-no-elek	migrate_all	ABYSS_NO_ELEK		004789	"前往深渊深处的地点，查明传感器阵列探测到了什么。"	和 004788 同文不同阶段；下一步 004808 已入目录
+desc-array-then-elek	migrate_all	ARRAY_THEN_ELEK		004790,004791,004792	"与 〈Elek姓名〉 院士聊聊他的传感器阵列改件原来是在探测什么。他正位于 Galatia 星系中，环绕 Pontus 轨道运作的 Galatia 学院之内。"	下一步同步建议 004809/004810；各自句段不可拆
+desc-investigate-ship	migrate_all	INVESTIGATE_SHIP		004793	"调查那艘位于无名岩质星球轨道上的怪异舰船。"	下一步对应 004814 已入目录
+desc-return-array-first	migrate_all	RETURN_TO_ELEK	arrayFirstThenAbyss memory key present	004794,004795	"与 〈Elek姓名〉  院士聊聊原来他认为自己在寻找的是什么。"	004796 已入目录：同分支下一段；保留 RC8 译文的双空格，平台可日后审词
+desc-return-patron	migrate_all	RETURN_TO_ELEK	arrayFirstThenAbyss memory key absent	004797,004798	"与 〈Elek姓名〉 院士商讨报酬的事宜，并打听他的 '赞助人'。"	下一步共用独立的 004811/004812，不受此 memory key 分流
+next-array-then-elek	migrate_all	ARRAY_THEN_ELEK		004809,004810	"与 〈Elek姓名〉 院士在 Galatia 学院会面。"	主描述对应 004790/004791/004792
+next-return-elek	migrate_all	RETURN_TO_ELEK	first occurrence, before later duplicated stage compare	004811,004812	"与 〈Elek姓名〉 院士在 Galatia 学院会面。"	与 004815/004816 同文；只绑定首次的活分支
+dead-next-return-elek	exclude_all	RETURN_TO_ELEK	second occurrence, excluded by the first comparison and IRETURN	004815,004816	""	两版都被前段同一阶段判断遮蔽；两个词条按后段不可达核销，零写入

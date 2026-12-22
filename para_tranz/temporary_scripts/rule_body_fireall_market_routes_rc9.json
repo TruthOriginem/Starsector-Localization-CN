@@ -1,0 +1,1131 @@
+{
+  "families": {
+    "LKEvirensConvOpts": {
+      "market": "mazalot",
+      "ids": [
+        "LKEvirensStartA",
+        "LKEvirensKillSedgeBrute2A",
+        "LKEvirensKillSedgePurity2bL"
+      ]
+    },
+    "anhCantinaAskHubOptions": {
+      "market": "asharu",
+      "ids": [
+        "anhCantinaFeelings2",
+        "anhCantinaRobot1",
+        "anhCantinaRobot3",
+        "anhCantinaRobot4",
+        "anhCantinaRobot5"
+      ]
+    }
+  },
+  "evidence": {
+    "LKEshuttleToVirens": [
+      "PopulateOptions",
+      "$market.id == mazalot\n$global.lke_contactVirens\n$market.lkeSetUpVirensMeeting\n$menuState == main",
+      "",
+      "3:lke_shuttleToVirens:Take a shuttle down to meet with Nile Virens"
+    ],
+    "LKEshuttleToVirens1": [
+      "DialogOptionSelected",
+      "$option == lke_shuttleToVirens",
+      "ShowLargePlanet\nFireAll MostLuddicEthosRefresh",
+      "lke_shuttleToVirens2:Continue"
+    ],
+    "LKEshuttleToVirens2": [
+      "DialogOptionSelected",
+      "$option == lke_shuttleToVirens2",
+      "ShowImageVisual mazalot\nFireBest LKEshuttleToVirensGunCheck",
+      ""
+    ],
+    "LKEshuttleToVirens2b": [
+      "LKEshuttleToVirensGunCheck",
+      "!$player.shotSedge",
+      "",
+      "lke_shuttleToVirens3:Continue"
+    ],
+    "LKEshuttleToVirens2a": [
+      "LKEshuttleToVirensGunCheck",
+      "$player.shotSedge",
+      "",
+      "lke_virensGunCheckA:Hand over your sidearm\nlke_virensGunCheckB:\"Don't worry, I'm not here to shoot anyone.\"\nlke_virensGunCheckC:\"I will not surrender my sidearm.\"\nlke_virensGunCheckD:\"You'll have to take it from my cold, dead hands.\"\nlke_virensGunCheckE:Return to your shuttle"
+    ],
+    "LKEvirensGunCheckA": [
+      "DialogOptionSelected",
+      "$option == lke_virensGunCheckA",
+      "",
+      "lke_shuttleToVirens3:Continue"
+    ],
+    "LKEshuttleToVirens3": [
+      "DialogOptionSelected",
+      "$option == lke_shuttleToVirens3",
+      "",
+      "lke_virensStart:Continue"
+    ],
+    "LKEvirensStart": [
+      "DialogOptionSelected",
+      "$option == lke_virensStart",
+      "BeginConversation virens\n$player.metNileVirens = true\nCall $global.lke_ref playMusicVirens\n$option = lke_virensStart0 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensStart0a": [
+      "DialogOptionSelected",
+      "$option == lke_virensStart0\n$player.luddicAttitudeFaithfulOrPather",
+      "",
+      "lke_virensStartSit:Sit and drink\nlke_virensStartStand:Remain standing"
+    ],
+    "LKEvirensStart0b": [
+      "DialogOptionSelected",
+      "$option == lke_virensStart0",
+      "",
+      "lke_virensStartSit:Sit and drink\nlke_virensStartStand:Remain standing"
+    ],
+    "LKEvirensStartA": [
+      "DialogOptionSelected",
+      "$option == lke_virensStartSit",
+      "FireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensStartB": [
+      "DialogOptionSelected",
+      "$option == lke_virensStartStand",
+      "AdjustRepActivePerson INHOSPITABLE -1\n$didNotSit = true 0\nFireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensConvOptB": [
+      "LKEvirensConvOpts",
+      "$global.lke_gotVirensContactFreebie\n!$askedWhyInvite",
+      "",
+      "lke_virensWhyInvite:\"Why did you invite me here?\""
+    ],
+    "LKEvirensConvOptA": [
+      "LKEvirensConvOpts",
+      "",
+      "",
+      "lke_virensLookingBornanew:\"I'm looking for a man called Jethro Bornanew.\""
+    ],
+    "LKEvirensConvOptC": [
+      "LKEvirensConvOpts",
+      "$player.shotSedge\n!$askedWhySidearm\n!$askedWhyKillSedge",
+      "",
+      "lke_virensAskSidearm:\"Why did you take my sidearm?\""
+    ],
+    "LKEvirensConvOptD": [
+      "LKEvirensConvOpts",
+      "!$askedWhyKillSedge",
+      "",
+      "lke_virensPoliteSedge:\"You're a lot more polite than Sedge.\""
+    ],
+    "LKEvirensConvOptE": [
+      "LKEvirensConvOpts",
+      "$askedWhyKillSedge\n!$askedWhySedgeAlly",
+      "",
+      "lke_virensAskSedgeAlly:\"How does a man like you ally yourself with a man like Sedge?\""
+    ],
+    "LKEvirensConvOptF": [
+      "LKEvirensConvOpts",
+      "$didNotSit",
+      "",
+      "lke_virensSitForTea:Sit and take a cup of tea"
+    ],
+    "LKEvirensWhyInvite": [
+      "DialogOptionSelected",
+      "$option == lke_virensWhyInvite",
+      "$askedWhyInvite = true 0\nFireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensAskSidearm": [
+      "DialogOptionSelected",
+      "$option == lke_virensAskSidearm",
+      "$askedWhySidearm = true 0\n$option = lke_virensWhyKillSedge 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensPoliteSedge": [
+      "DialogOptionSelected",
+      "$option == lke_virensPoliteSedge\n$player.shotSedge",
+      "FireBest LKEvirensPoliteSedgeFollowup\nAdjustRepActivePerson INHOSPITABLE -1",
+      ""
+    ],
+    "LKEvirensPoliteSedgeDidntShoot": [
+      "DialogOptionSelected",
+      "$option == lke_virensPoliteSedge",
+      "FireBest LKEvirensPoliteSedgeFollowup",
+      ""
+    ],
+    "LKEvirensPoliteSedgeMoreA": [
+      "LKEvirensPoliteSedgeFollowup",
+      "$global.lke_sedgeKilledMammonite",
+      "$option = lke_virensWhyKillSedge 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensPoliteSedgeMoreB": [
+      "LKEvirensPoliteSedgeFollowup",
+      "$global.sedgeSmashedTea",
+      "$option = lke_virensWhyKillSedge 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensPoliteSedgeMoreC": [
+      "LKEvirensPoliteSedgeFollowup",
+      "!$global.lke_sedgeKilledMammonite\n!$global.sedgeSmashedTea",
+      "$option = lke_virensWhyKillSedge 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensPoliteSedgeMoreD": [
+      "DialogOptionSelected",
+      "$option == lke_virensWhyKillSedge\n!$player.shotSedge",
+      "$askedWhyKillSedge = true 0\nFireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensWhyKillSedge": [
+      "DialogOptionSelected",
+      "$option == lke_virensWhyKillSedge",
+      "$askedWhyKillSedge = true 0\nFireAll LKEvirensAskWhyKillSedge",
+      ""
+    ],
+    "LKEvirensAskWhyKillSedgeTruOpts": [
+      "LKEvirensAskWhyKillSedge",
+      "",
+      "",
+      "lke_virensKillSedgeKilledMe:\"He would have killed me without hesitation, given the chance.\"\nlke_virensKillSedgeDidntLike:\"I didn't like him. That's why.\"\nlke_virensKillSedgeTea:\"He drank my tea. It was my. Tea.\"\nlke_virensKillSedgeAntiAntiTech:\"His anti-technological terrorism is a threat to the future of the Persean Sector.\"\nlke_virensKillSedgeBrute:\"He was a brute who ruled through terror.\"\nlke_virensKillSedgePather:\"Because he's a Pather. It's what all Pathers deserve.\"\nlke_virensKillSedgePurity:\"His manner and actions pollute the purity of the Path.\"\nlke_virensWhyKillSedgeLies:Consider a lie to answer with..."
+    ],
+    "LKEvirensAskWhyKillSedgeTfilter0": [
+      "LKEvirensAskWhyKillSedge",
+      "$global.lke_sedgeDrankYourTea",
+      "RemoveOption lke_virensKillSedgeDidntLike",
+      ""
+    ],
+    "LKEvirensAskWhyKillSedgeTfilter1": [
+      "LKEvirensAskWhyKillSedge",
+      "!$global.lke_sedgeDrankYourTea",
+      "RemoveOption lke_virensKillSedgeTea",
+      ""
+    ],
+    "LKEvirensAskWhyKillSedgeTfilter2": [
+      "LKEvirensAskWhyKillSedge",
+      "$player.mostLuddicEthosPather",
+      "RemoveOption lke_virensKillSedgePather\nRemoveOption lke_virensKillSedgeAntiAntiTech",
+      ""
+    ],
+    "LKEvirensAskWhyKillSedgeTfilter3": [
+      "LKEvirensAskWhyKillSedge",
+      "!$player.mostLuddicEthosPather",
+      "RemoveOption lke_virensKillSedgePurity",
+      ""
+    ],
+    "LKEvirensAskWhyKillSedgeTfilter4": [
+      "LKEvirensAskWhyKillSedge",
+      "$player.mostLuddicEthosFaithful",
+      "RemoveOption lke_virensKillSedgeAntiAntiTech",
+      ""
+    ],
+    "LKEvirensWhyKillSedgeTruths": [
+      "DialogOptionSelected",
+      "$option == lke_virensWhyKillSedgeTruths",
+      "unset $sedgeKillLie\nFireAll LKEvirensAskWhyKillSedge",
+      ""
+    ],
+    "LKEvirensAskWhyKillSedgeLieOpts": [
+      "LKEvirensAskWhyKillSedgeLies",
+      "",
+      "",
+      "lke_virensKillSedgeKilledMe:\"He would have killed me without hesitation, given the chance.\" (lie)\nlke_virensKillSedgeDidntLike:\"I didn't like him. That's why.\" (lie)\nlke_virensKillSedgeAntiAntiTech:\"His anti-technological terrorism is a threat to the future of the Persean Sector.\" (lie)\nlke_virensKillSedgeBrute:\"He was a brute who ruled through terror.\" (lie)\nlke_virensKillSedgePather:\"Because he's a Pather. It's what all Pathers deserve.\" (lie)\nlke_virensKillSedgePurity:\"His manner and actions pollute the purity of the Path.\" (lie)\nlke_virensWhyKillSedgeTruths:Consider telling the truth, instead..."
+    ],
+    "LKEvirensAskWhyKillSedgeLfilter1": [
+      "LKEvirensAskWhyKillSedgeLies",
+      "$player.mostLuddicEthosPather",
+      "RemoveOption lke_virensKillSedgePather",
+      ""
+    ],
+    "LKEvirensWhyKillSedgeLies": [
+      "DialogOptionSelected",
+      "$option == lke_virensWhyKillSedgeLies",
+      "$sedgeKillLie = true 0\nFireAll LKEvirensAskWhyKillSedgeLies",
+      ""
+    ],
+    "LKEvirensKillSedgeOut": [
+      "DialogOptionSelected",
+      "$option == lke_virensWhyKillSedgeOut",
+      "FireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensKillSedgeKilledMe": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeKilledMe\n!$sedgeKillLie",
+      "",
+      "lke_virensKillSedgeKilledMe2:\"So are you thinking about killing me?\"\nlke_virensWhyKillSedgeOut:Speak of other things"
+    ],
+    "LKEvirensKillSedgeKilledMe2b": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeKilledMe2tea",
+      "",
+      "lke_virensKillSedgeKilledMe3:\"I'm glad we cleared that up.\""
+    ],
+    "LKEvirensKillSedgeKilledMe2": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeKilledMe2",
+      "",
+      "lke_virensKillSedgeKilledMe3:\"I'm glad we cleared that up.\""
+    ],
+    "LKEvirensKillSedgeKilledMe3": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeKilledMe3",
+      "$option = lke_virensWhyKillSedgeOut 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensKillSedgeTea": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeTea",
+      "$player.ethosRuthless++",
+      "lke_virensKillSedgeTea2:Continue"
+    ],
+    "LKEvirensKillSedgeTea2": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeTea2",
+      "",
+      "lke_virensKillSedgeKilledMe2tea:\"So are you thinking about killing me?\"\nlke_virensWhyKillSedgeOut:Speak of other things"
+    ],
+    "LKEvirensKillSedgeDidntLike": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeDidntLike\n!$sedgeKillLie",
+      "$player.ethosRuthless++",
+      "lke_virensKillSedgeKilledMe2:\"So are you thinking about killing me?\"\nlke_virensWhyKillSedgeOut:Speak of other things"
+    ],
+    "LKEvirensKillSedgeAntiAntiTech": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeAntiAntiTech\n!$sedgeKillLie",
+      "$player.ethosTruth++\n$player.ethosKnowledge++",
+      "lke_virensKillSedgeAntiAntiTechA:\"I'm not sure yet.\"\nlke_virensKillSedgeAntiAntiTechB:\"In due time.\"\nlke_virensKillSedgeAntiAntiTechC:\"No. You seem different.\""
+    ],
+    "LKEvirensKillSedgeAntiAntiTechA": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeAntiAntiTechA",
+      "$option = lke_virensWhyKillSedgeOut 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensKillSedgeAntiAntiTechB": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeAntiAntiTechB",
+      "$option = lke_virensWhyKillSedgeOut 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensKillSedgeAntiAntiTechC": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeAntiAntiTechC",
+      "$option = lke_virensWhyKillSedgeOut 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensKillSedgeBrute": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeBrute\n!$sedgeKillLie",
+      "$player.ethosHumanitarian++",
+      "lke_virensKillSedgeBruteA:\"He was a murderer. The world is better off without him.\"\nlke_virensKillSedgeBruteB:\"How can you criticize me while Pathers raid and kill?\"\nlke_virensKillSedgeBruteC:\"That's rich coming from a Pather. Remember Mairaath?\"\nlke_virensWhyKillSedgeOut:Speak of other things"
+    ],
+    "LKEvirensKillSedgeBrute2A": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeBruteA",
+      "FireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensKillSedgeBrute2B": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeBruteB",
+      "",
+      "lke_virensKillSedgeBruteB-A:\"I am not responsible for what others choose.\"\nlke_virensKillSedgeBruteB-B:\"And they will die too, if they choose murder and terrorism.\"\nlke_virensWhyKillSedgeOut:Speak of other things"
+    ],
+    "LKEvirensKillSedgeBrute2B-A": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeBruteB-A",
+      "FireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensKillSedgeBrute2B-B": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeBruteB-B",
+      "FireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensKillSedgeBrute2C": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeBruteC",
+      "",
+      "lke_virensKillSedgeBruteC2:\"You can't simply dismiss Mairaath, and what the Path did there.\"\nlke_virensWhyKillSedgeOut:Speak of other things"
+    ],
+    "LKEvirensKillSedgeBrute2C2": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeBruteC2",
+      "AdjustRepActivePerson INHOSPITABLE -1\nFireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensKillSedgePather": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgePather\n!$sedgeKillLie",
+      "$player.ethosTruth++\n$player.luddicAttitudePather--",
+      "lke_virensKillSedgeAntiAntiTechA:\"I'm not sure yet.\"\nlke_virensKillSedgeAntiAntiTechB:\"In due time.\"\nlke_virensKillSedgeAntiAntiTechC:\"No. You seem different.\""
+    ],
+    "LKEvirensKillSedgePurity": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgePurity\n!$sedgeKillLie",
+      "$player.ethosOrder++\n$player.luddicAttitudePather++",
+      "lke_virensKillSedgePurity2a:\"So be it.\"\nlke_virensKillSedgePurity2b:\"Not so much once a few are made example of.\"\nlke_virensWhyKillSedgeOut:Speak of other things"
+    ],
+    "LKEvirensKillSedgePurity2a": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgePurity2a",
+      "$option = lke_virensKillSedgePurity2b 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "LKEvirensKillSedgePurity2bL": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgePurity2b\n$sedgeKillLie",
+      "FireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensKillSedgePurity2b": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgePurity2b\n!$sedgeKillLie",
+      "$player.ethosRuthless++\nFireAll LKEvirensConvOpts",
+      ""
+    ],
+    "LKEvirensKillSedgeKilledMeL": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeKilledMe\n$sedgeKillLie",
+      "$player.ethosLiar++",
+      "lke_virensKillSedgeKilledMe2:\"So are you thinking about killing me?\"\nlke_virensWhyKillSedgeOut:Speak of other things"
+    ],
+    "LKEvirensKillSedgeDidntLikeL": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeDidntLike\n$sedgeKillLie",
+      "$player.ethosLiar++",
+      "lke_virensKillSedgeKilledMe2:\"So are you thinking about killing me?\"\nlke_virensWhyKillSedgeOut:Speak of other things"
+    ],
+    "LKEvirensKillSedgeAntiAntiTechL": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeAntiAntiTech\n$sedgeKillLie",
+      "$player.ethosLiar++",
+      "lke_virensKillSedgeAntiAntiTechA:\"I'm not sure yet.\"\nlke_virensKillSedgeAntiAntiTechB:\"In due time.\"\nlke_virensKillSedgeAntiAntiTechC:\"No. You seem different.\""
+    ],
+    "LKEvirensKillSedgeBruteL": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgeBrute\n$sedgeKillLie",
+      "$player.ethosLiar++",
+      "lke_virensKillSedgeBruteA:\"He was a murderer. The world is better off without him.\"\nlke_virensKillSedgeBruteB:\"How can you criticize me while Pathers raid and kill?\"\nlke_virensKillSedgeBruteC:\"That's rich coming from a Pather. Remember Mairaath?\"\nlke_virensWhyKillSedgeOut:Speak of other things"
+    ],
+    "LKEvirensKillSedgePatherL": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgePather\n$sedgeKillLie",
+      "$player.ethosLiar++",
+      "lke_virensKillSedgeAntiAntiTechA:\"I'm not sure yet.\"\nlke_virensKillSedgeAntiAntiTechB:\"In due time.\"\nlke_virensKillSedgeAntiAntiTechC:\"No. You seem different.\""
+    ],
+    "LKEvirensKillSedgePurityL": [
+      "DialogOptionSelected",
+      "$option == lke_virensKillSedgePurity\n$sedgeKillLie",
+      "$player.ethosLiar++",
+      "lke_virensKillSedgePurity2a:\"So be it.\"\nlke_virensKillSedgePurity2b:\"Not so much once a few are made example of.\"\nlke_virensWhyKillSedgeOut:Speak of other things"
+    ],
+    "ttli_noRepaymentMessageMajor": [
+      "DialogOptionSelected",
+      "CallEvent $global.ttli_unpaidEventRef isMajorLoan\n$option == ttli_continue2",
+      "CallEvent $global.ttli_unpaidEventRef noPaymentMessage\nAddText \"You recall the name immediately, as well as the ageless face of the Tri-Tachyon investor that appears on your screen. \\\"I'm disappointed\\\" is all $heOrShe says before the recording ends.\"",
+      "0:ttli_continue3:Continue"
+    ],
+    "GAFCSiyavongStonewall1mem": [
+      "DialogOptionSelected",
+      "$siyavongStonewall\n$player.isLeagueMember",
+      "unset $siyavongStonewall",
+      "cutCommLinkNoText:Cut the comm link"
+    ],
+    "GAFCSiyavongStonewall1": [
+      "DialogOptionSelected",
+      "$siyavongStonewall",
+      "unset $siyavongStonewall",
+      "cutCommLinkNoText:Cut the comm link"
+    ],
+    "gaATGkantasDenHostileOverride1": [
+      "FireAllIntercept",
+      "$fireAllTrigger == PopulateOptions\n$menuState == main\n$market.id == kantas_den\nCall $global.gaATG_ref updateData\n$gaATG_stage == GO_TO_MAGEC_GATE score:1000",
+      "ClearText\nAddText \"Your $shipOrFleet maintains its position near $entityName.\"\nAddText \"The armored asteroid-station bristles with weapons, targeting arrays active and hungry. Small warships flit about like hornets, and the comms channels are flooded with the screech of electronic warfare.\"\nAddText \"Doing any kind of business here will not be possible until things calm down.\"",
+      "marketConsiderHostile:Consider your military options\ndefaultLeave:Leave"
+    ],
+    "devAnhStartOption": [
+      "PopulateOptions",
+      "$global.isDevMode\n$market.id == asharu\n!$global.anh_missionCompleted\n!$global.anh_inProgress",
+      "SetOptionColor anh_cantinaAsk gray",
+      "20:anh_cantinaAsk:DEV start \"Passage to Volturn\" / ANH"
+    ],
+    "anhCantinaStartInBar": [
+      "AddBarEvents",
+      "$market.id == asharu\n!$market.isHidden\n!$global.anh_missionCompleted\n!$global.anh_inProgress\n!$global.sdse_missionCompleted\n!$global.sdse_inProgress\n$player.fcm_faction != sindrian_diktat\nRollProbability 0.25\n$global.daysSinceStart > 30",
+      "AddBarEvent anh_cantinaAsk \"See what the old man wants\" \"You see an old man followed by a kid and a chunky robot trying to talk to some of the seedier-looking space captains.\"",
+      ""
+    ],
+    "anhCantinaAskStartCap": [
+      "DialogOptionSelected",
+      "$option == anh_cantinaAsk\n$player.maxCombatHullSize == 4",
+      "BeginConversation robed_man\n$player.metANHRobedMan = true",
+      "anh_cantinaReturn2:Return to the bar"
+    ],
+    "anhCantinaAskStart": [
+      "DialogOptionSelected",
+      "$option == anh_cantinaAsk",
+      "BeginConversation robed_man\nBeginMission anh false\nCall $global.anh_ref updateData\n$player.metANHRobedMan = true\nFireAll anhCantinaAskHubOptions\n$option = anh_cantinaAsk0\nFireAll anhCantinaAskHubOptions",
+      ""
+    ],
+    "anhCantinaAskAccept": [
+      "anhCantinaAskHubOptions",
+      "$madeOffer",
+      "",
+      "anh_cantinaAccept:\"Okay, you have a deal.\""
+    ],
+    "anhCantinaAskTransport": [
+      "anhCantinaAskHubOptions",
+      "!$whyAuthorities",
+      "",
+      "anh_cantinaAskTransport:\"Let me guess- you need transport, no need to involve the authorities.\""
+    ],
+    "anhCantinaAskFeelings": [
+      "anhCantinaAskHubOptions",
+      "!$askedFeelings",
+      "",
+      "anh_cantinaAskFeelings:\"I'd be careful about trusting your feelings around here, old man.\""
+    ],
+    "anhCantinaAskRobot": [
+      "anhCantinaAskHubOptions",
+      "!$askedRobot",
+      "",
+      "anh_cantinaRobot:\"What's with the robot, got some kind of AI in there?\""
+    ],
+    "anhCantinaAskTerroristA": [
+      "anhCantinaAskHubOptions",
+      "$whyAuthorities\n!$dontLookLikeTerrorists\n!$askedIfTerrorists\n!$chargeMoreTerror",
+      "",
+      "anh_cantinaKnowMore0:\"If you're some kind of terrorist, I don't want to know.\""
+    ],
+    "anhCantinaAskTerroristB": [
+      "anhCantinaAskHubOptions",
+      "$whyAuthorities\n!$dontLookLikeTerrorists\n!$askedIfTerrorists\n!$chargeMoreTerror",
+      "",
+      "anh_cantinaKnowMore:\"If you're some kind of terrorist, I want to know.\""
+    ],
+    "anhCantinaAskTerroristC": [
+      "anhCantinaAskHubOptions",
+      "$whyAuthorities\n!$dontLookLikeTerrorists\n!$chargeMoreTerror",
+      "",
+      "anh_cantinaChargeMore:\"If you're some kind of terrorist, I want to charge more.\""
+    ],
+    "anhCantinaAskTerroristD": [
+      "anhCantinaAskHubOptions",
+      "$whyAuthorities\n!$dontLookLikeTerrorists\n!$chargeMoreTerror",
+      "",
+      "anh_cantinaDontLookTerrorists:\"It's probably best that I not ask.\""
+    ],
+    "anhCantinaDenyHot": [
+      "anhCantinaAskHubOptions",
+      "$whyAuthorities",
+      "",
+      "anh_cantinaDeny:\"The job sounds too hot for me. Find another captain.\""
+    ],
+    "ankCantinaDeny": [
+      "anhCantinaAskHubOptions",
+      "!$whyAuthorities",
+      "",
+      "anh_cantinaDeny:\"Not worth my time. Find someone else.\""
+    ],
+    "anhCantinaTransport": [
+      "DialogOptionSelected",
+      "$option == anh_cantinaAskTransport",
+      "$madeOffer = true 1\nSetTextHighlights 10,000\nCall $global.anh_ref showMap \"Volturn\"",
+      "anh_cantinaAccept:\"It's a deal.\"\nanh_cantinaAuthorities:\"Why do the authorities want you so badly?\""
+    ],
+    "anhCantinaAuthorities": [
+      "DialogOptionSelected",
+      "$option == anh_cantinaAuthorities",
+      "$whyAuthorities = true 1\nFireAll anhCantinaAskHubOptions",
+      "\n\n\n"
+    ],
+    "anhCantinaKnowMore0": [
+      "DialogOptionSelected",
+      "$option == anh_cantinaKnowMore0",
+      "$option = anh_cantinaKnowMore\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "anhCantinaKnowMore": [
+      "DialogOptionSelected",
+      "$option == anh_cantinaKnowMore",
+      "$askedIfTerrorists = true 1\nFireAll anhCantinaAskHubOptions",
+      ""
+    ],
+    "anhCantinaDontLookTerrorists": [
+      "DialogOptionSelected",
+      "$option == anh_cantinaDontLookTerrorists",
+      "$dontLookLikeTerrorists = true 1\nFireAll anhCantinaAskHubOptions",
+      ""
+    ],
+    "anhCantinaChargeMore": [
+      "DialogOptionSelected",
+      "$option == anh_cantinaChargeMore",
+      "$chargeMoreTerror = true 1\n$global.anh_chargeMore = true\nSetTextHighlights 17,000\nFireAll anhCantinaAskHubOptions",
+      ""
+    ],
+    "anhCantinaFeelings": [
+      "DialogOptionSelected",
+      "$option == anh_cantinaAskFeelings",
+      "$askedFeelings = true 1",
+      "anh_cantinaAskFeelings1:\"Sure, whatever.\"\nanh_cantinaAskFeelings2:\"I suppose they did.\""
+    ],
+    "anhCantinaFeelings1": [
+      "DialogOptionSelected",
+      "$option == anh_cantinaAskFeelings1",
+      "$option = anh_cantinaAskFeelings2\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "anhCantinaFeelings2": [
+      "DialogOptionSelected",
+      "$option == anh_cantinaAskFeelings2",
+      "FireAll anhCantinaAskHubOptions",
+      ""
+    ],
+    "anhCantinaRobot": [
+      "DialogOptionSelected",
+      "$option == anh_cantinaRobot",
+      "$askedRobot = true 1",
+      "anh_cantinaRobot1:\"I don't need to worry about it.\"\nanh_cantinaRobot2:\"Actually, I need to know if that thing is safe.\"\n"
+    ],
+    "anhCantinaRobot1": [
+      "DialogOptionSelected",
+      "$option == anh_cantinaRobot1",
+      "FireAll anhCantinaAskHubOptions",
+      ""
+    ],
+    "anhCantinaRobot2": [
+      "DialogOptionSelected",
+      "$option == anh_cantinaRobot2",
+      "",
+      "anh_cantinaRobot3:\"Sure. If I need some farm equipment repaired I'll let you know.\"\nanh_cantinaRobot4:\"I could use a junior engineer in my fleet.\"\nanh_cantinaRobot5:\"So what's this about, old man?\"\n"
+    ],
+    "anhCantinaRobot3": [
+      "DialogOptionSelected",
+      "$option == anh_cantinaRobot3",
+      "FireAll anhCantinaAskHubOptions",
+      ""
+    ],
+    "anhCantinaRobot4": [
+      "DialogOptionSelected",
+      "$option == anh_cantinaRobot4",
+      "FireAll anhCantinaAskHubOptions",
+      ""
+    ],
+    "anhCantinaRobot5": [
+      "DialogOptionSelected",
+      "$option == anh_cantinaRobot5",
+      "FireAll anhCantinaAskHubOptions",
+      ""
+    ],
+    "LuddicEthosRefresh": [
+      "MostLuddicEthosRefresh",
+      "",
+      "$player.mostLuddicEthosFaithful = false\n$player.mostLuddicEthosCynical = false\n$player.mostLuddicEthosAgnostic = false\n$player.mostLuddicEthosPather = false\n$player.mostLuddicEthosAtheistic = false\n$player.luddicAttitudeFaithfulOrPather = false\n$player.luddicAttitudeCynicalOrAtheistic = false\n$player.luddicAttitudeCynicalOrAtheistic = false\n$topLEscore = 0 0\nFireAll MostLuddicEthosRefresh1\nFireAll MostLuddicEthosRefresh2\nFireAll MostLuddicEthosRefresh3\nFireAll MostLuddicEthosRefresh4\nFireAll MostLuddicEthosRefresh5\nFireAll MostLuddicEthosRefresh6\nFireAll MostLuddicEthosRefresh7",
+      ""
+    ]
+  },
+  "options": {
+    "anh_cantinaAsk": [
+      "anhCantinaAskStartCap",
+      "anhCantinaAskStart"
+    ],
+    "anh_cantinaAskFeelings": [
+      "anhCantinaFeelings"
+    ],
+    "anh_cantinaAskFeelings1": [
+      "anhCantinaFeelings1"
+    ],
+    "anh_cantinaAskFeelings2": [
+      "anhCantinaFeelings2"
+    ],
+    "anh_cantinaAskTransport": [
+      "anhCantinaTransport"
+    ],
+    "anh_cantinaAuthorities": [
+      "anhCantinaAuthorities"
+    ],
+    "anh_cantinaChargeMore": [
+      "anhCantinaChargeMore"
+    ],
+    "anh_cantinaDontLookTerrorists": [
+      "anhCantinaDontLookTerrorists"
+    ],
+    "anh_cantinaKnowMore": [
+      "anhCantinaKnowMore"
+    ],
+    "anh_cantinaKnowMore0": [
+      "anhCantinaKnowMore0"
+    ],
+    "anh_cantinaRobot": [
+      "anhCantinaRobot"
+    ],
+    "anh_cantinaRobot1": [
+      "anhCantinaRobot1"
+    ],
+    "anh_cantinaRobot2": [
+      "anhCantinaRobot2"
+    ],
+    "anh_cantinaRobot3": [
+      "anhCantinaRobot3"
+    ],
+    "anh_cantinaRobot4": [
+      "anhCantinaRobot4"
+    ],
+    "anh_cantinaRobot5": [
+      "anhCantinaRobot5"
+    ],
+    "lke_shuttleToVirens": [
+      "LKEshuttleToVirens1"
+    ],
+    "lke_shuttleToVirens2": [
+      "LKEshuttleToVirens2"
+    ],
+    "lke_shuttleToVirens3": [
+      "LKEshuttleToVirens3"
+    ],
+    "lke_virensAskSidearm": [
+      "LKEvirensAskSidearm"
+    ],
+    "lke_virensGunCheckA": [
+      "LKEvirensGunCheckA"
+    ],
+    "lke_virensKillSedgeAntiAntiTech": [
+      "LKEvirensKillSedgeAntiAntiTech",
+      "LKEvirensKillSedgeAntiAntiTechL"
+    ],
+    "lke_virensKillSedgeAntiAntiTechA": [
+      "LKEvirensKillSedgeAntiAntiTechA"
+    ],
+    "lke_virensKillSedgeAntiAntiTechB": [
+      "LKEvirensKillSedgeAntiAntiTechB"
+    ],
+    "lke_virensKillSedgeAntiAntiTechC": [
+      "LKEvirensKillSedgeAntiAntiTechC"
+    ],
+    "lke_virensKillSedgeBrute": [
+      "LKEvirensKillSedgeBrute",
+      "LKEvirensKillSedgeBruteL"
+    ],
+    "lke_virensKillSedgeBruteA": [
+      "LKEvirensKillSedgeBrute2A"
+    ],
+    "lke_virensKillSedgeBruteB": [
+      "LKEvirensKillSedgeBrute2B",
+      "LKEvirensKillSedgeBrute2B-A",
+      "LKEvirensKillSedgeBrute2B-B"
+    ],
+    "lke_virensKillSedgeBruteB-A": [],
+    "lke_virensKillSedgeBruteB-B": [],
+    "lke_virensKillSedgeBruteC": [
+      "LKEvirensKillSedgeBrute2C"
+    ],
+    "lke_virensKillSedgeBruteC2": [
+      "LKEvirensKillSedgeBrute2C2"
+    ],
+    "lke_virensKillSedgeDidntLike": [
+      "LKEvirensKillSedgeDidntLike",
+      "LKEvirensKillSedgeDidntLikeL"
+    ],
+    "lke_virensKillSedgeKilledMe": [
+      "LKEvirensKillSedgeKilledMe",
+      "LKEvirensKillSedgeKilledMeL"
+    ],
+    "lke_virensKillSedgeKilledMe2": [
+      "LKEvirensKillSedgeKilledMe2"
+    ],
+    "lke_virensKillSedgeKilledMe2tea": [
+      "LKEvirensKillSedgeKilledMe2b"
+    ],
+    "lke_virensKillSedgeKilledMe3": [
+      "LKEvirensKillSedgeKilledMe3"
+    ],
+    "lke_virensKillSedgePather": [
+      "LKEvirensKillSedgePather",
+      "LKEvirensKillSedgePatherL"
+    ],
+    "lke_virensKillSedgePurity": [
+      "LKEvirensKillSedgePurity",
+      "LKEvirensKillSedgePurityL"
+    ],
+    "lke_virensKillSedgePurity2a": [
+      "LKEvirensKillSedgePurity2a"
+    ],
+    "lke_virensKillSedgePurity2b": [
+      "LKEvirensKillSedgePurity2bL",
+      "LKEvirensKillSedgePurity2b"
+    ],
+    "lke_virensKillSedgeTea": [
+      "LKEvirensKillSedgeTea"
+    ],
+    "lke_virensKillSedgeTea2": [
+      "LKEvirensKillSedgeTea2"
+    ],
+    "lke_virensPoliteSedge": [
+      "LKEvirensPoliteSedge",
+      "LKEvirensPoliteSedgeDidntShoot"
+    ],
+    "lke_virensStart": [
+      "LKEvirensStart"
+    ],
+    "lke_virensStart0": [
+      "LKEvirensStart0a",
+      "LKEvirensStart0b"
+    ],
+    "lke_virensStartSit": [
+      "LKEvirensStartA"
+    ],
+    "lke_virensStartStand": [
+      "LKEvirensStartB"
+    ],
+    "lke_virensWhyInvite": [
+      "LKEvirensWhyInvite"
+    ],
+    "lke_virensWhyKillSedge": [
+      "LKEvirensPoliteSedgeMoreD",
+      "LKEvirensWhyKillSedge"
+    ],
+    "lke_virensWhyKillSedgeLies": [
+      "LKEvirensWhyKillSedgeLies"
+    ],
+    "lke_virensWhyKillSedgeOut": [
+      "LKEvirensKillSedgeOut"
+    ],
+    "lke_virensWhyKillSedgeTruths": [
+      "LKEvirensWhyKillSedgeTruths"
+    ]
+  },
+  "buckets": {
+    "FireAllIntercept": [
+      "gaATGkantasDenHostileOverride1"
+    ],
+    "LKEshuttleToVirensGunCheck": [
+      "LKEshuttleToVirens2b",
+      "LKEshuttleToVirens2a"
+    ],
+    "LKEvirensAskWhyKillSedge": [
+      "LKEvirensAskWhyKillSedgeTruOpts",
+      "LKEvirensAskWhyKillSedgeTfilter0",
+      "LKEvirensAskWhyKillSedgeTfilter1",
+      "LKEvirensAskWhyKillSedgeTfilter2",
+      "LKEvirensAskWhyKillSedgeTfilter3",
+      "LKEvirensAskWhyKillSedgeTfilter4"
+    ],
+    "LKEvirensAskWhyKillSedgeLies": [
+      "LKEvirensAskWhyKillSedgeLieOpts",
+      "LKEvirensAskWhyKillSedgeLfilter1"
+    ],
+    "LKEvirensConvOpts": [
+      "LKEvirensConvOptB",
+      "LKEvirensConvOptA",
+      "LKEvirensConvOptC",
+      "LKEvirensConvOptD",
+      "LKEvirensConvOptE",
+      "LKEvirensConvOptF"
+    ],
+    "LKEvirensPoliteSedgeFollowup": [
+      "LKEvirensPoliteSedgeMoreA",
+      "LKEvirensPoliteSedgeMoreB",
+      "LKEvirensPoliteSedgeMoreC"
+    ],
+    "MostLuddicEthosRefresh": [
+      "LuddicEthosRefresh"
+    ],
+    "anhCantinaAskHubOptions": [
+      "anhCantinaAskAccept",
+      "anhCantinaAskTransport",
+      "anhCantinaAskFeelings",
+      "anhCantinaAskRobot",
+      "anhCantinaAskTerroristA",
+      "anhCantinaAskTerroristB",
+      "anhCantinaAskTerroristC",
+      "anhCantinaAskTerroristD",
+      "anhCantinaDenyHot",
+      "ankCantinaDeny"
+    ]
+  },
+  "publishers": {
+    "anh_cantinaAsk": [
+      "devAnhStartOption"
+    ],
+    "anh_cantinaAskFeelings": [
+      "anhCantinaAskFeelings"
+    ],
+    "anh_cantinaAskFeelings1": [
+      "anhCantinaFeelings"
+    ],
+    "anh_cantinaAskFeelings2": [
+      "anhCantinaFeelings"
+    ],
+    "anh_cantinaAskTransport": [
+      "anhCantinaAskTransport"
+    ],
+    "anh_cantinaAuthorities": [
+      "anhCantinaTransport"
+    ],
+    "anh_cantinaChargeMore": [
+      "anhCantinaAskTerroristC"
+    ],
+    "anh_cantinaDontLookTerrorists": [
+      "anhCantinaAskTerroristD"
+    ],
+    "anh_cantinaKnowMore": [
+      "anhCantinaAskTerroristB"
+    ],
+    "anh_cantinaKnowMore0": [
+      "anhCantinaAskTerroristA"
+    ],
+    "anh_cantinaRobot": [
+      "anhCantinaAskRobot"
+    ],
+    "anh_cantinaRobot1": [
+      "anhCantinaRobot"
+    ],
+    "anh_cantinaRobot2": [
+      "anhCantinaRobot"
+    ],
+    "anh_cantinaRobot3": [
+      "anhCantinaRobot2"
+    ],
+    "anh_cantinaRobot4": [
+      "anhCantinaRobot2"
+    ],
+    "anh_cantinaRobot5": [
+      "anhCantinaRobot2"
+    ],
+    "lke_shuttleToVirens": [
+      "LKEshuttleToVirens"
+    ],
+    "lke_shuttleToVirens2": [
+      "LKEshuttleToVirens1"
+    ],
+    "lke_shuttleToVirens3": [
+      "LKEshuttleToVirens2b",
+      "LKEvirensGunCheckA"
+    ],
+    "lke_virensAskSidearm": [
+      "LKEvirensConvOptC"
+    ],
+    "lke_virensGunCheckA": [
+      "LKEshuttleToVirens2a"
+    ],
+    "lke_virensKillSedgeAntiAntiTech": [
+      "LKEvirensAskWhyKillSedgeTruOpts",
+      "LKEvirensAskWhyKillSedgeLieOpts"
+    ],
+    "lke_virensKillSedgeAntiAntiTechA": [
+      "LKEvirensKillSedgeAntiAntiTech",
+      "LKEvirensKillSedgePather",
+      "LKEvirensKillSedgeAntiAntiTechL",
+      "LKEvirensKillSedgePatherL"
+    ],
+    "lke_virensKillSedgeAntiAntiTechB": [
+      "LKEvirensKillSedgeAntiAntiTech",
+      "LKEvirensKillSedgePather",
+      "LKEvirensKillSedgeAntiAntiTechL",
+      "LKEvirensKillSedgePatherL"
+    ],
+    "lke_virensKillSedgeAntiAntiTechC": [
+      "LKEvirensKillSedgeAntiAntiTech",
+      "LKEvirensKillSedgePather",
+      "LKEvirensKillSedgeAntiAntiTechL",
+      "LKEvirensKillSedgePatherL"
+    ],
+    "lke_virensKillSedgeBrute": [
+      "LKEvirensAskWhyKillSedgeTruOpts",
+      "LKEvirensAskWhyKillSedgeLieOpts"
+    ],
+    "lke_virensKillSedgeBruteA": [
+      "LKEvirensKillSedgeBrute",
+      "LKEvirensKillSedgeBruteL"
+    ],
+    "lke_virensKillSedgeBruteB": [
+      "LKEvirensKillSedgeBrute",
+      "LKEvirensKillSedgeBruteL"
+    ],
+    "lke_virensKillSedgeBruteB-A": [
+      "LKEvirensKillSedgeBrute2B"
+    ],
+    "lke_virensKillSedgeBruteB-B": [
+      "LKEvirensKillSedgeBrute2B"
+    ],
+    "lke_virensKillSedgeBruteC": [
+      "LKEvirensKillSedgeBrute",
+      "LKEvirensKillSedgeBruteL"
+    ],
+    "lke_virensKillSedgeBruteC2": [
+      "LKEvirensKillSedgeBrute2C"
+    ],
+    "lke_virensKillSedgeDidntLike": [
+      "LKEvirensAskWhyKillSedgeTruOpts",
+      "LKEvirensAskWhyKillSedgeLieOpts"
+    ],
+    "lke_virensKillSedgeKilledMe": [
+      "LKEvirensAskWhyKillSedgeTruOpts",
+      "LKEvirensAskWhyKillSedgeLieOpts"
+    ],
+    "lke_virensKillSedgeKilledMe2": [
+      "LKEvirensKillSedgeKilledMe",
+      "LKEvirensKillSedgeDidntLike",
+      "LKEvirensKillSedgeKilledMeL",
+      "LKEvirensKillSedgeDidntLikeL"
+    ],
+    "lke_virensKillSedgeKilledMe2tea": [
+      "LKEvirensKillSedgeTea2"
+    ],
+    "lke_virensKillSedgeKilledMe3": [
+      "LKEvirensKillSedgeKilledMe2b",
+      "LKEvirensKillSedgeKilledMe2"
+    ],
+    "lke_virensKillSedgePather": [
+      "LKEvirensAskWhyKillSedgeTruOpts",
+      "LKEvirensAskWhyKillSedgeLieOpts"
+    ],
+    "lke_virensKillSedgePurity": [
+      "LKEvirensAskWhyKillSedgeTruOpts",
+      "LKEvirensAskWhyKillSedgeLieOpts"
+    ],
+    "lke_virensKillSedgePurity2a": [
+      "LKEvirensKillSedgePurity",
+      "LKEvirensKillSedgePurityL"
+    ],
+    "lke_virensKillSedgePurity2b": [
+      "LKEvirensKillSedgePurity",
+      "LKEvirensKillSedgePurityL"
+    ],
+    "lke_virensKillSedgeTea": [
+      "LKEvirensAskWhyKillSedgeTruOpts"
+    ],
+    "lke_virensKillSedgeTea2": [
+      "LKEvirensKillSedgeTea"
+    ],
+    "lke_virensPoliteSedge": [
+      "LKEvirensConvOptD"
+    ],
+    "lke_virensStart": [
+      "LKEshuttleToVirens3"
+    ],
+    "lke_virensStart0": [],
+    "lke_virensStartSit": [
+      "LKEvirensStart0a",
+      "LKEvirensStart0b"
+    ],
+    "lke_virensStartStand": [
+      "LKEvirensStart0a",
+      "LKEvirensStart0b"
+    ],
+    "lke_virensWhyInvite": [
+      "LKEvirensConvOptB"
+    ],
+    "lke_virensWhyKillSedge": [],
+    "lke_virensWhyKillSedgeLies": [
+      "LKEvirensAskWhyKillSedgeTruOpts"
+    ],
+    "lke_virensWhyKillSedgeOut": [
+      "LKEvirensKillSedgeKilledMe",
+      "LKEvirensKillSedgeTea2",
+      "LKEvirensKillSedgeDidntLike",
+      "LKEvirensKillSedgeBrute",
+      "LKEvirensKillSedgeBrute2B",
+      "LKEvirensKillSedgeBrute2C",
+      "LKEvirensKillSedgePurity",
+      "LKEvirensKillSedgeKilledMeL",
+      "LKEvirensKillSedgeDidntLikeL",
+      "LKEvirensKillSedgeBruteL",
+      "LKEvirensKillSedgePurityL"
+    ],
+    "lke_virensWhyKillSedgeTruths": [
+      "LKEvirensAskWhyKillSedgeLieOpts"
+    ]
+  },
+  "refs": {
+    "anh_cantinaAsk": [
+      "devAnhStartOption",
+      "anhCantinaStartInBar"
+    ],
+    "anh_cantinaAskFeelings": [],
+    "anh_cantinaAskFeelings1": [],
+    "anh_cantinaAskFeelings2": [
+      "anhCantinaFeelings1"
+    ],
+    "anh_cantinaAskTransport": [],
+    "anh_cantinaAuthorities": [],
+    "anh_cantinaChargeMore": [],
+    "anh_cantinaDontLookTerrorists": [],
+    "anh_cantinaKnowMore": [
+      "anhCantinaKnowMore0"
+    ],
+    "anh_cantinaKnowMore0": [],
+    "anh_cantinaRobot": [],
+    "anh_cantinaRobot1": [],
+    "anh_cantinaRobot2": [],
+    "anh_cantinaRobot3": [],
+    "anh_cantinaRobot4": [],
+    "anh_cantinaRobot5": [],
+    "lke_shuttleToVirens": [],
+    "lke_shuttleToVirens2": [],
+    "lke_shuttleToVirens3": [],
+    "lke_virensAskSidearm": [],
+    "lke_virensGunCheckA": [],
+    "lke_virensKillSedgeAntiAntiTech": [
+      "LKEvirensAskWhyKillSedgeTfilter2",
+      "LKEvirensAskWhyKillSedgeTfilter4"
+    ],
+    "lke_virensKillSedgeAntiAntiTechA": [],
+    "lke_virensKillSedgeAntiAntiTechB": [],
+    "lke_virensKillSedgeAntiAntiTechC": [],
+    "lke_virensKillSedgeBrute": [],
+    "lke_virensKillSedgeBruteA": [],
+    "lke_virensKillSedgeBruteB": [],
+    "lke_virensKillSedgeBruteB-A": [],
+    "lke_virensKillSedgeBruteB-B": [],
+    "lke_virensKillSedgeBruteC": [],
+    "lke_virensKillSedgeBruteC2": [],
+    "lke_virensKillSedgeDidntLike": [
+      "LKEvirensAskWhyKillSedgeTfilter0"
+    ],
+    "lke_virensKillSedgeKilledMe": [],
+    "lke_virensKillSedgeKilledMe2": [],
+    "lke_virensKillSedgeKilledMe2tea": [],
+    "lke_virensKillSedgeKilledMe3": [],
+    "lke_virensKillSedgePather": [
+      "LKEvirensAskWhyKillSedgeTfilter2",
+      "LKEvirensAskWhyKillSedgeLfilter1"
+    ],
+    "lke_virensKillSedgePurity": [
+      "LKEvirensAskWhyKillSedgeTfilter3"
+    ],
+    "lke_virensKillSedgePurity2a": [],
+    "lke_virensKillSedgePurity2b": [
+      "LKEvirensKillSedgePurity2a"
+    ],
+    "lke_virensKillSedgeTea": [
+      "LKEvirensAskWhyKillSedgeTfilter1"
+    ],
+    "lke_virensKillSedgeTea2": [],
+    "lke_virensPoliteSedge": [],
+    "lke_virensStart": [],
+    "lke_virensStart0": [
+      "LKEvirensStart"
+    ],
+    "lke_virensStartSit": [],
+    "lke_virensStartStand": [],
+    "lke_virensWhyInvite": [],
+    "lke_virensWhyKillSedge": [
+      "LKEvirensAskSidearm",
+      "LKEvirensPoliteSedgeMoreA",
+      "LKEvirensPoliteSedgeMoreB",
+      "LKEvirensPoliteSedgeMoreC"
+    ],
+    "lke_virensWhyKillSedgeLies": [],
+    "lke_virensWhyKillSedgeOut": [
+      "LKEvirensKillSedgeKilledMe3",
+      "LKEvirensKillSedgeAntiAntiTechA",
+      "LKEvirensKillSedgeAntiAntiTechB",
+      "LKEvirensKillSedgeAntiAntiTechC"
+    ],
+    "lke_virensWhyKillSedgeTruths": []
+  }
+}

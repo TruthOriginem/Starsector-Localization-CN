@@ -1,0 +1,44 @@
+{
+  "publishers": {
+    "greetingRemnantHostile": ["OpenCommLink", "$faction.id == remnant score:1000\n$entity.isHostile", "$player.metRemnants = true\n$entity.ignorePlayerCommRequests = true 1", ["cutCommLink"]],
+    "postSDTUMacarioGreeting": ["PickGreeting", "$id == macario score:1000\n$global.sdtu_missionCompleted\n!$global.sd7s_inProgress\n!$global.sd7s_missionCompleted", "BeginConversation macario\nShowPersonVisual", ["cutCommLink"]],
+    "gaVIPWorkingForKanta2": ["DialogOptionSelected", "$option == gaVIP_informPirate2", "MakeOtherFleetNonHostile gaVIP true\nMakeOtherFleetAvoidContact true\nMakeOtherFleetAllowDisengage true", ["cutCommLinkNoText"]],
+    "gaVIPPirateBluff1": ["DialogOptionSelected", "$option == gaVIP_pirateBluff1", "$entity.makeNonHostileTakesPriority = true 0\nMakeOtherFleetNonHostile gaVIP true\nMakeOtherFleetAvoidContact true\nMakeOtherFleetGoAway true", ["cutCommLinkNoText"]],
+    "PLArmadaIdealisticYes": ["DialogOptionSelected", "$option == PLArmada_idealisticYes", "$expressedIdealism = true\n$player.ethosIdealistic++\n$saidWouldTalkToReynard\n$player.PLAgiveMyRegards = true\n$player.PLAgiveMyRegardsName = $personName\nMakeOtherFleetAllowDisengage true", ["cutCommLinkPolite"]],
+    "PLArmadaCynicalYes": ["DialogOptionSelected", "$option == PLArmada_cynicalYes", "$expressedCynicism = true\n$player.ethosCynical++\n$saidWouldTalkToReynard\n$player.PLAgiveMyRegards = true\n$player.PLAgiveMyRegardsName = $personName\nMakeOtherFleetAllowDisengage true", ["cutCommLinkPolite"]],
+    "sdBarRaid2thanks": ["DialogOptionSelected", "$option == sdbr_sayThankYou", "$player.ethosRuthless++\n$player.ethosOrder++\n$player.sd_trueBeliever++", ["sdbr_end1"]],
+    "sdBarRaid2thanksNice": ["DialogOptionSelected", "$option == sdbr_sayThankYou\nRepGTE sindrian_diktat FAVORABLE", "$player.ethosRuthless++\n$player.ethosOrder++\n$player.sd_trueBeliever++", ["sdbr_end1"]],
+    "goToGA_barEvent": ["DialogOptionSelected", "$option == goToGA_barEvent\n#GenGAIntroAcademician", "BeginConversation ga_recruiter\n$player.metIscare = true", ["goToGA_barEvent1a", "goToGA_barEvent1b"]],
+    "TseenKeAskRao": ["PopulateOptions", "$id == heg_ga_officer\n$global.metOrcusRao\n!$saidRao", "", ["tseenKe_askRao"]],
+    "gaDHOvisitElekIntroMetz": ["DialogOptionSelected", "$option == gaDHO_visitElekIntro\n$player.metElek\n!$global.gaDHO_rejectedOffer\nCall $global.gaDHO_ref updateData\n$gaDHO_stage == ARRAY_THEN_ELEK", "$gaDHO_arrayThenElekThenAbyss = true\n$gaDHO_askedForPay = false", ["gaDHO_visitElekIntro2z"]],
+    "gaDHOarray2": ["DialogOptionSelected", "$option == gaDHO_array2", "$global.gaDHO_visitedArray = true", ["gaDHO_array3"]]
+  },
+  "receivers": {
+    "convEndNoText": ["DialogOptionSelected", "$option == cutCommLinkNoText", "ShowDefaultVisual\nEndConversation NO_CONTINUE", []],
+    "convEnd": ["DialogOptionSelected", "$option == cutCommLink", "ShowDefaultVisual\nEndConversation", []],
+    "contactConvEnd": ["DialogOptionSelected", "$option == cutCommLink\nMissionHubCMD hasHub score:100", "ShowDefaultVisual\nEndConversation DO_NOT_FIRE\nFireAll PopulateOptions", []],
+    "goToGA_barEvent1a": ["DialogOptionSelected", "$option == goToGA_barEvent1a", "", ["goToGA_barEvent2a", "goToGA_barEvent2b"]],
+    "goToGA_barEvent1b": ["DialogOptionSelected", "$option == goToGA_barEvent1b", "", ["goToGA_barEvent2a", "goToGA_barEvent2b"]],
+    "TseenKeAskRao2": ["DialogOptionSelected", "$option == tseenKe_askRao", "$saidRao = true", ["tseenKe_askRao2"]],
+    "sdBarRaidEnd": ["DialogOptionSelected", "$option == sdbr_end1", "EndConversation DO_NOT_FIRE", ["sdbr_end2"]],
+    "convEndPolite": ["DialogOptionSelected", "$option == cutCommLinkPolite", "ShowDefaultVisual\nEndConversation", []],
+    "gaDHOarray3": ["DialogOptionSelected", "$option == gaDHO_array3", "", ["gaDHO_array4"]],
+    "gaDHOvisitElekIntro2z": ["DialogOptionSelected", "$option == gaDHO_visitElekIntro2z", "", ["gaDHO_visitElekIntro2y"]],
+    "sdBarRaidLeave": ["DialogOptionSelected", "$option == sdbr_end2", "$global.didSDBarRaid = true\nBarCMD leaveBar", []]
+  },
+  "routes": {
+    "cutCommLinkNoText": ["convEndNoText"],
+    "cutCommLink": ["convEnd", "contactConvEnd"],
+    "goToGA_barEvent1a": ["goToGA_barEvent1a"],
+    "goToGA_barEvent1b": ["goToGA_barEvent1b"],
+    "tseenKe_askRao": ["TseenKeAskRao2"],
+    "sdbr_end1": ["sdBarRaidEnd"],
+    "cutCommLinkPolite": ["convEndPolite"],
+    "gaDHO_array3": ["gaDHOarray3"],
+    "gaDHO_visitElekIntro2z": ["gaDHOvisitElekIntro2z"],
+    "sdbr_end2": ["sdBarRaidLeave"]
+  },
+  "held": {
+    "lptOfferTextBarRich": "contact_acceptBar:Accept\ncontact_declineBarNoContinue:Decline"
+  }
+}

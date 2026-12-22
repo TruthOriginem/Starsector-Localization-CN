@@ -1,0 +1,16 @@
+key	owner	method	ordinal	renderer_misses	reason
+starfarer.api.jar#003172	com/fs/starfarer/api/impl/campaign/intel/events/HegemonyHostileActivityFactor	addBulletPointForEvent	28	0	@39 addPara 后对同一 Label @53 setHighlight、@65 setHighlightColors。
+starfarer.api.jar#003178	com/fs/starfarer/api/impl/campaign/intel/events/HegemonyHostileActivityFactor	addStageDescriptionForEvent	87	0	@96 addPara 后对同一 Label @109 setHighlight、@121 setHighlightColors。
+starfarer.api.jar#003258	com/fs/starfarer/api/impl/campaign/intel/events/LuddicPathHostileActivityFactor	addAgreementStatus	37	0	@38 StringBuilder 构造后拼接余文并向另一多色 overload 送入，未作为独立正文批准。
+starfarer.api.jar#003265	com/fs/starfarer/api/impl/campaign/intel/events/LuddicPathHostileActivityFactor	addBulletPointForEvent	12	0	@24 addPara 后有 @39 setHighlight、@51 setHighlightColors。
+starfarer.api.jar#003268	com/fs/starfarer/api/impl/campaign/intel/events/LuddicPathHostileActivityFactor	addStageDescriptionForEvent	18	0	@29 addPara 后有 @44 setHighlight、@56 setHighlightColors。
+starfarer.api.jar#003270	com/fs/starfarer/api/impl/campaign/intel/events/LuddicPathHostileActivityFactor	addStageDescriptionForEvent	58	23	当前文案在所测宽度下固定短语失去部分或全部高亮
+starfarer.api.jar#003274	com/fs/starfarer/api/impl/campaign/intel/events/LuddicPathHostileActivityFactor	addStageDescriptionForEvent	80	0	@91 addPara 后有 @106 setHighlight、@118 setHighlightColors。
+starfarer.api.jar#003338	com/fs/starfarer/api/impl/campaign/intel/events/PirateHostileActivityFactor	addStageDescriptionForEvent	7	30	当前文案在所测宽度下固定短语失去部分或全部高亮
+starfarer.api.jar#003340	com/fs/starfarer/api/impl/campaign/intel/events/PirateHostileActivityFactor	addStageDescriptionForEvent	25	53	当前文案在所测宽度下固定短语失去部分或全部高亮
+starfarer.api.jar#003342	com/fs/starfarer/api/impl/campaign/intel/events/PirateHostileActivityFactor	addStageDescriptionForEvent	42	20	当前文案在所测宽度下固定短语失去部分或全部高亮
+starfarer.api.jar#003344	com/fs/starfarer/api/impl/campaign/intel/events/PirateHostileActivityFactor	addStageDescriptionForEvent	55	25	当前文案在所测宽度下固定短语失去部分或全部高亮
+starfarer.api.jar#003365	com/fs/starfarer/api/impl/campaign/intel/events/RemnantHostileActivityFactor	addStageDescriptionForEvent	53	0	@55 addPara 后另行 setHighlight 和 setHighlightColors。
+starfarer.api.jar#003396	com/fs/starfarer/api/impl/campaign/intel/events/SindrianDiktatHostileActivityFactor	addStageDescriptionForEvent	14	19	当前文案在所测宽度下固定短语失去部分或全部高亮
+starfarer.api.jar#003398	com/fs/starfarer/api/impl/campaign/intel/events/SindrianDiktatHostileActivityFactor	addStageDescriptionForEvent	26	0	@28 addPara 后另行 setHighlight 和 setHighlightColors。
+starfarer.api.jar#003447	com/fs/starfarer/api/impl/campaign/intel/events/TriTachyonHostileActivityFactor	addStageDescriptionForEvent	26	44	当前文案在所测宽度下固定短语失去部分或全部高亮

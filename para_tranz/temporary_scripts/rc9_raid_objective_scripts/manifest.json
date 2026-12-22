@@ -1,0 +1,619 @@
+{
+  "batch": "rc9_raid_objective_scripts",
+  "source_report_categories": [
+    "script_AddRaidObjective_only",
+    "script_mixed_AddRaidObjective+SetStoryOption"
+  ],
+  "total_candidates": 19,
+  "approved_count": 14,
+  "held_count": 5,
+  "retranslation_stage0_count": 5,
+  "control_misbound_or_unreachable_count": 0,
+  "approved": [
+    {
+      "index": 2866,
+      "key": "rules.csv#lkeVirensRaidStart$script",
+      "id": "lkeVirensRaidStart",
+      "subcat": "script_AddRaidObjective_only",
+      "trigger": "DialogOptionSelected",
+      "conditions_rc8": "$option == lke_virensRaidStart",
+      "conditions_rc9": "$option == lke_virensRaidStart",
+      "source": "$raidDifficulty = 250 0\n$raidGoBackTrigger = PopulateOptions 0\n$raidContinueTrigger = LKEVirensRaidFinishedB 0\n$raidRestrictToTrigger = LKEVirensRaidFinishedA 0\nAddRaidObjective genericIcon \"Raid Viren's Pather strongholds\" HIGH 3000 LKEVirensRaidFinishedA true\nShowImageVisual raid_prepare",
+      "raid_objective": {
+        "icon": "genericIcon",
+        "danger": "HIGH",
+        "xp": "3000",
+        "trigger": "LKEVirensRaidFinishedA",
+        "show_in_custom_only": true,
+        "tooltip": null,
+        "variables": [],
+        "source_label": "Raid Viren's Pather strongholds",
+        "translation_label": "劫掠 Virens 的左径据点"
+      },
+      "story_option": null,
+      "translation": "$raidDifficulty = 250 0\n$raidGoBackTrigger = PopulateOptions 0\n$raidContinueTrigger = LKEVirensRaidFinishedB 0\n$raidRestrictToTrigger = LKEVirensRaidFinishedA 0\nAddRaidObjective genericIcon \"劫掠 Virens 的左径据点\" HIGH 3000 LKEVirensRaidFinishedA true\nShowImageVisual raid_prepare"
+    },
+    {
+      "index": 3670,
+      "key": "rules.csv#BFFIpartyBeginRaid$script",
+      "id": "BFFIpartyBeginRaid",
+      "subcat": "script_AddRaidObjective_only",
+      "trigger": "DialogOptionSelected",
+      "conditions_rc8": "$option == bffi_mpCallRaid",
+      "conditions_rc9": "$option == bffi_mpCallRaid",
+      "source": "$global.BFFIcommittedToRaid = true 0\n$raidDifficulty = 100 0\n$raidGoBackTrigger = BFFIapRaidBackHub 0\n$raidRestrictToTrigger = BFFIattendPartyRaidFinishedA 0\n$raidContinueTrigger = BFFIattendPartyRaidFinishedB 0\nAddRaidObjective genericIcon \"Take the relic from Menes' compound\" MEDIUM 3000 BFFIattendPartyRaidFinishedA true\nShowImageVisual raid_prepare\nRemoveOption mktRaidGoBack",
+      "raid_objective": {
+        "icon": "genericIcon",
+        "danger": "MEDIUM",
+        "xp": "3000",
+        "trigger": "BFFIattendPartyRaidFinishedA",
+        "show_in_custom_only": true,
+        "tooltip": null,
+        "variables": [],
+        "source_label": "Take the relic from Menes' compound",
+        "translation_label": "从 Menes 的庄园中获取圣物"
+      },
+      "story_option": null,
+      "translation": "$global.BFFIcommittedToRaid = true 0\n$raidDifficulty = 100 0\n$raidGoBackTrigger = BFFIapRaidBackHub 0\n$raidRestrictToTrigger = BFFIattendPartyRaidFinishedA 0\n$raidContinueTrigger = BFFIattendPartyRaidFinishedB 0\nAddRaidObjective genericIcon \"从 Menes 的庄园中获取圣物\" MEDIUM 3000 BFFIattendPartyRaidFinishedA true\nShowImageVisual raid_prepare\nRemoveOption mktRaidGoBack"
+    },
+    {
+      "index": 4150,
+      "key": "rules.csv#BFFIpatherStationRaidStart$script",
+      "id": "BFFIpatherStationRaidStart",
+      "subcat": "script_AddRaidObjective_only",
+      "trigger": "DialogOptionSelected",
+      "conditions_rc8": "$option == bffi_stationRaidStart",
+      "conditions_rc9": "$option == bffi_stationRaidStart",
+      "source": "$raidDifficulty = 200 0\n$raidGoBackTrigger = PopulateOptions 0\n$raidRestrictToTrigger =  BFFIpatherStationRaidFinished 0\n$raidContinueTrigger = BFFIpatherStationRaidDescription 0\nAddRaidObjective genericIcon \"Capture datastores then destroy the nanoforge\" HIGH 3000 BFFIpatherStationRaidFinished true\nShowImageVisual raid_prepare",
+      "raid_objective": {
+        "icon": "genericIcon",
+        "danger": "HIGH",
+        "xp": "3000",
+        "trigger": "BFFIpatherStationRaidFinished",
+        "show_in_custom_only": true,
+        "tooltip": null,
+        "variables": [],
+        "source_label": "Capture datastores then destroy the nanoforge",
+        "translation_label": "夺取数据存储单元后摧毁纳米锻炉"
+      },
+      "story_option": null,
+      "translation": "$raidDifficulty = 200 0\n$raidGoBackTrigger = PopulateOptions 0\n$raidRestrictToTrigger =  BFFIpatherStationRaidFinished 0\n$raidContinueTrigger = BFFIpatherStationRaidDescription 0\nAddRaidObjective genericIcon \"夺取数据存储单元后摧毁纳米锻炉\" HIGH 3000 BFFIpatherStationRaidFinished true\nShowImageVisual raid_prepare"
+    },
+    {
+      "index": 4153,
+      "key": "rules.csv#BFFIpatherStationRaidStartNoBorn$script",
+      "id": "BFFIpatherStationRaidStartNoBorn",
+      "subcat": "script_AddRaidObjective_only",
+      "trigger": "DialogOptionSelected",
+      "conditions_rc8": "$option == bffi_stationRaidStart\n$global.bornanewWasShotBySedge",
+      "conditions_rc9": "$option == bffi_stationRaidStart\n$global.bornanewWasShotBySedge",
+      "source": "$raidDifficulty = 200 0\n$raidGoBackTrigger = PopulateOptions 0\n$raidRestrictToTrigger =  BFFIpatherStationRaidFinished 0\n$raidContinueTrigger = BFFIpatherStationRaidDescription 0\nAddRaidObjective genericIcon \"Capture datastores then destroy the nanoforge\" HIGH 3000 BFFIpatherStationRaidFinished true\nShowImageVisual raid_prepare",
+      "raid_objective": {
+        "icon": "genericIcon",
+        "danger": "HIGH",
+        "xp": "3000",
+        "trigger": "BFFIpatherStationRaidFinished",
+        "show_in_custom_only": true,
+        "tooltip": null,
+        "variables": [],
+        "source_label": "Capture datastores then destroy the nanoforge",
+        "translation_label": "夺取数据存储单元后摧毁纳米锻炉"
+      },
+      "story_option": null,
+      "translation": "$raidDifficulty = 200 0\n$raidGoBackTrigger = PopulateOptions 0\n$raidRestrictToTrigger =  BFFIpatherStationRaidFinished 0\n$raidContinueTrigger = BFFIpatherStationRaidDescription 0\nAddRaidObjective genericIcon \"夺取数据存储单元后摧毁纳米锻炉\" HIGH 3000 BFFIpatherStationRaidFinished true\nShowImageVisual raid_prepare"
+    },
+    {
+      "index": 7054,
+      "key": "rules.csv#gaATGkantasDenRaidStart$script",
+      "id": "gaATGkantasDenRaidStart",
+      "subcat": "script_AddRaidObjective_only",
+      "trigger": "DialogOptionSelected",
+      "conditions_rc8": "$option == gaATG_kantasDenRaidStart",
+      "conditions_rc9": "$option == gaATG_kantasDenRaidStart",
+      "source": "$raidDifficulty = $gaATG_kantaRaidDifficulty 0\n$raidGoBackTrigger = PopulateOptions 0\n$raidContinueTrigger = GAATGkantaRaidFinishedB 0\n$raidRestrictToTrigger = GAATGkantaRaidFinishedA 0\nAddRaidObjective genericIcon \"Extract Elissa Zal from Kanta's Den\" EXTREME 5000 GAATGkantaRaidFinishedA true\nShowImageVisual raid_prepare",
+      "raid_objective": {
+        "icon": "genericIcon",
+        "danger": "EXTREME",
+        "xp": "5000",
+        "trigger": "GAATGkantaRaidFinishedA",
+        "show_in_custom_only": true,
+        "tooltip": null,
+        "variables": [],
+        "source_label": "Extract Elissa Zal from Kanta's Den",
+        "translation_label": "从 Kanta 之巢营救 Elissa Zal"
+      },
+      "story_option": null,
+      "translation": "$raidDifficulty = $gaATG_kantaRaidDifficulty 0\n$raidGoBackTrigger = PopulateOptions 0\n$raidContinueTrigger = GAATGkantaRaidFinishedB 0\n$raidRestrictToTrigger = GAATGkantaRaidFinishedA 0\nAddRaidObjective genericIcon \"从 Kanta 之巢营救 Elissa Zal\" EXTREME 5000 GAATGkantaRaidFinishedA true\nShowImageVisual raid_prepare"
+    },
+    {
+      "index": 7083,
+      "key": "rules.csv#gaATGcottonRaidStart$script",
+      "id": "gaATGcottonRaidStart",
+      "subcat": "script_AddRaidObjective_only",
+      "trigger": "DialogOptionSelected",
+      "conditions_rc8": "$option == gaATG_cottonRaidStart",
+      "conditions_rc9": "$option == gaATG_cottonRaidStart",
+      "source": "$raidDifficulty = $gaATG_cottonRaidDifficulty 0\n$raidGoBackTrigger = PopulateOptions 0\n$raidContinueTrigger = GAATGcottonRaidFinishedB 0\n$raidRestrictToTrigger = GAATGcottonRaidFinishedA 0\nAddRaidObjective genericIcon \"Extract Clone Loke from Epiphany\" EXTREME 5000 GAATGcottonRaidFinishedA true\nShowImageVisual raid_prepare",
+      "raid_objective": {
+        "icon": "genericIcon",
+        "danger": "EXTREME",
+        "xp": "5000",
+        "trigger": "GAATGcottonRaidFinishedA",
+        "show_in_custom_only": true,
+        "tooltip": null,
+        "variables": [],
+        "source_label": "Extract Clone Loke from Epiphany",
+        "translation_label": "从 Epiphany 营救克隆人 Loke"
+      },
+      "story_option": null,
+      "translation": "$raidDifficulty = $gaATG_cottonRaidDifficulty 0\n$raidGoBackTrigger = PopulateOptions 0\n$raidContinueTrigger = GAATGcottonRaidFinishedB 0\n$raidRestrictToTrigger = GAATGcottonRaidFinishedA 0\nAddRaidObjective genericIcon \"从 Epiphany 营救克隆人 Loke\" EXTREME 5000 GAATGcottonRaidFinishedA true\nShowImageVisual raid_prepare"
+    },
+    {
+      "index": 7433,
+      "key": "rules.csv#gaDataDecivInteractionRaidOptions$script",
+      "id": "gaDataDecivInteractionRaidOptions",
+      "subcat": "script_mixed_AddRaidObjective+SetStoryOption",
+      "trigger": "GADataRaidBegin",
+      "conditions_rc8": "",
+      "conditions_rc9": "",
+      "source": "ShowDefaultVisual\n$raidDifficulty = $gaData_raidDifficulty\n$raidGoBackTrigger = GADataRaidBegin\n$raidRestrictToTrigger = GADataRaidFinished 0\nAddRaidObjective gaData \"Retrieve the data from the $gaData_target\" LOW 5000 GADataRaidFinished true\nSetShortcut defaultLeave \"ESCAPE\"\nSetStoryOption gaData_getAvoidCombat 1 gaData_avoidCombat general \"Created a distraction to retrieve data for the Galatia Academy without bloodshed\"\nFireAll GADataAdjustOptions",
+      "raid_objective": {
+        "icon": "gaData",
+        "danger": "LOW",
+        "xp": "5000",
+        "trigger": "GADataRaidFinished",
+        "show_in_custom_only": true,
+        "tooltip": null,
+        "variables": [
+          "$gaData_target"
+        ],
+        "source_label": "Retrieve the data from the $gaData_target",
+        "translation_label": "从 $gaData_target 中获得数据"
+      },
+      "story_option": {
+        "option_id": "gaData_getAvoidCombat",
+        "option_owner_id": "gaDataDecivInteractionRaidOptions",
+        "arg_count": 5,
+        "num_points": 1,
+        "bonus_xp_id": "gaData_avoidCombat",
+        "sound_id": "general",
+        "variables": [],
+        "source_log_text": "Created a distraction to retrieve data for the Galatia Academy without bloodshed",
+        "translation_log_text": "分散敌方注意力，以不流血的方式为 Galatia 学院获取数据"
+      },
+      "translation": "ShowDefaultVisual\n$raidDifficulty = $gaData_raidDifficulty\n$raidGoBackTrigger = GADataRaidBegin\n$raidRestrictToTrigger = GADataRaidFinished 0\nAddRaidObjective gaData \"从 $gaData_target 中获得数据\" LOW 5000 GADataRaidFinished true\nSetShortcut defaultLeave \"ESCAPE\"\nSetStoryOption gaData_getAvoidCombat 1 gaData_avoidCombat general \"分散敌方注意力，以不流血的方式为 Galatia 学院获取数据\"\nFireAll GADataAdjustOptions"
+    },
+    {
+      "index": 8662,
+      "key": "rules.csv#extrOpenMarket1$script",
+      "id": "extrOpenMarket1",
+      "subcat": "script_AddRaidObjective_only",
+      "trigger": "OpenInteractionDialog",
+      "conditions_rc8": "$market.extr_target score:1000\nCall $market.extr_ref updateData\n$extr_variation == COLONY\n!$extr_addedRaidObjective",
+      "conditions_rc9": "$market.extr_target score:1000\nCall $market.extr_ref updateData\n$extr_variation == COLONY\n!$extr_addedRaidObjective",
+      "source": "AddRaidObjective genericIcon \"Perform extraction operation\" $extr_danger 3000 extrRaidFinished\n$extr_addedRaidObjective = true 0\nFireBest OpenInteractionDialog",
+      "raid_objective": {
+        "icon": "genericIcon",
+        "danger": "$extr_danger",
+        "xp": "3000",
+        "trigger": "extrRaidFinished",
+        "show_in_custom_only": null,
+        "tooltip": null,
+        "variables": [],
+        "source_label": "Perform extraction operation",
+        "translation_label": "执行解救行动"
+      },
+      "story_option": null,
+      "translation": "AddRaidObjective genericIcon \"执行解救行动\" $extr_danger 3000 extrRaidFinished\n$extr_addedRaidObjective = true 0\nFireBest OpenInteractionDialog"
+    },
+    {
+      "index": 8663,
+      "key": "rules.csv#extrOpenMarket2$script",
+      "id": "extrOpenMarket2",
+      "subcat": "script_AddRaidObjective_only",
+      "trigger": "OpenInteractionDialog",
+      "conditions_rc8": "$market.extr_target score:1000\nCall $market.extr_ref updateData\n$extr_variation == PIRATE_BASE\n!$extr_addedRaidObjective",
+      "conditions_rc9": "$market.extr_target score:1000\nCall $market.extr_ref updateData\n$extr_variation == PIRATE_BASE\n!$extr_addedRaidObjective",
+      "source": "AddRaidObjective genericIcon \"Perform extraction operation\"$extr_danger 5000 extrRaidFinished\n$extr_addedRaidObjective = true 0\nFireBest OpenInteractionDialog",
+      "raid_objective": {
+        "icon": "genericIcon",
+        "danger": "$extr_danger",
+        "xp": "5000",
+        "trigger": "extrRaidFinished",
+        "show_in_custom_only": null,
+        "tooltip": null,
+        "variables": [],
+        "source_label": "Perform extraction operation",
+        "translation_label": "执行解救行动"
+      },
+      "story_option": null,
+      "translation": "AddRaidObjective genericIcon \"执行解救行动\" $extr_danger 5000 extrRaidFinished\n$extr_addedRaidObjective = true 0\nFireBest OpenInteractionDialog"
+    },
+    {
+      "index": 8664,
+      "key": "rules.csv#extrOpenMarket3$script",
+      "id": "extrOpenMarket3",
+      "subcat": "script_AddRaidObjective_only",
+      "trigger": "OpenInteractionDialog",
+      "conditions_rc8": "$market.extr_target score:1000\nCall $market.extr_ref updateData\n$extr_variation == LUDDIC_PATH_BASE\n!$extr_addedRaidObjective",
+      "conditions_rc9": "$market.extr_target score:1000\nCall $market.extr_ref updateData\n$extr_variation == LUDDIC_PATH_BASE\n!$extr_addedRaidObjective",
+      "source": "AddRaidObjective genericIcon \"Perform extraction operation\" $extr_danger 5000 extrRaidFinished\n$extr_addedRaidObjective = true 0\nFireBest OpenInteractionDialog",
+      "raid_objective": {
+        "icon": "genericIcon",
+        "danger": "$extr_danger",
+        "xp": "5000",
+        "trigger": "extrRaidFinished",
+        "show_in_custom_only": null,
+        "tooltip": null,
+        "variables": [],
+        "source_label": "Perform extraction operation",
+        "translation_label": "执行解救行动"
+      },
+      "story_option": null,
+      "translation": "AddRaidObjective genericIcon \"执行解救行动\" $extr_danger 5000 extrRaidFinished\n$extr_addedRaidObjective = true 0\nFireBest OpenInteractionDialog"
+    },
+    {
+      "index": 8859,
+      "key": "rules.csv#LOCRPraidStart$script",
+      "id": "LOCRPraidStart",
+      "subcat": "script_AddRaidObjective_only",
+      "trigger": "DialogOptionSelected",
+      "conditions_rc8": "$option == locrp_raidStart",
+      "conditions_rc9": "$option == locrp_raidStart",
+      "source": "$entity.raidDifficulty = 3 0\n$entity.raidGoBackTrigger = LOCRPraidCancel 0\n$entity.raidContinueTrigger = LOCRPraidFinishedB 0\n$entity.raidRestrictToTrigger = LOCRPraidFinishedA 0\nAddRaidObjective genericIcon \"Capture the marooned pirates\" MINIMAL 3 LOCRPraidFinishedA true\nShowImageVisual raid_prepare",
+      "raid_objective": {
+        "icon": "genericIcon",
+        "danger": "MINIMAL",
+        "xp": "3",
+        "trigger": "LOCRPraidFinishedA",
+        "show_in_custom_only": true,
+        "tooltip": null,
+        "variables": [],
+        "source_label": "Capture the marooned pirates",
+        "translation_label": "抓捕受困的海盗"
+      },
+      "story_option": null,
+      "translation": "$entity.raidDifficulty = 3 0\n$entity.raidGoBackTrigger = LOCRPraidCancel 0\n$entity.raidContinueTrigger = LOCRPraidFinishedB 0\n$entity.raidRestrictToTrigger = LOCRPraidFinishedA 0\nAddRaidObjective genericIcon \"抓捕受困的海盗\" MINIMAL 3 LOCRPraidFinishedA true\nShowImageVisual raid_prepare"
+    },
+    {
+      "index": 9175,
+      "key": "rules.csv#rsomRaidOptions$script",
+      "id": "rsomRaidOptions",
+      "subcat": "script_mixed_AddRaidObjective+SetStoryOption",
+      "trigger": "rsomPlanetInteraction",
+      "conditions_rc8": "!$global.rsom_raidedOutpost",
+      "conditions_rc9": "!$global.rsom_raidedOutpost",
+      "source": "ShowDefaultVisual\n$raidDifficulty = $rsom_raidDifficulty\n$raidGoBackTrigger = rsomPlanetInteraction\n$raidContinueTrigger = rsomRaidFinished2 0\n$raidRestrictToTrigger = rsomRaidFinished 0\nAddRaidObjective smuggledPlunder \"Plunder the outpost\" LOW 5000 rsomRaidFinished true\nSetShortcut defaultLeave \"ESCAPE\"\nSetStoryOption rsom_getAvoidCombat 1 rsom_avoidCombat general \"Talked your way into, and out of, a secret smuggler's outpost and took all their cargo\"\nFireAll RSOMadjustOptions",
+      "raid_objective": {
+        "icon": "smuggledPlunder",
+        "danger": "LOW",
+        "xp": "5000",
+        "trigger": "rsomRaidFinished",
+        "show_in_custom_only": true,
+        "tooltip": null,
+        "variables": [],
+        "source_label": "Plunder the outpost",
+        "translation_label": "掠夺据点"
+      },
+      "story_option": {
+        "option_id": "rsom_getAvoidCombat",
+        "option_owner_id": "rsomRaidOptions",
+        "arg_count": 5,
+        "num_points": 1,
+        "bonus_xp_id": "rsom_avoidCombat",
+        "sound_id": "general",
+        "variables": [],
+        "source_log_text": "Talked your way into, and out of, a secret smuggler's outpost and took all their cargo",
+        "translation_log_text": "你用你的三寸不烂之舌，不仅潜入了秘密走私者据点并全身而退，还带走了他们所有的货物。"
+      },
+      "translation": "ShowDefaultVisual\n$raidDifficulty = $rsom_raidDifficulty\n$raidGoBackTrigger = rsomPlanetInteraction\n$raidContinueTrigger = rsomRaidFinished2 0\n$raidRestrictToTrigger = rsomRaidFinished 0\nAddRaidObjective smuggledPlunder \"掠夺据点\" LOW 5000 rsomRaidFinished true\nSetShortcut defaultLeave \"ESCAPE\"\nSetStoryOption rsom_getAvoidCombat 1 rsom_avoidCombat general \"你用你的三寸不烂之舌，不仅潜入了秘密走私者据点并全身而退，还带走了他们所有的货物。\"\nFireAll RSOMadjustOptions"
+    },
+    {
+      "index": 9322,
+      "key": "rules.csv#jabrOpenMarket1$script",
+      "id": "jabrOpenMarket1",
+      "subcat": "script_AddRaidObjective_only",
+      "trigger": "OpenInteractionDialog",
+      "conditions_rc8": "$market.jabr_target score:1000\nCall $market.jabr_ref updateData\n!$jabr_addedRaidObjective",
+      "conditions_rc9": "$market.jabr_target score:1000\nCall $market.jabr_ref updateData\n!$jabr_addedRaidObjective",
+      "source": "AddRaidObjective genericIcon \"Conduct jailbreak operation\" $jabr_danger 3000 JABRRaidFinished\n$jabr_addedRaidObjective = true 0\nFireBest OpenInteractionDialog",
+      "raid_objective": {
+        "icon": "genericIcon",
+        "danger": "$jabr_danger",
+        "xp": "3000",
+        "trigger": "JABRRaidFinished",
+        "show_in_custom_only": null,
+        "tooltip": null,
+        "variables": [],
+        "source_label": "Conduct jailbreak operation",
+        "translation_label": "实施越狱行动"
+      },
+      "story_option": null,
+      "translation": "AddRaidObjective genericIcon \"实施越狱行动\" $jabr_danger 3000 JABRRaidFinished\n$jabr_addedRaidObjective = true 0\nFireBest OpenInteractionDialog"
+    },
+    {
+      "index": 10830,
+      "key": "rules.csv#sdtuUmbraRaidStart$script",
+      "id": "sdtuUmbraRaidStart",
+      "subcat": "script_AddRaidObjective_only",
+      "trigger": "DialogOptionSelected",
+      "conditions_rc8": "$option == sdtu_umbraRaidStart",
+      "conditions_rc9": "$option == sdtu_umbraRaidStart",
+      "source": "$raidDifficulty = $sdtu_extractAgentRaidDifficulty 0\n$raidGoBackTrigger = PopulateOptions 0\n$raidContinueTrigger = SDTUUmbraRaidFinishedB 0\nAddRaidObjective genericIcon \"Capture the Lion's Guard double agent\" HIGH 3000 SDTUUmbraRaidFinishedA true\n$raidRestrictToTrigger = SDTUUmbraRaidFinishedA 0\nShowImageVisual raid_prepare",
+      "raid_objective": {
+        "icon": "genericIcon",
+        "danger": "HIGH",
+        "xp": "3000",
+        "trigger": "SDTUUmbraRaidFinishedA",
+        "show_in_custom_only": true,
+        "tooltip": null,
+        "variables": [],
+        "source_label": "Capture the Lion's Guard double agent",
+        "translation_label": "抓捕狮心卫队的双面特工"
+      },
+      "story_option": null,
+      "translation": "$raidDifficulty = $sdtu_extractAgentRaidDifficulty 0\n$raidGoBackTrigger = PopulateOptions 0\n$raidContinueTrigger = SDTUUmbraRaidFinishedB 0\nAddRaidObjective genericIcon \"抓捕狮心卫队的双面特工\" HIGH 3000 SDTUUmbraRaidFinishedA true\n$raidRestrictToTrigger = SDTUUmbraRaidFinishedA 0\nShowImageVisual raid_prepare"
+    }
+  ],
+  "held": [
+    {
+      "index": 7861,
+      "key": "rules.csv#GABAPatherMainOptions$script",
+      "id": "GABAPatherMainOptions",
+      "subcat": "script_mixed_AddRaidObjective+SetStoryOption",
+      "trigger": "GABAPatherMainOptions",
+      "conditions_rc8": "",
+      "conditions_rc9": "",
+      "source": "ShowPersonVisual\nSetStoryOption gaBA_bluffPather general \"Bluffed Pather to get $gaBA_aOrAnItem more cheaply\"\nHighlight $gaBA_costHigh\n$gaBA_cost = $gaBA_costHigh 0\nDoCanAffordCheck $gaBA_costHigh gaBA_acceptPather false\nDoCanAffordCheck $gaBA_costVeryLow gaBA_bluffPather\n$entity.raidDifficulty = $gaBA_raidDifficulty 0\n$entity.raidGoBackTrigger = GABAPatherMainOptions 0\n$entity.raidContinueTrigger = GABARaidFinishedContinue 0\n$entity.raidRestrictToTrigger = GABARaidFinished 0\nAddRaidObjective genericIcon \"Recover $gaBA_item from $gaBA_contactName\" MINIMAL 2000 GABARaidFinished true\nFireBest GABACheckHostilesNearby",
+      "raid_objective": {
+        "icon": "genericIcon",
+        "danger": "MINIMAL",
+        "xp": "2000",
+        "trigger": "GABARaidFinished",
+        "show_in_custom_only": true,
+        "tooltip": null,
+        "variables": [
+          "$gaBA_item",
+          "$gaBA_contactName"
+        ],
+        "source_label": "Recover $gaBA_item from $gaBA_contactName",
+        "translation_label": "从 $gaBA_contactName 那回收 $gaBA_item"
+      },
+      "story_option": {
+        "option_id": "gaBA_bluffPather",
+        "option_owner_id": "GABAPatherMainOptions",
+        "arg_count": 3,
+        "num_points": 1,
+        "bonus_xp_id": "gaBA_bluffPather",
+        "sound_id": "general",
+        "variables": [
+          "$gaBA_aOrAnItem"
+        ],
+        "source_log_text": "Bluffed Pather to get $gaBA_aOrAnItem more cheaply",
+        "translation_log_text": "恐吓左径分子来以更低的价格获得 $gaBA_aOrAnItem "
+      },
+      "hold_kind": "retranslation_stage0",
+      "disposition": "hold_semantic_mistranslation",
+      "reason": "SetStoryOption gaBA_bluffPather 旧译 \"恐吓左径分子来以更低的价格获得 $gaBA_aOrAnItem \" 语义误译（实际下游 gaBAPatherBluff 剧情为假扮同行者温暖安抚/蒙骗左径分子，而非恐吓；同行选项也译作「虚张声势以压低价格」），且含「来以」语法冗余及尾部多余空格",
+      "legacy_translation": "ShowPersonVisual\nSetStoryOption gaBA_bluffPather general \"恐吓左径分子来以更低的价格获得 $gaBA_aOrAnItem \"\nHighlight $gaBA_costHigh\n$gaBA_cost = $gaBA_costHigh 0\nDoCanAffordCheck $gaBA_costHigh gaBA_acceptPather false\nDoCanAffordCheck $gaBA_costVeryLow gaBA_bluffPather\n$entity.raidDifficulty = $gaBA_raidDifficulty 0\n$entity.raidGoBackTrigger = GABAPatherMainOptions 0\n$entity.raidContinueTrigger = GABARaidFinishedContinue 0\n$entity.raidRestrictToTrigger = GABARaidFinished 0\nAddRaidObjective genericIcon \"从 $gaBA_contactName 那回收 $gaBA_item\" MINIMAL 2000 GABARaidFinished true\nFireBest GABACheckHostilesNearby"
+    },
+    {
+      "index": 7888,
+      "key": "rules.csv#GABAPirateMainOptions$script",
+      "id": "GABAPirateMainOptions",
+      "subcat": "script_mixed_AddRaidObjective+SetStoryOption",
+      "trigger": "GABAPirateMainOptions",
+      "conditions_rc8": "",
+      "conditions_rc9": "",
+      "source": "ShowPersonVisual\nSetStoryOption gaBA_bluffPirate general \"Bluffed pirate to get $gaBA_aOrAnItem more cheaply\"\nHighlight $gaBA_costHigh\n$gaBA_cost = $gaBA_costHigh 0\nDoCanAffordCheck $gaBA_costHigh gaBA_acceptPirate false\nDoCanAffordCheck $gaBA_costVeryLow gaBA_bluffPirate\n$entity.raidDifficulty = $gaBA_raidDifficulty 0\n$entity.raidGoBackTrigger = GABAPirateMainOptions 0\n$entity.raidContinueTrigger = GABARaidFinishedContinuePirate 0\n$entity.raidRestrictToTrigger = GABARaidFinishedPirate 0\nAddRaidObjective genericIcon \"Recover $gaBA_item from $gaBA_contactName\" MINIMAL 2000 GABARaidFinishedPirate true\nFireBest GABACheckHostilesNearbyPirate",
+      "raid_objective": {
+        "icon": "genericIcon",
+        "danger": "MINIMAL",
+        "xp": "2000",
+        "trigger": "GABARaidFinishedPirate",
+        "show_in_custom_only": true,
+        "tooltip": null,
+        "variables": [
+          "$gaBA_item",
+          "$gaBA_contactName"
+        ],
+        "source_label": "Recover $gaBA_item from $gaBA_contactName",
+        "translation_label": "从 $gaBA_contactName 那回收 $gaBA_item"
+      },
+      "story_option": {
+        "option_id": "gaBA_bluffPirate",
+        "option_owner_id": "GABAPirateMainOptions",
+        "arg_count": 3,
+        "num_points": 1,
+        "bonus_xp_id": "gaBA_bluffPirate",
+        "sound_id": "general",
+        "variables": [
+          "$gaBA_aOrAnItem"
+        ],
+        "source_log_text": "Bluffed pirate to get $gaBA_aOrAnItem more cheaply",
+        "translation_log_text": "恐吓海盗为以更低的价格获得 $gaBA_aOrAnItem "
+      },
+      "hold_kind": "retranslation_stage0",
+      "disposition": "hold_semantic_mistranslation",
+      "reason": "SetStoryOption gaBA_bluffPirate 旧译 \"恐吓海盗为以更低的价格获得 $gaBA_aOrAnItem \" 含错别字/病句「为以」与尾部多余空格，且实际下游 gaBAPirateBluff 剧情为顺着玩笑捧杀吹捧海盗使其上钩让步，并非恐吓",
+      "legacy_translation": "ShowPersonVisual\nSetStoryOption gaBA_bluffPirate general \"恐吓海盗为以更低的价格获得 $gaBA_aOrAnItem \"\nHighlight $gaBA_costHigh\n$gaBA_cost = $gaBA_costHigh 0\nDoCanAffordCheck $gaBA_costHigh gaBA_acceptPirate false\nDoCanAffordCheck $gaBA_costVeryLow gaBA_bluffPirate\n$entity.raidDifficulty = $gaBA_raidDifficulty 0\n$entity.raidGoBackTrigger = GABAPirateMainOptions 0\n$entity.raidContinueTrigger = GABARaidFinishedContinuePirate 0\n$entity.raidRestrictToTrigger = GABARaidFinishedPirate 0\nAddRaidObjective genericIcon \"从 $gaBA_contactName 那回收 $gaBA_item\" MINIMAL 2000 GABARaidFinishedPirate true\nFireBest GABACheckHostilesNearbyPirate"
+    },
+    {
+      "index": 7997,
+      "key": "rules.csv#GARRPirateMainOptions$script",
+      "id": "GARRPirateMainOptions",
+      "subcat": "script_mixed_AddRaidObjective+SetStoryOption",
+      "trigger": "GARRPirateMainOptions",
+      "conditions_rc8": "",
+      "conditions_rc9": "",
+      "source": "ShowPersonVisual\nSetStoryOption gaRR_bluffPirate general \"Bluffed pirate kidnapper to ransom researcher more cheaply\"\nHighlight $gaRR_costHigh\n$gaRR_cost = $gaRR_costHigh 0\nDoCanAffordCheck $gaRR_costHigh gaRR_acceptPirate false\nDoCanAffordCheck $gaRR_costVeryLow gaRR_bluffPirate\n$entity.raidDifficulty = $gaRR_raidDifficulty 0\n$entity.raidGoBackTrigger = GARRPirateMainOptions 0\n$entity.raidContinueTrigger = GARRRaidFinishedContinuePirate 0\n$entity.raidRestrictToTrigger = GARRRaidFinishedPirate 0\nAddRaidObjective genericIcon \"Rescue kidnapped researcher from $gaRR_contactName\" MINIMAL 2000 GARRRaidFinishedPirate true\nFireBest GARRCheckHostilesNearbyPirate",
+      "raid_objective": {
+        "icon": "genericIcon",
+        "danger": "MINIMAL",
+        "xp": "2000",
+        "trigger": "GARRRaidFinishedPirate",
+        "show_in_custom_only": true,
+        "tooltip": null,
+        "variables": [
+          "$gaRR_contactName"
+        ],
+        "source_label": "Rescue kidnapped researcher from $gaRR_contactName",
+        "translation_label": "从 $gaRR_contactName 手里营救被绑架的学者"
+      },
+      "story_option": {
+        "option_id": "gaRR_bluffPirate",
+        "option_owner_id": "GARRPirateMainOptions",
+        "arg_count": 3,
+        "num_points": 1,
+        "bonus_xp_id": "gaRR_bluffPirate",
+        "sound_id": "general",
+        "variables": [],
+        "source_log_text": "Bluffed pirate kidnapper to ransom researcher more cheaply",
+        "translation_log_text": "恐吓海盗，以更便宜的价格赎回研究人员"
+      },
+      "hold_kind": "retranslation_stage0",
+      "disposition": "hold_semantic_mistranslation",
+      "reason": "SetStoryOption gaRR_bluffPirate 旧译 \"恐吓海盗，以更便宜的价格赎回研究人员\" 误将捧杀欺瞒（gaRRPirateBluff）译作「恐吓」、漏译 kidnapper（绑匪），且同一规则第 2 行译作「研究人员」、第 11 行 AddRaidObjective 译作「学者」，术语不统一",
+      "legacy_translation": "ShowPersonVisual\nSetStoryOption gaRR_bluffPirate general \"恐吓海盗，以更便宜的价格赎回研究人员\"\nHighlight $gaRR_costHigh\n$gaRR_cost = $gaRR_costHigh 0\nDoCanAffordCheck $gaRR_costHigh gaRR_acceptPirate false\nDoCanAffordCheck $gaRR_costVeryLow gaRR_bluffPirate\n$entity.raidDifficulty = $gaRR_raidDifficulty 0\n$entity.raidGoBackTrigger = GARRPirateMainOptions 0\n$entity.raidContinueTrigger = GARRRaidFinishedContinuePirate 0\n$entity.raidRestrictToTrigger = GARRRaidFinishedPirate 0\nAddRaidObjective genericIcon \"从 $gaRR_contactName 手里营救被绑架的学者\" MINIMAL 2000 GARRRaidFinishedPirate true\nFireBest GARRCheckHostilesNearbyPirate"
+    },
+    {
+      "index": 8513,
+      "key": "rules.csv#dcomOpenMarket$script",
+      "id": "dcomOpenMarket",
+      "subcat": "script_AddRaidObjective_only",
+      "trigger": "OpenInteractionDialog",
+      "conditions_rc8": "$market.dcom_target score:1000\n!$dcom_addedRaidObjective",
+      "conditions_rc9": "$market.dcom_target score:1000\n!$dcom_addedRaidObjective",
+      "source": "Call $market.dcom_ref updateData\nAddRaidObjective genericIcon \"Raid designated warehouse\" $dcom_danger 5000 DCOMRaidFinished\n$dcom_addedRaidObjective = true 0\nFireBest OpenInteractionDialog",
+      "raid_objective": {
+        "icon": "genericIcon",
+        "danger": "$dcom_danger",
+        "xp": "5000",
+        "trigger": "DCOMRaidFinished",
+        "show_in_custom_only": null,
+        "tooltip": null,
+        "variables": [],
+        "source_label": "Raid designated warehouse",
+        "translation_label": "劫掠指定位置"
+      },
+      "story_option": null,
+      "hold_kind": "retranslation_stage0",
+      "disposition": "hold_semantic_mistranslation",
+      "reason": "AddRaidObjective 原文 \"Raid designated warehouse\" 指突袭竞争对手的「指定仓库」（DisruptCompetitorMission 与 dcomOfferTextContact/Bar2 均明确译作「仓库」），旧译 \"劫掠指定位置\" 将具体目标 warehouse 误泛化为「位置」",
+      "legacy_translation": "Call $market.dcom_ref updateData\nAddRaidObjective genericIcon \"劫掠指定位置\" $dcom_danger 5000 DCOMRaidFinished\n$dcom_addedRaidObjective = true 0\nFireBest OpenInteractionDialog"
+    },
+    {
+      "index": 9145,
+      "key": "rules.csv#rdsmDecivInteractionRaidOptions$script",
+      "id": "rdsmDecivInteractionRaidOptions",
+      "subcat": "script_mixed_AddRaidObjective+SetStoryOption",
+      "trigger": "rdsmraidBegin",
+      "conditions_rc8": "",
+      "conditions_rc9": "",
+      "source": "ShowDefaultVisual\n$raidDifficulty = $rdsm_raidDifficulty\n$raidGoBackTrigger = rdsmraidBegin\n$raidRestrictToTrigger = rdsmraidFinished 0\nAddRaidObjective rdsm \"Retrieve the data from the $rdsm_target\" LOW 5000 rdsmraidFinished true\nSetShortcut defaultLeave \"ESCAPE\"\nSetStoryOption rdsm_getAvoidCombat 1 rdsm_avoidCombat general \"Created a distraction to swap the datacore without bloodshed\"\nFireAll RDSMadjustOptions",
+      "raid_objective": {
+        "icon": "rdsm",
+        "danger": "LOW",
+        "xp": "5000",
+        "trigger": "rdsmraidFinished",
+        "show_in_custom_only": true,
+        "tooltip": null,
+        "variables": [
+          "$rdsm_target"
+        ],
+        "source_label": "Retrieve the data from the $rdsm_target",
+        "translation_label": "从 $rdsm_target 中获得数据"
+      },
+      "story_option": {
+        "option_id": "rdsm_getAvoidCombat",
+        "option_owner_id": "rdsmDecivInteractionRaidOptions",
+        "arg_count": 5,
+        "num_points": 1,
+        "bonus_xp_id": "rdsm_avoidCombat",
+        "sound_id": "general",
+        "variables": [],
+        "source_log_text": "Created a distraction to swap the datacore without bloodshed",
+        "translation_log_text": "分散敌方注意力，以不流血的方式获取数据"
+      },
+      "hold_kind": "retranslation_stage0",
+      "disposition": "hold_semantic_mistranslation",
+      "reason": "SetStoryOption rdsm_getAvoidCombat 原文 \"Created a distraction to swap the datacore without bloodshed\" 核心动作为「掉包/替换数据核心」（同组 rdsmPlanetGetDataDistraction2 与 rdsmFinishedRaid 均作「替换了指定的数据核心」/「掉包」），旧译 \"分散敌方注意力，以不流血的方式获取数据\" 照搬 gaData 译文而丢失「掉包/替换数据核心」语义",
+      "legacy_translation": "ShowDefaultVisual\n$raidDifficulty = $rdsm_raidDifficulty\n$raidGoBackTrigger = rdsmraidBegin\n$raidRestrictToTrigger = rdsmraidFinished 0\nAddRaidObjective rdsm \"从 $rdsm_target 中获得数据\" LOW 5000 rdsmraidFinished true\nSetShortcut defaultLeave \"ESCAPE\"\nSetStoryOption rdsm_getAvoidCombat 1 rdsm_avoidCombat general \"分散敌方注意力，以不流血的方式获取数据\"\nFireAll RDSMadjustOptions"
+    }
+  ],
+  "retranslation_stage0": [
+    {
+      "index": 7861,
+      "key": "rules.csv#GABAPatherMainOptions$script",
+      "id": "GABAPatherMainOptions",
+      "subcat": "script_mixed_AddRaidObjective+SetStoryOption",
+      "original": "ShowPersonVisual\nSetStoryOption gaBA_bluffPather general \"Bluffed Pather to get $gaBA_aOrAnItem more cheaply\"\nHighlight $gaBA_costHigh\n$gaBA_cost = $gaBA_costHigh 0\nDoCanAffordCheck $gaBA_costHigh gaBA_acceptPather false\nDoCanAffordCheck $gaBA_costVeryLow gaBA_bluffPather\n$entity.raidDifficulty = $gaBA_raidDifficulty 0\n$entity.raidGoBackTrigger = GABAPatherMainOptions 0\n$entity.raidContinueTrigger = GABARaidFinishedContinue 0\n$entity.raidRestrictToTrigger = GABARaidFinished 0\nAddRaidObjective genericIcon \"Recover $gaBA_item from $gaBA_contactName\" MINIMAL 2000 GABARaidFinished true\nFireBest GABACheckHostilesNearby",
+      "translation": "",
+      "stage": 0,
+      "context": "版本：0.98.5a-RC9 规则：id=GABAPatherMainOptions trigger=GABAPatherMainOptions\n核对 SetStoryOption gaBA_bluffPather 语境（假扮同行者蒙骗/虚张声势压价，非恐吓），修正「来以」及尾部空格；保留同行 AddRaidObjective 文本与参数。",
+      "legacy_translation": "ShowPersonVisual\nSetStoryOption gaBA_bluffPather general \"恐吓左径分子来以更低的价格获得 $gaBA_aOrAnItem \"\nHighlight $gaBA_costHigh\n$gaBA_cost = $gaBA_costHigh 0\nDoCanAffordCheck $gaBA_costHigh gaBA_acceptPather false\nDoCanAffordCheck $gaBA_costVeryLow gaBA_bluffPather\n$entity.raidDifficulty = $gaBA_raidDifficulty 0\n$entity.raidGoBackTrigger = GABAPatherMainOptions 0\n$entity.raidContinueTrigger = GABARaidFinishedContinue 0\n$entity.raidRestrictToTrigger = GABARaidFinished 0\nAddRaidObjective genericIcon \"从 $gaBA_contactName 那回收 $gaBA_item\" MINIMAL 2000 GABARaidFinished true\nFireBest GABACheckHostilesNearby",
+      "reason": "SetStoryOption gaBA_bluffPather 旧译 \"恐吓左径分子来以更低的价格获得 $gaBA_aOrAnItem \" 语义误译（实际下游 gaBAPatherBluff 剧情为假扮同行者温暖安抚/蒙骗左径分子，而非恐吓；同行选项也译作「虚张声势以压低价格」），且含「来以」语法冗余及尾部多余空格"
+    },
+    {
+      "index": 7888,
+      "key": "rules.csv#GABAPirateMainOptions$script",
+      "id": "GABAPirateMainOptions",
+      "subcat": "script_mixed_AddRaidObjective+SetStoryOption",
+      "original": "ShowPersonVisual\nSetStoryOption gaBA_bluffPirate general \"Bluffed pirate to get $gaBA_aOrAnItem more cheaply\"\nHighlight $gaBA_costHigh\n$gaBA_cost = $gaBA_costHigh 0\nDoCanAffordCheck $gaBA_costHigh gaBA_acceptPirate false\nDoCanAffordCheck $gaBA_costVeryLow gaBA_bluffPirate\n$entity.raidDifficulty = $gaBA_raidDifficulty 0\n$entity.raidGoBackTrigger = GABAPirateMainOptions 0\n$entity.raidContinueTrigger = GABARaidFinishedContinuePirate 0\n$entity.raidRestrictToTrigger = GABARaidFinishedPirate 0\nAddRaidObjective genericIcon \"Recover $gaBA_item from $gaBA_contactName\" MINIMAL 2000 GABARaidFinishedPirate true\nFireBest GABACheckHostilesNearbyPirate",
+      "translation": "",
+      "stage": 0,
+      "context": "版本：0.98.5a-RC9 规则：id=GABAPirateMainOptions trigger=GABAPirateMainOptions\n核对 SetStoryOption gaBA_bluffPirate 语境（顺着玩笑捧杀/虚张声势压价，非恐吓），修正错字「为以」与尾部空格；保留同行 AddRaidObjective 文本与参数。",
+      "legacy_translation": "ShowPersonVisual\nSetStoryOption gaBA_bluffPirate general \"恐吓海盗为以更低的价格获得 $gaBA_aOrAnItem \"\nHighlight $gaBA_costHigh\n$gaBA_cost = $gaBA_costHigh 0\nDoCanAffordCheck $gaBA_costHigh gaBA_acceptPirate false\nDoCanAffordCheck $gaBA_costVeryLow gaBA_bluffPirate\n$entity.raidDifficulty = $gaBA_raidDifficulty 0\n$entity.raidGoBackTrigger = GABAPirateMainOptions 0\n$entity.raidContinueTrigger = GABARaidFinishedContinuePirate 0\n$entity.raidRestrictToTrigger = GABARaidFinishedPirate 0\nAddRaidObjective genericIcon \"从 $gaBA_contactName 那回收 $gaBA_item\" MINIMAL 2000 GABARaidFinishedPirate true\nFireBest GABACheckHostilesNearbyPirate",
+      "reason": "SetStoryOption gaBA_bluffPirate 旧译 \"恐吓海盗为以更低的价格获得 $gaBA_aOrAnItem \" 含错别字/病句「为以」与尾部多余空格，且实际下游 gaBAPirateBluff 剧情为顺着玩笑捧杀吹捧海盗使其上钩让步，并非恐吓"
+    },
+    {
+      "index": 7997,
+      "key": "rules.csv#GARRPirateMainOptions$script",
+      "id": "GARRPirateMainOptions",
+      "subcat": "script_mixed_AddRaidObjective+SetStoryOption",
+      "original": "ShowPersonVisual\nSetStoryOption gaRR_bluffPirate general \"Bluffed pirate kidnapper to ransom researcher more cheaply\"\nHighlight $gaRR_costHigh\n$gaRR_cost = $gaRR_costHigh 0\nDoCanAffordCheck $gaRR_costHigh gaRR_acceptPirate false\nDoCanAffordCheck $gaRR_costVeryLow gaRR_bluffPirate\n$entity.raidDifficulty = $gaRR_raidDifficulty 0\n$entity.raidGoBackTrigger = GARRPirateMainOptions 0\n$entity.raidContinueTrigger = GARRRaidFinishedContinuePirate 0\n$entity.raidRestrictToTrigger = GARRRaidFinishedPirate 0\nAddRaidObjective genericIcon \"Rescue kidnapped researcher from $gaRR_contactName\" MINIMAL 2000 GARRRaidFinishedPirate true\nFireBest GARRCheckHostilesNearbyPirate",
+      "translation": "",
+      "stage": 0,
+      "context": "版本：0.98.5a-RC9 规则：id=GARRPirateMainOptions trigger=GARRPirateMainOptions\n核对 SetStoryOption gaRR_bluffPirate 语境（虚张声势/蒙骗海盗绑匪，补译 kidnapper）并与同行 AddRaidObjective 统一 researcher 译名。",
+      "legacy_translation": "ShowPersonVisual\nSetStoryOption gaRR_bluffPirate general \"恐吓海盗，以更便宜的价格赎回研究人员\"\nHighlight $gaRR_costHigh\n$gaRR_cost = $gaRR_costHigh 0\nDoCanAffordCheck $gaRR_costHigh gaRR_acceptPirate false\nDoCanAffordCheck $gaRR_costVeryLow gaRR_bluffPirate\n$entity.raidDifficulty = $gaRR_raidDifficulty 0\n$entity.raidGoBackTrigger = GARRPirateMainOptions 0\n$entity.raidContinueTrigger = GARRRaidFinishedContinuePirate 0\n$entity.raidRestrictToTrigger = GARRRaidFinishedPirate 0\nAddRaidObjective genericIcon \"从 $gaRR_contactName 手里营救被绑架的学者\" MINIMAL 2000 GARRRaidFinishedPirate true\nFireBest GARRCheckHostilesNearbyPirate",
+      "reason": "SetStoryOption gaRR_bluffPirate 旧译 \"恐吓海盗，以更便宜的价格赎回研究人员\" 误将捧杀欺瞒（gaRRPirateBluff）译作「恐吓」、漏译 kidnapper（绑匪），且同一规则第 2 行译作「研究人员」、第 11 行 AddRaidObjective 译作「学者」，术语不统一"
+    },
+    {
+      "index": 8513,
+      "key": "rules.csv#dcomOpenMarket$script",
+      "id": "dcomOpenMarket",
+      "subcat": "script_AddRaidObjective_only",
+      "original": "Call $market.dcom_ref updateData\nAddRaidObjective genericIcon \"Raid designated warehouse\" $dcom_danger 5000 DCOMRaidFinished\n$dcom_addedRaidObjective = true 0\nFireBest OpenInteractionDialog",
+      "translation": "",
+      "stage": 0,
+      "context": "版本：0.98.5a-RC9 规则：id=dcomOpenMarket trigger=OpenInteractionDialog\n核对 AddRaidObjective \"Raid designated warehouse\"（结合 dcom 任务上下文「指定仓库」重译，避免泛化为「位置」）。",
+      "legacy_translation": "Call $market.dcom_ref updateData\nAddRaidObjective genericIcon \"劫掠指定位置\" $dcom_danger 5000 DCOMRaidFinished\n$dcom_addedRaidObjective = true 0\nFireBest OpenInteractionDialog",
+      "reason": "AddRaidObjective 原文 \"Raid designated warehouse\" 指突袭竞争对手的「指定仓库」（DisruptCompetitorMission 与 dcomOfferTextContact/Bar2 均明确译作「仓库」），旧译 \"劫掠指定位置\" 将具体目标 warehouse 误泛化为「位置」"
+    },
+    {
+      "index": 9145,
+      "key": "rules.csv#rdsmDecivInteractionRaidOptions$script",
+      "id": "rdsmDecivInteractionRaidOptions",
+      "subcat": "script_mixed_AddRaidObjective+SetStoryOption",
+      "original": "ShowDefaultVisual\n$raidDifficulty = $rdsm_raidDifficulty\n$raidGoBackTrigger = rdsmraidBegin\n$raidRestrictToTrigger = rdsmraidFinished 0\nAddRaidObjective rdsm \"Retrieve the data from the $rdsm_target\" LOW 5000 rdsmraidFinished true\nSetShortcut defaultLeave \"ESCAPE\"\nSetStoryOption rdsm_getAvoidCombat 1 rdsm_avoidCombat general \"Created a distraction to swap the datacore without bloodshed\"\nFireAll RDSMadjustOptions",
+      "translation": "",
+      "stage": 0,
+      "context": "版本：0.98.5a-RC9 规则：id=rdsmDecivInteractionRaidOptions trigger=rdsmraidBegin\n核对 SetStoryOption rdsm_getAvoidCombat 中的 \"swap the datacore\"（替换/掉包数据核心），避免与 gaData「获取数据」混同。",
+      "legacy_translation": "ShowDefaultVisual\n$raidDifficulty = $rdsm_raidDifficulty\n$raidGoBackTrigger = rdsmraidBegin\n$raidRestrictToTrigger = rdsmraidFinished 0\nAddRaidObjective rdsm \"从 $rdsm_target 中获得数据\" LOW 5000 rdsmraidFinished true\nSetShortcut defaultLeave \"ESCAPE\"\nSetStoryOption rdsm_getAvoidCombat 1 rdsm_avoidCombat general \"分散敌方注意力，以不流血的方式获取数据\"\nFireAll RDSMadjustOptions",
+      "reason": "SetStoryOption rdsm_getAvoidCombat 原文 \"Created a distraction to swap the datacore without bloodshed\" 核心动作为「掉包/替换数据核心」（同组 rdsmPlanetGetDataDistraction2 与 rdsmFinishedRaid 均作「替换了指定的数据核心」/「掉包」），旧译 \"分散敌方注意力，以不流血的方式获取数据\" 照搬 gaData 译文而丢失「掉包/替换数据核心」语义"
+    }
+  ],
+  "control_misbound_or_unreachable": [],
+  "neighbor_observations": [
+    {
+      "rule_id": "rsomPrintHostilesText",
+      "trigger": "RSOMadjustOptions",
+      "note": "RC9 原版邻接规则误写 SetEnabled rsom_get false（应为 rsom_getAvoidCombat），不影响 rsomRaidOptions 本身派发与可选性。"
+    },
+    {
+      "rule_id": "BFFIpartyBeginRaid",
+      "trigger": "DialogOptionSelected",
+      "note": "RC9 原版自身设置 $raidGoBackTrigger = BFFIapRaidBackHub、$raidContinueTrigger = BFFIattendPartyRaidFinishedB 且 BFFIattendPartyRaidFinishedA 设置 $option = bffi_mpRaidOutro1，实际由 RemoveOption mktRaidGoBack / BFFIraidGoBackOverride 与 BFFIapRaidOutro1($option == mktRaidResult) 承接；BFFIpartyBeginRaid 本身可达且正常执行 AddRaidObjective。"
+    }
+  ]
+}

@@ -1,0 +1,508 @@
+{
+  "buckets": {
+    "raoNerieneOpts": [
+      "raoNerieneOptsWonBlade",
+      "raoNerieneOptsLostBlade",
+      "raoNerieneOptsLostB",
+      "raoNerieneOptsLostA",
+      "raoNerieneOptsLostC",
+      "raoNerieneOptsLostD",
+      "raoNerieneOptsWonA",
+      "raoNerieneOptsWonB",
+      "raoNerieneOptsWonC",
+      "raoNerieneOptsLeftA",
+      "raoNerieneOptsLeftB",
+      "raoNerieneOptsLeftC",
+      "raoNerieneOptsLeftD"
+    ],
+    "BFFImeetMenesBornanewOpts": [
+      "BFFImmBornStealOpt",
+      "BFFImmBornStealOptAgain",
+      "BFFImmBornBuyerOpt",
+      "BFFImmBornBuyerOptB",
+      "BFFImmBornBuyerOptAgain",
+      "BFFImmBornInviteHorusOpt",
+      "BFFImmBornInviteHorusOptAgain",
+      "BFFImmBornRaidOpt",
+      "BFFImmBornRaidOptAgain"
+    ],
+    "BFFImenesPPpondOpts": [
+      "BFFImenesPPpondOptA",
+      "BFFImenesPPpondOptAlie",
+      "BFFImenesPPpondOptB",
+      "BFFImenesPPpondOptC",
+      "BFFImenesPPpondOptD",
+      "BFFImenesPPpondOptE"
+    ],
+    "gaDHOvisitElekAltAskHub": [
+      "gaDHOvisitElekAltAskHubOptA",
+      "gaDHOvisitElekAltAskHubOptB",
+      "gaDHOvisitElekAltAskHubOptC"
+    ],
+    "FireAllIntercept": [
+      "gaATGkantasDenHostileOverride1"
+    ]
+  },
+  "entries": {
+    "rao_metNeriene3": [
+      "raoMetNeriene3Lost",
+      "raoMetNeriene3Won",
+      "raoMetNeriene3Left"
+    ],
+    "BFFI_meetMenesBornanew5": [
+      "BFFImeetMenesBornanew5"
+    ],
+    "bffi_menesPPinsideJob3": [
+      "BFFImenesPPinsideJob3"
+    ],
+    "bffi_menesPPinsideJob3b": [
+      "BFFImenesPPinsideJob3b"
+    ],
+    "gaDHO_visitElekAltWhatIsIt3": [
+      "gaDHOvisitElekAltWhatIsIt3a",
+      "gaDHOvisitElekAltWhatIsIt3b"
+    ],
+    "rao_metNeriene2": [
+      "raoMetNeriene2"
+    ],
+    "BFFI_meetMenesBornanew4a": [
+      "BFFImeetMenesBornanew4a"
+    ],
+    "BFFI_meetMenesBornanew4b": [
+      "BFFImeetMenesBornanew4b"
+    ],
+    "bffi_menesPPinsideJob2c": [
+      "BFFImenesPPinsideJob2c"
+    ],
+    "bffi_menesPPinsideJob2a": [
+      "BFFImenesPPinsideJob2a"
+    ],
+    "bffi_menesPPinsideJob2b": [
+      "BFFImenesPPinsideJob2b"
+    ],
+    "gaDHO_visitElekAltWhatIsIt2": [
+      "gaDHOvisitElekAltWhatIsIt2"
+    ]
+  },
+  "publishers": {
+    "BFFImenesPPpondOpts": [],
+    "BFFI_meetMenesBornanew4b": [
+      "BFFImeetMenesBornanew3"
+    ],
+    "gaDHOvisitElekAltAskHub": [],
+    "bffi_menesPPinsideJob2b": [
+      "BFFImenesPPinsideJob"
+    ],
+    "rao_metNeriene3": [],
+    "BFFI_meetMenesBornanew5": [],
+    "raoNerieneOpts": [],
+    "BFFImeetMenesBornanewOpts": [],
+    "bffi_menesPPinsideJob2a": [
+      "BFFImenesPPinsideJob"
+    ],
+    "gaDHO_visitElekAltWhatIsIt2": [
+      "gaDHOvisitElekAltWhatIsIt"
+    ],
+    "bffi_menesPPinsideJob3": [],
+    "rao_metNeriene2": [
+      "raoMetNeriene"
+    ],
+    "gaDHO_visitElekAltWhatIsIt3": [],
+    "bffi_menesPPinsideJob2c": [
+      "BFFImenesPPinsideJob"
+    ],
+    "bffi_menesPPinsideJob3b": [],
+    "BFFI_meetMenesBornanew4a": [
+      "BFFImeetMenesBornanew3"
+    ]
+  },
+  "refs": {
+    "BFFImenesPPpondOpts": [
+      "BFFImenesPPinsideJob3",
+      "BFFImenesPPinsideJob3b"
+    ],
+    "BFFI_meetMenesBornanew4b": [],
+    "gaDHOvisitElekAltAskHub": [
+      "gaDHOvisitElekAltWhatIsIt3a",
+      "gaDHOvisitElekAltWhatIsIt3b",
+      "gaDHOvisitElekAltPaymentOutB"
+    ],
+    "bffi_menesPPinsideJob2b": [],
+    "rao_metNeriene3": [
+      "raoMetNeriene2"
+    ],
+    "BFFI_meetMenesBornanew5": [
+      "BFFImeetMenesBornanew4a",
+      "BFFImeetMenesBornanew4b"
+    ],
+    "raoNerieneOpts": [
+      "raoMetNeriene3Lost",
+      "raoMetNeriene3Won",
+      "raoMetNeriene3Left"
+    ],
+    "BFFImeetMenesBornanewOpts": [
+      "BFFImeetMenesBornanew5",
+      "BFFImeetMenesOptInviteHtalkBack",
+      "BFFImeetMenesBornOptSteal4d"
+    ],
+    "bffi_menesPPinsideJob2a": [],
+    "gaDHO_visitElekAltWhatIsIt2": [],
+    "bffi_menesPPinsideJob3": [
+      "BFFImenesPPinsideJob2c"
+    ],
+    "rao_metNeriene2": [],
+    "gaDHO_visitElekAltWhatIsIt3": [
+      "gaDHOvisitElekAltWhatIsIt2"
+    ],
+    "bffi_menesPPinsideJob2c": [],
+    "bffi_menesPPinsideJob3b": [
+      "BFFImenesPPinsideJob2a",
+      "BFFImenesPPinsideJob2b"
+    ],
+    "BFFI_meetMenesBornanew4a": []
+  },
+  "fields": {
+    "BFFImeetMenesBornOptSteal4d": [
+      "DialogOptionSelected",
+      "$option == BFFI_meetMenesBornOptSteal4d",
+      "$abortedHeistDiscussion = true 0\nFireAll BFFImeetMenesBornanewOpts",
+      ""
+    ],
+    "BFFImeetMenesBornanew3": [
+      "DialogOptionSelected",
+      "$option == BFFI_meetMenesBornanew3",
+      "",
+      "BFFI_meetMenesBornanew4a:\"Relax, $global.jethroName. We're just making you more exciting for Menes.\"\nBFFI_meetMenesBornanew4b:\"You knew what this would entail. Think of the good it will accomplish.\""
+    ],
+    "BFFImeetMenesBornanew4a": [
+      "DialogOptionSelected",
+      "$option == BFFI_meetMenesBornanew4a",
+      "$option = BFFI_meetMenesBornanew5 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFImeetMenesBornanew4b": [
+      "DialogOptionSelected",
+      "$option == BFFI_meetMenesBornanew4b",
+      "$option = BFFI_meetMenesBornanew5 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFImeetMenesBornanew5": [
+      "DialogOptionSelected",
+      "$option == BFFI_meetMenesBornanew5",
+      "FireAll BFFImeetMenesBornanewOpts",
+      ""
+    ],
+    "BFFImeetMenesOptInviteHtalkBack": [
+      "DialogOptionSelected",
+      "$option == bffi_mmBornOptsBack",
+      "FireAll BFFImeetMenesBornanewOpts",
+      ""
+    ],
+    "BFFImenesPPinsideJob": [
+      "DialogOptionSelected",
+      "$option == bffi_menesPPinsideJob",
+      "$saidOpening = true 0",
+      "bffi_menesPPinsideJob2a:(gasp and look shocked)\nbffi_menesPPinsideJob2b:\"Your chief could be covering for their own massive security failure.\"\nbffi_menesPPinsideJob2c:\"Now that you mention it, that Ulmus Pond seemed a little off...\""
+    ],
+    "BFFImenesPPinsideJob2a": [
+      "DialogOptionSelected",
+      "$option == bffi_menesPPinsideJob2a",
+      "$option = bffi_menesPPinsideJob3b 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFImenesPPinsideJob2b": [
+      "DialogOptionSelected",
+      "$option == bffi_menesPPinsideJob2b",
+      "$option = bffi_menesPPinsideJob3b 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFImenesPPinsideJob2c": [
+      "DialogOptionSelected",
+      "$option == bffi_menesPPinsideJob2c",
+      "$option = bffi_menesPPinsideJob3 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "BFFImenesPPinsideJob3": [
+      "DialogOptionSelected",
+      "$option == bffi_menesPPinsideJob3",
+      "FireAll BFFImenesPPpondOpts",
+      ""
+    ],
+    "BFFImenesPPinsideJob3b": [
+      "DialogOptionSelected",
+      "$option == bffi_menesPPinsideJob3b",
+      "FireAll BFFImenesPPpondOpts",
+      ""
+    ],
+    "BFFImenesPPpondOptA": [
+      "BFFImenesPPpondOpts",
+      "!$player.foundUlmusPondSafehouse",
+      "",
+      "bffi_menesPPpondA1:\"I haven't seen him since your party.\""
+    ],
+    "BFFImenesPPpondOptAlie": [
+      "BFFImenesPPpondOpts",
+      "$player.foundUlmusPondSafehouse",
+      "",
+      "bffi_menesPPpondA2:\"I haven't seen him since your party.\" (lie)"
+    ],
+    "BFFImenesPPpondOptB": [
+      "BFFImenesPPpondOpts",
+      "$player.bffi_pondFateKilledBySedge",
+      "",
+      "bffi_menesPPpondB:\"He's dead. On Chalcedon. A Pather called Sedge shot him.\" "
+    ],
+    "BFFImenesPPpondOptC": [
+      "BFFImenesPPpondOpts",
+      "$player.bffi_pondFateMenes",
+      "",
+      "bffi_menesPPpondC:\"I caught him. He promised to confess everything to you.\""
+    ],
+    "BFFImenesPPpondOptD": [
+      "BFFImenesPPpondOpts",
+      "$player.bffi_pondFateKnights",
+      "",
+      "bffi_menesPPpondD:\"I caught him on Chalcedon. He sold you a fake relic. The Knights hold him now.\""
+    ],
+    "BFFImenesPPpondOptE": [
+      "BFFImenesPPpondOpts",
+      "$player.bffi_pondFatePath",
+      "",
+      "bffi_menesPPpondE:\"I caught him on Chalcedon. He sold you a fake relic. The Path has him now.\""
+    ],
+    "BFFImmBornBuyerOpt": [
+      "BFFImeetMenesBornanewOpts",
+      "!$proposedBuyerOption\n$global.bffi_preproposedBuyerOption",
+      "",
+      "bffi_mmBornBuyerOpt:\"I'll pretend to be a collector looking to buy a unique item.\""
+    ],
+    "BFFImmBornBuyerOptAgain": [
+      "BFFImeetMenesBornanewOpts",
+      "$proposedBuyerOption",
+      "",
+      "bffi_mmBornBuyerOpt:\"Let's discuss me posing as a buyer again.\""
+    ],
+    "BFFImmBornBuyerOptB": [
+      "BFFImeetMenesBornanewOpts",
+      "!$proposedBuyerOption\n!$global.bffi_preproposedBuyerOption",
+      "",
+      "bffi_mmBornBuyerOptB:\"I could pretend to have a relic to sell. Any ideas?\""
+    ],
+    "BFFImmBornInviteHorusOpt": [
+      "BFFImeetMenesBornanewOpts",
+      "$player.metHorusYaribay\n!$proposedHorusOption",
+      "",
+      "bffi_mmBornOptHorusInvitePropose:\"I should invite Horus Yaribay to this 'gathering'.\""
+    ],
+    "BFFImmBornInviteHorusOptAgain": [
+      "BFFImeetMenesBornanewOpts",
+      "$proposedHorusOption",
+      "",
+      "bffi_mmBornOptHorusInvitePropose:\"Let's discuss inviting Horus Yaribay to this party.\""
+    ],
+    "BFFImmBornRaidOpt": [
+      "BFFImeetMenesBornanewOpts",
+      "!$proposedRaidOption",
+      "",
+      "bffi_mmBornRaidOpt:\"I'll simply send my marines in to seize the relic.\""
+    ],
+    "BFFImmBornRaidOptAgain": [
+      "BFFImeetMenesBornanewOpts",
+      "$proposedRaidOption",
+      "",
+      "bffi_mmBornRaidOptAgain:\"Let's discuss the raid option again.\""
+    ],
+    "BFFImmBornStealOpt": [
+      "BFFImeetMenesBornanewOpts",
+      "!$proposedStealOption",
+      "",
+      "bffi_mmBornStealOpt:\"We should steal the glove.\""
+    ],
+    "BFFImmBornStealOptAgain": [
+      "BFFImeetMenesBornanewOpts",
+      "$proposedStealOption",
+      "",
+      "bffi_mmBornStealOpt:\"Let's discuss the heist option again.\""
+    ],
+    "GAFCSiyavongStonewall1": [
+      "DialogOptionSelected",
+      "$siyavongStonewall",
+      "unset $siyavongStonewall",
+      "cutCommLinkNoText:Cut the comm link"
+    ],
+    "GAFCSiyavongStonewall1mem": [
+      "DialogOptionSelected",
+      "$siyavongStonewall\n$player.isLeagueMember",
+      "unset $siyavongStonewall",
+      "cutCommLinkNoText:Cut the comm link"
+    ],
+    "gaATGkantasDenHostileOverride1": [
+      "FireAllIntercept",
+      "$fireAllTrigger == PopulateOptions\n$menuState == main\n$market.id == kantas_den\nCall $global.gaATG_ref updateData\n$gaATG_stage == GO_TO_MAGEC_GATE score:1000",
+      "ClearText\nAddText \"Your $shipOrFleet maintains its position near $entityName.\"\nAddText \"The armored asteroid-station bristles with weapons, targeting arrays active and hungry. Small warships flit about like hornets, and the comms channels are flooded with the screech of electronic warfare.\"\nAddText \"Doing any kind of business here will not be possible until things calm down.\"",
+      "marketConsiderHostile:Consider your military options\ndefaultLeave:Leave"
+    ],
+    "gaDHOvisitElekAltAskHubOptA": [
+      "gaDHOvisitElekAltAskHub",
+      "$didExplanation\n$gaDHO_transferredData",
+      "",
+      "gaDHO_visitElekAltWhatIsItAgain:\"So what is at those coordinates in the Abyss?\""
+    ],
+    "gaDHOvisitElekAltAskHubOptB": [
+      "gaDHOvisitElekAltAskHub",
+      "!$global.gaDHO_gotReward",
+      "",
+      "gaDHO_visitElekAltAboutThatPayment:\"So about payment...\""
+    ],
+    "gaDHOvisitElekAltAskHubOptC": [
+      "gaDHOvisitElekAltAskHub",
+      "!$gaDHO_transferredData",
+      "",
+      "gaDHO_visitElekAltTransferData:Transfer the data"
+    ],
+    "gaDHOvisitElekAltPaymentOutB": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekAltPaymentOut\n$didExplanation",
+      "FireAll gaDHOvisitElekAltAskHub",
+      ""
+    ],
+    "gaDHOvisitElekAltWhatIsIt": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekAltWhatIsIt",
+      "$global.gaDHO_elekMentionedPatron = true",
+      "gaDHO_visitElekAltWhatIsIt2:Continue"
+    ],
+    "gaDHOvisitElekAltWhatIsIt2": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekAltWhatIsIt2",
+      "$didExplanation = true\n$option = gaDHO_visitElekAltWhatIsIt3 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "gaDHOvisitElekAltWhatIsIt3a": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekAltWhatIsIt3\n$gaDHO_transferredData",
+      "FireAll gaDHOvisitElekAltAskHub",
+      ""
+    ],
+    "gaDHOvisitElekAltWhatIsIt3b": [
+      "DialogOptionSelected",
+      "$option == gaDHO_visitElekAltWhatIsIt3\n!$gaDHO_transferredData",
+      "FireAll gaDHOvisitElekAltAskHub",
+      ""
+    ],
+    "raoMetNeriene": [
+      "PopulateOptions",
+      "$id == rao score:1000\n$player.metNeriene\n!$player.talkedToOrcusAboutNeriene",
+      "",
+      "rao_metNeriene2:\"I met your... niece. Grandniece? Neriene Rao. On Eventide.\""
+    ],
+    "raoMetNeriene2": [
+      "DialogOptionSelected",
+      "$option == rao_metNeriene2",
+      "$option = rao_metNeriene3 0\nFireBest DialogOptionSelected",
+      ""
+    ],
+    "raoMetNeriene3Left": [
+      "DialogOptionSelected",
+      "$option == rao_metNeriene3",
+      "FireAll raoNerieneOpts",
+      ""
+    ],
+    "raoMetNeriene3Lost": [
+      "DialogOptionSelected",
+      "$option == rao_metNeriene3\n$player.soe_lostDuel",
+      "FireAll raoNerieneOpts",
+      ""
+    ],
+    "raoMetNeriene3Won": [
+      "DialogOptionSelected",
+      "$option == rao_metNeriene3\n$player.soe_wonDuel",
+      "FireAll raoNerieneOpts",
+      ""
+    ],
+    "raoNerieneOptsLeftA": [
+      "raoNerieneOpts",
+      "!$player.soe_wonDuel\n!$player.soe_lostDuel",
+      "",
+      "rao_nerieneSelLeftA:\"I did not go to House Rao to start a brawl, sir.\""
+    ],
+    "raoNerieneOptsLeftB": [
+      "raoNerieneOpts",
+      "!$player.soe_wonDuel\n!$player.soe_lostDuel",
+      "",
+      "rao_nerieneSelLeftB:\"Did I? It was a cowardly exit.\""
+    ],
+    "raoNerieneOptsLeftC": [
+      "raoNerieneOpts",
+      "!$player.soe_wonDuel\n!$player.soe_lostDuel",
+      "",
+      "rao_nerieneSelLeftC:\"It was looked upon poorly, but I had to think of Neriene.\""
+    ],
+    "raoNerieneOptsLeftD": [
+      "raoNerieneOpts",
+      "!$player.soe_wonDuel\n!$player.soe_lostDuel",
+      "",
+      "rao_nerieneSelLeftD:\"It's a stupid tradition anyway. Who fights with oversized knives in this age?\""
+    ],
+    "raoNerieneOptsLostA": [
+      "raoNerieneOpts",
+      "$player.soe_lostDuel",
+      "",
+      "rao_nerieneSelLostA:\"No. I've had worse.\" (lie)"
+    ],
+    "raoNerieneOptsLostB": [
+      "raoNerieneOpts",
+      "$player.soe_lostDuel",
+      "",
+      "rao_nerieneSelLostB:\"No. I've had worse.\""
+    ],
+    "raoNerieneOptsLostBlade": [
+      "raoNerieneOpts",
+      "$player.soe_lostDuel\n$player.bladeSkill",
+      "",
+      "rao_nerieneSelLostBlade:\"It was a shame to lose... for I have studied the blade.\""
+    ],
+    "raoNerieneOptsLostC": [
+      "raoNerieneOpts",
+      "$player.soe_lostDuel",
+      "",
+      "rao_nerieneSelLostC:\"Just my pride, perhaps. But don't worry, it's more than recovered.\""
+    ],
+    "raoNerieneOptsLostD": [
+      "raoNerieneOpts",
+      "$player.soe_lostDuel",
+      "",
+      "rao_nerieneSelLostD:\"What matters is I stood to their insults and fought. My honor is intact.\""
+    ],
+    "raoNerieneOptsWonA": [
+      "raoNerieneOpts",
+      "$player.soe_wonDuel",
+      "",
+      "rao_nerieneSelWonA:\"They chose to make me their enemy long before that night.\""
+    ],
+    "raoNerieneOptsWonB": [
+      "raoNerieneOpts",
+      "$player.soe_wonDuel",
+      "",
+      "rao_nerieneSelWonB:\"I simply defended my honor against some thugs.\""
+    ],
+    "raoNerieneOptsWonBlade": [
+      "raoNerieneOpts",
+      "$player.soe_wonDuel\n$player.bladeSkill",
+      "",
+      "rao_nerieneSelWonD:\"And easily. Those brutes did not realize that I had studied the blade.\""
+    ],
+    "raoNerieneOptsWonC": [
+      "raoNerieneOpts",
+      "$player.soe_wonDuel",
+      "",
+      "rao_nerieneSelWonC:\"Someone had to put those aristocratic bullies in their place.\""
+    ],
+    "ttli_noRepaymentMessageMajor": [
+      "DialogOptionSelected",
+      "CallEvent $global.ttli_unpaidEventRef isMajorLoan\n$option == ttli_continue2",
+      "CallEvent $global.ttli_unpaidEventRef noPaymentMessage\nAddText \"You recall the name immediately, as well as the ageless face of the Tri-Tachyon investor that appears on your screen. \\\"I'm disappointed\\\" is all $heOrShe says before the recording ends.\"",
+      "0:ttli_continue3:Continue"
+    ]
+  }
+}

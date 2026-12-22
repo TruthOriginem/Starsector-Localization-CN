@@ -15,6 +15,16 @@ public final class CombatDeploymentFontPatch implements JarPatch {
     private static final String FROM = "graphics/fonts/victor21.fnt";
     private static final String TO = "graphics/fonts/victor16.fnt";
 
+    private final String targetEntry;
+
+    public CombatDeploymentFontPatch() {
+        targetEntry = TARGET_CLASS;
+    }
+
+    public CombatDeploymentFontPatch(String targetOwner) {
+        targetEntry = targetOwner + ".class";
+    }
+
     @Override
     public String id() {
         return "combat-deployment-font";
@@ -32,7 +42,7 @@ public final class CombatDeploymentFontPatch implements JarPatch {
 
     @Override
     public Set<String> targetClasses() {
-        return Set.of(TARGET_CLASS);
+        return Set.of(targetEntry);
     }
 
     @Override

@@ -1,0 +1,9 @@
+tiny	2	0	obf	intermediary
+c	com/fs/starfarer/ui/newui/ooooOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO	shadow/starfarer_obf/class_000572
+	m	(FF)V	sizeChanged	method_000942
+c	com/fs/starfarer/rpg/Person	shadow/starfarer_obf/class_000435
+	m	()Ljava/lang/String;	getRank	patch_personRank
+	m	()Ljava/lang/String;	getPost	patch_personPost
+c	com/fs/starfarer/ui/oO0o	shadow/starfarer_obf/class_000481
+	m	(Ljava/lang/String;Ljava/lang/String;Ljava/awt/Color;ZLcom/fs/starfarer/api/ui/Alignment;)V	<init>	<init>
+	m	(F)V	setOpacity	patch_personLabelOpacity

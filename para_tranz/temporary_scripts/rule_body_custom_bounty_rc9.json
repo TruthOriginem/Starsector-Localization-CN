@@ -1,0 +1,382 @@
+{
+  "buckets": {
+    "CBDeserterOfferDesc": [
+      "CBDeserter",
+      "CBDeserterSoldier",
+      "CBDeserterFaithful"
+    ],
+    "CBMercOfferDesc": [
+      "CBMerc"
+    ],
+    "CBMercUWOfferDesc": [
+      "CBMercUW"
+    ],
+    "CBPatherOfferDesc": [
+      "CBPather1",
+      "CBPather1Aristo",
+      "CBPather2LuddicChurch"
+    ],
+    "CBPirateOfferDesc": [
+      "CBPirate",
+      "CBPirateAristo"
+    ],
+    "CBRemnantPlusOfferDesc": [
+      "CBRemnantPlus"
+    ],
+    "CBTraderOfferDesc": [
+      "CBTrader"
+    ]
+  },
+  "rows": {
+    "MCBShowBounty": {
+      "id": "MCBShowBounty",
+      "trigger": "MCBShowBounty",
+      "conditions": "",
+      "script": "Call $mcb_ref showBountyDetail",
+      "text": "",
+      "options": "mcb_showIntel:Continue",
+      "notes": ""
+    },
+    "MCBShowBountyBar": {
+      "id": "MCBShowBountyBar",
+      "trigger": "MCBShowBounty",
+      "conditions": "$mcb_barEvent",
+      "script": "Call $mcb_ref showBountyDetail",
+      "text": "",
+      "options": "mcb_showIntelBar:Continue",
+      "notes": ""
+    },
+    "CBPirate": {
+      "id": "CBPirate",
+      "trigger": "CBPirateOfferDesc",
+      "conditions": "",
+      "script": "Highlight $bcb_dist $bcb_reward $bcb_days",
+      "text": "$HeOrShe taps on one of the entries to enlarge the report. A face scowls at you from an arrest record holo.\n\n\"This one's a pirate hiding out in the $bcb_systemName, that's $bcb_dist light-years away. Had a falling out with an associate who talked. That gave us enough to confirm the intel.\"\n\n\"The reward is $bcb_reward credits and you'd have $bcb_days days to carry out the job. How about it?\"",
+      "options": "",
+      "notes": ""
+    },
+    "CBPirateAristo": {
+      "id": "CBPirateAristo",
+      "trigger": "CBPirateOfferDesc",
+      "conditions": "$voice == aristo",
+      "script": "Highlight $bcb_dist $bcb_reward $bcb_days",
+      "text": "$HeOrShe taps on one of the entries to enlarge the report. A face scowls at you from an arrest record holo.\n\n\"This charming individual believes they're some kind of pirate.\" $PersonName gets a carnivorous look in $hisOrHer eyes, \"$bcb_TargetHeOrShe stole from me. This is unacceptable.\" $HeOrShe leans back, casually, \"The lost credits are irrelevant, of course. What's important is the message such brigandage sends. We simply can't have pirates stealing wealth from those who rightfully possess it.\"\n\n\"The target is hiding in the $bcb_systemName which is $bcb_dist light-years distant. I shall reward you with $bcb_reward credits once you have put down the menace, and I shall give you $bcb_days days to do so. Are we agreed?\"",
+      "options": "",
+      "notes": ""
+    },
+    "CBPather1": {
+      "id": "CBPather1",
+      "trigger": "CBPatherOfferDesc",
+      "conditions": "",
+      "script": "Highlight $bcb_dist $bcb_reward $bcb_days",
+      "text": "\"Ah, this one is a piece of work,\" $heOrShe brings up a case file. \"Luddic Path operative. Connected to a few bombings, piracy, the usual. $bcb_TargetHeOrShe is hiding out in the $bcb_systemName, that's a $bcb_dist light-year hop.\"\n\n\"A few of the local syndics pitched in, so the job's reward is $bcb_reward credits. You'd have $bcb_days days to take $bcb_targetHimOrHer out. Interested?\"",
+      "options": "",
+      "notes": ""
+    },
+    "CBPather1Aristo": {
+      "id": "CBPather1Aristo",
+      "trigger": "CBPatherOfferDesc",
+      "conditions": "$voice == aristo",
+      "script": "Highlight $bcb_dist $bcb_reward $bcb_days",
+      "text": "\"Ah, this one, yes,\" $heOrShe pulls up an intel file. \"An adherent of the so-called 'Luddic Path'. Believes we'd all be better off smashing our computers and living in caves or some nonsense. You wouldn't believe the damage they cause when they can bring themselves to use real technology to meet their goals. This one is hiding out in the $bcb_systemName, $bcb_dist light-years away, and has caused great personal offense.\"\n\n\"I shall provide a reward of $bcb_reward credits for taking care of this fanatic. You'd have $bcb_days days to complete the mission.\"",
+      "options": "",
+      "notes": ""
+    },
+    "CBPather2LuddicChurch": {
+      "id": "CBPather2LuddicChurch",
+      "trigger": "CBPatherOfferDesc",
+      "conditions": "$personFaction.id == luddic_church",
+      "script": "Highlight $bcb_dist $bcb_reward $bcb_days",
+      "text": "\"This one is a sensitive matter,\" $heOrShe goes quiet for a moment. \n\n\"One of our... former knights has broken their vows to join a sect of the so-called Luddic Path. A heretic recently confessed, confirming our intel on the betrayer. They're hiding out in the $bcb_systemName, $bcb_dist light-years from here.\"\n\n\"The Church has granted an indulgence for this execution in consideration of the heinous crimes and heretical acts committed in the name of the prophet. A recompense of $bcb_reward credits is offered as well. It would be expected that the job be complete within $bcb_days days. Do you accept?\"",
+      "options": "",
+      "notes": ""
+    },
+    "CBDeserter": {
+      "id": "CBDeserter",
+      "trigger": "CBDeserterOfferDesc",
+      "conditions": "",
+      "script": "Highlight $bcb_dist $bcb_reward $bcb_days",
+      "text": "\"I'd take this one on myself if I had a warfleet to command,\" $heOrShe makes an expression like $heOrShe bit into something sour, \"$bcb_targetName is a betrayer, a deserter from $thePersonFaction. An example has to be made. We know $bcb_targetHeOrShe is hiding out in the $bcb_systemName, which is $bcb_dist light-years from here.\"\n\n\"There's a reward of $bcb_reward credits and it'd need to be done within $bcb_days days. Are you up for it?\"",
+      "options": "",
+      "notes": ""
+    },
+    "CBDeserterSoldier": {
+      "id": "CBDeserterSoldier",
+      "trigger": "CBDeserterOfferDesc",
+      "conditions": "$voice == soldier",
+      "script": "Highlight $bcb_dist $bcb_reward $bcb_days",
+      "text": "\"This one I admit I would relish to take on myself if I was back in my fleet command days. A deserter, a mutineer,\" $heOrShe sneers, \"Call it what you like, a turncoat from $thePersonFaction is hiding out in the $bcb_systemName, just $bcb_dist light-years away.\"\n\n\"There's a reward of $bcb_reward credits and it'd need to be done within $bcb_days days. Are you up for putting down a traitor?\"",
+      "options": "",
+      "notes": ""
+    },
+    "CBDeserterFaithful": {
+      "id": "CBDeserterFaithful",
+      "trigger": "CBDeserterOfferDesc",
+      "conditions": "$voice == faithful",
+      "script": "Highlight $bcb_dist $bcb_days $bcb_reward",
+      "text": "\"This task troubles my soul.\" $Rank $personName looks more angry than troubled. $HeOrShe takes a deep breath. \"I must pray for forgiveness; wrath is unbecoming to spiritual health.\"\n\n\"Let me proceed. We have been betrayed; a turncoat from $thePersonFaction has stolen ships and spread mutiny. We have good intel that $bcb_targetHeOrShe is hiding in the $bcb_systemName, $bcb_dist light-years from here, awaiting some kind of rendezvous.\"\n\n\"They must be intercepted within $bcb_days days. Your payment would be $bcb_reward credits and my personal thanks. Will you perform this service?\"",
+      "options": "",
+      "notes": ""
+    },
+    "CBMerc": {
+      "id": "CBMerc",
+      "trigger": "CBMercOfferDesc",
+      "conditions": "",
+      "script": "Highlight $bcb_dist $bcb_reward $bcb_days",
+      "text": "\"This one,\" $heOrShe focuses the briefing, \"Is not for the faint of heart. An elite mercenary... well, you don't need to know the details. Let's just say $bcb_targetHeOrShe made the wrong people very, very unhappy. $bcb_TargetHeOrShe is hiding out in the $bcb_systemName - that's $bcb_dist light-years away.\"\n\n\"The reward is $bcb_reward credits - lots of hazard pay - and with good reason. Don't take $bcb_targetHimOrHer lightly. Time to complete is $bcb_days days.\" \n\n$HeOrShe looks at you with grim resolution. \"Just so you know, you'd not be the first to try this job. Never heard back from the other guy. There's no shame if you want to stay away from this one.\"",
+      "options": "",
+      "notes": ""
+    },
+    "CBRemnantPlus": {
+      "id": "CBRemnantPlus",
+      "trigger": "CBRemnantPlusOfferDesc",
+      "conditions": "",
+      "script": "Highlight $bcb_dist $bcb_reward",
+      "text": "\"I speak in strict confidence,\" $heOrShe looks sternly at you. \"A long range patrol spotted a fleet of Remnant drone warships in the $bcb_systemName, $bcb_dist light-years distant. That patrol didn't make it back.\"\n\n\"We did find an intel drop left by that patrol, and in it we found this.\" $Rank $personLastName pulls up a grainy image, little more than a silhouette in false color. An angular shape. \"It's unlike anything we've got on the AI War leftovers. Analysis shows no similarities in component profiles, so it's not even some kind of hack-job.\" With a swipe the $rank dismisses the image. \n\n\"Take it out. The reward is $bcb_reward credits. If that seems high, it's because you'd be dealing with something unusual. Unusual means risky, and STRATCOM thinks an unusual problem could use an unusual solution, thus-\" $heOrShe indicates you with an open palm. \"Are you in?\"",
+      "options": "",
+      "notes": ""
+    },
+    "ucbShowBounty": {
+      "id": "ucbShowBounty",
+      "trigger": "ucbShowBounty",
+      "conditions": "",
+      "script": "Call $ucb_ref showBountyDetail",
+      "text": "",
+      "options": "ucb_showIntel:Continue",
+      "notes": ""
+    },
+    "ucbShowBountyBar": {
+      "id": "ucbShowBountyBar",
+      "trigger": "ucbShowBounty",
+      "conditions": "$ucb_barEvent",
+      "script": "Call $ucb_ref showBountyDetail",
+      "text": "",
+      "options": "ucb_showIntelBar:Continue",
+      "notes": ""
+    },
+    "CBTrader": {
+      "id": "CBTrader",
+      "trigger": "CBTraderOfferDesc",
+      "conditions": "",
+      "script": "Highlight $bcb_dist $bcb_reward $bcb_days",
+      "text": "\"This job is for a trade fleet. The owner needs to receive a stern message.\" \n\n$HeOrShe pulls up what looks like an internal customs inspection order, with attached fleet disposition report. \"We've put in a word to a, ah, friendly officer in the customs department to hold them up for inspection in the $bcb_systemName, $bcb_dist light-years away.\" $HeOrShe smirks, \"Very convenient, that. Less convenient is the patrol on guard to ensure they don't leave too soon, so I'll leave it to you to figure out how to get around that little complication.\"\n\n\"You'll get $bcb_reward credits for taking them out. The time frame is tight - you've got at most $bcb_days days before they get around to the inspection, and then they'll get away. How's that sound?\"",
+      "options": "",
+      "notes": ""
+    },
+    "CBMercUW": {
+      "id": "CBMercUW",
+      "trigger": "CBMercUWOfferDesc",
+      "conditions": "",
+      "script": "Highlight $bcb_dist $bcb_reward $bcb_days",
+      "text": "$HeOrShe pulls up a blurry holo taken on a docking concourse. \"This particular mercenary has been causing a lot of problems for an operation a friend of mine is running. I'd like to see you solve my friend's problems... for good.\"\n\n$PersonName swipes the holo away and pulls up a sector map, \"We've set $bcb_targetHimOrHer up on a wild goose chase in the $bcb_systemName, only $bcb_dist light-years away. $bcb_TargetHeOrShe thinks $bcb_targetHeOrShe is tracking down a dead-drop of advanced weapons,\" $heOrShe smiles ruthlessly.\n\n\"I'm arranging this as a favor for my friend, and my friend has agreed to pay whoever takes the job $bcb_reward credits. Time to complete is $bcb_days days. Can you take care of it?\"",
+      "options": "",
+      "notes": ""
+    }
+  },
+  "callers": [
+    "MCBShowBounty",
+    "MCBShowBountyBar",
+    "ucbShowBounty",
+    "ucbShowBountyBar"
+  ],
+  "cases": {
+    "CBPirate": [
+      "CBPirateOfferDesc",
+      "generic",
+      "hegemony"
+    ],
+    "CBPather1": [
+      "CBPatherOfferDesc",
+      "generic",
+      "hegemony"
+    ],
+    "CBPather2LuddicChurch": [
+      "CBPatherOfferDesc",
+      "generic",
+      "luddic_church"
+    ],
+    "CBDeserter": [
+      "CBDeserterOfferDesc",
+      "generic",
+      "hegemony"
+    ],
+    "CBDeserterSoldier": [
+      "CBDeserterOfferDesc",
+      "soldier",
+      "hegemony"
+    ],
+    "CBDeserterFaithful": [
+      "CBDeserterOfferDesc",
+      "faithful",
+      "hegemony"
+    ],
+    "CBMerc": [
+      "CBMercOfferDesc",
+      "generic",
+      "hegemony"
+    ],
+    "CBRemnantPlus": [
+      "CBRemnantPlusOfferDesc",
+      "generic",
+      "hegemony"
+    ],
+    "CBTrader": [
+      "CBTraderOfferDesc",
+      "generic",
+      "hegemony"
+    ],
+    "CBMercUW": [
+      "CBMercUWOfferDesc",
+      "generic",
+      "hegemony"
+    ],
+    "CBPirateAristo": [
+      "CBPirateOfferDesc",
+      "aristo",
+      "hegemony"
+    ],
+    "CBPather1Aristo": [
+      "CBPatherOfferDesc",
+      "aristo",
+      "hegemony"
+    ]
+  },
+  "highlighted": {
+    "CBPirate": [
+      [
+        "variable",
+        "$bcb_dist"
+      ],
+      [
+        "variable",
+        "$bcb_reward"
+      ],
+      [
+        "variable",
+        "$bcb_days"
+      ]
+    ],
+    "CBPather1": [
+      [
+        "variable",
+        "$bcb_dist"
+      ],
+      [
+        "variable",
+        "$bcb_reward"
+      ],
+      [
+        "variable",
+        "$bcb_days"
+      ]
+    ],
+    "CBPather2LuddicChurch": [
+      [
+        "variable",
+        "$bcb_dist"
+      ],
+      [
+        "variable",
+        "$bcb_reward"
+      ],
+      [
+        "variable",
+        "$bcb_days"
+      ]
+    ],
+    "CBDeserter": [
+      [
+        "variable",
+        "$bcb_dist"
+      ],
+      [
+        "variable",
+        "$bcb_reward"
+      ],
+      [
+        "variable",
+        "$bcb_days"
+      ]
+    ],
+    "CBDeserterSoldier": [
+      [
+        "variable",
+        "$bcb_dist"
+      ],
+      [
+        "variable",
+        "$bcb_reward"
+      ],
+      [
+        "variable",
+        "$bcb_days"
+      ]
+    ],
+    "CBDeserterFaithful": [
+      [
+        "variable",
+        "$bcb_dist"
+      ],
+      [
+        "variable",
+        "$bcb_days"
+      ],
+      [
+        "variable",
+        "$bcb_reward"
+      ]
+    ],
+    "CBMerc": [
+      [
+        "variable",
+        "$bcb_dist"
+      ],
+      [
+        "variable",
+        "$bcb_reward"
+      ],
+      [
+        "variable",
+        "$bcb_days"
+      ]
+    ],
+    "CBRemnantPlus": [
+      [
+        "variable",
+        "$bcb_dist"
+      ],
+      [
+        "variable",
+        "$bcb_reward"
+      ]
+    ],
+    "CBTrader": [
+      [
+        "variable",
+        "$bcb_dist"
+      ],
+      [
+        "variable",
+        "$bcb_reward"
+      ],
+      [
+        "variable",
+        "$bcb_days"
+      ]
+    ],
+    "CBMercUW": [
+      [
+        "variable",
+        "$bcb_dist"
+      ],
+      [
+        "variable",
+        "$bcb_reward"
+      ],
+      [
+        "variable",
+        "$bcb_days"
+      ]
+    ]
+  }
+}

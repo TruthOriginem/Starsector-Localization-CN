@@ -1,0 +1,65 @@
+[
+  {
+    "index": 10218,
+    "key": "rules.csv#ZGRstartPitch9threat2OMKI$script",
+    "id": "ZGRstartPitch9threat2OMKI",
+    "source": "AddTextSmall \"Transferred 'Threat' encounter data\" highlight\n$global.gaveZGRthreatData = true\n$option = zgr_makePitch9threat3 0\nFireBest DialogOptionSelected",
+    "translation": "AddTextSmall \"已传输 '威胁' 的遭遇数据\" highlight\n$global.gaveZGRthreatData = true\n$option = zgr_makePitch9threat3 0\nFireBest DialogOptionSelected"
+  },
+  {
+    "index": 10226,
+    "key": "rules.csv#ZGRstartPitch9dweller2$script",
+    "id": "ZGRstartPitch9dweller2",
+    "source": "AddTextSmall \"Transferred anomalous encounter data\" highlight\n$global.gaveZGRdwellerData = true\n$option = zgr_makePitch9dweller3 0\nFireBest DialogOptionSelected",
+    "translation": "AddTextSmall \"已传输异常遭遇数据\" highlight\n$global.gaveZGRdwellerData = true\n$option = zgr_makePitch9dweller3 0\nFireBest DialogOptionSelected"
+  },
+  {
+    "index": 10332,
+    "key": "rules.csv#andradaOfficeServe2$script",
+    "id": "andradaOfficeServe2",
+    "source": "AddTextSmall \"Received \\\"Quotations from the Supreme Executor\\\"\" highlight\n$player.gotAndradaBook = true",
+    "translation": "AddTextSmall \"获得了 \\\"最高元首语录\\\"\" highlight\n$player.gotAndradaBook = true"
+  },
+  {
+    "index": 10612,
+    "key": "rules.csv#sdtuTraitorPatrolDefeated$script",
+    "id": "sdtuTraitorPatrolDefeated",
+    "source": "$global.sdtu_foughtDiktatPatrol = true\nAddTextSmall \"Arrested the 'traitor'\" highlight\n$global.sdtu_traitorPatrolSavedOfficer = true\nAddRemoveAnyItem WEAPONS gigacannon 1\nCall $entity.sdtu_ref makeUnimportant\nunset $entity.sdtu_interceptFleet\n$global.sdtu_meetHyder = true\nCall $global.sdtu_ref updateStage\nCall $global.sdtu_ref tryMakeHyderImportant",
+    "translation": "$global.sdtu_foughtDiktatPatrol = true\nAddTextSmall \"抓获了 '叛徒'。\" highlight\n$global.sdtu_traitorPatrolSavedOfficer = true\nAddRemoveAnyItem WEAPONS gigacannon 1\nCall $entity.sdtu_ref makeUnimportant\nunset $entity.sdtu_interceptFleet\n$global.sdtu_meetHyder = true\nCall $global.sdtu_ref updateStage\nCall $global.sdtu_ref tryMakeHyderImportant"
+  },
+  {
+    "index": 10771,
+    "key": "rules.csv#sdtuPostHyderPrisonerRespC3$script",
+    "id": "sdtuPostHyderPrisonerRespC3",
+    "source": "AdjustRepPerson macario VENGEFUL -1\nFireAll SDTUPostHyderReports\nAddTextSmall \"'Traitor' officer transferred to Sindrian Diktat INTSEC custody\" highlight",
+    "translation": "AdjustRepPerson macario VENGEFUL -1\nFireAll SDTUPostHyderReports\nAddTextSmall \"'叛国' 的军官被转交给 辛达强权 INTSEC 羁押\" highlight"
+  },
+  {
+    "index": 10834,
+    "key": "rules.csv#sdtuUmbraRaidFinishedB$script",
+    "id": "sdtuUmbraRaidFinishedB",
+    "source": "$global.sdtu_didUmbraRaid = true\nAddTextSmall \"Lion's Guard double agent extracted successfully\" highlight\nFireAll SDTUUmbraGotAgent",
+    "translation": "$global.sdtu_didUmbraRaid = true\nAddTextSmall \"成功救出了狮心卫队的双面特工\" highlight\nFireAll SDTUUmbraGotAgent"
+  },
+  {
+    "index": 10859,
+    "key": "rules.csv#sdtuUmbraAskAgentQM5$script",
+    "id": "sdtuUmbraAskAgentQM5",
+    "source": "EndConversation DO_NOT_FIRE\nAddTextSmall \"Lion's Guard double agent extracted successfully\" highlight\nFireAll SDTUUmbraGotAgent\nFireAll PopulateOptions\nShowDefaultVisual",
+    "translation": "EndConversation DO_NOT_FIRE\nAddTextSmall \"成功救出了狮心卫队的双面特工\" highlight\nFireAll SDTUUmbraGotAgent\nFireAll PopulateOptions\nShowDefaultVisual"
+  },
+  {
+    "index": 10900,
+    "key": "rules.csv#sdtuUmbraTrickVIPending2$script",
+    "id": "sdtuUmbraTrickVIPending2",
+    "source": "$global.sdtu_usedTrickToExtractAgent = true\nEndConversation DO_NOT_FIRE\nAddTextSmall \"Lion's Guard double agent extracted successfully\" highlight\nFireAll SDTUUmbraGotAgent\nFireAll PopulateOptions\nShowDefaultVisual",
+    "translation": "$global.sdtu_usedTrickToExtractAgent = true\nEndConversation DO_NOT_FIRE\nAddTextSmall \"成功救出了狮心卫队的双面特工\" highlight\nFireAll SDTUUmbraGotAgent\nFireAll PopulateOptions\nShowDefaultVisual"
+  },
+  {
+    "index": 10954,
+    "key": "rules.csv#sdtuCadenAgentMacarioSecondLie3b$script",
+    "id": "sdtuCadenAgentMacarioSecondLie3b",
+    "source": "AdjustRepActivePerson VENGEFUL -5\nAddTextSmall \"Blamed Macario for your lack of an agent to give up to Caden\" highlight",
+    "translation": "AdjustRepActivePerson VENGEFUL -5\nAddTextSmall \"将你没有可以交给 Caden 的特工的责任归咎于 Macario\" highlight"
+  }
+]
