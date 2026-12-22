@@ -5,8 +5,10 @@ from pathlib import Path
 from typing import cast
 from zipfile import ZipFile
 
-from para_tranz.config import EXPORTED_STRING_CONTEXT_PREFIX
-from para_tranz.jar_loader.class_file import JavaClassFile
+from para_tranz.jar_loader.class_file import (
+    EXPORTED_STRING_CONTEXT_PREFIX,
+    JavaClassFile,
+)
 from para_tranz.jar_loader.legacy_audit import LegacyWord, Load, audit
 from para_tranz.jar_loader.test.fixtures import make_class
 

@@ -10,10 +10,12 @@ from typing import TypedDict, cast
 from zipfile import ZipFile
 
 from para_tranz.config import (
-    EXPORTED_STRING_CONTEXT_PREFIX,
     ORIGINAL_TEXT_MATCH_IGNORE_WHITESPACE_CHARS,
 )
-from para_tranz.jar_loader.class_file import JavaClassFile
+from para_tranz.jar_loader.class_file import (
+    EXPORTED_STRING_CONTEXT_PREFIX,
+    JavaClassFile,
+)
 from para_tranz.jar_loader.constant_table import ConstantTable, Utf8Constant
 from para_tranz.utils.mapping import IncludeStringRule, JarMapItem
 

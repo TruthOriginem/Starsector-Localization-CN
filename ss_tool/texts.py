@@ -4,6 +4,7 @@ import json
 from collections import defaultdict
 from pathlib import Path, PurePosixPath
 
+from para_tranz.config import text_context
 from para_tranz.csv_loader.csv_file import CsvFile
 from para_tranz.java_loader.java_file import JavaSourceFile
 from para_tranz.json_loader.json_file import JsonFile, _parse_path_segments
@@ -278,6 +279,6 @@ def export_texts(repo: Path, game: Path, localization: Path, dest: Path) -> None
                 entry.translation = previous.translation
             else:
                 entry.translation = rendered
-            entry.stage, entry.context = previous.stage, previous.context
+            entry.stage, entry.context = previous.stage, text_context(previous.context)
             strings.append(entry)
         DataFile.write_json_strings(dest / name, strings)

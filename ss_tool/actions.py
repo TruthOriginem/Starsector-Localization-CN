@@ -134,6 +134,7 @@ def run(command: str, **options) -> int:
                 for jar in jars.TRANSLATABLE:
                     name = jar.removesuffix('.jar') + '.json'
                     shutil.copy2(snapshot / name, dest / name)
+                jars.refresh_contexts(repo, dest, work / 'jars')
                 target = (
                     options.get('output')
                     or repo / 'build' / f'export-{uuid4().hex[:8]}'

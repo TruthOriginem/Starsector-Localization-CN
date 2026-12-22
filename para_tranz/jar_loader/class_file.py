@@ -6,8 +6,6 @@ from pathlib import Path, PurePosixPath
 from typing import Dict, List, Optional, Tuple
 
 from para_tranz.config import (
-    EXPORTED_STRING_CONTEXT_PREFIX,
-    EXPORTED_STRING_CONTEXT_PREFIX_PREFIX,
     IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS,
     MAGIC,
     MAX_CLASS_VER,
@@ -26,6 +24,10 @@ from para_tranz.utils.util import (
     make_logger,
     should_write_translation,
 )
+
+# 旧常量池格式仅供历史对账，不能用当前 v3 的绑定格式标识。
+EXPORTED_STRING_CONTEXT_PREFIX_PREFIX = '版本：0.98.5a-RC10 词条格式：v2'
+EXPORTED_STRING_CONTEXT_PREFIX = f'{EXPORTED_STRING_CONTEXT_PREFIX_PREFIX}\n'
 
 
 @dataclass(frozen=True)

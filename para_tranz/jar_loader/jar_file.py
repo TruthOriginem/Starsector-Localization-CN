@@ -7,12 +7,14 @@ from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Union
 
 from para_tranz.config import (
-    EXPORTED_STRING_CONTEXT_PREFIX_PREFIX,
     IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS,
     ORIGINAL_PATH,
     TRANSLATION_PATH,
 )
-from para_tranz.jar_loader.class_file import JavaClassFile
+from para_tranz.jar_loader.class_file import (
+    EXPORTED_STRING_CONTEXT_PREFIX_PREFIX,
+    JavaClassFile,
+)
 from para_tranz.utils.mapping import JarMapItem
 from para_tranz.utils.util import DataFile, String, make_logger, relative_path
 

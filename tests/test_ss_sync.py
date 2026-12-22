@@ -789,6 +789,10 @@ class SyncTests(unittest.TestCase):
             [row['key'] for row in synced_csv], ['abilities.csv#burn$name']
         )
         self.assertEqual(synced_csv[0]['translation'], '紧急推进')
+        self.assertEqual(
+            synced_csv[0]['context'],
+            '版本：0.98.5a-RC10/v3\n文件：abilities.csv\n行：00004',
+        )
 
         # 同步产物同样可直接通过 migration.export_active 完整性校验
         self.assertEqual(

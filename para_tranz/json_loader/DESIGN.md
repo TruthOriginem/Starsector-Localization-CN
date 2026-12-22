@@ -130,6 +130,6 @@
 - 数组下标从 0 开始
 - value 以 `$` 开头的模板字符串（如 `$sender`）→ 跳过（不可翻译）
 - 生成的词条 key 长度超过 `MAX_STRING_KEY_LENGTH`（256）→ 抛出异常（`config.py` 中定义）
-- 词条 `context` 字段格式：`{EXPORTED_STRING_CONTEXT_PREFIX}{文件名}$.{json路径}`
-  - 示例：`版本：0.98-RC8 词条格式：v2\nbattle_objectives.json$.nav_buoy.name`
+- 词条 `context` 字段格式：`{EXPORTED_STRING_CONTEXT_PREFIX}源文件：{路径}\n数据路径：{JSON 路径}`
+  - 示例：`版本：0.98.5a-RC10/v3\n源文件：battle_objectives.json\n数据路径：$.nav_buoy.name`
   - `EXPORTED_STRING_CONTEXT_PREFIX` 已包含末尾换行，直接拼接即可

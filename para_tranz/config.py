@@ -1,6 +1,9 @@
 import logging
 import os
+import re
 from pathlib import Path
+
+from ss_tool.stock import GAME_VERSION
 
 # [日志输出]
 LOG_LEVEL = logging.INFO
@@ -22,7 +25,7 @@ ENABLED_LOADERS = ['jar', 'csv', 'json', 'txt', 'java']
 # 在导出字符串时是否覆盖已导出字符串的翻译stage状态
 OVERRIDE_STRING_STATUS = False
 # 导出词条上下文前缀文本
-EXPORTED_STRING_CONTEXT_PREFIX_PREFIX = '版本：0.98.5a-RC10 词条格式：v2'
+EXPORTED_STRING_CONTEXT_PREFIX_PREFIX = f'版本：{GAME_VERSION}/v3'
 EXPORTED_STRING_CONTEXT_PREFIX = f'{EXPORTED_STRING_CONTEXT_PREFIX_PREFIX}\n'
 # 在将译文写回游戏文件时，是否跳过上下文前缀与当前上下文前缀不匹配的译文
 IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS = True
@@ -42,6 +45,20 @@ UPDATE_STRING_ALLOW_EMPTY_TRANSLATION = True
 # [csv_loader 配置]
 # 在将译文写回csv文件时，是否删除原文为空的译文
 REMOVE_TRANSLATION_WHEN_ORIGINAL_IS_EMPTY = True
+
+
+_VERSION_LINE = re.compile(
+    r'版本：[0-9]+(?:\.[0-9]+)+[a-z]?(?:-RC[0-9]+)?(?: 词条格式：v2|/v3)'
+)
+
+
+def text_context(context: str) -> str:
+    """只更新有效非 Jar 词条的版本行，保留来源、换行和人工附注。"""
+    first, _, _ = context.partition('\n')
+    header = first.removesuffix('\r')
+    if _VERSION_LINE.fullmatch(header):
+        return EXPORTED_STRING_CONTEXT_PREFIX_PREFIX + context[len(header) :]
+    return EXPORTED_STRING_CONTEXT_PREFIX_PREFIX + ('\n' + context if context else '')
 
 
 # [ParaTranz 平台配置]

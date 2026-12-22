@@ -7,7 +7,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from para_tranz.config import EXPORTED_STRING_CONTEXT_PREFIX
+from para_tranz.jar_loader.class_file import EXPORTED_STRING_CONTEXT_PREFIX
 from para_tranz.jar_loader.constant_table import ConstantTable
 from para_tranz.jar_loader.jar_file import JavaJarFile
 from para_tranz.jar_loader.test.fixtures import make_class

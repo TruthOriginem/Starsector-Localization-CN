@@ -83,7 +83,7 @@ class TextsTest(unittest.TestCase):
             entry = json.loads(path.read_text(encoding='utf-8'))[0]
             self.assertEqual(
                 (entry['translation'], entry['stage'], entry['context']),
-                ('你好', 0, '保留备注'),
+                ('你好', 0, '版本：0.98.5a-RC10/v3\n保留备注'),
             )
 
     def test_stock_quotes_survive_fallback_but_translated_quotes_are_rejected(self):
@@ -132,7 +132,9 @@ class TextsTest(unittest.TestCase):
                         entries = json.loads(path.read_text(encoding='utf-8'))
                         for entry in entries:
                             entry.update(
-                                translation=translation, stage=stage, context='备注'
+                                translation=translation,
+                                stage=stage,
+                                context='版本：0.98.5a-RC10/v3\n备注',
                             )
                         path.write_text(
                             json.dumps(entries, ensure_ascii=False), encoding='utf-8'
@@ -173,6 +175,24 @@ class TextsTest(unittest.TestCase):
                         )
                         expected = json.loads(path.read_text(encoding='utf-8'))
                         self.assertEqual(actual, expected)
+
+    def test_v3_context_across_loaders_preserves_source_and_notes(self):
+        header = '版本：0.98.5a-RC10/v3'
+        expected = {}
+        for path in self.snapshot.rglob('*.json'):
+            (row,) = json.loads(path.read_text(encoding='utf-8'))
+            first, source = row['context'].split('\n', 1)
+            self.assertEqual(first, header)
+            tail = '\r\n' + source + '\n备注：保留下一行\n版本：0.98-RC8 词条格式：v2'
+            row['context'] = '版本：0.98.5a-RC10 词条格式：v2' + tail
+            path.write_text(json.dumps([row]), encoding='utf-8')
+            expected[path.relative_to(self.snapshot)] = header + tail
+        render_texts(self.repo, self.game, self.snapshot, self.dest)
+        out = self.root / 'export'
+        export_texts(self.repo, self.game, self.dest, out)
+        for rel, context in expected.items():
+            (row,) = json.loads((out / rel).read_text(encoding='utf-8'))
+            self.assertEqual(row['context'], context)
 
     def test_export_rejects_snapshot_drift(self):
         path = self.snapshot / 'text.json'

@@ -145,10 +145,13 @@ class ActionsTests(unittest.TestCase):
 
         with (
             patch.object(jars, 'validate_jars'),
+            patch.object(jars, 'refresh_contexts') as refresh,
             patch.object(texts, 'export_texts', export),
         ):
             target = self.root / '导出'
             actions.run('export', output=target)
+            refresh.assert_called_once()
+            self.assertNotEqual(refresh.call_args.args[1], self.snapshot)
             self.assertEqual(len(list(target.glob('*.json'))), 3)
             for bad in (
                 target,

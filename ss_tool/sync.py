@@ -13,6 +13,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
+from para_tranz.config import text_context
 from ss_tool.cli import VERSION
 from ss_tool.files import (
     collect_files,
@@ -176,7 +177,10 @@ def _validate_and_filter_file(
                 raise ValueError(f'{rel}: 当前有效词条不应标记为退役：{key!r}')
             if row['original'] != expected[key]:
                 raise ValueError(f'{rel}: 词条原文与当前清单不匹配：{key!r}')
-            active_rows.append(dict(row))
+            active = dict(row)
+            if rel.startswith('data/'):
+                active['context'] = text_context(context)
+            active_rows.append(active)
         elif not retired_old:
             if expected is None:
                 raise ValueError(f'意外文件 {rel} 包含未退役或版本无效的词条：{key!r}')

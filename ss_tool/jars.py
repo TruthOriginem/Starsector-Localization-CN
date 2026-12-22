@@ -234,7 +234,7 @@ def validate_jars(repo: Path, snapshot: Path, work: Path) -> None:
 
 
 def refresh_contexts(repo: Path, snapshot: Path, work: Path) -> None:
-    """仅用于 sync 的暂存目录，复用刚校验过的完整清单。"""
+    """仅在同步或导出的暂存目录刷新上下文，复用刚校验过的完整清单。"""
     for jar in TRANSLATABLE:
         path = snapshot / f'{jar.removesuffix(".jar")}.json'
         if not path.is_file():

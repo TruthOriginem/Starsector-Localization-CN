@@ -7,8 +7,8 @@ from pathlib import Path
 from typing import TypedDict
 from unittest.mock import patch
 
-from para_tranz.config import EXPORTED_STRING_CONTEXT_PREFIX
 from para_tranz.jar_loader import jar_file
+from para_tranz.jar_loader.class_file import EXPORTED_STRING_CONTEXT_PREFIX
 from para_tranz.jar_loader.constant_table import ConstantTable
 from para_tranz.jar_loader.test.fixtures import make_class
 from para_tranz.utils.mapping import ClassFileMapItem, JarMapItem
