@@ -8,9 +8,11 @@ import unittest
 import warnings
 import zipfile
 from collections.abc import Sequence
+from email.message import Message
 from pathlib import Path
 from typing import Any
 from unittest import mock
+from urllib.error import HTTPError
 
 from para_tranz.utils import paratranz_api
 from ss_tool import migration as ss_migration
@@ -979,6 +981,41 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(_read_tree(self.repo / 'para_tranz' / 'output'), before_out)
         self.assertFalse((self.repo / 'localization').exists())
 
+    def test_pinned_project_and_fresh_artifact(self):
+        api = paratranz_api
+        with (
+            mock.patch.object(api, '_project_id', return_value=21794),
+            mock.patch.object(api, '_api_key', return_value='test'),
+            mock.patch.object(api, '_request') as request,
+            mock.patch.object(api, 'urlopen') as download,
+            mock.patch.object(api, '_extract_zip'),
+            mock.patch.object(api.time, 'sleep'),
+        ):
+            with self.assertRaisesRegex(ValueError, '不一致'):
+                api.download_paratranz_export(self.repo, project=3489)
+            request.assert_not_called()
+            request.side_effect = HTTPError('test', 403, 'no', Message(), None)
+            with self.assertRaisesRegex(ValueError, '未使用旧包'):
+                api.download_paratranz_export(self.repo, project=21794)
+            download.assert_not_called()
+            job = dict(project=21794, createdAt='2026-01-01T00:00:03Z')
+            request.side_effect = [
+                job,
+                dict(results=[dict(job, id=1, createdAt='2026-01-01T00:00:00Z')]),
+                dict(results=[dict(job, id=2)]),
+            ]
+            api.download_paratranz_export(self.repo, project=21794)
+            req = download.call_args.args[0]
+            self.assertTrue(
+                req.full_url.endswith('/projects/21794/artifacts/download?id=2')
+            )
+            self.assertNotIn('Authorization', req.headers)
+            self.assertEqual(req.unredirected_hdrs['Authorization'], 'Bearer test')
+            request.side_effect = [job, dict(job, id=3, project=3489)]
+            with self.assertRaisesRegex(ValueError, '不符'):
+                api.download_paratranz_export(self.repo, project=21794)
+            download.assert_called_once()
+
     def test_importing_paratranz_api_does_not_read_env(self) -> None:
         import importlib
 
@@ -995,7 +1032,8 @@ class SyncTests(unittest.TestCase):
         before_out = _read_tree(self.repo / 'para_tranz' / 'output')
         before_loc = _read_tree(self.repo / 'localization')
 
-        def fake_download(dest: Path | None = None) -> bool:
+        def fake_download(dest: Path | None = None, *, project=None) -> bool:
+            self.assertIsNone(project)
             assert dest is not None
             self.assertNotEqual(
                 dest.resolve(), (self.repo / 'para_tranz' / 'output').resolve()

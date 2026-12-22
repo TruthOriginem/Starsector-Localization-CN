@@ -90,6 +90,11 @@ def _deliver(repo: Path, game: Path, command: str, work: Path, options: dict) ->
     output = work / 'result'
     if command == 'package':
         output.mkdir()
+        label = '完整汉化版' if full else '独立汉化包'
+        print(
+            f'已构建 {len(builds)} 款字体，正在生成{label}（{options["format"]}）…',
+            flush=True,
+        )
         packages.package(
             repo, game, builds, output, full=full, format=options['format']
         )
@@ -101,7 +106,13 @@ def _deliver(repo: Path, game: Path, command: str, work: Path, options: dict) ->
         parent = repo / 'build'
     if build.ensure_clean(repo) != commit:
         raise ValueError('构建期间 Git 提交发生变化')
-    _publish(output, parent / f'{commit[:10]}-{uuid4().hex[:8]}', game)
+    dest = parent / f'{commit[:10]}-{uuid4().hex[:8]}'
+    _publish(output, dest, game)
+    if command == 'package':
+        for item in sorted(dest.rglob('*')):
+            if item.is_file():
+                size = item.stat().st_size / 1024**2
+                print(f'  {item.relative_to(dest)}（{size:.1f} MiB）')
 
 
 def run(command: str, **options) -> int:
@@ -118,7 +129,10 @@ def run(command: str, **options) -> int:
         return 0
     if command not in ('build', 'package'):
         _verify(repo, game, command, options.get('full', False))
-    if command == 'check':
+    if command == 'extract':
+        with tempfile.TemporaryDirectory(dir=files.temporary_root(repo, game)) as tmp:
+            jars.extract_entry(repo, snapshot, Path(tmp), options['key'])
+    elif command == 'check':
         print(f'原版校验通过：{stock.GAME_VERSION}')
     elif command == 'sync':
         from ss_tool.sync import sync
@@ -126,8 +140,14 @@ def run(command: str, **options) -> int:
         source = options.get('from_dir')
         if source is not None and not source.strip():
             raise ValueError('请指定离线词条目录')
-        sync(repo, game, Path(source) if source is not None else None)
-        print('词条与汉化文本已同步。')
+        if source is None:
+            sync(repo, game, project=options.get('project'))
+        else:
+            sync(repo, game, Path(source))
+        print(
+            f'已同步至 {snapshot} 和 {repo / "localization"}。'
+            '请检查两处 git diff，提交后再打包。'
+        )
     elif command in ('export', 'build', 'package'):
         temp = files.temporary_root(repo, game)
         with tempfile.TemporaryDirectory(prefix='ss-', dir=temp) as tmp:

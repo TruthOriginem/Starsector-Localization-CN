@@ -18,7 +18,7 @@ from para_tranz.jar_loader.v3_snapshot import (
     import_snapshots,
 )
 from ss_tool import texts, unidentified_vessel
-from ss_tool.files import temporary_root, unique_members
+from ss_tool.files import collect_files, temporary_root, unique_members
 from ss_tool.stock import GAME_VERSION, PLATFORM
 
 TRANSLATABLE = ('starfarer.api.jar', 'starfarer_obf.jar')
@@ -120,9 +120,17 @@ def _run_java(
         raise RuntimeError('无法运行 Maven，请检查 Java 和 Maven') from exc
     # 构建时会再次检查同一份计划，只在首次校验时报告排版提示。
     if main == 'SnapshotPlanCheck':
-        for line in dict.fromkeys(result.stdout.splitlines()):
-            if line.startswith('SS_WARN: '):
-                print('警告：' + line.removeprefix('SS_WARN: '), file=sys.stderr)
+        messages = [
+            line.removeprefix('SS_WARN: ')
+            for line in dict.fromkeys(result.stdout.splitlines())
+            if line.startswith('SS_WARN: ')
+        ]
+        for message in messages:
+            print('警告：' + message, file=sys.stderr)
+        if len(messages) > 1:
+            print(
+                f'Jar 排版提示共 {len(messages)} 条，详情见上方警告。', file=sys.stderr
+            )
     if result.returncode:
         # 工作目录会在失败时清理，将诊断单独留在系统临时目录。
         with tempfile.NamedTemporaryFile(
@@ -231,6 +239,77 @@ def validate_jars(repo: Path, snapshot: Path, work: Path) -> None:
         )
     except (OSError, ValueError) as exc:
         raise ValueError(f'Jar 快照校验失败：{exc}') from exc
+
+
+def extract_entry(repo: Path, snapshot: Path, work: Path, key: str) -> None:
+    """只补一个经映射审核的新键，不根据相似原文推断身份，也不带入草稿。"""
+    from para_tranz.config import CONTEXT_HEADER
+
+    jar = key.partition('#')[0]
+    if jar not in TRANSLATABLE or not re.fullmatch(r'[^#]+#[0-9]{6}', key):
+        raise ValueError('请提供有效的 Jar 键，例如 starfarer_obf.jar#005106')
+    name = jar.removesuffix('.jar') + '.json'
+    files = collect_files(snapshot, '有效快照')
+    if name not in files:
+        raise ValueError(f'本地缺少 {name}，请先准备当前版本的完整快照')
+    path = files[name]
+    before = path.read_bytes()
+    rows = json.loads(before.decode('utf-8'), object_pairs_hook=unique_members)
+    if (
+        not isinstance(rows, list)
+        or not rows
+        or any(
+            not isinstance(r, dict)
+            or not isinstance(r.get('context'), str)
+            or r['context'].split('\n', 1)[0].rstrip('\r') != CONTEXT_HEADER
+            for r in rows
+        )
+    ):
+        raise ValueError(f'{name} 不是当前版本的有效快照，请先核对版本')
+    if any(r.get('key') == key for r in rows):
+        raise ValueError(
+            f'本地已存在 {key}，不会覆盖；如需预览上传，请用 ss entries add'
+        )
+    data = repo / 'para_tranz/jar_v3'
+    manifest = work / 'catalog.tsv'
+    merge_manifest(
+        data / 'stable' / f'{jar}.tsv',
+        data / 'bindings' / _VERSION / 'post-display' / f'{jar}.tsv',
+        manifest,
+    )
+    empty = work / 'empty.json'
+    export_snapshot(
+        manifest,
+        empty,
+        reference_version=GAME_VERSION,
+        mappings=repo / 'jar_pre_processing/mappings',
+    )
+    candidates = {r['key']: r for r in json.loads(empty.read_text(encoding='utf-8'))}
+    if key not in candidates:
+        raise ValueError(f'未找到 {key}，请先审核并补齐稳定清单、绑定和编号账本')
+    target = candidates[key]
+    if not target['original'].strip():
+        raise ValueError('新增词条原文不能为空白')
+    print(f'正在校验新增键 {key}、完整 Jar 清单和跨包依赖…', flush=True)
+    staged = work / 'snapshot'
+    shutil.copytree(snapshot, staged)
+    rows.append(target)
+    (staged / name).write_text(
+        json.dumps(rows, ensure_ascii=False, indent=4), encoding='utf-8', newline='\n'
+    )
+    validate_jars(repo, staged, work / 'check')
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        pending = Path(tmp) / name
+        shutil.copyfile(staged / name, pending)
+        if path.read_bytes() != before:
+            raise ValueError('校验期间快照已变化，未覆盖，请核对后再提取')
+        pending.replace(path)
+    print(f'本地已补入状态 0 空译，未访问平台：{path}')
+    print(f'原文（含空白）：{json.dumps(target["original"], ensure_ascii=False)}')
+    print(
+        f'核对后可预览上传：ss entries add --file {name} --key "{key}" '
+        '--project <项目ID> --journal <新目录>'
+    )
 
 
 def refresh_contexts(repo: Path, snapshot: Path, work: Path) -> None:

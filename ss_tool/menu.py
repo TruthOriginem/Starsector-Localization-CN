@@ -55,6 +55,7 @@ def select_action():
                 ('4', '构建并打包', 'package'),
                 ('5', '校验原版文件', 'check'),
                 ('6', '搜索字符串', 'search'),
+                ('7', '按已审核的 Jar 映射补一条本地空译', 'extract'),
             ],
         )
         if command is None:
@@ -87,6 +88,11 @@ def select_action():
             if full is None:
                 continue
             return command, {'full': full}
+        if command == 'extract':
+            key = input('新 Jar 键（写入本地快照，不上传；留空返回）：').strip()
+            if not key:
+                continue
+            return command, {'key': key}
         if command == 'search':
             query = input('搜索内容（留空返回）：').strip()
             if not query:
@@ -94,7 +100,7 @@ def select_action():
             return command, {'query': query}
         if command == 'sync':
             mode = _choose(
-                '选择来源',
+                '选择来源（校验通过后将更新本地快照和汉化文本）',
                 [('1', '离线目录', 'offline'), ('2', '从 ParaTranz 下载', 'online')],
             )
             if mode is None:

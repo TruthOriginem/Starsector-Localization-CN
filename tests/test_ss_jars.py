@@ -1,6 +1,7 @@
 import io
 import json
 import os
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,7 +9,13 @@ from unittest.mock import patch
 
 from para_tranz.jar_loader.v3_catalog import merge_manifest
 from para_tranz.jar_loader.v3_snapshot import export_snapshot
-from ss_tool.jars import _check_numbering, _run_java, build_jars, validate_jars
+from ss_tool.jars import (
+    _check_numbering,
+    _run_java,
+    build_jars,
+    extract_entry,
+    validate_jars,
+)
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -268,6 +275,42 @@ class JarAdapterTest(unittest.TestCase):
                 self.assertEqual(
                     written, {independent} if pending else story | {independent}
                 )
+
+    def test_extract_only_one_missing_mapping_keep_local_draft_and_notes(self):
+        snap = self.root / 'extract-snapshot'
+        shutil.copytree(self.snapshot, snap)
+        path = snap / 'starfarer_obf.json'
+        rows = json.loads(path.read_bytes())
+        new = rows.pop()
+        rows[0]['context'] += '\n人工附注'
+        rows[0]['translation'] = '保留草稿'
+        path.write_text(json.dumps(rows), encoding='utf-8')
+        before = path.read_bytes()
+
+        def run(key):
+            with tempfile.TemporaryDirectory(dir=self.root) as tmp:
+                extract_entry(REPO, snap, Path(tmp), key)
+
+        with (
+            patch('ss_tool.jars._run_java', side_effect=RuntimeError('验证中断')),
+            self.assertRaisesRegex(RuntimeError, '验证中断'),
+        ):
+            run(new['key'])
+        self.assertEqual(before, path.read_bytes())
+        with patch('ss_tool.jars._run_java') as java:
+            run(new['key'])
+            java.assert_called_once()
+        result = path.read_bytes()
+        self.assertEqual(json.loads(result), rows + [new])
+        for key in [new['key'], 'starfarer_obf.jar#999999', '../x.jar#000001']:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                run(key)
+        self.assertEqual(result, path.read_bytes())
+        path.write_text(json.dumps(rows[:-1]), encoding='utf-8')
+        with patch('ss_tool.jars._run_java') as java, self.assertRaises(ValueError):
+            run(new['key'])
+        java.assert_not_called()
+        self.assertEqual(json.loads(path.read_bytes()), rows[:-1])
 
     def test_validate_checks_both_plans(self):
         with patch('ss_tool.jars._run_java') as java:

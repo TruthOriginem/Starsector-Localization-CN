@@ -44,6 +44,16 @@ class CliTests(unittest.TestCase):
     def test_dispatch_options(self):
         cases = [
             (['sync'], 'sync', {'from_dir': None}),
+            (
+                ['sync', '--project', '21794'],
+                'sync',
+                {'from_dir': None, 'project': 21794},
+            ),
+            (
+                ['extract', '--key', 'starfarer_obf.jar#005106'],
+                'extract',
+                {'key': 'starfarer_obf.jar#005106'},
+            ),
             (['sync', '--from-dir', 'snapshot'], 'sync', {'from_dir': 'snapshot'}),
             (['export', '--output', 'out'], 'export', {'output': 'out'}),
             (['build'], 'build', {'font': 'all'}),
@@ -69,7 +79,13 @@ class CliTests(unittest.TestCase):
         self.assertFalse(self.calls)
 
     def test_missing_query_and_invalid_options(self):
-        for argv in (['search'], ['build', '--full'], ['package', '--font', 'other']):
+        for argv in (
+            ['search'],
+            ['build', '--full'],
+            ['package', '--font', 'other'],
+            ['sync', '--project', '21794', '--from-dir', 'tmp'],
+            ['extract'],
+        ):
             with self.subTest(argv=argv), contextlib.redirect_stderr(io.StringIO()):
                 with self.assertRaises(SystemExit) as raised:
                     cli.main(argv)
@@ -90,6 +106,14 @@ class CliTests(unittest.TestCase):
         )
         self.assertIn('操作完成', output)
         self.assertNotIn('\x1b[', output)
+
+    def test_menu_extract(self):
+        result, output, _ = self.invoke(
+            [], input_text='7\nstarfarer_obf.jar#005106\n0\n', tty=True
+        )
+        self.assertEqual(result, 0)
+        self.assertIn('不上传', output)
+        self.assertEqual(self.calls, [('extract', {'key': 'starfarer_obf.jar#005106'})])
 
     def test_menu_cancel_and_eof(self):
         self.assertEqual(self.invoke([], input_text='3\n0\n0\n', tty=True)[0], 0)
