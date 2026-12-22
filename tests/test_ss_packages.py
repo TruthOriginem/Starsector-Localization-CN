@@ -105,7 +105,7 @@ class PackagesTest(unittest.TestCase):
 
     def test_failure_removes_outputs(self):
         with mock.patch.object(
-            packages.preview_inno, 'build_exe', side_effect=RuntimeError('失败')
+            packages.installer, 'build_exe', side_effect=RuntimeError('失败')
         ):
             with self.assertRaises(RuntimeError):
                 packages.package(REPO, self.game, self.builds, self.dest, format='all')
@@ -113,7 +113,7 @@ class PackagesTest(unittest.TestCase):
 
     def test_real_compiler_without_running_installers(self):
         try:
-            packages.make_exe.find_iscc()
+            packages.installer.find_iscc()
         except RuntimeError:
             self.skipTest('未安装 Inno Setup 6')
         for full in (False, True):

@@ -61,14 +61,14 @@ public final class OrdinaryShadowMain {
     }
 
     public static void main(String[] args) throws IOException {
-        require(args.length == 4, "usage: patched.jar rc9.tiny writes.tsv new-temp-output.jar");
+        require(args.length == 4, "usage: patched.jar display.tiny writes.tsv new-temp-output.jar");
         run(Path.of(args[0]), Path.of(args[1]), Path.of(args[2]), Path.of(args[3]));
     }
 
     static int run(Path input, Path tiny, Path manifest, Path output) throws IOException {
         var jar = input.toRealPath().getFileName().toString();
         var plan = readManifest(tiny, manifest, jar);
-        Rc9WriteDependencies.requireStandalone(plan);
+        WriteDependencies.requireStandalone(plan);
         return apply(input, plan, output);
     }
 

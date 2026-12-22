@@ -223,7 +223,7 @@ class LocatedStringRegexDisplayPatchTest {
                 () -> OrdinaryShadowMain.readManifest(Path.of(tinyPath), invalidApi, "starfarer.api.jar"));
         Files.copy(Path.of(obfWritesPath), rejectWritesDir.resolve("starfarer_obf.jar.writes.tsv"));
         Path rejectRelease = temp.resolve("reject-release");
-        assertThrows(IllegalArgumentException.class, () -> Rc9BuildMain.run(
+        assertThrows(IllegalArgumentException.class, () -> BuildMain.run(
                 stockDir, mappingsRoot.resolve("structure"), Path.of(tinyPath), obfTiny, rejectWritesDir, rejectRelease));
         assertFalse(Files.exists(rejectRelease));
 
@@ -232,7 +232,7 @@ class LocatedStringRegexDisplayPatchTest {
         Files.copy(Path.of(writesPath), acceptWritesDir.resolve("starfarer.api.jar.writes.tsv"));
         Files.copy(Path.of(obfWritesPath), acceptWritesDir.resolve("starfarer_obf.jar.writes.tsv"));
         Path acceptRelease = temp.resolve("accept-release");
-        Rc9BuildMain.run(
+        BuildMain.run(
                 stockDir, mappingsRoot.resolve("structure"), Path.of(tinyPath), obfTiny, acceptWritesDir, acceptRelease);
         Path outAccept = acceptRelease.resolve("starfarer.api.jar");
         assertTrue(Files.isRegularFile(outAccept));

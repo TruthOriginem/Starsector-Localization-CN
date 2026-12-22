@@ -1,12 +1,11 @@
 import re
 from ast import literal_eval
-from dataclasses import asdict
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence, Set, Tuple, Union
+from typing import Dict, List, Set, Tuple, Union
 
 from para_tranz.config import (
+    CONTEXT_HEADER,
     EXPORTED_STRING_CONTEXT_PREFIX,
-    EXPORTED_STRING_CONTEXT_PREFIX_PREFIX,
     IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS,
     REMOVE_TRANSLATION_WHEN_ORIGINAL_IS_EMPTY,
 )
@@ -19,7 +18,6 @@ from para_tranz.csv_loader.csv_util import (
     rules_csv_find_text_highlight_targets_adjacent_to_non_space,
     rules_csv_max_highlight_commands_per_paragraph,
 )
-from para_tranz.utils.mapping import PARA_TRANZ_MAP, CsvMapItem
 from para_tranz.utils.util import (
     DataFile,
     String,
@@ -39,8 +37,8 @@ class CsvFile(DataFile):
         path: Path,
         id_column_name: Union[str, List[str]],
         text_column_names: Set[str],
-        original_path: Optional[Path] = None,
-        translation_path: Optional[Path] = None,
+        original_path: Path,
+        translation_path: Path,
         type: str = 'csv',
     ):
         super().__init__(path, type, original_path, translation_path)
@@ -113,7 +111,7 @@ class CsvFile(DataFile):
             # 如果行ID是普通字符串，则转换为单元素元组，否则转换为元组
             row_id = literal_eval(row_id_str) if ',' in row_id_str else (row_id_str,)
             if IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS and not s.context.startswith(
-                EXPORTED_STRING_CONTEXT_PREFIX_PREFIX
+                CONTEXT_HEADER
             ):
                 self.logger.debug(
                     f'文件 {self.path} 中词条 key={s.key} 的上下文前缀与当前上下文前缀'
@@ -427,41 +425,6 @@ class CsvFile(DataFile):
                 id_data[row_id] = row
             data.append(row)
         return columns, data, id_data
-
-    @classmethod
-    def load_files_from_config(cls) -> Sequence['CsvFile']:
-        """
-        根据 para_tranz_map.json 设置，批量读取原文、译文csv文件
-        :return: CsvFile文件对象列表
-
-        para_tranz_map.json 的格式如下：
-        [
-            {
-                "path": "csv文件路径，使用'/'作分隔符.csv",
-                "id_column_name": "csv中作为id的列名",
-                "text_column_names": [
-                  "需要翻译列的列名1",
-                  "需要翻译列的列名2"
-                ]
-            },
-            {
-                "path": "csv文件路径，使用'/'作分隔符.csv",
-                "id_column_name": ["作为id的列名1", "作为id的列名2"],
-                "text_column_names": [
-                  "需要翻译列的列名1",
-                  "需要翻译列的列名2"
-                ]
-            }
-        ]
-        """
-        cls.logger.info('开始读取游戏csv数据')
-        files = [
-            cls(**asdict(item))
-            for item in PARA_TRANZ_MAP
-            if isinstance(item, CsvMapItem)
-        ]
-        cls.logger.info('游戏csv数据读取完成')
-        return files
 
     # 根据行ID，生成该行的词条上下文内容，用于辅助翻译
     def generate_row_context(self, row: dict) -> str:

@@ -15,7 +15,8 @@ from collections.abc import Iterable
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-GAME_VERSION = '0.98.5a-RC10'
+from para_tranz.version import GAME_VERSION as GAME_VERSION
+
 PLATFORM = 'windows'
 HASH_ALGORITHM = 'sha256'
 MANIFEST_FORMAT = 'starsector-stock-manifest'
@@ -539,6 +540,14 @@ def verify_inputs(
             raise StockError(f'原版文件与清单不符：{pattern} {diff}')
         selected.update(expected)
     _verify_required_files(root, sorted(selected), files)
+
+
+def manifest_file_hash(manifest: Path, relative: str) -> str:
+    """从已校验的目标版本清单读取安装器识别标记。"""
+    _, _, files = _load_manifest(manifest)
+    if relative not in files:
+        raise StockError(f'原版清单缺少安装标记：{relative}')
+    return files[relative][1]
 
 
 def verify_game(

@@ -102,7 +102,7 @@ class BaseIndustryShortageDisplayPatchTest {
                         "Various shortages", "全面短缺"),
                 row(API, "001361", "method_000271", DEFICIT_DESC, 15,
                         " shortage", " 短缺")));
-        assertDoesNotThrow(() -> Rc9WriteDependencies.validate(
+        assertDoesNotThrow(() -> WriteDependencies.validate(
                 OrdinaryShadowMain.readManifest(tiny, validApi, API),
                 OrdinaryShadowMain.readManifest(tiny, emptyObf, OBF)));
 
@@ -110,7 +110,7 @@ class BaseIndustryShortageDisplayPatchTest {
                 row(API, "001361", "method_000271", DEFICIT_DESC, 15, " shortage", " 短缺"),
                 row(API, "001360", "method_000271", DEFICIT_DESC, 2,
                         "Various shortages", "各种短缺")));
-        var err1360 = assertThrows(IllegalArgumentException.class, () -> Rc9WriteDependencies.validate(
+        var err1360 = assertThrows(IllegalArgumentException.class, () -> WriteDependencies.validate(
                 OrdinaryShadowMain.readManifest(tiny, bad1360, API),
                 OrdinaryShadowMain.readManifest(tiny, emptyObf, OBF)));
         assertTrue(err1360.getMessage().contains("001360"), err1360.getMessage());
@@ -119,7 +119,7 @@ class BaseIndustryShortageDisplayPatchTest {
                 row(API, "001360", "method_000271", DEFICIT_DESC, 2, "Various shortages", "全面短缺"),
                 row(API, "001361", "method_000271", DEFICIT_DESC, 15,
                         " shortage", "短缺")));
-        var err1361 = assertThrows(IllegalArgumentException.class, () -> Rc9WriteDependencies.validate(
+        var err1361 = assertThrows(IllegalArgumentException.class, () -> WriteDependencies.validate(
                 OrdinaryShadowMain.readManifest(tiny, bad1361, API),
                 OrdinaryShadowMain.readManifest(tiny, emptyObf, OBF)));
         assertTrue(err1361.getMessage().contains("001361"), err1361.getMessage());

@@ -56,18 +56,4 @@ public final class PatchResult {
                             + ", applied=" + applied + ", verified=" + verified + ", details=" + details);
         }
     }
-
-    public String toJson(int indent) {
-        String pad = " ".repeat(indent);
-        String child = " ".repeat(indent + 2);
-        return pad + "{\n"
-                + child + "\"patchId\": " + JsonUtil.quote(patchId) + ",\n"
-                + child + "\"classPath\": " + JsonUtil.quote(classPath) + ",\n"
-                + child + "\"status\": " + JsonUtil.quote("ok") + ",\n"
-                + child + "\"expected\": " + expected + ",\n"
-                + child + "\"applied\": " + applied + ",\n"
-                + child + "\"verified\": " + verified + ",\n"
-                + child + "\"details\": " + JsonUtil.stringArray(details) + "\n"
-                + pad + "}";
-    }
 }

@@ -5,15 +5,13 @@
 """
 
 from pathlib import Path
-from typing import Iterator, List, Optional, Sequence, Set, Tuple, Union, cast
+from typing import Iterator, List, Optional, Set, Tuple, Union, cast
 
 from para_tranz.config import (
+    CONTEXT_HEADER,
     EXPORTED_STRING_CONTEXT_PREFIX,
-    EXPORTED_STRING_CONTEXT_PREFIX_PREFIX,
     IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS,
     MAX_STRING_KEY_LENGTH,
-    ORIGINAL_PATH,
-    PARA_TRANZ_PATH,
 )
 from para_tranz.json_loader.alexson.config import Config as AlexsonConfig
 from para_tranz.json_loader.alexson.parser import AlexsonParser
@@ -248,12 +246,11 @@ class JsonFile(DataFile):
         self,
         path: Union[str, Path],
         text_paths: List[str],
-        original_path: Optional[Path] = None,
-        translation_path: Optional[Path] = None,
+        original_path: Path,
+        translation_path: Path,
         type: str = 'json',
-        output_path: Optional[Path] = None,
     ):
-        super().__init__(path, type, original_path, translation_path, output_path)
+        super().__init__(path, type, original_path, translation_path)
         self.text_paths = text_paths
         self._original_root: Optional[Root] = None
         self._translation_root: Optional[Root] = None
@@ -415,9 +412,7 @@ class JsonFile(DataFile):
 
             # 检查 context 版本前缀
             if IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS and pt_string.context:
-                if not pt_string.context.startswith(
-                    EXPORTED_STRING_CONTEXT_PREFIX_PREFIX
-                ):
+                if not pt_string.context.startswith(CONTEXT_HEADER):
                     self.logger.debug(f'跳过版本前缀不匹配的词条：{key}')
                     continue
 
@@ -495,44 +490,3 @@ class JsonFile(DataFile):
         with open(self.translation_path, 'w', encoding='utf-8') as f:
             f.write(self._translation_root.to_alexson())
         self.logger.info(f'已保存译文文件：{relative_path(self.translation_path)}')
-
-    @classmethod
-    def load_files_from_config(cls) -> Sequence['JsonFile']:
-        from para_tranz.utils.mapping import PARA_TRANZ_MAP, JsonMapItem
-
-        files: List['JsonFile'] = []
-        for item in PARA_TRANZ_MAP:
-            if not isinstance(item, JsonMapItem):
-                continue
-
-            item_path = Path(item.path)
-            output_path = (
-                (PARA_TRANZ_PATH / item.combined_output)
-                if item.combined_output
-                else None
-            )
-
-            # 支持 glob 模式（如 data/missions/*/descriptor.json）
-            if '*' in item.path or '?' in item.path:
-                matched = sorted(ORIGINAL_PATH.glob(item.path))
-                if not matched:
-                    cls.logger.warning(f'glob 模式未匹配到任何文件：{item.path}')
-                for actual_path in matched:
-                    rel_path = actual_path.relative_to(ORIGINAL_PATH)
-                    files.append(
-                        cls(
-                            path=rel_path,
-                            text_paths=item.text_paths,
-                            output_path=output_path,
-                        )
-                    )
-            else:
-                files.append(
-                    cls(
-                        path=item_path,
-                        text_paths=item.text_paths,
-                        output_path=output_path,
-                    )
-                )
-
-        return files

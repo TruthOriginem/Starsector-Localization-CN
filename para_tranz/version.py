@@ -1,0 +1,1 @@
+GAME_VERSION = '0.98.5a-RC10'

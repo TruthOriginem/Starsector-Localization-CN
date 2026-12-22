@@ -11,7 +11,7 @@
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <exec.mainClass>org.fossic.starsector.preprocessing.JarPreProcessorMain</exec.mainClass>
+        <exec.mainClass>org.fossic.starsector.preprocessing.v3.BuildMain</exec.mainClass>
         <asm.version>9.7.1</asm.version>
     </properties>
 

@@ -180,14 +180,3 @@ def rules_csv_find_text_highlight_targets_adjacent_to_non_space(
             re.MULTILINE,
         )
     }
-
-
-if __name__ == '__main__':
-    script = (
-        'Highlight "关闭你的应答器"\nShowPersonVisual\nSetShortcut cutCommLink "ESCAPE"'
-    )
-    highlights = rules_csv_extract_highlight_targets_from_script(script)
-    print(highlights)
-
-    text = '你有种感觉，如果关闭你的应答器隐瞒身份进入港口，事情可能会有更多的进展。'
-    print(rules_csv_find_text_highlight_targets_adjacent_to_non_space(text, highlights))

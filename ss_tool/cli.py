@@ -47,6 +47,17 @@ def make_parser():
     commands = parser.add_subparsers(
         dest='command', title='功能', metavar='命令', parser_class=Parser
     )
+    entries = commands.add_parser(
+        'entries', help='预览或确认单条补词、误建空项删除', allow_abbrev=False
+    )
+    entries.add_argument('operation', choices=('add', 'delete'))
+    entries.add_argument('--project', type=int, required=True, help='目标项目 ID')
+    entries.add_argument('--file', required=True, help='平台完整文件名')
+    entries.add_argument('--key', required=True, help='完整词条键')
+    entries.add_argument('--original', required=True, help='精确原文')
+    entries.add_argument('--id', type=int, dest='entry_id', help='删除时必填的词条 ID')
+    entries.add_argument('--journal', required=True, help='仓库与原版外的单次操作目录')
+    entries.add_argument('--confirm', help='核对预览后原样追加确认码；省略时只读')
     sync = commands.add_parser('sync', help='同步译文', description='同步译文')
     sync.add_argument('--from-dir', metavar='PATH', help='从本地目录模拟同步')
     export = commands.add_parser('export', help='导出词条', description='导出词条')

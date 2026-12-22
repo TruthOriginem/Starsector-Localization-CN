@@ -88,7 +88,7 @@ final class TowCableTooltipWidthPatchTest {
     }
 
     private static ClassNode readRealClass() throws Exception {
-        Path jar = Path.of("..", "game data", "starfarer.api.jar").toAbsolutePath();
+        Path jar = org.fossic.starsector.preprocessing.StockFixture.rc8("starfarer.api.jar").toAbsolutePath();
         String entry = CLASS_NAME + ".class";
         try (ZipFile zip = new ZipFile(jar.toFile())) {
             var zipEntry = zip.getEntry(entry);

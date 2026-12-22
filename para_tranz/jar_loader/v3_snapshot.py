@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from ss_tool.values import has_translation
+from para_tranz.values import has_translation
 
 from .v3_catalog import _BINDINGS_HEADER, _location, _parse_text, _rows
 from .v3_context import GAME_VERSION, DisplayNames, merge_context
@@ -223,7 +223,7 @@ def _read_review_groups(path: Path, sites: dict[str, _Site]) -> dict[str, list[s
     return groups
 
 
-# These RC9 methods format one sentence *after* concatenation. Bind the
+# These methods format one sentence *after* concatenation. Bind the
 # exceptions to their exact use sites, never to repeated text or a whole class.
 # The second sentence inserts getHeOrShe() between its two literals.
 _JOINED_FORMATS = (
@@ -289,24 +289,22 @@ def _validate_translations(
             _validate_write(key, original, translation)
 
 
-def _validate_rc9_controls(
-    sites: dict[str, _Site], translations: dict[str, str]
-) -> None:
+def _validate_controls(sites: dict[str, _Site], translations: dict[str, str]) -> None:
     """Treat an unwritten control literal as its stock value, even in partial plans."""
 
     def value(original: str, *numbers: int) -> str:
         keys = [f'starfarer_obf.jar#{n:06}' for n in numbers]
         for key in keys:
             if key in translations and sites[key].original != original:
-                raise ValueError(f'RC9 控制原文漂移：{key}')
+                raise ValueError(f'控制原文漂移：{key}')
         values = {translations.get(key, original) for key in keys}
         if len(values) != 1 or not (text := values.pop()).strip():
-            raise ValueError(f'RC9 {original!r} 有效值必须一致且非空：{keys}')
+            raise ValueError(f'{original!r} 有效值必须一致且非空：{keys}')
         return text
 
     tabs = {value(original, *ids) for original, ids in _TAB_CHAINS.items()}
     if len(tabs) != len(_TAB_CHAINS):
-        raise ValueError('RC9 页签有效值发生碰撞')
+        raise ValueError('页签有效值发生碰撞')
 
     sizes = [
         value(label, n) for n, label in enumerate(('Large', 'Medium', 'Small'), 4397)
@@ -329,12 +327,12 @@ def _validate_rc9_controls(
     keys = {size + kind for size in sizes for kind in types}
     keys.add(value('Fighter Bay', *_BAY))
     if len(keys) != len(sizes) * len(types) + 1:
-        raise ValueError('RC9 槽位有效值发生碰撞')
+        raise ValueError('槽位有效值发生碰撞')
 
     suffix = value(' samples', *_AA_SUFFIX)
     off = value('Off', *_AA_OFF)
     if re.search(r'[\\^$.|?*+()\[\]{}\d-]', suffix):
-        raise ValueError('RC9 采样后缀包含不安全字符')
+        raise ValueError('采样后缀包含不安全字符')
     stripped = off.replace(suffix, '')
     # Integer.parseInt consumes UTF-16 chars, not supplementary code points.
     if re.fullmatch(r'[+-]?\d+', stripped) and all(ord(c) <= 0xFFFF for c in stripped):
@@ -343,7 +341,7 @@ def _validate_rc9_controls(
         ).lstrip('0')
         limit = '2147483648' if stripped.startswith('-') else '2147483647'
         if (len(digits), digits) <= (len(limit), limit):
-            raise ValueError('RC9 采样关闭值不能解析为整数')
+            raise ValueError('采样关闭值不能解析为整数')
 
 
 def _snapshot_rows(path: Path, sites: dict[str, _Site]) -> list[dict[str, Any]]:
@@ -612,7 +610,7 @@ def _render_plan(
         and row['translation'] != row['original']
     }
     _validate_translations(sites, translations)
-    _validate_rc9_controls(sites, translations)
+    _validate_controls(sites, translations)
     if review_groups is not None:
         for name, (_, keys) in _EXACT_LOOKUPS.items():
             if name not in groups and keys.intersection(translations):

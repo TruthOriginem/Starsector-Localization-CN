@@ -183,9 +183,9 @@ def _extract_zip(zip_bytes: bytes, dest: Path) -> None:
                     stream.write(data)
 
 
-def _download_and_extract(dest: Path | None = None) -> None:
-    """下载导出 zip 并安全解压到目标目录（默认 PARA_TRANZ_PATH）。"""
-    target_dir = _config.PARA_TRANZ_PATH if dest is None else Path(dest)
+def _download_and_extract(dest: Path) -> None:
+    """下载导出 zip 并安全解压到目标目录。"""
+    target_dir = Path(dest)
     logger.info('正在下载导出文件...')
     req = Request(f'{_BASE_URL}/projects/{_project_id()}/artifacts/download')
     req.add_header('Authorization', f'Bearer {_api_key()}')
@@ -196,9 +196,9 @@ def _download_and_extract(dest: Path | None = None) -> None:
     logger.info(f'已解压到 {target_dir}')
 
 
-def download_paratranz_export(dest: Path | None = None) -> bool:
+def download_paratranz_export(dest: Path) -> bool:
     """
-    从 ParaTranz 平台下载项目导出文件并解压到目标目录（默认 output 目录）。
+    从 ParaTranz 平台下载项目导出文件并解压到目标目录。
 
     流程：
     1. 尝试触发导出（需要管理员权限）

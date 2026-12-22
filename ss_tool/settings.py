@@ -11,7 +11,7 @@ from para_tranz.json_loader.design_colors import (
     SETTINGS as PATH,
 )
 from para_tranz.json_loader.json_file import _make_field_path
-from ss_tool.values import has_translation
+from para_tranz.values import has_translation
 
 SWITCHES = ('cjkMode', 'showCNTranslationCredits')
 

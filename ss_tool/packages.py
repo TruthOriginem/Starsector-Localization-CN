@@ -5,21 +5,12 @@ from __future__ import annotations
 import json
 import re
 import shutil
-import sys
 import tempfile
-import zipfile
 from datetime import date
 from pathlib import Path
 
-# 旧打包工具以脚本目录为模块根目录；显式指定，避免依赖调用时的工作目录。
-_PACKAGING = Path(__file__).resolve().parent.parent / 'packaging'
-if str(_PACKAGING) not in sys.path:
-    sys.path.insert(0, str(_PACKAGING))
-import make_exe  # noqa: E402
-import preview_inno  # noqa: E402
-import preview_zip  # noqa: E402
-
-from ss_tool.stock import GAME_VERSION  # noqa: E402
+from ss_tool import installer, package_zip
+from ss_tool.stock import GAME_VERSION
 
 _BRANCHES = {'lantinghei': 'master', 'simsong': 'font-simsong', 'zongyi': 'font-zongyi'}
 _README = (
@@ -66,21 +57,6 @@ def _metadata(build: Path, font: str) -> tuple[str, str]:
         raise ValueError(f'无法读取构建版本信息 {path}：{exc}') from exc
 
 
-def _zip(work: Path, output: Path, game: Path | None) -> None:
-    entries = preview_zip._entries(work, game)
-    if game is None:
-        readme = work / '安装说明.txt'
-        readme.write_text(_README, encoding='utf-8', newline='')
-        entries['安装说明.txt'] = readme
-    with output.open('xb') as stream:
-        with zipfile.ZipFile(
-            stream, 'w', zipfile.ZIP_DEFLATED, compresslevel=6
-        ) as archive:
-            for name, path in sorted(entries.items()):
-                archive.write(path, name)
-    preview_zip._verify(output, entries)
-
-
 def package(
     repo: Path,
     game: Path,
@@ -110,14 +86,14 @@ def package(
     metadata = {font: _metadata(Path(build), font) for font, build in builds.items()}
     if len(set(metadata.values())) != 1:
         raise ValueError('各字体构建的版本不一致')
-    iscc = make_exe.find_iscc().resolve() if format in ('all', 'exe') else None
+    iscc = installer.find_iscc().resolve() if format in ('all', 'exe') else None
     outputs: list[Path] = []
     try:
         with tempfile.TemporaryDirectory(prefix='.package-', dir=dest) as temporary:
             root = Path(temporary).resolve()
             for font, input_dir in builds.items():
                 build = Path(input_dir).resolve()
-                preview_zip._collect(build, '', localization=True)
+                package_zip._collect(build, '', localization=True)
                 work = root / font
                 work.mkdir()
                 shutil.copytree(build, work / 'localization')
@@ -125,16 +101,18 @@ def package(
                 label = '中文汉化版' if full else '独立汉化包'
                 name = (
                     f'Starsector(远行星号) {game_version} {label}'
-                    f'{preview_inno.VARIANTS[font]} v{version} [远星汉化组]'
+                    f'{installer.VARIANTS[font]} v{version} [远星汉化组]'
                 )
                 if format in ('all', 'zip'):
                     target = dest / f'{name}.zip'
                     outputs.append(target)
-                    _zip(work, target, game if full else None)
+                    package_zip.build_zip(
+                        work, target, game=game if full else None, readme=_README
+                    )
                 if iscc is not None:
                     target = dest / f'{name}.exe'
                     outputs.append(target)
-                    preview_inno.build_exe(
+                    installer.build_exe(
                         work,
                         target,
                         version=version,
@@ -143,7 +121,6 @@ def package(
                         iscc=iscc,
                         source=source,
                         game=game if full else None,
-                        release=True,
                     )
     except BaseException:
         for output in outputs:

@@ -34,4 +34,4 @@ jobs:
         run: |
           $env:JAVA_HOME = $env:JAVA_HOME_${{ matrix.java }}_X64
           $env:JAVA_TOOL_OPTIONS = '-Dfile.encoding=UTF-8'
-          .\mvnw.cmd --batch-mode --no-transfer-progress '-Dtest=LiteralUseEvidenceTest,OrdinaryShadowMainTest,OrdinarySiteEvidenceTest,SharedPredicate*Test,FleetSuffixGuardTest,Rc9WriteDependencies*Test' test
+          .\mvnw.cmd --batch-mode --no-transfer-progress '-Dtest=LiteralUseEvidenceTest,OrdinaryShadowMainTest,OrdinarySiteEvidenceTest,SharedPredicate*Test,FleetSuffixGuardTest,WriteDependencies*Test' test

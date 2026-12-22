@@ -1,7 +1,7 @@
 minimum_pre_commit_version: '4.4.0'
 default_install_hook_types: [pre-commit]
 default_stages: [pre-commit]
-files: ^(?:(?:para_tranz|ss_tool|tests)/|pyproject\.toml$)
+files: ^(?:(?:para_tranz|ss_tool|tests|packaging/tests)/|pyproject\.toml$)
 exclude: ^para_tranz/(?:output|logs|json_loader/alexson)/
 
 repos:

@@ -4,7 +4,7 @@ from pathlib import Path
 
 from para_tranz.csv_loader.csv_file import CsvFile
 from para_tranz.utils.util import String
-from ss_tool.values import has_translation
+from para_tranz.values import has_translation
 
 PATH = 'data/strings/descriptions.csv'
 SNAPSHOT = Path(PATH).with_suffix('.json')

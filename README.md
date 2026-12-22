@@ -43,10 +43,11 @@ uv run --locked ss search 'Unknown Location'
 | `uv run ss check` | 按版本清单校验原版依赖；`--full` 校验整树。 |
 | `uv run ss export` | 从本地汉化文本和快照生成独立导出目录，不上传。 |
 | `uv run ss sync` | 手动下载并校验词条，成功后更新工作区快照和汉化文本。`--from-dir PATH` 改用本地输入，同样会更新工作区。 |
+| `uv run ss entries add` / `delete` | 仅供已切换到目标版本的项目日常补词或清理误建空项。预览也会读取平台，须先获授权，确认后才写入。 |
 | `uv run ss build` | 用干净检出的当前提交和原版重新构建，输出到 `build/`。 |
 | `uv run ss package` | 自动构建，默认在 `dist/` 生成三种字体的独立 EXE 和 ZIP；`--full` 单独生成含游戏的完整包。 |
 
 构建和打包不触发同步。`--font` 可选 `all`、`lantinghei`、`simsong`、`zongyi`，打包还可用
 `--format` 选择 `all`、`exe` 或 `zip`。独立 ZIP 覆盖安装会替换 `settings.json`，请先备份。
 
-环境准备、同步与映射见[管理员指南](docs/paratranz/tut_admin.md)，Jar 输入和校验见[构建说明](jar_pre_processing/README.md)。
+环境准备、日常维护与映射见[管理员指南](docs/paratranz/tut_admin.md)，切换游戏版本见[人工迁移手册](docs/paratranz/migration.md)，Jar 输入和校验见[构建说明](jar_pre_processing/README.md)。

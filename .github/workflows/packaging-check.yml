@@ -8,12 +8,13 @@ on:
       - 'uv.lock'
       - '.python-version'
       - 'ss_tool/**'
+      - 'para_tranz/version.py'
+      - 'packaging/stock/**'
       - 'packaging/**/*.py'
       - 'packaging/**/*.iss'
       - 'localization/graphics/ui/**'
       - 'localization/localization_license.txt'
       - 'localization/localization_version.json'
-      - 'para_tranz/temporary_scripts/MigrateUiArtworkRc9.java'
       - '.github/workflows/packaging-check.yml'
   pull_request:
     branches-ignore: [legacy-097-miko, legacy-097-miko-j23]
@@ -22,12 +23,13 @@ on:
       - 'uv.lock'
       - '.python-version'
       - 'ss_tool/**'
+      - 'para_tranz/version.py'
+      - 'packaging/stock/**'
       - 'packaging/**/*.py'
       - 'packaging/**/*.iss'
       - 'localization/graphics/ui/**'
       - 'localization/localization_license.txt'
       - 'localization/localization_version.json'
-      - 'para_tranz/temporary_scripts/MigrateUiArtworkRc9.java'
       - '.github/workflows/packaging-check.yml'
 
 permissions:

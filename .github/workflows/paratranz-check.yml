@@ -68,11 +68,10 @@ jobs:
       - name: Sync locked environment
         run: uv sync --locked
 
-      - name: Non-Jar snapshot and CSV preservation tests
+      - name: CSV preservation tests
         run: >-
           uv run --locked python -B -X utf8 -m unittest
           para_tranz.csv_loader.test_preserve
-          para_tranz.temporary_scripts.test_audit_rc9_clean_snapshot
 
       - name: Lint
         run: uv run --locked ruff check .
@@ -86,20 +85,8 @@ jobs:
       - name: ss_tool tests
         run: uv run --locked python -B -X utf8 -m unittest discover -s tests -t .
 
-      - name: Offline Jar identity tests
-        run: |
-          uv run --locked python -B -X utf8 -m unittest para_tranz.temporary_scripts.test_audit_rc9_jar_transition
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          uv run --locked python -B -X utf8 -m unittest discover -s para_tranz/temporary_scripts/rc9_id_lifecycle -t .
-
       - name: Unit tests
         run: uv run --locked python -B -X utf8 -m unittest discover -s para_tranz/jar_loader/test -t .
-
-      - name: Offline RC8 key migration tests
-        run: |
-          uv run --locked python -B -X utf8 -m unittest para_tranz.temporary_scripts.test_audit_rc8_shadow_origins
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          uv run --locked python -B -X utf8 -m unittest discover -s para_tranz/temporary_scripts/rc8_cutover -t .
 
       - name: Offline integration tests
         run: uv run --locked python -B -X utf8 -m unittest discover -s para_tranz/jar_loader/integration -t .

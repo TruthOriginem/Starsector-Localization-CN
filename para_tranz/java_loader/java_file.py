@@ -1,17 +1,17 @@
 import json
 import re
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence, Union
+from typing import Dict, List, Optional, Union
 
 from para_tranz.config import (
+    CONTEXT_HEADER,
     EXPORTED_STRING_CONTEXT_PREFIX,
-    EXPORTED_STRING_CONTEXT_PREFIX_PREFIX,
     IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS,
     MAX_STRING_KEY_LENGTH,
     UPDATE_STRING_ALLOW_EMPTY_TRANSLATION,
 )
-from para_tranz.utils.mapping import PARA_TRANZ_MAP, IncludeStringRule, JavaMapItem
+from para_tranz.utils.mapping import JavaMapItem
 from para_tranz.utils.util import (
     DataFile,
     String,
@@ -69,13 +69,12 @@ class JavaSourceFile(DataFile):
         include_strings: Optional[List[Union[str, dict]]] = None,
         type: str = 'java',
         *,
-        original_path: Path | None = None,
-        translation_path: Path | None = None,
-        **kwargs,
+        original_path: Path,
+        translation_path: Path,
     ):
         super().__init__(path, type, original_path, translation_path)
         self.map_item = JavaMapItem(
-            type=type, path=str(path), include_strings=include_strings or []
+            path=str(path), include_strings=include_strings or []
         )
         self.original_text = ''
         self.translation_text = ''
@@ -450,7 +449,7 @@ class JavaSourceFile(DataFile):
 
         for s in strings:
             if IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS and not s.context.startswith(
-                EXPORTED_STRING_CONTEXT_PREFIX_PREFIX
+                CONTEXT_HEADER
             ):
                 self.logger.debug(
                     f'在 {self.path} 中词条 key={s.key} 的词条上下文前缀与当前上下文前'
@@ -565,26 +564,3 @@ class JavaSourceFile(DataFile):
         with open(self.translation_path, 'w', encoding='utf-8') as f:
             f.write(self.translation_text)
         self.logger.info(f'已保存译文文件：{relative_path(self.translation_path)}')
-
-    @classmethod
-    def load_files_from_config(cls) -> Sequence['JavaSourceFile']:
-        cls.logger.info('开始读取 Java 源码数据')
-        files = [
-            cls(**asdict(item))
-            for item in PARA_TRANZ_MAP
-            if isinstance(item, JavaMapItem)
-        ]
-        cls.logger.info('Java 源码数据读取完成')
-        return files
-
-    def export_map_item(self) -> JavaMapItem:
-        item = JavaMapItem(type='java', path=self._path_key())
-        literals_by_original = self._get_original_string_literals_mapping()
-        for original, literals in literals_by_original.items():
-            if len(literals) == 1:
-                item.add_include_rule(IncludeStringRule(original, None))
-            else:
-                item.add_include_rule(
-                    IncludeStringRule(original, set(range(len(literals))))
-                )
-        return item

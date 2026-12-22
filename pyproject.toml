@@ -30,7 +30,7 @@ dev = [
 target-version = "py314"
 line-length = 88
 force-exclude = true
-include = ["ss_tool/**/*.py", "tests/**/*.py", "para_tranz/**/*.py", "para_tranz/**/*.pyi"]
+include = ["packaging/tests/**/*.py", "ss_tool/**/*.py", "tests/**/*.py", "para_tranz/**/*.py", "para_tranz/**/*.pyi"]
 extend-exclude = ["para_tranz/output", "para_tranz/logs", "para_tranz/json_loader/alexson", "__pycache__", "tmp"]
 
 [tool.ruff.lint]
@@ -42,8 +42,8 @@ quote-style = "single"
 [tool.ty.environment]
 python-version = "3.14"
 root = ["."]
-extra-paths = ["para_tranz/json_loader", "packaging"]
+extra-paths = ["para_tranz/json_loader"]
 
 [tool.ty.src]
-include = ["ss_tool", "tests", "para_tranz"]
+include = ["ss_tool", "tests", "para_tranz", "packaging/tests"]
 exclude = ["para_tranz/output", "para_tranz/logs", "para_tranz/json_loader/alexson", "**/__pycache__", "**/.venv"]

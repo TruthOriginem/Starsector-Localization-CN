@@ -10,15 +10,18 @@ from para_tranz.java_loader.java_file import JavaSourceFile
 from para_tranz.json_loader.json_file import JsonFile, _parse_path_segments
 from para_tranz.txt_loader.txt_file import TxtFile
 from para_tranz.utils.util import DataFile, String
-from ss_tool import intel_tags, settings, unidentified_vessel
-from ss_tool.values import has_translation
+from para_tranz.values import has_translation
+from ss_tool import text_rules
 
 
 def _mapping(repo):
     data = json.loads(
         (repo / 'para_tranz/para_tranz_map.json').read_text(encoding='utf-8')
     )
-    return [x for x in data if x['type'] in ('csv', 'json', 'java', 'txt')]
+    for item in data:
+        if item['type'] not in ('csv', 'json', 'java', 'txt'):
+            raise ValueError(f'未知文本映射类型：{item["type"]}')
+    return data
 
 
 def _path(value):
@@ -72,10 +75,8 @@ def _files(repo, game, target, *, include_intel_tags=True):
             elif item['type'] == 'json':
                 for expression in item['text_paths']:
                     _parse_path_segments(expression)
-                loader = (
-                    intel_tags.IntelTagFile
-                    if include_intel_tags and rel.as_posix() == intel_tags.PATH
-                    else JsonFile
+                loader = text_rules.json_loader(
+                    rel, include_intel_tags=include_intel_tags
                 )
                 obj = loader(**kwargs, text_paths=item['text_paths'])
                 if obj._original_root is None or obj._translation_root is None:
@@ -152,14 +153,6 @@ def _extracted(files):
     return result
 
 
-def _vessel_fallback(name: str, entries: dict[str, String]) -> frozenset[str]:
-    if Path(name) == unidentified_vessel.SNAPSHOT and (
-        unidentified_vessel.predicate(entries) == unidentified_vessel.ENGLISH.lower()
-    ):
-        return unidentified_vessel.KEYS
-    return frozenset()
-
-
 def render_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
     repo, game, snapshot, dest = map(Path, (repo, game, snapshot, dest))
     if dest.resolve().is_relative_to(game.resolve()):
@@ -172,7 +165,7 @@ def render_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
             missing = sorted(expected.keys() - entries.keys())[:5]
             extra = sorted(entries.keys() - expected.keys())[:5]
             raise ValueError(f'词条清单不匹配 {name}：缺少 {missing}，多出 {extra}')
-        fallback = _vessel_fallback(name, entries)
+        fallback = text_rules.fallback_keys(name, entries)
         by_file = defaultdict(list)
         for key, (obj, current) in expected.items():
             entry = entries[key]
@@ -191,25 +184,8 @@ def render_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
                 )
             )
         for obj in files:
-            if obj.path.as_posix() == settings.PATH:
-                stock = obj.original_path.read_bytes().decode('utf-8')
-                relevant = {entry.key: entries[entry.key] for entry in by_file[obj]}
-                rendered = settings.render(stock, relevant)
-                target = dest / obj.path
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_text(rendered, encoding='utf-8', newline='')
-                settings.verify(stock, target.read_text(encoding='utf-8'), relevant)
+            if text_rules.prepare_render(obj, by_file[obj], entries, dest):
                 continue
-            if isinstance(obj, CsvFile) and (
-                obj.path.name == 'rules.csv'
-                or obj.path.as_posix() == 'data/campaign/rules/askoniaCrisis2.csv'
-            ):
-                for entry in by_file[obj]:
-                    if not entry.translation and entry.key.rsplit('$', 1)[-1] in (
-                        'options',
-                        'script',
-                    ):
-                        raise ValueError(f'剧情规则控制字段不可为空：{entry.key}')
             obj.update_strings(by_file[obj], allow_empty=True)
             actual = {s.key: s.translation for s in obj.get_strings()}
             for entry in by_file[obj]:
@@ -225,10 +201,7 @@ def render_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
                 obj.translation_path.parent.mkdir(parents=True, exist_ok=True)
                 obj.translation_path.write_bytes(obj._source)
             obj.save_file()
-            if obj.path.as_posix() == unidentified_vessel.PATH:
-                unidentified_vessel.verify(
-                    obj.translation_path, unidentified_vessel.predicate(entries)
-                )
+            text_rules.verify_rendered(obj, entries, by_file[obj])
 
 
 def export_texts(repo: Path, game: Path, localization: Path, dest: Path) -> None:
@@ -242,34 +215,19 @@ def export_texts(repo: Path, game: Path, localization: Path, dest: Path) -> None
             missing = sorted(extracted.keys() - old.keys())[:5]
             extra = sorted(old.keys() - extracted.keys())[:5]
             raise ValueError(f'词条清单不匹配 {name}：缺少 {missing}，多出 {extra}')
+        by_file = defaultdict(list)
+        for obj, entry in extracted.values():
+            by_file[obj].append(entry)
         for obj in files:
-            if obj.path.as_posix() == unidentified_vessel.PATH:
-                unidentified_vessel.verify(
-                    obj.translation_path, unidentified_vessel.predicate(old)
-                )
-            if obj.path.as_posix() == settings.PATH:
-                relevant = {
-                    key: old[key]
-                    for key, (owner, _) in extracted.items()
-                    if owner is obj
-                }
-                settings.verify(
-                    obj.original_path.read_bytes().decode('utf-8'),
-                    obj.translation_path.read_bytes().decode('utf-8'),
-                    relevant,
-                )
-        fallback = _vessel_fallback(name, old)
+            text_rules.verify_rendered(obj, old, by_file[obj])
+        fallback = text_rules.fallback_keys(name, old)
         strings = []
         for key, (obj, entry) in extracted.items():
             previous = old[key]
             if entry.original != previous.original:
                 raise ValueError(f'词条原文不匹配：{key}')
             # TxtFile 将原文副本提取为空；其他 loader 返回原文。
-            rendered = (
-                previous.translation
-                if obj.path.as_posix() == settings.PATH
-                else entry.translation
-            )
+            rendered = text_rules.export_value(obj, entry, previous)
             if isinstance(obj, TxtFile):
                 rendered = obj._translation_text
             if rendered == entry.original and (

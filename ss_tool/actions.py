@@ -111,6 +111,11 @@ def run(command: str, **options) -> int:
         _search(snapshot, options['query'])
         return 0
     game = stock.resolve_game_root(repo)
+    if command == 'entries':
+        from ss_tool.entries import maintain
+
+        maintain(repo, game, **options)
+        return 0
     if command not in ('build', 'package'):
         _verify(repo, game, command, options.get('full', False))
     if command == 'check':

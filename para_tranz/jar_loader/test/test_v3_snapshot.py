@@ -746,9 +746,7 @@ class SnapshotTest(unittest.TestCase):
         with self.assertRaisesRegex(
             ValueError, 'reference_version must be a game version'
         ):
-            export_snapshot(
-                self.manifest, self.snapshot, reference_version='RC9 Windows'
-            )
+            export_snapshot(self.manifest, self.snapshot, reference_version='Windows')
         self.assertEqual(
             self.manifest.read_bytes(), _tsv('Name', '草稿').encode('utf-8')
         )

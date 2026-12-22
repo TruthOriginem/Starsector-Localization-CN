@@ -147,7 +147,7 @@ final class RendererHighlightColorNullPatchTest {
     }
 
     private static ClassNode readRealRenderer() throws Exception {
-        Path jar = Path.of("..", "game data", "fs.common_obf.jar").toAbsolutePath();
+        Path jar = org.fossic.starsector.preprocessing.StockFixture.rc8("fs.common_obf.jar").toAbsolutePath();
         String entryName = RendererHighlightColorNullPatch.RENDERER_CLASS + ".class";
         try (ZipFile zip = new ZipFile(jar.toFile())) {
             var entry = zip.getEntry(entryName);

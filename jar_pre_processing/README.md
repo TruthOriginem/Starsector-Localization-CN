@@ -18,14 +18,14 @@ uv run --locked ss build
 
 [构建驱动](../ss_tool/jars.py)按 Jar 合并稳定目录与补丁后绑定，校验[本地快照与联审组](../para_tranz/jar_v3/README.md)，
 生成 API、OBF 写入清单，并从舰船描述的有效值生成 `unidentified-vessel.txt`。`SnapshotPlanCheck`
-核对清单、显示层 Tiny 和跨包依赖。`Rc9BuildMain` 复核依赖后，从只读原版按以下顺序构建：
+核对清单、显示层 Tiny 和跨包依赖。`BuildMain` 复核依赖后，从只读原版按以下顺序构建：
 
-1. `Rc9StructureMain` 按结构映射生成四 Jar 基底，包括原版问题修复和中文排版支持。
+1. `StructureMain` 按结构映射生成四 Jar 基底，包括原版问题修复和中文排版支持。
 2. `DisplayShadowMain` 核对原版调用，按用途联改固定常量或应用必要的局部逻辑，记录普通写入点的位移。仅预检的用途不改指令。
 3. `OrdinaryShadowMain` 在补丁后的 `starfarer.api.jar` 和 `starfarer_obf.jar` 上按位置写入，校验联动条件，派生配套常量并回读。派生位置不另设普通词条。
 4. 从结构基底取 `fs.common_obf.jar` 和 `fs.sound_obf.jar`。`Rc10StructureGuard` 将四份成品逐包与原版比较，失败不发布。三种字体共用通过检查的四个 Jar。
 
-单独诊断 Java 构建时，`Rc9BuildMain` 依次接收原版核心目录、结构映射目录、API Tiny、OBF Tiny、
+单独诊断 Java 构建时，`BuildMain` 依次接收原版核心目录、结构映射目录、API Tiny、OBF Tiny、
 写入清单目录和新输出目录。清单目录须同时含两份 `*.jar.writes.tsv` 和上述判据文件。输出目录必须尚不存在，
 其父目录应为 `java.io.tmpdir` 下已建的独立子目录。`structure-patches.tsv` 记录结构阶段补丁，
 `ordinary-site-delta.tsv` 记录普通位置变化，`ordinary-writes.tsv` 统计清单写入项，不把派生操作数另计为词条。
@@ -97,7 +97,7 @@ uv run --locked ss build
 
 ## 添加新 Patch
 
-先区分普通绑定、`v3/` 的用途检查与专用改写、结构阶段的 `JarPatch`。RC10 结构入口 `Rc9StructureMain.patches()`
+先区分普通绑定、`v3/` 的用途检查与专用改写、结构阶段的 `JarPatch`。RC10 结构入口 `StructureMain.patches()`
 按 Registry 顺序解析继承项，核对映射或稳定目标，再接入本版渲染器和规则读取补丁。仅注册 Registry 不足以完成 RC10 接线。
 以下步骤适用于 Registry 管理的补丁：
 
@@ -114,7 +114,7 @@ uv run --locked ss build
 仍由 Patch 负责；分配临时变量不会自动修复跨分支的帧，删除帧须维护后续压缩帧语义。
 新增测试应检查 `ClassWriter(0)` 写出的真实结果，再执行可能重算帧的行为 fixture。
 `PatchCompositionTest` 按 Registry 顺序验证默认汉化和禁用全部 Patch 两种配置；
-在本目录运行 `./mvnw.cmd clean test`，组合测试需要 `game data/` 的四个原版 Jar。[写入器 CI](../.github/workflows/jar-writer-check.yml) 仅取预处理项目，在 JDK 17 和 25 上运行不依赖游戏文件的用途追踪、写入隔离与依赖检查；真实归档回放需在受信环境另行执行。
+在本目录运行 `./mvnw.cmd clean test`，历史组合测试仅在显式指定 `-Drc8.stockDir=<RC8 原版四包所在目录>` 时运行。[写入器 CI](../.github/workflows/jar-writer-check.yml) 仅取预处理项目，在 JDK 17 和 25 上运行不依赖游戏文件的用途追踪、写入隔离与依赖检查；真实归档回放需在受信环境另行执行。
 
 ---
 
@@ -145,7 +145,7 @@ uv run --locked ss build
 + string = string.substring(0, string.length() - 1);
 ```
 
-**`starfarer_obf.jar:com/fs/starfarer/ui/impl/StandardTooltipV2.class`** — 当前 0.98 `game data/` 与 `original/` 中未发现上述目标模式，预处理脚本仅保留 guard 检查；若后续版本重新出现该模式，strict 模式应失败并要求补充 patch。
+**`starfarer_obf.jar:com/fs/starfarer/ui/impl/StandardTooltipV2.class`** — 此处只检查是否出现上述目标模式，发现模式时停止构建并重新审查补丁。
 
 **`starfarer_obf.jar:com/fs/starfarer/ui/impl/FleetMemberOrdnancePanel.class`** — 共3处，前两处为武器/插件列表，第三处含 `(D)`/`(S)` 标记：
 

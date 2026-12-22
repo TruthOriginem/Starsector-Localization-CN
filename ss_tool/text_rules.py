@@ -1,0 +1,66 @@
+"""非 Jar 游戏规则的统一入口。通用加载、键集和原文检查由 texts 负责。"""
+
+from pathlib import Path
+
+from para_tranz.csv_loader.csv_file import CsvFile
+from para_tranz.json_loader.json_file import JsonFile
+from para_tranz.utils.util import String
+from ss_tool import intel_tags, settings, unidentified_vessel
+
+
+def json_loader(path: Path, *, include_intel_tags: bool):
+    if include_intel_tags and path.as_posix() == intel_tags.PATH:
+        return intel_tags.IntelTagFile
+    return JsonFile
+
+
+def fallback_keys(name: str, entries: dict[str, String]) -> frozenset[str]:
+    if Path(name) == unidentified_vessel.SNAPSHOT and (
+        unidentified_vessel.predicate(entries) == unidentified_vessel.ENGLISH.lower()
+    ):
+        return unidentified_vessel.KEYS
+    return frozenset()
+
+
+def prepare_render(obj, rows, entries, dest: Path) -> bool:
+    """检查游戏控制字段。返回 True 表示特殊格式已自行写入并校验。"""
+    if obj.path.as_posix() == settings.PATH:
+        stock = obj.original_path.read_bytes().decode('utf-8')
+        rendered = settings.render(stock, {row.key: entries[row.key] for row in rows})
+        obj.translation_path = dest / obj.path
+        obj.translation_path.parent.mkdir(parents=True, exist_ok=True)
+        obj.translation_path.write_text(rendered, encoding='utf-8', newline='')
+        verify_rendered(obj, entries, rows)
+        return True
+    if isinstance(obj, CsvFile) and (
+        obj.path.name == 'rules.csv'
+        or obj.path.as_posix() == 'data/campaign/rules/askoniaCrisis2.csv'
+    ):
+        for row in rows:
+            if not row.translation and row.key.rsplit('$', 1)[-1] in (
+                'options',
+                'script',
+            ):
+                raise ValueError(f'剧情规则控制字段不可为空：{row.key}')
+    return False
+
+
+def verify_rendered(obj, entries, rows) -> None:
+    """实写后和反向导出前均以完整快照复核游戏派生内容。"""
+    if obj.path.as_posix() == unidentified_vessel.PATH:
+        unidentified_vessel.verify(
+            obj.translation_path, unidentified_vessel.predicate(entries)
+        )
+    if obj.path.as_posix() == settings.PATH:
+        settings.verify(
+            obj.original_path.read_bytes().decode('utf-8'),
+            obj.translation_path.read_bytes().decode('utf-8'),
+            {row.key: entries[row.key] for row in rows},
+        )
+
+
+def export_value(obj, entry: String, previous: String) -> str:
+    # 设计色别名是派生结果，不能当作原有设计色键的人工改译。
+    if obj.path.as_posix() == settings.PATH:
+        return previous.translation
+    return entry.translation

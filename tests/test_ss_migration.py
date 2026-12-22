@@ -791,7 +791,9 @@ class MigrationPlanAndApplyTests(unittest.TestCase):
     def test_module_uses_stdlib_only_and_no_network_apis(self) -> None:
         source = (REPO_ROOT / 'ss_tool' / 'migration.py').read_text(encoding='utf-8')
         # 项目依赖也逐项审计，禁止间接引入平台客户端。
-        source += '\n' + (REPO_ROOT / 'ss_tool/values.py').read_text(encoding='utf-8')
+        source += '\n' + (REPO_ROOT / 'para_tranz/values.py').read_text(
+            encoding='utf-8'
+        )
         source += '\n' + (REPO_ROOT / 'para_tranz/jar_loader/v3_context.py').read_text(
             encoding='utf-8'
         )
@@ -804,7 +806,7 @@ class MigrationPlanAndApplyTests(unittest.TestCase):
             elif isinstance(node, ast.ImportFrom) and node.module:
                 if node.module not in (
                     'para_tranz.jar_loader.v3_context',
-                    'ss_tool.values',
+                    'para_tranz.values',
                 ):
                     imported_roots.add(node.module.split('.', 1)[0])
 

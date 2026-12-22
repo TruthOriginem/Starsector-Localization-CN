@@ -325,7 +325,7 @@ class JarAdapterTest(unittest.TestCase):
             run.return_value.returncode = 0
             message = 'starfarer.api.jar#002265：请核对高亮'
             run.return_value.stdout = 'Maven output\n' + f'SS_WARN: {message}\n' * 2
-            for main in ('SnapshotPlanCheck', 'Rc9BuildMain'):
+            for main in ('SnapshotPlanCheck', 'BuildMain'):
                 _run_java(REPO, work, work, main, [], compile=False)
             self.assertEqual(stderr.getvalue(), f'警告：{message}\n')
 

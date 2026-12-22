@@ -1,5 +1,5 @@
-﻿; 以下变量由 make_exe.py 通过 /D 参数传入
-; 如需手动编译，可直接在此修改对应值
+﻿; 以下变量由 ss package 通过 /D 参数传入
+; 仅在已校验的独立打包目录中编译
 
 ; BRANCH_VARIANT_<分支名> -> TranslationPackVarient，例：(黑体版)
 #ifndef TranslationPackVarient
@@ -9,7 +9,7 @@
 #ifndef MyAppVersion
   #define MyAppVersion ""
 #endif
-; GAME_VERSION -> GameVersion，例：0.98a-RC8
+; GAME_VERSION -> GameVersion，例：0.98.5a-RC10
 #ifndef GameVersion
   #define GameVersion ""
 #endif

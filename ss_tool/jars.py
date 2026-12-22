@@ -267,7 +267,7 @@ def build_jars(repo: Path, game: Path, snapshot: Path, work: Path) -> Path:
         repo,
         work / 'java-project',
         work,
-        'Rc9BuildMain',
+        'BuildMain',
         [
             game / 'starsector-core',
             maps.parent / 'structure',

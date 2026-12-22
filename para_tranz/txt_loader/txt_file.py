@@ -4,14 +4,12 @@
 """
 
 from pathlib import Path
-from typing import List, Optional, Sequence, Union
+from typing import List, Optional, Union
 
 from para_tranz.config import (
+    CONTEXT_HEADER,
     EXPORTED_STRING_CONTEXT_PREFIX,
-    EXPORTED_STRING_CONTEXT_PREFIX_PREFIX,
     IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS,
-    ORIGINAL_PATH,
-    PARA_TRANZ_PATH,
 )
 from para_tranz.utils.util import (
     DataFile,
@@ -28,11 +26,10 @@ class TxtFile(DataFile):
     def __init__(
         self,
         path: Union[str, Path],
-        original_path: Optional[Path] = None,
-        translation_path: Optional[Path] = None,
-        output_path: Optional[Path] = None,
+        original_path: Path,
+        translation_path: Path,
     ):
-        super().__init__(path, 'txt', original_path, translation_path, output_path)
+        super().__init__(path, 'txt', original_path, translation_path)
         self._original_text: Optional[str] = None
         self._translation_text: Optional[str] = None
         self.load_from_file()
@@ -84,7 +81,7 @@ class TxtFile(DataFile):
                 continue
             found = True
             if IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS and s.context:
-                if not s.context.startswith(EXPORTED_STRING_CONTEXT_PREFIX_PREFIX):
+                if not s.context.startswith(CONTEXT_HEADER):
                     self.logger.debug(f'跳过版本前缀不匹配的词条：{key}')
                     continue
             if not should_write_translation(s, allow_empty):
@@ -107,27 +104,3 @@ class TxtFile(DataFile):
         with open(self.translation_path, 'w', encoding='utf-8') as f:
             f.write(self._translation_text)
         self.logger.info(f'已保存译文文件：{relative_path(self.translation_path)}')
-
-    @classmethod
-    def load_files_from_config(cls) -> Sequence['TxtFile']:
-        from para_tranz.utils.mapping import PARA_TRANZ_MAP, TxtMapItem
-
-        files: List['TxtFile'] = []
-        for item in PARA_TRANZ_MAP:
-            if not isinstance(item, TxtMapItem):
-                continue
-            output_path = (
-                (PARA_TRANZ_PATH / item.combined_output)
-                if item.combined_output
-                else None
-            )
-            if '*' in item.path or '?' in item.path:
-                matched = sorted(ORIGINAL_PATH.glob(item.path))
-                if not matched:
-                    cls.logger.warning(f'glob 模式未匹配到任何文件：{item.path}')
-                for actual_path in matched:
-                    rel_path = actual_path.relative_to(ORIGINAL_PATH)
-                    files.append(cls(path=rel_path, output_path=output_path))
-            else:
-                files.append(cls(path=Path(item.path), output_path=output_path))
-        return files

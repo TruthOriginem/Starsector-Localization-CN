@@ -50,6 +50,14 @@ class TextsTest(unittest.TestCase):
                 target.write_text(content, encoding='utf-8')
         self._seed_snapshot()
 
+    def test_unknown_mapping_type_cannot_silently_drop_entries(self):
+        path = self.repo / 'para_tranz/para_tranz_map.json'
+        path.write_text(
+            json.dumps([{'type': 'unknown', 'path': 'test'}]), encoding='utf-8'
+        )
+        with self.assertRaisesRegex(ValueError, '未知文本映射类型'):
+            text_inputs(self.repo)
+
     def _seed_snapshot(self):
         for name, files in _group(self.repo, self.game, self.loc).items():
             entries = [entry for _, entry in _extracted(files).values()]

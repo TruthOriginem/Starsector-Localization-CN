@@ -201,7 +201,7 @@ class IntelAndVesselTest(unittest.TestCase):
         def run(repo, project, work, main, args, *, compile):
             if main == 'SnapshotPlanCheck':
                 (work / 'java-temp').mkdir()
-            if main == 'Rc9BuildMain':
+            if main == 'BuildMain':
                 self.assertEqual(
                     (args[-2] / vessel.PLAN).read_bytes(), b'unidentified vessel'
                 )
