@@ -107,6 +107,7 @@
     "id_column_name": "id",
     "text_column_names": [
       "name",
+      "tech/manufacturer",
       "desc",
       "short",
       "sModDesc",
@@ -302,6 +303,7 @@
     "path": "data/hulls/skins/*.skin",
     "text_paths": [
       "$.hullName",
+      "$.hullDesignation",
       "$.tech",
       "$.descriptionPrefix"
     ],
@@ -311,7 +313,29 @@
     "type": "json",
     "path": "data/characters/skills/*.skill",
     "text_paths": [
-      "$.effectGroups[*].name"
+      "$.effectGroups[*].name",
+      {
+        "path": "$.scopeStr",
+        "files": [
+          "data/characters/skills/automated_ships.skill",
+          "data/characters/skills/best_of_the_best.skill",
+          "data/characters/skills/carrier_group.skill",
+          "data/characters/skills/coordinated_maneuvers.skill",
+          "data/characters/skills/fighter_uplink.skill",
+          "data/characters/skills/flux_regulation.skill",
+          "data/characters/skills/neural_link.skill",
+          "data/characters/skills/phase_corps.skill",
+          "data/characters/skills/support_doctrine.skill",
+          "data/characters/skills/wolfpack_tactics.skill"
+        ]
+      },
+      {
+        "path": "$.scopeStr2",
+        "files": [
+          "data/characters/skills/carrier_group.skill",
+          "data/characters/skills/fighter_uplink.skill"
+        ]
+      }
     ],
     "combined_output": "data/characters/skills/skills_combined.json"
   },
@@ -428,7 +452,12 @@
     "include_strings": [
       "Can not be installed on capital ships",
       "Can not be installed on civilian ships",
-      "Incompatible with Flux Shunt"
+      {
+        "val": "Crew casualties during combat are increased, even if the ship has not taken ",
+        "occurs": [0]
+      },
+      "Incompatible with Flux Shunt",
+      "any hull damage. Hazard pay increases monthly crew salaries by %s"
     ]
   },
   {
@@ -978,6 +1007,11 @@
     "type": "java",
     "path": "data/shipsystems/scripts/MicroBurnStats.java",
     "include_strings": [
+      "IMPROVED MANEUVERABILITY",
+      {
+        "val": "RESIDUAL PLASMA",
+        "occurs": [0]
+      },
       "increased engine power"
     ]
   },

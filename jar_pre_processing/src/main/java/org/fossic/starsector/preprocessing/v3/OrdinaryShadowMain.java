@@ -164,6 +164,7 @@ public final class OrdinaryShadowMain {
             var expected = decode(col[5]);
             var translated = story.accept(col[0], site.owner(), site.method(), site.desc(), ordinal, expected, decode(col[6]));
             require(!expected.isEmpty() && !expected.equals(translated), "empty source or no-op: " + col[0]);
+            checkUiControls(site, translated);
             changes.put(col[0], new LiteralChange(expected, translated));
             byOwner.computeIfAbsent(site.owner() + ".class", key -> new ArrayList<>())
                     .add(new Write(col[0], site, expected, translated));
@@ -195,10 +196,45 @@ public final class OrdinaryShadowMain {
                 .add(new Write(key, site, expected, translated));
     }
 
+    private static void checkUiControls(Site site, String text) {
+        // The button constructor tests this caption before substituting the actual order label.
+        if (site.method().equals("<init>")) {
+            require(!(site.owner().equals("com/fs/starfarer/ui/impl/O") && site.ordinal() == 423
+                    && site.desc().equals("(Lcom/fs/starfarer/combat/new/B;)V")), "order switch input: " + site);
+            require(!(site.owner().equals("com/fs/starfarer/ui/intnew") && site.ordinal() == 31
+                    && site.desc().equals("(Ljava/lang/String;Ljava/lang/String;Lcom/fs/graphics/Sprite;)V")),
+                    "order switch comparison: " + site);
+        }
+        // The weapon grid halves speed deltas and hides maneuverability deltas by lower-cased label.
+        if (site.owner().equals("com/fs/starfarer/ui/_") && site.method().equals("add")
+                && site.desc().equals("(IILjava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/combat/MutableStat;ZZ)"
+                        + "Lcom/fs/starfarer/ui/_$o;")) {
+            require(site.ordinal() != 8 && site.ordinal() != 23, "grid stat comparison: " + site);
+        }
+        if (site.owner().equals("com/fs/starfarer/ui/impl/CargoTooltipFactory") && site.method().equals("o00000")
+                && (site.ordinal() == 1168 || site.ordinal() == 1211)
+                && site.desc().equals("(Lcom/fs/starfarer/loading/specs/BaseWeaponSpec;Lcom/fs/starfarer/campaign/CharacterStats;"
+                        + "Lcom/fs/starfarer/combat/entities/ship/E;Lcom/fs/starfarer/ui/impl/CargoTooltipFactory$o;)"
+                        + "Lcom/fs/starfarer/ui/impl/StandardTooltipV2Expandable;")) {
+            require(!text.equalsIgnoreCase("travel speed") && !text.equalsIgnoreCase("maneuverability"),
+                    "weapon label changes grid behavior: " + site);
+        }
+    }
+
     // The panel labels and the comparisons in their formatters are localized together in display.
     // Check the resolved site so a second Tiny name cannot split a pair during ordinary writes.
     private static boolean detailControl(Site site) {
         int at = site.ordinal();
+        // Both size rows test the monster tag and the common design ID before rendering.
+        if (site.owner().equals("com/fs/starfarer/api/util/Misc")) {
+            return site.method().equals("addDesignTypeParaWithHullSize") && (at == 32 || at == 43)
+                    && site.desc().equals("(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/lang/String;"
+                            + "Lcom/fs/starfarer/api/fleet/FleetMemberAPI;F)Lcom/fs/starfarer/api/ui/LabelAPI;");
+        }
+        if (site.owner().equals("com/fs/starfarer/prototype/Utils")) {
+            return site.method().equals("o00000") && (at == 38 || at == 49)
+                    && site.desc().equals("(Lcom/fs/starfarer/api/fleet/FleetMemberAPI;)Lcom/fs/starfarer/ui/d;");
+        }
         if (site.owner().equals("com/fs/starfarer/campaign/ui/trade/String")) {
             return site.method().equals("class.if") && site.desc().equals("()V") && (at == 348 || at == 361);
         }

@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from para_tranz.jar_loader.v3_catalog import merge_manifest
-from para_tranz.jar_loader.v3_snapshot import export_snapshot
+from para_tranz.jar_loader.v3_snapshot import export_snapshot, import_snapshot
 from ss_tool.jars import (
     _check_numbering,
     _run_java,
@@ -227,6 +227,97 @@ class JarAdapterTest(unittest.TestCase):
             rows['starfarer.api.jar#007478'],
             ('shadow/starfarer_api/sdRaoSupportTooltip', 'createRaoSupportTooltip', 56),
         )
+
+    def test_design_size_bindings_preserve_prefix_and_exclude_comparisons(self):
+        for jar, method, numbers, ordinals in (
+            (
+                'starfarer.api.jar',
+                'review_site_007494',
+                range(7494, 7506),
+                [9, 12, 15, 18, 21, 26, 28, 35, 53, 83, 87, 91],
+            ),
+            (
+                'starfarer_obf.jar',
+                'review_site_004592',
+                [*range(5107, 5116), 4592, 5116, 5117],
+                [15, 18, 21, 24, 27, 32, 34, 41, 58, 88, 92, 96],
+            ),
+        ):
+            entries = (
+                (self.root / f'{jar}.tsv').read_text(encoding='utf-8').splitlines()
+            )
+            self.assertEqual(
+                {
+                    key: int(at)
+                    for line in entries
+                    for key, _, name, _, at, _, _ in [line.split('\t')]
+                    if name == method
+                },
+                {f'{jar}#{n:06}': at for n, at in zip(numbers, ordinals, strict=True)},
+            )
+
+    def test_design_size_waits_for_empty_and_nonempty_drafts(self):
+        for jar, group in [
+            ('starfarer.api.jar', 'codex-design-size'),
+            ('starfarer_obf.jar', 'tooltip-design-size'),
+        ]:
+            with (
+                self.subTest(jar=jar),
+                tempfile.TemporaryDirectory(dir=self.root) as tmp,
+            ):
+                manifest = self.root / f'{jar}.tsv'
+                groups = REPO / 'para_tranz/jar_v3/review_groups' / f'{jar}.tsv'
+                table = groups.read_text(encoding='utf-8').splitlines()
+                members = {
+                    line.split('\t')[1]
+                    for line in table
+                    if line.startswith(group + '\t')
+                }
+                original = self.snapshot / (jar.removesuffix('.jar') + '.json')
+                snapshot = json.loads(original.read_bytes())
+                rows = [row for row in snapshot if row['key'] in members]
+                self.assertEqual(len(rows), 12)
+                target, output = Path(tmp) / 'snapshot', Path(tmp) / 'writes'
+
+                def run(review=groups):
+                    target.write_text(json.dumps(snapshot), encoding='utf-8')
+                    return import_snapshot(
+                        manifest, target, output, review_groups=review
+                    )
+
+                prefix = next(row for row in rows if row['original'] == 'Design type: ')
+                prefix.update(stage=1, translation='设计类型：{')
+                self.assertEqual(run(), 0)
+                for row in rows:
+                    if row is not prefix:
+                        row.update(stage=1, translation='译' + row['original'])
+                short, long = [row for row in rows if row['original'] == ': ']
+                for draft in ('', '：'):
+                    short.update(stage=0, translation=draft)
+                    self.assertEqual(run(), 0)
+                short.update(stage=1, translation='：')
+                long.update(translation='：')
+                self.assertEqual(run(), 12)
+                before = output.read_bytes()
+                for value, reason in [
+                    ('', '空白'),
+                    (' ', '空白'),
+                    (':  ', '冒号'),
+                    ('%s', '格式参数'),
+                ]:
+                    short.update(translation=value)
+                    with self.assertRaisesRegex(ValueError, reason):
+                        run()
+                review = Path(tmp) / 'review.tsv'
+                review.write_text(
+                    '\n'.join(
+                        line for line in table if not line.endswith(short['key'])
+                    ),
+                    encoding='utf-8',
+                )
+                with self.assertRaisesRegex(ValueError, '完整的设计类型'):
+                    run(review)
+                self.assertEqual(output.read_bytes(), before)
 
     def test_story_draft_in_either_jar_defers_only_the_shared_unit(self):
         # Include the older groups that share Misc.STORY with story-* fragments.

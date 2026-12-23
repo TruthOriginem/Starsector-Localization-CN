@@ -4,7 +4,8 @@
 格式和非标准语法的前提下提取和写回翻译字符串。
 """
 
-from pathlib import Path
+from collections.abc import Sequence
+from pathlib import Path, PurePosixPath
 from typing import Iterator, List, Optional, Set, Tuple, Union, cast
 
 from para_tranz.config import (
@@ -46,8 +47,23 @@ def _make_field_path(base: str, key: str) -> str:
     return f'{base}.{key}'
 
 
-def _parse_path_segments(text_path: str) -> List[str]:
+def _is_relative_file(name: str) -> bool:
+    path = PurePosixPath(name)
+    return (
+        bool(path.parts)
+        and not path.is_absolute()
+        and '..' not in path.parts
+        and path.as_posix() == name
+        and not any(c in name for c in '\\:*?[]')
+    )
+
+
+def _parse_path_segments(
+    text_path: str | dict, *, file_name: str | None = None
+) -> List[str]:
     """将 text_path 表达式解析为路径段列表。
+
+    不传文件名时校验全部规则；指定文件时，未命中的限定规则不参与遍历。
 
     Examples:
         '$.*.name'                  -> ['*', 'name']
@@ -57,6 +73,23 @@ def _parse_path_segments(text_path: str) -> List[str]:
         '$.*.*'                     -> ['*', '*']
         '$.designTypeColors.$key'   -> ['designTypeColors', '$key']
     """
+    if isinstance(text_path, dict):
+        if set(text_path) != {'path', 'files'} or not isinstance(
+            text_path['path'], str
+        ):
+            raise ValueError(f'限定文件的路径应只包含 path 和 files：{text_path!r}')
+        files = text_path['files']
+        if (
+            not isinstance(files, list)
+            or not files
+            or not all(isinstance(f, str) and _is_relative_file(f) for f in files)
+            or len(files) != len(set(files))
+        ):
+            raise ValueError(f'files 必须为非空、无重复的精确相对路径列表：{files!r}')
+        segments = _parse_path_segments(text_path['path'])
+        return segments if file_name is None or file_name in files else []
+    if not isinstance(text_path, str) or not text_path.startswith('$'):
+        raise ValueError(f'路径表达式必须以 $ 开头：{text_path!r}')
     path = text_path[1:]  # 去掉开头的 '$'
     segments: List[str] = []
 
@@ -245,7 +278,7 @@ class JsonFile(DataFile):
     def __init__(
         self,
         path: Union[str, Path],
-        text_paths: List[str],
+        text_paths: Sequence[str | dict],
         original_path: Path,
         translation_path: Path,
         type: str = 'json',
@@ -308,7 +341,7 @@ class JsonFile(DataFile):
         """遍历所有 text_paths，生成 (json_path, parent, accessor, is_key_rename)。"""
         for text_path in self.text_paths:
             try:
-                segments = _parse_path_segments(text_path)
+                segments = _parse_path_segments(text_path, file_name=self.file_name)
             except ValueError as e:
                 self.logger.warning(f'路径表达式解析失败 {text_path!r}：{e}')
                 continue

@@ -38,6 +38,8 @@
 
 ### `text_paths` 路径表达式语法
 
+字符串规则适用于当前映射匹配的全部文件。若只需在部分文件中提取某个字段，可在同一数组内使用对象规则，例如 `{"path": "$.scopeStr2", "files": ["data/characters/skills/carrier_group.skill", "data/characters/skills/fighter_uplink.skill"]}`。`files` 是相对于 `starsector-core/` 的精确路径列表，使用 `/`，不能为空、重复或包含通配符。提取和写回使用相同的文件限制，生成的词条 key 不含限制条件。
+
 | 表达式 | 含义 | 操作 | 生成 key 路径部分示例 |
 |--------|------|------|----------------------|
 | `$.fieldName` | 根级别字段，值为字符串 | 替换 value | `$.fieldName` |
@@ -93,13 +95,13 @@
 
 | 文件 | 结构 | `text_paths` |
 |------|------|--------------|
-| `data/hulls/skins/*.skin` | `{hullName, tech, descriptionPrefix?, ...}` | `["$.hullName", "$.tech", "$.descriptionPrefix"]`（`descriptionPrefix` 不存在时静默跳过） |
+| `data/hulls/skins/*.skin` | `{hullName, hullDesignation?, tech, descriptionPrefix?, ...}` | `["$.hullName", "$.hullDesignation", "$.tech", "$.descriptionPrefix"]` |
 
 ### .skill 文件（70 个）
 
 | 文件 | 结构 | `text_paths` |
 |------|------|--------------|
-| `data/characters/skills/*.skill` | `{effectGroups: [{name, ...}]}` | `["$.effectGroups[*].name"]` |
+| `data/characters/skills/*.skill` | `{effectGroups: [{name, ...}], scopeStr?, scopeStr2?, ...}` | `$.effectGroups[*].name` 用于全部文件；`$.scopeStr` 仅限映射指定的 10 个技能，`$.scopeStr2` 仅限航母集群和战机传讯。 |
 
 ### .variant 文件（439 个）
 

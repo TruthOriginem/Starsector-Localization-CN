@@ -71,6 +71,16 @@ class CliTests(unittest.TestCase):
                 self.assertEqual(self.invoke(argv)[0], 0)
                 self.assertEqual(self.calls.pop(), (command, options))
 
+    def test_extract_to_new_snapshot(self):
+        keys = ['starfarer.api.jar#000123', 'starfarer_obf.jar#005106']
+        for requested in (keys, keys[:1]):
+            with self.subTest(keys=requested):
+                argv = ['extract', '--key', *requested, '--output', 'out']
+                self.assertEqual(self.invoke(argv)[0], 0)
+                self.assertEqual(
+                    self.calls.pop(), ('extract', {'key': requested, 'output': 'out'})
+                )
+
     def test_missing_command_in_noninteractive_and_ci(self):
         for tty, environment in [(False, {}), (True, {'CI': 'true'})]:
             result, _, error = self.invoke([], tty=tty, environment=environment)
@@ -85,6 +95,10 @@ class CliTests(unittest.TestCase):
             ['package', '--font', 'other'],
             ['sync', '--project', '21794', '--from-dir', 'tmp'],
             ['extract'],
+            ['extract', '--key'],
+            ['extract', '--key', 'a', 'b'],
+            ['extract', '--key', 'a', '--key', 'b'],
+            ['extract', '--key', 'a', 'b', '--output', ' '],
         ):
             with self.subTest(argv=argv), contextlib.redirect_stderr(io.StringIO()):
                 with self.assertRaises(SystemExit) as raised:

@@ -509,6 +509,7 @@ c	com/fs/starfarer/api/impl/campaign/econ/impl/ItemEffectsRepo$1$11	shadow/starf
 	m	(Lcom/fs/starfarer/api/campaign/econ/Industry;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/SpecialItemData;Lcom/fs/starfarer/api/campaign/econ/InstallableIndustryItemPlugin$InstallableItemDescriptionMode;Ljava/lang/String;F)V	addItemDescriptionImpl	method_000311
 c	com/fs/starfarer/api/impl/campaign/econ/impl/ItemEffectsRepo$1$12	shadow/starfarer_api/class_000138
 	m	(Lcom/fs/starfarer/api/campaign/econ/Industry;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/SpecialItemData;Lcom/fs/starfarer/api/campaign/econ/InstallableIndustryItemPlugin$InstallableItemDescriptionMode;Ljava/lang/String;F)V	addItemDescriptionImpl	method_000312
+	m	()Ljava/lang/String;	getSpecialNotesName	review_site_007506
 c	com/fs/starfarer/api/impl/campaign/econ/impl/ItemEffectsRepo$1$13	shadow/starfarer_api/class_000139
 	m	(Lcom/fs/starfarer/api/campaign/econ/Industry;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/SpecialItemData;Lcom/fs/starfarer/api/campaign/econ/InstallableIndustryItemPlugin$InstallableItemDescriptionMode;Ljava/lang/String;F)V	addItemDescriptionImpl	method_000313
 c	com/fs/starfarer/api/impl/campaign/econ/impl/ItemEffectsRepo$1$14	shadow/starfarer_api/class_000140
@@ -3189,6 +3190,7 @@ c	com/fs/starfarer/api/impl/hullmods/PhaseField	shadow/starfarer_api/class_00098
 	m	(Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;)V	onFleetSync	method_002139
 c	com/fs/starfarer/api/impl/hullmods/RecoveryShuttles	shadow/starfarer_api/class_000989
 	m	(Lcom/fs/starfarer/api/combat/ShipAPI;)Ljava/lang/String;	getUnapplicableReason	method_002140
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/combat/ShipAPI$HullSize;Lcom/fs/starfarer/api/combat/ShipAPI;FZ)V	addPostDescriptionSection	review_site_007521
 c	com/fs/starfarer/api/impl/hullmods/ShieldShunt	shadow/starfarer_api/class_000990
 	m	(Lcom/fs/starfarer/api/combat/ShipAPI;)Ljava/lang/String;	getUnapplicableReason	method_002141
 c	com/fs/starfarer/api/loading/WeaponGroupType	shadow/starfarer_api/class_000991
@@ -3213,6 +3215,7 @@ c	com/fs/starfarer/api/util/Misc	shadow/starfarer_api/class_000993
 	m	(Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;Z)V	giveStandardReturnToSourceAssignments	method_002160
 	m	(Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;Lcom/fs/starfarer/api/campaign/SectorEntityToken;Ljava/lang/String;Z)V	giveStandardReturnAssignments	method_002159
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/lang/String;F)Lcom/fs/starfarer/api/ui/LabelAPI;	addDesignTypePara	method_002147
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/lang/String;Lcom/fs/starfarer/api/fleet/FleetMemberAPI;F)Lcom/fs/starfarer/api/ui/LabelAPI;	addDesignTypeParaWithHullSize	review_site_007494
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;Ljava/awt/Color;Lcom/fs/starfarer/api/campaign/econ/MarketAPI;ZZ)Z	addStorageInfo	method_002148
 	m	(Ljava/lang/String;)Ljava/lang/String;	getAOrAnFor	method_002149
 	m	(J)Ljava/lang/String;	getAgoStringForTimestamp	method_002150
@@ -3275,3 +3278,9 @@ c	com/fs/starfarer/api/impl/campaign/econ/impl/FuelProduction	shadow/starfarer_a
 	m	()V	apply	applyFuelProduction
 c	com/fs/starfarer/api/impl/campaign/econ/impl/ItemEffectsRepo	shadow/starfarer_api/class_000994
 	m	()V	<clinit>	<clinit>
+c	com/fs/starfarer/api/impl/campaign/skills/HullRestoration$Level1B	shadow/starfarer_api/class_000995
+	m	(F)Ljava/lang/String;	getEffectDescription	review_site_007513
+c	com/fs/starfarer/api/impl/campaign/skills/PolarizedArmor$Level2A	shadow/starfarer_api/class_000996
+	m	(F)Ljava/lang/String;	getEffectDescription	review_site_007518
+c	com/fs/starfarer/api/impl/campaign/skills/PolarizedArmor$Level5	shadow/starfarer_api/class_000997
+	m	(F)Ljava/lang/String;	getEffectDescription	review_site_007520

@@ -35,10 +35,63 @@ _TAB_CHAINS = {
 _BAY = (4407, 4416, 4417)
 _AA_SUFFIX = (3638, 3654, 3662, 3664)
 _AA_OFF = (3639, 3655, 3663, 3665)
+_OBF = 'starfarer_obf.jar'
+_API = 'starfarer.api.jar'
+
+
+def _keys(jar: str, *numbers: int) -> tuple[str, ...]:
+    return tuple(f'{jar}#{n:06}' for n in numbers)
 
 
 def _obf_keys(numbers: tuple[int, ...]) -> set[str]:
-    return {f'starfarer_obf.jar#{n:06}' for n in numbers}
+    return set(_keys(_OBF, *numbers))
+
+
+# Two independent size rows. The tooltip reuses a previously translated prefix.
+_DESIGN_SIZE_GROUPS = {
+    'codex-design-size': set(_keys(_API, *range(7494, 7506))),
+    'tooltip-design-size': _obf_keys((4592, *range(5107, 5118))),
+}
+
+
+# 按调用位置指定正文、高亮，不能依赖组表或快照行序。
+_HIGHLIGHT_GROUPS = {
+    'officer-deactivate-info': _keys(_OBF, 5124, 5125),
+    'officer-reactivate-info': _keys(_OBF, 5126, 5127),
+    'officer-reactivate-remote': _keys(_OBF, 5129, 5130),
+    'codex-parts-warning': _keys(_OBF, 5173, 5174),
+    'tooltip-parts-warning': _keys(_OBF, 5185, 5186),
+}
+_DISPLAY_GROUPS = {
+    **_HIGHLIGHT_GROUPS,
+    'officer-activation-buttons': _keys(_OBF, 5120, 5121, 5122),
+    'officer-tooltip-monthly-salary': _keys(_OBF, 4853, 4854, 4855, 5135),
+    'captain-picker-view': _keys(_OBF, 5139, 5140),
+    'perma-mod-parts-source': _keys(_OBF, 5167, 5168),
+    'perma-mod-parts-stock': _keys(_OBF, 5169, 5170, 5171),
+    'derelict-contingent-footnote': _keys(_API, 6215, 6216),
+    'polarized-armor-footnote': _keys(_API, 6431, 6432),
+    'hull-restoration-chance': _keys(_API, 7514, 7515),
+    'hull-restoration-parts': _keys(_API, 7516, 7517),
+    'polarized-armor-speed': _keys(_API, 7518, 7519),
+}
+_WAIT_FOR_EMPTY = _DESIGN_SIZE_GROUPS.keys() | _DISPLAY_GROUPS.keys()
+
+# 这些位置的百分比由实参或相邻常量提供，只有过载时间后缀自带 %。
+_DISPLAY_SITES = {
+    *_keys(_OBF, 4853, 4854, 4855, *range(5118, 5195)),
+    *_keys(_API, *range(7506, 7523)),
+}
+_DISPLAY_SYMBOLS = {
+    'starfarer.api.jar#007507': '-',
+    **dict.fromkeys(_keys(_API, 7508, 7509, 7510, 7519), '*'),
+    'starfarer.api.jar#007512': '+',
+    'starfarer.api.jar#007518': '+',
+}
+_EXTERNAL_MULTIPLIER = {
+    'starfarer_obf.jar#005128',
+    *_DISPLAY_GROUPS['hull-restoration-parts'],
+}
 
 
 # These display values are also looked up by exact text in another method.
@@ -214,6 +267,14 @@ def _read_review_groups(path: Path, sites: dict[str, _Site]) -> dict[str, list[s
             groups.setdefault(group, []).append(key)
     if not groups:
         raise ValueError(f'{path}: expected at least one review group member')
+    for name, keys in _DESIGN_SIZE_GROUPS.items():
+        if name in groups or (keys - {'starfarer_obf.jar#004592'}).intersection(sites):
+            if set(groups.get(name, ())) != keys:
+                raise ValueError(f'{path}: {name} 需要完整的设计类型与船体级别组')
+    for name, members in _DISPLAY_GROUPS.items():
+        if name in groups or not sites.keys().isdisjoint(members):
+            if set(groups.get(name, ())) != set(members):
+                raise ValueError(f'{path}: {name} 需要完整的联审组')
     for name, (original, keys) in _EXACT_LOOKUPS.items():
         if name in groups or keys.intersection(membership):
             if set(groups.get(name, ())) != keys or any(
@@ -414,6 +475,15 @@ def _placeholders(key: str, text: str) -> Counter[tuple[int, str]]:
 
 def _validate_write(key: str, original: str, translation: str) -> None:
     _validate_format(key, original, translation)
+    if key in _DISPLAY_SITES:
+        if translation.count('%') != original.count('%') or '％' in translation:
+            raise ValueError(f'{key}: 字面百分号数量不一致')
+        if key == 'starfarer.api.jar#007520' and not translation.startswith('%'):
+            raise ValueError(f'{key}: 过载时间后缀须以 % 开头')
+        if (symbol := _DISPLAY_SYMBOLS.get(key)) and translation.count(symbol) != 1:
+            raise ValueError(f'{key}: 须保留一个 {symbol}')
+        if key in _EXTERNAL_MULTIPLIER and '×' in translation:
+            raise ValueError(f'{key}: 倍率已带 ×')
     _warn_display(key, original, translation)
 
 
@@ -557,9 +627,15 @@ def import_snapshots(sources: list[SnapshotFiles]) -> int:
             for group, members in groups.items():
                 if group.startswith('story-') or group in _STORY_GROUPS:
                     story.update(members)
-        # 只为保留的非空草稿暂缓同组写入；空译造成的半组写入仍按原规则报错。
+        # 仅明确要求同退的组等待空草稿，其他组仍须检查缺译。
+        wait_for_empty = {
+            key for name in _WAIT_FOR_EMPTY for key in groups.get(name, [])
+        }
         pending.update(
-            row['key'] for row in rows if row['stage'] == 0 and row['translation']
+            row['key']
+            for row in rows
+            if row['stage'] == 0
+            and (row['translation'] or row['key'] in wait_for_empty)
         )
         plans.append((source, sites, rows, groups))
     if len(outputs) != len(sources) or outputs & inputs:
@@ -594,6 +670,43 @@ def import_snapshot(
     )
 
 
+def _validate_display_groups(translations: dict[str, str]) -> None:
+    """先由通用联审检查排除半组写入，再核对实际显示的各组。"""
+    for name, (body, highlight) in _HIGHLIGHT_GROUPS.items():
+        if body in translations:
+            # addPara 先格式化再高亮，不能命中占位符本身。
+            text = _FORMAT.sub('\0', translations[body])
+            if text.count(translations[highlight]) != 1:
+                raise ValueError(f'{name} 高亮必须在正文中逐字出现一次')
+
+    local = _HIGHLIGHT_GROUPS['officer-reactivate-info']
+    remote = _HIGHLIGHT_GROUPS['officer-reactivate-remote']
+    for a, b in zip(local, remote, strict=True):
+        if (
+            a in translations
+            and b in translations
+            and translations[a] != translations[b]
+        ):
+            raise ValueError(f'{a}、{b} 两处复任正文与高亮必须一致')
+
+    deactivate, activate, initial = _DISPLAY_GROUPS['officer-activation-buttons']
+    if activate in translations:
+        label = translations[activate]
+        if (
+            label != translations[initial]
+            or label.strip() == translations[deactivate].strip()
+        ):
+            raise ValueError(
+                'officer-activation-buttons 两处 Activate 必须一致且区别于 Deactivate'
+            )
+    compact, full = _DISPLAY_GROUPS['captain-picker-view']
+    if (
+        compact in translations
+        and translations[compact].strip() == translations[full].strip()
+    ):
+        raise ValueError('captain-picker-view 两种视图必须可区分')
+
+
 def _render_plan(
     source: SnapshotFiles,
     sites: dict[str, _Site],
@@ -624,10 +737,22 @@ def _render_plan(
                     raise ValueError(
                         f'{review_groups}: 联审组 {group!r} 缺少译文：{incomplete}'
                     )
+                if group in _WAIT_FOR_EMPTY:
+                    if any(not translations[key].strip() for key in members):
+                        raise ValueError(f'{review_groups}: {group} 译文不能为空白')
+                if group in _DESIGN_SIZE_GROUPS:
+                    colons = [
+                        translations[k] for k in members if sites[k].original == ': '
+                    ]
+                    if len(colons) != 2 or colons[0] != colons[1]:
+                        raise ValueError(
+                            f'{review_groups}: {group} 长短两行的冒号必须一致'
+                        )
                 if group in _EXACT_LOOKUPS:
                     values = {translations[key] for key in members}
                     if len(values) != 1 or not next(iter(values)).strip():
                         raise ValueError(f'{review_groups}: {group} 译文必须一致且非空')
+        _validate_display_groups(translations)
     writes = ''.join(
         site.render_write(translations[key])
         for key, site in sites.items()

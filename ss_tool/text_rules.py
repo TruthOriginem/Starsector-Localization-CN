@@ -5,7 +5,7 @@ from pathlib import Path
 from para_tranz.csv_loader.csv_file import CsvFile
 from para_tranz.json_loader.json_file import JsonFile
 from para_tranz.utils.util import String
-from ss_tool import intel_tags, settings, unidentified_vessel
+from ss_tool import hullmods, intel_tags, settings, unidentified_vessel
 
 
 def json_loader(path: Path, *, include_intel_tags: bool):
@@ -19,7 +19,11 @@ def fallback_keys(name: str, entries: dict[str, String]) -> frozenset[str]:
         unidentified_vessel.predicate(entries) == unidentified_vessel.ENGLISH.lower()
     ):
         return unidentified_vessel.KEYS
-    return frozenset()
+    return frozenset(
+        key
+        for key, value in hullmods.effective(Path(name), entries).items()
+        if value == entries[key].original
+    )
 
 
 def prepare_render(obj, rows, entries, dest: Path) -> bool:
@@ -47,6 +51,8 @@ def prepare_render(obj, rows, entries, dest: Path) -> bool:
 
 def verify_rendered(obj, entries, rows) -> None:
     """实写后和反向导出前均以完整快照复核游戏派生内容。"""
+    if obj.path.as_posix() in (hullmods.CSV, hullmods.JAVA):
+        hullmods.verify(obj, entries)
     if obj.path.as_posix() == unidentified_vessel.PATH:
         unidentified_vessel.verify(
             obj.translation_path, unidentified_vessel.predicate(entries)

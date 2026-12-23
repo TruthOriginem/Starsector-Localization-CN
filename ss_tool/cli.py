@@ -49,11 +49,21 @@ def make_parser():
     )
     extract = commands.add_parser(
         'extract',
-        help='从已审核的 Jar 映射补一条本地空译，不访问平台',
+        help='从已审核的 Jar 映射提取空译，不访问平台',
         allow_abbrev=False,
     )
     extract.add_argument(
-        '--key', required=True, help='新绑定的完整 Jar 键，如 starfarer_obf.jar#005106'
+        '--key',
+        required=True,
+        nargs='+',
+        action='extend',
+        help='新绑定的完整 Jar 键，如 starfarer_obf.jar#005106，可跨 Jar 指定多个',
+    )
+    extract.add_argument(
+        '--output',
+        metavar='PATH',
+        default=argparse.SUPPRESS,
+        help='完整快照的新目录；多键必填，单键省略时原地补入',
     )
     entries = commands.add_parser(
         'entries', help='预览或确认单条补词、误建空项删除', allow_abbrev=False
@@ -153,6 +163,14 @@ def main(argv=None):
 
     options = vars(args).copy()
     command = options.pop('command')
+    if command == 'extract':
+        if 'output' in options:
+            if not options['output'].strip():
+                parser.error('请指定非空的 --output 目录')
+        elif len(options['key']) != 1:
+            parser.error('提取多个 Jar 键必须指定 --output 新目录')
+        else:
+            options['key'] = options['key'][0]
     try:
         return _run(command, options)
     except KeyboardInterrupt:

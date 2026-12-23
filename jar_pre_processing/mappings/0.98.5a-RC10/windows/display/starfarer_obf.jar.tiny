@@ -1069,6 +1069,7 @@ c	com/fs/starfarer/coreui/t	shadow/starfarer_obf/class_000328
 	m	()V	Ôo0000	method_000564
 	m	()V	recreate	method_000561
 	m	(Ljava/lang/Object;Ljava/lang/Object;)V	actionPerformed	method_000560
+	m	(F)V	advanceImpl	review_site_005120
 c	com/fs/starfarer/coreui/t$1	shadow/starfarer_obf/class_000329
 	m	(Z)V	createImpl	method_000565
 c	com/fs/starfarer/coreui/t$10	shadow/starfarer_obf/class_000334
@@ -1663,3 +1664,35 @@ c	com/fs/starfarer/combat/new/F	com/fs/starfarer/combat/ooOO/F
 c	com/fs/starfarer/combat/new/interface	com/fs/starfarer/combat/ooOO/o00OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
 c	com/fs/starfarer/coreui/refit/ModPickerDialogV3$PermaModInfoWidget$3	shadow/starfarer_obf/class_000582
 	m	(Z)V	createImpl	method_000953
+c	com/fs/starfarer/coreui/t$5	shadow/starfarer_obf/class_000583
+	m	(Z)V	createImpl	review_site_005124
+c	com/fs/starfarer/coreui/t$8	shadow/starfarer_obf/class_000584
+	m	(Z)V	createImpl	review_site_005132
+c	com/fs/starfarer/coreui/CaptainPickerDialog$1	shadow/starfarer_obf/class_000585
+	m	(Z)V	createImpl	review_site_005141
+c	com/fs/starfarer/coreui/CaptainPickerDialog$2	shadow/starfarer_obf/class_000586
+	m	(Z)V	createImpl	review_site_005143
+c	com/fs/starfarer/coreui/refit/R$1	shadow/starfarer_obf/class_000587
+	m	(Z)V	createImpl	review_site_005146
+c	com/fs/starfarer/coreui/refit/R$4	shadow/starfarer_obf/class_000588
+	m	(Z)V	createImpl	review_site_005147
+c	com/fs/starfarer/coreui/refit/R$5	shadow/starfarer_obf/class_000589
+	m	(Z)V	createImpl	review_site_005148
+c	com/fs/starfarer/coreui/refit/ModPickerDialogV3$PermaModInfoWidget$1	shadow/starfarer_obf/class_000590
+	m	(Z)V	createImpl	review_site_005164
+c	com/fs/starfarer/coreui/refit/ModPickerDialogV3$PermaModInfoWidget$2	shadow/starfarer_obf/class_000591
+	m	(Z)V	createImpl	review_site_005165
+c	com/fs/starfarer/coreui/refit/ModPickerDialogV3$PermaModInfoWidget$4	shadow/starfarer_obf/class_000592
+	m	(Z)V	createImpl	review_site_005166
+c	com/fs/starfarer/coreui/refit/ModPickerDialogV3$PermaModInfoWidget$5	shadow/starfarer_obf/class_000593
+	m	(Z)V	createImpl	review_site_005167
+c	com/fs/starfarer/coreui/refit/ModPickerDialogV3$PermaModInfoWidget$6	shadow/starfarer_obf/class_000594
+	m	(Z)V	createImpl	review_site_005169
+c	com/fs/starfarer/coreui/refit/ModPickerDialogV3$PermaModInfoWidget$7	shadow/starfarer_obf/class_000595
+	m	(Z)V	createImpl	review_site_005172
+c	com/fs/starfarer/campaign/save/oooO$1	shadow/starfarer_obf/class_000596
+	m	(Z)V	createImpl	review_site_005182
+c	com/fs/starfarer/coreui/refit/auto/FleetActionMenu$3	shadow/starfarer_obf/class_000597
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_005188
+c	com/fs/starfarer/coreui/refit/auto/FleetActionMenu$3$2	shadow/starfarer_obf/class_000598
+	m	(Lcom/fs/starfarer/campaign/fleet/FleetMember;)Ljava/lang/String;	o00000	review_site_005194
