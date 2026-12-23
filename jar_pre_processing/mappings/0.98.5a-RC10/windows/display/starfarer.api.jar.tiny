@@ -3213,6 +3213,7 @@ c	com/fs/starfarer/api/util/Misc	shadow/starfarer_api/class_000993
 	m	(Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;Z)V	giveStandardReturnToSourceAssignments	method_002160
 	m	(Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;Lcom/fs/starfarer/api/campaign/SectorEntityToken;Ljava/lang/String;Z)V	giveStandardReturnAssignments	method_002159
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/lang/String;F)Lcom/fs/starfarer/api/ui/LabelAPI;	addDesignTypePara	method_002147
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/lang/String;Lcom/fs/starfarer/api/fleet/FleetMemberAPI;F)Lcom/fs/starfarer/api/ui/LabelAPI;	addDesignTypeParaWithHullSize	review_site_007494
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;Ljava/awt/Color;Lcom/fs/starfarer/api/campaign/econ/MarketAPI;ZZ)Z	addStorageInfo	method_002148
 	m	(Ljava/lang/String;)Ljava/lang/String;	getAOrAnFor	method_002149
 	m	(J)Ljava/lang/String;	getAgoStringForTimestamp	method_002150

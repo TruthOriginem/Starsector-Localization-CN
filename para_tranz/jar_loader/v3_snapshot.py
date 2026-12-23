@@ -41,6 +41,13 @@ def _obf_keys(numbers: tuple[int, ...]) -> set[str]:
     return {f'starfarer_obf.jar#{n:06}' for n in numbers}
 
 
+# Two independent size rows. The tooltip reuses a previously translated prefix.
+_DESIGN_SIZE_GROUPS = {
+    'codex-design-size': {f'starfarer.api.jar#{n:06}' for n in range(7494, 7506)},
+    'tooltip-design-size': _obf_keys((4592, *range(5107, 5118))),
+}
+
+
 # These display values are also looked up by exact text in another method.
 _EXACT_LOOKUPS = {
     **{
@@ -214,6 +221,10 @@ def _read_review_groups(path: Path, sites: dict[str, _Site]) -> dict[str, list[s
             groups.setdefault(group, []).append(key)
     if not groups:
         raise ValueError(f'{path}: expected at least one review group member')
+    for name, keys in _DESIGN_SIZE_GROUPS.items():
+        if name in groups or (keys - {'starfarer_obf.jar#004592'}).intersection(sites):
+            if set(groups.get(name, ())) != keys:
+                raise ValueError(f'{path}: {name} 需要完整的设计类型与船体级别组')
     for name, (original, keys) in _EXACT_LOOKUPS.items():
         if name in groups or keys.intersection(membership):
             if set(groups.get(name, ())) != keys or any(
@@ -557,9 +568,15 @@ def import_snapshots(sources: list[SnapshotFiles]) -> int:
             for group, members in groups.items():
                 if group.startswith('story-') or group in _STORY_GROUPS:
                     story.update(members)
-        # 只为保留的非空草稿暂缓同组写入；空译造成的半组写入仍按原规则报错。
+        # 两个尺寸组含新旧词条。尚无草稿时也不能单独写入旧前缀。
+        wait_for_empty = {
+            key for name in _DESIGN_SIZE_GROUPS for key in groups.get(name, [])
+        }
         pending.update(
-            row['key'] for row in rows if row['stage'] == 0 and row['translation']
+            row['key']
+            for row in rows
+            if row['stage'] == 0
+            and (row['translation'] or row['key'] in wait_for_empty)
         )
         plans.append((source, sites, rows, groups))
     if len(outputs) != len(sources) or outputs & inputs:
@@ -624,6 +641,16 @@ def _render_plan(
                     raise ValueError(
                         f'{review_groups}: 联审组 {group!r} 缺少译文：{incomplete}'
                     )
+                if group in _DESIGN_SIZE_GROUPS:
+                    if any(not translations[key].strip() for key in members):
+                        raise ValueError(f'{review_groups}: {group} 译文不能为空白')
+                    colons = [
+                        translations[k] for k in members if sites[k].original == ': '
+                    ]
+                    if len(colons) != 2 or colons[0] != colons[1]:
+                        raise ValueError(
+                            f'{review_groups}: {group} 长短两行的冒号必须一致'
+                        )
                 if group in _EXACT_LOOKUPS:
                     values = {translations[key] for key in members}
                     if len(values) != 1 or not next(iter(values)).strip():

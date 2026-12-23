@@ -131,7 +131,16 @@ def run(command: str, **options) -> int:
         _verify(repo, game, command, options.get('full', False))
     if command == 'extract':
         with tempfile.TemporaryDirectory(dir=files.temporary_root(repo, game)) as tmp:
-            jars.extract_entry(repo, snapshot, Path(tmp), options['key'])
+            key = options['key']
+            output = options.get('output')
+            if output is None:
+                if not isinstance(key, str):
+                    raise ValueError('提取多个 Jar 键必须指定 --output 新目录')
+                jars.extract_entry(repo, snapshot, Path(tmp), key)
+            else:
+                keys = [key] if isinstance(key, str) else key
+                staged, _ = jars.stage_entries(repo, snapshot, Path(tmp), keys)
+                _publish(staged, Path(output), game)
     elif command == 'check':
         print(f'原版校验通过：{stock.GAME_VERSION}')
     elif command == 'sync':

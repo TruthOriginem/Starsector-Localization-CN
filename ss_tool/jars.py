@@ -241,18 +241,12 @@ def validate_jars(repo: Path, snapshot: Path, work: Path) -> None:
         raise ValueError(f'Jar 快照校验失败：{exc}') from exc
 
 
-def extract_entry(repo: Path, snapshot: Path, work: Path, key: str) -> None:
-    """只补一个经映射审核的新键，不根据相似原文推断身份，也不带入草稿。"""
+def _append_entries(
+    repo: Path, work: Path, path: Path, jar: str, keys: list[str]
+) -> bytes:
+    """只在暂存副本追加显式指定的键，返回替换前的文件内容。"""
     from para_tranz.config import CONTEXT_HEADER
 
-    jar = key.partition('#')[0]
-    if jar not in TRANSLATABLE or not re.fullmatch(r'[^#]+#[0-9]{6}', key):
-        raise ValueError('请提供有效的 Jar 键，例如 starfarer_obf.jar#005106')
-    name = jar.removesuffix('.jar') + '.json'
-    files = collect_files(snapshot, '有效快照')
-    if name not in files:
-        raise ValueError(f'本地缺少 {name}，请先准备当前版本的完整快照')
-    path = files[name]
     before = path.read_bytes()
     rows = json.loads(before.decode('utf-8'), object_pairs_hook=unique_members)
     if (
@@ -265,19 +259,22 @@ def extract_entry(repo: Path, snapshot: Path, work: Path, key: str) -> None:
             for r in rows
         )
     ):
-        raise ValueError(f'{name} 不是当前版本的有效快照，请先核对版本')
-    if any(r.get('key') == key for r in rows):
-        raise ValueError(
-            f'本地已存在 {key}，不会覆盖；如需预览上传，请用 ss entries add'
-        )
+        raise ValueError(f'{path.name} 不是当前版本的有效快照，请先核对版本')
+    requested = set(keys)
+    for row in rows:
+        if isinstance(key := row.get('key'), str) and key in requested:
+            raise ValueError(
+                f'本地已存在 {key}，不会覆盖；如需预览上传，请用 ss entries add'
+            )
+
     data = repo / 'para_tranz/jar_v3'
-    manifest = work / 'catalog.tsv'
+    manifest = work / f'{jar}.catalog.tsv'
     merge_manifest(
         data / 'stable' / f'{jar}.tsv',
         data / 'bindings' / _VERSION / 'post-display' / f'{jar}.tsv',
         manifest,
     )
-    empty = work / 'empty.json'
+    empty = work / f'{jar}.empty.json'
     export_snapshot(
         manifest,
         empty,
@@ -285,19 +282,56 @@ def extract_entry(repo: Path, snapshot: Path, work: Path, key: str) -> None:
         mappings=repo / 'jar_pre_processing/mappings',
     )
     candidates = {r['key']: r for r in json.loads(empty.read_text(encoding='utf-8'))}
-    if key not in candidates:
-        raise ValueError(f'未找到 {key}，请先审核并补齐稳定清单、绑定和编号账本')
-    target = candidates[key]
-    if not target['original'].strip():
-        raise ValueError('新增词条原文不能为空白')
-    print(f'正在校验新增键 {key}、完整 Jar 清单和跨包依赖…', flush=True)
-    staged = work / 'snapshot'
-    shutil.copytree(snapshot, staged)
-    rows.append(target)
-    (staged / name).write_text(
+    for key in keys:
+        if key not in candidates:
+            raise ValueError(f'未找到 {key}，请先审核并补齐稳定清单、绑定和编号账本')
+        target = candidates[key]
+        if not target['original'].strip():
+            raise ValueError(f'{key} 新增词条原文不能为空白')
+        rows.append(target)
+        original = json.dumps(target['original'], ensure_ascii=False)
+        print(f'{key} 原文（含空白）：{original}')
+    path.write_text(
         json.dumps(rows, ensure_ascii=False, indent=4), encoding='utf-8', newline='\n'
     )
+    return before
+
+
+def stage_entries(
+    repo: Path, snapshot: Path, work: Path, keys: list[str]
+) -> tuple[Path, dict[Path, bytes]]:
+    """复制完整快照，按 Jar 补齐空译后联合校验一次，保留原地替换的核对依据。"""
+    if not keys:
+        raise ValueError('请至少指定一个 Jar 键')
+    grouped: dict[str, list[str]] = {}
+    for key in keys:
+        jar = key.partition('#')[0]
+        if jar not in TRANSLATABLE or not re.fullmatch(r'[^#]+#[0-9]{6}', key):
+            raise ValueError('请提供有效的 Jar 键，例如 starfarer_obf.jar#005106')
+        group = grouped.setdefault(jar, [])
+        if key in group:
+            raise ValueError(f'重复指定 Jar 键：{key}')
+        group.append(key)
+
+    files = collect_files(snapshot, '有效快照')
+    staged = work / 'snapshot'
+    shutil.copytree(snapshot, staged)
+    originals = {}
+    for jar, group in grouped.items():
+        name = jar.removesuffix('.jar') + '.json'
+        if name not in files:
+            raise ValueError(f'本地缺少 {name}，请先准备当前版本的完整快照')
+        originals[files[name]] = _append_entries(repo, work, staged / name, jar, group)
+    print(f'正在校验 {len(keys)} 个新增键、完整 Jar 清单和跨包依赖…', flush=True)
     validate_jars(repo, staged, work / 'check')
+    return staged, originals
+
+
+def extract_entry(repo: Path, snapshot: Path, work: Path, key: str) -> None:
+    """单键原地补入，替换前核对快照未被其他操作改动。"""
+    staged, originals = stage_entries(repo, snapshot, work, [key])
+    path, before = originals.popitem()
+    name = path.name
     with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
         pending = Path(tmp) / name
         shutil.copyfile(staged / name, pending)
@@ -305,7 +339,6 @@ def extract_entry(repo: Path, snapshot: Path, work: Path, key: str) -> None:
             raise ValueError('校验期间快照已变化，未覆盖，请核对后再提取')
         pending.replace(path)
     print(f'本地已补入状态 0 空译，未访问平台：{path}')
-    print(f'原文（含空白）：{json.dumps(target["original"], ensure_ascii=False)}')
     print(
         f'核对后可预览上传：ss entries add --file {name} --key "{key}" '
         '--project <项目ID> --journal <新目录>'

@@ -199,6 +199,16 @@ public final class OrdinaryShadowMain {
     // Check the resolved site so a second Tiny name cannot split a pair during ordinary writes.
     private static boolean detailControl(Site site) {
         int at = site.ordinal();
+        // Both size rows test the monster tag and the common design ID before rendering.
+        if (site.owner().equals("com/fs/starfarer/api/util/Misc")) {
+            return site.method().equals("addDesignTypeParaWithHullSize") && (at == 32 || at == 43)
+                    && site.desc().equals("(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/lang/String;"
+                            + "Lcom/fs/starfarer/api/fleet/FleetMemberAPI;F)Lcom/fs/starfarer/api/ui/LabelAPI;");
+        }
+        if (site.owner().equals("com/fs/starfarer/prototype/Utils")) {
+            return site.method().equals("o00000") && (at == 38 || at == 49)
+                    && site.desc().equals("(Lcom/fs/starfarer/api/fleet/FleetMemberAPI;)Lcom/fs/starfarer/ui/d;");
+        }
         if (site.owner().equals("com/fs/starfarer/campaign/ui/trade/String")) {
             return site.method().equals("class.if") && site.desc().equals("()V") && (at == 348 || at == 361);
         }

@@ -107,6 +107,19 @@ class OrdinaryShadowMainTest {
     }
 
     @Test
+    void rejectsAliasedTagAndDesignChecksInBothSizeRows() throws IOException {
+        for (int at : List.of(32, 43)) {
+            rejectAlias("starfarer.api.jar", "com/fs/starfarer/api/util/Misc", "addDesignTypeParaWithHullSize",
+                    "(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/lang/String;"
+                            + "Lcom/fs/starfarer/api/fleet/FleetMemberAPI;F)Lcom/fs/starfarer/api/ui/LabelAPI;", at);
+        }
+        for (int at : List.of(38, 49)) {
+            rejectAlias(JAR, "com/fs/starfarer/prototype/Utils", "o00000",
+                    "(Lcom/fs/starfarer/api/fleet/FleetMemberAPI;)Lcom/fs/starfarer/ui/d;", at);
+        }
+    }
+
+    @Test
     void retiredIntelTagKeysCannotBeReassignedToOtherLiterals() throws IOException {
         for (var id : List.of("005065", "005066", "005067", "005068")) {
             Files.writeString(manifest, row(id, "2", "Shared", "译文"));
