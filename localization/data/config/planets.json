@@ -177,7 +177,7 @@
 	# Valhalla
 	"star_orange":{
 		"name":"橙矮星",
-		"aOrAn":"一颗",
+		"aOrAn":"an",
 		"tilt":0, # left-right (>0 tilts to the left)
 		"pitch":0, # towards-away from the viewer (>0 pitches towards)
 		"rotation":-3, # degrees/second
@@ -196,7 +196,7 @@
 	},
 	"star_orange_giant":{
 		"name":"橙巨星",
-		"aOrAn":"一颗",
+		"aOrAn":"an",
 		"tilt":0, # left-right (>0 tilts to the left)
 		"pitch":0, # towards-away from the viewer (>0 pitches towards)
 		"rotation":-3, # degrees/second
@@ -312,7 +312,7 @@
 	},
 	"ice_giant":{ # like Neptune or Uranus
 		"name":"冰态巨行星",
-		"aOrAn":"一颗",
+		"aOrAn":"an",
 		"tilt":65, # left-right (>0 tilts to the left)
 		"pitch":-25, # towards-away from the viewer (>0 pitches towards)
 		"rotation":-3, # degrees/second
@@ -625,7 +625,7 @@
 	},	
 	"arid":{
 		"name":"干旱",
-		"aOrAn":"一颗",
+		"aOrAn":"an",
 		"tilt":30, # left-right (>0 tilts to the left)
 		"pitch":0, # towards-away from the viewer (>0 pitches towards)
 		"rotation":-3, # degrees/second
@@ -721,7 +721,7 @@
 	},
 	"irradiated":{
 		"name":"辐射",
-		"aOrAn":"一颗",
+		"aOrAn":"an",
 		"tilt":20, # left-right (>0 tilts to the left)
 		"pitch":15, # towards-away from the viewer (>0 pitches towards)
 		"rotation":4.5, # degrees/second

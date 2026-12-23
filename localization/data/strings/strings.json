@@ -3,14 +3,14 @@
 	"fleetInteractionDialog":{
 		# Available tokens:
 		#
-		# $faction  faction of other fleet ("Hegemony"，"Tri-Tachyon"，"Pirate", etc)
-		# $fleetName name of other fleet ("Scout"，"Security Detachment", etc)
+		# $faction  faction of other fleet ("Hegemony", "Tri-Tachyon", "Pirate", etc)
+		# $fleetName name of other fleet ("Scout", "Security Detachment", etc)
 		# $firstName first name of other fleet's commander
 		# $lastName last name of other fleet's commander
-		# $fleetOrShip "fleet"，"ship" if only one ship in fleet，"fighter wing" if only one fighter wing (and nothing else)
+		# $fleetOrShip "fleet", "ship" if only one ship in fleet, "fighter wing" if only one fighter wing (and nothing else)
 		# $repairedShipList list of names of the ships that were successfully repaired after being disabled
-		# $crewLost Approximate number of crew lost during the last engagement, i.e. "4"，"around 100"，or "no". 
-		# $marinesLost Approximate number of marines lost during the last engagement, i.e. "4"，"around 100"，or "no". 
+		# $crewLost Approximate number of crew lost during the last engagement, i.e. "4", "around 100", or "no". 
+		# $marinesLost Approximate number of marines lost during the last engagement, i.e. "4", "around 100", or "no". 
 		# $crewRecovered Number of crew recovered after winning the entire encounter. 
 		# $marinesRecovered Number of marines recovered after winning the entire encounter.
 		# $numLifeSigns Approximate number of crew + marines on ship about to be boarded. Can also be "no".
@@ -27,7 +27,7 @@
 		# battles with allies
 		# Tokens:
 		# $alliedFactionAndTheirAllies "Hegemony forces and their allies"
-		# $enemyFactionAndTheirAllies}"Hegemony forces and their allies"
+		# $enemyFactionAndTheirAllies "Hegemony forces and their allies"
 		# $yourForcesWereOrYourSideWas	 
 	
 		"initialWithStationVsLargeFleet":"$faction $fleetOrShip 进行了一轮机动动作，以保持在空间站的支援范围内，使你的舰队得以脱离交战。然而，你方战力很可能在撤退时遭到对方骚扰。",
@@ -91,18 +91,18 @@
 		"playerUnableToPursueNoReadyShips":"你没有任何舰船还处于可以承担追击任务的状态。",
 		"playerUnableToPursueStoodDown":"你的舰船正专注于恢复战备值，因此无法承担追击任务。",
 		
-		"playerDisruptedEnemy":"尽管从上次交战中撤退，但你方战力成功打乱了敌人的阵脚，因此得以脱离交战而不被追击。",
+		"playerDisruptedEnemy":"Despite retreating from the last engagement, your forces have disrupted the enemy, and have a window of opportunity to recover lost ships and disengage without being pursued.",
 		"enemyDisruptedPlayer":"尽管取得了上一次交战的胜利，但你方战力损失惨重，因此无法在敌人脱离交战时进行追击。",
 		"enemyDisruptedPlayerSide":"尽管取得了上一次交战的胜利，但你所在方的战力损失惨重，因此无法在敌人脱离交战时进行追击。",
 		"cleanDisengageOpportunity":"在一次战术性胜利后，你方战力从敌人面前获得了一个直接脱离交战的机会。",
 		
-		#"playerTooLargeToDisengage":"Your fleet is too large to be able to disengage effectively unless the opposing forces are already in disarray。",
-		#"playerTooLargeCanFightToDisengage":"Engaging the opponent and destroying，disabling，or forcing enough of their ships to retreat will allow your fleet to disengage without being pursued。",
+		#"playerTooLargeToDisengage":"Your fleet is too large to be able to disengage effectively unless the opposing forces are already in disarray.",
+		#"playerTooLargeCanFightToDisengage":"Engaging the opponent and destroying, disabling, or forcing enough of their ships to retreat will allow your fleet to disengage without being pursued.",
 		#"highlightTooLarge":"too large to be able to disengage",
 		#"highlightCanFight":"disengage without being pursued",
 		"playerTooLargeToDisengage":"你的舰队规模太大，无法轻易摆脱交战。需要与敌人交战并摧毁、瘫痪或迫使其撤出足够多的舰船使你的舰队脱离战斗而不被追击。",
 		"highlightTooLarge":"规模太大，无法轻易摆脱交战",
-		"highlightDisengage":"脱离战斗而不被追击",
+		"highlightDisengage":"recover lost ships and disengage without being pursued",
 		
 		
 		"highlghtDisruptedEnemy":"脱离战斗而不被追击",
@@ -237,12 +237,12 @@
 		"ongoingBattleShareIFF":"$alliedFactionAndTheirAllies传输了他们的敌我识别代码，让你可以作为他们的援军来参与战斗。",
 		"ongoingBattleNoJoin":"双方都无法信任你，所以不会与你交换敌我识别代码，也不会与你并肩作战，因此你无法参与这场战斗。",
 		"ongoingBattleNoJoinTransponder":"双方都无法信任你，所以不会与你交换敌我识别代码。你可以打开应答器后再回来看看情况是否有所改变。",
-		#"playerOutFirstEscapeWin":"Your forces leave the battlespace before all of your allies，who are nonetheless able to rout the enemy forces。",
-		#"playerOutFirstEscapeLoss":"Your forces leave the battlespace before all of your allies，who are able to escape shortly thereafter。",
-		#"playerOutFirstEngageWin":"Your forces retreat from the battlespace before your allies，who are nonetheless able to win the engagement。",
-		#"playerOutFirstEngageLoss":"Your forces retreat from the battlespace before all of your allies and have an opportunity to leave in relative safety，despite your allies being defeated shortly thereafter。",
-		#"playerOutFirstPursuitWin":"Your forces retreat from the battlespace before your allies，who are nonetheless able to chase off the retreating enemy forces。",
-		#"playerOutFirstPursuitLoss":"Your forces retreat from the battlespace before your allies，and the enemy side is able to turn the tables and defeat them shortly thereafter。",
+		#"playerOutFirstEscapeWin":"Your forces leave the battlespace before all of your allies, who are nonetheless able to rout the enemy forces.",
+		#"playerOutFirstEscapeLoss":"Your forces leave the battlespace before all of your allies, who are able to escape shortly thereafter.",
+		#"playerOutFirstEngageWin":"Your forces retreat from the battlespace before your allies, who are nonetheless able to win the engagement.",
+		#"playerOutFirstEngageLoss":"Your forces retreat from the battlespace before all of your allies and have an opportunity to leave in relative safety, despite your allies being defeated shortly thereafter.",
+		#"playerOutFirstPursuitWin":"Your forces retreat from the battlespace before your allies, who are nonetheless able to chase off the retreating enemy forces.",
+		#"playerOutFirstPursuitLoss":"Your forces retreat from the battlespace before your allies, and the enemy side is able to turn the tables and defeat them shortly thereafter.",
 		"playerOutFirstEscapeWin":"你方战力在盟友尚未结束战斗时就撤离了战斗区域，尽管如此，你的盟友仍成功击溃了敌方战力。",
 		"playerOutFirstEscapeLoss":"你方战力在盟友尚未结束战斗时就撤离了战斗区域，你的盟友随后不久也得以成功逃脱。",
 		"playerOutFirstEngageWin":"你方战力在盟友尚未结束战斗时就撤离了战斗区域，尽管如此，你的盟友仍成功赢得了这次交战。",
@@ -255,16 +255,16 @@
 		"ongoingBattleHarass":"$alliedFactionAndTheirAllies 骚扰了撤退中的 $enemyFactionAndTheirAllies，虽造成很大的干扰，但没有迫使对方应战。",
 		"ongoingBattleLetGo":"$alliedFactionAndTheirAllies 任由 $enemyFactionAndTheirAllies 顺利撤出，再未发生任何变故。",
 		"ongoingBattleDisengage":"$alliedFactionAndTheirAllies 将尝试从与 $enemyFactionAndTheirAllies 的接触中脱离。",
-		#"ongoingBattleJoinEnemyWillFlee":"Your forces join the battle，and the now-outclassed $enemyFactionAndTheirAllies attempt to disengage。",
-		#"ongoingBattleJoinAlliesWillFight":"Your forces join the battle，and encouraged by this turn of events，the $alliedFactionAndTheirAllies turn to engage the enemy。",
-		#"ongoingBattleJoinTurnTables":"Your forces join the battle，shifting the balance drastically。The $alliedFactionAndTheirAllies turn to engage the $enemyFactionAndTheirAllies which，in turn，attempt to disengage。",
+		#"ongoingBattleJoinEnemyWillFlee":"Your forces join the battle, and the now-outclassed $enemyFactionAndTheirAllies attempt to disengage.",
+		#"ongoingBattleJoinAlliesWillFight":"Your forces join the battle, and encouraged by this turn of events, the $alliedFactionAndTheirAllies turn to engage the enemy.",
+		#"ongoingBattleJoinTurnTables":"Your forces join the battle, shifting the balance drastically. The $alliedFactionAndTheirAllies turn to engage the $enemyFactionAndTheirAllies which, in turn, attempt to disengage.",
 	},
 
 
 	"jumpPointInteractionDialog":{
 		# Available tokens:
 		#
-		# $fleetOrShip "fleet"，"ship" if only one ship in fleet，"fighter wing" if only one fighter wing (and nothing else)
+		# $fleetOrShip "fleet", "ship" if only one ship in fleet, "fighter wing" if only one fighter wing (and nothing else)
 		
 		"approach":"你的$fleetOrShip驶向了跳跃点。",
 		"starAnchor":"通过恒星引力场产生的虫洞跳入星系是一项极难完成的导航操作。只有最熟练的人才会考虑尝试，即便如此，结果仍难以预料。",
@@ -277,7 +277,7 @@
 	"planetInteractionDialog":{
 		# Available tokens:
 		#
-		# $fleetOrShip "fleet"，"ship" if only one ship in fleet，"fighter wing" if only one fighter wing (and nothing else)
+		# $fleetOrShip "fleet", "ship" if only one ship in fleet, "fighter wing" if only one fighter wing (and nothing else)
 		# $planetName
 		"approach":"你的$fleetOrShip抵达了 $planetName。",
 	},
@@ -305,11 +305,11 @@
 		"chmWeaponGroups_action":"调整武器组",
 		"chmWeaponGroups_dismiss":"关闭",
 		
-		#"chmOpenTrade_text":"In the cargo/trade screen，you can: \n\n- Left-click to pick up a stack\n- Shift-click to pick up items from a stack one at a time\n- Shift-click and hold，then drag to pick up a specific quantity\n- Control-click to transfer an entire stack without picking it up\n- Hold down Alt and move the mouse to transfer multiple stacks quickly",
+		#"chmOpenTrade_text":"In the cargo/trade screen, you can:\n\n- Left-click to pick up a stack\n- Shift-click to pick up items from a stack one at a time\n- Shift-click and hold, then drag to pick up a specific quantity\n- Control-click to transfer an entire stack without picking it up\n- Hold down Alt and move the mouse to transfer multiple stacks quickly",
 		"chmOpenTrade_text":"在货物/交易面板里，你可以：\n\n- 左键点击以拿起整组物品\n- 按住 Shift 键并点击以从整组物品中一次拿起一个物品\n- 按住 Shift 键并点按拖动以拿起一个特定的数量\n- 按住 Ctrl 键并点击以转移整组物品而不用将其拿起",
 		"chmOpenTrade_dismiss":"关闭",
 		
-        "chmHyperStorm_text":"你的舰队刚刚被超空间风暴击中了！你的一艘舰船因此受到了损伤，并损失了一些战备值 (CR)。\n\n风暴袭击会让你的舰队偏离航线，不过你可以使用 \"紧急加速\" 来更快地修正航线并穿过风暴。",
+		"chmHyperStorm_text":"你的舰队刚刚被超空间风暴击中了！你的一艘舰船因此受到了损伤，并损失了一些战备值 (CR)。\n\n风暴袭击会让你的舰队偏离航线，不过你可以使用 \"紧急加速\" 来更快地修正航线并穿过风暴。",
 		"chmHyperStorm_dismiss":"关闭",
 	
 		"chmShipPurchase_text":"恭喜你，刚刚买了一艘新船！\n\n由于它没有安装任何武器或船体插件。所以现在最好前往船坞进行改装。\n\n同时记得要确保你有足够的船员来操纵这艘船。",

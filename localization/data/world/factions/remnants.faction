@@ -4,10 +4,10 @@
 	"displayNameWithArticle":"余辉",
 	"displayNameLong":"余辉",
 	"displayNameLongWithArticle":"余辉",
-	"entityNamePrefix":"余辉",
-	"personNamePrefix":"",
-	"personNamePrefixAOrAn":"",
-	"displayNameIsOrAre":"",
+	"entityNamePrefix":"Remnant",
+	"personNamePrefix":"Remnant",
+	"personNamePrefixAOrAn":"a",
+	"displayNameIsOrAre":"are",
 	
 	"logo":"graphics/factions/ai_remnant.png",
 	"crest":"graphics/factions/crest_ai_remnant.png",
@@ -172,7 +172,7 @@
 	"illegalCommodities":[
 	],
 	"music":{
-		"encounter_hostile":"music_tritach_encounter_hostile",
+		"encounter_hostile":"music_remnant_encounter_hostile",
 	},	
 	#"internalComms":"hegemony_internal",
 	"portraits":{
@@ -198,6 +198,7 @@
 		"allowsTransponderOffTrade":true, # to prevent cargoscan dialog from "patrols"
 		"postsNoBounties":true,
 		"fightToTheLast":true, # order a full assault instead of retreating, in most cases
+		"noBountyForDefeating":true,
 		"simulatorData":{
 			"showInSimulator":true,
 			"standardAICores":true,
@@ -205,9 +206,9 @@
 		},
 	},	
 	"fleetTypeNames":{
-		"patrolSmall":"断片",
-		"patrolMedium":"次级秩序",
-		"patrolLarge":"秩序",
-		"battlestation":"中枢",
+		"patrolSmall":"Fragment",
+		"patrolMedium":"Sub-Ordo",
+		"patrolLarge":"Ordo",
+		"battlestation":"Nexus",
 	},
 },

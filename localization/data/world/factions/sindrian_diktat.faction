@@ -15,8 +15,6 @@
 	"logo":"graphics/factions/sindrian_diktat.png",
 	"crest":"graphics/factions/crest_sindrian_diktat.png",
 	"displayNameWithArticle":"辛达强权",
-	"personNamePrefixAOrAn":"",
-	"displayNameIsOrAre":"",
 	"shipNamePrefix":"SDS",
 	"shipNameSources":{
 		"DIKTAT":2,
@@ -301,27 +299,27 @@
 	},	
 	"ranks":{
 		"ranks":{
-			"factionLeader":{"name":"最高元首"},
+			"factionLeader":{"name":"Supreme Executor"},
 		},
 		"posts":{
-			"factionLeader":{"name":"最高元首"},
-			"guardLeader":{"name":"执行护卫队队长"},
-			"militaryAdministrator":{"name":"总审计长"},
+			"factionLeader":{"name":"Supreme Executor"},
+			"guardLeader":{"name":"Leader of Executive Guard"},
+			"militaryAdministrator":{"name":"Controller-General"},
 		},
 	},
 	"fleetTypeNames":{
-		"trade":"贸易舰队",
-		"tradeLiner":"客运舰队",
-		"smallTrader":"商队",
+		"trade":"Mercantile Convoy",
+		"tradeLiner":"Liner Convoy",
+		"smallTrader":"Trader",
 		
-		"patrolSmall":"纠察队",
-		"patrolMedium":"巡逻队",
-		"patrolLarge":"特遣队",
+		"patrolSmall":"Fast Picket",
+		"patrolMedium":"Patrol",
+		"patrolLarge":"Detachment",
 		
-		"inspectionFleet":"内部安防舰队",
-		"taskForce":"特别行动组",
+		"inspectionFleet":"Internal Security Fleet",
+		"taskForce":"Task Force",
 		
-		"foodReliefFleet":"救援舰队",
+		"foodReliefFleet":"Relief Convoy",
 	},
 },
 

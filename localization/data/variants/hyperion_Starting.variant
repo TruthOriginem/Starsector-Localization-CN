@@ -1,0 +1,32 @@
+{
+    "displayName": "Custom",
+    "fluxCapacitors": 10,
+    "fluxVents": 10,
+    "hullId": "hyperion",
+    "hullMods": [
+        "fluxcoil",
+        "fluxdistributor",
+        "expanded_cargo_holds",
+        "magazines"
+    ],
+    "permaMods": [],
+    "sMods": [],
+    "variantId": "hyperion_Starting",
+    "weaponGroups": [
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {"WS 003": "miningblaster"}
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {"WS 002": "ioncannon"}
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {"WS 001": "lrpdlaser"}
+        }
+    ]
+}

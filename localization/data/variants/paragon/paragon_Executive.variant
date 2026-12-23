@@ -1,0 +1,85 @@
+{
+    "displayName": "Executive",
+    "fluxCapacitors": 45,
+    "fluxVents": 50,
+    "hullId": "paragon",
+    "hullMods": [
+        "stabilizedshieldemitter",
+        "hardenedshieldemitter",
+        "fluxdistributor",
+        "auxiliarythrusters"
+    ],
+    "permaMods": [
+        "stabilizedshieldemitter",
+        "hardenedshieldemitter"
+    ],
+    "sMods": [
+        "stabilizedshieldemitter",
+        "hardenedshieldemitter"
+    ],
+    "variantId": "paragon_Executive",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 001": "gigacannon",
+                "WS 002": "gigacannon"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 012": "reaper",
+                "WS 014": "reaper",
+                "WS 018": "reaper",
+                "WS 020": "reaper"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 003": "tachyonlance",
+                "WS 004": "tachyonlance"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 007": "heavyneedler",
+                "WS 008": "heavyneedler"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 009": "gravitonbeam",
+                "WS 010": "gravitonbeam"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 005": "gravitonbeam",
+                "WS 006": "gravitonbeam"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 011": "pdburst",
+                "WS 015": "pdburst",
+                "WS 016": "pdburst",
+                "WS 017": "pdburst",
+                "WS 021": "pdburst",
+                "WS 022": "pdburst"
+            }
+        }
+    ]
+}

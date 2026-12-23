@@ -1,0 +1,73 @@
+{
+    "displayName": "Advanced",
+    "fluxCapacitors": 41,
+    "fluxVents": 50,
+    "hullId": "radiant",
+    "hullMods": [
+        "targetingunit",
+        "magazines",
+        "hardenedshieldemitter",
+        "stabilizedshieldemitter",
+        "advancedshieldemitter"
+    ],
+    "permaMods": [
+        "magazines",
+        "hardenedshieldemitter"
+    ],
+    "sMods": [
+        "magazines",
+        "hardenedshieldemitter"
+    ],
+    "variantId": "radiant_Advanced",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 000": "autopulse",
+                "WS 001": "autopulse"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "ALTERNATING",
+            "weapons": {
+                "WS 005": "typhoon",
+                "WS 006": "typhoon",
+                "WS 007": "typhoon",
+                "WS 008": "typhoon"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 002": "autopulse",
+                "WS 004": "autopulse"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {"WS 003": "plasma"}
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 009": "pdburst",
+                "WS 018": "pdburst"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS 016": "pdburst"}
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS 011": "pdburst"}
+        }
+    ]
+}

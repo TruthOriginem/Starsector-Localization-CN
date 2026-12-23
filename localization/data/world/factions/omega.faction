@@ -6,8 +6,8 @@
 	"displayNameLongWithArticle":"欧米伽",
 	"entityNamePrefix":"",
 	"personNamePrefix":"",
-	"personNamePrefixAOrAn":"",
-	"displayNameIsOrAre":"",
+	"personNamePrefixAOrAn":"an",
+	"displayNameIsOrAre":"are",
 	
 	"logo":"graphics/factions/ai_remnant.png",
 	"crest":"graphics/factions/crest_ai_remnant.png",
@@ -153,6 +153,7 @@
 		"fightToTheLast":true, # order a full assault instead of retreating, in most cases
 		"noAICoresFromAutomatedDefenses":true,
 		"officersOnAutomatedDefenses":true,
+		"noBountyForDefeating":true,
 		"simulatorData":{
 			"showInSimulatorDevModeOnly":true,
 			"omegaAICores":true,
@@ -160,9 +161,9 @@
 		},
 	},	
 	"fleetTypeNames":{
-		"patrolSmall":"虚影", 
-		"patrolMedium":"显灵", 
-		"patrolLarge":"介入", 
-		"battlestation":"稳固侵进",
+		"patrolSmall":"Minor Apparition", 
+		"patrolMedium":"Manifestation", 
+		"patrolLarge":"Major Incursion", 
+		"battlestation":"Stable Incursion",
 	},
 },

@@ -48,7 +48,7 @@ public class HardenedSubsystems extends BaseHullMod {
 		
 		if (crPerDep < minCRPerDep) crPerDep = minCRPerDep;
 		if (crPerDep <= 0) return;
-	
+		
 		
 		float opad = 10f;
 		

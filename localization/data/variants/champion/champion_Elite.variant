@@ -1,10 +1,13 @@
 {
     "displayName": "精英",
-    "fluxCapacitors": 15,
+    "fluxCapacitors": 20,
     "fluxVents": 30,
     "goalVariant": true,
     "hullId": "champion",
-    "hullMods": ["dedicated_targeting_core"],
+    "hullMods": [
+        "dedicated_targeting_core",
+        "hardenedshieldemitter"
+    ],
     "permaMods": [],
     "sMods": [],
     "variantId": "champion_Elite",

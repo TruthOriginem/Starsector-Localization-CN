@@ -1,0 +1,42 @@
+{
+    "displayName": "Mercenary",
+    "fluxCapacitors": 10,
+    "fluxVents": 1,
+    "hullId": "lumen",
+    "hullMods": [
+        "hardenedshieldemitter",
+        "hardened_subsystems",
+        "unstable_injector"
+    ],
+    "permaMods": [
+        "hardenedshieldemitter",
+        "hardened_subsystems",
+        "unstable_injector"
+    ],
+    "sMods": [
+        "hardenedshieldemitter",
+        "hardened_subsystems",
+        "unstable_injector"
+    ],
+    "variantId": "lumen_Mercenary",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS 008": "amblaster"}
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {"WS 009": "swarmer"}
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 006": "ioncannon",
+                "WS 007": "ioncannon"
+            }
+        }
+    ]
+}

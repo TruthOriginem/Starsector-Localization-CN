@@ -38,7 +38,7 @@
 			"title":"继续",
 			"body":"回到游戏。",
 		},
-		"combatTime":"双方舰队接触后倒计时开始。\n\n援军的峰值时间将被影响而降低一部分，数值相当于战斗持续时间的一半。",
+		"combatTime":"Time elapsed with both fleets in contact with each other.\n\nThe peak performance time of reinforcements is reduced by half of the combat time.",
 	},
 	
 	"fleetScreen":{
@@ -48,7 +48,7 @@
 		},
 		"tooltipAdmin":{
 			"title":"分配管理员",
-		"body":"分配一个管理员 (或您自己) 来管理这处殖民地，该殖民地将受到其管理员的技能增益。",
+			"body":"分配一个管理员 (或您自己) 来管理这处殖民地，该殖民地将受到其管理员的技能增益。",
 		},
 		"tooltipAdminNonPlayer":{
 			"title":"管理员",
@@ -56,11 +56,11 @@
 		},
 		"tooltipBuy":{
 			"title":"购买",
-			"body":"购买 {%s} 需花费 {%d} 星币。",
+			"body":"Buy this %s for %s credits.",
 		},
 		"tooltipSell":{
 			"title":"出售",
-			"body":"出售 {%s} 可获得 {%d} 星币。",
+			"body":"Sell this %s for %s credits.",
 		},
 		"tooltipTake":{
 			"title":"获取",
@@ -120,15 +120,15 @@
 		},
 	},
 	"logistics":{
-		"marines":"当前陆战队员总数。",
-		"crew":"当前船员总数/最低船员需求。",
-		"supplies":"可用的补给以及每天使用的补给。",
-		"credits":"拥有的星币。",
+		"marines":"Number of marines in the fleet.",
+		"crew":"Number of crew in the fleet, and the number needed to meet the minimum requirements on all ships in the fleet.",
+		"supplies":"Available supplies and supply use per day.",
+		"credits":"Available credits.",
 	},
 	"misc":{
-		"jumpPointNormal":"用于往返超空间与正常空间的通道。有些跳跃点可能会通往其他地方。",
-		"jumpPointStar":"恒星的重力足以维持离开超空间的一个单向出口，如果使用此出口将会带来一定的风险。",
-		"jumpPointGasGiant":"巨行星的重力井往往足以维持一个跳跃至超空间的单向出口。",
+		"jumpPointNormal":"Jump points can be used to transit between hyperspace and normal space. Some jump points also lead to other destinations.",
+		"jumpPointStar":"The gravity well of a star is deep enough to provide a one-way exit from hyperspace. Using one is, however, extremely difficult and dangerous.",
+		"jumpPointGasGiant":"The gravity well of a gas giant is often deep enough to provide a one-way exit from hyperspace.",
 	},
 	
 }

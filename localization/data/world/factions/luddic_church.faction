@@ -6,14 +6,12 @@
 	"darkUIColor":[32,85,0,175],
 	"gridUIColor":[95,255,0,75],
 	
-	#"displayName":"银河救赎教会",
-	#"displayNameWithArticle":"银河救赎教会",
+	#"displayName":"Church of Galactic Redemption",
+	#"displayNameWithArticle":"the Church of Galactic Redemption",
 	"displayName":"卢德教会",
 	"displayNameWithArticle":"卢德教会",
 	"displayNameLong":"银河救赎教会",
 	"displayNameLongWithArticle":"银河救赎教会",
-	"personNamePrefixAOrAn":"",
-	"displayNameIsOrAre":"",
 	"logo":"graphics/factions/luddic_church.png",
 	"crest":"graphics/factions/crest_luddic_church.png",
 	"shipNamePrefix":"CGR",
@@ -304,16 +302,16 @@
 	},
 	"ranks":{
 		"ranks":{
-			"spaceCommander":{"name":"执事-船长"},
+			"spaceCommander":{"name":"Deacon-Captain"},
 		},
 		"posts":{
-			"patrolCommander":{"name":"执事-船长"},
-			"fleetCommander":{"name":"祭司-指挥官"},
-			"baseCommander":{"name":"主教-总督"},
-			"administrator":{"name":"从阶行星教督"},
-			"genericMilitary":{"name":"骑士-指挥官"},
-			"portmaster":{"name":"卫港者"},
-			"quartermaster":{"name":"事务长"},
+			"patrolCommander":{"name":"Deacon-Captain"},
+			"fleetCommander":{"name":"Curate-Commander"},
+			"baseCommander":{"name":"Bishop-Governor"},
+			"administrator":{"name":"Sub-presbyter Orbis"},
+			"genericMilitary":{"name":"Knight-Commander"},
+			"portmaster":{"name":"Portwatcher"},
+			"quartermaster":{"name":"Purser"},
 		},
 	},
 	"voices":{
@@ -355,23 +353,23 @@
 		},
 	},
 	"fleetTypeNames":{
-		"trade":"传信旅人",
-		"smallTrader":"传信商队",
-		"tradeLiner":"朝圣者",
+		"trade":"Faithful Convoy",
+		"smallTrader":"Faithful Trader",
+		"tradeLiner":"Pilgrimage",
 		
-		"patrolSmall":"守护者",
-		"patrolMedium":"正义舰队",
-		"patrolLarge":"神圣无敌舰队",
+		"patrolSmall":"Watchers",
+		"patrolMedium":"Righteous Flotilla",
+		"patrolLarge":"Holy Armada",
 		
-		"inspectionFleet":"神佑仲裁者",
+		"inspectionFleet":"Hallowed Arbiter",
 		
-		#"mercScout":"探求者",
-		#"mercBountyHunter":"审判者",
-		#"mercPrivateer":"裁决者",
-		#"mercPatrol":"十字军舰队",
-		#"mercArmada":"十字军无敌舰队",
+		#"mercScout":"Seeker",
+		#"mercBountyHunter":"Judgment-bringer",
+		#"mercPrivateer":"Abjudicator",
+		#"mercPatrol":"Crusading Fleet",
+		#"mercArmada":"Crusading Armada",
 		
-		"taskForce":"受祝之事",
+		"taskForce":"Blessed Mission",
 	},
 	
 	

@@ -6,8 +6,8 @@
 	"displayNameLongWithArticle":"渊幕原种",
 	"entityNamePrefix":"",
 	"personNamePrefix":"",
-	"personNamePrefixAOrAn":"",
-	"displayNameIsOrAre":"",
+	"personNamePrefixAOrAn":"is",
+	"displayNameIsOrAre":"is",
 	
 	"logo":"graphics/factions/dweller.png",
 	"crest":"graphics/factions/crest_dweller.png",
@@ -124,6 +124,7 @@
 		"allowsTransponderOffTrade":true, # to prevent cargoscan dialog from "patrols"
 		"postsNoBounties":true,
 		"fightToTheLast":true, # order a full assault instead of retreating, in most cases
+		"noBountyForDefeating":true,
 		#"noAICoresFromAutomatedDefenses":true,
 		#"officersOnAutomatedDefenses":true,
 		"simulatorData":{
@@ -133,8 +134,8 @@
 		},
 	},	
 	"fleetTypeNames":{
-		"patrolSmall":"次级显现", 
-		"patrolMedium":"高阶显现", 
-		"patrolLarge":"超然显现", 
+		"patrolSmall":"Lesser Manifestation", 
+		"patrolMedium":"Greater Manifestation", 
+		"patrolLarge":"Transcendent Manifestation", 
 	},
 },

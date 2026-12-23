@@ -76,7 +76,7 @@ public class Duzahk {
 		}
 		
 		LocationAPI hyper = Global.getSector().getHyperspace();
-
+		
 		if (Global.getSettings().getBoolean("factionsClaimUnpopulatedCoreSystems")) {
 			system.getMemoryWithoutUpdate().set(MemFlags.CLAIMING_FACTION, Factions.HEGEMONY);
 		}

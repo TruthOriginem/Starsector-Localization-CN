@@ -5,8 +5,6 @@
 	"displayNameWithArticle":"速子科技",
 	"displayNameLong":"三一速子科技公司",
 	"displayNameLongWithArticle":"三一速子科技公司",
-	"personNamePrefixAOrAn":"",
-	"displayNameIsOrAre":"",
 	"logo":"graphics/factions/tritachyon.png",
 	"crest":"graphics/factions/crest_tritachyon.png",
 	"shipNamePrefix":"TTS",
@@ -271,6 +269,8 @@
 			"graphics/portraits/portrait_corporate06.png",
 			"graphics/portraits/portrait_corporate08.png",
 			"graphics/portraits/portrait_corporate10.png",
+			"graphics/portraits/portrait_corporate13.png",
+			"graphics/portraits/portrait_corporate14.png",
 			"graphics/portraits/portrait13.png",
 			"graphics/portraits/portrait18.png",
 			"graphics/portraits/portrait25.png",
@@ -284,6 +284,7 @@
 			"graphics/portraits/portrait_corporate07.png",
 			"graphics/portraits/portrait_corporate09.png",
 			"graphics/portraits/portrait_corporate11.png",
+			"graphics/portraits/portrait_corporate12.png",
 			"graphics/portraits/portrait_mercenary02.png",
 			"graphics/portraits/portrait_mercenary08.png",
 			"graphics/portraits/portrait16.png",
@@ -296,17 +297,17 @@
 	},
 	"ranks":{
 		"ranks":{
-			"spaceAdmiral":{"name":"高级运营经理"},
-			"spaceCommander":{"name":"运营经理"},
-
-			"factionLeader":{"name":"首席执行官"},
+			"spaceAdmiral":{"name":"Senior Operation Manager"},
+			"spaceCommander":{"name":"Operation Manager"},
+			
+			"factionLeader":{"name":"CEO"},
 		},
 		"posts":{
-			"factionLeader":{"name":"首席执行官"},
-			"patrolCommander":{"name":"巡逻主管"},
-			"fleetCommander":{"name":"舰队主管"},
-			"baseCommander":{"name":"基地主管"},
-			"intelligenceDirector":{"name":"特殊采购部总监"},
+			"factionLeader":{"name":"CEO"},
+			"patrolCommander":{"name":"Patrol Director"},
+			"fleetCommander":{"name":"Fleet Director"},
+			"baseCommander":{"name":"Base Director"},
+			"intelligenceDirector":{"name":"Director of Special Acquisitions"},
 		},
 	},
 	"voices":{
@@ -342,25 +343,25 @@
 		},
 	},	
 	"fleetTypeNames":{
-		"trade":"企业商队",
-		"tradeLiner":"速子空间旅游舰队",
-		"tradeSmuggler":"运输舰队",
-		"smallTrader":"配送舰队",
+		"trade":"Corporate Trader",
+		"tradeLiner":"TriWay Spaceline Flight",
+		"tradeSmuggler":"Expedited Trader",
+		"smallTrader":"Distribution Convoy",
 		
-		"patrolSmall":"安全巡逻队",
-		"patrolMedium":"安全护卫队",
-		"patrolLarge":"商业保障舰队",
+		"patrolSmall":"Security Patrol",
+		"patrolMedium":"Security Flotilla",
+		"patrolLarge":"Capital Assurance Fleet",
 		
-		"inspectionFleet":"QA 巡视员",
-		"taskForce":"特别事务行动小组",
+		"inspectionFleet":"QA Inspector",
+		"taskForce":"Special Affairs Fleet",
 		
-		"foodReliefFleet":"救援舰队",
+		"foodReliefFleet":"Relief Convoy",
 		
-		#"mercScout":"外包侦察队",
-		"mercBountyHunter":"回收承包商",
-		"mercPrivateer":"安保承包商",
-		#"mercPatrol":"受雇巡逻队",
-		#"mercArmada":"受雇无敌舰队",
+		#"mercScout":"Contract Scout",
+		"mercBountyHunter":"Retrieval Contractor",
+		"mercPrivateer":"Security Contractor",
+		#"mercPatrol":"Contracted Patrol",
+		#"mercArmada":"Contracted Armada",
 	}
 },
 

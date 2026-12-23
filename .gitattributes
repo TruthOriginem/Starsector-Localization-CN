@@ -2,3 +2,11 @@
 /fonts/** -text
 # BMFont 导出的描述符可能保留行尾空格或末尾空行，不改写供体格式。
 /fonts/**/*.fnt whitespace=-blank-at-eol,-blank-at-eof
+
+# 快照固定为 LF。RC10 渲染文本按原版使用 CRLF，CSV 另保留单元格内的换行。
+/para_tranz/output/** text eol=lf
+/localization/data/** text eol=crlf
+/localization/data/**/*.csv -text !eol
+/localization/data/campaign/procgen/name_gen_data.csv text eol=lf
+/localization/localization_license.txt text eol=lf
+/localization/localization_version.json text eol=lf

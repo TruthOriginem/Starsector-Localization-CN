@@ -2,7 +2,7 @@
 
 《远行星号》中文汉化项目。发布与参与方式见 [README](README.md)，工具目标版本见 [GAME_VERSION](para_tranz/version.py)。迁移进度和决策统一记录在 [#113](https://github.com/TruthOriginem/Starsector-Localization-CN/issues/113) 及其子任务中。
 
-**当前版本边界：** `ss` 面向 0.98.5a-RC10，仓库正式快照仍为 0.98a-RC8。切换前仅在隔离副本建立 RC10 基准，不用 RC8 快照同步或构建 RC10。
+**当前版本边界：** `ss`、正式快照和汉化文本均对应 0.98.5a-RC10，词条格式为 v3。仅使用正式项目 3489 的导出更新快照。
 
 ## 工作区与命令
 
