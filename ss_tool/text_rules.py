@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from para_tranz.csv_loader import csv_preserve
 from para_tranz.csv_loader.csv_file import CsvFile
 from para_tranz.json_loader.json_file import JsonFile
 from para_tranz.utils.util import String
@@ -62,6 +63,38 @@ def fallback_keys(name: str, entries: dict[str, String]) -> frozenset[str]:
     )
 
 
+def _admiral_conditions(obj: CsvFile, *, prepare: bool) -> None:
+    # $rank 是本地化显示名。仅行星杀手交付的两条霸主专属对话按稳定军衔 ID 选择。
+    if 'conditions' in obj.text_column_names:
+        raise ValueError('剧情规则的 conditions 不可作为翻译字段')
+    for rule, option in (
+        ('pk_hegPaySelAdmiral', 'pk_hegPay'),
+        ('pk_hegPaySel2Admiral', 'pk_hegPay2'),
+    ):
+        original = obj.original_id_data.get((rule,), {})
+        current = obj.translation_id_data.get((rule,), {})
+        before = f'$option == {option}\n$rank == admiral'
+        after = f'$option == {option}\n$rankId == spaceAdmiral'
+        if (
+            original.get('trigger') != 'DialogOptionSelected'
+            or original.get('conditions') != before
+            or current.get('trigger') != 'DialogOptionSelected'
+            or current.get('conditions') != (before if prepare else after)
+        ):
+            raise ValueError(f'霸主交付行星杀手的上将规则不匹配：{rule}')
+        if prepare:
+            current['conditions'] = after
+    if prepare:
+        # 先生成控制列基底，后续普通译文写入仍只允许映射列。
+        obj._source = csv_preserve.render(
+            obj._source,
+            obj.translation_data,
+            obj.translation_id_data,
+            ['id'],
+            {'conditions'},
+        )
+
+
 def prepare_render(obj, rows, entries, dest: Path) -> bool:
     """检查游戏控制字段。返回 True 表示特殊格式已自行写入并校验。"""
     if obj.path.as_posix() == settings.PATH:
@@ -76,6 +109,8 @@ def prepare_render(obj, rows, entries, dest: Path) -> bool:
         obj.path.name == 'rules.csv'
         or obj.path.as_posix() == 'data/campaign/rules/askoniaCrisis2.csv'
     ):
+        if obj.path.as_posix() == 'data/campaign/rules.csv':
+            _admiral_conditions(obj, prepare=True)
         for row in rows:
             if not row.translation and row.key.rsplit('$', 1)[-1] in (
                 'options',
@@ -99,6 +134,8 @@ def _fleet_name_flags(name: str) -> tuple[bool, ...]:
 
 def verify_rendered(obj, entries, rows) -> None:
     """实写后和反向导出前均以完整快照复核游戏派生内容。"""
+    if isinstance(obj, CsvFile) and obj.path.as_posix() == 'data/campaign/rules.csv':
+        _admiral_conditions(obj, prepare=False)
     if obj.path.suffix == '.faction':
         prefix = obj.path.as_posix() + '$.'
         if obj.path.stem in _TITLES:

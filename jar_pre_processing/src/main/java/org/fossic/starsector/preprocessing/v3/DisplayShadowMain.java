@@ -104,7 +104,9 @@ public final class DisplayShadowMain {
         inspect(stockObf, inputObf, skill, sites, SkillDisplayPatch::panel);
         inspect(stockObf, inputObf, playerXp, sites, PlayerXpStoryDisplayPatch::apply);
         inspect(stockObf, inputObf, picker, sites, ModPickerDisplayPatch::apply);
+        var resolution = apiMap.owner(AskoniaResolutionPatch.OWNER);
         var apiEdits = Map.ofEntries(
+                Map.entry(resolution.entry(), bake(stockApi, inputApi, resolution, sites, AskoniaResolutionPatch::apply)),
                 Map.entry(honorifics.entry(), bake(stockApi, inputApi, honorifics, sites,
                         HonorificDisplayPatch::apply)),
                 Map.entry(monthlyCore.entry(), bake(stockApi, inputApi, monthlyCore, sites,

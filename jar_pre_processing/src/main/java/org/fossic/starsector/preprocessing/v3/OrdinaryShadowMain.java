@@ -159,6 +159,7 @@ public final class OrdinaryShadowMain {
             MonthlyReportRowDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
             BaseIndustryShortageDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
             BreadcrumbStarDisplayPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
+            AskoniaResolutionPatch.checkOrdinaryBinding(col[0], site.owner(), site.method(), site.desc(), ordinal);
             require(!detailControl(site), "display-owned ship or wing operand: " + col[0]);
             require(sites.add(site), "duplicate resolved write site: " + col[0]);
             var expected = decode(col[5]);

@@ -79,6 +79,7 @@ uv run --locked ss build
 白名单只限定允许范围，不能代替用途、值和字节码检查。辅助方法必须在本类有调用，不能缺失或闲置。
 每个例外都要说明原版风险和最小修改范围，给出正反例。按成品差异评估，不靠合并补丁、内联大段代码或删除检查精简。
 
+- `SDResolution` 保留狮心卫队英文名称筛选，按个人舰队身份让 Caden 跳过随机和保底倒戈；Achilles 抵达 Volturn 时只移交 ID 为 `askonia_nav_buoy` 的目标，不依赖浮标译名。配套的非 Jar 渲染仅将霸主交付行星杀手的两处上将专属对话条件改为 `$rankId == spaceAdmiral`，保留结算脚本。
 - `BaseLocation.getId()` 从原名生成内部 ID。只在 `getDisplayName()` 对真实超空间的默认名返回「超空间」，存档列表直接读取保存的地点描述，不替换同名地点。
 - 恒星线索保留 `BreadcrumbSpecial` 的原分支顺序，类型判断和颜色去后缀分别用 `matches`、`replaceAll`，计数与查找共用分类。中文只匹配已核准的完整类型名，类型标签不能与颜色键冲突。`getLocationDescription` 仅在中文固定前缀清理冠词，保留英文模板和星座名。
 - `LoadingUtils` 只为 `data/campaign/rules.csv` 增加跨分块连续解码的 UTF-8 读取方法，其他路径仍用原读取器。

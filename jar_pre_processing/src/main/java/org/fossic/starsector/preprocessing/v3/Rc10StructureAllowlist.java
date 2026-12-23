@@ -26,6 +26,8 @@ final class Rc10StructureAllowlist {
     // normalized pair fingerprint.
     // Review the call and branch deltas for each exception before changing these rows.
     static final Map<String, Rule> RULES = parse("""
+            body	starfarer.api.jar	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDResolution	achillesArrivedAtVolturn()V	105/43/9	104/42/9	830017eb0837d22bce1773357a967c739cd5a1e2bc34ebb61278823686167c7a
+            body	starfarer.api.jar	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDResolution	triggerHyderChangesSides()V	158/55/16	162/56/17	b03046ef6bc8c6e661b1bce02e3a4fcc9af500949013e68c2c170c127167d85f
             body	starfarer.api.jar	com/fs/starfarer/api/impl/codex/CodexDataV2$21	matchesTags(Ljava/util/Set;)Z	195/29/35	263/49/35	b05d19bcb73eea54e345ad0d17e3995d193d4c6b25046e716172950428a3f66c
             body	starfarer_obf.jar	com/fs/starfarer/campaign/BaseLocation	getDisplayName()Ljava/lang/String;	3/0/0	13/1/2	1b883569ca88258f5f2ac62738b4be873584ada726482b3dddf52e628a8054ca
             body	starfarer_obf.jar	com/fs/starfarer/campaign/ui/O00O$o	super()V	38/10/2	41/11/2	747fe9de28960de4179a81403797acb37e01e415eddc67c9fe800e23589afb6d

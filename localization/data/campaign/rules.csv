@@ -40840,7 +40840,7 @@ pk_hegPaySel,DialogOptionSelected,$option == pk_hegPay,,"""当然，"" $rank 咬
 pk_hegPayNo:""这只是我一个想法。我当然会把行星杀手无偿交给你。"" 
 cutCommLink:切断通讯链接",
 pk_hegPaySelAdmiral,DialogOptionSelected,"$option == pk_hegPay
-$rank == admiral",,"""当然，"" $rank 咬牙切齿地说道，""奖励有助于 霸主 疆域内全体公民安全生活的行为符合官方政策。""
+$rankId == spaceAdmiral",,"""当然，"" $rank 咬牙切齿地说道，""奖励有助于 霸主 疆域内全体公民安全生活的行为符合官方政策。""
 
 ""我必须确认您的 '特殊' 请求，"" $heOrShe着重强调了 ""特殊"" 二字，""当然，还得有上级确认。""","pk_hegPay2:""当然，我等着你的答复。""
 pk_hegPayNo:""这只是我一个想法。我当然会把行星杀手无偿交给你。"" 
@@ -40851,7 +40851,7 @@ pk_hegPaySel2,DialogOptionSelected,$option == pk_hegPay2,,"尽管 $PersonRank $p
 
 霸主 的官僚机构运作得很顺利，也许是因为不想再出现一次像摧毁 Opis 那样的 ""意外""。",pk_hegPay3:继续,
 pk_hegPaySel2Admiral,DialogOptionSelected,"$option == pk_hegPay2
-$rank == admiral",,"尽管 $PersonRank $personName 个人似乎对你在有一份佣金的情况下还提出这样的要求感到不满，但指挥部似乎没有意见。
+$rankId == spaceAdmiral",,"尽管 $PersonRank $personName 个人似乎对你在有一份佣金的情况下还提出这样的要求感到不满，但指挥部似乎没有意见。
 
 霸主 的官僚机构运作得很顺利，也许是因为不想再出现一次像摧毁 Opis 那样的 ""意外""。",pk_hegPay3:继续,
 pk_hegPaySel3,DialogOptionSelected,$option == pk_hegPay3,"AddCommodity credits 500000

@@ -273,6 +273,64 @@ class TextsTest(unittest.TestCase):
                 '手动译文',
             )
 
+    def test_planetkiller_admiral_conditions_are_derived_only_for_hegemony(self):
+        rel = Path('data/campaign/rules.csv')
+        mapping = [
+            {
+                'type': 'csv',
+                'path': rel.as_posix(),
+                'id_column_name': 'id',
+                'text_column_names': ['text'],
+            }
+        ]
+        (self.repo / 'para_tranz/para_tranz_map.json').write_text(
+            json.dumps(mapping), encoding='utf-8'
+        )
+        source = (
+            'id,trigger,conditions,text,script,options\r\n'
+            'pk_hegPaySelAdmiral,DialogOptionSelected,"$option == pk_hegPay\r\n'
+            '$rank == admiral",Hello,,\r\n'
+            'pk_hegPaySel2Admiral,DialogOptionSelected,"$option == pk_hegPay2\r\n'
+            '$rank == admiral",Next,,\r\n'
+            'other,DialogOptionSelected,$rank == admiral,Other,,\r\n'
+            'pk_hegPaySel3,DialogOptionSelected,$option == pk_hegPay3,Reward,,\r\n'
+        ).encode()
+        for root in (self.core, self.loc):
+            (root / rel).parent.mkdir(parents=True)
+            (root / rel).write_bytes(source)
+        self._seed_snapshot()
+        snap = self.snapshot / rel.with_suffix('.json')
+        entries = json.loads(snap.read_text(encoding='utf-8'))
+        self.assertEqual(len(entries), 4)
+        next(entry for entry in entries if entry['original'] == 'Hello').update(
+            translation='您好', stage=1
+        )
+        snap.write_text(json.dumps(entries), encoding='utf-8')
+        render_texts(self.repo, self.game, self.snapshot, self.dest)
+        expected = source.replace(b'$rank == admiral', b'$rankId == spaceAdmiral', 2)
+        self.assertEqual(
+            (self.dest / rel).read_bytes(), expected.replace(b'Hello', '您好'.encode())
+        )
+        self.assertEqual((self.core / rel).read_bytes(), source)
+        export_texts(
+            self.repo, self.game, self.snapshot, self.dest, self.root / 'export'
+        )
+        (self.dest / rel).write_bytes(source)
+        with self.assertRaisesRegex(ValueError, '上将规则'):
+            export_texts(
+                self.repo, self.game, self.snapshot, self.dest, self.root / 'bad'
+            )
+        for drift in (
+            source.replace(b'pk_hegPay2', b'other'),
+            source.replace(b'pk_hegPaySelAdmiral', b'missing'),
+            source.replace(b'DialogOptionSelected', b'Other', 1),
+        ):
+            for root in (self.core, self.loc):
+                (root / rel).write_bytes(drift)
+            self._seed_snapshot()
+            with self.assertRaisesRegex(ValueError, '上将规则'):
+                render_texts(self.repo, self.game, self.snapshot, self.root / 'bad')
+
     def test_rules_empty_control_fields_are_rejected(self):
         self.mapping = [
             {

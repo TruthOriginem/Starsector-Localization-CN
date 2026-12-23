@@ -3310,6 +3310,7 @@ c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDResolution	shadow/starfar
 	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/sd/SDResolution$StandoffWinner;)V	endStandoffInAskonia	review_site_007802
 	m	()Ljava/lang/String;	getName	review_site_007816
 	m	(Z)Z	spawnMorozFleet	review_site_007817
+	m	()V	achillesArrivedAtVolturn	patch_volturnArrival
 	m	()V	triggerHyderChangesSides	review_site_007818
 c	com/fs/starfarer/api/impl/campaign/DomainGradePartsPlugin	shadow/starfarer_api/class_001002
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FZLcom/fs/starfarer/api/campaign/CargoStackAPI;)V	addSectionAfterPrice	review_site_007555
