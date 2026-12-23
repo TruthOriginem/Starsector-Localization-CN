@@ -38,6 +38,10 @@ class KeyboardNameDisplayPatchTest {
     private static final String OBF = "starfarer_obf.jar";
     private static final String MID_PANEL = "shadow/starfarer_obf/class_000447";
     private static final String MID_KEYS = "shadow/starfarer_obf/class_000454";
+    private static final String MID_MANAGER = "shadow/starfarer_obf/class_000605";
+    private static final String MID_ACTION_METHOD = "review_site_005233";
+    private static final String MID_ACTION_DESC = "(Lshadow/starfarer_obf/class_000453;)Ljava/lang/String;";
+    private static final String CODEX_KEY = OBF + "#005233";
     private static final String NONE = "<none>";
     private static final String LABEL = "<未指定>";
 
@@ -61,6 +65,22 @@ class KeyboardNameDisplayPatchTest {
         checkOrdinaryBinding(OBF + "#003829", PANEL, "startFlashing", "(L" + BINDING + ";)V", 24);
         checkOrdinaryBinding(OBF + "#003996", MID_KEYS, "method_000760", "()V", 88);
         checkOrdinaryBinding(OBF + "#004056", "com/fs/starfarer/tutorial/new", "createScript", "()V", 295);
+    }
+
+    @Test
+    void onlyCodexFallbackAcceptsItsOwnKeyInBothNamespaces() {
+        checkOrdinaryBinding(CODEX_KEY, MANAGER, "Ô00000", ACTION_DESC, 26);
+        checkOrdinaryBinding(CODEX_KEY, MID_MANAGER, MID_ACTION_METHOD, MID_ACTION_DESC, 26);
+        for (int at : List.of(15, 25, 27)) {
+            reject(CODEX_KEY, MANAGER, "Ô00000", ACTION_DESC, at);
+            reject(CODEX_KEY, MID_MANAGER, MID_ACTION_METHOD, MID_ACTION_DESC, at);
+        }
+        reject("alias", MID_MANAGER, MID_ACTION_METHOD, MID_ACTION_DESC, 26);
+        reject(CODEX_KEY, MID_MANAGER, MID_ACTION_METHOD, ACTION_DESC, 26);
+        reject(CODEX_KEY, MANAGER, "Ô00000", GET_NAME_DESC, 26);
+        reject(CODEX_KEY, MANAGER, "o00000", ACTION_DESC, 26);
+        reject(CODEX_KEY, "other", "Ô00000", ACTION_DESC, 26);
+        reject(CODEX_KEY, MANAGER, "o00000", GET_NAME_DESC, 7);
     }
 
     private static void reject(String key, String owner, String method, String desc, int at) {
@@ -112,7 +132,16 @@ class KeyboardNameDisplayPatchTest {
         var action = code(manager, "Ô00000", ACTION_DESC);
         var binding = code(manager, "o00000", GET_NAME_DESC);
         rejectsBatch(manager, Map.of(ldc(action, 15), LABEL));
-        rejectsBatch(manager, Map.of(ldc(action, 26), LABEL));
+        var fallback = ldc(action, 26);
+        verify(manager, Map.of(fallback, "未绑定"));
+        for (String bad : List.of("", "　", NONE, LABEL, "未\n绑定")) {
+            rejectsBatch(manager, Map.of(fallback, bad));
+        }
+        rejectsBatch(manager, Map.of(fallback, "未绑定", ldc(action, 15), LABEL));
+        fallback.cst = "drift";
+        rejectsBatch(manager, Map.of());
+        rejectsBatch(manager, Map.of(fallback, "未绑定"));
+        fallback.cst = "UNBOUND";
         ((MethodInsnNode) binding.get(9)).name = "equalsIgnoreCase";
         rejectsBatch(manager, Map.of());
         ((MethodInsnNode) binding.get(9)).name = "equals";
@@ -134,15 +163,20 @@ class KeyboardNameDisplayPatchTest {
         Path stock = stockCore();
         Path input = Files.createDirectory(temp.resolve("patched")).resolve(OBF);
         Files.copy(stock.resolve(OBF), input);
-        Path tiny = temp.resolve("keyboard.tiny");
-        Files.writeString(tiny, "tiny\t2\t0\tobf\tintermediary\n"
-                + "c\t" + PANEL + "\t" + MID_PANEL + "\n\tm\t" + GET_NAME_DESC + "\tgetName\tmethod_000746\n"
-                + "c\t" + KEYS + "\t" + MID_KEYS + "\n\tm\t()V\to00000\tmethod_000760\n", StandardCharsets.UTF_8);
-        runProbe(stock, input, NONE, false);
-        for (String label : List.of(LABEL, "<自定义空键>", NONE)) {
+        Path tiny = Path.of("mappings/0.98.5a-RC10/windows/display", OBF + ".tiny");
+        var symbols = DisplayShadowMain.Symbols.load(tiny);
+        String panelDesc = symbols.tree().getClass(PANEL).getMethod("getName", GET_NAME_DESC).getDesc(symbols.mid());
+        runProbe(stock, input, NONE, false, "UNBOUND");
+        record Scenario(String label, boolean localized, String fallback) {}
+        for (var test : List.of(new Scenario(LABEL, true, "未绑定"), new Scenario("<自定义空键>", false, "UNBOUND"),
+                new Scenario(NONE, false, "UNBOUND"), new Scenario(NONE, false, "未绑定"))) {
+            String label = test.label();
+            boolean localized = test.localized();
             var rows = new ArrayList<String>();
-            if (!NONE.equals(label)) rows.add(row(SOURCE, MID_PANEL, "method_000746", GET_NAME_DESC, 2, NONE, label));
-            boolean localized = LABEL.equals(label);
+            if (!NONE.equals(label)) rows.add(row(SOURCE, MID_PANEL, "method_000746", panelDesc, 2, NONE, label));
+            if (!"UNBOUND".equals(test.fallback())) {
+                rows.add(row(CODEX_KEY, MID_MANAGER, MID_ACTION_METHOD, MID_ACTION_DESC, 26, "UNBOUND", test.fallback()));
+            }
             if (localized) {
                 rows.add(keyRow("003994", 43, "Tilde", "波浪键"));
                 rows.add(keyRow("003996", 88, "Space", "空格键"));
@@ -152,12 +186,12 @@ class KeyboardNameDisplayPatchTest {
             Path writes = Files.write(dir.resolve("writes.tsv"), rows, StandardCharsets.UTF_8);
             Path output = dir.resolve(OBF);
             assertEquals(rows.size(), OrdinaryShadowMain.run(input, tiny, writes, output));
-            if (rows.size() == 1) assertOnlyFiveLiterals(input, output, label);
-            checkResult(input, output, label, localized);
-            runProbe(stock, output, label, localized);
+            if (rows.size() == 1 && !NONE.equals(label)) assertOnlyFiveLiterals(input, output, label);
+            checkResult(input, output, label, localized, test.fallback());
+            runProbe(stock, output, label, localized, test.fallback());
         }
         Path collision = Files.write(temp.resolve("collision.tsv"), List.of(
-                row(SOURCE, MID_PANEL, "method_000746", GET_NAME_DESC, 2, NONE, LABEL),
+                row(SOURCE, MID_PANEL, "method_000746", panelDesc, 2, NONE, LABEL),
                 keyRow("003996", 88, "Space", LABEL)), StandardCharsets.UTF_8);
         assertThrows(IllegalArgumentException.class, () -> OrdinaryShadowMain.run(input, tiny, collision, temp.resolve(OBF)));
         assertFalse(Files.exists(temp.resolve(OBF)));
@@ -212,11 +246,12 @@ class KeyboardNameDisplayPatchTest {
         assumeTrue(release != null, "set keyboardDisplay.currentRelease");
         Path stock = stockCore();
         Path output = Path.of(release).resolve(OBF);
-        checkResult(stock.resolve(OBF), output, LABEL, true);
-        runProbe(stock, output, LABEL, true);
+        String fallback = System.getProperty("keyboardDisplay.codexFallback", "UNBOUND");
+        checkResult(stock.resolve(OBF), output, LABEL, true, fallback);
+        runProbe(stock, output, LABEL, true, fallback);
     }
 
-    private static void checkResult(Path stock, Path candidate, String label, boolean localized) throws Exception {
+    private static void checkResult(Path stock, Path candidate, String label, boolean localized, String fallback) throws Exception {
         var keys = read(candidate, KEYS);
         var panel = read(candidate, PANEL);
         var manager = read(candidate, MANAGER);
@@ -227,7 +262,7 @@ class KeyboardNameDisplayPatchTest {
         assertEquals("unknown_", ldc(names, 17).cst);
         var action = code(manager, "Ô00000", ACTION_DESC);
         assertEquals(label, ldc(action, 15).cst);
-        assertEquals("UNBOUND", ldc(action, 26).cst);
+        assertEquals(fallback, ldc(action, 26).cst);
         assertEquals(label, ldc(code(manager, "o00000", GET_NAME_DESC), 7).cst);
         assertEquals(localized ? "空格键" : "Space", ldc(code(keys, "o00000", "()V"), 88).cst);
 
@@ -299,7 +334,7 @@ class KeyboardNameDisplayPatchTest {
         return dir;
     }
 
-    private void runProbe(Path stock, Path obfJar, String label, boolean localized) throws Exception {
+    private void runProbe(Path stock, Path obfJar, String label, boolean localized, String fallback) throws Exception {
         Path coreJarsDir = Files.isRegularFile(obfJar.resolveSibling("starfarer.api.jar")) ? obfJar.getParent() : stock;
         String depCp = buildDependencyClasspath(stock);
         String testClasses = Path.of(getClass().getProtectionDomain().getCodeSource().getLocation().toURI()).toString();
@@ -318,7 +353,7 @@ class KeyboardNameDisplayPatchTest {
                 "-Djava.io.tmpdir=" + System.getProperty("java.io.tmpdir"),
                 "-cp", cp,
                 RuntimeProbe.class.getName(),
-                label, Boolean.toString(localized))
+                label, Boolean.toString(localized), fallback)
                 .directory(temp.toFile())
                 .redirectErrorStream(true)
                 .start();
@@ -345,6 +380,7 @@ class KeyboardNameDisplayPatchTest {
         public static void main(String[] args) throws Exception {
             String label = args[0];
             boolean localized = Boolean.parseBoolean(args[1]);
+            String fallback = args[2];
             String resource = (PREFIX + "B").replace('.', '/') + ".class";
             var matches = Collections.list(ClassLoader.getSystemResources(resource));
             if (matches.size() != 1) throw new AssertionError("expected 1 manager class, got " + matches);
@@ -384,9 +420,26 @@ class KeyboardNameDisplayPatchTest {
             eq("actionName(null)", null, actionName.invoke(null, new Object[]{null}));
             bindings.clear();
             eq("actionName(missing)", null, actionName.invoke(null, control));
-            eq("actionName(GENERAL_CODEX missing)", "UNBOUND", actionName.invoke(null, generalCodex));
+            eq("actionName(GENERAL_CODEX missing)", fallback, actionName.invoke(null, generalCodex));
             bindings.put(generalCodex, pairCtor.newInstance(null, null));
-            eq("actionName(GENERAL_CODEX pair(null,null))", "UNBOUND", actionName.invoke(null, generalCodex));
+            eq("actionName(GENERAL_CODEX pair(null,null))", fallback, actionName.invoke(null, generalCodex));
+
+            // The public API resolves the action dynamically, including a missing non-Codex action.
+            var settingsCtor = Class.forName("com.fs.starfarer.settings.StarfarerSettings$1").getDeclaredConstructor();
+            settingsCtor.setAccessible(true);
+            Object settings = settingsCtor.newInstance();
+            Method byName = Class.forName("com.fs.starfarer.api.SettingsAPI")
+                    .getMethod("getControlStringForEnumName", String.class);
+            eq("API missing", null, byName.invoke(settings, ((Enum<?>) control).name()));
+            eq("API missing Codex", fallback, byName.invoke(settings, "GENERAL_CODEX"));
+            Object f2 = ctor.newInstance(generalCodex, 60, false, false, false);
+            Object unset = ctor.newInstance(generalCodex, -1, false, false, false);
+            bindings.put(generalCodex, pairCtor.newInstance(unset, f2));
+            eq("sentinel primary masks F2", fallback, byName.invoke(settings, "GENERAL_CODEX"));
+            bindings.put(generalCodex, pairCtor.newInstance(null, f2));
+            eq("null primary uses F2", "F2", byName.invoke(settings, "GENERAL_CODEX"));
+            bindings.put(generalCodex, pairCtor.newInstance(f2, unset));
+            eq("F2 primary wins", "F2", byName.invoke(settings, "GENERAL_CODEX"));
 
             // Raw names feed both display and null-returning manager paths.
             Map<Integer, String> expectedKeyStrings = new LinkedHashMap<>();
@@ -418,12 +471,12 @@ class KeyboardNameDisplayPatchTest {
                 Object codexBinding = ctor.newInstance(generalCodex, code, false, false, false);
                 bindings.put(generalCodex, pairCtor.newInstance(codexBinding, null));
                 eq("actionName(GENERAL_CODEX " + code + ")",
-                        isSentinel ? "UNBOUND" : rawExpected,
+                        isSentinel ? fallback : rawExpected,
                         actionName.invoke(null, generalCodex));
                 eq("tutorial binding " + code, rawExpected,
                         getName.invoke(null, primaryBinding.invoke(null, generalCodex)));
                 bindings.put(generalCodex, pairCtor.newInstance(null, codexBinding));
-                eq("GENERAL_CODEX secondary " + code, isSentinel ? "UNBOUND" : rawExpected,
+                eq("GENERAL_CODEX secondary " + code, isSentinel ? fallback : rawExpected,
                         actionName.invoke(null, generalCodex));
             }
 
@@ -440,6 +493,9 @@ class KeyboardNameDisplayPatchTest {
                     eq("bindingName(mod " + code + "/" + bits + ")", modExpected, bindingName.invoke(null, b));
                     bindings.put(control, pairCtor.newInstance(b, null));
                     eq("actionName(mod " + code + "/" + bits + ")", modExpected, actionName.invoke(null, control));
+                    Object codex = ctor.newInstance(generalCodex, code, c, a, s);
+                    bindings.put(generalCodex, pairCtor.newInstance(codex, f2));
+                    eq("Codex modifiers " + code + "/" + bits, modExpected, byName.invoke(settings, "GENERAL_CODEX"));
                 }
             }
 
@@ -464,7 +520,7 @@ class KeyboardNameDisplayPatchTest {
             bindings.put(control, pairCtor.newInstance(cleared, winner));
             eq("clear actionName", null, actionName.invoke(null, control));
             bindings.put(generalCodex, pairCtor.newInstance(cleared, null));
-            eq("clear GENERAL_CODEX", "UNBOUND", actionName.invoke(null, generalCodex));
+            eq("clear GENERAL_CODEX", fallback, actionName.invoke(null, generalCodex));
 
             // A different string for -1 must flow through both equality checks.
             Field namesField = keys.getDeclaredField("o00000");

@@ -101,6 +101,8 @@ final class SharedPredicateGuard {
                 if (priceCache(ops, at, change, uses)) continue;
             } else if (admin && ADMIN_SITES.containsKey(at)) {
                 if (adminLabel(ops, at, change, uses)) continue;
+            } else if (officer && SALARY_SITES.containsKey(at)) {
+                if (salaryLabel(ops, at, change, uses)) continue;
             } else if (officer && OFFICER_SITES.containsKey(at)) {
                 if (officerLabel(ops, at, change, uses)) continue;
             } else if (uses.size() < 2 || uses.stream().noneMatch(u -> predicate(ops.get(u.at())))) {
@@ -188,6 +190,35 @@ final class SharedPredicateGuard {
                 && refreshesSameLabel(ops, ADMIN, "õØÒ000", eq, slot, end);
     }
 
+    private record SalarySite(String key, String source) {}
+    private static final Map<Integer, SalarySite> SALARY_SITES = Map.of(
+            34, new SalarySite("starfarer_obf.jar#005211", "Monthly salary: "),
+            49, new SalarySite("starfarer_obf.jar#005212", ", combat pay: "));
+
+    // Salary uses proposed.equals(label.getText()). A hit also skips the amount highlights.
+    // Keep digits out of both captions so neither can capture a numeric highlight.
+    private static boolean salaryLabel(List<AbstractInsnNode> ops, int at, Change change, Set<Use> uses) {
+        var site = SALARY_SITES.get(at);
+        String field = "while.float$super";
+        return ops.size() == 467 && site.key().equals(change.key()) && site.source().equals(change.source())
+                && !change.translation().isBlank() && change.translation().codePoints().noneMatch(Character::isDigit)
+                && ops.get(at) instanceof LdcInsnNode ldc && change.source().equals(ldc.cst)
+                && uses.equals(Set.of(new Use(59, 0), new Use(64, 1)))
+                && local(ops.get(39), ASTORE, 6) && local(ops.get(46), ALOAD, 6)
+                && local(ops.get(54), ASTORE, 6) && local(ops.get(55), ALOAD, 6)
+                && labelField(ops, OFFICER, field, 56) && call(ops.get(58), LABEL, "getText", "()Ljava/lang/String;")
+                && refreshOnMismatch(ops, OFFICER, field, 59, 6, 99)
+                && ops.get(72) instanceof JumpInsnNode single && single.getOpcode() == IFLE
+                && destination(single) == ops.get(91)
+                && labelField(ops, OFFICER, field, 73) && local(ops.get(79), ALOAD, 4) && local(ops.get(83), ALOAD, 5)
+                && call(ops.get(85), LABEL, "setHighlight", "([Ljava/lang/String;)V")
+                && labelField(ops, OFFICER, field, 86) && call(ops.get(89), LABEL, "setHighlightColor", "(Ljava/awt/Color;)V")
+                && ops.get(90) instanceof JumpInsnNode done && done.getOpcode() == GOTO && destination(done) == ops.get(99)
+                && labelField(ops, OFFICER, field, 91) && local(ops.get(93), ALOAD, 4)
+                && call(ops.get(94), LABEL, "highlightLast", "(Ljava/lang/String;)V")
+                && labelField(ops, OFFICER, field, 95) && call(ops.get(98), LABEL, "setHighlightColor", "(Ljava/awt/Color;)V");
+    }
+
     private static final Map<Integer, Change> OFFICER_SITES = Map.of(
             169, new Change("starfarer_obf.jar#003102", "Fearless", "无畏"),
             197, new Change("starfarer_obf.jar#003105", ", unassigned", "，未分配"),
@@ -208,8 +239,12 @@ final class SharedPredicateGuard {
     private static boolean refreshesSameLabel(List<AbstractInsnNode> ops, String owner, String field,
                                               int eq, int slot, int end) {
         return labelField(ops, owner, field, eq - 4) && call(ops.get(eq - 2), LABEL, "getText", "()Ljava/lang/String;")
-                && local(ops.get(eq - 1), ALOAD, slot)
-                && call(ops.get(eq), "java/lang/String", "equals", "(Ljava/lang/Object;)Z")
+                && local(ops.get(eq - 1), ALOAD, slot) && refreshOnMismatch(ops, owner, field, eq, slot, end);
+    }
+
+    private static boolean refreshOnMismatch(List<AbstractInsnNode> ops, String owner, String field,
+                                             int eq, int slot, int end) {
+        return call(ops.get(eq), "java/lang/String", "equals", "(Ljava/lang/Object;)Z")
                 && ops.get(eq + 1) instanceof JumpInsnNode jump && jump.getOpcode() == IFNE
                 && destination(jump) == ops.get(end)
                 && labelField(ops, owner, field, eq + 2) && local(ops.get(eq + 4), ALOAD, slot)

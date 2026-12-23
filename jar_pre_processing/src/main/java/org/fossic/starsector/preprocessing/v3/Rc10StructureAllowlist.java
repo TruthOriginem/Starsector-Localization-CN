@@ -37,7 +37,7 @@ final class Rc10StructureAllowlist {
             body	starfarer_obf.jar	com/fs/starfarer/ui/impl/return$2	float.int()V	562/130/31	562/130/31	046c28b1f16a0fc38fa91b03a3aae21b4711ff1811e9d716228e779ff639b74d
             body	fs.common_obf.jar	com/fs/graphics/A/Object	o00000([Ljava/awt/Color;)V	7/1/0	12/2/0	c11ae83739d3b2c82e7524489f8cae1e1f5e4fe0dc2ee5347ec22b4c6a66da70
             helper	fs.common_obf.jar	com/fs/graphics/A/Object	fossic$normalizeHighlightColors([Ljava/awt/Color;Ljava/awt/Color;)[Ljava/awt/Color;	0/0/0	53/1/11	b7d3c00c268c9d0c119b3c621a7fe93de81bf38b1fb60d0de2e3c45d6db9ad5a
-            body	starfarer_obf.jar	com/fs/starfarer/campaign/comms/v2/EventsPanel	o00000(Lcom/fs/starfarer/campaign/command/M;Z)V	342/73/38	342/73/38	c631eb0c4e33046bc17bacf8e04ae25a24aa018be70ce6e2d73e4c1622be12a5
+            body	starfarer_obf.jar	com/fs/starfarer/campaign/comms/v2/EventsPanel	o00000(Lcom/fs/starfarer/campaign/command/M;Z)V	342/73/38	342/73/38	6e8ad49d94cf530dca04945a7615657a03f0de3b9cced5fdc2ad35c97921c8e7
             body	fs.common_obf.jar	com/fs/graphics/A/Object	Ø00000(Ljava/lang/String;)V	60/14/3	100/18/9	ec97bab541f68b2b3e80455a87245a1fbcb5307789d8033318ea32633f669fde
             body	fs.common_obf.jar	com/fs/graphics/A/Object	Ô00000(Ljava/lang/String;)V	60/14/3	100/18/9	a46d5108365a3fceef3bb85a0e668ac8a99c0532cab88d85af94ca6aa2cde6fe
             body	fs.common_obf.jar	com/fs/graphics/A/Object	o00000(Z[Ljava/lang/String;)V	375/17/91	450/20/106	c6293984da100b217476eab887d73b9b2b6bd7a1ec85f72a70f0e2d12d56d3bb

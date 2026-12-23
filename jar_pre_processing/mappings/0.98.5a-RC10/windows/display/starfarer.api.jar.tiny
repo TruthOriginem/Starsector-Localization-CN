@@ -168,6 +168,7 @@ c	com/fs/starfarer/api/impl/campaign/AICoreAdminPluginImpl	shadow/starfarer_api/
 c	com/fs/starfarer/api/impl/campaign/AbandonMarketPluginImpl	shadow/starfarer_api/class_000043
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FZLcom/fs/starfarer/api/campaign/econ/MarketAPI;)V	createAbandonButtonTooltip	method_000068
 	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Lcom/fs/starfarer/api/ui/TooltipMakerAPI;)V	createConfirmationPrompt	method_000069
+	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;)V	abandonConfirmed	review_site_008154
 c	com/fs/starfarer/api/impl/campaign/AbyssalLightBonus	shadow/starfarer_api/class_000044
 	m	(F)V	advance	method_000070
 	m	()V	checkPendingAndSendMessages	method_000071
@@ -215,6 +216,7 @@ c	com/fs/starfarer/api/impl/campaign/FleetEncounterContext	shadow/starfarer_api/
 	m	(Lcom/fs/starfarer/api/campaign/EngagementResultForFleetAPI;)V	applyCREffect	method_000095
 	m	(Lcom/fs/starfarer/api/campaign/FleetEncounterContextPlugin$DataForEncounterSide;Lcom/fs/starfarer/api/campaign/FleetEncounterContextPlugin$DataForEncounterSide;)V	gainXP	method_000098
 	m	()V	giveOutCombatPay	review_site_007565
+	m	(Ljava/util/List;Lcom/fs/starfarer/api/impl/campaign/FleetEncounterContext;Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;)V	recoverShips	review_site_008148
 c	com/fs/starfarer/api/impl/campaign/FleetInteractionDialogPluginImpl	shadow/starfarer_api/class_000058
 	m	()V	addEmergencyRepairsOption	method_000100
 	m	(Lcom/fs/starfarer/api/combat/EngagementResultAPI;)V	backFromEngagement	method_000101
@@ -277,6 +279,7 @@ c	com/fs/starfarer/api/impl/campaign/PlanetInteractionDialogPluginImpl	shadow/st
 	m	()V	createInitialOptions	method_000145
 	m	(Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;)V	init	method_000146
 	m	(Ljava/lang/String;Ljava/lang/Object;)V	optionSelected	method_000147
+	m	(Ljava/lang/String;)Ljava/lang/String;	getString	review_site_008143
 c	com/fs/starfarer/api/impl/campaign/RepairGantry	shadow/starfarer_api/class_000071
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/combat/ShipAPI$HullSize;Lcom/fs/starfarer/api/combat/ShipAPI;FZ)V	addPostDescriptionSection	method_000148
 c	com/fs/starfarer/api/impl/campaign/RuleBasedInteractionDialogPluginImpl	shadow/starfarer_api/class_000072
@@ -880,6 +883,7 @@ c	com/fs/starfarer/api/impl/campaign/intel/bar/events/BaseGetCommodityBarEvent	s
 	m	()Ljava/lang/String;	getHisOrHer	method_000582
 	m	()Ljava/lang/String;	getManOrWoman	method_000583
 	m	()V	showTotalAndOptions	method_000584
+	m	(Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/Map;)V	init	review_site_008159
 c	com/fs/starfarer/api/impl/campaign/intel/bar/events/CorruptPLClerkSuppliesBarEvent	shadow/starfarer_api/class_000230
 	m	()Ljava/lang/String;	getAcceptText	method_000585
 	m	()Ljava/lang/String;	getCancelText	method_000586
@@ -1599,6 +1603,7 @@ c	com/fs/starfarer/api/impl/campaign/missions/AFavorForKanta	shadow/starfarer_ap
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	addDescriptionForNonEndStage	method_001095
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z	addNextStepText	method_001096
 	m	()Ljava/lang/String;	getBaseName	method_001097
+	m	()Ljava/lang/String;	getMissionTypeNoun	review_site_008163
 c	com/fs/starfarer/api/impl/campaign/missions/ANewHope	shadow/starfarer_api/class_000432
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	addDescriptionForNonEndStage	method_001098
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z	addNextStepText	method_001099
@@ -1664,6 +1669,7 @@ c	com/fs/starfarer/api/impl/campaign/missions/LuddicPilgrimTransport	shadow/star
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	addDescriptionForNonEndStage	method_001146
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z	addNextStepText	method_001147
 	m	()Ljava/lang/String;	getBaseName	method_001148
+	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Z)Z	create	review_site_008186
 c	com/fs/starfarer/api/impl/campaign/missions/MercsOnTheRun	shadow/starfarer_api/class_000446
 	m	()Ljava/lang/String;	getBaseName	method_001149
 c	com/fs/starfarer/api/impl/campaign/missions/PirateSystemBounty	shadow/starfarer_api/class_000447
@@ -1683,6 +1689,7 @@ c	com/fs/starfarer/api/impl/campaign/missions/RecoverAPlanetkiller	shadow/starfa
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	addDescriptionForNonEndStage	method_001160
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z	addNextStepText	method_001161
 	m	()Ljava/lang/String;	getBaseName	method_001162
+	m	()Ljava/lang/String;	getMissionTypeNoun	review_site_008164
 c	com/fs/starfarer/api/impl/campaign/missions/RuinsDataSwapMission	shadow/starfarer_api/class_000451
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	addDescriptionForNonEndStage	method_001163
 	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Z)Z	create	method_001164
@@ -1723,6 +1730,7 @@ c	com/fs/starfarer/api/impl/campaign/missions/academy/GAAtTheGates	shadow/starfa
 	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Z)Z	create	method_001191
 	m	()Ljava/lang/String;	getBaseName	method_001192
 	m	(Lcom/fs/starfarer/api/campaign/LocationAPI;Lcom/fs/starfarer/api/campaign/LocationAPI;)V	reportCurrentLocationChanged	method_001193
+	m	(Ljava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/List;Ljava/util/Map;)Z	callAction	review_site_008165
 c	com/fs/starfarer/api/impl/campaign/missions/academy/GABuyArtifact	shadow/starfarer_api/class_000460
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	addDescriptionForNonEndStage	method_001194
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z	addNextStepText	method_001195
@@ -1990,6 +1998,7 @@ c	com/fs/starfarer/api/impl/campaign/procgen/themes/BaseThemeGenerator$EntityLoc
 	m	()Ljava/lang/String;	toString	method_001383
 c	com/fs/starfarer/api/impl/campaign/procgen/themes/MiscellaneousThemeGenerator	shadow/starfarer_api/class_000524
 	m	(Lcom/fs/starfarer/api/impl/campaign/procgen/themes/ThemeGenContext;)V	addSolarShadesAndMirrors	method_001384
+	m	(Lcom/fs/starfarer/api/campaign/StarSystemAPI;)V	setUpPKSystem	review_site_008190
 c	com/fs/starfarer/api/impl/campaign/procgen/themes/RemnantAssignmentAI	shadow/starfarer_api/class_000526
 	m	()V	pickNext	method_001386
 c	com/fs/starfarer/api/impl/campaign/procgen/themes/RemnantSeededFleetManager	shadow/starfarer_api/class_000527
@@ -2033,6 +2042,7 @@ c	com/fs/starfarer/api/impl/campaign/rulecmd/AddRemoveCommodity	shadow/starfarer
 	m	(Lcom/fs/starfarer/api/campaign/CargoStackAPI;Lcom/fs/starfarer/api/campaign/TextPanelAPI;Z)V	addStackLossText	method_001417
 	m	(Ljava/lang/String;ILcom/fs/starfarer/api/campaign/TextPanelAPI;)V	addWeaponGainText	method_001418
 	m	(Ljava/lang/String;ILcom/fs/starfarer/api/campaign/TextPanelAPI;)V	addWeaponLossText	method_001419
+	m	(Ljava/lang/String;ILcom/fs/starfarer/api/campaign/TextPanelAPI;)V	addCommodityStorageGainText	review_site_008167
 c	com/fs/starfarer/api/impl/campaign/rulecmd/AddShip	shadow/starfarer_api/class_000533
 	m	(Lcom/fs/starfarer/api/fleet/FleetMemberAPI;Lcom/fs/starfarer/api/campaign/TextPanelAPI;)V	addShipGainText	method_001420
 c	com/fs/starfarer/api/impl/campaign/rulecmd/CargoScan	shadow/starfarer_api/class_000534
@@ -2048,6 +2058,7 @@ c	com/fs/starfarer/api/impl/campaign/rulecmd/DoCanAffordCheck$1	shadow/starfarer
 c	com/fs/starfarer/api/impl/campaign/rulecmd/DwellerCMD	shadow/starfarer_api/class_000539
 	m	(Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/Map;Lcom/fs/starfarer/api/campaign/rules/MemoryAPI;Lcom/fs/starfarer/api/impl/campaign/rulecmd/DwellerCMD$DwellerStrength;Ljava/util/Random;)Z	engageFleet	method_001427
 	m	(Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/Map;)V	unlockHullmod	method_001428
+	m	(Lcom/fs/starfarer/api/impl/campaign/rulecmd/DwellerCMD$DwellerStrength;Ljava/util/Random;)Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;	createDwellerFleet	review_site_008192
 c	com/fs/starfarer/api/impl/campaign/rulecmd/DwellerCMD$1	shadow/starfarer_api/class_000540
 	m	()Ljava/lang/String;	getCurrentOrderValueLabelOverride	method_001429
 	m	()Ljava/lang/String;	getCustomOrderLabelOverride	method_001430
@@ -2960,6 +2971,7 @@ c	com/fs/starfarer/api/impl/campaign/velfield/SlipstreamTerrainPlugin2	shadow/st
 	m	()Ljava/lang/String;	getTerrainName	method_001991
 c	com/fs/starfarer/api/impl/campaign/world/NamelessRock	shadow/starfarer_api/class_000898
 	m	(Lcom/fs/starfarer/api/campaign/SectorAPI;)V	generate	method_001993
+	m	(Lcom/fs/starfarer/api/campaign/PlanetAPI;)V	addOnslaughtMkI	review_site_008198
 c	com/fs/starfarer/api/impl/campaign/world/TTBlackSite	shadow/starfarer_api/class_000899
 	m	(Lcom/fs/starfarer/api/campaign/SectorEntityToken;)V	addFleet	method_001994
 	m	(Lcom/fs/starfarer/api/campaign/SectorAPI;)V	generate	method_001995
@@ -3318,6 +3330,7 @@ c	com/fs/starfarer/api/impl/campaign/fleets/SupportFleetAssignmentAI	shadow/star
 	m	(Lcom/fs/starfarer/api/impl/campaign/fleets/RouteManager$RouteSegment;)Ljava/lang/String;	getInSystemActionText	review_site_007603
 	m	(Lcom/fs/starfarer/api/impl/campaign/fleets/RouteManager$RouteSegment;)Ljava/lang/String;	getStartingActionText	review_site_007604
 	m	(Lcom/fs/starfarer/api/impl/campaign/fleets/RouteManager$RouteSegment;)Ljava/lang/String;	getTravelActionText	review_site_007605
+	m	(Lcom/fs/starfarer/api/impl/campaign/fleets/RouteManager$RouteSegment;)Ljava/lang/String;	getEndingActionText	review_site_008145
 c	com/fs/starfarer/api/impl/campaign/intel/events/sd/AchillesFleetFactor$1	shadow/starfarer_api/class_001004
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007617
 c	com/fs/starfarer/api/impl/campaign/intel/events/sd/AchillesFleetFactor	shadow/starfarer_api/class_001005
@@ -3450,6 +3463,7 @@ c	com/fs/starfarer/api/impl/campaign/missions/askonia/SDSevenSons	shadow/starfar
 	m	()V	spawnElysiumMercFleet	review_site_007963
 	m	()V	spawnIrkallaMercFleet	review_site_007968
 	m	(Ljava/util/Random;Z)Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;	spawnMorozFleet	review_site_007973
+	m	(Lcom/fs/starfarer/api/campaign/econ/MarketAPI;Z)Z	create	review_site_008172
 c	com/fs/starfarer/api/impl/campaign/missions/askonia/SDSupremeExecutor	shadow/starfarer_api/class_001060
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	addDescriptionForNonEndStage	review_site_007976
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z	addNextStepText	review_site_008038
@@ -3469,3 +3483,25 @@ c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/SellToFleet$1	shadow/starfa
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/CargoAPI;Lcom/fs/starfarer/api/campaign/CargoStackAPI;ZLcom/fs/starfarer/api/campaign/CargoAPI;)V	recreateTextPanel	review_site_008098
 c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/SellToFleet	shadow/starfarer_api/class_001066
 	m	()Z	selectStuff	review_site_008103
+c	com/fs/starfarer/api/impl/campaign/RetirementScript	shadow/starfarer_api/class_001067
+	m	()V	reportEconomyMonthEnd	review_site_008111
+c	com/fs/starfarer/api/impl/hullmods/BDeck$BDeckListener	shadow/starfarer_api/class_001068
+	m	(F)V	advance	review_site_008140
+c	com/fs/starfarer/api/impl/campaign/intel/events/BaseHostileActivityFactor$1	shadow/starfarer_api/class_001069
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_008160
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDLGShipsDestroyedFactor	shadow/starfarer_api/class_001070
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_008170
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDLGShipsDestroyedFactor$1	shadow/starfarer_api/class_001071
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_008171
+c	com/fs/starfarer/api/impl/campaign/CargoPodsResponse	shadow/starfarer_api/class_001072
+	m	(Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;)V	respond	review_site_008173
+c	com/fs/starfarer/api/impl/campaign/enc/AbyssalRogueStellarObjectEPEC	shadow/starfarer_api/class_001073
+	m	(Lcom/fs/starfarer/api/impl/campaign/enc/EncounterManager;Lcom/fs/starfarer/api/impl/campaign/enc/EncounterPoint;)V	createEncounter	review_site_008174
+c	com/fs/starfarer/api/impl/campaign/procgen/themes/RemnantThemeGenerator	shadow/starfarer_api/class_001074
+	m	(Lcom/fs/starfarer/api/impl/campaign/procgen/themes/BaseThemeGenerator$StarSystemData;FIILcom/fs/starfarer/api/util/WeightedRandomPicker;)Ljava/util/List;	addBattlestations	review_site_008191
+c	com/fs/starfarer/api/impl/campaign/rulecmd/SDR_CMD	shadow/starfarer_api/class_001075
+	m	()V	addVSDCStartUnrest	review_site_008193
+c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/SalvageDefenderInteraction$1	shadow/starfarer_api/class_001076
+	m	(Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;)V	notifyLeave	review_site_008194
+c	com/fs/starfarer/api/impl/campaign/world/GateHaulerLocation	shadow/starfarer_api/class_001077
+	m	(Lcom/fs/starfarer/api/campaign/SectorAPI;)V	generate	review_site_008196

@@ -7,11 +7,32 @@
         "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$.Accepted.name"
     },
     {
+        "key": "data/config/tag_data.json$.Agreements.name",
+        "original": "Agreements",
+        "translation": "协议",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$.Agreements.name"
+    },
+    {
         "key": "data/config/tag_data.json$.Bounties.name",
         "original": "Bounties",
         "translation": "赏金",
         "stage": 0,
         "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$.Bounties.name"
+    },
+    {
+        "key": "data/config/tag_data.json$.Contacts.name",
+        "original": "Contacts",
+        "translation": "联系人",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$.Contacts.name"
+    },
+    {
+        "key": "data/config/tag_data.json$.Decivilized.name",
+        "original": "Decivilized",
+        "translation": "文明崩溃",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$.Decivilized.name"
     },
     {
         "key": "data/config/tag_data.json$.Exploration.name",
@@ -42,6 +63,20 @@
         "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$.Local.name"
     },
     {
+        "key": "data/config/tag_data.json$.Marker.name",
+        "original": "Marker",
+        "translation": "标记",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$.Marker.name"
+    },
+    {
+        "key": "data/config/tag_data.json$.Military.name",
+        "original": "Military",
+        "translation": "军事",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$.Military.name"
+    },
+    {
         "key": "data/config/tag_data.json$.Missions.name",
         "original": "Missions",
         "translation": "任务",
@@ -56,6 +91,27 @@
         "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$.New.name"
     },
     {
+        "key": "data/config/tag_data.json$.Production.name",
+        "original": "Production",
+        "translation": "生产",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$.Production.name"
+    },
+    {
+        "key": "data/config/tag_data.json$.Salvage.name",
+        "original": "Salvage",
+        "translation": "打捞",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$.Salvage.name"
+    },
+    {
+        "key": "data/config/tag_data.json$.Smuggling.name",
+        "original": "Smuggling",
+        "translation": "走私",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$.Smuggling.name"
+    },
+    {
         "key": "data/config/tag_data.json$.Story.name",
         "original": "Story",
         "translation": "故事",
@@ -63,11 +119,32 @@
         "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$.Story.name"
     },
     {
+        "key": "data/config/tag_data.json$.Trade.name",
+        "original": "Trade",
+        "translation": "贸易",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$.Trade.name"
+    },
+    {
         "key": "data/config/tag_data.json$[\"Colony threats\"].name",
         "original": "Colony threats",
         "translation": "殖民地威胁",
         "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$[\"Colony threats\"].name"
+    },
+    {
+        "key": "data/config/tag_data.json$[\"Comm sniffers\"].name",
+        "original": "Comm sniffers",
+        "translation": "通讯嗅探器",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$[\"Comm sniffers\"].name"
+    },
+    {
+        "key": "data/config/tag_data.json$[\"Fleet departures\"].name",
+        "original": "Fleet departures",
+        "translation": "舰队出发",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$[\"Fleet departures\"].name"
     },
     {
         "key": "data/config/tag_data.json$[\"Fleet log\"].name",
@@ -89,5 +166,19 @@
         "translation": "重大事件",
         "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$[\"Major events\"].name"
+    },
+    {
+        "key": "data/config/tag_data.json$[\"Sons of Andrada\"].name",
+        "original": "Sons of Andrada",
+        "translation": "Andrada 之子",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$[\"Sons of Andrada\"].name"
+    },
+    {
+        "key": "data/config/tag_data.json$[\"Warning beacons\"].name",
+        "original": "Warning beacons",
+        "translation": "警告信标",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n源文件：data\\config\\tag_data.json\n数据路径：$[\"Warning beacons\"].name"
     }
 ]

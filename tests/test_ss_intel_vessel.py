@@ -24,7 +24,8 @@ class IntelAndVesselTest(unittest.TestCase):
         self.stock_tags = self.core / intel_tags.PATH
         self.stock_tags.parent.mkdir(parents=True)
         self.stock_tags.write_text(
-            '{\n# "Local":{"width":118},\n"New":{"name":"New","sort":10},\n}',
+            '{\n# "Local":{"width":118},\n'
+            '"New":{"name":"New","sort":10,"putFirst":true},\n}',
             encoding='utf-8',
         )
         path = self.core / vessel.PATH
@@ -72,33 +73,50 @@ class IntelAndVesselTest(unittest.TestCase):
     def test_tag_names_are_normal_translatable_fields_and_stock_is_unchanged(self):
         stock = self.stock_tags.read_bytes()
         rows = texts._entries(self.tags)
-        self.assertEqual(len(rows), 5)
-        for name, label in zip(
-            ('Bounties', 'Gates', 'Local', 'Missions'),
-            ('赏金', '', '本地', '任务'),
-            strict=True,
-        ):
-            entry = rows[f'{intel_tags.PATH}$.{name}.name']
-            self.assertEqual(entry.original, name)
-            entry.translation, entry.stage = label, 1 if label else 0
-        DataFile.write_json_strings(self.tags, list(rows.values()))
-        self.render()
-        result = (self.loc / intel_tags.PATH).read_text(encoding='utf-8')
-        self.assertIn('# "Local":{"width":118}', result)
-        self.assertEqual(
-            AlexsonParser(result).parse().to_dict_or_array(),
-            {
-                'New': {'name': 'New', 'sort': 10},
-                'Bounties': {'name': '赏金'},
-                'Gates': {'name': 'Gates'},
-                'Local': {'name': '本地'},
-                'Missions': {'name': '任务'},
-            },
-        )
-        texts.export_texts(self.repo, self.game, self.snapshot, self.loc, self.export)
-        for path in (self.desc, self.tags):
-            actual = self.export / path.relative_to(self.snapshot)
-            self.assertEqual(texts._entries(actual), texts._entries(path))
+        labels = {
+            'Bounties': '赏金',
+            'Gates': '星门',
+            'Local': '本地',
+            'Missions': '任务',
+            'Agreements': '协议',
+            'Comm sniffers': '通讯嗅探器',
+            'Contacts': '联系人',
+            'Decivilized': '文明崩溃',
+            'Fleet departures': '舰队出发',
+            'Marker': '标记',
+            'Military': '军事',
+            'Production': '生产',
+            'Salvage': '打捞',
+            'Smuggling': '走私',
+            'Sons of Andrada': 'Andrada 之子',
+            'Trade': '贸易',
+            'Warning beacons': '警告信标',
+        }
+        self.assertEqual(len(rows), len(labels) + 1)
+        new = rows[f'{intel_tags.PATH}$.New.name']
+        new.translation, new.stage = '新消息', 5
+        for stage in (0, 1):
+            with self.subTest(stage=stage):
+                expected = {'New': {'name': '新消息', 'sort': 10, 'putFirst': True}}
+                for tag, label in labels.items():
+                    selector = f'$.{tag}' if ' ' not in tag else f'$["{tag}"]'
+                    entry = rows[f'{intel_tags.PATH}{selector}.name']
+                    self.assertEqual(entry.original, tag)
+                    entry.translation, entry.stage = label, stage
+                    expected[tag] = {'name': label if stage else tag}
+                DataFile.write_json_strings(self.tags, list(rows.values()))
+                self.render()
+                result = (self.loc / intel_tags.PATH).read_text(encoding='utf-8')
+                self.assertIn('# "Local":{"width":118}', result)
+                self.assertEqual(
+                    AlexsonParser(result).parse().to_dict_or_array(), expected
+                )
+                texts.export_texts(
+                    self.repo, self.game, self.snapshot, self.loc, self.export
+                )
+                for path in (self.desc, self.tags):
+                    actual = self.export / path.relative_to(self.snapshot)
+                    self.assertEqual(texts._entries(actual), texts._entries(path))
         self.assertEqual(self.stock_tags.read_bytes(), stock)
         raw = texts._group(self.repo, self.game, self.core, include_intel_tags=False)
         self.assertEqual(len(texts._extracted(raw[intel_tags.PATH])), 1)
@@ -106,17 +124,28 @@ class IntelAndVesselTest(unittest.TestCase):
     def test_rejects_stock_collision_or_non_name_tag_overrides(self):
         self.render()
         tag_file = self.loc / intel_tags.PATH
-        for item in ({'name': '本地', 'width': 120}, {}, None):
-            data: dict[str, object] = {tag: {'name': tag} for tag in intel_tags.TAGS}
-            data['Local'] = item
+        for tag, item in (
+            ('Local', {'name': '本地', 'width': 120}),
+            ('Contacts', {'name': '联系人', 'putFirst': True}),
+            ('Trade', {'name': '贸易', 'sort': 10}),
+            ('Military', {'name': '军事', 'color': 'buttonShortcut'}),
+            ('Comm sniffers', {'name': 1}),
+            ('Marker', {}),
+            ('Sons of Andrada', None),
+        ):
+            data: dict[str, object] = {key: {'name': key} for key in intel_tags.TAGS}
+            data[tag] = item
             tag_file.write_text(json.dumps(data), encoding='utf-8')
-            with self.assertRaisesRegex(ValueError, 'Local'):
+            with self.assertRaisesRegex(ValueError, tag):
                 texts.export_texts(
                     self.repo, self.game, self.snapshot, self.loc, self.export
                 )
-        self.stock_tags.write_text('{"Gates":{"name":"Gates"}}', encoding='utf-8')
-        with self.assertRaisesRegex(ValueError, 'Gates'):
-            self.render()
+        for tag in ('Gates', 'Contacts', 'Warning beacons'):
+            self.stock_tags.write_text(
+                json.dumps({tag: {'name': tag}}), encoding='utf-8'
+            )
+            with self.assertRaisesRegex(ValueError, tag):
+                self.render()
 
     def test_predicate_and_output_are_checked_in_both_languages(self):
         for translation, predicate in [

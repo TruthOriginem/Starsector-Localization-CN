@@ -37,6 +37,11 @@ class CodexTooltipDisplayPatchTest {
         set(o, "expandHotkeyStr2", "F2");
         assertEquals("按 F1 展开更多信息  F2 打开数据百科", show(o, "y"));
         assertEquals("按 F1 隐藏上述额外信息  F2 打开数据百科", show(o, "y"));
+        set(o, "expandHotkeyStr2", "未绑定");
+        type.getMethod("z").invoke(o);
+        assertEquals("按 F1 展开更多信息  未绑定 打开数据百科", show(o, "y"));
+        assertEquals("按 F1 隐藏上述额外信息  未绑定 打开数据百科", show(o, "y"));
+        set(o, "expandHotkeyStr2", "F2");
         assertEquals("保留普通译文", type.getField("ordinary").get(o));
         assertEquals("按 %s 展开更多信息", type.getField("expandString").get(o));
         assertEquals("按 %s 隐藏上述额外信息", type.getField("unexpandString").get(o));
@@ -67,6 +72,9 @@ class CodexTooltipDisplayPatchTest {
         set(o, "expandHotkeyStr", "UNBOUND");
         type.getMethod("z").invoke(o);
         assertEquals("按 UNBOUND 打开数据百科", show(o, "x"));
+        set(o, "expandHotkeyStr", "未绑定");
+        type.getMethod("z").invoke(o);
+        assertEquals("按 未绑定 打开数据百科", show(o, "x"));
         set(o, "expandHotkeyStr", "");
         assertEquals("按  打开数据百科", show(o, "x"));
         assertThrows(IllegalArgumentException.class, () -> CodexTooltipDisplayPatch.apply(map, stock, overlay));

@@ -79,6 +79,59 @@ class SnapshotTest(unittest.TestCase):
     def put_snapshot(self, rows: object) -> None:
         self.snapshot.write_text(json.dumps(rows, ensure_ascii=False), encoding='utf-8')
 
+    def test_internal_rows_and_developer_only_variants_keep_stock(self) -> None:
+        bindings = (
+            Path(__file__).resolve().parents[2]
+            / 'jar_v3/bindings/0.98.5a-RC10/windows/post-display'
+            / f'{_JAR}.tsv'
+        )
+        menu = {f'{_JAR}#002167', f'{_JAR}#002168'}
+        keys = menu | {
+            f'{_JAR}#{n:06}' for n in (*range(2169, 2173), *range(3438, 3443), 3797)
+        }
+        manifest = []
+        originals = {}
+        for line in bindings.read_text(encoding='utf-8').splitlines():
+            key, *location, value = line.split('\t')
+            if key in keys:
+                originals[key] = json.loads(value)
+                encoded = base64.b64encode(originals[key].encode()).decode('ascii')
+                manifest.append('\t'.join([key, *location, encoded, '']) + '\n')
+        self.assertEqual(keys, originals.keys())
+        self.put_manifest(''.join(manifest))
+        for stage, translation in ((1, '汉化'), (5, ''), (0, '草稿')):
+            self.put_snapshot(
+                [
+                    _row(text, '菜单', key=k)
+                    if k in menu
+                    else _row(text, translation, stage, key=k)
+                    for k, text in originals.items()
+                ]
+            )
+            self.assertEqual(
+                import_snapshot(self.manifest, self.snapshot, self.writes), 2
+            )
+            self.assertEqual(
+                {
+                    line.split('\t')[0]
+                    for line in self.writes.read_text(encoding='utf-8').splitlines()
+                },
+                menu,
+            )
+
+    def test_preserved_stock_rejects_position_or_text_drift(self) -> None:
+        key = f'{_JAR}#003797'
+        for ordinal, text in ((224, 'Edit Variants'), (225, 'Other')):
+            self.put_manifest(
+                _tsv(text, key=key, ordinal=ordinal, method='method_000732')
+                .replace(_OWNER, 'shadow/starfarer_obf/class_000437')
+                .replace(_DESCRIPTOR, '()V')
+            )
+            self.put_snapshot([_row(text, '编辑', key=key)])
+            with self.assertRaisesRegex(ValueError, '保留原文的位置或原文不匹配'):
+                import_snapshot(self.manifest, self.snapshot, self.writes)
+            self.assertFalse(self.writes.exists())
+
     def test_rc9_control_values_and_partial_fixtures(self) -> None:
         originals = {
             56: 'Fleet',

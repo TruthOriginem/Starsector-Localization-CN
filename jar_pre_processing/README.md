@@ -31,6 +31,7 @@ uv run --locked ss build
 `ordinary-site-delta.tsv` 记录普通位置变化，`ordinary-writes.tsv` 统计清单写入项，不把派生操作数另计为词条。
 
 普通词条的写入位置以[当前绑定](../para_tranz/jar_v3/bindings/)为准，指令序号只用于定位。
+[快照导入器](../para_tranz/jar_loader/v3_snapshot.py)核验后从写入清单排除 10 处仅保留历史的 OBF 绑定：交易行 ID 前缀 `buy:`、`sell:`，以及开发者变体编辑器入口和性格弹窗。交易显示动词、普通菜单和旧武器编组仍按各自绑定处理。
 [编号账本](../para_tranz/jar_v3/numbering/)中的退役号永久保留、不再分配。
 已退役用途转为普通写入时，可承接历史译文和评论，但须另用有效稳定键。
 
@@ -43,12 +44,13 @@ uv run --locked ss build
 
 | 用途 | 写入与保留项 |
 | --- | --- |
-| 情报标签 | `Bounties`、`Gates`、`Local`、`Missions` 只译 `data/config/tag_data.json` 的 `name`。保留英文 ID，`putFirst` 计数取 ID，按钮读取名称。 |
+| 情报标签 | `data/config/tag_data.json` [补齐 17 项默认显示名](../ss_tool/intel_tags.py)，只译 `name`。按钮显示名称，`putFirst` 计数和「重大事件」快捷键判定均读英文 ID。 |
 | 不明舰船 | `descriptions.csv` 指定的 `SHIP.text2` 须整组为「不明舰船」或整组回退英文。同步派生小写比较值，命中后原生读取 `getText3()`。回读 CSV 时还要排除其他舰船的 `text2` 或 `text2` 缺省时的 `text1` 首段误命中。 |
 | 安装条件 | `ItemEffectsRepo.<clinit>` 中的条件名成组写入，非空且互异。星冕分流器距离前后缀在数字两侧保留半角空格，数字取运行时字段。资格检查、百科、筛选与提示共用字段，不译条件和商品 ID。 |
 | 殖民警告 | 衔接语、警告正文和负面高亮短语成组写入，短语在拼接文本中须恰好出现一次。整组写入时才把前缀派生为空串，让动态势力名居首。保留原生拼接、着色和独立的受委任分支。 |
 | 战备面板 | 舰船、战机联队和战机名词在原位翻译。面板和配置的 CR 插件接收同一名词，保留原生格式化、战备数值与分级。 |
 | 悬赏地图标记 | `BaseCustomBounty.callAction` 的「目标: 」保留唯一的半角冒号和末尾一个半角空格。原版裁剪并高亮首个冒号前的文字；标题也用于情报名称和排序，同名标记仍按对象区分。 |
+| 百科快捷键 | `GENERAL_CODEX` 未绑定时显示的 `UNBOUND`（OBF `#005233`）按普通词条独立写入或回退。译文须为非空白单行，不得用半角尖括号包裹，不参与 `<none>` 判等。 |
 | 百科改装表头 | 两个表头分别普通写入，可独立回退。`beginTable` 用标题作临时随机列 ID 的前缀，保留四档费用对应关系。与百科武器类型筛选修复分开验证。 |
 
 **故事点须跨包联审**。 `Misc.STORY` 保持可变，中文组仅把默认值派生为「故事」。技能与专长说明、角色升级、
@@ -58,7 +60,7 @@ uv run --locked ss build
 
 ### 显示与判断共用的常量
 
-- 未绑定键位从同一带半角尖括号的显示值派生键名和比较值。自动存档从生效标题派生两处小写匹配串；回退英文时保留 `auto`。不改按键码或存档标识。
+- 通用未绑定标记 `<none>`（OBF `#003828`）保留半角尖括号，由它派生两处键名和两处比较值。自动存档从生效标题派生两处小写匹配串；回退英文时保留 `auto`。不改按键码或存档标识。
 - 产业的「全面短缺」与「 短缺」配对，派生提示 `contains` 和人口产业 `SHIPS` 分支 `replaceAll` 使用的「短缺」。供给、需求减免和燃料加成描述与商品提示的判断统一为「管理员」，保留修正项 ID 和重算逻辑。
 - 舰体、武器和船体插件加载器对缺失或空制造商统一取「普通」，百科和提示同步判断。非空名称和配色逻辑不改，蓝图与改装直接保存、恢复本版筛选键。
 - 称谓只改 `Misc` 中的初值，保留原生选择与剧情替换。军衔和职位缺省同用「无」，原生比较决定是否隐藏重复职位。`CoreScript` 在创建月报节点时写固定标题，保留账务路径，不按文本匹配玩家命名。
@@ -309,26 +311,24 @@ Patch 先替换大字体 `victor14.fnt` → `victor16.fnt`，再替换小字体 
 
 ---
 
-### 13. 情报页优先标签汉化后重复
+### 13. 情报页优先标签计数和「重大事件」快捷键
 
 **对应 ASM Patch**：`src/main/java/org/fossic/starsector/preprocessing/patches/IntelPutFirstTagIdPatch.java`
 
 相关文件：`starfarer_obf.jar: com/fs/starfarer/campaign/comms/v2/EventsPanel.class`
 
-**原因**：游戏按英文标签 ID 统计情报数量，但补充 `putFirst` 标签时误将配置中的
-本地化显示名加入统计表。英文配置的 ID 与显示名相同，问题不会显现；汉化后会同时
-出现例如 `New` 和 `新消息` 两个键，最终生成两个同名按钮。
+**原因**：情报按英文 ID 计数。用显示名补入 `putFirst` 标签会让 `New` 和 `新消息` 生成两个同名按钮；用显示名匹配 `Major events` 则会漏绑「重大事件」的 `TAB_4` 快捷键。
 
-**修改**：`Bounties`、`Gates`、`Local`、`Missions` 的显示名由 `data/config/tag_data.json` 提供。
-补充 `putFirst` 标签时使用配置 ID，显示按钮时仍读取本地化 `name`，不另加名称转换方法。
+**修改**：`EventsPanel` 仅在补入计数键和判断是否绑定 `TAB_4` 时改读 ID。
 
 ```diff
 - countingMap.add(tagSpec.getName(), 0);
 + countingMap.add(tagSpec.getId(), 0);
+- if ("Major events".equals(tag.name))
++ if ("Major events".equals(tag.id))
 ```
 
-Patch 只替换紧邻 `CountingMap.add(Object, int)` 的一处 getter 调用，并验证后续两处
-合法的显示名读取保持不变。
+保留 `Major events` 英文计数键、`addTag(id, name, …)` 的参数顺序和两处显示名读取。
 
 ---
 

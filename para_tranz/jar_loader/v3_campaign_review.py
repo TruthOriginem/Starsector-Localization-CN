@@ -301,3 +301,46 @@ def validate_fragment(key: str, original: str, translation: str) -> None:
         or original.endswith('\n') != translation.endswith('\n')
     ):
         raise ValueError(f'{key}: 需保留原有换行')
+
+
+# RecentUnrest.add 和 counter 共用按字符串判等的 TimeoutTracker。
+UNREST = _api(*range(8113, 8138), 8193)
+# SDR_CMD、MarketCMD 的规则参数及未映射常量，RC10 两张规则表仍用英文。
+_RULE_REASONS = {
+    'ACA insurgent activity',
+    'ARC insurgent activity',
+    'Strikes and protests due to vigilante anti-Luddic violence',
+    'Ongoing protests and strikes due to vigilante raid on Luddic settlements',
+    'Ongoing strikes and protests in response to vigilante raid on Luddic settlements',
+}
+_FIXED_REASONS = _api(3788, 5214, 5553, 5581, 5582, 5601)
+# 破坏、视察、轰炸、劫掠前的派系名可以变化，保守避让整个后缀。
+_REASON_SUFFIXES = _api(2907, 3809, 5554, 5583, 5584, 5586, 5587, 5602)
+
+
+def validate_unrest(originals: dict[str, str], writes: dict[str, str]) -> None:
+    """在两包都选定生效值后检查，单包预览的殖民地稳定操作按英文处理。"""
+    if originals.keys().isdisjoint(UNREST):
+        return
+    if not all(key in originals for key in UNREST):
+        raise ValueError('recent-unrest 缺少计时键')
+    if not writes.keys().isdisjoint(UNREST) and not all(
+        key in writes for key in UNREST
+    ):
+        raise ValueError('recent-unrest 不能只写入部分计时键')
+    effective = originals | writes
+    reserved = _RULE_REASONS | {effective[k] for k in _FIXED_REASONS if k in effective}
+    reserved.add(effective.get('starfarer_obf.jar#001679', 'Colony stabilized'))
+    suffixes = tuple(effective[k] for k in _REASON_SUFFIXES if k in effective)
+    by_source: dict[str, str] = {}
+    by_reason: dict[str, str] = {}
+    for key in UNREST:
+        source, reason = originals[key], effective[key]
+        if not reason.strip() or reason in reserved or reason.endswith(suffixes):
+            raise ValueError(
+                f'recent-unrest {key} 计时键为空或与外部原因冲突：{reason!r}'
+            )
+        if by_source.setdefault(source, reason) != reason:
+            raise ValueError(f'recent-unrest {key} 同一原因须同译：{source!r}')
+        if by_reason.setdefault(reason, source) != source:
+            raise ValueError(f'recent-unrest {key} 不同原因计时键碰撞：{reason!r}')

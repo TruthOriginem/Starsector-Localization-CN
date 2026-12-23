@@ -62,6 +62,15 @@ _HIGHLIGHT_GROUPS = {
     'officer-reactivate-remote': _keys(_OBF, 5129, 5130),
     'codex-parts-warning': _keys(_OBF, 5173, 5174),
     'tooltip-parts-warning': _keys(_OBF, 5185, 5186),
+    'duel-tutorial-escape': _keys(_API, 1636, 8158),
+    'kallichore-hegemony': _keys(_API, 4851, 8166),
+    'burst-topology': _keys(_API, 5724, 5725, 8169),
+}
+_LATE_HIGHLIGHTS = {
+    'askonia-rao-rebels',
+    'duel-tutorial-escape',
+    'kallichore-hegemony',
+    'burst-topology',
 }
 _DISPLAY_GROUPS = {
     **campaign.GROUPS,
@@ -76,6 +85,15 @@ _DISPLAY_GROUPS = {
     'hull-restoration-chance': _keys(_API, 7514, 7515),
     'hull-restoration-parts': _keys(_API, 7516, 7517),
     'polarized-armor-speed': _keys(_API, 7518, 7519),
+    'recent-unrest': campaign.UNREST,
+    'crisis-outcome': _keys(_API, 8160, 8162),
+    'hub-task': _keys(_API, 8163, 8164),
+    'storage-gain': _keys(_API, 8167, 8168),
+    'abyss-deep-space': _keys(_API, 8174, 8175),
+    'hauler-deep-space': _keys(_API, 8196, 8197),
+    # makeStoryOption 直接拼接数量和百分比，不读取跨包的 Misc.STORY。
+    'option-sp-xp': _keys(_OBF, 5228, 5229),
+    'fighter-blueprints': _keys(_OBF, 5230),
 }
 _WAIT_FOR_EMPTY = _DESIGN_SIZE_GROUPS.keys() | _DISPLAY_GROUPS.keys()
 
@@ -274,8 +292,8 @@ def _read_review_groups(path: Path, sites: dict[str, _Site]) -> dict[str, list[s
             if set(groups.get(name, ())) != keys:
                 raise ValueError(f'{path}: {name} 需要完整的设计类型与船体级别组')
     for name, members in _DISPLAY_GROUPS.items():
-        # 旧清单已有 Rao 的第二段正文，但尚无配套高亮。
-        required = members[1:] if name == 'askonia-rao-rebels' else members
+        # 旧清单已有正文（测绘还有第一个高亮），新高亮入表时才要求完整组。
+        required = members[-1:] if name in _LATE_HIGHLIGHTS else members
         if name in groups or not sites.keys().isdisjoint(required):
             if set(groups.get(name, ())) != set(members):
                 raise ValueError(f'{path}: {name} 需要完整的联审组')
@@ -639,8 +657,14 @@ def import_snapshots(sources: list[SnapshotFiles]) -> int:
         pending.update(
             row['key']
             for row in rows
-            if row['stage'] == 0
-            and (row['translation'] or row['key'] in wait_for_empty)
+            if (
+                row['stage'] == 0
+                and (row['translation'] or row['key'] in wait_for_empty)
+            )
+            or (
+                row['key'] in campaign.UNREST
+                and not has_translation(row['translation'], row['stage'])
+            )
         )
         plans.append((source, sites, rows, groups))
     if len(outputs) != len(sources) or outputs & inputs:
@@ -652,10 +676,13 @@ def import_snapshots(sources: list[SnapshotFiles]) -> int:
             if pending.intersection(members):
                 pending.update(members)
     rendered = [_render_plan(*plan, pending) for plan in plans]
+    writes = {key: text for _, changes in rendered for key, text in changes.items()}
+    originals = {
+        key: site.original for _, sites, _, _ in plans for key, site in sites.items()
+    }
+    campaign.validate_unrest(originals, writes)
     if len(sources) > 1:
-        campaign.validate_prepositions(
-            {key: text for _, writes in rendered for key, text in writes.items()}
-        )
+        campaign.validate_prepositions(writes)
     for source, (text, _) in zip(sources, rendered, strict=True):
         _write_output(source.output, text)
     return sum(len(writes) for _, writes in rendered)
@@ -679,14 +706,99 @@ def import_snapshot(
     )
 
 
+# 新名词只在生效时检查共享模板，不把所有旧调用方并入同退组。
+_PROMPT_DEPENDENCIES = {
+    # endResetReqList(true, 0, 400) 与 addResetReq(false) 各自的前后段。
+    'crisis-outcome': _keys(_API, 3118, 3119, 3111, 3112),
+    # BaseHubMission 阶段说明、放弃确认、委托人，以及同一套模板的动词与名词。
+    'hub-task': _keys(
+        _API,
+        *range(5036, 5040),
+        *range(5062, 5078),
+        5095,
+        5096,
+        4317,
+        4318,
+        4348,
+        4360,
+        4456,
+        4514,
+        4978,
+    ),
+    # createUI 最终赋给 ENABLE 的是 Select。
+    'fighter-blueprints': _keys(_OBF, 497, 502, 503, 672, 697),
+}
+_CRISIS_LABELS = _keys(
+    _API,
+    3184,
+    3187,
+    3240,
+    3243,
+    3273,
+    3278,
+    3294,
+    3297,
+    3368,
+    3371,
+    3402,
+    3406,
+    3449,
+    3452,
+)
+
+
+def _validate_joined_prompts(writes: dict[str, str]) -> None:
+    for name, keys in _PROMPT_DEPENDENCIES.items():
+        if _DISPLAY_GROUPS[name][0] in writes:
+            for key in keys:
+                if not writes.get(key, '').strip():
+                    raise ValueError(f'{name} 缺少配套译文 {key}')
+    for name in ('abyss-deep-space', 'hauler-deep-space', 'hub-task', 'crisis-outcome'):
+        first, second = _DISPLAY_GROUPS[name]
+        if first in writes and writes[first] != writes[second]:
+            raise ValueError(f'{name} 两处译文必须一致')
+    crisis = _DISPLAY_GROUPS['crisis-outcome'][0]
+    if crisis in writes:
+        for key in _CRISIS_LABELS:
+            if key in writes and writes[key] != writes[crisis]:
+                raise ValueError(f'crisis-outcome 须与 {key} 一致')
+    fighter = _DISPLAY_GROUPS['fighter-blueprints'][0]
+    if fighter in writes:
+        names = {writes[key].strip() for key in _keys(_OBF, 672, 697, 5230)}
+        if len(names) != 3:
+            raise ValueError('fighter-blueprints 三种蓝图名称必须可区分')
+
+    first, last = _DISPLAY_GROUPS['storage-gain']
+    if first in writes and not (
+        writes[first].endswith(' ')
+        and writes[last].startswith(' ')
+        and not any(c in writes[first] + writes[last] for c in '%％×')
+    ):
+        raise ValueError('storage-gain 须保留数量前、商品名后的空格')
+    sp, xp = _DISPLAY_GROUPS['option-sp-xp']
+    if sp in writes and not (
+        re.fullmatch(r' [^%％\[\]\d\r\n]+ ', writes[sp])
+        and re.fullmatch(r'%[^%％\[\]\d\r\n]+\]', writes[xp])
+        and writes[xp][1:-1].strip()
+    ):
+        raise ValueError('option-sp-xp 须保留两端空格、字面 % 和闭合 ]，数值由游戏提供')
+
+
 def _validate_display_groups(translations: dict[str, str]) -> None:
     """先由通用联审检查排除半组写入，再核对实际显示的各组。"""
-    for name, (body, highlight) in _HIGHLIGHT_GROUPS.items():
-        if body in translations:
-            # addPara 先格式化再高亮，不能命中占位符本身。
+    for name, (body, *highlights) in _HIGHLIGHT_GROUPS.items():
+        if body in translations and highlights[-1] in translations:
+            # addPara 先格式化再高亮，不能命中占位符本身。测绘的距离排在两个词之前。
             text = _FORMAT.sub('\0', translations[body])
-            if text.count(translations[highlight]) != 1:
-                raise ValueError(f'{name} 高亮必须在正文中逐字出现一次')
+            end = text.find('\0') + 1 if name == 'burst-topology' else 0
+            for highlight in highlights:
+                mark = translations[highlight]
+                start = text.find(mark)
+                if start < end or text.find(mark, start + 1) >= 0:
+                    raise ValueError(f'{name} 高亮必须在正文中逐字出现一次，且顺序一致')
+                end = start + len(mark)
+
+    _validate_joined_prompts(translations)
 
     local = _HIGHLIGHT_GROUPS['officer-reactivate-info']
     remote = _HIGHLIGHT_GROUPS['officer-reactivate-remote']
@@ -714,6 +826,46 @@ def _validate_display_groups(translations: dict[str, str]) -> None:
         and translations[compact].strip() == translations[full].strip()
     ):
         raise ValueError('captain-picker-view 两种视图必须可区分')
+
+
+# 平台保留旧记录和评论。交易明细的内部行 ID 以及仅在开发者模式下
+# 启用的变体编辑器入口、性格选项都沿用原文，不影响同文的普通菜单。
+_PRESERVE_STOCK = {
+    f'starfarer_obf.jar#{number:06}': (
+        f'shadow/starfarer_obf/class_{owner:06}',
+        f'method_{method:06}',
+        desc,
+        ordinal,
+        original,
+    )
+    for owner, method, desc, entries in (
+        (
+            215,
+            375,
+            '(Lshadow/starfarer_obf/class_000108;)V',
+            (
+                (2169, 217, 'sell:'),
+                (2170, 275, 'buy:'),
+                (2171, 577, 'buy:'),
+                (2172, 818, 'sell:'),
+            ),
+        ),
+        (
+            374,
+            638,
+            '()V',
+            (
+                (3438, 13, 'Select personality for this ship'),
+                (3439, 22, 'Cautious'),
+                (3440, 26, 'Steady'),
+                (3441, 30, 'Aggressive'),
+                (3442, 34, 'Reckless'),
+            ),
+        ),
+        (437, 732, '()V', ((3797, 225, 'Edit Variants'),)),
+    )
+    for number, ordinal, original in entries
+}
 
 
 def _render_plan(
@@ -774,6 +926,17 @@ def _render_plan(
         campaign.validate_display(
             reviewed, {key: site.original for key, site in sites.items()}, approved
         )
+    for key in _PRESERVE_STOCK.keys() & sites.keys():
+        site = sites[key]
+        if (
+            site.owner,
+            site.method,
+            site.descriptor,
+            site.ordinal,
+            site.original,
+        ) != _PRESERVE_STOCK[key]:
+            raise ValueError(f'{key} 保留原文的位置或原文不匹配')
+        translations.pop(key, None)
     writes = ''.join(
         site.render_write(translations[key])
         for key, site in sites.items()

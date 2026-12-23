@@ -1,4 +1,4 @@
-"""RC10 情报标签：仅补齐原本以 ID 作默认显示名的四项。"""
+"""RC10 情报标签：仅补齐原本以 ID 作默认显示名的标签。"""
 
 from pathlib import Path
 
@@ -7,7 +7,25 @@ from para_tranz.json_loader.alexson.syntax_tree import Root
 from para_tranz.json_loader.json_file import JsonFile
 
 PATH = 'data/config/tag_data.json'
-TAGS = ('Bounties', 'Gates', 'Local', 'Missions')
+TAGS = (
+    'Bounties',
+    'Gates',
+    'Local',
+    'Missions',
+    'Agreements',
+    'Comm sniffers',
+    'Contacts',
+    'Decivilized',
+    'Fleet departures',
+    'Marker',
+    'Military',
+    'Production',
+    'Salvage',
+    'Smuggling',
+    'Sons of Andrada',
+    'Trade',
+    'Warning beacons',
+)
 
 
 class IntelTagFile(JsonFile):

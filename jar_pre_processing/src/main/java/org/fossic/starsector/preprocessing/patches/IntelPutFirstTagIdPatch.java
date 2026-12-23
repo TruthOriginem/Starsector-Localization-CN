@@ -10,9 +10,12 @@ import org.fossic.starsector.preprocessing.PatchResult;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.FieldInsnNode;
+import org.objectweb.asm.tree.JumpInsnNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.TypeInsnNode;
+import org.objectweb.asm.tree.VarInsnNode;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,12 +37,20 @@ public final class IntelPutFirstTagIdPatch implements JarPatch {
         }
     }
 
+    private static final String COMMAND = "com/fs/starfarer/campaign/command/M";
+    private static final Target RC10 = new Target("com/fs/starfarer/campaign/comms/v2/EventsPanel", "o00000",
+            "(L" + COMMAND + ";Z)V", "com/fs/starfarer/loading/C", "Object", "Õ00000");
+    private static final String TAG = COMMAND + "$Oo";
+    private static final String NAME_FIELD = "Ò00000";
+    private static final String ID_FIELD = "do";
+    private static final String BUTTON = "com/fs/starfarer/ui/o0O0";
+    private static final String ACTION = "com/fs/starfarer/title/Oo" + "O".repeat(254) + "/B$oo";
+    private static final String MAJOR_EVENTS = "Major events";
+
     private final Target target;
 
     public IntelPutFirstTagIdPatch() {
-        this(new Target("com/fs/starfarer/campaign/comms/v2/EventsPanel", "o00000",
-                "(Lcom/fs/starfarer/campaign/command/M;Z)V", "com/fs/starfarer/loading/C",
-                "Object", "Õ00000"));
+        this(RC10);
     }
 
     public IntelPutFirstTagIdPatch(Target target) {
@@ -81,7 +92,11 @@ public final class IntelPutFirstTagIdPatch implements JarPatch {
                     + matches.size() + " and " + nameGetterCallsBefore);
         }
 
-        matches.get(0).name = target.idGetter();
+        // Only the reviewed RC10 mapping has a known shortcut layout. Validate both sites before editing.
+        MethodInsnNode getter = matches.get(0);
+        FieldInsnNode shortcut = RC10.equals(target) ? requireShortcut(method, getter, NAME_FIELD) : null;
+        getter.name = target.idGetter();
+        if (shortcut != null) shortcut.name = ID_FIELD;
 
         int oldSequences = findCountingKeyGetterCalls(method, target.nameGetter()).size();
         int patchedSequences = findCountingKeyGetterCalls(method, target.idGetter()).size();
@@ -93,8 +108,59 @@ public final class IntelPutFirstTagIdPatch implements JarPatch {
                     + ", displayNameCalls=" + remainingDisplayNameCalls);
         }
 
+        if (shortcut != null) {
+            requireShortcut(method, getter, ID_FIELD);
+            return PatchResult.of(id(), context.classPath(), 2, 2, 2,
+                    "use intel tag id for putFirst keys and the Major events TAB_4 shortcut");
+        }
         return PatchResult.of(id(), context.classPath(), 1, 1, 1,
                 "use intel tag id instead of display name when seeding putFirst tags");
+    }
+
+    private FieldInsnNode requireShortcut(MethodNode method, MethodInsnNode getter, String fieldName) {
+        var code = AsmUtil.instructions(method).stream().filter(n -> n.getOpcode() >= 0).toList();
+        // RC10 executable ordinals: keep the counting key (bci 218) and addTag(id, name, ...) intact.
+        if (code.size() != 342 || code.get(101) != getter
+                || code.stream().filter(n -> AsmUtil.isStringLdc(n, MAJOR_EVENTS)).count() != 2
+                || !AsmUtil.isStringLdc(code.get(80), MAJOR_EVENTS) || code.get(81).getOpcode() != Opcodes.ICONST_0
+                || !virtual(code.get(82), COUNTING_MAP, "add", COUNTING_MAP_ADD_DESC)
+                || !field(code.get(271), Opcodes.GETFIELD, TAG, ID_FIELD, "Ljava/lang/String;")
+                || !field(code.get(273), Opcodes.GETFIELD, TAG, NAME_FIELD, "Ljava/lang/String;")
+                || !virtual(code.get(309), COMMAND, "getGroups", "()Ljava/util/List;")
+                || code.get(310).getOpcode() != Opcodes.ICONST_0) {
+            throw new PatchException(id() + ": unexpected RC10 Major events tag setup");
+        }
+
+        // Only the comparison at bci 830 may switch fields. A failed comparison skips setShortcut.
+        if (!(code.get(321) instanceof TypeInsnNode cast) || cast.getOpcode() != Opcodes.CHECKCAST
+                || !TAG.equals(cast.desc) || !tagLocal(code.get(322), Opcodes.ASTORE)
+                || !AsmUtil.isStringLdc(code.get(323), MAJOR_EVENTS) || !tagLocal(code.get(324), Opcodes.ALOAD)
+                || !field(code.get(325), Opcodes.GETFIELD, TAG, fieldName, "Ljava/lang/String;")
+                || !virtual(code.get(326), "java/lang/String", "equals", "(Ljava/lang/Object;)Z")
+                || !(code.get(327) instanceof JumpInsnNode skip) || skip.getOpcode() != Opcodes.IFEQ
+                || AsmUtil.nextReal(skip.label) != code.get(333) || !tagLocal(code.get(328), Opcodes.ALOAD)
+                || !field(code.get(329), Opcodes.GETFIELD, TAG, "void", "L" + BUTTON + ";")
+                || !field(code.get(330), Opcodes.GETSTATIC, ACTION, "ö0O000", "L" + ACTION + ";")
+                || code.get(331).getOpcode() != Opcodes.ICONST_1
+                || !virtual(code.get(332), BUTTON, "setShortcut", "(L" + ACTION + ";Z)V")
+                || AsmUtil.calls(method, BUTTON, "setShortcut", "(L" + ACTION + ";Z)V").size() != 1) {
+            throw new PatchException(id() + ": unexpected RC10 Major events TAB_4 comparison");
+        }
+        return (FieldInsnNode) code.get(325);
+    }
+
+    private static boolean tagLocal(AbstractInsnNode node, int opcode) {
+        return node instanceof VarInsnNode var && var.getOpcode() == opcode && var.var == 10;
+    }
+
+    private static boolean field(AbstractInsnNode node, int opcode, String owner, String name, String desc) {
+        return node instanceof FieldInsnNode f && f.getOpcode() == opcode
+                && owner.equals(f.owner) && name.equals(f.name) && desc.equals(f.desc);
+    }
+
+    private static boolean virtual(AbstractInsnNode node, String owner, String name, String desc) {
+        return node instanceof MethodInsnNode call && call.getOpcode() == Opcodes.INVOKEVIRTUAL && !call.itf
+                && owner.equals(call.owner) && name.equals(call.name) && desc.equals(call.desc);
     }
 
     private MethodNode findTargetMethod(ClassNode classNode, PatchContext context) {

@@ -17,6 +17,7 @@ c	com/fs/starfarer/o0OO/OoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
 c	com/fs/starfarer/o0OO/oooO	com/fs/starfarer/class/I
 c	com/fs/starfarer/StarfarerLauncher	shadow/starfarer_obf/class_000001
 	m	(Z)V	<init>	<init>
+	m	(ZZLjava/lang/String;Ljava/lang/String;)V	o00000	review_site_005232
 c	com/fs/starfarer/api/campaign/CampaignFleetAPI	com/fs/starfarer/api/campaign/CampaignFleetAPI
 c	com/fs/starfarer/api/campaign/CargoAPI	com/fs/starfarer/api/campaign/CargoAPI
 c	com/fs/starfarer/api/campaign/CoreUIAPI	com/fs/starfarer/api/campaign/CoreUIAPI
@@ -132,6 +133,7 @@ c	com/fs/starfarer/campaign/accidents/if	shadow/starfarer_obf/class_000022
 	m	(Lcom/fs/starfarer/campaign/accidents/N;I)V	new	method_000062
 	m	(Lcom/fs/starfarer/campaign/accidents/N;F)V	o00000	method_000060
 	m	(Lcom/fs/starfarer/campaign/accidents/N;I)V	o00000	method_000061
+	m	(Lcom/fs/starfarer/campaign/accidents/N;Ljava/util/Random;FF)Lcom/fs/starfarer/campaign/fleet/FleetMember;	o00000	review_site_005220
 c	com/fs/starfarer/campaign/accidents/oO0O	shadow/starfarer_obf/class_000029
 	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$o;)Ljava/lang/String;	class	method_000079
 	m	(Lcom/fs/starfarer/campaign/accidents/AccidentRisk$AccidentContext;)Ljava/lang/String;	new	method_000077
@@ -204,6 +206,7 @@ c	com/fs/starfarer/campaign/command/F	shadow/starfarer_obf/class_000041
 c	com/fs/starfarer/campaign/command/FighterBlueprintBrowser	shadow/starfarer_obf/class_000042
 	m	()V	<clinit>	<clinit>
 	m	()Lcom/fs/starfarer/campaign/ui/UITable;	createTable	method_000103
+	m	()Ljava/lang/String;	getAutoEnableSubject	review_site_005230
 c	com/fs/starfarer/campaign/command/FighterBlueprintBrowser$1	shadow/starfarer_obf/class_000043
 	m	(Z)V	createImpl	method_000104
 c	com/fs/starfarer/campaign/command/H	shadow/starfarer_obf/class_000058
@@ -321,7 +324,8 @@ c	com/fs/starfarer/campaign/fleet/CampaignFleet	shadow/starfarer_obf/class_00008
 c	com/fs/starfarer/campaign/fleet/CargoData	com/fs/starfarer/campaign/fleet/CargoData
 c	com/fs/starfarer/campaign/fleet/FleetData	shadow/starfarer_obf/class_000089
 	m	()V	syncIfNeeded	method_000180
-c	com/fs/starfarer/campaign/fleet/FleetMember	com/fs/starfarer/campaign/fleet/FleetMember
+c	com/fs/starfarer/campaign/fleet/FleetMember	shadow/starfarer_obf/class_000601
+	m	(Lcom/fs/starfarer/loading/specs/HullVariantSpec;ZZZ)V	setVariant	review_site_005213
 c	com/fs/starfarer/campaign/fleet/NoFuelDriftScript	shadow/starfarer_obf/class_000090
 	m	(F)V	advance	method_000181
 	m	(F)V	printOverCapacityWarning	method_000182
@@ -1117,6 +1121,7 @@ c	com/fs/starfarer/launcher/opengl/GLLauncher	shadow/starfarer_obf/class_000407
 	m	(FLcom/fs/starfarer/util/oOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO/new;)V	advance	method_000678
 	m	()V	createActivationCodeUI	method_000679
 	m	()V	createLaunchUI	method_000680
+	m	()V	prepare	review_site_005226
 c	com/fs/starfarer/launcher/opengl/GLModPickerV2	shadow/starfarer_obf/class_000408
 	m	(Lcom/fs/starfarer/ui/interfacenew;Lcom/fs/starfarer/ui/oo0OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO$o;)V	<init>	<init>
 	m	(Lcom/fs/starfarer/launcher/ModManager$ModSpec;)V	setSelected	method_000682
@@ -1501,6 +1506,7 @@ c	com/fs/starfarer/ui/newui/a	shadow/starfarer_obf/class_000576
 	m	(FFLcom/fs/starfarer/api/campaign/CustomDialogDelegate;Lcom/fs/starfarer/ui/interfacenew;Lcom/fs/starfarer/ui/oo0OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO$o;)V	<init>	<init>
 c	com/fs/starfarer/ui/newui/while	shadow/starfarer_obf/class_000573
 	m	(Lcom/fs/starfarer/api/campaign/SectorEntityToken;FFFFLcom/fs/starfarer/api/campaign/InteractionDialogPlugin;Lcom/fs/starfarer/ui/interfacenew;Lcom/fs/starfarer/ui/oo0OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO$o;)V	<init>	<init>
+	m	(Ljava/lang/Object;IFLjava/lang/String;)V	makeStoryOption	review_site_005228
 c	com/fs/starfarer/ui/newui/e	shadow/starfarer_obf/class_000575
 	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/ui/interfacenew;Lcom/fs/starfarer/ui/oo0OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO$o;)V	<init>	<init>
 c	com/fs/starfarer/ui/newui/oOOo	shadow/starfarer_obf/class_000562
@@ -1704,3 +1710,11 @@ c	com/fs/starfarer/campaign/command/IntelIncomePanel$2	shadow/starfarer_obf/clas
 	m	(Z)V	createImpl	review_site_005195
 c	com/fs/starfarer/ui/newui/o0OO	shadow/starfarer_obf/class_000600
 	m	(F)V	advance	review_site_005210
+c	com/fs/starfarer/coreui/o00O	shadow/starfarer_obf/class_000602
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)V	<init>	<init>
+c	com/fs/starfarer/combat/CombatMain	shadow/starfarer_obf/class_000603
+	m	([Ljava/lang/String;)V	main	review_site_005222
+c	com/fs/starfarer/launcher/opengl/GLLauncher$2	shadow/starfarer_obf/class_000604
+	m	()V	run	review_site_005227
+c	com/fs/starfarer/title/OoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO/B	shadow/starfarer_obf/class_000605
+	m	(Lcom/fs/starfarer/title/OoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO/B$oo;)Ljava/lang/String;	Ô00000	review_site_005233

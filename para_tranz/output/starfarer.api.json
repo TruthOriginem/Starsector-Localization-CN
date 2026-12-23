@@ -55963,5 +55963,642 @@
         "translation": "关闭应答器并潜入港口，即可免付黑市交易所需的贿金。\n\n",
         "stage": 0,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000855#method_001874\n原始名：com.fs.starfarer.api.impl.campaign.submarkets.BlackMarketPlugin.getTooltipAppendix"
+    },
+    {
+        "key": "starfarer.api.jar#008108",
+        "original": "Corruption",
+        "translation": "贪腐损失",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000054#method_000091\n原始名：com.fs.starfarer.api.impl.campaign.CoreScript.reportEconomyMonthEnd"
+    },
+    {
+        "key": "starfarer.api.jar#008109",
+        "original": "Spacer's share",
+        "translation": "宇宙民分红",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000054#method_000092\n原始名：com.fs.starfarer.api.impl.campaign.CoreScript.reportEconomyTick"
+    },
+    {
+        "key": "starfarer.api.jar#008110",
+        "original": "Owed combat bonus pay",
+        "translation": "拖欠的军官战斗奖金",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000057#review_site_007565\n原始名：com.fs.starfarer.api.impl.campaign.FleetEncounterContext.giveOutCombatPay"
+    },
+    {
+        "key": "starfarer.api.jar#008111",
+        "original": "Rejuvenation treatments & cybernetics",
+        "translation": "抗衰老治疗与义体改造",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001067#review_site_008111\n原始名：com.fs.starfarer.api.impl.campaign.RetirementScript.reportEconomyMonthEnd"
+    },
+    {
+        "key": "starfarer.api.jar#008112",
+        "original": "takeover",
+        "translation": "宣称夺占",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000319#method_000826\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.LuddicChurchHostileActivityFactor.startExpedition"
+    },
+    {
+        "key": "starfarer.api.jar#008113",
+        "original": "Outbreak of civil war in the Sindrian Diktat",
+        "translation": "辛达强权爆发内战",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001026#review_site_007694\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDFuelShortage.reportEconomyTick"
+    },
+    {
+        "key": "starfarer.api.jar#008114",
+        "original": "de-Andradification campaign",
+        "translation": "去 Andrada 化运动",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008115",
+        "original": "League-sponsored counter-insurgency",
+        "translation": "联盟资助的平叛行动",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008116",
+        "original": "League-sponsored counter-insurgency",
+        "translation": "联盟资助的平叛行动",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008117",
+        "original": "counter-insurgency campaign",
+        "translation": "平叛战役",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008118",
+        "original": "Knights of Ludd pacification campaign",
+        "translation": "卢德骑士团绥靖行动",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008119",
+        "original": "counter-insurgency operations",
+        "translation": "平叛行动",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008120",
+        "original": "unrestrained counter-insurgency",
+        "translation": "肆无忌惮的平叛行动",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008121",
+        "original": "League-sponsored counter-insugency",
+        "translation": "联盟资助的平叛作战",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008122",
+        "original": "counter-insurgency campaign",
+        "translation": "平叛战役",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008123",
+        "original": "rampant banditry",
+        "translation": "匪患猖獗",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008124",
+        "original": "rampant banditry",
+        "translation": "匪患猖獗",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008125",
+        "original": "banditry",
+        "translation": "匪患",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008126",
+        "original": "rampant banditry",
+        "translation": "匪患猖獗",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008127",
+        "original": "League-backed occupation",
+        "translation": "联盟支持的军事占领",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008128",
+        "original": "Sindrian Diktat counter-insurgency",
+        "translation": "辛达强权的平叛行动",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008129",
+        "original": "Tri-Tachyon transitional administration",
+        "translation": "速子科技临时管治",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008130",
+        "original": "pirate takeover",
+        "translation": "海盗接管",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008131",
+        "original": "Hegemony occupation",
+        "translation": "霸主占领",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008132",
+        "original": "Persean League occupation",
+        "translation": "英仙座联盟占领",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008133",
+        "original": "League-backed occupation",
+        "translation": "联盟支持的军事占领",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008134",
+        "original": "Sindrian Diktat counter-insurgency",
+        "translation": "辛达强权的平叛行动",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008135",
+        "original": "Tri-Tachyon transitional administration",
+        "translation": "速子科技临时管治",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008136",
+        "original": "Hegemony occupation",
+        "translation": "霸主占领",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008137",
+        "original": "Persean League occupation",
+        "translation": "英仙座联盟占领",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001001#review_site_007802\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDResolution.endStandoffInAskonia"
+    },
+    {
+        "key": "starfarer.api.jar#008138",
+        "original": "SLOWER REPAIRS: ",
+        "translation": "维修速度降低： ",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000942#method_002074\n原始名：com.fs.starfarer.api.impl.combat.RealityDisruptorChargeGlow$RDRepairRateDebuff.advance"
+    },
+    {
+        "key": "starfarer.api.jar#008139",
+        "original": " SEC",
+        "translation": " 秒",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000942#method_002074\n原始名：com.fs.starfarer.api.impl.combat.RealityDisruptorChargeGlow$RDRepairRateDebuff.advance"
+    },
+    {
+        "key": "starfarer.api.jar#008140",
+        "original": "ON STANDBY",
+        "translation": "待命中",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001068#review_site_008140\n原始名：com.fs.starfarer.api.impl.hullmods.BDeck$BDeckListener.advance"
+    },
+    {
+        "key": "starfarer.api.jar#008141",
+        "original": "NOT READY",
+        "translation": "未就绪",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001068#review_site_008140\n原始名：com.fs.starfarer.api.impl.hullmods.BDeck$BDeckListener.advance"
+    },
+    {
+        "key": "starfarer.api.jar#008142",
+        "original": "B-DECK",
+        "translation": "后备甲板",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001068#review_site_008140\n原始名：com.fs.starfarer.api.impl.hullmods.BDeck$BDeckListener.advance"
+    },
+    {
+        "key": "starfarer.api.jar#008143",
+        "original": "fleet",
+        "translation": "舰队",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000070#review_site_008143\n原始名：com.fs.starfarer.api.impl.campaign.PlanetInteractionDialogPluginImpl.getString"
+    },
+    {
+        "key": "starfarer.api.jar#008144",
+        "original": "ship",
+        "translation": "舰船",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000070#review_site_008143\n原始名：com.fs.starfarer.api.impl.campaign.PlanetInteractionDialogPluginImpl.getString"
+    },
+    {
+        "key": "starfarer.api.jar#008145",
+        "original": "orbiting ",
+        "translation": "正环绕于 ",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001003#review_site_008145\n原始名：com.fs.starfarer.api.impl.campaign.fleets.SupportFleetAssignmentAI.getEndingActionText"
+    },
+    {
+        "key": "starfarer.api.jar#008146",
+        "original": "Unidentified Ship",
+        "translation": "不明舰船",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001064#review_site_008083\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.salvage.MiscCMD.execute"
+    },
+    {
+        "key": "starfarer.api.jar#008147",
+        "original": "deployed replacement chassis in combat",
+        "translation": "在战斗中部署替换舰体",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000057#method_000096\n原始名：com.fs.starfarer.api.impl.campaign.FleetEncounterContext.applyExtendedCRLossIfNeeded"
+    },
+    {
+        "key": "starfarer.api.jar#008148",
+        "original": "effective ship recovery procedures",
+        "translation": "高效的舰船回收流程",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000057#review_site_008148\n原始名：com.fs.starfarer.api.impl.campaign.FleetEncounterContext.recoverShips"
+    },
+    {
+        "key": "starfarer.api.jar#008149",
+        "original": "Monthly factors",
+        "translation": "每月因素",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000273#method_000757\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.BaseEventIntel.createLargeDescription"
+    },
+    {
+        "key": "starfarer.api.jar#008150",
+        "original": "Progress",
+        "translation": "进度",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000273#method_000757\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.BaseEventIntel.createLargeDescription"
+    },
+    {
+        "key": "starfarer.api.jar#008151",
+        "original": "One-time factors",
+        "translation": "一次性因素",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000273#method_000757\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.BaseEventIntel.createLargeDescription"
+    },
+    {
+        "key": "starfarer.api.jar#008152",
+        "original": "Progress",
+        "translation": "进度",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000273#method_000757\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.BaseEventIntel.createLargeDescription"
+    },
+    {
+        "key": "starfarer.api.jar#008153",
+        "original": "Can be sold for substantially more credits on the black market.",
+        "translation": "在黑市上出售可获得更多星币。",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000005#method_000009\n原始名：com.fs.starfarer.api.campaign.impl.items.BaseSpecialItemPlugin.addCostLabel"
+    },
+    {
+        "key": "starfarer.api.jar#008154",
+        "original": "Spent %s",
+        "translation": "花费 %s",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000043#review_site_008154\n原始名：com.fs.starfarer.api.impl.campaign.AbandonMarketPluginImpl.abandonConfirmed"
+    },
+    {
+        "key": "starfarer.api.jar#008155",
+        "original": "Received %s",
+        "translation": "收到 %s",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000043#review_site_008154\n原始名：com.fs.starfarer.api.impl.campaign.AbandonMarketPluginImpl.abandonConfirmed"
+    },
+    {
+        "key": "starfarer.api.jar#008156",
+        "original": "patrolling",
+        "translation": "正在巡逻",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000161#method_000376\n原始名：com.fs.starfarer.api.impl.campaign.enc.OutsideSystemRemnantEPEC.createEncounter"
+    },
+    {
+        "key": "starfarer.api.jar#008157",
+        "original": "reconnoitering",
+        "translation": "正在侦察",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000161#method_000376\n原始名：com.fs.starfarer.api.impl.campaign.enc.OutsideSystemRemnantEPEC.createEncounter"
+    },
+    {
+        "key": "starfarer.api.jar#008158",
+        "original": "ESCAPE",
+        "translation": "ESC",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000166#method_000381\n原始名：com.fs.starfarer.api.impl.campaign.eventide.DuelTutorialPanel.showNext"
+    },
+    {
+        "key": "starfarer.api.jar#008159",
+        "original": "Continue",
+        "translation": "继续",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000229#review_site_008159\n原始名：com.fs.starfarer.api.impl.campaign.intel.bar.events.BaseGetCommodityBarEvent.init"
+    },
+    {
+        "key": "starfarer.api.jar#008160",
+        "original": "crisis",
+        "translation": "危机",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001069#review_site_008160\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.BaseHostileActivityFactor$1.createTooltip"
+    },
+    {
+        "key": "starfarer.api.jar#008161",
+        "original": "Kanta's protection",
+        "translation": "Kanta 的保护",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000316#method_000816\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.KantasProtectionPirateActivityCause2$1.createTooltip"
+    },
+    {
+        "key": "starfarer.api.jar#008162",
+        "original": "crisis",
+        "translation": "危机",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000331#method_000853\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.PirateHostileActivityFactor.addStageDescriptionForEvent"
+    },
+    {
+        "key": "starfarer.api.jar#008163",
+        "original": "task",
+        "translation": "任务",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000431#review_site_008163\n原始名：com.fs.starfarer.api.impl.campaign.missions.AFavorForKanta.getMissionTypeNoun"
+    },
+    {
+        "key": "starfarer.api.jar#008164",
+        "original": "task",
+        "translation": "任务",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000450#review_site_008164\n原始名：com.fs.starfarer.api.impl.campaign.missions.RecoverAPlanetkiller.getMissionTypeNoun"
+    },
+    {
+        "key": "starfarer.api.jar#008165",
+        "original": "COMM FEED 0 INTERRUPTED \nCOMM FEED 1 INTERRUPTED",
+        "translation": "通讯频道 0 已中断 \n通讯频道 1 已中断",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000459#review_site_008165\n原始名：com.fs.starfarer.api.impl.campaign.missions.academy.GAAtTheGates.callAction"
+    },
+    {
+        "key": "starfarer.api.jar#008166",
+        "original": "Hegemony",
+        "translation": "霸主",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000470#method_001232\n原始名：com.fs.starfarer.api.impl.campaign.missions.academy.GAKallichore.addDescriptionForNonEndStage"
+    },
+    {
+        "key": "starfarer.api.jar#008167",
+        "original": "Added ",
+        "translation": "已将 ",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000532#review_site_008167\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.AddRemoveCommodity.addCommodityStorageGainText"
+    },
+    {
+        "key": "starfarer.api.jar#008168",
+        "original": " to local storage",
+        "translation": " 存入当地仓库",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000532#review_site_008167\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.AddRemoveCommodity.addCommodityStorageGainText"
+    },
+    {
+        "key": "starfarer.api.jar#008169",
+        "original": "hyperspace topology",
+        "translation": "超空间测绘",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000573#method_001505\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.salvage.Objectives.printBurstCost"
+    },
+    {
+        "key": "starfarer.api.jar#008170",
+        "original": "Lion's Guard ships destroyed",
+        "translation": "狮心卫队舰船损失",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001070#review_site_008170\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDLGShipsDestroyedFactor.getDesc"
+    },
+    {
+        "key": "starfarer.api.jar#008171",
+        "original": "Destroyed Lion's Guard fleet elements.",
+        "translation": "狮心卫队损失了部分舰船。",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001071#review_site_008171\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.sd.SDLGShipsDestroyedFactor$1.createTooltip"
+    },
+    {
+        "key": "starfarer.api.jar#008172",
+        "original": "Dec 11, c205",
+        "translation": "星历 205 年 12 月 11 日",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001059#review_site_008172\n原始名：com.fs.starfarer.api.impl.campaign.missions.askonia.SDSevenSons.create"
+    },
+    {
+        "key": "starfarer.api.jar#008173",
+        "original": "investigating ",
+        "translation": "调查 ",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001072#review_site_008173\n原始名：com.fs.starfarer.api.impl.campaign.CargoPodsResponse.respond"
+    },
+    {
+        "key": "starfarer.api.jar#008174",
+        "original": "Deep Space",
+        "translation": "深空",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001073#review_site_008174\n原始名：com.fs.starfarer.api.impl.campaign.enc.AbyssalRogueStellarObjectEPEC.createEncounter"
+    },
+    {
+        "key": "starfarer.api.jar#008175",
+        "original": "Deep Space",
+        "translation": "深空",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001073#review_site_008174\n原始名：com.fs.starfarer.api.impl.campaign.enc.AbyssalRogueStellarObjectEPEC.createEncounter"
+    },
+    {
+        "key": "starfarer.api.jar#008176",
+        "original": "Pride of Hannan",
+        "translation": "Hannan 的骄傲",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000195#method_000450\n原始名：com.fs.starfarer.api.impl.campaign.fleets.SDFLeague.spawnFleet"
+    },
+    {
+        "key": "starfarer.api.jar#008177",
+        "original": "Pride of Kato",
+        "translation": "Kato 的骄傲",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000195#method_000450\n原始名：com.fs.starfarer.api.impl.campaign.fleets.SDFLeague.spawnFleet"
+    },
+    {
+        "key": "starfarer.api.jar#008178",
+        "original": "Pride of Yaribay",
+        "translation": "Yaribay 的骄傲",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000195#method_000450\n原始名：com.fs.starfarer.api.impl.campaign.fleets.SDFLeague.spawnFleet"
+    },
+    {
+        "key": "starfarer.api.jar#008179",
+        "original": "Reynard's Gift",
+        "translation": "Reynard 的赠礼",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000195#method_000450\n原始名：com.fs.starfarer.api.impl.campaign.fleets.SDFLeague.spawnFleet"
+    },
+    {
+        "key": "starfarer.api.jar#008180",
+        "original": "Fortuna's Gift",
+        "translation": "Fortuna 的赠礼",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000195#method_000450\n原始名：com.fs.starfarer.api.impl.campaign.fleets.SDFLeague.spawnFleet"
+    },
+    {
+        "key": "starfarer.api.jar#008181",
+        "original": "Mairaath Remembered",
+        "translation": "铭记 Mairaath",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000195#method_000450\n原始名：com.fs.starfarer.api.impl.campaign.fleets.SDFLeague.spawnFleet"
+    },
+    {
+        "key": "starfarer.api.jar#008182",
+        "original": "Navarch Arnulf Hannan",
+        "translation": "海军都统 Arnulf Hannan",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000195#method_000450\n原始名：com.fs.starfarer.api.impl.campaign.fleets.SDFLeague.spawnFleet"
+    },
+    {
+        "key": "starfarer.api.jar#008183",
+        "original": "Navarch Mars Kato",
+        "translation": "海军都统 Mars Kato",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000195#method_000450\n原始名：com.fs.starfarer.api.impl.campaign.fleets.SDFLeague.spawnFleet"
+    },
+    {
+        "key": "starfarer.api.jar#008184",
+        "original": "Navarch Leandro Tethys",
+        "translation": "海军都统 Leandro Tethys",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000195#method_000450\n原始名：com.fs.starfarer.api.impl.campaign.fleets.SDFLeague.spawnFleet"
+    },
+    {
+        "key": "starfarer.api.jar#008185",
+        "original": "Navarch Herman Zhou",
+        "translation": "海军都统 Herman Zhou",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000195#method_000450\n原始名：com.fs.starfarer.api.impl.campaign.fleets.SDFLeague.spawnFleet"
+    },
+    {
+        "key": "starfarer.api.jar#008186",
+        "original": "Shrine of Gilead",
+        "translation": "Gilead 圣地",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000445#review_site_008186\n原始名：com.fs.starfarer.api.impl.campaign.missions.LuddicPilgrimTransport.create"
+    },
+    {
+        "key": "starfarer.api.jar#008187",
+        "original": "Cathedral of Holy Exodus",
+        "translation": "Exodus 神圣大教堂",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000445#review_site_008186\n原始名：com.fs.starfarer.api.impl.campaign.missions.LuddicPilgrimTransport.create"
+    },
+    {
+        "key": "starfarer.api.jar#008188",
+        "original": "Shrine of Kumari Aru",
+        "translation": "Kumari Aru 圣地",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000445#review_site_008186\n原始名：com.fs.starfarer.api.impl.campaign.missions.LuddicPilgrimTransport.create"
+    },
+    {
+        "key": "starfarer.api.jar#008189",
+        "original": "constructing ",
+        "translation": "正在建造 ",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000521#method_001379\n原始名：com.fs.starfarer.api.impl.campaign.procgen.themes.BaseAssignmentAI.giveBuildOrder"
+    },
+    {
+        "key": "starfarer.api.jar#008190",
+        "original": "Sentinel Gantries",
+        "translation": "哨兵龙门架",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000524#review_site_008190\n原始名：com.fs.starfarer.api.impl.campaign.procgen.themes.MiscellaneousThemeGenerator.setUpPKSystem"
+    },
+    {
+        "key": "starfarer.api.jar#008191",
+        "original": " (Damaged)",
+        "translation": " （受损）",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001074#review_site_008191\n原始名：com.fs.starfarer.api.impl.campaign.procgen.themes.RemnantThemeGenerator.addBattlestations"
+    },
+    {
+        "key": "starfarer.api.jar#008192",
+        "original": "Feeble Manifestation",
+        "translation": "微弱显现",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000539#review_site_008192\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.DwellerCMD.createDwellerFleet"
+    },
+    {
+        "key": "starfarer.api.jar#008193",
+        "original": "VSDC insurgent activity",
+        "translation": "VSDC 叛乱活动",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001075#review_site_008193\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.SDR_CMD.addVSDCStartUnrest"
+    },
+    {
+        "key": "starfarer.api.jar#008194",
+        "original": "You decide to...",
+        "translation": "你决定...",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001076#review_site_008194\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.salvage.SalvageDefenderInteraction$1.notifyLeave"
+    },
+    {
+        "key": "starfarer.api.jar#008195",
+        "original": "$marketName is under your control, and there are no storage fees or expenses.",
+        "translation": "$marketName 处于你的控制之下，不会产生任何存储费用或开支。",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000859#method_001889\n原始名：com.fs.starfarer.api.impl.campaign.submarkets.StoragePlugin.createTooltipAfterDescription"
+    },
+    {
+        "key": "starfarer.api.jar#008196",
+        "original": "Deep Space",
+        "translation": "深空",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001077#review_site_008196\n原始名：com.fs.starfarer.api.impl.campaign.world.GateHaulerLocation.generate"
+    },
+    {
+        "key": "starfarer.api.jar#008197",
+        "original": "Deep Space",
+        "translation": "深空",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001077#review_site_008196\n原始名：com.fs.starfarer.api.impl.campaign.world.GateHaulerLocation.generate"
+    },
+    {
+        "key": "starfarer.api.jar#008198",
+        "original": "Serial #2F38CB017",
+        "translation": "序列号 #2F38CB017",
+        "stage": 0,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000898#review_site_008198\n原始名：com.fs.starfarer.api.impl.campaign.world.NamelessRock.addOnslaughtMkI"
     }
 ]

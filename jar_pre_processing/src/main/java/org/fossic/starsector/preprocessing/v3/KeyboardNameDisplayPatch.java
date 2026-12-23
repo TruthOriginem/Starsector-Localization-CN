@@ -28,6 +28,10 @@ final class KeyboardNameDisplayPatch {
     static final String KEY_DESC = "(I)Ljava/lang/String;";
     private static final String PANEL_MID = "shadow/starfarer_obf/class_000447";
     private static final String KEYS_MID = "shadow/starfarer_obf/class_000454";
+    private static final String MANAGER_MID = "shadow/starfarer_obf/class_000605";
+    private static final String ACTION_DESC_MID = "(Lshadow/starfarer_obf/class_000453;)Ljava/lang/String;";
+    private static final String CODEX_FALLBACK = "starfarer_obf.jar#005233";
+    private static final int FALLBACK_AT = 26;
     private static final String NONE = "<none>";
     static final String SOURCE = "starfarer_obf.jar#003828";
     private static final Set<Integer> KEY_LABELS = Set.of(43, 85, 88, 100, 117, 120, 123, 126, 129);
@@ -43,10 +47,10 @@ final class KeyboardNameDisplayPatch {
         boolean panel = PANEL.equals(owner) && "getName".equals(method) && GET_NAME_DESC.equals(desc)
                 || PANEL_MID.equals(owner) && "method_000746".equals(method);
         check(SOURCE.equals(key) == panel && (!panel || ordinal == 2), "null-binding source " + key);
-        if (MANAGER.equals(owner)) {
-            check(!("Ô00000".equals(method) && ACTION_DESC.equals(desc))
-                    && !("o00000".equals(method) && GET_NAME_DESC.equals(desc)), "manager control " + key);
-        }
+        boolean action = MANAGER.equals(owner) && "Ô00000".equals(method) && ACTION_DESC.equals(desc)
+                || MANAGER_MID.equals(owner) && "review_site_005233".equals(method) && ACTION_DESC_MID.equals(desc);
+        check(CODEX_FALLBACK.equals(key) == action && (!action || ordinal == FALLBACK_AT), "Codex fallback " + key);
+        check(!(MANAGER.equals(owner) && "o00000".equals(method) && GET_NAME_DESC.equals(desc)), "manager control " + key);
         if (KEYS.equals(owner) || KEYS_MID.equals(owner)) {
             String init = KEYS.equals(owner) ? "o00000" : "method_000760";
             check(init.equals(method) && "()V".equals(desc) && KEY_LABELS.contains(ordinal), "key control " + key);
@@ -124,7 +128,13 @@ final class KeyboardNameDisplayPatch {
                         && ACTION.equals(f.owner) && "Oõ0000".equals(f.name) && ("L" + ACTION + ";").equals(f.desc),
                         "GENERAL_CODEX");
                 jump(action, 25, IF_ACMPNE, 28);
-                check(!edits.containsKey(literal(action, 26, "UNBOUND")), "Codex fallback");
+                // The final Codex display label is independent of the <none> comparisons above.
+                var fallback = literal(action, FALLBACK_AT, "UNBOUND");
+                if (edits.containsKey(fallback)) {
+                    String label = edits.get(fallback);
+                    check(label != null && !label.isBlank() && !label.matches("<.*>")
+                            && !label.contains("\r") && !label.contains("\n"), "Codex fallback");
+                }
                 local(action, 27, ASTORE, 2);
                 local(action, 28, ALOAD, 2);
                 op(action, 29, ARETURN);
