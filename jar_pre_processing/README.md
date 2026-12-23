@@ -30,10 +30,9 @@ uv run --locked ss build
 其父目录应为 `java.io.tmpdir` 下已建的独立子目录。`structure-patches.tsv` 记录结构阶段补丁，
 `ordinary-site-delta.tsv` 记录普通位置变化，`ordinary-writes.tsv` 统计清单写入项，不把派生操作数另计为词条。
 
-[历史处置账本](../docs/paratranz/evidence/jar_v3_closed_without_ordinary.tsv)中的 `old_key` 和 `disposition`
-记录当时的处置。`asm` 不表示成品仍需注入方法。`evidence` 中的 RC10 同包键指向已核实的普通写入，
-具体位置以当前绑定为准。[编号账本](../para_tranz/jar_v3/numbering/)中的退役号永久保留、不再分配。
-已退役用途转为普通写入时，可承接历史译文和评论，但须另用有效稳定键。指令序号只用于定位。
+普通词条的写入位置以[当前绑定](../para_tranz/jar_v3/bindings/)为准，指令序号只用于定位。
+[编号账本](../para_tranz/jar_v3/numbering/)中的退役号永久保留、不再分配。
+已退役用途转为普通写入时，可承接历史译文和评论，但须另用有效稳定键。
 
 ## 现行写入边界
 
