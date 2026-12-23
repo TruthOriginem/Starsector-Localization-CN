@@ -5,7 +5,36 @@ from pathlib import Path
 from para_tranz.csv_loader.csv_file import CsvFile
 from para_tranz.json_loader.json_file import JsonFile
 from para_tranz.utils.util import String
+from para_tranz.values import has_translation
 from ss_tool import hullmods, intel_tags, settings, unidentified_vessel
+
+# 人物面板按文字相等省略重复职位。只绑定同一势力内会并列的军衔和职位。
+_TITLES = {
+    'diktat_achilles': ('factionLeader', 'factionLeader', 'Supreme Executor'),
+    'sindrian_diktat': ('factionLeader', 'factionLeader', 'Supreme Executor'),
+    'hegemony': ('factionLeader', 'factionLeader', 'High Hegemon'),
+    'tritachyon': ('factionLeader', 'factionLeader', 'CEO'),
+    'luddic_church': ('spaceCommander', 'patrolCommander', 'Deacon-Captain'),
+    'persean_league': ('spaceCommander', 'fleetCommander', 'Navarch'),
+    'pirates': ('spaceCommander', 'patrolCommander', 'Captain'),
+}
+
+
+def _titles(faction: str, entries: dict[str, String]) -> dict[str, str]:
+    rank, post, original = _TITLES[faction]
+    prefix = f'data/world/factions/{faction}.faction$.ranks.'
+    keys = (f'{prefix}ranks.{rank}.name', f'{prefix}posts.{post}.name')
+    if not any(key in entries for key in keys):
+        return {}
+    for key in keys:
+        if key not in entries or entries[key].original != original:
+            raise ValueError(f'联审职衔缺失或原文不符：{key}')
+    pair = [entries[key] for key in keys]
+    if any(not has_translation(row.translation, row.stage) for row in pair):
+        return dict.fromkeys(keys, original)
+    if not pair[0].translation.strip() or pair[0].translation != pair[1].translation:
+        raise ValueError(f'同一职衔的军衔和职位须同译且非空：{keys}')
+    return dict.fromkeys(keys, pair[0].translation)
 
 
 def json_loader(path: Path, *, include_intel_tags: bool):
@@ -15,6 +44,13 @@ def json_loader(path: Path, *, include_intel_tags: bool):
 
 
 def fallback_keys(name: str, entries: dict[str, String]) -> frozenset[str]:
+    if Path(name) == Path('data/world/factions/factions_combined.json'):
+        return frozenset(
+            key
+            for faction in _TITLES
+            for key, value in _titles(faction, entries).items()
+            if value == entries[key].original
+        )
     if Path(name) == unidentified_vessel.SNAPSHOT and (
         unidentified_vessel.predicate(entries) == unidentified_vessel.ENGLISH.lower()
     ):
@@ -49,8 +85,48 @@ def prepare_render(obj, rows, entries, dest: Path) -> bool:
     return False
 
 
+def _fleet_name_flags(name: str) -> tuple[bool, ...]:
+    # 辛达内战按子串和剧情舰队全名判断；Hidden 还会改变势力前缀的拼法。
+    return (
+        "lion's guard" in name.lower(),
+        name == 'Askonia System Defense Armada',
+        name == "Lion's Guard Grand Armada",
+        name == 'Askonia 星系防御无敌舰队',
+        name == '狮心卫队大无敌舰队',
+        name.startswith('Hidden'),
+    )
+
+
 def verify_rendered(obj, entries, rows) -> None:
     """实写后和反向导出前均以完整快照复核游戏派生内容。"""
+    if obj.path.suffix == '.faction':
+        prefix = obj.path.as_posix() + '$.'
+        if obj.path.stem in _TITLES:
+            expected = _titles(obj.path.stem, entries)
+            actual = {row.key: row.translation for row in rows}
+            for key, value in expected.items():
+                if actual.get(key) != value:
+                    raise ValueError(f'联审职衔实写值不匹配：{key}')
+        for row in rows:
+            field = row.key.removeprefix(prefix)
+            if (
+                field.startswith(('ranks.', 'fleetTypeNames.'))
+                or field in ('entityNamePrefix', 'personNamePrefix')
+            ) and not row.translation.strip():
+                raise ValueError(f'势力职衔、舰队名及名称前缀不可为空：{row.key}')
+            if field.startswith('fleetTypeNames.') and (
+                _fleet_name_flags(row.original) != _fleet_name_flags(row.translation)
+            ):
+                raise ValueError(f'舰队名改变了剧情判定或隐藏前缀：{row.key}')
+    if obj.path.as_posix() == 'data/scripts/world/systems/Samarra.java':
+        for row in rows:
+            # GateEntityPlugin 会给使用通用名的星门重新命名。
+            if row.original == 'Samarra Gate' and row.translation.strip() in (
+                '',
+                'Inactive Gate',
+                '不运转的星门',
+            ):
+                raise ValueError(f'Samarra 星门须保留专名：{row.key}')
     if obj.path.as_posix() in (hullmods.CSV, hullmods.JAVA):
         hullmods.verify(obj, entries)
     if obj.path.as_posix() == unidentified_vessel.PATH:

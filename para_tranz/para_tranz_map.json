@@ -260,7 +260,8 @@
       "$.logistics.crew",
       "$.logistics.marines",
       "$.misc.jumpPointNormal",
-      "$.misc.jumpPointStar"
+      "$.misc.jumpPointStar",
+      "$.misc.jumpPointGasGiant"
     ]
   },
   {
@@ -294,7 +295,342 @@
       "$.displayName",
       "$.displayNameWithArticle",
       "$.displayNameLong",
-      "$.displayNameLongWithArticle"
+      "$.displayNameLongWithArticle",
+      {
+        "path": "$.entityNamePrefix",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/pirates.faction",
+          "data/world/factions/poor.faction",
+          "data/world/factions/remnants.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.battlestation",
+        "files": [
+          "data/world/factions/omega.faction",
+          "data/world/factions/remnants.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.foodReliefFleet",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/sindrian_diktat.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.inspectionFleet",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/luddic_church.faction",
+          "data/world/factions/luddic_path.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/sindrian_diktat.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.mercArmada",
+        "files": [
+          "data/world/factions/independent.faction",
+          "data/world/factions/mercenary.faction",
+          "data/world/factions/pirates.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.mercBountyHunter",
+        "files": [
+          "data/world/factions/independent.faction",
+          "data/world/factions/mercenary.faction",
+          "data/world/factions/pirates.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.mercPatrol",
+        "files": [
+          "data/world/factions/independent.faction",
+          "data/world/factions/mercenary.faction",
+          "data/world/factions/pirates.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.mercPrivateer",
+        "files": [
+          "data/world/factions/independent.faction",
+          "data/world/factions/mercenary.faction",
+          "data/world/factions/pirates.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.mercScout",
+        "files": [
+          "data/world/factions/independent.faction",
+          "data/world/factions/mercenary.faction",
+          "data/world/factions/pirates.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.patrolLarge",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/dweller.faction",
+          "data/world/factions/luddic_church.faction",
+          "data/world/factions/luddic_path.faction",
+          "data/world/factions/mercenary.faction",
+          "data/world/factions/omega.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/pirates.faction",
+          "data/world/factions/remnants.faction",
+          "data/world/factions/sindrian_diktat.faction",
+          "data/world/factions/threat.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.patrolMedium",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/dweller.faction",
+          "data/world/factions/luddic_church.faction",
+          "data/world/factions/luddic_path.faction",
+          "data/world/factions/mercenary.faction",
+          "data/world/factions/omega.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/pirates.faction",
+          "data/world/factions/remnants.faction",
+          "data/world/factions/sindrian_diktat.faction",
+          "data/world/factions/threat.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.patrolSmall",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/dweller.faction",
+          "data/world/factions/luddic_church.faction",
+          "data/world/factions/luddic_path.faction",
+          "data/world/factions/mercenary.faction",
+          "data/world/factions/omega.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/pirates.faction",
+          "data/world/factions/remnants.faction",
+          "data/world/factions/sindrian_diktat.faction",
+          "data/world/factions/threat.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.smallTrader",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/luddic_church.faction",
+          "data/world/factions/luddic_path.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/pirates.faction",
+          "data/world/factions/sindrian_diktat.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.taskForce",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/luddic_church.faction",
+          "data/world/factions/luddic_path.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/pirates.faction",
+          "data/world/factions/sindrian_diktat.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.trade",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/luddic_church.faction",
+          "data/world/factions/luddic_path.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/pirates.faction",
+          "data/world/factions/sindrian_diktat.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.tradeLiner",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/luddic_church.faction",
+          "data/world/factions/luddic_path.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/pirates.faction",
+          "data/world/factions/sindrian_diktat.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.tradeSmuggler",
+        "files": [
+          "data/world/factions/luddic_path.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.personNamePrefix",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/independent.faction",
+          "data/world/factions/mercenary.faction",
+          "data/world/factions/pirates.faction",
+          "data/world/factions/poor.faction",
+          "data/world/factions/remnants.faction",
+          "data/world/factions/sleeper.faction"
+        ]
+      },
+      {
+        "path": "$.ranks.posts.administrator.name",
+        "files": [
+          "data/world/factions/luddic_church.faction",
+          "data/world/factions/luddic_path.faction",
+          "data/world/factions/pirates.faction"
+        ]
+      },
+      {
+        "path": "$.ranks.posts.baseCommander.name",
+        "files": [
+          "data/world/factions/hegemony.faction",
+          "data/world/factions/luddic_church.faction",
+          "data/world/factions/luddic_path.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/pirates.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.ranks.posts.factionLeader.name",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/hegemony.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/sindrian_diktat.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.ranks.posts.fleetCommander.name",
+        "files": [
+          "data/world/factions/hegemony.faction",
+          "data/world/factions/luddic_church.faction",
+          "data/world/factions/luddic_path.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/pirates.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.ranks.posts.genericMilitary.name",
+        "files": [
+          "data/world/factions/luddic_church.faction"
+        ]
+      },
+      {
+        "path": "$.ranks.posts.guardLeader.name",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/sindrian_diktat.faction"
+        ]
+      },
+      {
+        "path": "$.ranks.posts.intelligenceDirector.name",
+        "files": [
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.ranks.posts.militaryAdministrator.name",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/hegemony.faction",
+          "data/world/factions/sindrian_diktat.faction"
+        ]
+      },
+      {
+        "path": "$.ranks.posts.patrolCommander.name",
+        "files": [
+          "data/world/factions/hegemony.faction",
+          "data/world/factions/luddic_church.faction",
+          "data/world/factions/luddic_path.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/pirates.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.ranks.posts.portmaster.name",
+        "files": [
+          "data/world/factions/luddic_church.faction",
+          "data/world/factions/luddic_path.faction",
+          "data/world/factions/pirates.faction"
+        ]
+      },
+      {
+        "path": "$.ranks.posts.stationCommander.name",
+        "files": [
+          "data/world/factions/luddic_path.faction",
+          "data/world/factions/pirates.faction"
+        ]
+      },
+      {
+        "path": "$.ranks.ranks.factionLeader.name",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/hegemony.faction",
+          "data/world/factions/sindrian_diktat.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.ranks.ranks.houseLeader.name",
+        "files": [
+          "data/world/factions/persean_league.faction"
+        ]
+      },
+      {
+        "path": "$.ranks.ranks.houseLeaderFemale.name",
+        "files": [
+          "data/world/factions/persean_league.faction"
+        ]
+      },
+      {
+        "path": "$.ranks.ranks.houseLeaderMale.name",
+        "files": [
+          "data/world/factions/persean_league.faction"
+        ]
+      },
+      {
+        "path": "$.ranks.ranks.spaceAdmiral.name",
+        "files": [
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.ranks.ranks.spaceCommander.name",
+        "files": [
+          "data/world/factions/hegemony.faction",
+          "data/world/factions/luddic_church.faction",
+          "data/world/factions/luddic_path.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/pirates.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      }
     ],
     "combined_output": "data/world/factions/factions_combined.json"
   },
@@ -632,6 +968,7 @@
       "Barad L4 Asteroids",
       "Barad L5 Asteroids",
       "Corvus Gate",
+      "Garnir Extraction Depot",
       "Jangala Jump-point",
       "Jangala Relay",
       "Jangala Station",
@@ -776,6 +1113,7 @@
     "type": "java",
     "path": "data/scripts/world/systems/Magec.java",
     "include_strings": [
+      "Achaman Enterprise Station",
       "Achaman Relay",
       "Guayota Relay",
       {
@@ -838,6 +1176,7 @@
       "Eventide Stellar Shade Omega",
       "Eventide Stellar Shade Psi",
       "Orthrus Relay",
+      "Samarra Gate",
       "Samarra Jump-point",
       "Samarra Relay",
       "Tigra City",

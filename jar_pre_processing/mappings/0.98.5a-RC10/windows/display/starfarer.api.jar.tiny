@@ -214,6 +214,7 @@ c	com/fs/starfarer/api/impl/campaign/FleetEncounterContext	shadow/starfarer_api/
 	m	(Lcom/fs/starfarer/api/campaign/EngagementResultForFleetAPI;Lcom/fs/starfarer/api/campaign/EngagementResultForFleetAPI;)F	performPostVictoryRecovery	method_000099
 	m	(Lcom/fs/starfarer/api/campaign/EngagementResultForFleetAPI;)V	applyCREffect	method_000095
 	m	(Lcom/fs/starfarer/api/campaign/FleetEncounterContextPlugin$DataForEncounterSide;Lcom/fs/starfarer/api/campaign/FleetEncounterContextPlugin$DataForEncounterSide;)V	gainXP	method_000098
+	m	()V	giveOutCombatPay	review_site_007565
 c	com/fs/starfarer/api/impl/campaign/FleetInteractionDialogPluginImpl	shadow/starfarer_api/class_000058
 	m	()V	addEmergencyRepairsOption	method_000100
 	m	(Lcom/fs/starfarer/api/combat/EngagementResultAPI;)V	backFromEngagement	method_000101
@@ -536,6 +537,7 @@ c	com/fs/starfarer/api/impl/campaign/econ/impl/MilitaryBase	shadow/starfarer_api
 	m	()V	applyAlphaCoreModifiers	method_000325
 	m	()V	applyAlphaCoreSupplyAndDemandModifiers	method_000326
 	m	()Ljava/lang/String;	getUnavailableReason	method_000327
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/econ/Industry$IndustryTooltipMode;)V	addPostDescriptionSection	review_site_007590
 c	com/fs/starfarer/api/impl/campaign/econ/impl/Mining	shadow/starfarer_api/class_000150
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLcom/fs/starfarer/api/campaign/econ/Industry$IndustryTooltipMode;)V	addPostDemandSection	method_000328
 	m	()Ljava/lang/String;	getUnavailableReason	method_000329
@@ -593,6 +595,8 @@ c	com/fs/starfarer/api/impl/campaign/econ/impl/Waystation	shadow/starfarer_api/c
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/econ/Industry$IndustryTooltipMode;)V	addPostDescriptionSection	method_000372
 	m	()Ljava/lang/String;	getUnavailableReason	method_000374
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/econ/Industry$AICoreDescriptionMode;)V	addAlphaCoreDescription	method_000369
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/econ/Industry$AICoreDescriptionMode;)V	addBetaCoreDescription	review_site_007591
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/econ/Industry$AICoreDescriptionMode;)V	addGammaCoreDescription	review_site_007597
 c	com/fs/starfarer/api/impl/campaign/enc/AbyssalRogueStellarObjectDireHintsEPEC	shadow/starfarer_api/class_000160
 	m	(Lcom/fs/starfarer/api/campaign/StarSystemAPI;Lcom/fs/starfarer/api/impl/campaign/enc/AbyssalRogueStellarObjectDireHintsEPEC$GhostShipType;Lcom/fs/starfarer/api/impl/campaign/enc/EncounterPoint;Lcom/fs/starfarer/api/impl/campaign/terrain/HyperspaceAbyssPluginImpl$AbyssalEPData;)Z	addGhostShip	method_000375
 c	com/fs/starfarer/api/impl/campaign/enc/AbyssalRogueStellarObjectDireHintsEPEC$GhostShipType	com/fs/starfarer/api/impl/campaign/enc/AbyssalRogueStellarObjectDireHintsEPEC$GhostShipType
@@ -794,6 +798,7 @@ c	com/fs/starfarer/api/impl/campaign/intel/LuddicChurchImmigrationDeal	shadow/st
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	createSmallDescription	method_000513
 	m	()Ljava/lang/String;	getBaseName	method_000514
 	m	()Ljava/lang/String;	getBrokenPostfix	method_000515
+	m	()Ljava/lang/String;	getAcceptedPostfix	review_site_007607
 c	com/fs/starfarer/api/impl/campaign/intel/NewMessagesIntel	shadow/starfarer_api/class_000217
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/comm/IntelInfoPlugin$ListInfoMode;)V	createIntelInfo	method_000516
 c	com/fs/starfarer/api/impl/campaign/intel/PerseanLeagueMembership	shadow/starfarer_api/class_000218
@@ -860,6 +865,7 @@ c	com/fs/starfarer/api/impl/campaign/intel/TriTachyonDeal	shadow/starfarer_api/c
 	m	()V	economyUpdated	method_000570
 	m	()Ljava/lang/String;	getBaseName	method_000571
 	m	()Ljava/lang/String;	getBrokenPostfix	method_000572
+	m	()Ljava/lang/String;	getAcceptedPostfix	review_site_007608
 c	com/fs/starfarer/api/impl/campaign/intel/bar/events/BaseBarEventWithPerson	shadow/starfarer_api/class_000228
 	m	()Ljava/lang/String;	getHeOrShe	method_000573
 	m	()Ljava/lang/String;	getHimOrHer	method_000574
@@ -1881,6 +1887,7 @@ c	com/fs/starfarer/api/impl/campaign/missions/hub/BaseHubMission	shadow/starfare
 	m	(Ljava/lang/String;)Ljava/lang/String;	getReturnTextShort	method_001319
 	m	()Ljava/lang/String;	getToCompleteText	method_001320
 	m	(Ljava/lang/String;)Ljava/lang/String;	getWithoutArticle	method_001321
+	m	(F)Ljava/lang/String;	getDayOrDays	review_site_008074
 c	com/fs/starfarer/api/impl/campaign/missions/hub/BaseMissionHub	shadow/starfarer_api/class_000494
 	m	()Ljava/lang/String;	getOpenOptionText	method_001323
 c	com/fs/starfarer/api/impl/campaign/missions/hub/HubMissionWithBarEvent	com/fs/starfarer/api/impl/campaign/missions/hub/HubMissionWithBarEvent
@@ -2790,6 +2797,7 @@ c	com/fs/starfarer/api/impl/campaign/submarkets/BaseSubmarketPlugin	shadow/starf
 	m	()Ljava/lang/String;	getSellVerb	method_001873
 c	com/fs/starfarer/api/impl/campaign/submarkets/BlackMarketPlugin	shadow/starfarer_api/class_000855
 	m	(Lcom/fs/starfarer/api/campaign/CoreUIAPI;)Ljava/lang/String;	getTooltipAppendix	method_001874
+	m	()Ljava/lang/String;	getTariffTextOverride	review_site_008106
 c	com/fs/starfarer/api/impl/campaign/submarkets/LocalResourcesSubmarketPlugin	shadow/starfarer_api/class_000856
 	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Z)V	createTooltipAfterDescription	method_001875
 	m	(Lcom/fs/starfarer/api/campaign/econ/CommodityOnMarketAPI;FZ)Z	doShortageCountering	method_001876
@@ -3284,3 +3292,179 @@ c	com/fs/starfarer/api/impl/campaign/skills/PolarizedArmor$Level2A	shadow/starfa
 	m	(F)Ljava/lang/String;	getEffectDescription	review_site_007518
 c	com/fs/starfarer/api/impl/campaign/skills/PolarizedArmor$Level5	shadow/starfarer_api/class_000997
 	m	(F)Ljava/lang/String;	getEffectDescription	review_site_007520
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDDevastation$1	shadow/starfarer_api/class_000998
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007524
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDDevastation	shadow/starfarer_api/class_000999
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/comm/IntelInfoPlugin$ListInfoMode;ZLjava/awt/Color;F)V	addBulletPoints	review_site_007529
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/lang/Object;FZ)V	addStageDesc	review_site_007534
+	m	(Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;)Z	doSpecialFleetCheck	review_site_007688
+	m	()Ljava/lang/String;	getName	review_site_007693
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDResolution$1	shadow/starfarer_api/class_001000
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007540
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDResolution	shadow/starfarer_api/class_001001
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/comm/IntelInfoPlugin$ListInfoMode;ZLjava/awt/Color;F)V	addBulletPoints	review_site_007548
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/lang/Object;FZ)V	addStageDesc	review_site_007552
+	m	()V	cleanUpFleetsAffectedByPlanetOrFactionDestruction	review_site_007794
+	m	()V	doLastDitchAttackAchilles	review_site_007798
+	m	()V	doLastDitchAttackHector	review_site_007800
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/sd/SDResolution$StandoffWinner;)V	endStandoffInAskonia	review_site_007802
+	m	()Ljava/lang/String;	getName	review_site_007816
+	m	(Z)Z	spawnMorozFleet	review_site_007817
+	m	()V	triggerHyderChangesSides	review_site_007818
+c	com/fs/starfarer/api/impl/campaign/DomainGradePartsPlugin	shadow/starfarer_api/class_001002
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FZLcom/fs/starfarer/api/campaign/CargoStackAPI;)V	addSectionAfterPrice	review_site_007555
+c	com/fs/starfarer/api/impl/campaign/fleets/SupportFleetAssignmentAI	shadow/starfarer_api/class_001003
+	m	(Lcom/fs/starfarer/api/impl/campaign/fleets/RouteManager$RouteSegment;)Ljava/lang/String;	getInSystemActionText	review_site_007603
+	m	(Lcom/fs/starfarer/api/impl/campaign/fleets/RouteManager$RouteSegment;)Ljava/lang/String;	getStartingActionText	review_site_007604
+	m	(Lcom/fs/starfarer/api/impl/campaign/fleets/RouteManager$RouteSegment;)Ljava/lang/String;	getTravelActionText	review_site_007605
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/AchillesFleetFactor$1	shadow/starfarer_api/class_001004
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007617
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/AchillesFleetFactor	shadow/starfarer_api/class_001005
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007619
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/AchillesForces	shadow/starfarer_api/class_001006
+	m	()V	create	review_site_007620
+	m	()V	createHectorFleet	review_site_007622
+	m	(Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;)V	giveGoToVolturnOrders	review_site_007624
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/CadenFleetFactor$1	shadow/starfarer_api/class_001007
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007625
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/HectorFleetFactor$1	shadow/starfarer_api/class_001008
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007627
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/HectorFleetFactor	shadow/starfarer_api/class_001009
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007629
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/HyderFleetFactor$1	shadow/starfarer_api/class_001010
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007630
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDDFuelFactor$1	shadow/starfarer_api/class_001011
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007632
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDDFuelFactor	shadow/starfarer_api/class_001012
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007635
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDDHighCommandFactor$1	shadow/starfarer_api/class_001013
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007636
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDDHighCommandFactor	shadow/starfarer_api/class_001014
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007639
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDDInstabilityFactor$1	shadow/starfarer_api/class_001015
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007640
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDDInstabilityFactor	shadow/starfarer_api/class_001016
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007643
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDDInsurgentACAFactor$1	shadow/starfarer_api/class_001017
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007644
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDDInsurgentACAFactor	shadow/starfarer_api/class_001018
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007652
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDDInsurgentARCFactor$1	shadow/starfarer_api/class_001019
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007653
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDDInsurgentARCFactor	shadow/starfarer_api/class_001020
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007663
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDDInsurgentVSDCFactor$1	shadow/starfarer_api/class_001021
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007664
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDDInsurgentVSDCFactor	shadow/starfarer_api/class_001022
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007672
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDDRaoBacksAntisFactor	shadow/starfarer_api/class_001023
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007684
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDDTradeShipsDestroyedFactor$1	shadow/starfarer_api/class_001024
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007686
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDDTradeShipsDestroyedFactor	shadow/starfarer_api/class_001025
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007687
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDFuelShortage	shadow/starfarer_api/class_001026
+	m	(I)V	reportEconomyTick	review_site_007694
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRArroyoFactor$1	shadow/starfarer_api/class_001027
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007695
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRArroyoFactor	shadow/starfarer_api/class_001028
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007703
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRCadenFactor$1	shadow/starfarer_api/class_001029
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007704
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRCadenFactor	shadow/starfarer_api/class_001030
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007710
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRGensKatoFactor$1	shadow/starfarer_api/class_001031
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007712
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRGensKatoFactor	shadow/starfarer_api/class_001032
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007720
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRHyderFactor$1	shadow/starfarer_api/class_001033
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007721
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRHyderFactor	shadow/starfarer_api/class_001034
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007725
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRInesisFactor$1	shadow/starfarer_api/class_001035
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007727
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRInesisFactor	shadow/starfarer_api/class_001036
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007737
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRInsurgentACAFactor$1	shadow/starfarer_api/class_001037
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007739
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRInsurgentACAFactor	shadow/starfarer_api/class_001038
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007745
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRMacarioFactor$1	shadow/starfarer_api/class_001039
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007746
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRMacarioFactor	shadow/starfarer_api/class_001040
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007752
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRPlayerColonyFactor$1	shadow/starfarer_api/class_001041
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007753
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRPlayerColonyFactor	shadow/starfarer_api/class_001042
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007763
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRTriTachyonFactor$1	shadow/starfarer_api/class_001043
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007764
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRTriTachyonFactor	shadow/starfarer_api/class_001044
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007770
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRVolturnVSDCFactor$1	shadow/starfarer_api/class_001045
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007772
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDRVolturnVSDCFactor	shadow/starfarer_api/class_001046
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007778
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDResolution$2	shadow/starfarer_api/class_001047
+	m	()V	run	review_site_007779
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDResolution$5	shadow/starfarer_api/class_001048
+	m	()V	run	review_site_007785
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDResolution$6	shadow/starfarer_api/class_001049
+	m	(Lcom/fs/starfarer/api/impl/campaign/missions/hub/MissionTrigger$TriggerActionContext;)V	doAction	review_site_007786
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDResolution$7	shadow/starfarer_api/class_001050
+	m	(Lcom/fs/starfarer/api/impl/campaign/missions/hub/MissionTrigger$TriggerActionContext;)V	doAction	review_site_007789
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDResolution$8	shadow/starfarer_api/class_001051
+	m	(Lcom/fs/starfarer/api/impl/campaign/missions/hub/MissionTrigger$TriggerActionContext;)V	doAction	review_site_007790
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDShipsDestroyedFactor$1	shadow/starfarer_api/class_001052
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007819
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDShipsDestroyedFactor	shadow/starfarer_api/class_001053
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007822
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDStationDestroyedFactor$1	shadow/starfarer_api/class_001054
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007825
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDStationDestroyedFactor	shadow/starfarer_api/class_001055
+	m	(Lcom/fs/starfarer/api/impl/campaign/intel/events/BaseEventIntel;)Ljava/lang/String;	getDesc	review_site_007826
+c	com/fs/starfarer/api/impl/campaign/intel/misc/SevenSonsIntel	shadow/starfarer_api/class_001056
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/comm/IntelInfoPlugin$ListInfoMode;)V	addBulletPoints	review_site_007827
+	m	(Lcom/fs/starfarer/api/campaign/comm/IntelInfoPlugin;FFLcom/fs/starfarer/api/ui/TooltipMakerAPI;)V	addShowSevenSonsButton	review_site_007829
+	m	(Lcom/fs/starfarer/api/campaign/comm/IntelInfoPlugin;FFLcom/fs/starfarer/api/ui/TooltipMakerAPI;)V	addSonsDecryptionDialogButton	review_site_007831
+	m	(Lcom/fs/starfarer/api/campaign/comm/IntelInfoPlugin;FFLcom/fs/starfarer/api/ui/TooltipMakerAPI;)V	addSonsIntelDialogButton	review_site_007832
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/comm/IntelInfoPlugin$ListInfoMode;)V	createIntelInfo	review_site_007833
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	createSmallDescription	review_site_007834
+	m	()Ljava/lang/String;	getName	review_site_007853
+c	com/fs/starfarer/api/impl/campaign/intel/misc/SupportFleetIntel	shadow/starfarer_api/class_001057
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/comm/IntelInfoPlugin$ListInfoMode;)V	addBulletPoints	review_site_007854
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	createSmallDescription	review_site_007866
+	m	()Ljava/lang/String;	getName	review_site_007878
+	m	()V	giveFollowAssignment	review_site_007884
+	m	()V	giveStayAssignment	review_site_007885
+c	com/fs/starfarer/api/impl/campaign/missions/askonia/SDSevenSons$SD7SqarasAgentFIDConfig	shadow/starfarer_api/class_001058
+	m	()Lcom/fs/starfarer/api/impl/campaign/FleetInteractionDialogPluginImpl$FIDConfig;	createConfig	review_site_007888
+c	com/fs/starfarer/api/impl/campaign/missions/askonia/SDSevenSons	shadow/starfarer_api/class_001059
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	addDescriptionForNonEndStage	review_site_007889
+	m	()V	addLargeSons	review_site_007928
+	m	()V	addLocations	review_site_007942
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z	addNextStepText	review_site_007944
+	m	(FI)V	damageFleet	review_site_007959
+	m	()Ljava/lang/String;	getBaseName	review_site_007961
+	m	()V	spawnElysiumMercFleet	review_site_007963
+	m	()V	spawnIrkallaMercFleet	review_site_007968
+	m	(Ljava/util/Random;Z)Lcom/fs/starfarer/api/campaign/CampaignFleetAPI;	spawnMorozFleet	review_site_007973
+c	com/fs/starfarer/api/impl/campaign/missions/askonia/SDSupremeExecutor	shadow/starfarer_api/class_001060
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;FF)V	addDescriptionForNonEndStage	review_site_007976
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/awt/Color;F)Z	addNextStepText	review_site_008038
+	m	(Ljava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/List;Ljava/util/Map;)Z	callAction	review_site_008070
+	m	()Ljava/lang/String;	getBaseName	review_site_008073
+c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/MiscCMD$1	shadow/starfarer_api/class_001061
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/SectorEntityToken;)V	createInfoText	review_site_008076
+c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/MiscCMD$SupportFleetSize	shadow/starfarer_api/class_001062
+	m	()V	<clinit>	<clinit>
+c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/MiscCMD$SupportFleetType	shadow/starfarer_api/class_001063
+	m	()V	<clinit>	<clinit>
+c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/MiscCMD	shadow/starfarer_api/class_001064
+	m	(Ljava/lang/String;Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;Ljava/util/List;Ljava/util/Map;)Z	execute	review_site_008083
+	m	()V	printResupplyFleetData	review_site_008087
+	m	()V	printTaskForceData	review_site_008091
+c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/SellToFleet$1	shadow/starfarer_api/class_001065
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/CargoAPI;Lcom/fs/starfarer/api/campaign/CargoStackAPI;ZLcom/fs/starfarer/api/campaign/CargoAPI;)V	recreateTextPanel	review_site_008098
+c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/SellToFleet	shadow/starfarer_api/class_001066
+	m	()Z	selectStuff	review_site_008103
