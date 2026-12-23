@@ -120,6 +120,37 @@ class OrdinaryShadowMainTest {
     }
 
     @Test
+    void protectsOrderSwitchAndGridComparisonsAfterTinyResolution() throws IOException {
+        rejectAlias(JAR, "com/fs/starfarer/ui/impl/O", "<init>", "(Lcom/fs/starfarer/combat/new/B;)V", 423);
+        rejectAlias(JAR, "com/fs/starfarer/ui/intnew", "<init>",
+                "(Ljava/lang/String;Ljava/lang/String;Lcom/fs/graphics/Sprite;)V", 31);
+        for (int at : List.of(8, 23)) {
+            rejectAlias(JAR, "com/fs/starfarer/ui/_", "add",
+                    "(IILjava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/combat/MutableStat;ZZ)"
+                            + "Lcom/fs/starfarer/ui/_$o;", at);
+        }
+    }
+
+    @Test
+    void weaponComparisonLabelsMustNotTriggerShipStatFormatting() throws IOException {
+        String desc = "(Lcom/fs/starfarer/loading/specs/BaseWeaponSpec;Lcom/fs/starfarer/campaign/CharacterStats;"
+                + "Lcom/fs/starfarer/combat/entities/ship/E;Lcom/fs/starfarer/ui/impl/CargoTooltipFactory$o;)"
+                + "Lcom/fs/starfarer/ui/impl/StandardTooltipV2Expandable;";
+        Files.writeString(tiny, "tiny\t2\t0\tobf\tintermediary\nc\tcom/fs/starfarer/ui/impl/CargoTooltipFactory\t" + OWNER
+                + "\n\tm\t" + desc + "\to00000\t" + METHOD + "\n");
+        for (int at : List.of(1168, 1211)) {
+            String prefix = String.join("\t", JAR + "#999998", OWNER, METHOD, desc, Integer.toString(at),
+                    base64(at == 1168 ? "Ordnance points" : "Range")) + "\t";
+            for (String text : List.of("Travel Speed", "MANEUVERABILITY")) {
+                Files.writeString(manifest, prefix + base64(text) + "\n");
+                assertThrows(IllegalArgumentException.class, () -> OrdinaryShadowMain.readManifest(tiny, manifest, JAR));
+            }
+            Files.writeString(manifest, prefix + base64(at == 1168 ? "装配点数" : "武器射程") + "\n");
+            OrdinaryShadowMain.readManifest(tiny, manifest, JAR);
+        }
+    }
+
+    @Test
     void retiredIntelTagKeysCannotBeReassignedToOtherLiterals() throws IOException {
         for (var id : List.of("005065", "005066", "005067", "005068")) {
             Files.writeString(manifest, row(id, "2", "Shared", "译文"));

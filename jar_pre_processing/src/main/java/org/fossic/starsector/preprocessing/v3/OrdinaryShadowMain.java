@@ -164,6 +164,7 @@ public final class OrdinaryShadowMain {
             var expected = decode(col[5]);
             var translated = story.accept(col[0], site.owner(), site.method(), site.desc(), ordinal, expected, decode(col[6]));
             require(!expected.isEmpty() && !expected.equals(translated), "empty source or no-op: " + col[0]);
+            checkUiControls(site, translated);
             changes.put(col[0], new LiteralChange(expected, translated));
             byOwner.computeIfAbsent(site.owner() + ".class", key -> new ArrayList<>())
                     .add(new Write(col[0], site, expected, translated));
@@ -193,6 +194,31 @@ public final class OrdinaryShadowMain {
         require(sites.add(site), "duplicate derived site: " + key);
         byOwner.computeIfAbsent(owner + ".class", ignored -> new ArrayList<>())
                 .add(new Write(key, site, expected, translated));
+    }
+
+    private static void checkUiControls(Site site, String text) {
+        // The button constructor tests this caption before substituting the actual order label.
+        if (site.method().equals("<init>")) {
+            require(!(site.owner().equals("com/fs/starfarer/ui/impl/O") && site.ordinal() == 423
+                    && site.desc().equals("(Lcom/fs/starfarer/combat/new/B;)V")), "order switch input: " + site);
+            require(!(site.owner().equals("com/fs/starfarer/ui/intnew") && site.ordinal() == 31
+                    && site.desc().equals("(Ljava/lang/String;Ljava/lang/String;Lcom/fs/graphics/Sprite;)V")),
+                    "order switch comparison: " + site);
+        }
+        // The weapon grid halves speed deltas and hides maneuverability deltas by lower-cased label.
+        if (site.owner().equals("com/fs/starfarer/ui/_") && site.method().equals("add")
+                && site.desc().equals("(IILjava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/combat/MutableStat;ZZ)"
+                        + "Lcom/fs/starfarer/ui/_$o;")) {
+            require(site.ordinal() != 8 && site.ordinal() != 23, "grid stat comparison: " + site);
+        }
+        if (site.owner().equals("com/fs/starfarer/ui/impl/CargoTooltipFactory") && site.method().equals("o00000")
+                && (site.ordinal() == 1168 || site.ordinal() == 1211)
+                && site.desc().equals("(Lcom/fs/starfarer/loading/specs/BaseWeaponSpec;Lcom/fs/starfarer/campaign/CharacterStats;"
+                        + "Lcom/fs/starfarer/combat/entities/ship/E;Lcom/fs/starfarer/ui/impl/CargoTooltipFactory$o;)"
+                        + "Lcom/fs/starfarer/ui/impl/StandardTooltipV2Expandable;")) {
+            require(!text.equalsIgnoreCase("travel speed") && !text.equalsIgnoreCase("maneuverability"),
+                    "weapon label changes grid behavior: " + site);
+        }
     }
 
     // The panel labels and the comparisons in their formatters are localized together in display.

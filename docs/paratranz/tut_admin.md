@@ -97,6 +97,8 @@ Jar 的稳定键、绑定与联审组见 [Jar v3 本地快照](../../para_tranz/
 
 | 规则 | 渲染与回读要求 |
 |---|---|
+| 船插制造商 | `Threat` 三项统一用「威胁」，`Shrouded Dweller` 三项统一用「渊幕原种」。各组独立生效，任一项状态 0 时该组回退。译名也会用于接口返回值、筛选和排序，须核对设计色；空值保持原样，由游戏归到 `Common`。 |
+| 安全协议超驰 | `SafetyOverrides.java` 的伤亡和补贴提示由两段组成，任一段状态 0 时两段一起回退，合计保留一个 `%s`。备用分支的同文句首不参与。 |
 | 情报标签 | 专用 JSON 加载器补齐四项英文基底，只允许翻译 `name`。 |
 | 不明舰船 | 12 条 `SHIP.text2` 和 Jar 比较值共同决定是否回退；校验实际 CSV，防止混用、误匹配及丢失第三段。 |
 | 设置文件 | 从原版保留设计色键和值，为有效译名增加同色别名，拒绝重名和空白；开启 `cjkMode`、`showCNTranslationCredits`。导出时校验生成结果，沿用快照译名。 |
@@ -134,7 +136,7 @@ Jar 的稳定键、绑定与联审组见 [Jar v3 本地快照](../../para_tranz/
 
 - `type`：固定为 `"json"`
 - `path`：文件路径（相对于原版 `starsector-core/`），支持 glob 通配符（如 `data/variants/**/*.variant`）
-- `text_paths`：路径表达式列表，指定文件中哪些字段需要翻译
+- `text_paths`：路径表达式列表，指定文件中哪些字段需要翻译。字符串规则适用于本组所有文件。仅部分文件需要某字段时，可写成 `{"path": "$.scopeStr2", "files": ["data/characters/skills/carrier_group.skill", "data/characters/skills/fighter_uplink.skill"]}`。`files` 为相对 `starsector-core/` 的精确路径，使用 `/`，不得留空、重复或使用通配符。维护技能范围时保留原有 `effectGroups` 规则，避免把废弃技能一并提取。
 
 ### `text_paths` 路径表达式语法
 
