@@ -49,8 +49,23 @@ def prepare_render(obj, rows, entries, dest: Path) -> bool:
     return False
 
 
+def _fleet_name_flags(name: str) -> tuple[bool, bool, bool]:
+    # SDDevastation 和 SDResolution 按子串判断；TheUsurpers 另按全名判断。
+    return (
+        "lion's guard" in name.lower(),
+        name == 'Askonia System Defense Armada',
+        name == "Lion's Guard Grand Armada",
+    )
+
+
 def verify_rendered(obj, entries, rows) -> None:
     """实写后和反向导出前均以完整快照复核游戏派生内容。"""
+    if obj.path.suffix == '.faction':
+        for row in rows:
+            if row.key.startswith(f'{obj.path.as_posix()}$.fleetTypeNames.') and (
+                _fleet_name_flags(row.original) != _fleet_name_flags(row.translation)
+            ):
+                raise ValueError(f'舰队名译文改变了辛达内战的剧情判定：{row.key}')
     if obj.path.as_posix() in (hullmods.CSV, hullmods.JAVA):
         hullmods.verify(obj, entries)
     if obj.path.as_posix() == unidentified_vessel.PATH:

@@ -3284,3 +3284,13 @@ c	com/fs/starfarer/api/impl/campaign/skills/PolarizedArmor$Level2A	shadow/starfa
 	m	(F)Ljava/lang/String;	getEffectDescription	review_site_007518
 c	com/fs/starfarer/api/impl/campaign/skills/PolarizedArmor$Level5	shadow/starfarer_api/class_000997
 	m	(F)Ljava/lang/String;	getEffectDescription	review_site_007520
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDDevastation$1	shadow/starfarer_api/class_000998
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007524
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDDevastation	shadow/starfarer_api/class_000999
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/comm/IntelInfoPlugin$ListInfoMode;ZLjava/awt/Color;F)V	addBulletPoints	review_site_007529
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/lang/Object;FZ)V	addStageDesc	review_site_007534
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDResolution$1	shadow/starfarer_api/class_001000
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;ZLjava/lang/Object;)V	createTooltip	review_site_007540
+c	com/fs/starfarer/api/impl/campaign/intel/events/sd/SDResolution	shadow/starfarer_api/class_001001
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Lcom/fs/starfarer/api/campaign/comm/IntelInfoPlugin$ListInfoMode;ZLjava/awt/Color;F)V	addBulletPoints	review_site_007548
+	m	(Lcom/fs/starfarer/api/ui/TooltipMakerAPI;Ljava/lang/Object;FZ)V	addStageDesc	review_site_007552

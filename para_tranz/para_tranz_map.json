@@ -260,7 +260,8 @@
       "$.logistics.crew",
       "$.logistics.marines",
       "$.misc.jumpPointNormal",
-      "$.misc.jumpPointStar"
+      "$.misc.jumpPointStar",
+      "$.misc.jumpPointGasGiant"
     ]
   },
   {
@@ -294,7 +295,119 @@
       "$.displayName",
       "$.displayNameWithArticle",
       "$.displayNameLong",
-      "$.displayNameLongWithArticle"
+      "$.displayNameLongWithArticle",
+      {
+        "path": "$.fleetTypeNames.foodReliefFleet",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/sindrian_diktat.faction",
+          "data/world/factions/tritachyon.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.inspectionFleet",
+        "files": [
+          "data/world/factions/persean_league.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.mercArmada",
+        "files": [
+          "data/world/factions/independent.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.mercBountyHunter",
+        "files": [
+          "data/world/factions/independent.faction",
+          "data/world/factions/mercenary.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.mercPatrol",
+        "files": [
+          "data/world/factions/independent.faction",
+          "data/world/factions/mercenary.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.mercPrivateer",
+        "files": [
+          "data/world/factions/independent.faction",
+          "data/world/factions/mercenary.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.mercScout",
+        "files": [
+          "data/world/factions/independent.faction",
+          "data/world/factions/mercenary.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.patrolLarge",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/sindrian_diktat.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.patrolMedium",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/sindrian_diktat.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.patrolSmall",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/sindrian_diktat.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.smallTrader",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/sindrian_diktat.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.taskForce",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/sindrian_diktat.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.trade",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/sindrian_diktat.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.tradeLiner",
+        "files": [
+          "data/world/factions/diktat_achilles.faction",
+          "data/world/factions/persean_league.faction",
+          "data/world/factions/sindrian_diktat.faction"
+        ]
+      },
+      {
+        "path": "$.fleetTypeNames.tradeSmuggler",
+        "files": [
+          "data/world/factions/luddic_path.faction",
+          "data/world/factions/persean_league.faction"
+        ]
+      }
     ],
     "combined_output": "data/world/factions/factions_combined.json"
   },
