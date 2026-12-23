@@ -95,7 +95,7 @@ class IntelAndVesselTest(unittest.TestCase):
                 'Missions': {'name': '任务'},
             },
         )
-        texts.export_texts(self.repo, self.game, self.loc, self.export)
+        texts.export_texts(self.repo, self.game, self.snapshot, self.loc, self.export)
         for path in (self.desc, self.tags):
             actual = self.export / path.relative_to(self.snapshot)
             self.assertEqual(texts._entries(actual), texts._entries(path))
@@ -111,7 +111,9 @@ class IntelAndVesselTest(unittest.TestCase):
             data['Local'] = item
             tag_file.write_text(json.dumps(data), encoding='utf-8')
             with self.assertRaisesRegex(ValueError, 'Local'):
-                texts.export_texts(self.repo, self.game, self.loc, self.export)
+                texts.export_texts(
+                    self.repo, self.game, self.snapshot, self.loc, self.export
+                )
         self.stock_tags.write_text('{"Gates":{"name":"Gates"}}', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'Gates'):
             self.render()
@@ -137,7 +139,9 @@ class IntelAndVesselTest(unittest.TestCase):
             ):
                 path.write_text(raw.replace('first,second', bad), encoding='utf-8')
                 with self.assertRaisesRegex(ValueError, '误命中.*other'):
-                    texts.export_texts(self.repo, self.game, self.loc, self.export)
+                    texts.export_texts(
+                        self.repo, self.game, self.snapshot, self.loc, self.export
+                    )
 
     def test_draft_defers_vessel_group_without_erasing_reviewed_captions(self):
         entries = self.captions(vessel.CHINESE)
@@ -147,7 +151,7 @@ class IntelAndVesselTest(unittest.TestCase):
         self.assertEqual(vessel.predicate(entries), 'unidentified vessel')
         self.render()
         vessel.verify(self.loc / vessel.PATH, 'unidentified vessel')
-        texts.export_texts(self.repo, self.game, self.loc, self.export)
+        texts.export_texts(self.repo, self.game, self.snapshot, self.loc, self.export)
         self.assertEqual(texts._entries(self.export / vessel.SNAPSHOT), entries)
         for key in vessel.KEYS:
             if entries[key].stage == 0:

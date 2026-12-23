@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from para_tranz.config import text_context
-from ss_tool.cli import VERSION
+from para_tranz.version import GAME_VERSION
 from ss_tool.files import (
     collect_files,
     is_reparse_point,
@@ -52,7 +52,7 @@ def _is_older_game_version(candidate: str, current_version: str) -> bool:
     return parsed_candidate < parsed_current
 
 
-def _is_retired_old_context(context: str, current_version: str = VERSION) -> bool:
+def _is_retired_old_context(context: str, current_version: str = GAME_VERSION) -> bool:
     """按 migration 规范判断 context 是否标注退役且仅注明旧版游戏版本。"""
     retired_lines = [
         stripped
@@ -212,12 +212,12 @@ def _prepare_snapshot(
         extra_path = input_files[rel]
         if extra_path.suffix != '.json':
             raise ValueError(f'输入包含非 JSON 意外文件：{rel}')
-        _validate_and_filter_file(rel, extra_path, None, VERSION)
+        _validate_and_filter_file(rel, extra_path, None, GAME_VERSION)
 
     dest_snapshot.mkdir(parents=True, exist_ok=True)
     for rel, expected in manifest.items():
         active_rows = _validate_and_filter_file(
-            rel, input_files[rel], expected, VERSION
+            rel, input_files[rel], expected, GAME_VERSION
         )
         out_path = dest_snapshot / rel
         out_path.parent.mkdir(parents=True, exist_ok=True)

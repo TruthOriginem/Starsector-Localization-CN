@@ -204,13 +204,19 @@ def render_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
             text_rules.verify_rendered(obj, entries, by_file[obj])
 
 
-def export_texts(repo: Path, game: Path, localization: Path, dest: Path) -> None:
-    repo, game, localization, dest = map(Path, (repo, game, localization, dest))
+def export_texts(
+    repo: Path, game: Path, snapshot: Path, localization: Path, dest: Path
+) -> None:
+    repo, game, snapshot, localization, dest = map(
+        Path, (repo, game, snapshot, localization, dest)
+    )
+    if dest.resolve().is_relative_to(snapshot.resolve()):
+        raise ValueError('导出目录不能位于词条快照中')
     if dest.resolve().is_relative_to(game.resolve()):
         raise ValueError('输出目录不能位于原版游戏目录中')
     for name, files in _group(repo, game, localization).items():
         extracted = _extracted(files)
-        old = _entries(repo / 'para_tranz/output' / name)
+        old = _entries(snapshot / name)
         if extracted.keys() != old.keys():
             missing = sorted(extracted.keys() - old.keys())[:5]
             extra = sorted(old.keys() - extracted.keys())[:5]

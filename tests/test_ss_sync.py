@@ -838,11 +838,13 @@ class SyncTests(unittest.TestCase):
         path = self.repo / 'history.json'
         _write_json(path, rows)
         check = ss_sync._validate_and_filter_file
-        self.assertEqual(check('starfarer_obf.json', path, {}, ss_sync.VERSION), [])
+        self.assertEqual(
+            check('starfarer_obf.json', path, {}, ss_sync.GAME_VERSION), []
+        )
         with self.assertRaises(ValueError):
-            check('starfarer.api.json', path, {}, ss_sync.VERSION)
+            check('starfarer.api.json', path, {}, ss_sync.GAME_VERSION)
         with self.assertRaises(ValueError):
-            check('starfarer_obf.json', path, {key: 'old'}, ss_sync.VERSION)
+            check('starfarer_obf.json', path, {key: 'old'}, ss_sync.GAME_VERSION)
         self.assertFalse(ss_sync._is_retired_old_context(context, '0.98a-RC8'))
         self.assertEqual(ss_migration.export_active(rows), [])
         self.assertEqual(ss_migration.apply(rows, ops, reverse=True), old)

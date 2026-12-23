@@ -86,7 +86,7 @@ class TextsTest(unittest.TestCase):
             (self.dest / 'settings.json').read_text(encoding='utf-8'), '保留'
         )
         out = self.root / 'export'
-        export_texts(self.repo, self.game, self.dest, out)
+        export_texts(self.repo, self.game, self.snapshot, self.dest, out)
         for path in out.rglob('*.json'):
             entry = json.loads(path.read_text(encoding='utf-8'))[0]
             self.assertEqual(
@@ -174,7 +174,7 @@ class TextsTest(unittest.TestCase):
                         (self.dest / 'data/Code.java').read_text(encoding='utf-8'),
                     )
                     out = self.root / 'export'
-                    export_texts(self.repo, self.game, self.dest, out)
+                    export_texts(self.repo, self.game, self.snapshot, self.dest, out)
                     for path in self.snapshot.rglob('*.json'):
                         actual = json.loads(
                             (out / path.relative_to(self.snapshot)).read_text(
@@ -197,10 +197,24 @@ class TextsTest(unittest.TestCase):
             expected[path.relative_to(self.snapshot)] = header + tail
         render_texts(self.repo, self.game, self.snapshot, self.dest)
         out = self.root / 'export'
-        export_texts(self.repo, self.game, self.dest, out)
+        export_texts(self.repo, self.game, self.snapshot, self.dest, out)
         for rel, context in expected.items():
             (row,) = json.loads((out / rel).read_text(encoding='utf-8'))
             self.assertEqual(row['context'], context)
+
+    def test_export_uses_isolated_snapshot_and_protects_it(self):
+        snapshot = self.snapshot.rename(self.root / 'isolated')
+        self._seed_snapshot()
+        path = snapshot / 'text.json'
+        (row,) = json.loads(path.read_text(encoding='utf-8'))
+        row.update(translation='草稿', stage=0, context='独立备注')
+        path.write_text(json.dumps([row]), encoding='utf-8')
+        out = self.root / 'export'
+        export_texts(self.repo, self.game, snapshot, self.loc, out)
+        (actual,) = json.loads((out / 'text.json').read_text(encoding='utf-8'))
+        self.assertEqual(actual, dict(row, context='版本：0.98.5a-RC10/v3\n独立备注'))
+        with self.assertRaisesRegex(ValueError, '词条快照'):
+            export_texts(self.repo, self.game, snapshot, self.loc, snapshot)
 
     def test_export_rejects_snapshot_drift(self):
         path = self.snapshot / 'text.json'
@@ -213,7 +227,13 @@ class TextsTest(unittest.TestCase):
             with self.subTest(message=message, changed=changed):
                 path.write_text(json.dumps(changed), encoding='utf-8')
                 with self.assertRaisesRegex(ValueError, message):
-                    export_texts(self.repo, self.game, self.loc, self.root / 'export')
+                    export_texts(
+                        self.repo,
+                        self.game,
+                        self.snapshot,
+                        self.loc,
+                        self.root / 'export',
+                    )
 
     def test_export_distinguishes_restored_original_from_confirmed_empty(self):
         for path in self.snapshot.rglob('*.json'):
@@ -222,7 +242,7 @@ class TextsTest(unittest.TestCase):
                 entry.update(translation='', stage=5)
             path.write_text(json.dumps(entries), encoding='utf-8')
         out = self.root / 'export'
-        export_texts(self.repo, self.game, self.loc, out)
+        export_texts(self.repo, self.game, self.snapshot, self.loc, out)
         for path in out.rglob('*.json'):
             entry = json.loads(path.read_text(encoding='utf-8'))[0]
             self.assertEqual((entry['translation'], entry['stage']), ('Hello', 5))
@@ -246,7 +266,7 @@ class TextsTest(unittest.TestCase):
                 encoding='utf-8',
             )
         out = self.root / 'export'
-        export_texts(self.repo, self.game, self.dest, out)
+        export_texts(self.repo, self.game, self.snapshot, self.dest, out)
         for path in out.rglob('*.json'):
             self.assertEqual(
                 json.loads(path.read_text(encoding='utf-8'))[0]['translation'],

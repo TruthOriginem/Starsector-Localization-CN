@@ -155,7 +155,7 @@ def run(command: str, **options) -> int:
             if command == 'export':
                 dest = work / 'snapshot'
                 jars.validate_jars(repo, snapshot, work / 'jars')
-                texts.export_texts(repo, game, repo / 'localization', dest)
+                texts.export_texts(repo, game, snapshot, repo / 'localization', dest)
                 for jar in jars.TRANSLATABLE:
                     name = jar.removesuffix('.jar') + '.json'
                     shutil.copy2(snapshot / name, dest / name)

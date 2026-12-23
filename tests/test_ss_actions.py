@@ -139,7 +139,9 @@ class ActionsTests(unittest.TestCase):
         for name in ('starfarer.api.json', 'starfarer_obf.json'):
             (self.snapshot / name).write_bytes(b'[]')
 
-        def export(repo, game, localization, dest):
+        def export(repo, game, snapshot, localization, dest):
+            self.assertEqual(snapshot, self.snapshot)
+            self.assertEqual(localization, self.repo / 'localization')
             dest.mkdir()
             (dest / 'text.json').write_bytes(b'[]')
 
