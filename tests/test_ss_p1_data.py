@@ -9,25 +9,31 @@ from ss_tool import text_rules, texts
 
 TOOLTIPS = 'data/strings/tooltips.json'
 FACTIONS = 'data/world/factions/'
-COMMON = {
-    'foodReliefFleet',
-    'patrolLarge',
-    'patrolMedium',
-    'patrolSmall',
-    'smallTrader',
-    'taskForce',
-    'trade',
-    'tradeLiner',
+patrol = {'patrolLarge', 'patrolMedium', 'patrolSmall'}
+common = patrol | {'smallTrader', 'taskForce', 'trade', 'tradeLiner'}
+inspected = common | {'inspectionFleet'}
+relief = inspected | {'foodReliefFleet'}
+merc = {
+    'mercArmada',
+    'mercBountyHunter',
+    'mercPatrol',
+    'mercPrivateer',
+    'mercScout',
 }
-MERC = {'mercBountyHunter', 'mercPatrol', 'mercPrivateer', 'mercScout'}
 FLEETS = {
-    'diktat_achilles': COMMON,
-    'independent': MERC | {'mercArmada'},
-    'luddic_path': {'tradeSmuggler'},
-    'mercenary': MERC,
-    'persean_league': COMMON | {'inspectionFleet', 'tradeSmuggler'},
-    'sindrian_diktat': COMMON,
-    'tritachyon': {'foodReliefFleet'},
+    'diktat_achilles': relief,
+    'sindrian_diktat': relief,
+    'dweller': patrol,
+    'threat': patrol,
+    'omega': patrol | {'battlestation'},
+    'remnants': patrol | {'battlestation'},
+    'independent': merc,
+    'mercenary': merc | patrol,
+    'pirates': common | merc,
+    'luddic_church': inspected,
+    'luddic_path': inspected | {'tradeSmuggler'},
+    'persean_league': relief | {'tradeSmuggler'},
+    'tritachyon': relief | {'tradeSmuggler', 'mercBountyHunter', 'mercPrivateer'},
 }
 
 
@@ -72,12 +78,13 @@ class P1DataTest(unittest.TestCase):
             for name, fields in FLEETS.items()
             for field in fields
         }
-        self.assertEqual(len(expected), 37)
+        self.assertEqual(len(expected), 96)
         self.assertCountEqual(
             [
                 (file, rule['path'])
                 for rule in paths
                 if isinstance(rule, dict)
+                and rule['path'].startswith('$.fleetTypeNames.')
                 for file in rule['files']
             ],
             expected,

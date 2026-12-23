@@ -14,6 +14,7 @@ from typing import Any
 
 from para_tranz.values import has_translation
 
+from . import v3_campaign_review as campaign
 from .v3_catalog import _BINDINGS_HEADER, _location, _parse_text, _rows
 from .v3_context import GAME_VERSION, DisplayNames, merge_context
 
@@ -63,6 +64,7 @@ _HIGHLIGHT_GROUPS = {
     'tooltip-parts-warning': _keys(_OBF, 5185, 5186),
 }
 _DISPLAY_GROUPS = {
+    **campaign.GROUPS,
     **_HIGHLIGHT_GROUPS,
     'officer-activation-buttons': _keys(_OBF, 5120, 5121, 5122),
     'officer-tooltip-monthly-salary': _keys(_OBF, 4853, 4854, 4855, 5135),
@@ -272,7 +274,9 @@ def _read_review_groups(path: Path, sites: dict[str, _Site]) -> dict[str, list[s
             if set(groups.get(name, ())) != keys:
                 raise ValueError(f'{path}: {name} 需要完整的设计类型与船体级别组')
     for name, members in _DISPLAY_GROUPS.items():
-        if name in groups or not sites.keys().isdisjoint(members):
+        # 旧清单已有 Rao 的第二段正文，但尚无配套高亮。
+        required = members[1:] if name == 'askonia-rao-rebels' else members
+        if name in groups or not sites.keys().isdisjoint(required):
             if set(groups.get(name, ())) != set(members):
                 raise ValueError(f'{path}: {name} 需要完整的联审组')
     for name, (original, keys) in _EXACT_LOOKUPS.items():
@@ -475,6 +479,7 @@ def _placeholders(key: str, text: str) -> Counter[tuple[int, str]]:
 
 def _validate_write(key: str, original: str, translation: str) -> None:
     _validate_format(key, original, translation)
+    campaign.validate_fragment(key, original, translation)
     if key in _DISPLAY_SITES:
         if translation.count('%') != original.count('%') or '％' in translation:
             raise ValueError(f'{key}: 字面百分号数量不一致')
@@ -647,9 +652,13 @@ def import_snapshots(sources: list[SnapshotFiles]) -> int:
             if pending.intersection(members):
                 pending.update(members)
     rendered = [_render_plan(*plan, pending) for plan in plans]
-    for source, (writes, _) in zip(sources, rendered, strict=True):
-        _write_output(source.output, writes)
-    return sum(count for _, count in rendered)
+    if len(sources) > 1:
+        campaign.validate_prepositions(
+            {key: text for _, writes in rendered for key, text in writes.items()}
+        )
+    for source, (text, _) in zip(sources, rendered, strict=True):
+        _write_output(source.output, text)
+    return sum(len(writes) for _, writes in rendered)
 
 
 def import_snapshot(
@@ -713,14 +722,16 @@ def _render_plan(
     rows: list[dict[str, Any]],
     groups: dict[str, list[str]],
     pending: set[str],
-) -> tuple[str, int]:
+) -> tuple[str, dict[str, str]]:
     review_groups = source.review_groups
-    translations = {
+    approved = {
         row['key']: row['translation']
         for row in rows
         if row['key'] not in pending
         and has_translation(row['translation'], row['stage'])
-        and row['translation'] != row['original']
+    }
+    translations = {
+        key: text for key, text in approved.items() if text != sites[key].original
     }
     _validate_translations(sites, translations)
     _validate_controls(sites, translations)
@@ -728,18 +739,25 @@ def _render_plan(
         for name, (_, keys) in _EXACT_LOOKUPS.items():
             if name not in groups and keys.intersection(translations):
                 raise ValueError(f'{review_groups}: 缺少判等组 {name}')
+        reviewed = campaign.with_confirmed_names(translations, approved)
         for group, members in groups.items():
             if any(key in translations for key in members):
-                incomplete = ', '.join(
-                    key for key in members if key not in translations
-                )
+                incomplete = ', '.join(key for key in members if key not in reviewed)
                 if incomplete:
                     raise ValueError(
                         f'{review_groups}: 联审组 {group!r} 缺少译文：{incomplete}'
                     )
                 if group in _WAIT_FOR_EMPTY:
-                    if any(not translations[key].strip() for key in members):
+                    if any(not reviewed[key].strip() for key in members):
                         raise ValueError(f'{review_groups}: {group} 译文不能为空白')
+                # 介词不含槽；整句格式化时显式索引从句首起算，不在片段边界复位。
+                if group in ('askonia-fuel', 'askonia-stability'):
+                    ordered = campaign.GROUPS[group]
+                    _validate_format(
+                        group,
+                        ''.join(sites[k].original for k in ordered),
+                        ''.join(translations[k] for k in ordered),
+                    )
                 if group in _DESIGN_SIZE_GROUPS:
                     colons = [
                         translations[k] for k in members if sites[k].original == ': '
@@ -753,12 +771,15 @@ def _render_plan(
                     if len(values) != 1 or not next(iter(values)).strip():
                         raise ValueError(f'{review_groups}: {group} 译文必须一致且非空')
         _validate_display_groups(translations)
+        campaign.validate_display(
+            reviewed, {key: site.original for key, site in sites.items()}, approved
+        )
     writes = ''.join(
         site.render_write(translations[key])
         for key, site in sites.items()
         if key in translations
     )
-    return writes, len(translations)
+    return writes, translations
 
 
 def main(argv: list[str] | None = None) -> int:
