@@ -4,15 +4,15 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from ss_tool import migration, sync, texts
-from ss_tool.exclusions import EXCLUDED, MARKER
+from ss_tool import sync, texts
+from ss_tool.exclusions import EXCLUDED
 
 RULES = 'data/campaign/rules.json'
 DEV = 'rules.csv#DEVttOptionsBack$options'
 
 
 class ExclusionTests(unittest.TestCase):
-    def test_hide_only_reviewed_location_not_identical_text(self):
+    def test_exclude_only_reviewed_location_not_identical_text(self):
         stock = '200:defaultBack:Back'
         menu = 'rules.csv#normal$options'
         entries = [SimpleNamespace(key=k, original=stock) for k in (DEV, menu)]
@@ -55,44 +55,36 @@ class ExclusionTests(unittest.TestCase):
             rows = json.loads((repo / 'export' / group).read_text(encoding='utf-8'))
             self.assertEqual([item['key'] for item in rows], [key])
 
-    def test_retirement_requires_hidden_stage_exact_marker_file_and_key(self):
+    def test_sync_rejects_excluded_current_entries_even_if_hidden(self):
         record = dict(
-            key=DEV,
-            original='Back',
-            translation='返回',
-            stage=-1,
-            context='说明\n' + MARKER,
+            key=DEV, original='Back', translation='返回', stage=-1, context=''
         )
-        self.assertTrue(migration.is_retired(record))
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'rules.json'
 
-            def check(row, rel=RULES, expected=None):
+            def check(row, expected):
                 path.write_text(json.dumps([row]), encoding='utf-8')
                 return sync._validate_and_filter_file(
-                    rel, path, expected, sync.GAME_VERSION
+                    RULES, path, expected, sync.GAME_VERSION
                 )
 
-            self.assertEqual(check(record, expected={DEV: 'Back'}), [])
-            self.assertEqual(check(record, expected={}), [])
             for change in [
                 dict(stage=1),
-                dict(context=''),
-                dict(key='other'),
-                dict(context=MARKER + '。'),
-                dict(context=MARKER + '\n最后适用版本：0.98a-RC8'),
+                dict(stage=-1),
+                dict(context='历史退役：0.98.5a-RC10 开发调试或日志专用，保留原文'),
             ]:
-                with self.subTest(change=change), self.assertRaises(ValueError):
-                    check(dict(record, **change), expected={})
-            with self.assertRaises(ValueError):
-                check(record, 'other.json', {})
-            with self.assertRaises(ValueError):
-                check(record, expected={DEV: 'Changed'})
-            # 已隐藏的正常词条仍按原规则处理。
-            normal = dict(record, context='说明', key='menu')
+                with (
+                    self.subTest(change=change),
+                    self.assertRaisesRegex(ValueError, '当前版本已排除'),
+                ):
+                    check(dict(record, **change), {})
+            with self.assertRaisesRegex(ValueError, '当前版本已排除'):
+                check(record, {DEV: 'Back'})
             self.assertEqual(
-                check(normal, expected={'menu': 'Back'})[0]['translation'], '返回'
+                check(dict(record, context='最后适用版本：0.98a-RC8'), {}), []
             )
+            normal = dict(record, key='menu', context=f'版本：{sync.GAME_VERSION}/v3')
+            self.assertEqual(check(normal, {'menu': 'Back'}), [normal])
 
     def test_excluded_jar_keys_are_permanently_retired(self):
         root = Path(__file__).resolve().parents[1] / 'para_tranz/jar_v3'

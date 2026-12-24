@@ -15,7 +15,7 @@ from typing import Any
 
 from para_tranz.config import text_context
 from para_tranz.version import GAME_VERSION
-from ss_tool.exclusions import EXCLUDED, MARKER
+from ss_tool.exclusions import EXCLUDED
 from ss_tool.files import (
     collect_files,
     is_reparse_point,
@@ -168,22 +168,9 @@ def _validate_and_filter_file(
     for idx, row in enumerate(rows, 1):
         key = _validate_row_fields(rel, idx, row, seen_keys, seen_ids)
         context = row.get('context', '')
-        if key in EXCLUDED.get(rel, ()):
-            markers = [
-                line.strip()
-                for line in context.splitlines()
-                if line.strip().startswith((RETIRED_CONTEXT_PREFIX, HISTORICAL_PREFIX))
-            ]
-            if row['stage'] != -1 or markers != [MARKER]:
-                raise ValueError(f'{rel}: 开发调试词条未隐藏或退役标记异常：{key!r}')
-            if (
-                expected is not None
-                and key in expected
-                and row['original'] != expected[key]
-            ):
-                raise ValueError(f'{rel}: 退役词条原文与当前清单不匹配：{key!r}')
-            continue
         retired_old = _is_retired_old_context(context, current_version)
+        if not retired_old and key in EXCLUDED.get(rel, ()):
+            raise ValueError(f'{rel}: 当前版本已排除的词条仍在输入中：{key!r}')
         if any(line.strip() == HISTORICAL_MARKER for line in context.splitlines()):
             jar = key.split('#', 1)[0].split(':', 1)[0]
             if not jar.endswith('.jar') or rel != jar.removesuffix('.jar') + '.json':

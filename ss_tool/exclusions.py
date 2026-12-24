@@ -5,8 +5,6 @@ from pathlib import Path
 
 from ss_tool.files import unique_members
 
-MARKER = '历史退役：0.98.5a-RC10 开发调试或日志专用，保留原文'
-
 
 def _load() -> dict[str, frozenset[str]]:
     path = Path(__file__).resolve().parents[1] / 'para_tranz/excluded.json'
