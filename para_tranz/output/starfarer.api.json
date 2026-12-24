@@ -19694,7 +19694,7 @@
         "key": "starfarer.api.jar#002880",
         "original": "They are engaged in planning acts of terror and industrial sabotage, but are unlikely to carry them off unless the overall level of hostile activity in the system provides sufficient cover. The cells also provide intel to Pather fleets operating in-system.",
         "translation": "他们正在策划恐怖袭击和工业破坏活动，但除非星系内的敌对势力活跃到能提供足够的掩护，他们不太可能实施这些计划。这些组织也向在星系内活动的 左径分子 舰队提供情报。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000262#method_000723\n原始名：com.fs.starfarer.api.impl.campaign.intel.bases.LuddicPathCellsIntel.createSmallDescription"
     },
     {
@@ -19855,7 +19855,7 @@
         "key": "starfarer.api.jar#002903",
         "original": "Multiple planned attacks against various industrial, military, and civilian targets were averted by the local security forces.",
         "translation": "当地安保成功阻止了针对各种工业，军事和民用目标的多起有预谋的袭击。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000262#method_000723\n原始名：com.fs.starfarer.api.impl.campaign.intel.bases.LuddicPathCellsIntel.createSmallDescription"
     },
     {
@@ -24412,7 +24412,7 @@
         "key": "starfarer.api.jar#003562",
         "original": "You've convinced Tri-Tachyon to stop attacking your interests",
         "translation": "你说服 速子科技 不再攻击你的资产",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000379#method_000933\n原始名：com.fs.starfarer.api.impl.campaign.intel.events.ttcr.TriTachyonCommerceRaiding.addBulletPoints"
     },
     {
@@ -38580,7 +38580,7 @@
         "key": "starfarer.api.jar#005604",
         "original": "Your forces have suffered casualties during the raid.",
         "translation": "你的部队在劫掠中遭受了伤亡。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000568#method_001492\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.salvage.MarketCMD.raidConfirm"
     },
     {
@@ -39602,7 +39602,7 @@
         "key": "starfarer.api.jar#005750",
         "original": "Once the operation is completed, the wormhole will take about half a cycle to stabilize, before it can be used.",
         "translation": "行动完成后，虫洞需要大约 半个星历年 才能稳定并被使用。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000575#method_001514\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.salvage.Objectives$2.recreateTextPanel"
     },
     {
@@ -45020,7 +45020,7 @@
         "key": "starfarer.api.jar#006538",
         "original": "% peak operating time if frigate, ",
         "translation": "% 峰值时间 (自身为护卫舰时)，",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000853#method_001869\n原始名：com.fs.starfarer.api.impl.campaign.skills.WolfpackTactics$Level1A.getEffectDescription"
     },
     {
@@ -51565,98 +51565,98 @@
         "key": "starfarer.api.jar#007479",
         "original": "Target: ",
         "translation": "目标: ",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000480#method_001266\n原始名：com.fs.starfarer.api.impl.campaign.missions.cb.BaseCustomBounty.callAction"
     },
     {
         "key": "starfarer.api.jar#007480",
         "original": "not a gas giant",
         "translation": "非气态巨行星",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000994#<clinit>\n原始名：com.fs.starfarer.api.impl.campaign.econ.impl.ItemEffectsRepo.<clinit>"
     },
     {
         "key": "starfarer.api.jar#007481",
         "original": "not habitable",
         "translation": "不宜居住",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000994#<clinit>\n原始名：com.fs.starfarer.api.impl.campaign.econ.impl.ItemEffectsRepo.<clinit>"
     },
     {
         "key": "starfarer.api.jar#007482",
         "original": "habitable",
         "translation": "宜居",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000994#<clinit>\n原始名：com.fs.starfarer.api.impl.campaign.econ.impl.ItemEffectsRepo.<clinit>"
     },
     {
         "key": "starfarer.api.jar#007483",
         "original": "gas giant",
         "translation": "气态巨行星",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000994#<clinit>\n原始名：com.fs.starfarer.api.impl.campaign.econ.impl.ItemEffectsRepo.<clinit>"
     },
     {
         "key": "starfarer.api.jar#007484",
         "original": "no atmosphere",
         "translation": "没有大气层",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000994#<clinit>\n原始名：com.fs.starfarer.api.impl.campaign.econ.impl.ItemEffectsRepo.<clinit>"
     },
     {
         "key": "starfarer.api.jar#007485",
         "original": "no extreme weather",
         "translation": "没有极端气候",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000994#<clinit>\n原始名：com.fs.starfarer.api.impl.campaign.econ.impl.ItemEffectsRepo.<clinit>"
     },
     {
         "key": "starfarer.api.jar#007486",
         "original": "no extreme tectonic activity",
         "translation": "没有极端构造活动性",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000994#<clinit>\n原始名：com.fs.starfarer.api.impl.campaign.econ.impl.ItemEffectsRepo.<clinit>"
     },
     {
         "key": "starfarer.api.jar#007487",
         "original": "no transplutonic ore deposits",
         "translation": "无稀有矿石矿床",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000994#<clinit>\n原始名：com.fs.starfarer.api.impl.campaign.econ.impl.ItemEffectsRepo.<clinit>"
     },
     {
         "key": "starfarer.api.jar#007488",
         "original": "no volatiles deposits",
         "translation": "无挥发物储量",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000994#<clinit>\n原始名：com.fs.starfarer.api.impl.campaign.econ.impl.ItemEffectsRepo.<clinit>"
     },
     {
         "key": "starfarer.api.jar#007489",
         "original": "hot or extreme heat",
         "translation": "炎热或极端炎热",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000994#<clinit>\n原始名：com.fs.starfarer.api.impl.campaign.econ.impl.ItemEffectsRepo.<clinit>"
     },
     {
         "key": "starfarer.api.jar#007490",
         "original": "cold or extreme cold",
         "translation": "寒冷或极端寒冷",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000994#<clinit>\n原始名：com.fs.starfarer.api.impl.campaign.econ.impl.ItemEffectsRepo.<clinit>"
     },
     {
         "key": "starfarer.api.jar#007491",
         "original": "coronal hypershunt within ",
         "translation": "星冕分流器在 ",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000994#<clinit>\n原始名：com.fs.starfarer.api.impl.campaign.econ.impl.ItemEffectsRepo.<clinit>"
     },
     {
         "key": "starfarer.api.jar#007492",
         "original": " light-years",
         "translation": " 光年以内",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000994#<clinit>\n原始名：com.fs.starfarer.api.impl.campaign.econ.impl.ItemEffectsRepo.<clinit>"
     },
     {

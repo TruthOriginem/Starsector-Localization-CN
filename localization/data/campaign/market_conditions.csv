@@ -104,7 +104,7 @@ AI 管理员 (隐藏),ai_core_admin,,,TRUE,com.fs.starfarer.api.impl.campaign.ec
 ,,,,,,,,
 ,,,,,,,,
 构造活动性,tectonic_activity,,TRUE,,com.fs.starfarer.api.impl.campaign.econ.BaseHazardCondition,$market 的地壳很不稳定且容易发生剧烈地震。因此任何结构都需经过特殊加固，且任何开挖都要冒着很大的风险。,graphics/icons/markets/tectonic.png,26
-Extreme Tectonic Activity,extreme_tectonic_activity,,TRUE,,com.fs.starfarer.api.impl.campaign.econ.BaseHazardCondition,$Market 的地表长期经受着极端地震与火山爆发等灾难性事件的蹂躏。任何操作都需格外谨慎，并需要遍地铺设警报系统以起预防作用。即便如此，这里的建筑均无法长时维持存在。,graphics/icons/markets/tectonic_extreme.png,26
+极端构造活动性,extreme_tectonic_activity,,TRUE,,com.fs.starfarer.api.impl.campaign.econ.BaseHazardCondition,$Market 的地表长期经受着极端地震与火山爆发等灾难性事件的蹂躏。任何操作都需格外谨慎，并需要遍地铺设警报系统以起预防作用。即便如此，这里的建筑均无法长时维持存在。,graphics/icons/markets/tectonic_extreme.png,26
 ,,,,,,,,
 ,,,,,,,,
 没有大气层,no_atmosphere,,TRUE,,com.fs.starfarer.api.impl.campaign.econ.BaseHazardCondition,因 $market 不存在任何大气层，所以该行星就暴露在各种陨石辐射等恶劣的太空环境中。,graphics/icons/markets/atmosphere_none.png,27

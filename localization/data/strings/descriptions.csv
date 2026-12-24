@@ -657,11 +657,11 @@ capture,ACTION_TOOLTIP,"命令你的舰队占领这个目标。
 系统将根据目标周边的敌军派遣足够的舰船。
 
 一旦成功占领目标，这个命令将被变更为 ""控制""。",占领,,,,
-control,ACTION_TOOLTIP,"Order your fleet to retain control of this objective.
+control,ACTION_TOOLTIP,"命令你的舰队保持对目标的控制。
 
-Enough ships will be assigned to match enemy forces in the vicinity, but no ships will be assigned if there is no enemy presence.
+系统将根据目标周围的敌军规模派遣足够的舰船，若周围没有敌人存在，将不会指派任何舰船。
 
-If the objective is lost, this assignment changes to ""Capture"".",控制,,,,
+如果目标被敌军占领，那么这个命令将自动变更为 ""占领""。",控制,,,,
 assault,ACTION_TOOLTIP,"命令你的舰队突击这个目标。
 
 不管目标附近是否存在敌军，都会将大量舰船派遣至目标处。
@@ -793,7 +793,7 @@ drone_station_mid,SHIP_SYSTEM,环绕着空间站的防御无人机。,,环绕着
 drone_station_high,SHIP_SYSTEM,环绕着空间站的防御无人机。,,环绕着空间站的防御无人机。,,,
 entropyamplifier,SHIP_SYSTEM,"Temporarily increases the damage taken by the target ship. Generates a large amount of flux when used.
 
-The duration of the effect is in the reference frame of the source ship; if it phases or otherwise experiences an altered time rate, the duration of the effect will be likewise affected for outside observers.",进攻,Increases the damage taken by the target ship. Generates a large amount of flux when used.,,The target ship takes {{30%}} more damage from all sources.,
+The duration of the effect is in the reference frame of the source ship; if it phases or otherwise experiences an altered time rate, the duration of the effect will be likewise affected for outside observers.",进攻,Increases the damage taken by the target ship. Generates a large amount of flux when used.,,目标舰船受到的伤害提高 {{30%}}。,
 interdictor,SHIP_SYSTEM,"干扰目标舰船的驱动场，瘫痪部分引擎。
 
 通常来说它难以直接让一艘引擎全功率输出的舰船直接熄火，但对引擎数量极少的舰船来说也非没有可能，毕竟它至少可以瘫痪一个引擎。",进攻,干扰目标舰船的驱动场，瘫痪部分引擎。,,,
@@ -868,7 +868,7 @@ fragment_volley,SHIP_SYSTEM,提高非 PD 类 碎片武器 的射程与射速。,
 construction_swarm,SHIP_SYSTEM,部署一支工程集群，该集群将构建一个新的威胁单元。,特殊,部署一支工程集群，该集群将构建一个新的威胁单元。降低舰船战备值 (CR)。,,根据将要建造的集群单元尺寸与类型，降低该舰船的战备值。新制造的单位也会消耗部署点数。,
 convulsive_lunge,SHIP_SYSTEM,该 具象化身 疾速穿梭于正常空间，远离危险，抑或追逐猎物。,机动,该 具象化身 疾速穿梭于正常空间，远离危险，抑或追逐猎物。,,,
 darkened_gaze,SHIP_SYSTEM,"""目光所及，尽是荒芜。""",进攻,"""目光所及，尽是荒芜。""",,,
-tenebrous_expulsion,SHIP_SYSTEM,该投影释放出大量渊幕基质，干扰瞄准系统并阻断射击线路，随后迅速退至屏障后方。,Defensive,该投影释放出大量渊幕基质，干扰瞄准系统并阻断射击线路，随后迅速退至屏障后方。,,,
+tenebrous_expulsion,SHIP_SYSTEM,该投影释放出大量渊幕基质，干扰瞄准系统并阻断射击线路，随后迅速退至屏障后方。,防御,该投影释放出大量渊幕基质，干扰瞄准系统并阻断射击线路，随后迅速退至屏障后方。,,,
 shrouded_vortex,SHIP_SYSTEM,该涡流在正常空间中移动，沿局部时空曲率运行，并逐渐失稳。失稳时，涡流会发生爆炸，对其周围区域造成巨额伤害。,特殊,该涡流在正常空间中移动，沿局部时空曲率运行，并逐渐失稳。失稳时，涡流会发生爆炸，在一片较大区域内造成 2000 能量伤害。,2000 能量伤害,,
 stable_location,CUSTOM,空无一物的开阔区域，这处不显眼的地方是本星系超波场影响幅度最小的位置。相对较少的干扰使得它非常适合用于放置各种利用超波技术的设施。,,,,,
 comm_relay,CUSTOM,一项主要用于边境的人之领时代技术，该超波通信阵列能以超光速在星系间传输和接受数据。由于适合用于 FTL 信息传输的快速脉冲超波已被证实会破坏 DNA，因此它们一般都建立于远离栖息地的偏远位置。,,,,,
@@ -1078,7 +1078,7 @@ Demilitarized hulls were sold and converted into mobile industrial platforms for
 After the Collapse, Mora hulls were re-militarized almost suspiciously rapidly by factions that did not possess dedicated fleet carriers. Today they are an anvil upon which many an unwary Pirate warlord is broken.",,,,,
 accretion,TERRAIN,一条由岩石、尘埃和气体组成的河流，不断地向内旋转着走向消亡。,,,,,
 planet_gelan,CUSTOM,相对比较庞大的行星。由于其环绕恒星的轨道半径较小，恒星风吹走了此地的轻元素，只剩下二氧化碳和二氧化硫。满是有毒气体的大气产生了无法控制的温室效应，与极高重力一同产生的作用，让此地的地表环境变得极为恶劣。,,,,,
-planet_mairaath,CUSTOM,"Mairaath was devastated by a coordinated Luddic Path operation in cycle 82 which turned its awesome orbital station-cities into weapons thrown against the fantastically terraformed surface. What remains is a charred and broken world, the carefully nurtured weather patterns of the great Mayasurian terraforming cabal transformed into nightmarish storms that circle the globe, forever stirring the ashes of a murdered world.",,即使经历如此灾变，人类依然顽强地生活在 Mairaath 的地表。宏伟的城市如今仅剩残躯，幸存者挤在废墟中，躲避无休止的风暴。,,,
+planet_mairaath,CUSTOM,星历 82 年，Mairaath 在 卢德左径 发起的协同作战行动中沦为焦土。这些狂信徒将 Mairaath 精美绝伦的轨道城市空间站化作武器，砸向了它经过梦幻般精密的地貌改造后的地表。如今这里只剩下满目疮痍。曾被 Mayasura 地貌改造集团 精心调整过的气候模式，演变成了梦魇般的风暴席卷全球，永无止境地在这颗惨遭蹂躏的星球上搅动着它的骨灰。,,即使经历如此灾变，人类依然顽强地生活在 Mairaath 的地表。宏伟的城市如今仅剩残躯，幸存者挤在废墟中，躲避无休止的风暴。,,,
 derelict_probe,CUSTOM,这是人之领曾向银河系发射了成千上万艘的无人舰船探测器，它是其中之一的案例，主要用于寻找可利用的资源和可供殖民的星球，并探索未知星域。某些变体是由自动化勘探母舰制造而成的。这个样本似乎已处于休眠状态；而它的外壳不止被微撞击弄得坑坑洼洼，还出现了因遭受骇人的辐射灼烧所留下的虹彩。这艘探测器的制造时间也许可以追溯到千年以前。,,,,,
 derelict_surveyship,CUSTOM,在人之领某一次大拓展热潮中被制造出来的勘探舰。成千上万艘类似的舰船被一波接一波地派出，其中一部分独立航行，而另一部分则步着无人探测器们的后尘随自动化勘探母舰出航，抑或是由勘探母舰后续建造。这艘废船显然已经失去运行能力，被带电粒子与星际尘埃的高速冲击蹂躏了数个世纪。,,,,,
 derelict_mothership,CUSTOM,具有传奇色彩的勘探母舰，这艘沉默的全自动舰船是 人之领 用于探索与殖民的重要工具。这种勘探母舰本质上是一种冯·诺依曼探测器，其内置的自动锻造设施还可以制造小型无人探测器，并具有自动补充任务所需耗材的能力。如今这艘为 人之领 服务了数个世纪的母舰早已被烧蚀磨损，只留下一副巨大的残骸漂浮在宇宙之中。,,,,,
@@ -1206,7 +1206,7 @@ survey_data_5,RESOURCE,"这台 TriPad 包含了一个最新的调查数据库，
 这项调查数据描述了一颗极为特殊的星球，其潜在价值能让星域中任何大型势力都为之疯狂。",,,,,
 planet_ancyra,CUSTOM,一个干燥、古老的星球，其磁场微弱，太阳风已经刮走了此地地表的大部分挥发物。有证据表明，Ancyra 曾经很可能被温暖的浅海所覆盖：地表上盐化的沙丘、奇特的塔状结晶二氧化硅，还有一些充满盐分的含水层，被人类定居者开采利用着。,,Ancyra 的经济由霸主的后勤体系主导着。这个轻工业综合体在军事合同的基础上发展起来，如今兼具着相应规模和合法地位，从而在霸主核心疆域的民用商业网络中取得了可观的市场拓展。,,,
 station_ancyra,CUSTOM,Ancyra 空间站是一座曾经隶属于过去 人之领 英仙座星域殖民项目的堡垒。其外部装甲板经历了长久的维修与更换过后，已经无法确认到底还有没有原装的部分。比起舒适，这座设施更像是散发着一种早已衰落的威严气息。,,"募兵的全息影像迎接着往来的太空访客 —— ""加入海军，游历星域！"" 标语背后金属隔墙上有粉刷过的痕迹，暗示着这里有条戏谑涂鸦续写被维护无人机清理掉了。",,,
-station_derinkuyu,CUSTOM,Derinkuyu Station was built post-collapse on the superstructure of maintenance gantries intended for Atlas-class freighters. These were welded together and boosted out of Ancyra's orbit then stabilized in the Galatian asteroid belt to serve as a base for mining operations. A recent lapse in public order involving the 'long walk' of the governing Hegemony colonel has seen control devolve to a loosely organized council of rogue miners.,,Derinkuyu 从来都不是一个会让访客宾至如归的空间站，到处都能瞥见崭新的应急船体密封板，矿工和轻装的 地方安全部 民兵一边交换着眼神、一边用怀疑的目光审视着外来者。,,,
+station_derinkuyu,CUSTOM,"Derinkuyu 采矿空间站是在大崩塌后以专用于维修阿特拉斯-级货舰的巨型龙门架的上层结构为基础建成的。这些龙门架被焊接在一起后，机动脱离了 Ancyra 的轨道，在 Galatia 的小行星带上稳定下来，作为采矿作业的基地。近期，一场牵涉到主管部门霸主上校 ""出去散步"" 的治安风波，导致此地的控制权落入一个由脱管矿工组成的松散议会手中。",,Derinkuyu 从来都不是一个会让访客宾至如归的空间站，到处都能瞥见崭新的应急船体密封板，矿工和轻装的 地方安全部 民兵一边交换着眼神、一边用怀疑的目光审视着外来者。,,,
 station_galatia_academy,CUSTOM,作为英仙座星域中最古老且最具名望的独立学府，Galatia 学院是大崩塌后，少数仅存的核心世界学院中的翘楚。其中，院长和其嫡系下属的力量尤为强大，通过与历届毕业生之间深厚的关系网络，他们直接影响着新进学员 —— 不是顶尖人才便是身缠万贯 —— 与各界顶尖科研进度与方向。,,,,,
 cobra,SHIP,"The Cobra design was initiated not long before the Collapse, born of a speculative project to mount a reaper torpedo launcher on a fighter chassis.  
 
@@ -1490,8 +1490,8 @@ protest,GALLERY,抗议,宪兵队稳步推进，突破了抗议者的人墙。电
 raid_prepare,GALLERY,预备劫掠,每个小队都严阵以待，精准而致命。一旦破障炸药炸开入口，尘土、碎石与武器开火时枪焰将交织成翻腾的风暴，将炼狱倾泻而出。,,,,
 raid_valuables_result,GALLERY,劫掠珍宝,透过厚重的装甲都能感受到亚音速撞击的沉闷声音。是破障炸药。当陆战队员们最终突破保险库本体时，伴随的是足以淹没一切的声光冲击。未穿戴防护装备的人根本无法承受这种感官侵袭 —— 他们瞬间失明，陷入休克。,,,,
 raid_disrupt_result,GALLERY,扰乱式劫掠,此次劫掠的成败将在几分钟的混乱中决定。整个半球的通信频道都充斥着静电杂音；在杂波与干扰信号形成的云层中，唯有定向中继器能穿透这股电磁风暴。伤亡报告不断传来，舰桥显示屏上的数据泛红，将整个舱室都笼罩在一片血色光晕之中。,,,,
-raid_covert_result,GALLERY,秘密劫掠,"The marine squads withdrew, leaving broken bulkheads and blaring alarms amid the sporadic return-fire. The MuniSec were still mobilizing to lock down the port when the last raider shuttle lifted. Its jets kicked up dust that mixed with the leaking atmo.",,,,
-kazeron,GALLERY,Kazeron,"Kazeron was rich in exotic metals, the former core of a gas giant blasted away in an ancient celestial catastrophe. Its industrial base, built to feed the Domain's Persean frontier heavy machinery and terraforming plant, was quickly adapted to build a warfleet which gave pause to the XIV Battlegroup.",,,,
+raid_covert_result,GALLERY,秘密劫掠,陆战队撤离了，留下破损的舱壁与刺耳的警报声，零星的还击火力仍在其间回荡。当袭击者的最后一架穿梭机升空时，地方安全部 仍在紧急动员，试图封锁港口。穿梭机的喷射引擎扬起尘土，与泄漏的空气交织在一起。,,,,
+kazeron,GALLERY,Kazeron,Kazeron 拥有大量稀有金属，这座星球本是某颗气态巨行星的核心 —— 在一场远古天体灾难中，这颗气态巨行星的外层被摧毁殆尽，仅留下核心部分。其工业体系最初为提供 人之领 在 英仙座星域边境 的重型机械与地形改造设备而建造，后被迅速改造用于建造舰队，这支舰队的实力之强，连 第十四战斗群 都不得不慎重对待。,,,,
 fikenhild,GALLERY,Fikenhild,这颗小型海洋行星是 Westernesse 星系的政治中心、Westernesse 国王的朝廷、英仙座联盟的代表驻地之一。漂浮于 Fikenhild 海洋之上的巨型生态都市群永远繁华喧嚣，坐落着多家广为人知的全息娱乐工作室。,,,,
 ilm,GALLERY,Ilm,这不仅仅是一个公司城，更是一个公司操控的政权，它拥有轨道安全平台，还能通过遥控从破碎的地壳中掠夺矿产资源。Ilm 被一个半军事化公司的董事会所操纵，而且投资者的身份并未公开，但目前最合理的猜测是 英仙座联盟 与 速子科技 资本的混合。,,,,
 teahouse,GALLERY,卢德茶馆,一名惩戒团的彪形大汉瞪着每一个进店的人。要不是能为开展圣战提供有利的交易渠道，他们随时都可以取缔掉这样一个兼任地下酒吧的茶馆。在这昏暗压抑且拥挤不堪的地方里，因不屑使用现代酶制香皂而产生的独特体臭四处弥漫，与毒品烟雾和廉价烈酒的恶臭争奇斗艳。,,,,

@@ -17,11 +17,11 @@ name,id,tier,rarity,tech/manufacturer,tags,uiTags,base value,unlocked,hidden,hid
 降低 {%s} 战斗中因船体结构受损而造成的船员伤亡。",提高舰船结构值，降低船员伤亡。,将减免船员伤亡的效果提高至 {%s}。,graphics/hullmods/blast_doors.png
 机库改装,converted_hangar,1,,,"special, non_phase, merc, standard",战机,5000,,,,0,10,10,10,com.fs.starfarer.api.impl.hullmods.ConvertedHangar,<Tooltip created in script>,给非航母舰船提供临时战机甲板。,提高战机整备率的恢复速度，巡洋舰提高 {%s}，主力舰提高 {%s}。对驱逐舰无效。,graphics/hullmods/converted_hangar.png
 战机甲板改装,converted_fighterbay,0,,,"req_spaceport, special, non_phase, standard","战机, 后勤, 需要船坞",3000,,,,2,4,6,10,data.hullmods.ConvertedFighterBay,将该舰内置战机的战机甲板改造为临时的货舱，提高该舰 {%s} 的货舱容量。每移除一个战机甲板就会降低 {%s} 最低船员需求，最多可降低 {%s} 船员需求。,将内置的战机甲板改为临时货舱。,每个战机甲板每月维护费用降低 {%s}。,graphics/hullmods/converted_fighter_bay.png
-专注型目标锁定核心,dedicated_targeting_core,0,,,"offensive, merc, standard",武器,2500,TRUE,,,0,0,15,25,data.hullmods.DedicatedTargetingCore,"Increases the range of ballistic and energy weapons by %s/%s for cruisers/capital ships.
+专注型目标锁定核心,dedicated_targeting_core,0,,,"offensive, merc, standard",武器,2500,TRUE,,,0,0,15,25,data.hullmods.DedicatedTargetingCore,"提高实弹和能量武器射程，巡洋舰提高 {%s}，主力舰提高 {%s}。
 
-Cannot be installed on a frigate or a destroyer, and cannot work in conjunction with Integrated Targeting Unit.
+不能安装在护卫和驱逐上，不兼容于目标定位系统。
 
-Most combat ships install either an Integrated Targeting Unit or a Dedicated Targeting Core, with the exception of more specialized variants.",提高实弹和能量武器的射程。,巡洋舰射程增益提高至 {%s}，主力舰射程增益提高至 {%s}。,graphics/hullmods/targeting_core.png
+除了一些特化的装配，绝大多数战斗舰船都会选择安装目标定位系统或专注型目标锁定核心。",提高实弹和能量武器的射程。,巡洋舰射程增益提高至 {%s}，主力舰射程增益提高至 {%s}。,graphics/hullmods/targeting_core.png
 护航定位阵列,defensive_targeting_array,2,,,"special, merc, standard",战机,3000,,,,2,4,6,10,com.fs.starfarer.api.impl.hullmods.DefensiveTargetingArray,"修改标准战斗机通讯链路，转而为战机提供短程目标定位数据。
 
 增加战机对导弹和敌机造成的伤害 {%s}，但致使战机无法远离战舰周边区域。",增加战机针对导弹与其他战机的伤害，将战机的出击范围降至零。,该舰战机的实弹和能量武器射程提高 {%s} 单位。,graphics/hullmods/defensive_targeting_array.png
@@ -56,9 +56,9 @@ Most combat ships install either an Integrated Targeting Unit or a Dedicated Tar
 #Point Defense Integration,pdintegration,3,,,"defensive, merc","Weapons, Defenses",10000,,,,12,15,18,24,com.fs.starfarer.api.impl.hullmods.PDIntegration,"Reduces the ordnance point cost of small point-defense weapons by %s. The cost reduction only affects weapons that have PD capability as a feature of the weapon itself, and not when it's gained through other means such as from a hullmod.
 
 In addition, all point-defense weapons deal %s more damage to all targets.","Reduces ordnance point cost of small PD weapons, increases all PD damage.",,graphics/hullmods/integrated_point_defense_ai.png
-目标定位系统,targetingunit,3,,,"offensive, merc, standard",武器,10000,,,,4,8,15,25,data.hullmods.IntegratedTargetingUnit,"Extends the range of ballistic and energy weapons by %s/%s/%s/%s, depending on hull size. Cannot work in conjunction with Dedicated Targeting Core.
+目标定位系统,targetingunit,3,,,"offensive, merc, standard",武器,10000,,,,4,8,15,25,data.hullmods.IntegratedTargetingUnit,"根据船体级别，提高实弹和能量武器 {%s}/{%s}/{%s}/{%s} 射程。不兼容于专注型目标锁定核心。
 
-Most combat ships install either an Integrated Targeting Unit or a Dedicated Targeting Core, with the exception of more specialized variants.",提高武器射程，越大的舰船收益越大。,,graphics/hullmods/integrated_targeting_unit.png
+除了一些特化的装配，绝大多数战斗舰船都会选择安装 目标定位系统 或 专注型目标锁定核心。",提高武器射程，越大的舰船收益越大。,,graphics/hullmods/integrated_targeting_unit.png
 导航中继器,nav_relay,2,,,"engines, special, merc, standard","引擎, 支援",5000,,,,10,15,20,25,com.fs.starfarer.api.impl.hullmods.NavRelay,"当部署于战斗中时，根据船体级别，提高 {%s}/{%s}/{%s}/{%s} 导航效率。
 
 导航效率会提高你所部署舰船的最高航速。",提高已部署的舰船在战斗时的最高航速。,,graphics/hullmods/nav_relay.png

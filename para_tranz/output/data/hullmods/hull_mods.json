@@ -843,7 +843,7 @@
         "key": "hull_mods.csv#dedicated_targeting_core$desc",
         "original": "Increases the range of ballistic and energy weapons by %s/%s for cruisers/capital ships.\n\nCannot be installed on a frigate or a destroyer, and cannot work in conjunction with Integrated Targeting Unit.\n\nMost combat ships install either an Integrated Targeting Unit or a Dedicated Targeting Core, with the exception of more specialized variants.",
         "translation": "提高实弹和能量武器射程，巡洋舰提高 {%s}，主力舰提高 {%s}。\n\n不能安装在护卫和驱逐上，不兼容于目标定位系统。\n\n除了一些特化的装配，绝大多数战斗舰船都会选择安装目标定位系统或专注型目标锁定核心。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：hull_mods.csv\n行：00013"
     },
     {
@@ -3125,7 +3125,7 @@
         "key": "hull_mods.csv#targetingunit$desc",
         "original": "Extends the range of ballistic and energy weapons by %s/%s/%s/%s, depending on hull size. Cannot work in conjunction with Dedicated Targeting Core.\n\nMost combat ships install either an Integrated Targeting Unit or a Dedicated Targeting Core, with the exception of more specialized variants.",
         "translation": "根据船体级别，提高实弹和能量武器 {%s}/{%s}/{%s}/{%s} 射程。不兼容于专注型目标锁定核心。\n\n除了一些特化的装配，绝大多数战斗舰船都会选择安装 目标定位系统 或 专注型目标锁定核心。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：hull_mods.csv\n行：00034"
     },
     {

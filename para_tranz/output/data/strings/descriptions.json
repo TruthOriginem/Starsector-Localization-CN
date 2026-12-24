@@ -1116,7 +1116,7 @@
         "key": "descriptions.csv#('control', 'ACTION_TOOLTIP')$text1",
         "original": "Order your fleet to retain control of this objective.\n\nEnough ships will be assigned to match enemy forces in the vicinity, but no ships will be assigned if there is no enemy presence.\n\nIf the objective is lost, this assignment changes to \"Capture\".",
         "translation": "命令你的舰队保持对目标的控制。\n\n系统将根据目标周围的敌军规模派遣足够的舰船，若周围没有敌人存在，将不会指派任何舰船。\n\n如果目标被敌军占领，那么这个命令将自动变更为 \"占领\"。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00200"
     },
     {
@@ -2116,8 +2116,8 @@
     {
         "key": "descriptions.csv#('entropyamplifier', 'SHIP_SYSTEM')$text5",
         "original": "The target ship takes {{30%}} more damage from all sources.",
-        "translation": "目标舰船受到的伤害提高 {{30%}}}。",
-        "stage": 0,
+        "translation": "目标舰船受到的伤害提高 {{30%}}。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00290"
     },
     {
@@ -3580,7 +3580,7 @@
         "key": "descriptions.csv#('kazeron', 'GALLERY')$text2",
         "original": "Kazeron was rich in exotic metals, the former core of a gas giant blasted away in an ancient celestial catastrophe. Its industrial base, built to feed the Domain's Persean frontier heavy machinery and terraforming plant, was quickly adapted to build a warfleet which gave pause to the XIV Battlegroup.",
         "translation": "Kazeron 拥有大量稀有金属，这座星球本是某颗气态巨行星的核心 —— 在一场远古天体灾难中，这颗气态巨行星的外层被摧毁殆尽，仅留下核心部分。其工业体系最初为提供 人之领 在 英仙座星域边境 的重型机械与地形改造设备而建造，后被迅速改造用于建造舰队，这支舰队的实力之强，连 第十四战斗群 都不得不慎重对待。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00699"
     },
     {
@@ -5505,7 +5505,7 @@
         "key": "descriptions.csv#('planet_mairaath', 'CUSTOM')$text1",
         "original": "Mairaath was devastated by a coordinated Luddic Path operation in cycle 82 which turned its awesome orbital station-cities into weapons thrown against the fantastically terraformed surface. What remains is a charred and broken world, the carefully nurtured weather patterns of the great Mayasurian terraforming cabal transformed into nightmarish storms that circle the globe, forever stirring the ashes of a murdered world.",
         "translation": "星历 82 年，Mairaath 在 卢德左径 发起的协同作战行动中沦为焦土。这些狂信徒将 Mairaath 精美绝伦的轨道城市空间站化作武器，砸向了它经过梦幻般精密的地貌改造后的地表。如今这里只剩下满目疮痍。曾被 Mayasura 地貌改造集团 精心调整过的气候模式，演变成了梦魇般的风暴席卷全球，永无止境地在这颗惨遭蹂躏的星球上搅动着它的骨灰。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00489"
     },
     {
@@ -6240,7 +6240,7 @@
         "key": "descriptions.csv#('raid_covert_result', 'GALLERY')$text2",
         "original": "The marine squads withdrew, leaving broken bulkheads and blaring alarms amid the sporadic return-fire. The MuniSec were still mobilizing to lock down the port when the last raider shuttle lifted. Its jets kicked up dust that mixed with the leaking atmo.",
         "translation": "陆战队撤离了，留下破损的舱壁与刺耳的警报声，零星的还击火力仍在其间回荡。当袭击者的最后一架穿梭机升空时，地方安全部 仍在紧急动员，试图封锁港口。穿梭机的喷射引擎扬起尘土，与泄漏的空气交织在一起。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00698"
     },
     {
@@ -7668,7 +7668,7 @@
         "key": "descriptions.csv#('station_derinkuyu', 'CUSTOM')$text1",
         "original": "Derinkuyu Station was built post-collapse on the superstructure of maintenance gantries intended for Atlas-class freighters. These were welded together and boosted out of Ancyra's orbit then stabilized in the Galatian asteroid belt to serve as a base for mining operations. A recent lapse in public order involving the 'long walk' of the governing Hegemony colonel has seen control devolve to a loosely organized council of rogue miners.",
         "translation": "Derinkuyu 采矿空间站是在大崩塌后以专用于维修阿特拉斯-级货舰的巨型龙门架的上层结构为基础建成的。这些龙门架被焊接在一起后，机动脱离了 Ancyra 的轨道，在 Galatia 的小行星带上稳定下来，作为采矿作业的基地。近期，一场牵涉到主管部门霸主上校 \"出去散步\" 的治安风波，导致此地的控制权落入一个由脱管矿工组成的松散议会手中。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00568"
     },
     {
@@ -8221,7 +8221,7 @@
         "key": "descriptions.csv#('tenebrous_expulsion', 'SHIP_SYSTEM')$text2",
         "original": "Defensive",
         "translation": "防御",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00339"
     },
     {
