@@ -2096,7 +2096,7 @@
         "key": "descriptions.csv#('entropyamplifier', 'SHIP_SYSTEM')$text1",
         "original": "Temporarily increases the damage taken by the target ship. Generates a large amount of flux when used.\n\nThe duration of the effect is in the reference frame of the source ship; if it phases or otherwise experiences an altered time rate, the duration of the effect will be likewise affected for outside observers.",
         "translation": "暂时增加目标舰船受到的伤害。使用时产生大量幅能。\n\n效果的持续时间基于施加方的状态。如果施加方进入相位或以其他形式改变了时间流速，那么对于外界观察者来说，效果的持续时间也会随之变动。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00290"
     },
     {
@@ -2110,7 +2110,7 @@
         "key": "descriptions.csv#('entropyamplifier', 'SHIP_SYSTEM')$text3",
         "original": "Increases the damage taken by the target ship. Generates a large amount of flux when used.",
         "translation": "暂时增加目标舰船受到的伤害，使用时产生大量幅能。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00290"
     },
     {
@@ -8286,13 +8286,6 @@
         "translation": "未知条目\n\n请注册您的速子科技数据平板以获得最新资讯与功能升级。",
         "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00611"
-    },
-    {
-        "key": "descriptions.csv#('test_station', 'CUSTOM')$text1",
-        "original": "An orbital station constructed as a custom campaign entity with a \"station\" tag.",
-        "translation": "一座轨道空间站，作为战役中的自定义实体而构建，带有 \"空间站\" 标签。",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00348"
     },
     {
         "key": "descriptions.csv#('thunder', 'SHIP')$text1",

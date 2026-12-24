@@ -791,9 +791,9 @@ star_white,PLANET,对于大多数恒星而言，这是终结的开端。这颗�
 drone_station_lt,SHIP_SYSTEM,环绕着空间站的防御无人机。,,环绕着空间站的防御无人机。,,,
 drone_station_mid,SHIP_SYSTEM,环绕着空间站的防御无人机。,,环绕着空间站的防御无人机。,,,
 drone_station_high,SHIP_SYSTEM,环绕着空间站的防御无人机。,,环绕着空间站的防御无人机。,,,
-entropyamplifier,SHIP_SYSTEM,"Temporarily increases the damage taken by the target ship. Generates a large amount of flux when used.
+entropyamplifier,SHIP_SYSTEM,"暂时增加目标舰船受到的伤害。使用时产生大量幅能。
 
-The duration of the effect is in the reference frame of the source ship; if it phases or otherwise experiences an altered time rate, the duration of the effect will be likewise affected for outside observers.",进攻,Increases the damage taken by the target ship. Generates a large amount of flux when used.,,目标舰船受到的伤害提高 {{30%}}。,
+效果的持续时间基于施加方的状态。如果施加方进入相位或以其他形式改变了时间流速，那么对于外界观察者来说，效果的持续时间也会随之变动。",进攻,暂时增加目标舰船受到的伤害，使用时产生大量幅能。,,目标舰船受到的伤害提高 {{30%}}。,
 interdictor,SHIP_SYSTEM,"干扰目标舰船的驱动场，瘫痪部分引擎。
 
 通常来说它难以直接让一艘引擎全功率输出的舰船直接熄火，但对引擎数量极少的舰船来说也非没有可能，毕竟它至少可以瘫痪一个引擎。",进攻,干扰目标舰船的驱动场，瘫痪部分引擎。,,,
@@ -877,7 +877,7 @@ sensor_array,CUSTOM,基于 人之领 技术建成的超高分辨率被动监测�
 sensor_array_makeshift,CUSTOM,采用时下尽可能最先进的技术而建成的临时传感器阵列，能被动监测整片星系，并为附近友军舰队提供实时数据。这将有助于增强舰队常规传感器的探测效果。,,,,,
 nav_buoy,CUSTOM,基于 人之领 技术建成的导航浮标，能被动监控整片星系内的超波场，能将计算后的导航信息传输给附近友方舰队。这将有助于增强舰队的航行效率。,,,,,
 nav_buoy_makeshift,CUSTOM,采用时下尽可能最先进的技术建成的导航浮标，能被动监控整片星系的超波场，并将计算好的数据传输给附近的友方舰队。虽然这些读数并不十分可靠，但仍有助于提高舰队动态驱动场的效力。,,,,,
-test_station,CUSTOM,"一座轨道空间站，作为战役中的自定义实体而构建，带有 ""空间站"" 标签。",,,,,
+test_station,CUSTOM,"An orbital station constructed as a custom campaign entity with a ""station"" tag.",,,,,
 barren-bombarded,PLANET,一颗没有生命迹象的岩质星球，满目疮痍的地表是它受陨石洗礼亿万年的见证。其紧贴着地表的大气稀薄得如同无物，因为没有显著的地磁场或地质运动。熔岩将布满深风化层的大地切开，并汇聚到远古留下的巨大陨石坑里，形成规模宏大的岩浆海洋。,,斑驳的行星地表在你下方转动着。浅色的风化层地表上布满了古老的撞击坑，而被深色熔岩海覆盖的区域虽然没这么多伤痕，但也在剧烈火山活动的杰作之下被撕得四分五裂。,,,
 irradiated,PLANET,贫瘠且备受致命辐射，这颗行星的表面没有任何生命迹象，致命的环境与可怕的放射源甚至能干扰特种作业机器的运作。任何愿意来此居住的疯子们都必须在极深的地底建立栖息地才得以维生。,,,,,
 planet_jangala,CUSTOM,"作为 Corvus 星系的瑰宝，Jangala 不仅保有一个生机盎然的原始生物圈，其行星上时常被巨型风暴所遮蔽着的农场与海洋，还产出着大量的有机物、食品和奇异的外星生物原材料，并被大多数 卢德教会 的信徒誉为 ""神圣之地""。",,"Jangala 最初是一处异种生物研究中心兼旅游景点，但随着开发进度的加快，此地数百万平方公里的森林被夷为平地，并被遍布大型机械收割机的种植基地所替代。尽管如此，所有殖民者都必须佩戴生物过滤面罩并持续推进地表净化工程，且需要借助 Jangala 空间站的轨道射线焚烧疯长的本土丛林，以阻截其继续扩张。这颗行星并不是传言所描述的 ""人类天堂""。",,,

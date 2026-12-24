@@ -31,7 +31,7 @@ uv run --locked ss build
 `ordinary-site-delta.tsv` 记录普通位置变化，`ordinary-writes.tsv` 统计清单写入项，不把派生操作数另计为词条。
 
 普通词条的写入位置以[当前绑定](../para_tranz/jar_v3/bindings/)为准，指令序号只用于定位。
-[快照导入器](../para_tranz/jar_loader/v3_snapshot.py)核验后从写入清单排除 10 处仅保留历史的 OBF 绑定：交易行 ID 前缀 `buy:`、`sell:`，以及开发者变体编辑器入口和性格弹窗。交易显示动词、普通菜单和旧武器编组仍按各自绑定处理。
+[快照导入器](../para_tranz/jar_loader/v3_snapshot.py)核验后从写入清单排除 OBF 的四处交易行 ID 前缀 `buy:`、`sell:`。开发者专用界面和日志不纳入当前绑定。交易显示动词、普通菜单和旧武器编组仍按各自绑定处理。
 [编号账本](../para_tranz/jar_v3/numbering/)中的退役号永久保留、不再分配。
 已退役用途转为普通写入时，可承接历史译文和评论，但须另用有效稳定键。
 

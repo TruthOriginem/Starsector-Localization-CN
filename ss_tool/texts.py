@@ -12,6 +12,7 @@ from para_tranz.txt_loader.txt_file import TxtFile
 from para_tranz.utils.util import DataFile, String
 from para_tranz.values import has_translation
 from ss_tool import text_rules
+from ss_tool.exclusions import EXCLUDED
 
 
 def _mapping(repo):
@@ -138,14 +139,16 @@ def _entries(path):
     return result
 
 
-def _extracted(files):
+def _extracted(files, *, output=None):
     result = {}
     for obj in files:
         if isinstance(obj, JsonFile):
             for json_path, _, _, is_key in obj._iter_strings(obj._original_root):
                 obj._generate_key(json_path, is_key)
+        name = output or obj.path.with_suffix('.json').as_posix()
+        excluded = EXCLUDED.get(name, ())
         for entry in obj.get_strings():
-            if not entry.original:
+            if not entry.original or entry.key in excluded:
                 continue
             if entry.key in result:
                 raise ValueError(f'重复映射词条：{entry.key}')
@@ -159,7 +162,7 @@ def render_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
         raise ValueError('输出目录不能位于原版游戏目录中')
     # 构造 loader 时始终以原版作为译文基底，避免旧译文残留。
     for name, files in _group(repo, game, game / 'starsector-core').items():
-        expected = _extracted(files)
+        expected = _extracted(files, output=name)
         entries = _entries(snapshot / name)
         if expected.keys() != entries.keys():
             missing = sorted(expected.keys() - entries.keys())[:5]
@@ -186,7 +189,9 @@ def render_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
         for obj in files:
             if text_rules.prepare_render(obj, by_file[obj], entries, dest):
                 continue
-            obj.update_strings(by_file[obj], allow_empty=True)
+            # 整份 TXT 只对应一个键。被排除或原文为空时直接保留原版基底。
+            if by_file[obj] or not isinstance(obj, TxtFile):
+                obj.update_strings(by_file[obj], allow_empty=True)
             actual = {s.key: s.translation for s in obj.get_strings()}
             for entry in by_file[obj]:
                 rendered = (
@@ -215,7 +220,7 @@ def export_texts(
     if dest.resolve().is_relative_to(game.resolve()):
         raise ValueError('输出目录不能位于原版游戏目录中')
     for name, files in _group(repo, game, localization).items():
-        extracted = _extracted(files)
+        extracted = _extracted(files, output=name)
         old = _entries(snapshot / name)
         if extracted.keys() != old.keys():
             missing = sorted(extracted.keys() - old.keys())[:5]

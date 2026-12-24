@@ -1897,13 +1897,6 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000041#method_000064\n原始名：com.fs.starfarer.api.impl.SimulatorPluginImpl.getCategories"
     },
     {
-        "key": "starfarer.api.jar#000272",
-        "original": "DevMode stuff",
-        "translation": "DevMode 测试",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000041#method_000064\n原始名：com.fs.starfarer.api.impl.SimulatorPluginImpl.getCategories"
-    },
-    {
         "key": "starfarer.api.jar#000273",
         "original": "Custom",
         "translation": "收藏夹",
@@ -4949,13 +4942,6 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000063#<init>\n原始名：com.fs.starfarer.api.impl.campaign.HassleNPCScript$HassleParams.<init>"
     },
     {
-        "key": "starfarer.api.jar#000730",
-        "original": "(Can always be used in dev mode)",
-        "translation": " (始终可以在开发模式下使用) ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000064#method_000128\n原始名：com.fs.starfarer.api.impl.campaign.JumpPointInteractionDialogPluginImpl.createInitialOptions"
-    },
-    {
         "key": "starfarer.api.jar#000731",
         "original": "jump-point",
         "translation": "跳跃点",
@@ -5598,13 +5584,6 @@
         "translation": "离开",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000067#method_000139\n原始名：com.fs.starfarer.api.impl.campaign.NewGameDialogPluginImpl.init"
-    },
-    {
-        "key": "starfarer.api.jar#000825",
-        "original": "Level ",
-        "translation": "等级 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000068#method_000140\n原始名：com.fs.starfarer.api.impl.campaign.OfficerLevelupPluginImpl.main"
     },
     {
         "key": "starfarer.api.jar#000826",
@@ -11312,34 +11291,6 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000168#method_000385\n原始名：com.fs.starfarer.api.impl.campaign.events.FactionHostilityEvent.getTokenReplacements"
     },
     {
-        "key": "starfarer.api.jar#001666",
-        "original": "Starting hostility event: %s -> %s",
-        "translation": "从敌对事件：{%s} -> {%s}",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000168#method_000386\n原始名：com.fs.starfarer.api.impl.campaign.events.FactionHostilityEvent.startEvent"
-    },
-    {
-        "key": "starfarer.api.jar#001667",
-        "original": "Making factions hostile: %s -> %s",
-        "translation": "制造阵营的敌对：{%s} -> {%s}",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000168#method_000387\n原始名：com.fs.starfarer.api.impl.campaign.events.FactionHostilityEvent.startHostilities"
-    },
-    {
-        "key": "starfarer.api.jar#001668",
-        "original": " No relief market found",
-        "translation": " 没有救济的市场",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000388\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.advance"
-    },
-    {
-        "key": "starfarer.api.jar#001669",
-        "original": " Failed to spawn relief fleet",
-        "translation": " 未能派出救援船队",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000388\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.advance"
-    },
-    {
         "key": "starfarer.api.jar#001670",
         "original": "loading food from ",
         "translation": "从中装载食品 ",
@@ -11382,34 +11333,6 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000388\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.advance"
     },
     {
-        "key": "starfarer.api.jar#001676",
-        "original": " Sending relief fleet from ",
-        "translation": " 派遣救援船队从 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000388\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.advance"
-    },
-    {
-        "key": "starfarer.api.jar#001677",
-        "original": " Relief aborted, fleet returning to ",
-        "translation": " 救援失败，舰队返回 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000388\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.advance"
-    },
-    {
-        "key": "starfarer.api.jar#001678",
-        "original": " unrest at ",
-        "translation": " 动荡 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000389\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.applyReliefFleetDidNotMakeItConsequences"
-    },
-    {
-        "key": "starfarer.api.jar#001679",
-        "original": " Expired",
-        "translation": " 到期",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000390\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.endEvent"
-    },
-    {
         "key": "starfarer.api.jar#001680",
         "original": "Financial transaction confirmed",
         "translation": "交易完毕",
@@ -11417,44 +11340,9 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000390\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.endEvent"
     },
     {
-        "key": "starfarer.api.jar#001681",
-        "original": " Ended by player within 7 days",
-        "translation": " 被玩家在 7 天内结束了",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000390\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.endEvent"
-    },
-    {
-        "key": "starfarer.api.jar#001682",
-        "original": " Ended by player",
-        "translation": " 被玩家结束了",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000390\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.endEvent"
-    },
-    {
         "key": "starfarer.api.jar#001683",
         "original": "Financial transaction confirmed",
         "translation": "交易完毕",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000390\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.endEvent"
-    },
-    {
-        "key": "starfarer.api.jar#001684",
-        "original": " Ended by player black market trade",
-        "translation": " 被玩家黑市交易结束了",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000390\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.endEvent"
-    },
-    {
-        "key": "starfarer.api.jar#001685",
-        "original": " Ended by relief fleet arrival",
-        "translation": " 通过救援船队的到来结束了",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000390\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.endEvent"
-    },
-    {
-        "key": "starfarer.api.jar#001686",
-        "original": " Unrest +",
-        "translation": " 动乱 +",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000390\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.endEvent"
     },
@@ -11522,83 +11410,6 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000393\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.getTokenReplacements"
     },
     {
-        "key": "starfarer.api.jar#001697",
-        "original": " Starting food shortage",
-        "translation": " 食品短缺",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000394\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.startEvent"
-    },
-    {
-        "key": "starfarer.api.jar#001698",
-        "original": ", food needed: ",
-        "translation": "，需要食品：",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000394\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.startEvent"
-    },
-    {
-        "key": "starfarer.api.jar#001699",
-        "original": ", stockpile mult: ",
-        "translation": "，库存量较多：",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000394\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.startEvent"
-    },
-    {
-        "key": "starfarer.api.jar#001700",
-        "original": ", max duration: ",
-        "translation": "，最大持续时间：",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000394\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.startEvent"
-    },
-    {
-        "key": "starfarer.api.jar#001701",
-        "original": " days",
-        "translation": " 天",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000169#method_000394\n原始名：com.fs.starfarer.api.impl.campaign.events.FoodShortageEvent.startEvent"
-    },
-    {
-        "key": "starfarer.api.jar#001702",
-        "original": "Reporting investigation stage ",
-        "translation": "报告调查的阶段 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000170#method_000395\n原始名：com.fs.starfarer.api.impl.campaign.events.InvestigationEvent.advance"
-    },
-    {
-        "key": "starfarer.api.jar#001703",
-        "original": " at priority ",
-        "translation": " 优先 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000170#method_000395\n原始名：com.fs.starfarer.api.impl.campaign.events.InvestigationEvent.advance"
-    },
-    {
-        "key": "starfarer.api.jar#001704",
-        "original": "Investigation outcome: ",
-        "translation": "调查结果：",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000170#method_000395\n原始名：com.fs.starfarer.api.impl.campaign.events.InvestigationEvent.advance"
-    },
-    {
-        "key": "starfarer.api.jar#001705",
-        "original": " at priority ",
-        "translation": " 优先 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000170#method_000395\n原始名：com.fs.starfarer.api.impl.campaign.events.InvestigationEvent.advance"
-    },
-    {
-        "key": "starfarer.api.jar#001706",
-        "original": "Starting investigation with suffix \"%s\" at %s. Delay: %f, dur: %f",
-        "translation": "开始调查 suffix \"{%s}\" 在 {%s}。延期：{%f}，持续：{%f}",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000170#method_000396\n原始名：com.fs.starfarer.api.impl.campaign.events.InvestigationEvent.startEvent"
-    },
-    {
-        "key": "starfarer.api.jar#001707",
-        "original": "Aborting comm sniffer invesitgation on ",
-        "translation": "将终止通讯监听的调查 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000171#method_000397\n原始名：com.fs.starfarer.api.impl.campaign.events.InvestigationEventCommSniffer.startEvent"
-    },
-    {
         "key": "starfarer.api.jar#001708",
         "original": "Comm sniffer investigation - ",
         "translation": "通讯监听调查 - ",
@@ -11648,13 +11459,6 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000172#method_000399\n原始名：com.fs.starfarer.api.impl.campaign.events.InvestigationEventGoodRepWithOther.getTokenReplacements"
     },
     {
-        "key": "starfarer.api.jar#001715",
-        "original": "Starting faction investigation at %s, %s -> %s",
-        "translation": "开始阵营调查 {%s}，{%s} -> {%s",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000172#method_000400\n原始名：com.fs.starfarer.api.impl.campaign.events.InvestigationEventGoodRepWithOther.startEvent"
-    },
-    {
         "key": "starfarer.api.jar#001716",
         "original": "Smuggling investigation - ",
         "translation": "走私调查 - ",
@@ -11697,13 +11501,6 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000173#method_000402\n原始名：com.fs.starfarer.api.impl.campaign.events.InvestigationEventSmugglingV2.getTokenReplacements"
     },
     {
-        "key": "starfarer.api.jar#001722",
-        "original": "Starting smuggling investigation at %s",
-        "translation": "开始走私调查 {%s}",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000173#method_000403\n原始名：com.fs.starfarer.api.impl.campaign.events.InvestigationEventSmugglingV2.startEvent"
-    },
-    {
         "key": "starfarer.api.jar#001723",
         "original": "Personality: ",
         "translation": "性格：{",
@@ -11716,20 +11513,6 @@
         "translation": "}，等级：{",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000174#method_000404\n原始名：com.fs.starfarer.api.impl.campaign.events.OfficerManagerEvent.callEvent"
-    },
-    {
-        "key": "starfarer.api.jar#001725",
-        "original": "Picking initial skill: ",
-        "translation": "选择初始技能：",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000174#method_000405\n原始名：com.fs.starfarer.api.impl.campaign.events.OfficerManagerEvent.createOfficer"
-    },
-    {
-        "key": "starfarer.api.jar#001726",
-        "original": "Leveling up ",
-        "translation": "等级上升 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000174#method_000405\n原始名：com.fs.starfarer.api.impl.campaign.events.OfficerManagerEvent.createOfficer"
     },
     {
         "key": "starfarer.api.jar#001728",
@@ -11746,67 +11529,11 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000175#method_000407\n原始名：com.fs.starfarer.api.impl.campaign.events.RecentUnrestEvent.getEventName"
     },
     {
-        "key": "starfarer.api.jar#001730",
-        "original": "Sending rep change of ",
-        "translation": "发出的声望改变 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000176#method_000408\n原始名：com.fs.starfarer.api.impl.campaign.events.RepTrackerEvent.causeNegativeRepChangeWithEnemies"
-    },
-    {
-        "key": "starfarer.api.jar#001731",
-        "original": " with ",
-        "translation": " 携带 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000176#method_000408\n原始名：com.fs.starfarer.api.impl.campaign.events.RepTrackerEvent.causeNegativeRepChangeWithEnemies"
-    },
-    {
-        "key": "starfarer.api.jar#001732",
-        "original": " due to trade with enemy (",
-        "translation": " 由于与敌对势力进行贸易 (",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000176#method_000408\n原始名：com.fs.starfarer.api.impl.campaign.events.RepTrackerEvent.causeNegativeRepChangeWithEnemies"
-    },
-    {
         "key": "starfarer.api.jar#001733",
         "original": "Change caused by trade with enemies",
         "translation": "因与敌人进行贸易",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000176#method_000408\n原始名：com.fs.starfarer.api.impl.campaign.events.RepTrackerEvent.causeNegativeRepChangeWithEnemies"
-    },
-    {
-        "key": "starfarer.api.jar#001734",
-        "original": "Not enough trade/smuggling with ",
-        "translation": "没有足够的贸易/走私与 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000176#method_000409\n原始名：com.fs.starfarer.api.impl.campaign.events.RepTrackerEvent.checkForTradeReputationChanges"
-    },
-    {
-        "key": "starfarer.api.jar#001735",
-        "original": " for a rep change (",
-        "translation": " 一个声望改变 (",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000176#method_000409\n原始名：com.fs.starfarer.api.impl.campaign.events.RepTrackerEvent.checkForTradeReputationChanges"
-    },
-    {
-        "key": "starfarer.api.jar#001736",
-        "original": "Sending rep change of ",
-        "translation": "发出的声望改变 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000176#method_000409\n原始名：com.fs.starfarer.api.impl.campaign.events.RepTrackerEvent.checkForTradeReputationChanges"
-    },
-    {
-        "key": "starfarer.api.jar#001737",
-        "original": " with ",
-        "translation": " 携带 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000176#method_000409\n原始名：com.fs.starfarer.api.impl.campaign.events.RepTrackerEvent.checkForTradeReputationChanges"
-    },
-    {
-        "key": "starfarer.api.jar#001738",
-        "original": " due to trade/smuggling",
-        "translation": " 由于贸易/走私",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000176#method_000409\n原始名：com.fs.starfarer.api.impl.campaign.events.RepTrackerEvent.checkForTradeReputationChanges"
     },
     {
         "key": "starfarer.api.jar#001739",
@@ -11830,13 +11557,6 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000176#method_000410\n原始名：com.fs.starfarer.api.impl.campaign.events.RepTrackerEvent.checkForXPGain"
     },
     {
-        "key": "starfarer.api.jar#001743",
-        "original": " star system",
-        "translation": " 星系",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000177#method_000412\n原始名：com.fs.starfarer.api.impl.campaign.events.TestEvent.getTokenReplacements"
-    },
-    {
         "key": "starfarer.api.jar#001744",
         "original": "Trade info update",
         "translation": "贸易信息更新",
@@ -11849,48 +11569,6 @@
         "translation": "价格信息更新：",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000178#method_000414\n原始名：com.fs.starfarer.api.impl.campaign.events.TradeInfoUpdateEvent.getTokenReplacements"
-    },
-    {
-        "key": "starfarer.api.jar#001746",
-        "original": "Picking market updates",
-        "translation": "获取市场更新",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000178#method_000415\n原始名：com.fs.starfarer.api.impl.campaign.events.TradeInfoUpdateEvent.pickAllRelevantFromMarket"
-    },
-    {
-        "key": "starfarer.api.jar#001747",
-        "original": "Adding ",
-        "translation": "添加 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000178#method_000415\n原始名：com.fs.starfarer.api.impl.campaign.events.TradeInfoUpdateEvent.pickAllRelevantFromMarket"
-    },
-    {
-        "key": "starfarer.api.jar#001748",
-        "original": "Picking ",
-        "translation": "获取 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000178#method_000416\n原始名：com.fs.starfarer.api.impl.campaign.events.TradeInfoUpdateEvent.pickUpdatesFrom"
-    },
-    {
-        "key": "starfarer.api.jar#001749",
-        "original": " updates",
-        "translation": " 更新",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000178#method_000416\n原始名：com.fs.starfarer.api.impl.campaign.events.TradeInfoUpdateEvent.pickUpdatesFrom"
-    },
-    {
-        "key": "starfarer.api.jar#001750",
-        "original": "): weight ",
-        "translation": ")：重量 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000178#method_000416\n原始名：com.fs.starfarer.api.impl.campaign.events.TradeInfoUpdateEvent.pickUpdatesFrom"
-    },
-    {
-        "key": "starfarer.api.jar#001751",
-        "original": "Picked ",
-        "translation": "获取 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000178#method_000416\n原始名：com.fs.starfarer.api.impl.campaign.events.TradeInfoUpdateEvent.pickUpdatesFrom"
     },
     {
         "key": "starfarer.api.jar#001752",
@@ -11919,20 +11597,6 @@
         "translation": "埋伏中",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000181#method_000420\n原始名：com.fs.starfarer.api.impl.campaign.events.nearby.DistressCallPirateAmbushTrapAssignmentAI.pickNext"
-    },
-    {
-        "key": "starfarer.api.jar#001756",
-        "original": "Custom Fleet Name",
-        "translation": "自定义舰队名称",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000182#method_000421\n原始名：com.fs.starfarer.api.impl.campaign.fleets.CustomFleets.spawnTestFleet"
-    },
-    {
-        "key": "starfarer.api.jar#001757",
-        "original": "doing something",
-        "translation": "做点什么",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000182#method_000421\n原始名：com.fs.starfarer.api.impl.campaign.fleets.CustomFleets.spawnTestFleet"
     },
     {
         "key": "starfarer.api.jar#001758",
@@ -12143,13 +11807,6 @@
         "translation": "其他商品",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000185#method_000429\n原始名：com.fs.starfarer.api.impl.campaign.fleets.EconomyFleetAssignmentAI$EconomyRouteData.getCargoList"
-    },
-    {
-        "key": "starfarer.api.jar#001788",
-        "original": " to ",
-        "translation": " 到 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000186#method_000430\n原始名：com.fs.starfarer.api.impl.campaign.fleets.EconomyFleetRouteManager.addRouteFleetIfPossible"
     },
     {
         "key": "starfarer.api.jar#001789",
@@ -13664,13 +13321,6 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000213#method_000502\n原始名：com.fs.starfarer.api.impl.campaign.intel.FactionCommissionIntel$1.createTooltip"
     },
     {
-        "key": "starfarer.api.jar#002005",
-        "original": "Making factions hostile: %s <-> %s",
-        "translation": "进入战争状态：{%s} <-> {%s}",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000214#<init>\n原始名：com.fs.starfarer.api.impl.campaign.intel.FactionHostilityIntel.<init>"
-    },
-    {
         "key": "starfarer.api.jar#002006",
         "original": "Open conflict between ",
         "translation": "- ",
@@ -13711,13 +13361,6 @@
         "translation": " 之间蓄势已久的紧张局势，终于演变成了公开交战。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000214#method_000504\n原始名：com.fs.starfarer.api.impl.campaign.intel.FactionHostilityIntel.createSmallDescription"
-    },
-    {
-        "key": "starfarer.api.jar#002012",
-        "original": "Ending hostilities: %s <-> %s",
-        "translation": "结束战争状态：{%s} <-> {%s}",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000214#method_000505\n原始名：com.fs.starfarer.api.impl.campaign.intel.FactionHostilityIntel.endHostilties"
     },
     {
         "key": "starfarer.api.jar#002013",
@@ -14273,13 +13916,6 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000220#method_000528\n原始名：com.fs.starfarer.api.impl.campaign.intel.PersonBountyIntel.addBulletPoints"
     },
     {
-        "key": "starfarer.api.jar#002093",
-        "original": "Ending bounty on %s by %s",
-        "translation": "结束赏金 {%s} 由于 {%s",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000220#method_000529\n原始名：com.fs.starfarer.api.impl.campaign.intel.PersonBountyIntel.advanceImpl"
-    },
-    {
         "key": "starfarer.api.jar#002094",
         "original": "a notorious pirate",
         "translation": "这名臭名昭著的海盗 发布了赏金",
@@ -14446,13 +14082,6 @@
         "translation": "显示商品信息",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000221#<clinit>\n原始名：com.fs.starfarer.api.impl.campaign.intel.ProcurementMissionIntel.<clinit>"
-    },
-    {
-        "key": "starfarer.api.jar#002128",
-        "original": " to ",
-        "translation": " 到 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000221#<init>\n原始名：com.fs.starfarer.api.impl.campaign.intel.ProcurementMissionIntel.<init>"
     },
     {
         "key": "starfarer.api.jar#002129",
@@ -14861,13 +14490,6 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000224#method_000556\n原始名：com.fs.starfarer.api.impl.campaign.intel.SindrianDiktatFuelDeal$1.createTooltip"
     },
     {
-        "key": "starfarer.api.jar#002187",
-        "original": ", faction: ",
-        "translation": "，势力：",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000225#<init>\n原始名：com.fs.starfarer.api.impl.campaign.intel.SurveyPlanetMissionIntel.<init>"
-    },
-    {
         "key": "starfarer.api.jar#002188",
         "original": "%s received",
         "translation": "{%s} 已收到",
@@ -14943,13 +14565,6 @@
         "translation": "调查 ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000225#method_000560\n原始名：com.fs.starfarer.api.impl.campaign.intel.SurveyPlanetMissionIntel.getName"
-    },
-    {
-        "key": "starfarer.api.jar#002199",
-        "original": "Starting bounty at market [%s], %d credits per frigate",
-        "translation": "殖民地发布的赏金 [{%s}]，{%d} 星币每艘护卫舰",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000226#<init>\n原始名：com.fs.starfarer.api.impl.campaign.intel.SystemBountyIntel.<init>"
     },
     {
         "key": "starfarer.api.jar#002200",
@@ -15160,13 +14775,6 @@
         "translation": "星系赏金",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000226#method_000565\n原始名：com.fs.starfarer.api.impl.campaign.intel.SystemBountyIntel.getSortString"
-    },
-    {
-        "key": "starfarer.api.jar#002230",
-        "original": "Ending bounty at market [%s]",
-        "translation": "殖民地发布的赏金已经结束 [{%s}] ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000226#method_000566\n原始名：com.fs.starfarer.api.impl.campaign.intel.SystemBountyIntel.notifyEnding"
     },
     {
         "key": "starfarer.api.jar#002231",
@@ -31234,48 +30842,6 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000457#method_001185\n原始名：com.fs.starfarer.api.impl.campaign.missions.TacticallyBombardColony.getBaseName"
     },
     {
-        "key": "starfarer.api.jar#004539",
-        "original": "Go to ",
-        "translation": "前往 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000458#method_001186\n原始名：com.fs.starfarer.api.impl.campaign.missions.academy.BasicExampleGADataFromRuins.addDescriptionForCurrentStage"
-    },
-    {
-        "key": "starfarer.api.jar#004540",
-        "original": " and retrieve the data from the ruins.",
-        "translation": " 废墟并找回数据。",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000458#method_001186\n原始名：com.fs.starfarer.api.impl.campaign.missions.academy.BasicExampleGADataFromRuins.addDescriptionForCurrentStage"
-    },
-    {
-        "key": "starfarer.api.jar#004541",
-        "original": "Get within range of a functional comm relay to complete the mission and receive your reward.",
-        "translation": "进入一座正常运作的通讯中继站的作用范围内，以完成任务并领取奖励。",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000458#method_001186\n原始名：com.fs.starfarer.api.impl.campaign.missions.academy.BasicExampleGADataFromRuins.addDescriptionForCurrentStage"
-    },
-    {
-        "key": "starfarer.api.jar#004542",
-        "original": "Go to ",
-        "translation": "前往 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000458#method_001187\n原始名：com.fs.starfarer.api.impl.campaign.missions.academy.BasicExampleGADataFromRuins.addNextStepText"
-    },
-    {
-        "key": "starfarer.api.jar#004543",
-        "original": "Get within comms range to complete the mission",
-        "translation": "进入通讯中继器的有效范围来完成任务。",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000458#method_001187\n原始名：com.fs.starfarer.api.impl.campaign.missions.academy.BasicExampleGADataFromRuins.addNextStepText"
-    },
-    {
-        "key": "starfarer.api.jar#004544",
-        "original": "Ruins Data Recovery",
-        "translation": "数据恢复",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000458#method_001188\n原始名：com.fs.starfarer.api.impl.campaign.missions.academy.BasicExampleGADataFromRuins.getBaseName"
-    },
-    {
         "key": "starfarer.api.jar#004545",
         "original": "Contact Horus Yaribay to get envoy credentials so you can contact High Hegemon Daud.",
         "translation": "联系 Horus Yaribay，来获得特使凭证，这样你就可以联系至高霸主 Daud 了。",
@@ -33078,21 +32644,21 @@
         "key": "starfarer.api.jar#004806",
         "original": "Go to the location deep in the Abyss to discover what the Sensor Array found.",
         "translation": "前往深渊深处的地点，探查传感器阵列发现了什么。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000466#method_001217\n原始名：com.fs.starfarer.api.impl.campaign.missions.academy.GADetectHyperspaceOddity.addNextStepText"
     },
     {
         "key": "starfarer.api.jar#004807",
         "original": "Go to the location deep in the Abyss to discover what the Sensor Array found.",
         "translation": "前往深渊深处的地点，探查传感器阵列发现了什么。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000466#method_001217\n原始名：com.fs.starfarer.api.impl.campaign.missions.academy.GADetectHyperspaceOddity.addNextStepText"
     },
     {
         "key": "starfarer.api.jar#004808",
         "original": "Go to the location deep in the Abyss to discover what the Sensor Array found.",
         "translation": "前往深渊深处的地点，探查传感器阵列发现了什么。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000466#method_001217\n原始名：com.fs.starfarer.api.impl.campaign.missions.academy.GADetectHyperspaceOddity.addNextStepText"
     },
     {
@@ -36127,13 +35693,6 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000512#method_001358\n原始名：com.fs.starfarer.api.impl.campaign.procgen.AccretionDiskGenPlugin.generate"
     },
     {
-        "key": "starfarer.api.jar#005252",
-        "original": ", orbit index ",
-        "translation": "，轨道指数 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000513#method_001359\n原始名：com.fs.starfarer.api.impl.campaign.procgen.AsteroidBeltGenPlugin.generate"
-    },
-    {
         "key": "starfarer.api.jar#005253",
         "original": "Constellation",
         "translation": "星座",
@@ -36246,118 +35805,6 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000516#method_001366\n原始名：com.fs.starfarer.api.impl.campaign.procgen.NameAssigner.updateJumpPointNameFor"
     },
     {
-        "key": "starfarer.api.jar#005269",
-        "original": "Select option to instantly add an officer of that level with all unspent skills. The officer level will be 1 higher than selected and they will not have an initial skill.",
-        "translation": "选择此选项来立刻添加一位对应等级，且尚未分配技能点的军官。这些军官等级会比选择等级高 1 级，并且没有初始技能。",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000517#method_001367\n原始名：com.fs.starfarer.api.impl.campaign.procgen.PlayerFleetGenPluginImpl.showOfficerSelector"
-    },
-    {
-        "key": "starfarer.api.jar#005270",
-        "original": "Generate young constellation",
-        "translation": "生成年轻的星座",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000518#method_001368\n原始名：com.fs.starfarer.api.impl.campaign.procgen.ProcGenTestPluginImpl.createInitialOptions"
-    },
-    {
-        "key": "starfarer.api.jar#005271",
-        "original": "Generate average constellation",
-        "translation": "生成中年的星座",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000518#method_001368\n原始名：com.fs.starfarer.api.impl.campaign.procgen.ProcGenTestPluginImpl.createInitialOptions"
-    },
-    {
-        "key": "starfarer.api.jar#005272",
-        "original": "Generate old constellation",
-        "translation": "生成老年的星座",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000518#method_001368\n原始名：com.fs.starfarer.api.impl.campaign.procgen.ProcGenTestPluginImpl.createInitialOptions"
-    },
-    {
-        "key": "starfarer.api.jar#005273",
-        "original": "Generate preset constellation",
-        "translation": "生成预设星座",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000518#method_001368\n原始名：com.fs.starfarer.api.impl.campaign.procgen.ProcGenTestPluginImpl.createInitialOptions"
-    },
-    {
-        "key": "starfarer.api.jar#005274",
-        "original": "Generate salvage entities",
-        "translation": "生成打捞实体",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000518#method_001368\n原始名：com.fs.starfarer.api.impl.campaign.procgen.ProcGenTestPluginImpl.createInitialOptions"
-    },
-    {
-        "key": "starfarer.api.jar#005275",
-        "original": "Print stats",
-        "translation": "打印数据",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000518#method_001368\n原始名：com.fs.starfarer.api.impl.campaign.procgen.ProcGenTestPluginImpl.createInitialOptions"
-    },
-    {
-        "key": "starfarer.api.jar#005276",
-        "original": "Leave",
-        "translation": "离开",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000518#method_001368\n原始名：com.fs.starfarer.api.impl.campaign.procgen.ProcGenTestPluginImpl.createInitialOptions"
-    },
-    {
-        "key": "starfarer.api.jar#005277",
-        "original": "Leave",
-        "translation": "离开",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000518#method_001369\n原始名：com.fs.starfarer.api.impl.campaign.procgen.ProcGenTestPluginImpl.init"
-    },
-    {
-        "key": "starfarer.api.jar#005278",
-        "original": "Generated star system.",
-        "translation": "生成星系。",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000518#method_001370\n原始名：com.fs.starfarer.api.impl.campaign.procgen.ProcGenTestPluginImpl.optionSelected"
-    },
-    {
-        "key": "starfarer.api.jar#005279",
-        "original": "Generated star system.",
-        "translation": "生成星系。",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000518#method_001370\n原始名：com.fs.starfarer.api.impl.campaign.procgen.ProcGenTestPluginImpl.optionSelected"
-    },
-    {
-        "key": "starfarer.api.jar#005280",
-        "original": "Generated star system.",
-        "translation": "生成星系。",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000518#method_001370\n原始名：com.fs.starfarer.api.impl.campaign.procgen.ProcGenTestPluginImpl.optionSelected"
-    },
-    {
-        "key": "starfarer.api.jar#005281",
-        "original": "Generated star system.",
-        "translation": "生成星系。",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000518#method_001370\n原始名：com.fs.starfarer.api.impl.campaign.procgen.ProcGenTestPluginImpl.optionSelected"
-    },
-    {
-        "key": "starfarer.api.jar#005282",
-        "original": "Star systems: %4d",
-        "translation": "星系：%4d",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000518#method_001371\n原始名：com.fs.starfarer.api.impl.campaign.procgen.ProcGenTestPluginImpl.printStats"
-    },
-    {
-        "key": "starfarer.api.jar#005283",
-        "original": "Planet totals:",
-        "translation": "行星总数：",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000518#method_001371\n原始名：com.fs.starfarer.api.impl.campaign.procgen.ProcGenTestPluginImpl.printStats"
-    },
-    {
-        "key": "starfarer.api.jar#005284",
-        "original": "Habitable totals by star:",
-        "translation": "适合居住的星球总数：",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000518#method_001371\n原始名：com.fs.starfarer.api.impl.campaign.procgen.ProcGenTestPluginImpl.printStats"
-    },
-    {
         "key": "starfarer.api.jar#005285",
         "original": "Generating sector...",
         "translation": "生成星域...",
@@ -36435,41 +35882,6 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000520#method_001373\n原始名：com.fs.starfarer.api.impl.campaign.procgen.StarSystemGenerator.addJumpPoints"
     },
     {
-        "key": "starfarer.api.jar#005296",
-        "original": "  Adding ",
-        "translation": "  添加 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000520#method_001374\n原始名：com.fs.starfarer.api.impl.campaign.procgen.StarSystemGenerator.addOrbitingEntities"
-    },
-    {
-        "key": "starfarer.api.jar#005297",
-        "original": " moon orbits around ",
-        "translation": " 卫星环绕 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000520#method_001374\n原始名：com.fs.starfarer.api.impl.campaign.procgen.StarSystemGenerator.addOrbitingEntities"
-    },
-    {
-        "key": "starfarer.api.jar#005298",
-        "original": "Adding ",
-        "translation": "添加 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000520#method_001374\n原始名：com.fs.starfarer.api.impl.campaign.procgen.StarSystemGenerator.addOrbitingEntities"
-    },
-    {
-        "key": "starfarer.api.jar#005299",
-        "original": " orbits around ",
-        "translation": " 环绕 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000520#method_001374\n原始名：com.fs.starfarer.api.impl.campaign.procgen.StarSystemGenerator.addOrbitingEntities"
-    },
-    {
-        "key": "starfarer.api.jar#005300",
-        "original": ", orbit index ",
-        "translation": "，轨道指数 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000520#method_001374\n原始名：com.fs.starfarer.api.impl.campaign.procgen.StarSystemGenerator.addOrbitingEntities"
-    },
-    {
         "key": "starfarer.api.jar#005301",
         "original": "Planet ",
         "translation": "行星 ",
@@ -36491,53 +35903,11 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000520#method_001375\n原始名：com.fs.starfarer.api.impl.campaign.procgen.StarSystemGenerator.addPlanet"
     },
     {
-        "key": "starfarer.api.jar#005304",
-        "original": ", orbit index ",
-        "translation": "，轨道指数 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000520#method_001376\n原始名：com.fs.starfarer.api.impl.campaign.procgen.StarSystemGenerator.addStuffAtLagrangePoints"
-    },
-    {
-        "key": "starfarer.api.jar#005305",
-        "original": ", for lagrange point",
-        "translation": "，拉格朗日点",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000520#method_001376\n原始名：com.fs.starfarer.api.impl.campaign.procgen.StarSystemGenerator.addStuffAtLagrangePoints"
-    },
-    {
         "key": "starfarer.api.jar#005306",
         "original": "System ",
         "translation": "星系 ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000520#method_001377\n原始名：com.fs.starfarer.api.impl.campaign.procgen.StarSystemGenerator.generateSystem"
-    },
-    {
-        "key": "starfarer.api.jar#005307",
-        "original": ", orbit from star: ",
-        "translation": "，从星轨道：",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000520#method_001378\n原始名：com.fs.starfarer.api.impl.campaign.procgen.StarSystemGenerator.pickCategory"
-    },
-    {
-        "key": "starfarer.api.jar#005308",
-        "original": ", extra: ",
-        "translation": "，额外的：",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000520#method_001378\n原始名：com.fs.starfarer.api.impl.campaign.procgen.StarSystemGenerator.pickCategory"
-    },
-    {
-        "key": "starfarer.api.jar#005309",
-        "original": ", orbit from star: ",
-        "translation": "，从星轨道：",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000520#method_001378\n原始名：com.fs.starfarer.api.impl.campaign.procgen.StarSystemGenerator.pickCategory"
-    },
-    {
-        "key": "starfarer.api.jar#005310",
-        "original": ", extra: ",
-        "translation": "，额外的：",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000520#method_001378\n原始名：com.fs.starfarer.api.impl.campaign.procgen.StarSystemGenerator.pickCategory"
     },
     {
         "key": "starfarer.api.jar#005311",
@@ -36573,13 +35943,6 @@
         "translation": "正在前往并劫掠 ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000521#method_001381\n原始名：com.fs.starfarer.api.impl.campaign.procgen.themes.BaseAssignmentAI.giveRaidOrder"
-    },
-    {
-        "key": "starfarer.api.jar#005316",
-        "original": " to ",
-        "translation": " 到 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000522#method_001382\n原始名：com.fs.starfarer.api.impl.campaign.procgen.themes.BaseThemeGenerator.addRuins"
     },
     {
         "key": "starfarer.api.jar#005317",
@@ -36734,34 +36097,6 @@
         "translation": "行动中",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000528#method_001393\n原始名：com.fs.starfarer.api.impl.campaign.procgen.themes.RouteFleetAssignmentAI.getTravelActionText"
-    },
-    {
-        "key": "starfarer.api.jar#005339",
-        "original": "Assigned ",
-        "translation": "分配 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000529#method_001394\n原始名：com.fs.starfarer.api.impl.campaign.procgen.themes.SalvageSpecialAssigner.assignSpecials"
-    },
-    {
-        "key": "starfarer.api.jar#005340",
-        "original": " to ",
-        "translation": " 到 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000529#method_001394\n原始名：com.fs.starfarer.api.impl.campaign.procgen.themes.SalvageSpecialAssigner.assignSpecials"
-    },
-    {
-        "key": "starfarer.api.jar#005341",
-        "original": "Assigned ",
-        "translation": "分配 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000529#method_001395\n原始名：com.fs.starfarer.api.impl.campaign.procgen.themes.SalvageSpecialAssigner.assignSpecials"
-    },
-    {
-        "key": "starfarer.api.jar#005342",
-        "original": " to ",
-        "translation": " 到 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000529#method_001395\n原始名：com.fs.starfarer.api.impl.campaign.procgen.themes.SalvageSpecialAssigner.assignSpecials"
     },
     {
         "key": "starfarer.api.jar#005343",
@@ -37168,13 +36503,6 @@
         "translation": "武器",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000540#method_001435\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.DwellerCMD$1.getWeaponColumnNameOverride"
-    },
-    {
-        "key": "starfarer.api.jar#005402",
-        "original": "Admiral skills:",
-        "translation": "舰长技能：",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000541#method_001436\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.FleetDesc.execute"
     },
     {
         "key": "starfarer.api.jar#005403",
@@ -37765,13 +37093,6 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000559#method_001460\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.missions.DeliveryMission.completeMissions"
     },
     {
-        "key": "starfarer.api.jar#005487",
-        "original": "dist = ",
-        "translation": "距离 = ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000560#method_001461\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.missions.GateCMD.explode"
-    },
-    {
         "key": "starfarer.api.jar#005488",
         "original": "Select destination",
         "translation": "选择目的地",
@@ -37929,7 +37250,7 @@
         "key": "starfarer.api.jar#005510",
         "original": "Working with the cargo has destabilized the orbit, but the pods should still be trackable for ",
         "translation": "装卸货物使其轨道变得不太稳定，但估计吊舱在{",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000566#method_001469\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.salvage.CargoPods.destabilize"
     },
     {
@@ -39616,7 +38937,7 @@
         "key": "starfarer.api.jar#005752",
         "original": "Usually, the wormhole will take about a cycle to stabilize, but you have calibration data that will allow it to be used immediately.",
         "translation": "通常而言，虫洞需要大约 一星历年 才能稳定，但你的校准数据能让它立刻稳定以供使用。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000575#method_001514\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.salvage.Objectives$2.recreateTextPanel"
     },
     {
@@ -41396,27 +40717,6 @@
         "translation": "当你的打捞人员开始工作时，某个隐藏在 $shortName 中的发信器发出了一道加密的宽频信息。不论信息的目的地位于何处，都应该离此不远。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000591#method_001555\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.salvage.special.TransmitterTrapSpecial.initEntityLocation"
-    },
-    {
-        "key": "starfarer.api.jar#006020",
-        "original": "Player accrued ",
-        "translation": "因贸易而累积获得 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000592#method_001556\n原始名：com.fs.starfarer.api.impl.campaign.shared.PlayerTradeProfitabilityData.reportNetSold"
-    },
-    {
-        "key": "starfarer.api.jar#006021",
-        "original": " xp for selling ",
-        "translation": " 点经验 ",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000592#method_001556\n原始名：com.fs.starfarer.api.impl.campaign.shared.PlayerTradeProfitabilityData.reportNetSold"
-    },
-    {
-        "key": "starfarer.api.jar#006022",
-        "original": " (profit per unit: ",
-        "translation": " (单位利润：",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000592#method_001556\n原始名：com.fs.starfarer.api.impl.campaign.shared.PlayerTradeProfitabilityData.reportNetSold"
     },
     {
         "key": "starfarer.api.jar#006023",
@@ -44271,7 +43571,7 @@
         "key": "starfarer.api.jar#006431",
         "original": "\n\n\n*Ships without a shield or a phase cloak are treated as always having ",
         "translation": "\n\n\n* 没有护盾且没有相位系统的舰船被本技能视作永远处于 ",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000780#method_001787\n原始名：com.fs.starfarer.api.impl.campaign.skills.PolarizedArmor$Level0.getString"
     },
     {
@@ -47971,13 +47271,6 @@
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000900#method_001996\n原始名：com.fs.starfarer.api.impl.campaign.world.TTBlackSite$ZigFIDConfig.createConfig"
     },
     {
-        "key": "starfarer.api.jar#006961",
-        "original": "common",
-        "translation": "普通",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000901#method_001997\n原始名：com.fs.starfarer.api.impl.codex.CodexCustomEntryExample.createCustomDetail"
-    },
-    {
         "key": "starfarer.api.jar#006962",
         "original": "All designs",
         "translation": "所有设计",
@@ -48627,13 +47920,6 @@
         "translation": "行星状况",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000917#method_002037\n原始名：com.fs.starfarer.api.impl.codex.CodexDataV2$29.createTitleForList"
-    },
-    {
-        "key": "starfarer.api.jar#007055",
-        "original": "Spacer's manual description test.",
-        "translation": "宇宙民手册",
-        "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000918#method_002038\n原始名：com.fs.starfarer.api.impl.codex.CodexDataV2$3.createCustomDetail"
     },
     {
         "key": "starfarer.api.jar#007056",

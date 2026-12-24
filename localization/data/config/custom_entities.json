@@ -255,7 +255,7 @@
 	},	
 	
 	"test_station":{
-		"defaultName":"边防站", # used if name=null in addCustomEntity()
+		"defaultName":"Side Station", # used if name=null in addCustomEntity()
 		"defaultRadius":100, # used if radius<0 in addCustomEntity()
 		"icon":"graphics/icons/station0.png",
 		"iconWidth":20,

@@ -86,9 +86,7 @@ class SnapshotTest(unittest.TestCase):
             / f'{_JAR}.tsv'
         )
         menu = {f'{_JAR}#002167', f'{_JAR}#002168'}
-        keys = menu | {
-            f'{_JAR}#{n:06}' for n in (*range(2169, 2173), *range(3438, 3443), 3797)
-        }
+        keys = menu | {f'{_JAR}#{n:06}' for n in range(2169, 2173)}
         manifest = []
         originals = {}
         for line in bindings.read_text(encoding='utf-8').splitlines():
@@ -98,6 +96,22 @@ class SnapshotTest(unittest.TestCase):
                 encoded = base64.b64encode(originals[key].encode()).decode('ascii')
                 manifest.append('\t'.join([key, *location, encoded, '']) + '\n')
         self.assertEqual(keys, originals.keys())
+        # 当前清单已退役，旧清单中的开发者编辑器仍须按原位置保护。
+        for number, owner, method, ordinal, text in (
+            (3438, 374, 638, 13, 'Select personality for this ship'),
+            (3439, 374, 638, 22, 'Cautious'),
+            (3440, 374, 638, 26, 'Steady'),
+            (3441, 374, 638, 30, 'Aggressive'),
+            (3442, 374, 638, 34, 'Reckless'),
+            (3797, 437, 732, 225, 'Edit Variants'),
+        ):
+            key = f'{_JAR}#{number:06}'
+            originals[key] = text
+            manifest.append(
+                _tsv(text, key=key, ordinal=ordinal, method=f'method_{method:06}')
+                .replace(_OWNER, f'shadow/starfarer_obf/class_{owner:06}')
+                .replace(_DESCRIPTOR, '()V')
+            )
         self.put_manifest(''.join(manifest))
         for stage, translation in ((1, '汉化'), (5, ''), (0, '草稿')):
             self.put_snapshot(

@@ -28,7 +28,7 @@ public class Duzahk {
 		
 		LocationAPI hyper = Global.getSector().getHyperspace();
 
-		final SectorEntityToken hyperstation = hyper.addCustomEntity("hyperstation_test", "Hyper 空间站", "station_mining00", Factions.INDEPENDENT);
+		final SectorEntityToken hyperstation = hyper.addCustomEntity("hyperstation_test", "Hyper Station", "station_mining00", Factions.INDEPENDENT);
 		hyperstation.setInteractionImage("illustrations", "orbital");
 		hyperstation.setCircularOrbit(hyper.createToken(0, 0), 0, 500, 100);
 

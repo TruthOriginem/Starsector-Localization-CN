@@ -44,7 +44,7 @@ name,id,tier,rarity,tech/manufacturer,tags,uiTags,base value,unlocked,hidden,hid
 幅能配送器,fluxdistributor,0,,,"special, merc, standard",特殊,4000,TRUE,,,4,8,12,20,data.hullmods.FluxDistributor,根据船体级别，提高 {%s}/{%s}/{%s}/{%s} 幅能耗散速率，但不如直接提高耗散通道有效，只有前者加满后才有使用价值。,提高幅能耗散。,根据船体级别，额外提高 {%s}/{%s}/{%s}/{%s} 幅能耗散，使幅能配送器和增加耗散通道一样有效。,graphics/hullmods/flux_distributor.png
 ,,,,,,,,,,,,,,,,,,,
 护盾分流,shield_shunt,1,,,"special, shields, merc, standard","特殊, 护盾",3000,,,,3,5,7,10,com.fs.starfarer.api.impl.hullmods.ShieldShunt,移除护盾。使用强化装甲板取代外部发生器节点，提高 {%s} 的舰船装甲。,移除护盾，强化装甲。,额外提高 {%s} 舰船装甲。,graphics/hullmods/shield_shunt.png
-临时护盾发生器,frontshield,0,,,"shields, defensive, standard",护盾,4000,,,,5,10,15,25,data.hullmods.FrontShieldGenerator,"Installs a makeshift, inefficient shield generator on the ship. The shield emitter is locked in a forward-facing position and has a %s degree arc.",Installs basic shields on shieldless ship.,,graphics/hullmods/front_shield_generator.png
+临时护盾发生器,frontshield,0,,,"shields, defensive, standard",护盾,4000,,,,5,10,15,25,data.hullmods.FrontShieldGenerator,为舰船安装一部临时低效的护盾发生器。护盾为前盾且展开角度为 {%s} 度。,为无护盾舰船安装基础护盾。,,graphics/hullmods/front_shield_generator.png
 导弹自动装填器,missile_autoloader,1,,,"offensive, merc, standard",武器,6000,,,,8,12,20,30,com.fs.starfarer.api.impl.hullmods.MissileAutoloader,<tooltip created in the script due to sections/other complexity>,为安装在小型导弹武器位上的导弹武器补充弹药。,重新装填之后武器的额外冷却时间上升至 {%s} 秒。,graphics/hullmods/missile_autoloader.png
 强化护盾,hardenedshieldemitter,3,,,"shields, defensive, merc, standard",护盾,10000,,,,5,10,15,25,data.hullmods.HardenedShieldEmitter,降低 {%s} 护盾所受伤害，并降低护盾被 EMP 电弧击穿的概率。,降低护盾所受伤害。,,graphics/hullmods/hardened_shields.png
 硬化子系统,hardened_subsystems,0,,,"special, merc, standard",特殊,2500,TRUE,,,5,10,15,25,data.hullmods.HardenedSubsystems,"提高 {%s} 峰值时间，防止舰船性能过早因长期部署而下降。
@@ -87,11 +87,11 @@ If disabled, the ship will not break apart and is almost always recoverable afte
 
 This effect stacks with other similar bonuses, but the combat readiness can not exceed what it would have been had the ship survived the battle.",提高船体结构值，避免该舰船在停机时碎裂，且几乎总是可在战后被打捞并修复。,,graphics/hullmods/reinforced_bulkheads.png
 幅散管道扩容,fluxbreakers,2,,,"defensive, merc, standard","特殊, 防御",7000,,,,3,6,9,15,data.hullmods.FluxBreakers,降低 {%s} 武器、引擎受到的 EMP 损害。并提高 {%s} 主动排幅速率。,降低受到的 EMP 损害，加快主动排幅速率。,额外提高 {%s} 的主动排幅速率。,graphics/hullmods/resistant_flux_conduits.png
-安全协议超驰,safetyoverrides,0,,,"special, engines, offensive, merc, no_build_in, standard","特殊, 引擎",2500,TRUE,,,15,30,45,70,data.hullmods.SafetyOverrides,"Disabling safety protocols increases the ship's top speed in combat by %s/%s/%s (depending on ship size, with a corresponding increase in acceleration) and allows the zero-flux engine boost to take effect regardless of flux level. The flux dissipation rate, including that of additional vents, is increased by a factor of %s.
+安全协议超驰,safetyoverrides,0,,,"special, engines, offensive, merc, no_build_in, standard","特殊, 引擎",2500,TRUE,,,15,30,45,70,data.hullmods.SafetyOverrides,"禁用舰船的安全协议，根据船体级别提高 {%s}/{%s}/{%s} 舰船战斗中的最高航速，也会对应提高加速度。零幅能加速在任何幅能水平下都能生效。幅能耗散将直接提高至 {%s} 倍 (其他改装的影响也会因此倍增)。
 
-Reduces the peak performance time by a factor of %s, prevents the use of active venting, and drastically reduces weapon ranges past %s units.
+峰值时间降低为原来的 {%s} 分之一，禁用主动排幅，且所有武器射程超过 {%s} 单位的部分将极大衰减。
 
-Cannot be installed on civilian or capital ships.",极大地提高舰船性能，但大幅降低峰值时间。,,graphics/hullmods/safety_overrides.png
+无法安装在民用舰或者主力舰上。",极大地提高舰船性能，但大幅降低峰值时间。,,graphics/hullmods/safety_overrides.png
 ,,,,,,,,,,,,,,,,,,,
 稳定护盾,stabilizedshieldemitter,1,,,"shields, defensive, merc, standard",护盾,5000,,,,3,6,9,15,data.hullmods.StabilizedShieldEmitter,降低 {%s} 维持护盾所需的软幅能。不会影响护盾受到伤害所产生的硬幅能。,降低护盾维持幅能。,将护盾承受的 {%s} 硬幅能伤害转化为软幅能。,graphics/hullmods/stabilized_shields.png
 ,,,,,,,,,,,,,,,,,,,
@@ -178,7 +178,7 @@ Cannot be used in combat.",提高另一舰船的最大宇宙航速。,,graphics/
 坚固结构,rugged,,,,,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.RuggedConstruction,"将大多数 D-插件 的负面影响降低 {%s}。如果在战斗中被停机或摧毁，则该舰有 {%s} 的几率避免新 D-插件 的产生，且几乎总是可在战后被打捞并修复。
 
 此外，该舰用于恢复部署战备损耗以及停机修复所需的补给降低 {%s}。",降低 D-插件 的影响，且几乎总是可在战后被打捞并修复。,,graphics/hullmods/rugged_construction.png
-全自动舰船,automated,,,,codex_require_related,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.Automated,"This ship is fully automated, and does not require - and cannot take on - any human crew.",无需船员也无法搭载船员。,,graphics/hullmods/automated.png
+全自动舰船,automated,,,,codex_require_related,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.Automated,能全自动化运作，无需人类船员操作，亦无法搭载任何人类。,无需船员也无法搭载船员。,,graphics/hullmods/automated.png
 先进目标定位核心,advancedcore,,,,,,,,TRUE,,0,0,0,0,data.hullmods.AdvancedTargetingCore,"提高 {%s} 实弹与能量武器射程，但点防类武器仅提高 {%s}。
 
 与目标定位系统和专注性目标锁定核心冲突。",极大地提高非导弹武器的射程。,,graphics/hullmods/advanced_targeting_core.png

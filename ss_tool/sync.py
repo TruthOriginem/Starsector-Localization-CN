@@ -15,6 +15,7 @@ from typing import Any
 
 from para_tranz.config import text_context
 from para_tranz.version import GAME_VERSION
+from ss_tool.exclusions import EXCLUDED, MARKER
 from ss_tool.files import (
     collect_files,
     is_reparse_point,
@@ -167,6 +168,21 @@ def _validate_and_filter_file(
     for idx, row in enumerate(rows, 1):
         key = _validate_row_fields(rel, idx, row, seen_keys, seen_ids)
         context = row.get('context', '')
+        if key in EXCLUDED.get(rel, ()):
+            markers = [
+                line.strip()
+                for line in context.splitlines()
+                if line.strip().startswith((RETIRED_CONTEXT_PREFIX, HISTORICAL_PREFIX))
+            ]
+            if row['stage'] != -1 or markers != [MARKER]:
+                raise ValueError(f'{rel}: 开发调试词条未隐藏或退役标记异常：{key!r}')
+            if (
+                expected is not None
+                and key in expected
+                and row['original'] != expected[key]
+            ):
+                raise ValueError(f'{rel}: 退役词条原文与当前清单不匹配：{key!r}')
+            continue
         retired_old = _is_retired_old_context(context, current_version)
         if any(line.strip() == HISTORICAL_MARKER for line in context.splitlines()):
             jar = key.split('#', 1)[0].split(':', 1)[0]
@@ -201,7 +217,7 @@ def _prepare_snapshot(
     input_dir: Path,
     manifest: dict[str, dict[str, str]],
     dest_snapshot: Path,
-) -> None:
+) -> int:
     input_files = collect_files(input_dir, '输入词条目录')
     missing_files = manifest.keys() - input_files.keys()
     if missing_files:
@@ -215,15 +231,18 @@ def _prepare_snapshot(
         _validate_and_filter_file(rel, extra_path, None, GAME_VERSION)
 
     dest_snapshot.mkdir(parents=True, exist_ok=True)
+    count = 0
     for rel, expected in manifest.items():
         active_rows = _validate_and_filter_file(
             rel, input_files[rel], expected, GAME_VERSION
         )
+        count += len(active_rows)
         out_path = dest_snapshot / rel
         out_path.parent.mkdir(parents=True, exist_ok=True)
         text = json.dumps(active_rows, ensure_ascii=False, indent=4)
         with out_path.open('w', encoding='utf-8', newline='\n') as stream:
             stream.write(text)
+    return count
 
 
 def _handle_remove_readonly(func: Any, path: str, exc: BaseException) -> None:
@@ -376,8 +395,7 @@ def sync(
             input_dir = source_dir
 
         staged_snapshot = work_root / 'snapshot'
-        _prepare_snapshot(input_dir, manifest, staged_snapshot)
-        count = sum(map(len, manifest.values()))
+        count = _prepare_snapshot(input_dir, manifest, staged_snapshot)
         print(
             f'已核对 {len(manifest)} 个有效文件、{count:,} 条词条，'
             '正在校验 Jar 并生成汉化文本…',
