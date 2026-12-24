@@ -1,4 +1,4 @@
-﻿# Starsector-Localization-CN
+# Starsector-Localization-CN
 
 本项目为《远行星号》游戏的中文翻译项目。
 
@@ -14,7 +14,7 @@
 如果想参与汉化或者想为汉化提出意见和建议，请通过 QQ 553816216 添加 **议长**的好友，或者申请加入 QQ 群 **788249918 汉化顾问团**，然后才申请加入本项目。
 申请入群时**请注明你的来历和英语水平**，英语水平需达到 **CET6** 或更高。
 
-之后，参照这个[非常简单的翻译指南](docs/paratranz/tut_translator.md)开始使用Paratranz平台进行翻译
+申请通过后，请参照[翻译指南](docs/paratranz/tut_translator.md)在 ParaTranz 上参与翻译。
 
 ## 译文格式规范
 

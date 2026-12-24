@@ -63,6 +63,19 @@ def fallback_keys(name: str, entries: dict[str, String]) -> frozenset[str]:
     )
 
 
+def _check_arc_unrest(rows: list[String]) -> None:
+    # SDR_CMD.addARCStartUnrest 与援助规则共用 RecentUnrest 计时键。
+    # 生成时 rows 已处理草稿回退，反向导出时取的是 CSV 实值。
+    script = 'SDR_CMD addSDInsurgentActivity 1 "ARC insurgent activity"'
+    for row in rows:
+        if row.key == 'rules.csv#ARCduringStandoffUnrest$script' and (
+            row.original != script or row.translation != script
+        ):
+            raise ValueError(
+                f'{row.key} 与 Jar 共用动乱计时键，不可单独修改，须保留：{script}'
+            )
+
+
 def _admiral_conditions(obj: CsvFile, *, prepare: bool) -> None:
     # $rank 是本地化显示名。仅行星杀手交付的两条霸主专属对话按稳定军衔 ID 选择。
     if 'conditions' in obj.text_column_names:
@@ -110,6 +123,7 @@ def prepare_render(obj, rows, entries, dest: Path) -> bool:
         or obj.path.as_posix() == 'data/campaign/rules/askoniaCrisis2.csv'
     ):
         if obj.path.as_posix() == 'data/campaign/rules.csv':
+            _check_arc_unrest(rows)
             _admiral_conditions(obj, prepare=True)
         for row in rows:
             if not row.translation and row.key.rsplit('$', 1)[-1] in (
@@ -135,6 +149,7 @@ def _fleet_name_flags(name: str) -> tuple[bool, ...]:
 def verify_rendered(obj, entries, rows) -> None:
     """实写后和反向导出前均以完整快照复核游戏派生内容。"""
     if isinstance(obj, CsvFile) and obj.path.as_posix() == 'data/campaign/rules.csv':
+        _check_arc_unrest(rows)
         _admiral_conditions(obj, prepare=False)
     if obj.path.suffix == '.faction':
         prefix = obj.path.as_posix() + '$.'
