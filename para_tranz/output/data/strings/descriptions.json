@@ -353,7 +353,7 @@
         "key": "descriptions.csv#('assault_unit', 'SHIP')$text2",
         "original": "Unidentified Vessel",
         "translation": "不明舰船",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00093"
     },
     {
@@ -723,7 +723,7 @@
     {
         "key": "descriptions.csv#('burndrive', 'SHIP_SYSTEM')$text5",
         "original": "The ship's top speed is increased by {{200}}.",
-        "translation": "舰船的最高航速提高 {{200}}}。",
+        "translation": "舰船的最高航速提高 {{200}}。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00303"
     },
@@ -786,7 +786,7 @@
     {
         "key": "descriptions.csv#('canister_flak', 'SHIP_SYSTEM')$text5",
         "original": "Each canister deals {{200 High Explosive}} damage in an area and is targeted to avoid friendly fire.",
-        "translation": "每个罐式高射炮弹在一片区域内造成 {{200 高爆伤害}}}，且不会误伤友军。",
+        "translation": "每个罐式高射炮弹在一片区域内造成 {{200 高爆伤害}}，且不会误伤友军。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00316"
     },
@@ -976,7 +976,7 @@
         "key": "descriptions.csv#('cobra', 'SHIP')$text1",
         "original": "The Cobra design was initiated not long before the Collapse, born of a speculative project to mount a reaper torpedo launcher on a fighter chassis.  \n\nThe design requirements spun out of control almost immediately, and schedule overruns should have seen the Cobra project killed in its first cycle. But the eccentric owner - who had made his fortune in frontier prospecting and salvage - poured his fortune into the design and allegedly secured short-term loans from certain criminal elements to see prototype development through. The Domain Naval Procurement Board rejected the proposal outright and it's been suggested that this was due to an unstated policy of \"discouraging\" anti-capital torpedo bombers.\n\nThe development lead was found dead in extraordinarily unpleasant circumstances; investigators ruled it a suicide. Meanwhile, much to the chagrin of legitimate lenders, the Cobra's schematics and prototype LPCs apparently disappeared into thin air.",
         "translation": "眼镜蛇的设计方案是在 大崩塌 前不久所发起的一种投机项目，目的是在战机底盘上搭载死神鱼雷发射器。\n\n然而此项目在开展后不久就立即失控，经费超支几乎导致眼镜蛇项目夭折在它立项后的头一年，但这位从边境勘探打捞中发家致富的古怪投资方不仅将其财富投入其中，据称还不惜为此从非法放贷企业贷款，因而最终完成了该项目。不幸的是，人之领 海军采购委员会直截了当地拒绝采购其成果，而这很可能是由于一则 \"劝阻\" 生产反主力舰鱼雷轰炸机的政策，哪怕它从未被正式声明。\n\n不久后，开发负责人被发现死于极端恶劣的环境中，并被当时的警方调查员判定为自杀。与此同时，令那些合法借贷者懊恼的是，眼镜蛇的蓝图与原型 LPC 均消失得无影无踪。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00570"
     },
     {
@@ -1024,7 +1024,7 @@
     {
         "key": "descriptions.csv#('combat_burn', 'SHIP_SYSTEM')$text5",
         "original": "The ship's top speed is increased by {{100}}.",
-        "translation": "舰船的最高航速提高 {{100}}}。",
+        "translation": "舰船的最高航速提高 {{100}}。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00304"
     },
@@ -1717,7 +1717,7 @@
     {
         "key": "descriptions.csv#('displacer_threat', 'SHIP_SYSTEM')$text5",
         "original": "The ship is teleported {{300}} units. The system is {{lash-activated}} and only gains charges when the ship is hit by an Energy Lash.",
-        "translation": "该舰船将被传送 {{300}} 单位距离。该系统为 {{鞭击激活}}}，仅在舰船被能量之鞭命中时获得充能。",
+        "translation": "该舰船将被传送 {{300}} 单位距离。该系统为 {{鞭击激活}}，仅在舰船被能量之鞭命中时获得充能。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00332"
     },
@@ -1948,7 +1948,7 @@
     {
         "key": "descriptions.csv#('drone_strike', 'SHIP_SYSTEM')$text5",
         "original": "Each drone deals {{1200 Energy}} damage and {{600 EMP}} damage on impact.",
-        "translation": "无人机命中时将造成 {{1200 能量伤害}} 和 {{600 EMP 损害}}}。",
+        "translation": "无人机命中时将造成 {{1200 能量伤害}} 和 {{600 EMP 损害}}。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00312"
     },
@@ -2039,7 +2039,7 @@
     {
         "key": "descriptions.csv#('emp', 'SHIP_SYSTEM')$text5",
         "original": "Deals {{100 Energy}} and {{500 EMP}} damage per arc. The arcs can hit targets within approximately {{500}} su of the ship.\n\nIn addition, most missiles will have their guidance systems knocked out even if they are not destroyed outright.",
-        "translation": "每道电弧造成 {{100 能量伤害}} 和 {{500 EMP 损害}}}。电弧可命中舰船周围约 {{500}} 单位距离范围内的目标。\n\n此外，电弧即便未能彻底摧毁导弹，也往往能无效化其制导系统。",
+        "translation": "每道电弧造成 {{100 能量伤害}} 和 {{500 EMP 损害}}。电弧可命中舰船周围约 {{500}} 单位距离范围内的目标。\n\n此外，电弧即便未能彻底摧毁导弹，也往往能无效化其制导系统。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00325"
     },
@@ -2067,7 +2067,7 @@
     {
         "key": "descriptions.csv#('energy_lash', 'SHIP_SYSTEM')$text5",
         "original": "Deals {{1500 EMP}} damage per arc to enemy ships. The system can hit targets within approximately {{1500}} su of the ship.\n\nOnly affects friendly ships if they have a {{lash-activated}} ship system.",
-        "translation": "每道电弧对敌方舰船造成 {{1500 EMP 损害}}}。该战术系统可命中舰船周围约 {{1500}} 单位距离范围内的目标。\n\n如果友方舰船搭载了 {{鞭击激活}} 战术系统，则可借此对其产生特殊影响。",
+        "translation": "每道电弧对敌方舰船造成 {{1500 EMP 损害}}。该战术系统可命中舰船周围约 {{1500}} 单位距离范围内的目标。\n\n如果友方舰船搭载了 {{鞭击激活}} 战术系统，则可借此对其产生特殊影响。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00331"
     },
@@ -2214,7 +2214,7 @@
     {
         "key": "descriptions.csv#('extraction_protocol', 'SHIP_SYSTEM')$text5",
         "original": "Top speed is increased by {{100}} su. The system is {{lash-activated}} and only comes online when the ship is hit by an Energy Lash.",
-        "translation": "最高航速提高 {{100}}}。该系统为 {{鞭击激活}}}，仅在舰船被能量之鞭命中时启动。",
+        "translation": "最高航速提高 {{100}}。该系统为 {{鞭击激活}}，仅在舰船被能量之鞭命中时启动。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00334"
     },
@@ -2229,7 +2229,7 @@
         "key": "descriptions.csv#('fabricator_unit', 'SHIP')$text2",
         "original": "Unidentified Vessel",
         "translation": "不明舰船",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00096"
     },
     {
@@ -2494,7 +2494,7 @@
     {
         "key": "descriptions.csv#('fortressshield', 'SHIP_SYSTEM')$text5",
         "original": "The ship's shields take {{90%}} reduced damage.",
-        "translation": "舰船护盾受到的伤害降低 {{90%}}}。",
+        "translation": "舰船护盾受到的伤害降低 {{90%}}。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00310"
     },
@@ -2536,7 +2536,7 @@
     {
         "key": "descriptions.csv#('fragment_volley', 'SHIP_SYSTEM')$text5",
         "original": "Fragment missile range is increased by a factor of {{2}}. The system is {{lash-activated}} and only comes online when the ship is hit by an Energy Lash.",
-        "translation": "碎片导弹的射程提高至原来的 {{2}} 倍。该系统为 {{鞭击激活}}}，仅在舰船被能量之鞭命中时启动。",
+        "translation": "碎片导弹的射程提高至原来的 {{2}} 倍。该系统为 {{鞭击激活}}，仅在舰船被能量之鞭命中时启动。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00335"
     },
@@ -2579,7 +2579,7 @@
         "key": "descriptions.csv#('full_escort', 'ACTION_TOOLTIP')$text1",
         "original": "Order up to 4 frigates, 2 destroyers, or a cruiser and some lighter craft to escort the target, depending on what ships are available.\n\nOnly ships that are capable of keeping up with the target are assigned.",
         "translation": "以最多四艘护卫舰、两艘驱逐舰或一艘巡洋舰和一些轻型舰船组成编队来护送目标，护送舰船的数量取决于它们是否仍留有余力。\n\n只有速度足以跟随选定目标的舰船才会被派遣。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00214"
     },
     {
@@ -2593,7 +2593,7 @@
         "key": "descriptions.csv#('fury', 'SHIP')$text1",
         "original": "A fast-attack high-tech light cruiser, the Fury is designed to choose when and where it strikes to inflict maximum effect upon the enemy. The specialized inbuilt plasma 'microburn' system allows the Fury to make small dashes at high speed to catch unwary opponents off-guard.\n\nThe Fury-class is the Shrike-class's big sibling, a product of the same design team asked to fulfill slightly updated requirements, including resolution of the longstanding hull corrosion issue without, it was hoped, introducing any new problems. This was largely successful (once the chaos of several indignant resignations was sorted out).\n\nDismissed by heavy-armor-ballistic-firepower traditionalists as 'just another small-bore glass cannon', the Fury has nonetheless proven quite dangerous in the hands of quick-thinking fleet commanders.",
         "translation": "旨在抓住战场中的绝佳时机，以期对目标造成最大程度打击的高速攻击巡洋舰。其特化的战术系统 \"等离子爆裂驱动\" 使得 狂怒-级 在较高航速下还能再次进行短程冲刺，使其足以成功突袭任何毫无防备的目标。\n\n狂怒-级 作为 伯劳鸟-级 的大表哥，由同一设计团队操刀。其设计宗旨是满足现今舰队逐渐提升的需求，例如解决长久以来的船体锈蚀问题，并在此基础上尽量不要搞出什么新麻烦。先抛开数名员工陆续在此过程中愤怒地辞职不谈，该舰确实在这些方面取得了巨大的成功。\n\n被重甲实弹传统派系的拥护者们嘲讽成 \"又是个玻璃大炮，真大不大还不好说\"。但是 狂怒-级 危险的本质早已被心狠手辣的舰队指挥官们尽数体现。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00620"
     },
     {
@@ -3020,7 +3020,7 @@
         "key": "descriptions.csv#('hegemony', 'FACTION')$text1",
         "original": "The Hegemony is a martial successor state to the Domain formed by a ‘lost legion’ trapped in a backwater system by the collapse of the Domain gate network. Built upon a creative interpretation of protocols which indefinitely extends Domain-style martial law, the founders of the Hegemony believed that the overriding cause of restoring the Domain and therefore stability, peace, and prosperity to the Sector and indeed the entire galaxy must come before certain niceties of human rights. The survival of humanity is at stake and it is only the discipline of the Hegemony military that protects worlds where some semblance of the normalcy of human civilization can be nurtured. Anything that threatens the Great Cause must be neutralized; if a few activists must be discouraged for the greater good, so be it.\n\nCivilian hierarchies exist to govern the planets and stations under Hegemony rule but are entirely subordinate to the military. The specifics of civilian organization varies between worlds, as was Domain policy. When in doubt, the Hegemony applies a modified Domain-era colonial charter to dictate political organization. This standard-charter civilian hierarchy is generally elected, however as per martial law valid candidates must be approved by the local military authority. Exceptional times require exceptional measures, yet still the Hegemony fosters the flickering flame of galactic democracy under the same principles that founded the Domain.\n ",
         "translation": "霸主 是 人之领 权威的军事继承国，最初由一支自 人之领 星门网络崩溃后便被困于偏远一隅的 \"失落战斗群\" 所组成。在创造性地基于一条能无限期延长 人之领 军事戒严法的解释条款宣告成立后，霸主 建立者们坚信：在恢复 人之领 体制，维持全星区甚至整个银河系的和平、稳定与繁荣这一伟大事业面前，某些人权方面的细枝末节必须让路。人类正经历生死存亡的紧要关头，只有 霸主 严格的军事体制才能保证尚且可以孕育人类文明的世界得以幸存。任何危及上述伟业的隐患都必须排除，必要时让某些激进分子噤声也在所不惜。\n\n各民间政体治理着 霸主 旗帜之下的行星与空间站，但它们都完全受军队管辖。不同政体也都因地制宜，各不相同，一如 人之领 时代的政治结构。一旦出现问题，霸主 则会出面，根据一份修正过的 人之领 时期的殖民章程，接管这些组织。虽然这些政体领导人由民选产生，但军事戒严法规定，候选者必须得到当地军事机关的核准才能正当行使权力。尽管这是非常时期必须采取的非常手段，但 霸主 确实仍依照 人之领 所确立的原则，抚育着犹如风中残烛的银河民主。\n",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00409"
     },
     {
@@ -3062,7 +3062,7 @@
         "key": "descriptions.csv#('heron', 'SHIP')$text1",
         "original": "The Heron provides the strategic and tactical mobility of a cruiser with potential firepower limited only by available strike-craft. It is the perfect accompaniment to the quick-moving and hard-hitting fleet of an admiral who knows when to take the initiative, hit quickly, and withdraw while enemy forces are still responding to the threat.\n\nHistorically the Heron represented a movement in Domain Armada strategy from a heavy capital ship doctrine based on overwhelming firepower toward a focus on strike craft and support cruisers that enable sufficient firepower to be quickly focused on weak points, a strategic shift that would reverse itself as a natural reaction against tradition from each successive generation of Armada officers. This process was occurring once more in the cycles immediately preceding the fall of the gate system and, in something of a coup for the so-called “Cruiser School”, the forward-thinking Altair Exotech won the Heron design contract over the traditional manufacturer of heavy Armada warships, Orion Shipyards. \n\nHowever the doctrinal shift embodied by the Heron was interrupted by the isolation of The Fall, and as such it is not often found in core Hegemony fleets (whose officers still cling to tradition). This hull has however found great popularity among the independent worlds, megacorporations, and mercenary forces of the Sector that tend to field leaner, faster fleets.",
         "translation": "苍鹭-级 展现出了标准巡洋舰的战略和战术机动性，而它能投射的火力则完全依赖于搭载的舰载机联队。对喜欢采取 \"一击脱离\" 战术奇袭敌军的舰队司令来说，拥有快速移动与高效打击能力的它无疑是最好的搭档。\n\n历史上的 苍鹭-级 标志着 人之领 无敌舰队战略定位的转化，从依靠重型主力舰压倒性火力来主导战场走向变为利用支援巡洋舰编队协同舰载机进行一点突破，这种对旧式战略的演变几乎相当于与每一位推崇传统理念的无敌舰队军官作对。这反抗传统的 \"巡洋学派\" 运动在 大崩塌 的前一刻不断发展走向高峰，而最终由拥有前卫设计思想的 牵牛星科技 打败了传统重型战略军舰制造商 猎户座船坞，赢得了 苍鹭-级 的设计合同。\n\n然而，其展现出的全新理念因 大崩塌 而遭到中断，该舰的身影也几乎不会出现在坚持传统的 霸主 核心舰队中。但它在独立世界、超级企业、雇佣兵等崇尚精简、快速的受众中备受推崇。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00132"
     },
     {
@@ -3124,7 +3124,7 @@
     {
         "key": "descriptions.csv#('highenergyfocus', 'SHIP_SYSTEM')$text5",
         "original": "The damage dealt by all energy weapons is increased by {{50%}}.",
-        "translation": "所有能量武器造成的伤害提高 {{50%}}}。",
+        "translation": "所有能量武器造成的伤害提高 {{50%}}。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00311"
     },
@@ -3146,7 +3146,7 @@
         "key": "descriptions.csv#('hive_unit', 'SHIP')$text2",
         "original": "Unidentified Vessel",
         "translation": "不明舰船",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00094"
     },
     {
@@ -3348,7 +3348,7 @@
     {
         "key": "descriptions.csv#('incursion_mode', 'SHIP_SYSTEM')$text5",
         "original": "Top speed is increased by {{100}} su, flux dissipation is increased by a factor of {{3}}, and ballistic and energy weapons regenerate charges very rapidly. The system is {{lash-activated}} and only comes online when the ship is hit by an Energy Lash.",
-        "translation": "最高航速提高 {{100}}}，幅能耗散速率提高至原来的 {{3}} 倍，且极大幅度地提高实弹武器和能量武器的备弹量恢复速率。该系统为 {{鞭击激活}}}，仅在舰船被能量之鞭命中时启动。",
+        "translation": "最高航速提高 {{100}}，幅能耗散速率提高至原来的 {{3}} 倍，且极大幅度地提高实弹武器和能量武器的备弹量恢复速率。该系统为 {{鞭击激活}}，仅在舰船被能量之鞭命中时启动。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00333"
     },
@@ -3629,7 +3629,7 @@
         "key": "descriptions.csv#('kite', 'SHIP')$text1",
         "original": "A familiar civilian design, the \"Kite\"-class aeroshuttle is the day-to-day reminder of Fabrique Orbitale's reputation for aeronautical engineering- a valuable specialty even in the age of space travel. This compact space/aircraft is streamlined for efficient atmospheric flight and boasts a grid of cleverly distributed short-burst maneuvering thrusters coordinated by a delta-level AI subsystem to ensure smooth landings (a point driven home by Fabrique marketing by way of amusing ad-holos featuring a well-dressed couple and an overfull wine glass). The Kite has powerful engines for a civilian ship of its size, though zero-G maneuverability leaves something to be desired when the special subsystem is not engaged.\n\nIn the dangerous cycles post-Collapse, the Kite has been outfitted with a defense turret in place of the executive-class viewing dome and the two auxiliary jet-pods are replaced with missile systems (which do not need to draw on the limited powerplant). It won't stand up in a fair fight, but the Kite can be given unexpectedly sharp teeth and use its speed to escape from raiders. Luddic Path radicals have even been known to use modified Kites to deliver strike weapons against helpless freighters, followed by engaging the maneuvering subsystem to make a swift exit to avoid the wrath of their victim's escort.",
         "translation": "风筝-级 空天穿梭机是一种常见的民用设计方案，它每天都在向人们彰显着轨道工厂制造公司在航空设计领域的显赫声誉，即使是在太空旅行时代，其优秀的航空设计能力依然保有相当的专业价值。这种结构紧凑的航空航天两用飞行器具有流线型外观，能在大气层中高效飞行。其布置精巧的短脉冲式姿态控制推进器能在 Delta 级 AI 子系统的协调下确保降落过程在任何情况下都能平稳顺畅 (轨道工厂制造公司专门发布了一系列幽默风趣的全息广告，用衣着光鲜的情侣杯中几乎要满溢而出的红酒来宣传这一大市场卖点)。对这个大小的民用船来说，风筝-级 的引擎十分强劲。不过在未开启机动推进器时，其零重力环境下的机动性能仍有所欠缺。\n\n在 大崩塌 后的危险时期里，风筝-级 的豪华观景圆顶不仅被改造成防御炮塔，且两侧的辅助姿态喷口也被替换成不会对其弱反应堆造成压力的导弹系统 。尽管难以在不相上下的战斗中获胜，但只要时机恰当，它有时也能出乎意料地猛咬对手一口，然后以速度优势从海盗手里逃脱。卢德左径 甚至用配有打击武器的该舰去攻击没有配备武装的货舰，然后靠辅助推进器迅速逃离，避开来自为目标护航的船只的怒火。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00468"
     },
     {
@@ -3691,7 +3691,7 @@
     {
         "key": "descriptions.csv#('lidararray', 'SHIP_SYSTEM')$text5",
         "original": "While the system is active, hardpoint weapons receive {{100%}} increased range and {{200%}} increased rate of fire. Recoil is reduced by {{75%}}, and projectile speed is increased by {{50%}}.\n\nWhile the system is in passive mode, the range of all non-missile weapons is increased by {{35%}}.",
-        "translation": "系统激活时，挂载点武器射程提高 {{100%}}}，武器射速提高 {{200%}}}；后坐力降低 {{75%}}}，弹体飞行速率提高 {{50%}}}。\n\n系统未激活时，所有非导弹类武器射程提高 {{35%}}}。",
+        "translation": "系统激活时，挂载点武器射程提高 {{100%}}，武器射速提高 {{200%}}；后坐力降低 {{75%}}，弹体飞行速率提高 {{50%}}。\n\n系统未激活时，所有非导弹类武器射程提高 {{35%}}。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00313"
     },
@@ -3950,7 +3950,7 @@
     {
         "key": "descriptions.csv#('maneuveringjets', 'SHIP_SYSTEM')$text5",
         "original": "The ship's top speed is increased by {{50}}.",
-        "translation": "舰船的最高航速提高 {{50}}}。",
+        "translation": "舰船的最高航速提高 {{50}}。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00305"
     },
@@ -4055,7 +4055,7 @@
     {
         "key": "descriptions.csv#('microburn', 'SHIP_SYSTEM')$text5",
         "original": "The ship's top speed is briefly increased to approximately {{600}} su/second.\n\nAfter system deactivation, residual plasma in the engine manifolds provides greatly increased maneuverability for several seconds.",
-        "translation": "舰船的最高航速在短时间内提高至大约 {{600}}}。",
+        "translation": "舰船的最高航速在短时间内提高至大约 {{600}}。",
         "stage": 0,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00307"
     },
@@ -4125,7 +4125,7 @@
     {
         "key": "descriptions.csv#('mine_strike', 'SHIP_SYSTEM')$text5",
         "original": "Each mine deals {{2000 High Explosive}} damage in a large area, and can be deployed from a range of approximately {{1000}} su.",
-        "translation": "每颗感应空雷在一片较大区域内造成 {{2000 高爆伤害}}}，最远传送距离约为 {{1000}} 单位距离。",
+        "translation": "每颗感应空雷在一片较大区域内造成 {{2000 高爆伤害}}，最远传送距离约为 {{1000}} 单位距离。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00292"
     },
@@ -4160,7 +4160,7 @@
     {
         "key": "descriptions.csv#('mine_strike_station', 'SHIP_SYSTEM')$text5",
         "original": "Each mine deals {{2000 High Explosive}} damage in a large area, and can be deployed from a range of approximately {{3500}} su.",
-        "translation": "每颗感应空雷在一片较大区域内造成 {{2000 高爆伤害}}}，最远传送距离约为 {{3500}} 单位距离。",
+        "translation": "每颗感应空雷在一片较大区域内造成 {{2000 高爆伤害}}，最远传送距离约为 {{3500}} 单位距离。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00293"
     },
@@ -4238,7 +4238,7 @@
         "key": "descriptions.csv#('module_blocker2b', 'SHIP')$text1",
         "original": "An armored spur used to protect the flank of a station's primary batteries, this defense element is constructed of modular nanoforged components mounted on a tough yet relatively flexible structural lattice. Station armor is designed to find an ideal compromise between hardness, deflection, impact absorption, and heat dispersion across a wide range of combat scenarios, and as a rule permits for more generous mass allowance than could be reasonably mounted on a starship.",
         "translation": "这一防御结构是用于保护空间站火力平台侧翼的装甲支撑，由模块化纳米锻造组件构成，这些组件安装在坚固且相对具备韧性的结构网格上。空间站装甲的设计目标是在各类战斗场景中，在硬度、偏转、冲击与阻热这几项性能之间找到理想平衡点；而且通常而言，其设计上的质量冗余比舰船搭载的装甲要大得多。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00744"
     },
     {
@@ -4343,14 +4343,14 @@
         "key": "descriptions.csv#('monitor', 'SHIP')$text1",
         "original": "An oddity among ships, the Monitor is the result of the line of thought that “sometimes the best defense is indeed the best defense”. Features turret mounts angled to provide wide arcs and a unique “flux shunt” modification to its power systems specially constructed to relieve flux generated by shields. Indeed, the Monitor makes up for a lack of maneuverability and firepower with the ability to withstand prolonged bombardment from enemy ordnance.\n\nThough its experimental nature is perhaps a sign of the innovation that eras of turmoil seem to inspire, whether the Monitor’s radical defensive focus is a boon or pitfall remains contentious. Several dramatic failures in convoy protection patrols were explained by Ko Combine PR representatives to be the fault of improper tactics employed by convoy commanders. Ko Combine maintains that when positioned correctly in a combat situation and supported by strike-craft - as the anvil and hammer, respectively - simulations demonstrate that the Monitor significantly enhances convoy survivability against the average pirate attack. Prominent critics remain.",
         "translation": "监视者-级 是舰船中的另类，是\"固若金汤才是最好的防御\" 这一思路的诠释。它的炮台朝两侧倾斜分布，提供了宽阔的射角。其动力系统经过特制，装备有独特的磁通分流模块，能耗散护盾产生的幅能。因此 监视者-级 能长时间承受与其吨位不成比例的猛烈打击，弥补了其在机动性和火力方面的不足。\n\n虽然人们基本都认同 监视者-级 的实验性特征应该是过去的那些动荡时期中某次革新的一个缩影，但它对极端侧重于防御的设计到底是好是坏依然是个富有争议性的话题。Ko 联合实业 的公关代表曾经将多起在护航巡逻任务中遭受的惨败归咎于护航舰队指挥官采用了不恰当的战术应对。Ko 联合实业 坚称，如果战斗情景中的 监视者-级 部署位置正确，并有其他突击型舰船支援一同构成砧锤战术，那么战斗模拟可以证实 监视者-级 能在抵御一般的海盗攻击时有效提高护航舰队的生存力。但这并没能平息各种尖锐的批评。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00130"
     },
     {
         "key": "descriptions.csv#('mora', 'SHIP')$text1",
         "original": "This class of carrier was commissioned during the same period of carrier-centric Domain naval doctrine as the ubiquitous Talon fighter. Armored to withstand the fury of battle alongside the Onslaught, the Mora was nonetheless decommissioned en masse as doctrine shifted to favor heavier guns and capital ships flanked by line-cruisers. \n\nDemilitarized hulls were sold and converted into mobile industrial platforms for use on the frontiers of the Domain. The rugged and eminently adaptable Mora was a common sight in long-range surveying, mining, construction, drone handling, and use as mobile drydocks. Some hulls were even half-buried on alien worlds and used as armored power-stations and workshops to form the core of new settlements.\n\nAfter the Collapse, Mora hulls were re-militarized almost suspiciously rapidly by factions that did not possess dedicated fleet carriers. Today they are an anvil upon which many an unwary Pirate warlord is broken.",
         "translation": "莫拉-级 航母在 人之领 海军处于航母中心作战学说盛行的时期服役，和随处可见的 利爪 截击机同期。尽管它的装甲足以承受和 攻势-级 并肩的战火，但却挡不住海军作战学说的更迭。随着重炮巨舰辅以前线巡洋舰侧翼掩护的战法更受青睐，莫拉-级 也被大量除役。\n\n移除舰上军用设备后，莫拉-级 船体大量流入民用市场。这艘坚固可靠且适应性极强的前航母船体摇身一变，成了活跃于 人之领 边境地带的移动工业平台。无论是远程测量、采矿、建设、还是无人机收放、甚至是作为干船坞整备其他舰船等工作，它都可以胜任。有些船体甚至被半永固于待开发星球的地表，充当装甲发电站和临时车间，作为新定居点的核心设施之一继续发光发热。\n\n大崩塌 后，无数 莫拉-级 船体被没有专用航母的势力重新军事化，其改装速度快得令人生疑。如今，这艘坚固的航母便在击败无数粗心海盗军阀的砧锤战术中担任坚实的铁砧。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00486"
     },
     {
@@ -4623,7 +4623,7 @@
         "key": "descriptions.csv#('organs', 'RESOURCE')$text1",
         "original": "Organ replacement is a well-established practice but the materials are delicate and growing them a fickle process. There’s always a market in healthy organs and always a source if one doesn’t ask too many questions.",
         "translation": "器官移植是一项被普遍接受的成熟医疗业务，但其所需的材料太过珍贵，培育过程也难以控制。因此健康的器官始终会有市场，人只要别问太多问题就始终会找到货源。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00369"
     },
     {
@@ -4658,7 +4658,7 @@
         "key": "descriptions.csv#('overseer_unit', 'SHIP')$text2",
         "original": "Unidentified Vessel",
         "translation": "不明舰船",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00092"
     },
     {
@@ -4742,7 +4742,7 @@
         "key": "descriptions.csv#('persean', 'FACTION')$text1",
         "original": "An alliance formed to counter Hegemony domination of the Sector. Members of the League don’t necessarily agree on all issues, domestic or otherwise, and may even come into armed conflict with one another. But the League is united when it comes to the Hegemony who they consider to be illegitimately enforcing martial law in the name of the Domain, a dead political entity. The League, by its laws, unites against other external threats such as particularly meddlesome megacorporations, warlords, and the Luddic Path. \n\nThe Persean League is not intrinsically egalitarian or for individual freedom as-such – the purpose of the League is freedom of the constituent polities with any matters of internal politics of those polities to be left to their own devices. While the Domain might have intervened against the domestic policies of the worlds it ruled, the League specifically forbids such intervention.",
         "translation": "英仙座联盟 是为避免 霸主 完全统治 英仙座星域 而结成的同盟体。各成员国未必对联盟内外的各种事务都达成了全面共识，甚至还爆发过激烈的武装冲突。然而，当 霸主 攫取那不再存在的 人之领 之名，非法实行戒严令之时，英仙座联盟 将团结一致，共抗霸权。联盟遵循自身章程，协调各成员国一齐对抗来自联盟外部的威胁，例如某些尤为好事的巨型企业、军阀和 卢德左径 等。\n\n英仙座联盟 并不主张人人平等、个人自由 —— 联盟 之所以存在，仅是为了让其成员国能够拥有独自决断自身内部事务的自由。那个能随意干涉治下各界内政的 人之领 早已远逝，如今的 英仙座联盟 明令禁止此等行为。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00411"
     },
     {
@@ -5225,7 +5225,7 @@
         "key": "descriptions.csv#('planet_daedaleon', 'CUSTOM')$text1",
         "original": "Site of a former research base operated by the Tri-Tachyon Corporation; a massive containment failure released a highly energetic and seemingly self-sustaining process, or object, which melted into the crust leaving a plume of strange radiation which spews exotic particles to this day. The moon is abandoned of all human activity but for a network of orbiting hazard beacons maintained by the Knights of Ludd.",
         "translation": "这里曾是 三一速子科技公司 经营的研究基地。在一次严重安全壳破损事故中，泄露了某种高能并可能具有自维持力的实验对象或废弃物。这些物质熔穿了地壳，在地幔中留下一股具有奇怪辐射特性的幔流，至今仍在向外喷发奇异粒子。在遭到遗弃后，该卫星上的人类活动仅剩下由卢德骑士团维护的轨道警告信标。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00387"
     },
     {
@@ -5519,7 +5519,7 @@
         "key": "descriptions.csv#('planet_maxios', 'CUSTOM')$text1",
         "original": "A small terrestrial planet, Maxios was once the cosmopolitan hub of the system. Now spotted with ruins and impacts both ancient and fresh, the crumbling orbital defense system provides only intermittent coverage. The polity has effectively collapsed and the current population is unknown. Looters and survivors clash occasionally, the weapons-blink and electromagnetic noise of low-level combat sputtering like a gas giant’s electrical storms.",
         "translation": "小型类地行星。Maxios 曾是本星系的重要商业枢纽，但如今只剩下一片残垣断壁。摇摇欲坠的轨道防御系统只是偶尔还能正常运作，行星表面新旧交错地散落着一地的废墟和撞击坑。当地政体已经崩溃，当前总人口已是未知。掠夺者和幸存者之间常常会发生暴力冲突，武器起爆后的光辐射和电磁暴犹如气态巨行星的风暴一般在太空上悉数可见。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00383"
     },
     {
@@ -5729,7 +5729,7 @@
         "key": "descriptions.csv#('planet_ratatosk', 'CUSTOM')$text1",
         "original": "A lifeless and barren rocky-silicate moon with a wisp of atmosphere that incandesces faintly when struck by Yggdrasil’s radiation belts.",
         "translation": "生命荒芜且贫瘠不堪，这颗主要由硅酸盐构成的卫星拥有稀薄的大气层。它常年遭受来自 Yggdrasil 的辐射侵袭，大气层因而发出淡淡光芒。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00377"
     },
     {
@@ -5764,14 +5764,14 @@
         "key": "descriptions.csv#('planet_sindria', 'CUSTOM')$text1",
         "original": "Capital of the Sindrian Diktat and home to millions of citizens living in underground hive-cities. Centuries of mining has wormed through the crust of Sindria while recent autarky programs have fostered a crude base of heavy industry. Vast energies captured by a series of solar arrays launched from subsurface mass drivers are used to power one of the Sector’s few AM fuel production facilities where antimatter is created via hellish physics, then trapped in fullerene shells carefully mixed with heavy hydrogens and actinides into the relatively stable fuel pellets on which interstellar civilization relies.",
         "translation": "辛达强权 的首都，数以百万的公民生活于该行星地下的巢区都市。虽然几个世纪的采矿作业已经渐渐掏空了 Sindria 的地壳，但是近期的可持续发展计划在这里建立起了大型的重工业基地，还利用建设在地底的质量投射器发射了一系列大型太阳能电池阵列捕获恒星热能，来为星域内为数不多的反物质燃料生产设施提供能源。通过骇人的物理过程生产的反物质燃料被置入富勒烯外壳，再与重氘和锕元素小心混合令其性质相对稳定，这种燃料球正是星际文明赖以生存的一部分。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00251"
     },
     {
         "key": "descriptions.csv#('planet_sindria', 'CUSTOM')$text3",
         "original": "This world’s battered crust of cyclopean debris criss-crossed by kilometers-deep pits and chasms is bombarded with intense radiation on the day side, so habitats and industrial facilities must be built deep beneath the surface. The population of Sindria is concentrated in a handful of hive-cities where living conditions for most are poor and civil law harsh. A desperate underclass lives beneath those who are lucky enough to have found positions in the state bureaucracy or miltech incorporates. Infrastructure has never kept up with the population crisis of massive refugee immigration during the Askonia Crisis as resources have been concentrated on industry and military power.",
         "translation": "这个世界的地表千疮百孔，数公里深的巨大坑洞、纵横交错的裂隙与白天强烈的辐射让这的栖息地与工业设施都必须建在地底深处。Sindria 的人口多数都集中在几个大型巢区都市里，人民生活条件恶劣，且受严苛的律法约束。与绝望的底层生活相比，那些能在国家官僚机构或军事技术部门寻得工作的则是这里的人上人。因绝大多数资源都被集中在工业与军事力量上，基础设施不完善的 Sindria 从未能妥善应对 Askonia 危机期间涌入的大量难民与持续至今的人口危机。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00251"
     },
     {
@@ -5791,8 +5791,8 @@
     {
         "key": "descriptions.csv#('planet_sindria_hector', 'CUSTOM')$text1",
         "original": "Capital of the Sindrian Diktat and home to millions of citizens living in underground hive-cities. Centuries of mining has wormed through the crust of Sindria while recent autarky programs have fostered a crude base of heavy industry. Vast energies captured by a series of solar arrays launched from subsurface mass drivers are used to power one of the Sector’s few AM fuel production facilities where antimatter is created via hellish physics, then trapped in fullerene shells carefully mixed with heavy hydrogens and actinides into the relatively stable fuel pellets on which interstellar civilization relies.",
-        "translation": "",
-        "stage": 0,
+        "translation": "辛达强权 的首都，数以百万的公民生活于该行星地下的巢区都市。虽然几个世纪的采矿作业已经渐渐掏空了 Sindria 的地壳，但是近期的可持续发展计划在这里建立起了大型的重工业基地，还利用建设在地底的质量投射器发射了一系列大型太阳能电池阵列捕获恒星热能，来为星域内为数不多的反物质燃料生产设施提供能源。通过骇人的物理过程生产的反物质燃料被置入富勒烯外壳，再与重氘和锕元素小心混合令其性质相对稳定，这种燃料球正是星际文明赖以生存的一部分。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00252"
     },
     {
@@ -6141,7 +6141,7 @@
     {
         "key": "descriptions.csv#('plasmajets', 'SHIP_SYSTEM')$text5",
         "original": "The ship's top speed is increased by {{125}}. The ship also receives a significant boost to its turn and acceleration rates.",
-        "translation": "舰船的最高航速提升 {{125}}}。同时，舰船的转向与加速速率也将获得显著提升。",
+        "translation": "舰船的最高航速提升 {{125}}。同时，舰船的转向与加速速率也将获得显著提升。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00306"
     },
@@ -7311,7 +7311,7 @@
         "key": "descriptions.csv#('skirmish_unit', 'SHIP')$text2",
         "original": "Unidentified Vessel",
         "translation": "不明舰船",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00091"
     },
     {
@@ -7388,7 +7388,7 @@
         "key": "descriptions.csv#('standoff_unit', 'SHIP')$text2",
         "original": "Unidentified Vessel",
         "translation": "不明舰船",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00095"
     },
     {
@@ -8136,7 +8136,7 @@
     {
         "key": "descriptions.csv#('targetingfeed', 'SHIP_SYSTEM')$text5",
         "original": "Fighter damage is increased by {{50%}}.",
-        "translation": "战机伤害提升 {{50%}}}。",
+        "translation": "战机伤害提升 {{50%}}。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00329"
     },
@@ -8144,7 +8144,7 @@
         "key": "descriptions.csv#('tarsus', 'SHIP')$text1",
         "original": "Tarsus-class ships are well known as perhaps the most flexible and durable freighters in the Sector. \n\nThe secret to their reliability is that they were intended by Domain designers as hazard duty ships, presumably to supply frontiers and those front line fleets sent to quash the ever-present rumbling of insurrection on the far reaches of the Domain.\n\nAlmost unmatched among civilian ships in bulkhead structural density and armor rating, Tarsus-class freighters are entrusted with important hauls and usually travel in convoys, a further buttress to the safety they afford to their crew and cargo.\n\nMinimal weapon mounts permit the ship to mount a nominal PD weapons package. Rarely, Tarsus-class ships are outfitted with combat oriented hull or armor boosting modifications, which make them more difficult to maintain.",
         "translation": "塔尔苏斯-级 堪称家喻户晓，它大概是本星域中最易组装、最耐用的货舰。\n\n其可靠性的秘密在于：人之领 设计师最初就是把它设计成一种用于执行危险运输任务的货舰，甚至可能是为了保障边境驻军和前线舰队的后勤补给，以平息在遥远边疆不断酝酿的暴动。\n\n其舱壁结构密度与装甲等级是其他民用舰所无法比拟的，所以该舰经常被委托执行重要的运输工作。此时它常与辅助护卫队一同行动，进一步保障船员和货物的安全。\n\n通常仅配有最小级别且收效甚微的点防御武器。但在某些少数情况下，塔尔苏斯-级 会进行特殊改装，提高船体在战斗方面的能力或改良装甲效率，尽管这会提高后勤维护难度。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00119"
     },
     {

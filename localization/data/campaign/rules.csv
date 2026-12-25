@@ -467,7 +467,7 @@ shroudedSubstrateOptSelF,DialogOptionSelected,$option == shroudedSubstrate_optSe
 Highlight $player.shroudedSubstrateAvailable
 FireBest CheckPlayerHasNoSubstrate","""$playerSirOrMadam。"" 他们再一次异口同声说道。
 
-可用的渊幕基质：{$player.shroudedSubstrateAvailable 单位。","substrate_selectWeapons:选择待组装的武器
+可用的渊幕基质：$player.shroudedSubstrateAvailable 单位。","substrate_selectWeapons:选择待组装的武器
 defaultLeave:离开",
 ,,,,,,
 shroudedSubstrateWasAnalyzed,ShroudedSubstrateRightClick,$player.canMakeDwellerWeapons,"ShowImageVisual shrouded_weapon_assembly
@@ -476,13 +476,13 @@ FireBest CheckPlayerHasNoSubstrate","你与你的技术军官和工程主管在�
 
 他们注意到了你，并异口同声地说了声 ""$playerSirOrMadam。""
 
-可用的渊幕基质：{$player.shroudedSubstrateAvailable 单位。","substrate_selectWeapons:选择待组装的武器
+可用的渊幕基质：$player.shroudedSubstrateAvailable 单位。","substrate_selectWeapons:选择待组装的武器
 defaultLeave:离开",
 substrate_selectWeaponsSel,DialogOptionSelected,$option == substrate_selectWeapons,DwellerCMD showWeaponPicker,,,
 SubstrateWeaponsPicked,SubstrateWeaponsPicked,,"Highlight $player.shroudedSubstrateAvailable
 FireBest CheckPlayerHasNoSubstrate","你的技术军官与总工程师仔细研究着设计图，并就实施细节展开争论。你欣慰地注意到，他们的分歧建立在专业互敬的基础之上。
 
-可用的渊幕基质：{$player.shroudedSubstrateAvailable 单位。","substrate_selectWeapons:选择待组装的武器
+可用的渊幕基质：$player.shroudedSubstrateAvailable 单位。","substrate_selectWeapons:选择待组装的武器
 defaultLeave:离开",
 CheckPlayerHasNoSubstrate,CheckPlayerHasNoSubstrate,$player.shroudedSubstrateAvailable <= 0,"SetEnabled substrate_selectWeapons false
 SetTooltip substrate_selectWeapons ""没有可用的渊幕基质。""",,,
@@ -524,7 +524,7 @@ $player.luddicFaithfulOrChurchCom",$player.didAShroudedHullmodUnlock = true,"两
 
 ""$PlayerSirOrMadam，遵命 $playerSirOrMadam，"" 他们敬礼道。",ShroudedHMM_talk6:继续,
 ShroudedHullmodItemRCMantle6,DialogOptionSelected,$option == ShroudedHMM_talk6,"Highlight ""真正的恶魔行径""
-DwellerCMD unlockHullmod",你无法否认卢德信仰者极可能将此项技术的任何应用视为 真正的恶魔行径}。届时你或将被宣判为异端的法外之徒，同时遭到 卢德骑士团 与 卢德左径 的追猎。,"defaultLeave:""你们继续吧。""",
+DwellerCMD unlockHullmod",你无法否认卢德信仰者极可能将此项技术的任何应用视为 真正的恶魔行径。届时你或将被宣判为异端的法外之徒，同时遭到 卢德骑士团 与 卢德左径 的追猎。,"defaultLeave:""你们继续吧。""",
 ,,,,,,
 ShroudedHullmodItemRCThunderH,ShroudedHullmodItemRC,$player.shroudedHullmodId == shrouded_thunderhead,"ShowImageVisual shrouded_weapon_assembly
 FireAll MostLuddicEthosRefresh
@@ -546,7 +546,7 @@ FireBest DialogOptionSelected","""理论上。"" 工程师双臂交叠，神情�
 
 工程师终于注意到你正在旁边观察，并随即立正道：""望您批准，$PlayerSirOrMadam 。""",,
 ShroudedHullmodItemRCTH4,DialogOptionSelected,$option == ShroudedHMTH_talk4,"Highlight ""真正的恶魔行径""
-DwellerCMD unlockHullmod",你无法否认卢德信仰者极可能将此项技术的任何应用视为 真正的恶魔行径}。届时你或将被宣判为异端的法外之徒，同时遭到 卢德骑士团 与 卢德左径 的追猎。,"defaultLeave:""提交一份联合报告。我们将进行推进 —— 在理论上。""",
+DwellerCMD unlockHullmod",你无法否认卢德信仰者极可能将此项技术的任何应用视为 真正的恶魔行径。届时你或将被宣判为异端的法外之徒，同时遭到 卢德骑士团 与 卢德左径 的追猎。,"defaultLeave:""提交一份联合报告。我们将进行推进 —— 在理论上。""",
 ShroudedHullmodItemRCLens,ShroudedHullmodItemRC,$player.shroudedHullmodId == shrouded_lens,"ShowImageVisual shrouded_weapon_assembly
 FireAll MostLuddicEthosRefresh
 $option = ShroudedHML_talk1 0
@@ -572,7 +572,7 @@ Engineering takes the opportunity to finally get a word in. ""Accuracy decreases
 
 Tech looks like they might say something, but no words come. Engineering fills the silence again. ""Practically, it could only target reasonably nearby hostiles.""",ShroudedHML_talk5:继续,
 ShroudedHullmodItemRCL5,DialogOptionSelected,$option == ShroudedHML_talk5,"Highlight ""真正的恶魔行径""
-DwellerCMD unlockHullmod",你无法否认卢德信仰者极可能将此项技术的任何应用视为 真正的恶魔行径}。届时你或将被宣判为异端的法外之徒，同时遭到 卢德骑士团 与 卢德左径 的追猎。,"defaultLeave:""今天务必给我一份方案。""",
+DwellerCMD unlockHullmod",你无法否认卢德信仰者极可能将此项技术的任何应用视为 真正的恶魔行径。届时你或将被宣判为异端的法外之徒，同时遭到 卢德骑士团 与 卢德左径 的追猎。,"defaultLeave:""今天务必给我一份方案。""",
 # Rogue giant planet in abyssal space; turbulence in atmosphere,,,,,,
 abyssalGasGiantTurbulence,OpenInteractionDialog,"$market.isPlanetConditionMarketOnly
 $abyssalGasGiantTurbulence score:100","ShowDefaultVisual
@@ -1241,7 +1241,7 @@ gh_deployGateSel,DialogOptionSelected,$option == gh_deployGate,"Highlight ""部�
 
 可供你操控的功能有限：星门部署只能大概选定一个星系或类似的天体结构。运输舰的程序不接受微操，会自行选择一个稳定点。这个流程不可逆，指示给出便不能再撤回。部署之后，星门运输舰会自行拆解，大概是为了 人之领 伟大边境的新一波扩张提供原材料。
 
-你的控制台上闪烁着一个词语。{部署？","gh_deployConfirm:部署
+你的控制台上闪烁着一个词语。部署？","gh_deployConfirm:部署
 defaultLeave:切断链接并离开",
 gh_deployConfirmSel,DialogOptionSelected,$option == gh_deployConfirm,GateHaulerCMD deploy,"你下达了指令。
 
@@ -1340,7 +1340,7 @@ RepIsAtBest $faction.id INHOSPITABLE","Highlight  ""关闭应答器""
 $tradeMode = NONE 0
 FireBest MarketPostDock","鉴于 $TheFactionLong 与你处于 $relAdjective 关系，港务局拒绝了你的停靠许可。
 
-不过你要是{关闭应答器}的话，倒是有可能与这儿的地下组织建立联系。",,
+不过你要是关闭应答器的话，倒是有可能与这儿的地下组织建立联系。",,
 marketPostOpenNoTradeHostile,MarketPostOpen,"$hasMarket
 !$player.transponderOn
 $market.playerHostileTimeout score:100","$tradeMode = NONE 0
@@ -1360,7 +1360,7 @@ RepIsAtBest $faction.id INHOSPITABLE score:10","Highlight  ""关闭你的应答�
 $tradeMode = NONE 0
 FireBest MarketPostDock","鉴于 $TheFactionLong 与你处于 $relAdjective 关系，港务局拒绝了你的入港许可。
 
-对方拒绝的理由相当敷衍，你觉得只需{关闭你的应答器}就可轻松混入。",,
+对方拒绝的理由相当敷衍，你觉得只需关闭你的应答器就可轻松混入。",,
 marketPostOpenToOffPatrols,MarketPostOpen,"$hasMarket
 !$player.transponderOn
 !$faction.c:allowsTransponderOffTrade
@@ -3478,7 +3478,7 @@ SetShortcut cutCommLink ""ESCAPE""","短暂的等待过后，你的连接请求�
 
 ""为什么会有个和 $marketName 当局作对的人想要和我联系？""
 
-你考虑到，也许{关闭应答器}，在避免受到任何不必要的注意的情况下回来可能是一个更好的方法。",0:cutCommLink:切断通讯链接,
+你考虑到，也许关闭应答器，在避免受到任何不必要的注意的情况下回来可能是一个更好的方法。",0:cutCommLink:切断通讯链接,
 # MarketProcurementMission,,,,,,
 mpm_greetingNeedTOff,PickGreeting,"$mpm_isPlayerContact
 $player.transponderOn
@@ -3488,7 +3488,7 @@ SetShortcut cutCommLink ""ESCAPE""","短暂的等待过后，你的连接请求�
 
 ""什么？一批 $mpm_commodityName？恐怕我不认识对这种东西感兴趣的人。""
 
-平心而论，你没有{关闭你的应答器}，就亮着你的身份大摇大摆地进入太空港去和一位黑道人物碰头，这恐怕算不上什么你这辈子最好的主意。",0:cutCommLink:切断通讯链接,
+平心而论，你没有关闭你的应答器，就亮着你的身份大摇大摆地进入太空港去和一位黑道人物碰头，这恐怕算不上什么你这辈子最好的主意。",0:cutCommLink:切断通讯链接,
 mpm_greetingEnough,PickGreeting,"$mpm_isPlayerContact
 CallEvent $mpm_eventRef hasEnough","ShowPersonVisual
 FireAll PopulateOptions","短暂的等待过后，你的连接请求被接受了。
@@ -3819,7 +3819,7 @@ tOffCargoScanPodsCont,DialogOptionSelected,$option == tOff_podsCont,FireBest TOf
 tOffCargoScanClean,TOffScanResult,"!$scan_contrabandFound
 !$scan_suspiciousCargoFound","Highlight ""应答器""","$personName $PersonRank 看上去很失望。
 
-""如果再让我抓到你关着{应答器}晃悠，事情就不会这么简单了。""
+""如果再让我抓到你关着应答器晃悠，事情就不会这么简单了。""
 
 没等你做出回应，通讯链接就被切断了。",0:tOff_cleanCont1:继续,
 #tOffCargoScanSuspicious,TOffScanResult,$scan_suspiciousCargoFound,,"While the scan finds no overt contraband, the quantity of cargo found, combined with indirect evidence of your prior black market activities, is enough to raise suspicions.
@@ -3960,7 +3960,7 @@ $personName 用怀疑的目光看着你。
 
 ""我相信你应该清楚，我目前正在负责进行一项非常敏感的调查行动，没有时间和你闲聊。""
 
-你有种感觉，如果{关闭你的应答器}隐瞒身份进入港口，事情可能会有更多的进展。",0:cutCommLink:切断通讯链接,
+你有种感觉，如果关闭你的应答器隐瞒身份进入港口，事情可能会有更多的进展。",0:cutCommLink:切断通讯链接,
 ise_greetingTOff,PickGreeting,"$ise_investigator
 !$player.transponderOn
 !CallEvent $ise_eventRef paidBribe","ShowPersonVisual
@@ -3979,7 +3979,7 @@ SetShortcut cutCommLink ""ESCAPE""","""我很高兴能遇到一个能理解这�
 
 如果有良好的资助，比如说再有一笔 $ise_bribeAmountDGS 星币的款项，就能确保这项调查能够迅速获得一个令人满意的结论。""","0:ise_offerBribeAmount:提供一笔 $ise_bribeAmountDGS 星币的 ""捐助""
 1:cutCommLink:切断通讯链接",
-ise_offerBribeSelNotEnough,DialogOptionSelected,$option == ise_offerBribe,"SetTextHighlights $ise_bribeAmountDGSSetShortcut cutCommLink ""ESCAPE""","""我非常理解你对事态的关切，但听上去你似乎还没做好协助我解决这个误会的准备。这还需要大概，嗯，{$ise_bribeAmountDGS 星币左右？才能促成一次合理的调查。""
+ise_offerBribeSelNotEnough,DialogOptionSelected,$option == ise_offerBribe,"SetTextHighlights $ise_bribeAmountDGSSetShortcut cutCommLink ""ESCAPE""","""我非常理解你对事态的关切，但听上去你似乎还没做好协助我解决这个误会的准备。这还需要大概，嗯，$ise_bribeAmountDGS 星币左右？才能促成一次合理的调查。""
 
 ""然后现在我还有一堆关于你的精彩报告要读，所以下次你认真决定要做这件事的时候再来找我。""",0:cutCommLink:切断通讯链接,
 ise_offerBribeAmountSel,DialogOptionSelected,$option == ise_offerBribeAmount,"AddText ""失去了 $ise_bribeAmountDGS 星币"" textEnemyColor
@@ -3998,7 +3998,7 @@ $personName 用怀疑地目光看着你。
 
 ""我相信你应该清楚，我目前正在负责进行一项非常敏感的调查行动，没有时间闲聊。更何况来的人还是个众所周知的调查嫌疑人。""
 
-在 众所周知 这四个字上微妙的强调给你一种感觉，如果{关闭你的应答器}隐瞒身份进入港口，事情可能会有更多进展。",0:cutCommLink:切断通讯链接,
+在 众所周知 这四个字上微妙的强调给你一种感觉，如果关闭你的应答器隐瞒身份进入港口，事情可能会有更多进展。",0:cutCommLink:切断通讯链接,
 igr_greetingTOff,PickGreeting,"$igr_investigator
 !$player.transponderOn
 !CallEvent $igr_eventRef paidBribe","ShowPersonVisual
@@ -4061,7 +4061,7 @@ $faction.id == remnant
 sal_tutorial_storyPointUse1,OpenInteractionDialog,"$tutorialUseStoryPoint score:1000
 $global.isInTutorial","ShowDefaultVisual
 AddText ""这艘舰船难以修复，但它在随后与守卫跳跃点的矿工部队的战斗中会非常有用。""
-AddText ""你可以用一个故事点来使一艘舰船可以被修复。现在就做吧，在探索废弃的船只时选择{适当的选项}。""
+AddText ""你可以用一个故事点来使一艘舰船可以被修复。现在就做吧，在探索废弃的船只时选择适当的选项。""
 SetTextHighlightColors story
 SetTextHighlights ""适当的选项""",,salTutorialContinue:继续,
 sal_tutorial_storyPointUse2,DialogOptionSelected,$option == salTutorialContinue,"SalvageGenFromSeed
@@ -4434,9 +4434,9 @@ $player.luddicAttitudeLPPHookBDone = true",,,
 lppHookAttitudeAdjustmentB3,PPHookAttitudeAdjustment,"!$player.luddicAttitudeLPPHookBDone
 $saidBAtheistic ","$player.luddicAttitudeAtheistic++
 $player.luddicAttitudeLPPHookBDone = true",,,
-lppHookCurateInfoDump,DialogOptionSelected,$option == lpp_hookCurateInfoDump,"Highlight ""朝圣者之路""","$HeOrShe清了清嗓子，开始进行一段熟练的说明。""如果在太空中画一条线，把这些圣地串在一起，就形成了{朝圣者之路}。对我们来说，它可不仅仅是一条穿过太空的路程。话虽如此..."" $heOrShe慢条斯理地说道，""在世俗语境中，这个名字常被用来指代来往于教会和霸主控制的星际空间之间的重要航道。""
+lppHookCurateInfoDump,DialogOptionSelected,$option == lpp_hookCurateInfoDump,"Highlight ""朝圣者之路""","$HeOrShe清了清嗓子，开始进行一段熟练的说明。""如果在太空中画一条线，把这些圣地串在一起，就形成了朝圣者之路。对我们来说，它可不仅仅是一条穿过太空的路程。话虽如此..."" $heOrShe慢条斯理地说道，""在世俗语境中，这个名字常被用来指代来往于教会和霸主控制的星际空间之间的重要航道。""
 
-祭司继续说下去。""对每个人来说，{朝圣者之路}是他们独一无二的精神旅程，他们通过我们共同的教义，也就是曾感动先知卢德的造物主赐予我们的圣言，来探索和发现自己的信仰。我们鼓励信众，若有能力的情况下，在他们的一生中至少应当进行一次朝圣之旅。""","lpp_hookCurateHowMany:""总共有多少个圣地？""
+祭司继续说下去。""对每个人来说，朝圣者之路是他们独一无二的精神旅程，他们通过我们共同的教义，也就是曾感动先知卢德的造物主赐予我们的圣言，来探索和发现自己的信仰。我们鼓励信众，若有能力的情况下，在他们的一生中至少应当进行一次朝圣之旅。""","lpp_hookCurateHowMany:""总共有多少个圣地？""
 lpp_hookCurateCredits:""看来在圣地之间为朝圣者提供交通服务可以赚些星币...""
 lpp_hookCurateCharity:""看来在圣地之间为朝圣者提供交通服务是不错的慈善事业...""
 lpp_hookCurateVisit:""我想拜访这些圣地。""
@@ -6851,7 +6851,7 @@ SetTextHighlights ""Jethro Bornanew""","她闭上眼睛，垂下头颅，双手�
 
 她睁开自己那失明的双眼，隔着通讯链接看向你。
 
-""他的名字是 Jethro Bornanew}。"" 她开口道。",lke_jaspisStart2:继续,
+""他的名字是 Jethro Bornanew。"" 她开口道。",lke_jaspisStart2:继续,
 lkeJaspisStart2,DialogOptionSelected,$option == lke_jaspisStart2,"AddTextSmall ""获得了 Jethro Bornanew 身份文件"" highlight","""他是一名见习修士，最近才加入卢德骑士团。我的助手会给你提供身份档案。""
 
 ""见习修士 Bornanew  潜入了一个异端武装分子小组，隶属于被称作 卢德左径 的组织。我已经有段时间没收到他的消息了。""
@@ -7321,7 +7321,7 @@ AdjustRep independent SUSPICIOUS -1","玛门之仆笑了起来，站起来朝着
 llke_chalcedonBarBribeWalk:拒绝并离开",
 lkeChalcedonBarBribeWalk,DialogOptionSelected,"$option == llke_chalcedonBarBribeWalk
 $mamAnnoyedEveryone","SetTextHighlights ""2,000 星币""
-DoCanAffordCheck 2000 lke_chalcedonBarBribe3k false","玛门之仆大笑起来，几乎是恳求地冲你喊道：""等等，等等！{2,000 星币}。最终报价。这简直是慈善了！非常有卢德精神！""","lke_chalcedonBarBribe2k:""成交。""
+DoCanAffordCheck 2000 lke_chalcedonBarBribe3k false","玛门之仆大笑起来，几乎是恳求地冲你喊道：""等等，等等！2,000 星币。最终报价。这简直是慈善了！非常有卢德精神！""","lke_chalcedonBarBribe2k:""成交。""
 lke_barEndOut:继续走",
 lkeChalcedonBarBribeWalkB,DialogOptionSelected,"$option == llke_chalcedonBarBribeWalk
 !$mamAnnoyedEveryone","AdjustRep independent SUSPICIOUS -1
@@ -7330,7 +7330,7 @@ DoCanAffordCheck 2000 lke_chalcedonBarBribe3k false","玛门之仆笑了起来�
 
 其他宇宙民看了过来，一些人喃喃地表达不满，另一些人则大笑。
 
-他坐下，晃动着茶具，冲你咧嘴笑道：""{2,000 星币}。简直是拦路抢劫，但我欣赏你。""","lke_chalcedonBarBribe2k:""成交。""
+他坐下，晃动着茶具，冲你咧嘴笑道：""2,000 星币。简直是拦路抢劫，但我欣赏你。""","lke_chalcedonBarBribe2k:""成交。""
 lke_barEndOut:继续走",
 lkeChalcedonBarBribe5k,DialogOptionSelected,$option == lke_chalcedonBarBribe5k,"AddCredits -5000
 $option = lke_chalcedonBarMeetingSet
@@ -8058,7 +8058,7 @@ LKEmazQMTryYaribayA1,DialogOptionSelected,$option == lke_mazQMTryYaribayA1,"$opt
 FireBest DialogOptionSelected",$PersonName 顺从地笑了。,,
 LKEmazQMTryYaribayA2,DialogOptionSelected,$option == lke_mazQMTryYaribayA2,"$option = lke_mazQMTryYaribayA3 0
 FireBest DialogOptionSelected","$PersonName 看起来很失望，但仍然说 ""我理解，$playerSirOrMadam。""",,
-LKEmazQMTryYaribayA3,DialogOptionSelected,$option == lke_mazQMTryYaribayA3,"Highlight ""Nile Virens""","""所有人都知道这儿 卢德左径 说了算。他们说，别碰那箱子？那你就别碰。小心点，要不他们就会让你知道谁才是老大。谁是老大呢？{Nile Virens}。""",lke_mazQMTryYaribayA3b:继续,
+LKEmazQMTryYaribayA3,DialogOptionSelected,$option == lke_mazQMTryYaribayA3,"Highlight ""Nile Virens""","""所有人都知道这儿 卢德左径 说了算。他们说，别碰那箱子？那你就别碰。小心点，要不他们就会让你知道谁才是老大。谁是老大呢？Nile Virens。""",lke_mazQMTryYaribayA3b:继续,
 LKEmazQMTryYaribayA3b,DialogOptionSelected,$option == lke_mazQMTryYaribayA3b,"AddTextSmall ""获得了 Nile Virens 的通讯 ID"" highlight
 AddTextSmall ""获得了突袭 Nile Virens 藏身处的方案"" highlight
 SetPersonHidden virens false
@@ -8296,7 +8296,7 @@ DoCanAffordCheck 1000 lke_mazBarBribe1kOffer","他点点头，故意端起你的
 ""你可能没有想象中那么迷茫。""他说，""我是搞信息技术的。不在于技术，更多在于销售，你知道吗？分发...有用的信息。""
 
 他做了一个检查你给他的饮料的动作。""用来润喉不错。但我非常口渴""","lke_mazBarBribe1kOffer:""只要一些消息？那就 1,000 星币吧。""
-lke_mazBarBribe3kOffer:""我有些急事，{3,000 星币怎么样？""
+lke_mazBarBribe3kOffer:""我有些急事，3,000 星币怎么样？""
 lke_mazBarReturn:""抱歉，我的朋友。水龙头里没水了。"" (离开) ",
 LKEaskMazalotBarOffer1k,DialogOptionSelected,$option == lke_mazBarBribe1kOffer,"SetTextHighlights ""1,000""","""1,000 星币，我会帮你联系到 卢德左径 。"" 他确认了交易的内容，并从袖子下拿出一个数据平板，让你确认转账。","lke_mazBarAgent:把星币转给他
 lke_mazBarReturn:""不好意思，朋友。水龙头里没水了。"" (离开) ",
@@ -8315,7 +8315,7 @@ lkeMazBarAgentOptLeague,LKEMazBarAgentOpts,$player.fcm_faction == persean,,,"lke
 lkeMazBarAgentOptArchcurate,LKEMazBarAgentOpts,,,,"lke_mazBarAgentRespArchcurate:""特工，我是 银河救赎教会 一名大祭司的代表。""",
 lkeMazBarAgentOptSiyavong,LKEMazBarAgentOpts,$player.metSiyavong,"SetStoryOption lke_mazBarAgentRespSiyavong general ""告诉 Mazalot 当局的安全部官员你是 Finlay Siyavong，并且在执行秘密任务""",,"lke_mazBarAgentRespSiyavong:""我是舰队情报部的 Finlay Siyavong，我有问题要问你。""",
 lkeMazBarAgentOptBribe,LKEMazBarAgentOpts,,"SetTextHighlights ""6,000""
-DoCanAffordCheck 6000 lke_mazBarBribe6kOffer",,"lke_mazBarAgentRespBribe:""{6,000 星币，然后呢？""",
+DoCanAffordCheck 6000 lke_mazBarBribe6kOffer",,"lke_mazBarAgentRespBribe:""6,000 星币，然后呢？""",
 lkeMazBarAgentOptPunch,LKEMazBarAgentOpts,,,,lke_mazBarAgentOptPunch:给 MUA 特工的脸来上一拳，然后迅速逃跑,
 lkeMazBarAgentRespYaribay,DialogOptionSelected,$option == lke_mazBarAgentRespYaribay,"$player.ethosLiar++
 $player.abusedYaribayCred++","特工在讲话的过程中突然停住，直勾勾地看着你。你已经拿出了 TriPad 并展示出身份验证信息。他迅速地敲了几下数据平板，拿它和你的 TriPad 反复对比。也许他希望那些信息并不如你所说的那样一致。
@@ -8343,7 +8343,7 @@ AddText ""你有 $player.creditsStrC 可用。""
 SetTextHighlights $player.creditsStrC
 FireAll LKEMazBarAgentFineResps","""哦？那卢德可真好。"" 特工举起数据平板，随着一阵闪烁，他迅速地给你拍了一张全息影像，好用来登记你的 '罪行'。
 
-""或许你可以掏出你们这些卢德佬从可怜的老奶奶们那里收来的什一税，来支付你的罚金。而这个数额是，"" 他又在平板上敲了几下，""{5,000 星币。""",,
+""或许你可以掏出你们这些卢德佬从可怜的老奶奶们那里收来的什一税，来支付你的罚金。而这个数额是，"" 他又在平板上敲了几下，""5,000 星币。""",,
 lkeMazBarAgentFineKatoOption,LKEMazBarAgentFineResps,$player.metDardanKato,,,"lke_mazBarAgentKatoThreat:""我不确定这是否符合 Kato 管理员的政策。也许我们应该联系他？""",
 lkeMazBarAgentFineLoudOption,LKEMazBarAgentFineResps,,,,"lke_mazBarAgentLoud:(提高声音) ""我认为 MUA 会配合教会对左径分子活动的调查。""",
 lkeMazBarAgentFinePunchOption,LKEMazBarAgentFineResps,,,,lke_mazBarAgentOptPunch:给 MUA 特工的脸来上一拳，然后迅速逃跑,
@@ -8366,7 +8366,7 @@ lkeMazBarFineEyeContactEO3,DialogOptionSelected,$option == lke_mazBarFineEyeCont
 lkeMazBarFineEyeContact,DialogOptionSelected,$option == lke_mazBarFineEyeContact,"SetTextHighlights ""5,000""
 DoCanAffordCheck 5000 lke_mazBarFine5k","他的眼神死板而权威，就像一台设定了攻击程序的机器。没有人与人之间的联系，没有同理心。在你的想像中，只有一个身处速子科技秘密空间站，被剥夺了情感模块的 Gamma 级 AI 才能有此等表情。
 
-""罚款，"" 他说，""{5,000 星币。""","lke_mazBarAgentOptPunch:在 MUA 特工的脸上来一拳，然后逃跑
+""罚款，"" 他说，""5,000 星币。""","lke_mazBarAgentOptPunch:在 MUA 特工的脸上来一拳，然后逃跑
 lke_mazBarFine5k:缴纳罚款",
 lkeMazBarFine5k,DialogOptionSelected,$option == lke_mazBarFine5k,,"你交了罚款。
 
@@ -8432,7 +8432,7 @@ SetPersonHidden virens false
 $global.lke_contactVirens = true
 Call $global.lke_ref updateStage","没过多久，你们坐进了一个小隔间。你对面的地方安全部的官员正在努力憋住眼泪，而你，拿着这位官员的平板，用着这位官员的账号，浏览着本地安全报告。
 
-你准确无误地找到了你要的东西 —— Nile Virens}，本地左径分子中的铁腕人物。在所有重要的卢德人口中心，都有他经营的院落。
+你准确无误地找到了你要的东西 —— Nile Virens，本地左径分子中的铁腕人物。在所有重要的卢德人口中心，都有他经营的院落。
 
 把信息传输到自己的 TriPad 之后，你隔着桌子把这个官员的数据平板丢了过去。他慢了一拍，没能接住，平板摔到地上咔哒作响。","lke_barEnd:一言不发地离开
 lke_barEnd2:""你的配合会被标注。""",
@@ -8455,7 +8455,7 @@ LKEmazalotFreebieAdvance0,DialogOptionSelected,$option == lke_mazFreebie0,,"你�
 LKEmazalotFreebieAdvance1,DialogOptionSelected,$option == lke_mazFreebie1,,"""$PlayerSirOrMadam。有个自称是 'Virens' 手底下的人发来了通讯，邀请您参加一个会议。我没有...立即向您汇报此事，我本想等到我们能够确认那些细节之后再讲。""
 
 ""呃，对，"" 对方紧张地说。""我们核实了相关细节。""","lke_mazFreebie2:""还有呢？""",
-LKEmazalotFreebieAdvance2,DialogOptionSelected,$option == lke_mazFreebie2,"Highlight ""Nile Virens""","确实，正如你的通讯军官所说，{Nile Virens 在 Mazalot 上扮演的一个重要角色其实是 卢德左径 当地分支的领导者 (据传)，尽管没有任何主流媒体或小道消息点明过这一不言而喻的事实。Virens 合法经营着数个慈善机构，其实都是掩护左径组织的前台 (据传)，且在 Mazalot 大多数重要的卢德聚集地中持有地产。
+LKEmazalotFreebieAdvance2,DialogOptionSelected,$option == lke_mazFreebie2,"Highlight ""Nile Virens""","确实，正如你的通讯军官所说，Nile Virens 在 Mazalot 上扮演的一个重要角色其实是 卢德左径 当地分支的领导者 (据传)，尽管没有任何主流媒体或小道消息点明过这一不言而喻的事实。Virens 合法经营着数个慈善机构，其实都是掩护左径组织的前台 (据传)，且在 Mazalot 大多数重要的卢德聚集地中持有地产。
 
 这很危险。听懂这个弦外之意应该不难。
 
@@ -9916,14 +9916,14 @@ BFINaskCredits,DialogOptionSelected,$option == BFIN_askCredits,"SetTextHighlight
 $didAskCredits = true 0
 FireAll BFINconvOpts","""抱歉，"" 他说着，翻开了一本破旧的笔记本。""我不太习惯做这种，这种记账的事。""
 
-""对的，先付 50,000}，问题解决后再付 50,000 星币。不管通过何种方式，我们希望这件虚假圣物能被排除出人们的视线之外。""
+""对的，先付 50,000，问题解决后再付 50,000 星币。不管通过何种方式，我们希望这件虚假圣物能被排除出人们的视线之外。""
 
 他用探询的目光看着你。""也就是说，不能引发势力间的冲突。""",,
 BFINremindReward,DialogOptionSelected,$option == BFIN_remindReward,"SetTextHighlights 50,000 50,000
 $didAskCredits = true 0
 FireAll BFINconvOpts","""当然，"" 他说着，翻开了一本破旧的笔记本。""教会 会预支费用。好吧，"" 他皱眉，""是 Jaspis 宗师大人会预支费用。""
 
-""对，先付 50,000}，问题解决后再付 50,000 星币。不管通过何种方式，我们希望这件虚假圣物能被排除出人们的视线之外。""
+""对，先付 50,000，问题解决后再付 50,000 星币。不管通过何种方式，我们希望这件虚假圣物能被排除出人们的视线之外。""
 
 他用探询的目光看着你。""也就是说，不能引发势力间的冲突。""",,
 BFINhowPenance,DialogOptionSelected,$option == BFIN_howPenance,"$askedAboutPenance = true 0
@@ -9941,7 +9941,7 @@ $askedAboutFactions = true 0","""是个合理的担忧。"" Bornanew 摸着下�
 
 他伸出下一根手指，""在更广义的 教会 内部，有一个组织松散的教派，他们，嗯，坚定支持圣物的神学合法性质。面对一件圣物复制品，更别提还是落入世俗之手的复制品，他们无疑会有强烈意见。""",BFIN_askConflicts2:继续,
 BFINaskConflicts2,DialogOptionSelected,$option == BFIN_askConflicts2,"SetTextHighlights ""卢德左径"" ""Kanta""
-FireAll BFINconvOpts","他又伸出一根手指，""{卢德左径 能从教会内部的纷争中拿到很多好处，而且他们与这次...问题关系密切。""
+FireAll BFINconvOpts","他又伸出一根手指，""卢德左径 能从教会内部的纷争中拿到很多好处，而且他们与这次...问题关系密切。""
 
 接着是下一根手指，""尽管有可能是作恶多端的黑道集团发现这一行有利可图，或许是 Kanta 那一派。那个海盗女王有着亵渎圣物的特殊癖好，但在一贯的厌世行径以外，她没有表现得特别憎恨教会。"" 他垂下了双手。
 
@@ -10026,7 +10026,7 @@ Highlight ""Menes Yaribay""
 $option = BFFI_onBoardingYarbResp 0
 FireBest DialogOptionSelected","见习修士 Bornanew 在桌首发言，面前放着一本纸质笔记本。他似乎不太愿意使用全息可视化套件的共享工作区；你甚至不确定他有没有带数据平板。
 
-""...现在拥有这件复制圣物的收藏家名叫{Menes Yaribay}，是 Kazeron 上 Yaribay 氏族的一个小角色，"" 说到这，他用眼神询问了一下你是否认识这个人。",,
+""...现在拥有这件复制圣物的收藏家名叫Menes Yaribay，是 Kazeron 上 Yaribay 氏族的一个小角色，"" 说到这，他用眼神询问了一下你是否认识这个人。",,
 BFFIonBoardYarbRespA,DialogOptionSelected,"$option == BFFI_onBoardingYarbResp
 $player.metHorusYaribay",,"你当然知道 Yaribay 氏族。你曾从 Horus Yaribay 那里得到他的外交凭证，用以安排与至高霸主 Daud 的会面。
 
@@ -10053,7 +10053,7 @@ FireAll BFFIonBoardMenesOpts","""那么，问题就在于，名义上的氏族�
 
 Bornanew 翻着他的纸质本子，但并没有花太长时间去读里面密密麻麻的笔记。他的手指划过一列列名字。
 
-""不久前，Menes Yaribay 被指派到 Kumari Kandam 星系的 Olinadu 担任统领，实际上就是行政总管。这不算是个显赫的职位。{Olinadu 是一个小型矿业殖民地，而且那个星系里 卢德左径 活动猖獗。是个危险、腐败的地方。""
+""不久前，Menes Yaribay 被指派到 Kumari Kandam 星系的 Olinadu 担任统领，实际上就是行政总管。这不算是个显赫的职位。Olinadu 是一个小型矿业殖民地，而且那个星系里 卢德左径 活动猖獗。是个危险、腐败的地方。""
 
 Bornanew 的目光回到你身上。""这就是我需要你帮助的原因。""",,
 BFFIonBoardMenesOpt1,BFFIonBoardMenesOpts,!$askedMenes ,,,"BFFI_onBoardAskMenes:""你做了不少研究。跟我说说 Menes Yaribay 这个人吧。""",
@@ -10364,7 +10364,7 @@ $global.metArroyo",,,"bffi_mmBornArroyo:""我碰巧认识一个极其有钱的�
 BFFImmBornBuyerOptHubF2,BFFImmBornBuyerOptHub,,,,"bffi_mmBornDoBuyer:""就这么办。我会假装我想买一件 '真正的' 圣物。""",
 BFFImmBornBuyerOptHubFno,BFFImmBornBuyerOptHub,"$player.credits < 500000
 !$instalmentPlanProposed","SetEnabled bffi_mmBornDoBuyer false
-SetTooltip bffi_mmBornBuyerColony ""需要至少{500,000 星币}或能证明你合法身份的{其他凭证}。""
+SetTooltip bffi_mmBornBuyerColony ""需要至少500,000 星币或能证明你合法身份的其他凭证。""
 SetTooltipHighlights ""500,000 星币"" ""其他凭证""",,,
 BFFImmBornBuyerOptHubG,BFFImmBornBuyerOptHub,,,,"bffi_mmBornOptsBack:""我们先讨论一下其他方案吧。""",
 BFFImmBornArroyo,DialogOptionSelected,$option == bffi_mmBornArroyo,$saidArroyo = true 0,"Bornanew 抬起头。""你觉得他会在这件事上帮我们吗？""","bffi_mmBornArroyoA:""不太可能。""
@@ -10488,11 +10488,11 @@ FireAll BFFImmBornDoStealHubOpts","他双手抱胸。""我不会。""",,
 BFFImmBornDoRaid,DialogOptionSelected,$option == bffi_mmBornDoRaid,,"听到你的话，Bornanew 低下了头，表情严峻。
 
 Menes 并没有谨慎行事。为了庆祝他担任 Olinadu 新统领满一个星历年，他邀请一个全息纪录片团队进行了宣传性的采访，并展示了他的 '藏品'。你的战术团队检视了这些全息影像，构建了 Menes 庄园内部的示意图，并根据这些和其他公开信息推断出布局和防御。",bffi_mmBornDoRaid2:继续,
-BFFImmBornDoRaid2,DialogOptionSelected,$option == bffi_mmBornDoRaid2,"SetTextHighlights ""100 名陆战队员"" ""应答器关闭""","据估计，大约需要{100 名陆战队员}才能完成这次任务。
+BFFImmBornDoRaid2,DialogOptionSelected,$option == bffi_mmBornDoRaid2,"SetTextHighlights ""100 名陆战队员"" ""应答器关闭""","据估计，大约需要100 名陆战队员才能完成这次任务。
 
 你的陆战队员将配备乱七八糟的装备来冒充高级海盗。他们将以各种身份秘密渗透到 Olinadu 上，比如上岸休假的太空船员、合同制技术员，以及想在远离严密执法的地方挥霍不义之财的无赖。
 
-不用说，你需要在$shipOrFleet{应答器关闭}的情况下接近 Olinadu。Menes 对你身份的过分慷慨和他对公务的普遍疏忽，应该能让你几乎不受监督地加入他的 '派对'，并且不会让人在意你是怎么去到那里的。",bffi_mmBornDoRaid3:继续,
+不用说，你需要在$shipOrFleet应答器关闭的情况下接近 Olinadu。Menes 对你身份的过分慷慨和他对公务的普遍疏忽，应该能让你几乎不受监督地加入他的 '派对'，并且不会让人在意你是怎么去到那里的。",bffi_mmBornDoRaid3:继续,
 BFFImmBornDoRaid3,DialogOptionSelected,$option == bffi_mmBornDoRaid3,"$global.bffi_intendToRaid = true
 $global.bornanewBadBoy++
 $player.ethosRuthless++
@@ -14415,7 +14415,7 @@ AdjustRepActivePerson COOPERATIVE 2","""为什么不？我又没得选，而你�
 毕竟这可不是什么不会遭遇抵抗的例行巡逻任务。""","2:tutContGoDark:""那么计划怎么做？""",
 tut_mainGetDataWhatsInIt,DialogOptionSelected,$option == tutCont2b,AddRemoveCommodity credits 2000 true,"""啊，不愧是个雇佣兵。星币当然会有，看情况可能会多给你些。如果一切顺利的话，我们就可以重新取得与星域内其他区域的联系，尽管那边也不见得有多好。""","2:tutContGoDark:""那么计划怎么做？""",
 tut_mainGetDataGoDark,DialogOptionSelected,$option == tutContGoDark,"Highlight ""应答器"" ""'匿踪'""
-AddAbility go_dark 1","""首先，确保你离港后立即关掉{应答器}。我已经和治安特遣队打过招呼，他们不会来找你麻烦。
+AddAbility go_dark 1","""首先，确保你离港后立即关掉应答器。我已经和治安特遣队打过招呼，他们不会来找你麻烦。
 
 如果你足够走运，那些海盗甚至会把你当成是自己人，让你顺利靠近 Derinkuyu，畅通无阻。不过在你接近的时候，也可以考虑使用 '匿踪' 来避免他们过于清晰地获得你的舰队情报。你也可以沿着小行星带靠过去 —— 只要你保持缓速航行，它们能为你提供完美的掩护。""","2:tutContEBurn:""如果他们真的发现我了呢？""",
 tut_mainGetDataEBurn,DialogOptionSelected,$option == tutContEBurn,"SetTextHighlights ""'紧急加速'""
@@ -14456,7 +14456,7 @@ tut_mainContactProbe2,DialogOptionSelected,$option == tutGotDataCont2,,"""先回
 tut_mainContactProbe3,DialogOptionSelected,$option == tutGotDataCont3,"SetTextHighlights ""'主动传感器扫描'""
 AddAbility sensor_burst 2
 CallEvent $tut_eventRef goSalvage
-SetShortcut cutCommLinkPolite ""ESCAPE""","""至于它在哪儿，我这边的数据显示它应该在 Pontus 轨道外侧的某处 —— 飞到那，航行到小行星带的外侧，然后使用 '主动传感器扫描'}。你至少会定位到那个探测器的传感器信号。
+SetShortcut cutCommLinkPolite ""ESCAPE""","""至于它在哪儿，我这边的数据显示它应该在 Pontus 轨道外侧的某处 —— 飞到那，航行到小行星带的外侧，然后使用 '主动传感器扫描'。你至少会定位到那个探测器的传感器信号。
 
 驶向那里，进行打捞，取回 AI 核心。""
 
@@ -14531,7 +14531,7 @@ CallEvent $tut_eventRef deliverReport","""现在，我想在 Corvus 星系的 Ja
 
 哦，确保你带了足量的燃料来完成这次航行，像你之前那样在星系内航行不需要燃料，所以可能忘了在超空间航行需要。这次行程不是太远，但以你目前的舰队，也至少需要 $jangalaFuel 单位的燃料才能飞到那里。""",tutStabilized2:继续,
 tut_mainContactStabilized2,DialogOptionSelected,$option == tutStabilized2,"SetTextHighlights ""\""求救呼号\""""
-AddAbility distress_call 9","""如果你真的想方设法用光了燃料，并被困在一个无人定居的星系里 —— 我跟你讲，这在 Galatia 到 Corvus 的航路上还真是个前所未有的壮举 —— 不过就算真的那样，你总可以发出 ""求救呼号""}，等待救援到达就行。""",tutStabilized3:继续,
+AddAbility distress_call 9","""如果你真的想方设法用光了燃料，并被困在一个无人定居的星系里 —— 我跟你讲，这在 Galatia 到 Corvus 的航路上还真是个前所未有的壮举 —— 不过就算真的那样，你总可以发出 ""求救呼号""，等待救援到达就行。""",tutStabilized3:继续,
 tut_mainContactStabilized3,DialogOptionSelected,$option == tutStabilized3,"SetShortcut cutCommLinkPolite ""ESCAPE""","""我还对在这里闹事的其余矿工舰队颁布了悬赏。如果你愿意的话，也可以在去 Corvus 之前留在这里帮忙清理一下。""","cutCommLinkPolite:""好的，我会考虑的。""",
 ,,,,,,
 ,,,,,,
@@ -14923,11 +14923,11 @@ CallEvent $ttli_eventRef applyExtendLoanRepLoss",,0:ttli_continue:继续,
 ttli_extendLoanText,TTLIExtendLoanText,,"SetTextHighlightColors hColor hColor
 SetTextHighlights $ttli_extensionDays $ttli_repaymentAmount","$HeOrShe皱了皱眉头，挤出个还算像人类的失望表情。""我很遗憾听到这个消息，不过..."" $HeOrShe忽然又把笑容挂到了脸上，""但我们可以对此特别宽限一次。""
 
-你的还款期限被准许延后 $ttli_extensionDays 天，但需偿还的欠款也被增加到了 $ttli_repaymentAmount}。速子 ""投资者"" 在切断通讯前还郑重地建议你把握好这次机会，以免其采取某些措施 ""来强调我是有多么看重我们之间的商业伙伴关系。""
+你的还款期限被准许延后 $ttli_extensionDays 天，但需偿还的欠款也被增加到了 $ttli_repaymentAmount。速子 ""投资者"" 在切断通讯前还郑重地建议你把握好这次机会，以免其采取某些措施 ""来强调我是有多么看重我们之间的商业伙伴关系。""
 
 看来今后得多多提防了。",,
 ttli_extendLoanTextMajor,TTLIExtendLoanText,$ttli_isMajorLoan,"SetTextHighlightColors hColor hColor
-SetTextHighlights $ttli_extensionDays $ttli_repaymentAmount","$HeOrShe完美地皱起了眉头，并将目光移向一旁，仿佛在自语般地说到：""难道是积极性不够？这问题我们该怎么解决？"" 随后投资者继续和你交谈，说$heOrShe已经预料到了这种情况，并宽宏大量地将你的还款期限延长 $ttli_extensionDays 天，不过欠款金额被提高到 $ttli_repaymentAmount}。在关闭链接前，$heOrShe忽然带着古怪的微笑低声说道：""顺便一提，额外的激励措施已经安排上了。""
+SetTextHighlights $ttli_extensionDays $ttli_repaymentAmount","$HeOrShe完美地皱起了眉头，并将目光移向一旁，仿佛在自语般地说到：""难道是积极性不够？这问题我们该怎么解决？"" 随后投资者继续和你交谈，说$heOrShe已经预料到了这种情况，并宽宏大量地将你的还款期限延长 $ttli_extensionDays 天，不过欠款金额被提高到 $ttli_repaymentAmount。在关闭链接前，$heOrShe忽然带着古怪的微笑低声说道：""顺便一提，额外的激励措施已经安排上了。""
 
 你觉得自己今后得多提防着些了。",,
 ttli_notPaying,DialogOptionSelected,$option == ttli_notPaying,"FireBest TTLINotPayingText
@@ -15019,7 +15019,7 @@ $usable
 $beingRepaired",FireBest CTapPrintEffect,该设施目前正在进行自动化的自我修复，应该会在短期内完成。,100:defaultLeave:离开,
 cTap_printEffect,DialogOptionSelected,$option == cTap_continue,"SetTextHighlights 10 1 ""超分流阀门""
 FireBest CTapCheckCanAfford
-FireBest CTapDisableRepairOptionIfNeeded","你的 TriPad 提供了一个有用的分析结果：如果启动，这个设施允许 10 光年内的殖民地建立一个额外的工业设施，前提是在殖民地安装一个{超分流阀门}，并能保证充足的稀有元素供应。
+FireBest CTapDisableRepairOptionIfNeeded","你的 TriPad 提供了一个有用的分析结果：如果启动，这个设施允许 10 光年内的殖民地建立一个额外的工业设施，前提是在殖民地安装一个超分流阀门，并能保证充足的稀有元素供应。
 
 储存在 TriPad 记忆体中的古老蓝图显示，设施中有一个用于存放这些 ""阀门"" 的专用货物区，但打捞人员报告说它是空的。
 
@@ -15118,7 +15118,7 @@ oc_endOfficerConvContSel,DialogOptionSelected,$option == endOfficerConvCont,Fire
 ,,,,,,
 "# arrived at market, check whether some mercenary officers try to leave",,,,,,
 mercs_leavingInitial,MarketPostDock,"$tradeMode != NONE
-MarketCMD checkMercsLeaving score:500","Highlight ""high-priority call""",当你的$shipOrFleet在 $entity.name 停靠时，你收到了来自你的一名雇佣军官的{高优先级通讯请求}。,mercs_answer:接受通讯请求,
+MarketCMD checkMercsLeaving score:500","Highlight ""high-priority call""",当你的$shipOrFleet在 $entity.name 停靠时，你收到了来自你的一名雇佣军官的高优先级通讯请求。,mercs_answer:接受通讯请求,
 mercs_leavingOpenComm,DialogOptionSelected,$option == mercs_answer,FireBest MercsLeavingGreeting,,,
 mercs_checkLeaving,MercsLeavingGreeting,,"ShowPersonVisual
 FireBest MercLeavingOptions","""您好，指挥官！我的合同期满了。我有幸感到我们双方都从这个合约中受益匪浅。
@@ -15181,7 +15181,7 @@ psi_pilotBarter,DialogOptionSelected,$option == psi_barter,"SetTextHighlights $p
 FireBest PSIDisablePayOptionIfNeeded
 SetShortcut cutCommLink ""ESCAPE""","你开始向$heOrShe杀价，指出红色行星那边已经有敌对势力守着 —— 至少据说如此，还有$heOrShe应该已经把这情报卖给过其他人了。""没错，没错..."" $heOrShe接口到，""但我可很了解你们这些太空舰长是什么人，你们就是喜欢这种神秘的东西，不是吗？你和我都懂，你瞒不住这种兴趣的。""
 
-最终飞行员拿那份情报对你开价 $psi_credits}。","0:psi_pay:支付 $psi_credits 来获取神秘红色行星的具体位置
+最终飞行员拿那份情报对你开价 $psi_credits。","0:psi_pay:支付 $psi_credits 来获取神秘红色行星的具体位置
 1:cutCommLink:拒绝其开价",
 psi_disableIfCanNotPay,PSIDisablePayOptionIfNeeded,!CallEvent $psi_eventRef canPay,"SetEnabled psi_pay false
 SetTextHighlightColors bad
@@ -15801,7 +15801,7 @@ bairdIntro_continueToWhat,DialogOptionSelected,$option == bairdIntro_continueToW
 FireBest DialogOptionSelected",,,
 bairdIntro_whatSel,DialogOptionSelected,$option == bairdIntro_what,"Highlight ""重新打开星门""","""我的前任，Tomas Kallichore 院长，领导了一系列错误的超空间操纵实验。呃，怎么说得通俗一点呢？""
 
-看起来这确实让 Baird 很伤脑筋，她叹了口气，然后开口：""舰长，你的舰船全都利用着特殊的引擎以在超空间航行，这和 人之领 的星门网络有点类似，但也非常不同。而 Kallichore 当时认为可能有办法利用星舰的超空间引擎来 重新打开星门}。""
+看起来这确实让 Baird 很伤脑筋，她叹了口气，然后开口：""舰长，你的舰船全都利用着特殊的引擎以在超空间航行，这和 人之领 的星门网络有点类似，但也非常不同。而 Kallichore 当时认为可能有办法利用星舰的超空间引擎来 重新打开星门。""
 
 ""显然这些实验出了大问题，当跳跃点被扰乱到无法使用时，Galatia 星系也与超空间隔绝了。虽然我们听说一些疯子找到了穿越不稳定跳跃点的方法，但考虑到可能引发级联共振事件的风险，这种行为已经不能只用不负责任来形容了 —— 啊，抱歉，这与当前的话题没什么关系。""",bairdIntroC5:继续,
 bairdIntro6,DialogOptionSelected,$option == bairdIntroC5,,"""重要的是，当这个烂摊子最终收拾干净的时候，霸主就派遣了科技审查舰队来到 Galatia 学院。他们把这个地方拆得七零八落，逮捕了超空间物理学部门和几个实验室的负责人，当然还有 Kallichore 院长，一并抓去审问。""
@@ -15809,12 +15809,12 @@ bairdIntro6,DialogOptionSelected,$option == bairdIntroC5,,"""重要的是，当�
 她面向一旁。""然后，几乎马上就判刑了。""
 
 ""他是个傻瓜，而且太信任别人了，"" Baird 轻蔑地说。""我们失去了优秀的人和优秀的研究资料。科学突破建立在理论发展上以及，没错，甚至是负面的成果。""",bairdIntroC6:继续,
-bairdIntro7,DialogOptionSelected,$option == bairdIntroC6,"Highlight ""Kallichore 的秘密档案"" ""Scylla Coureuse""","""我需要你找回 Kallichore 的秘密档案}。我们需要他那次实验的数据，以及所有导致那次实验的其他前置数据。霸主肯定会把这些资料留在手上。他们保存一切。作为证据，你懂的。""
+bairdIntro7,DialogOptionSelected,$option == bairdIntroC6,"Highlight ""Kallichore 的秘密档案"" ""Scylla Coureuse""","""我需要你找回 Kallichore 的秘密档案。我们需要他那次实验的数据，以及所有导致那次实验的其他前置数据。霸主肯定会把这些资料留在手上。他们保存一切。作为证据，你懂的。""
 
 ""此外我们还需要 Scylla Coureuse 院士。她是一位超空间物理学研究员，跳跃点实验背后理论小组的基石。霸主向来目光短浅，在一开始只逮捕了项目负责人。他们想不到，当时测试的基础理论主要是由一位... 不适合担任领导的院士撰写的""
 
-""我需要你找到她。""","bairdIntro_archive:""我怎样才能从 霸主 手上拿到 Kallichore 的档案}？""
-bairdIntro_scylla:""关于这个 Scylla Coureuse}，你有什么线索吗？""",
+""我需要你找到她。""","bairdIntro_archive:""我怎样才能从 霸主 手上拿到 Kallichore 的档案？""
+bairdIntro_scylla:""关于这个 Scylla Coureuse，你有什么线索吗？""",
 bairdIntroArchive1,DialogOptionSelected,$option == bairdIntro_archive,"AddTextSmall ""收到了 Rayan Arroyo 的通讯 ID"" highlight","""Galatia 实验之后。霸主 的科技审查员查封了一切，包括我们所有的数据与记录。""
 
 ""最直接的方法是进入科技标准部的数据库。他们是你可能称之为 'AI 稽查员' 的人，并同时在其他职位服役。这可不是小事，"" 她看起来有些想笑，""但曾经也有人办到过。""
@@ -16666,7 +16666,7 @@ gaFCFikenhildVisit_stageA,GAFCFikenhildVisitIntro,!$visitedA,"Highlight ""Adonya
 $option = gaFC_fikenhildHub 0
 FireBest DialogOptionSelected","在波光粼粼的海面上，你的穿梭机穿过风暴云柱后开始下降，航向了 ""Kay 生态圈"" —— Fikenhild 的巨型生态理想城。你开始回顾 Baird 给出的与 Coureuse 有关联的人的名单，穿梭机上的阻尼力场将进入大气层的噪音减小到了耳语一般的程度。
 
-Adonya Coureuse}被标记为调查目标依然在世的家人，对方住在一个退休人员区。
+Adonya Coureuse被标记为调查目标依然在世的家人，对方住在一个退休人员区。
 
 从她开始调查似乎不错。",,
 gaFCFikenhildVisit_stageB,GAFCFikenhildVisitIntro,"$visitedA
@@ -16674,7 +16674,7 @@ gaFCFikenhildVisit_stageB,GAFCFikenhildVisitIntro,"$visitedA
 $option = gaFC_fikenhildHub 0
 FireBest DialogOptionSelected","你开始回顾 Baird 给出的与 Coureuse 有关联并住在 Fikenhild 上的人的名单。
 
-Bione Lata}是目标的一位 ""儿时玩伴""，住在一个远郊社区。
+Bione Lata是目标的一位 ""儿时玩伴""，住在一个远郊社区。
 
 也许她对 Scylla Coureuse 早期的个人交际网络了解得更多。至少任何其他顺着类似线索进行追查的特工都应该联系过 Bione。",,
 gaFCFikenhildVisit_stageC,GAFCFikenhildVisitIntro,"$visitedB
@@ -16907,7 +16907,7 @@ gaFCFikenhildAdonyaB,DialogOptionSelected,$option == gaFC_fikenhildAdonyaB,,"你
 gaFCFikenhildAdonyaB2,DialogOptionSelected,$option == gaFC_fikenhildAdonyaB2,"Highlight ""Elissa Zal""
 $global.gaFC_knowElissasName = true","""啊，你们这些有一堆酷炫称号和厉害玩意儿的大间谍们，居然还没搞清那是谁？"" Adonya 乐了，她揶揄着放下了茶，""现在你还得找个老太太帮忙？放心吧舰长，我都会告诉你的。""
 
-""Elissa Zal}，真是个好姑娘。她本来会是 Scylla 一辈子的朋友。但，"" 她摇了摇头，"" Galatia 学院先发来了录取通知。由院长提供全额奖学金。Sikar 当时激动得要命，他家的小科学家得到了他从未有过的机会。""
+""Elissa Zal，真是个好姑娘。她本来会是 Scylla 一辈子的朋友。但，"" 她摇了摇头，"" Galatia 学院先发来了录取通知。由院长提供全额奖学金。Sikar 当时激动得要命，他家的小科学家得到了他从未有过的机会。""
 
 她的话音渐低，点点悲伤溢于言表。","gaFC_fikenhildAdonyaB3:""你有 Elissa Zal 的通讯 ID 吗？""",
 gaFCFikenhildAdonyaB3,DialogOptionSelected,$option == gaFC_fikenhildAdonyaB3,,"""哦，得让我想想，"" Adonya 说。""不...我记不起来了，已经过去多少年了都。""她对着你狡黠地笑了笑，""但我们可以问问。""
@@ -16950,7 +16950,7 @@ $elissaAside","Highlight ""Elissa Zal""
 $option = gaFC_questionBioneAend 0
 unset $elissaAside
 $global.gaFC_knowElissasName = true
-FireBest DialogOptionSelected",Elissa Zal}，这个名字是新的线索，你在 TriPad 上迅速记下了这些信息。,,
+FireBest DialogOptionSelected",Elissa Zal，这个名字是新的线索，你在 TriPad 上迅速记下了这些信息。,,
 gaFCQuestionBioneAend,DialogOptionSelected,"$option == gaFC_questionBioneAend
 $global.gaFC_knowElissasName ",unset $elissaAside,通讯面板跳转，跳舞的海堤绿洲吉祥物取代了 Bione 的脸，它提醒你，未登记的客人将在工作结束时被要求离开郊区。,gaFC_fikenhildBioneLeave:离开,
 gaFCFikenhildBioneB,DialogOptionSelected,$option == gaFC_fikenhildBioneB,,"""哦，嗯，那是几个星期前。Finlay？"" 她思索了片刻。
@@ -17954,7 +17954,7 @@ gaFCKapteynBossBribeStart,DialogOptionSelected,"$option == gaFC_kapteynBossBribe
 Call $global.gaFC_ref updateData","Highlight $gaFC_kapteynBribeCost 
 DoCanAffordCheck $gaFC_kapteynBribeCost gaFC_kapteynBossBribe false","海盗头子稍微往前倾了倾身子。""你成功地吸引了我的注意力，明事理的舰长。""
 
-""如果你能支付...嗯，{$gaFC_kapteynBribeCost 星币，我就可以帮你 —— 并且十分愿意这么做。""","gaFC_kapteynBossBribe:同意付款
+""如果你能支付...嗯，$gaFC_kapteynBribeCost 星币，我就可以帮你 —— 并且十分愿意这么做。""","gaFC_kapteynBossBribe:同意付款
 gaFC_kapteynBossBother1:""我们还是再来谈谈这个 Scylla Coureuse 吧。""",
 gaFCKapteynBossKantaAppeal,DialogOptionSelected,$option == gaFC_kapteynBossKantaAppeal,"AdjustRepActivePerson INHOSPITABLE -1
 $wasAnnoying = true","""不，她没有，滚。""
@@ -18062,7 +18062,7 @@ $option = backToBar 0
 FireBest DialogOptionSelected","$gaFC_KBAHeOrShe行了个颇具讽刺意味的礼，说：""随时可以再来拜访我，舰长。想要再做点生意的话，记得我随时恭候。"" $gaFC_KBAHeOrShe转过身去，继续啜饮着$gaFC_KBAhisOrHer的饮料。",,
 gaFCAskAroundKapteynBarMore,DialogOptionSelected,"$option == gaFC_kapteynBarMore
 Call $global.gaFC_ref updateData","Highlight $gaFC_kapteynBarBribeCost 
-DoCanAffordCheck $gaFC_kapteynBarBribeCost gaFC_kapteynBarOfferBribe false","$gaFC_KBAHeOrShe叹了一口气。""也许吧。听着，这是一笔交易，这是...如果你想从我这得到更多情报，那就给我更多报酬，{$gaFC_kapteynBarBribeCost 星币。""
+DoCanAffordCheck $gaFC_kapteynBarBribeCost gaFC_kapteynBarOfferBribe false","$gaFC_KBAHeOrShe叹了一口气。""也许吧。听着，这是一笔交易，这是...如果你想从我这得到更多情报，那就给我更多报酬，$gaFC_kapteynBarBribeCost 星币。""
 
 $gaFC_KBAHeOrShe点击了一下$gaFC_KBAhisOrHer的数据平板，并将它转向你，让你确认汇款细节。","gaFC_kapteynBarOfferBribe:付款
 gaFC_kapteynBarDone:""我会自己搞定这事的，请慢用吧。""",
@@ -18982,7 +18982,7 @@ gaPZ_returnArroyo2,DialogOptionSelected,$option == gaPZ_returnArroyo2,,"""让我
 这艘船在跃进超空间离开了 Hybrasil 星系前关掉了应答器，这透露不出什么很有价值的情报，但是..."" Arroyo 思考了一会儿，然后把文件翻到了前面。","gaPZ_returnArroyo3:""但是？""",
 gaPZ_returnArroyo3,DialogOptionSelected,$option == gaPZ_returnArroyo3,"Highlight ""Callisto Ibrahim""","""但是这至少意味着他们不想被人跟踪，"" Arroyo 看了看通讯画面以外的某处，数据在他桌面的投影仪上滚动着，""我猜港务局记录的航行计划在这方面给不了我们帮助。总得有人知道些什么，嗯...""
 
-""Hamatsu 号的主人叫 Callisto Ibrahim}。"" 他抬头看着你，""听说过她吗？没有？其实她还有点名气，我以前的合伙人雇过她。她的证书从头到尾都是谎言..."" 他耸耸肩，""但你得承认这很有用。不管怎么说，她最近在 Arcadia 星系的 Agreus 运营着几支小舰队。""
+""Hamatsu 号的主人叫 Callisto Ibrahim。"" 他抬头看着你，""听说过她吗？没有？其实她还有点名气，我以前的合伙人雇过她。她的证书从头到尾都是谎言..."" 他耸耸肩，""但你得承认这很有用。不管怎么说，她最近在 Arcadia 星系的 Agreus 运营着几支小舰队。""
 
 Arroyo 的眼角抽了抽，他面前的资料记录消失了。",gaPZ_returnArroyo4:继续,
 gaPZ_returnArroyo4,DialogOptionSelected,$option == gaPZ_returnArroyo4,"AddPotentialContact
@@ -19121,7 +19121,7 @@ gaPZ_calHamatsu3,DialogOptionSelected,$option == gaPZ_calHamatsu3,,"""我会告�
 ""现在情况好多了，至少有人可以帮我了。找到 Hamatsu 号，然后把它带回来给我。""她闭上了眼睛，看起来很痛苦，""希望它完好无损，毕竟我在那艘老旧的太空垃圾里留下了很多回忆。""
 
 ""让我们开始吧。Hamatsu 号的舰长在完成舰船改装离开太空船坞之前，向我发送了一份加密的航行计划。"" 她敲了敲桌上的控制台。",gaPZ_calHamatsu4:继续,
-gaPZ_calHamatsu4,DialogOptionSelected,$option == gaPZ_calHamatsu4,Highlight $gaPZ_relaySystem,"一份超空间导航数据出现了：""Hybrasil 星系在这里，Hamatsu 号已经加满了燃料，计划前往 $gaPZ_relaySystem}。我不知道他们是否去了那里，因为那是边缘星区，没有通讯网络覆盖。他们可能中途改变了路线。那个脑袋像被辐射烤坏了的速子工程师对她的意图守口如瓶，但我们的合同确保了舰长必须按照她的命令，随时进行航行计划的变更。""
+gaPZ_calHamatsu4,DialogOptionSelected,$option == gaPZ_calHamatsu4,Highlight $gaPZ_relaySystem,"一份超空间导航数据出现了：""Hybrasil 星系在这里，Hamatsu 号已经加满了燃料，计划前往 $gaPZ_relaySystem。我不知道他们是否去了那里，因为那是边缘星区，没有通讯网络覆盖。他们可能中途改变了路线。那个脑袋像被辐射烤坏了的速子工程师对她的意图守口如瓶，但我们的合同确保了舰长必须按照她的命令，随时进行航行计划的变更。""
 
 Ibrahim 将显示出的地图移走，取而代之的是 Hamatsu 号的示意图，驱动场感应器上做出的改动已经被高亮标记了出来。""这些就是她所做的改装。帮我找回 Hamatsu 号，舰长，拜托了...""
 
@@ -19305,7 +19305,7 @@ gaRH_noHamatsu1,DialogOptionSelected,$option == gaRH_noHamatsu1,"Highlight ""100
 
 ""所以，舰长，想要再来一份工作吗？我想取回 Hamatsu 号，修好它，给它一次新生 —— 繁星在上，这艘船值得 —— 但是我不知道该怎么让救援船进入你说的这个未成型的跳跃点，所以这得靠你了。""
 
-她又看向了你，带着评估一般的目光：""这次任务的酬劳不会让你失望的，{100,000 星币应该足够把这艘船带回来了。""","gaRH_noHamatsu2:""我会牢记在心的。""",
+她又看向了你，带着评估一般的目光：""这次任务的酬劳不会让你失望的，100,000 星币应该足够把这艘船带回来了。""","gaRH_noHamatsu2:""我会牢记在心的。""",
 gaRH_noHamatsuShort,DialogOptionSelected,"$option == gaRH_noHamatsu
 $hamatsuSpielSaid","Highlight ""100,000""","Ibrahim 看着你：""我依然希望能找回 Hamatsu 号，这 100,000 星币是笔很轻松就能赚到的钱，舰长。""","gaRH_noHamatsu2:""我会牢记在心的。""",
 gaRH_noHamatsu2,DialogOptionSelected,$option == gaRH_noHamatsu2,FireAll PopulateOptions,,,
@@ -20250,7 +20250,7 @@ gaATGIntroWrap1,DialogOptionSelected,$option == gaATG_introWrap1,"Highlight ""�
 $global.gaATG_missionGiven = true
 BeginMission gaATG","院长转过身去，看向她办公室的金刚石方窗。""等我们确定了至高霸主会合作，就可以进行到主动实验阶段了。""
 
-你看出她在笑，好像不能自已。"" Coureuse 的团队马上就要完成{星门扫描仪}了。我们需要更多的数据，这需要你来收集。去跟她谈谈吧，尽量满足她的需求。""",gaATG_introWrap2:继续,
+你看出她在笑，好像不能自已。"" Coureuse 的团队马上就要完成星门扫描仪了。我们需要更多的数据，这需要你来收集。去跟她谈谈吧，尽量满足她的需求。""",gaATG_introWrap2:继续,
 gaATGIntroWrap2,DialogOptionSelected,$option == gaATG_introWrap2,,你知道这代表着你该离开了，不出所料，你感到身后的大门被打开了，戴着镜面面罩的守卫等在那。,gaATG_introWrap3:离开,
 gaATGWrap3,DialogOptionSelected,$option == gaATG_introWrap3,"EndConversation DO_NOT_FIRE
 ShowDefaultVisual
@@ -20290,7 +20290,7 @@ gaATGgetScanner4,DialogOptionSelected,$option == gaATG_getScanner4,"Highlight ""
 
 她的注意力再次回到显示屏上，""你就位以后，只需要执行预先设定好的指令。扫描数据会被加密，待你靠近一处通讯中继站后就会自动传输到我这里。""
 
-""当然，我们还需要进一步校准超维度转换，所以你得{扫描六个不同的星门}。Galatia 星门已经被我们扫描过了，你需要扫描六个别的星门。然后就可以继续下一步了。""","gaATG_getScanner5:""还有下一步？""",
+""当然，我们还需要进一步校准超维度转换，所以你得扫描六个不同的星门。Galatia 星门已经被我们扫描过了，你需要扫描六个别的星门。然后就可以继续下一步了。""","gaATG_getScanner5:""还有下一步？""",
 gaATGgetScanner5,DialogOptionSelected,$option == gaATG_getScanner5,"Highlight ""'双面神' 装置""
 AddTextSmall ""获得了 星门扫描装置"" highlight
 Call $global.gaATG_ref setGalatiaGateScanned
@@ -20300,7 +20300,7 @@ Call $global.gaATG_ref updateStage
 $global.numGatesScanned = 0
 SetPersonHidden horus_yaribay false","""Baird 院长嘱咐我不要声张出去，"" Coureuse 说道。""不过看在被推上火线的家伙是你的份上...""
 
-像是不经意般，她把眼睛瞥向一边，小声地说道，""我们把它称为 '双面神' 装置}。我承认现在给它起名还为时尚早，可一旦超物理学小组兴奋起来，"" 她无奈地耸了耸肩。""就没有什么能拦住他们的了。""
+像是不经意般，她把眼睛瞥向一边，小声地说道，""我们把它称为 '双面神' 装置。我承认现在给它起名还为时尚早，可一旦超物理学小组兴奋起来，"" 她无奈地耸了耸肩。""就没有什么能拦住他们的了。""
 
 ""那装置是 ——"" Coureuse 注意到了显示器上的闪光，""设备转交已经完成了，舰长。你可以走了。""","cutCommLink:""太好了，该去扫描几个星门了。""
 gaATG_getScannerMore:""你刚才是不是想说什么？""",
@@ -22695,9 +22695,9 @@ $aseb_givePlayerNeutrinoDetector score:1000","Highlight ""中微子探测器"" "
 unset $aseb_givePlayerNeutrinoDetector
 AddAbility gravitic_scan","Sebestyen 仿佛想到了某些事情般地跳了起来。
 
-""舰长！你也许，呃，我被授权为你提供一个{中微子探测器}。嗯，技术人员正在把必要的设备转移到你的旗舰上，并且，"" 他敲击着数据平板，""我已经把文档发给了你的传感器技官。""
+""舰长！你也许，呃，我被授权为你提供一个中微子探测器。嗯，技术人员正在把必要的设备转移到你的旗舰上，并且，"" 他敲击着数据平板，""我已经把文档发给了你的传感器技官。""
 
-""我们发现中微子探测器在勘探远方星系时非常有用，它能精确定位，唔，各种有趣的事物。它特别适合用来寻找能量源，不过有时会收到假信号。哦，还有件事！我们还没办法很好地闭合等离子反射器上的正反馈回路... 呃，所以必须在你的货舱里准备好额外的{挥发物}来保持探测器的运行。""",aseb_accept:继续,
+""我们发现中微子探测器在勘探远方星系时非常有用，它能精确定位，唔，各种有趣的事物。它特别适合用来寻找能量源，不过有时会收到假信号。哦，还有件事！我们还没办法很好地闭合等离子反射器上的正反馈回路... 呃，所以必须在你的货舱里准备好额外的挥发物来保持探测器的运行。""",aseb_accept:继续,
 asebScholarshipHeardAbout,PopulateOptions,"$id == sebestyen
 !$player.askedScholarship
 !$gotFirstScholarshipPitch
@@ -22719,8 +22719,8 @@ Highlight ""100,000"" ""$player.creditsStrC""","""绝妙的主意，舰长！"" 
 
 ""所以，只有当我们能向信托基金注入至少 100,000 星币时，这件事才真正值得做..."" 他透过通讯链接观察着你的反应。
 
-你目前持有 $player.creditsStrC。","aseb_scholarship100k:""我将捐赠 100,000 星币}，为了我们的未来。""
-aseb_scholarship200k:""翻一倍吧，200,000 星币}。""
+你目前持有 $player.creditsStrC。","aseb_scholarship100k:""我将捐赠 100,000 星币，为了我们的未来。""
+aseb_scholarship200k:""翻一倍吧，200,000 星币。""
 aseb_scholarship500k:""500,000 星币 可以吗？""
 aseb_scholarshipBack:""啊，有意思，也许下次吧？""",
 asebScholarshipPitchAgainSel,DialogOptionSelected,"$option == aseb_scholarShipPitch
@@ -22731,8 +22731,8 @@ Highlight ""100,000"" ""$player.creditsStrC""","""当然，我非常乐意讨论
 
 他清了清嗓子。""那么，呃，这值得做的前提是我们至少能将 100,000 星币投入基金...""
 
-你目前持有 $player.creditsStrC。","aseb_scholarship100k:""我将捐赠 100,000 星币}，为了我们的未来。""
-aseb_scholarship200k:""翻一倍吧，200,000 星币}。""
+你目前持有 $player.creditsStrC。","aseb_scholarship100k:""我将捐赠 100,000 星币，为了我们的未来。""
+aseb_scholarship200k:""翻一倍吧，200,000 星币。""
 aseb_scholarship500k:""500,000 星币 可以吗？""
 aseb_scholarshipBack:""啊，有意思，也许下次吧？""",
 asebScholarshipCredCheck1,ASEBscholarshipCredCheck,$player.credits < 100000,"SetEnabled aseb_scholarship100k false
@@ -23925,7 +23925,7 @@ Call $global.gaOp_ref showMap ""目的地：$gaOp_planetName ""","Sebestyen 迅�
 
 ""是的，所以 $gaOp_planetName 是在 $gaOp_systemName 星系内，大约 $gaOp_dist 光年开外。""院士停顿了一会，思考这到底有多远。
 
-""嗯。好的，你只需要把大概五六个研究员送到那。预算提供了...噢，{$gaOp_reward 星币作为报酬，你觉得如何？""","aseb_accept:接受
+""嗯。好的，你只需要把大概五六个研究员送到那。预算提供了...噢，$gaOp_reward 星币作为报酬，你觉得如何？""","aseb_accept:接受
 aseb_decline:拒绝",
 # planet interactions,,,,,,
 gaOpPlanetInteraction,OpenInteractionDialog,"$gaOp_targetPlanet score:1000
@@ -24029,7 +24029,7 @@ gaOpPlanetRogueAINegotiate1,DialogOptionSelected,$option == gaOp_negotiate1,,"�
 导致结果：关停人质维生系统，当前行动：研究人员，14人，对象计数：寒冷//黑暗//孤独，脑死亡[不确定时长] ""即将""。谈判声明已上传。
 
 倒计时更新，$player.name 舰长。",gaOp_negotiate2:继续,
-gaOpPlanetRogueAINegotiate2,DialogOptionSelected,$option == gaOp_negotiate2,Highlight $gaOp_supplies $gaOp_machinery $gaOp_fuel,你扫了一眼 AI 送过来的要求清单：一台小型运输穿梭机，几种不同的维护无人机。{$gaOp_supplies 单位补给，{$gaOp_machinery 单位重型机械，还有 $gaOp_fuel 单位反物质燃料。这种类型的穿梭机不能进入超空间，但不知道 AI 能用这个清单上的东西做什么。,gaOp_negotiate3:继续,
+gaOpPlanetRogueAINegotiate2,DialogOptionSelected,$option == gaOp_negotiate2,Highlight $gaOp_supplies $gaOp_machinery $gaOp_fuel,你扫了一眼 AI 送过来的要求清单：一台小型运输穿梭机，几种不同的维护无人机。$gaOp_supplies 单位补给，$gaOp_machinery 单位重型机械，还有 $gaOp_fuel 单位反物质燃料。这种类型的穿梭机不能进入超空间，但不知道 AI 能用这个清单上的东西做什么。,gaOp_negotiate3:继续,
 gaOpPlanetRogueAINegotiate3,DialogOptionSelected,$option == gaOp_negotiate3,"FireBest GAOpCanAffordAccept
 SetStoryOption gaOp_negConvince general ""说服失控 AI 投降""","AI 谴责你。
 
@@ -24041,9 +24041,9 @@ gaOp_negConvince:说服 AI 投降
 gaOp_backToMenu:关闭通讯并考虑其他选项",
 gaOpCanAccept,GAOpCanAffordAccept,"$player.fuel >= $gaOp_fuel
 $player.supplies >= $gaOp_supplies
-$player.machinery >= $gaOp_machinery",Highlight $player.fuel $player.supplies $player.machinery,你有 $player.fuel 单位燃料，{$player.supplies 单位补给和 $player.machinery 单位重型机械。,,
+$player.machinery >= $gaOp_machinery",Highlight $player.fuel $player.supplies $player.machinery,你有 $player.fuel 单位燃料，$player.supplies 单位补给和 $player.machinery 单位重型机械。,,
 gaOpCanNotAccept,GAOpCanAffordAccept,,"Highlight $player.fuel $player.supplies $player.machinery
-SetEnabled gaOp_negAccept false",你只有 $player.fuel 单位燃料，{$player.supplies 单位补给和 $player.machinery 单位重型机械。不足以满足 AI 核心的要求。,,
+SetEnabled gaOp_negAccept false",你只有 $player.fuel 单位燃料，$player.supplies 单位补给和 $player.machinery 单位重型机械。不足以满足 AI 核心的要求。,,
 gaOpPlanetRogueAINegAccept,DialogOptionSelected,$option == gaOp_negAccept,,"你通知 AI 你接受这些条款，并会派遣两架穿梭机。一架用于运输人质，一架用于运送清单上的物品。
 
 谢谢你，$player.name [无法表达]，它回答道。
@@ -24226,7 +24226,7 @@ FireBest GABACheckHostilesNearby","左径分子 $personLastName 大吃一惊，"
 
 $HeOrShe停顿了一下并握紧了拳头。""我明白。我们都与造物主有精神上的联系，虽然需要借助某些工具 ——"" $HeOrShe再次打断了$himOrHerself，""某些工具，我尊重你以真诚地进行交易。""
 
-$HeOrShe叹了口气。""要信守承诺。那么，按照约定，{$gaBA_costNormal 星币？""","gaBA_acceptPather:接受并支付 $gaBA_costNormal 星币的原始价格
+$HeOrShe叹了口气。""要信守承诺。那么，按照约定，$gaBA_costNormal 星币？""","gaBA_acceptPather:接受并支付 $gaBA_costNormal 星币的原始价格
 cutCommLinkNoText:拒绝并切断了通讯链接
 gaBA_preRaid:拒绝，但是追踪通讯信号并发动陆战队劫掠
 gaBA_threatenPather:""否则我就追踪你的通讯信号，从轨道上把你烧成玻璃。"" (威胁)",
@@ -24238,7 +24238,7 @@ DoCanAffordCheck $gaBA_cost gaBA_acceptPather2 false","对于你的威胁，左�
 
 $HeOrShe抬起头说，""这是降罚，为我的傲慢，也为了我的骄傲。造物主啊，这是我自作自受。""
 
-""舰长，我们赶快做决定吧。如果我收不到你为此急需之物的付款，无异于我已死去。{$gaBA_costVeryLow 星币，不能再低了。""","gaBA_acceptPather2:接受并支付最低的价格 $gaBA_costVeryLow 星币
+""舰长，我们赶快做决定吧。如果我收不到你为此急需之物的付款，无异于我已死去。$gaBA_costVeryLow 星币，不能再低了。""","gaBA_acceptPather2:接受并支付最低的价格 $gaBA_costVeryLow 星币
 cutCommLinkNoText:拒绝并切断了通讯
 gaBA_preRaid:拒绝，但是追踪通讯信号并发动陆战队劫掠",
 gaBAPatherAccept2,DialogOptionSelected,$option == gaBA_acceptPather2,"RemoveCommodity credits $gaBA_cost
@@ -24320,7 +24320,7 @@ DoCanAffordCheck $gaBA_cost gaBA_acceptPirate false
 FireBest GABACheckCanThreatenPirate
 FireBest GABACheckHostilesNearbyPirate","海盗 $personLastName 大吃一惊。""为什么啊舰长，也许你对这里的运作方式感觉很陌生，我们都有属于自己的一条路子 —— 你的路子呢？"" $HeOrShe把$HeOrShe的手指放在下巴上，假装沉思，""一个不苟言笑、直入主题的人，来处理这次的交易。我想这个星域也会在不远的将来恢复正常。""
 
-$HeOrShe递了个嘲笑的眼神，并叹了口气。""就这一次，也许。{$gaBA_costNormal 星币就能拿下。我欣赏你的理想主义。""
+$HeOrShe递了个嘲笑的眼神，并叹了口气。""就这一次，也许。$gaBA_costNormal 星币就能拿下。我欣赏你的理想主义。""
 
 你怀疑$HeOrShe其实并不欣赏。在你做出反应之前，$HeOrShe拍了拍$HeOrShe手，再次对你说。""接受我的新提议吧，舰长。否则我们都会失望而归。""","gaBA_acceptPirate:接受并支付 $gaBA_costNormal 星币的原始价格
 cutCommLinkNoText:拒绝并切断通讯链接
@@ -24332,7 +24332,7 @@ gaBAPirateThreaten,DialogOptionSelected,$option == gaBA_threatenPirate,"Highligh
 $gaBA_cost = $gaBA_costVeryLow 0
 DoCanAffordCheck $gaBA_cost gaBA_acceptPirate2 false","海盗的表情定格在那个有点勉强的微笑上，$HeOrShe瞥了屏幕外的某人，并微微摇了摇头。
 
-""噢，你真的太顶了，舰长！你说的没错。"" $HeOrShe说道，此刻已经汗流浃背了，""你把这样的生意带到了咱们共享的星域里那卑微的另一端，我很感谢。赎金？走个过场而已 —— 你懂的，我不能简单地把货送走，否则我的其他客户会怎样想！我只要求象征性的一点，来维持我的形象。{$gaBA_costVeryLow 星币可以向所有人证明你不需要施舍，然后你就可以上路了。反正我需要在我的仓库里面腾点位置。""","gaBA_acceptPirate2:接受并支付最低的价格 $gaBA_costVeryLow 星币
+""噢，你真的太顶了，舰长！你说的没错。"" $HeOrShe说道，此刻已经汗流浃背了，""你把这样的生意带到了咱们共享的星域里那卑微的另一端，我很感谢。赎金？走个过场而已 —— 你懂的，我不能简单地把货送走，否则我的其他客户会怎样想！我只要求象征性的一点，来维持我的形象。$gaBA_costVeryLow 星币可以向所有人证明你不需要施舍，然后你就可以上路了。反正我需要在我的仓库里面腾点位置。""","gaBA_acceptPirate2:接受并支付最低的价格 $gaBA_costVeryLow 星币
 cutCommLinkNoText:拒绝并切断通讯
 gaBA_preRaidPirate:拒绝，但追踪通讯信号并发动陆战队劫掠",
 gaBAPirateAccept2,DialogOptionSelected,$option == gaBA_acceptPirate2,"AdjustRep $personFaction.id VENGEFUL -3
@@ -24631,7 +24631,7 @@ $entity.raidGoBackTrigger = GARRPirateMainOptions 0
 $entity.raidContinueTrigger = GARRRaidFinishedContinuePirate 0
 $entity.raidRestrictToTrigger = GARRRaidFinishedPirate 0
 AddRaidObjective genericIcon ""从 $gaRR_contactName 手里营救被绑架的学者"" MINIMAL 2000 GARRRaidFinishedPirate true
-FireBest GARRCheckHostilesNearbyPirate","海盗拍了拍手，对你露出七鳃鳗般渴望的笑容。""你把我的钱带来了，对吧？{$gaRR_costHigh 星币，打我通讯 ID 上，然后你就可以把您的大科学家接走了。""","gaRR_acceptPirate:接受坐地起价，支付 $gaRR_costHigh 星币
+FireBest GARRCheckHostilesNearbyPirate","海盗拍了拍手，对你露出七鳃鳗般渴望的笑容。""你把我的钱带来了，对吧？$gaRR_costHigh 星币，打我通讯 ID 上，然后你就可以把您的大科学家接走了。""","gaRR_acceptPirate:接受坐地起价，支付 $gaRR_costHigh 星币
 gaRR_confrontPirate:""这可不是当初说好的价格。"" (对峙)
 gaRR_bluffPirate:协商一个更低的价格
 gaRR_preRaidPirate:拖着$himOrHer继续交谈，一边发动陆战队劫掠
@@ -24664,7 +24664,7 @@ FireBest GARRCheckHostilesNearbyPirate","海盗 $personLastName 向后退了半�
 
 ""看得出来，你迟早得因此惹上麻烦。我没空教你这里的行事准则，并且要是你以后还是这种作风的话..."" $heOrShe望着你，冷笑道，""那你估计还得被痛苦地教育个挺长时间的。""
 
-""算了，我认了。{$gaRR_costNormal 星币就行，我无所谓了。赶紧把这个叽喳怪叫的秃头领走吧，我可谢谢您了。""","gaRR_acceptPirate:接受并支付 $gaRR_costNormal 星币的原始赎金
+""算了，我认了。$gaRR_costNormal 星币就行，我无所谓了。赶紧把这个叽喳怪叫的秃头领走吧，我可谢谢您了。""","gaRR_acceptPirate:接受并支付 $gaRR_costNormal 星币的原始赎金
 cutCommLinkNoText:拒绝并切断通讯链接
 gaRR_preRaidPirate:拒绝，但是追踪通讯信号并发动陆战队劫掠
 gaRR_threatenPirate:""否则我就追踪你的通讯信号，让你的老巢从人间蒸发。"" (威胁)",
@@ -24799,7 +24799,7 @@ $global.gaTJ_needToReturn = true
 Call $global.gaTJ_ref updateStage
 FireBest gaTJ_planetContact4response","一支太空行动小组将逃出生天的院士领进了一间简报室。""舰长。"" $gaTJ_heOrShe说道，眼里充满了惊慌，""我们的时间不多了，他们在通讯被瘫痪之前就发出了一道警报。不过我拿到了这个。"" $gaTJ_heOrShe从太空服上的一个小兜里摸出一张数据芯片，正是$gaTJ_heOrShe之前提到的那张。
 
-""这里面是一个软件补丁，可以破解并修改超空间驱动场的控制程序。之后，你就可以随时下令，使用{横轴跳跃}从普通空间跳入超空间。"" $gaTJ_researcherName 的眼中闪过一丝按耐不住的兴奋，""在任何地方都可以。""",,
+""这里面是一个软件补丁，可以破解并修改超空间驱动场的控制程序。之后，你就可以随时下令，使用横轴跳跃从普通空间跳入超空间。"" $gaTJ_researcherName 的眼中闪过一丝按耐不住的兴奋，""在任何地方都可以。""",,
 gaTJPlanetContact4response1,gaTJ_planetContact4response,$player.ability:fracture_jump,"SetTextHighlights ""横轴跳跃""",,"gaTJ_haveTJ:""用不着，我已经知道该怎么办了。""",
 gaTJPlanetContact4response2,gaTJ_planetContact4response,,,,"gaTJ_takeChip:接过数据芯片
 gaTJ_NN:""我们用不着这个。""",
@@ -24810,7 +24810,7 @@ AddAbility fracture_jump","""你已经...啥？"" $gaTJ_researcherName 一头雾
 
 $gaTJ_HeOrShe大摇其头，绝望地认为自己的救命恩人，竟是一位脑子被船上主反应堆的辐射照坏了的疯子。
 
-你从 $gaTJ_researcherName 颤抖的手中接过了数据芯片，既然 Baird 院长想要这东西，那就给她吧。你下令将院士送至宿舍 —— 并对其保持监视 —— 而你回到舰桥，考虑着是应该直接{横轴跳跃}进超空间，还是用老办法来对付那些雇佣兵。",defaultLeave:离开,
+你从 $gaTJ_researcherName 颤抖的手中接过了数据芯片，既然 Baird 院长想要这东西，那就给她吧。你下令将院士送至宿舍 —— 并对其保持监视 —— 而你回到舰桥，考虑着是应该直接横轴跳跃进超空间，还是用老办法来对付那些雇佣兵。",defaultLeave:离开,
 gaTJPlanetContactTakeChip,DialogOptionSelected,$option == gaTJ_takeChip,,"你从这逃出生天之人颤抖的手中接过了数据芯片。
 
 ""好，好。"" $gaTJ_researcherName 说道，""用这个我们就可以跑路了。舰长，这些个速子佣兵可不是普通的海盗，他们很有钱..."" $gaTJ_heOrShe打了个哆嗦，""也很残忍。他们开着能用钱买到的最好的船。您一定得带咱们逃出这里。""
@@ -24873,7 +24873,7 @@ gaIntro2start2,DialogOptionSelected,$option == gaIntro2_start2,"Highlight ""Gala
 
 ""发射器肯定损坏了，但只要这样稍微操作一下..."" 技官解释的语调带着一丝自豪，""走你。""
 
-""—— Galatia 学院}。若有人发现此物，恳请将数据核心归还学院，可获得由院长 Tomas Kallichore 授权的 18,000 星币酬金。信息将重复播放。""","gaIntro2_retrieval:下令回收数据核心
+""—— Galatia 学院。若有人发现此物，恳请将数据核心归还学院，可获得由院长 Tomas Kallichore 授权的 18,000 星币酬金。信息将重复播放。""","gaIntro2_retrieval:下令回收数据核心
 gaIntro2_leaveIt:把它留在原地",
 gaIntro2leaveIt,DialogOptionSelected,$option == gaIntro2_leaveIt,"$gaIntro2startLater = true
 $rejectedRetrieval = true 0
@@ -25015,7 +25015,7 @@ Sebestyen 似乎对自己的这番自我评价感到有点惊讶，接着他定�
 gaIntro2returnSeb7,DialogOptionSelected,$option == gaIntro2_returnSeb7,"AddCredits $gaIntro2_credits
 SetTextHighlights ""$gaIntro2_credits""
 $option = contact_pickAnotherGreeting 0
-FireBest DialogOptionSelected","""呃。"" Sebestyen 尴尬得脸红起来。""我当然不会，呃，我不会用这么强烈的词来形容...让我们谈谈恢复数据核心的奖励怎么样？{$gaIntro2_credits 星币，对吧？""
+FireBest DialogOptionSelected","""呃。"" Sebestyen 尴尬得脸红起来。""我当然不会，呃，我不会用这么强烈的词来形容...让我们谈谈恢复数据核心的奖励怎么样？$gaIntro2_credits 星币，对吧？""
 
 他开始拼命敲击自己的操作界面。","# > ""要我帮你干掉他吗？""",
 ,,,,,,
@@ -26128,7 +26128,7 @@ $player.transponderOn
 $hostileToMarket","Highlight  ""关闭应答器""
 ShowPersonVisual","短暂的等待过后，你的连接请求被接受了。一个$manOrWoman接通了通讯，瞄了一眼屏幕后就切断了连接，丢下你在屏幕前盯着满屏杂讯。
 
-你意识到，要想和这人交易，就得{关闭应答器}再来找$HeOrShe。",0:cutCommLink:切断通讯链接,
+你意识到，要想和这人交易，就得关闭应答器再来找$HeOrShe。",0:cutCommLink:切断通讯链接,
 genericGreetingNeedClearance,PickGreeting,"$doGenericPortAuthorityCheck score:10000
 !$hostileToMarket
 $entity.tradeMode != null
@@ -26512,7 +26512,7 @@ DoCanAffordCheck 0 cpc_pickPlayerBP false","当你接近时，另一个人摇了
 
 $personRank 朝着对方的背影翻了个白眼，然后示意你就坐。""看起来你对我们的生产空余有兴趣，舰长。"" $heOrShe开门见山。
 
-""推销东西有损我的尊严，所以我就直接开条件好了。价值为至多 $cpc_maxCapacity 星币的军用纳米锻炉产能，收费为基础成本的 $cpc_costPercent}，产品交付会在 $cpc_days 天内完成。你买下使用权后，可以自己提供蓝图，也能以我的名义下单，用我的蓝图。二选一。""","cpc_pickPlayerBP:从你自己的蓝图中做出选择
+""推销东西有损我的尊严，所以我就直接开条件好了。价值为至多 $cpc_maxCapacity 星币的军用纳米锻炉产能，收费为基础成本的 $cpc_costPercent，产品交付会在 $cpc_days 天内完成。你买下使用权后，可以自己提供蓝图，也能以我的名义下单，用我的蓝图。二选一。""","cpc_pickPlayerBP:从你自己的蓝图中做出选择
 cpc_pickContactBP:看看他们有什么蓝图
 contact_declineBarNoContinue:婉拒",
 cpcOfferTextContact4,DialogOptionSelected,"$option == cpc_start
@@ -26570,7 +26570,7 @@ cpcOfferTextBarCoilGun4,DialogOptionSelected,$option == cpcOffer_coilGun4,"$miss
 SetTextHighlights $cpc_maxCapacity $cpc_costPercent $cpc_days
 DoCanAffordCheck 0 cpc_pickPlayerBP false","军火商按了个指令，然后一个隐私场就把酒吧的其余部分变得模糊了起来，也遮掩了细语声。
 
-""好吧。我能提供不超过 $cpc_maxCapacity 星币的定制稀有舰船和武器，价格定在非常合理的成本价的 $cpc_costPercent}。我可以保证在 $cpc_days 天以内送达产品，绝对保密，"" $HeOrShe对着你冷冷一瞥，""另外，我对技术细节的要求也很苛刻。""
+""好吧。我能提供不超过 $cpc_maxCapacity 星币的定制稀有舰船和武器，价格定在非常合理的成本价的 $cpc_costPercent。我可以保证在 $cpc_days 天以内送达产品，绝对保密，"" $HeOrShe对着你冷冷一瞥，""另外，我对技术细节的要求也很苛刻。""
 
 $HeOrShe又叹了口气，身体放松下了一些，然后把破旧不堪的数据平板滑了过来，""看看你喜欢什么吧。""","cpc_pickContactBP:看看 TriPad 里有什么
 contact_declineBarNoContinue:婉拒",
@@ -26675,7 +26675,7 @@ Call $ssat_ref showMap ""目标：$ssat_marketName ""","虽然只是穿着没什
 
 $HeOrShe把提神烟的烟灰弹到了桌面上，用夹着烟的手对你做了个请坐的手势，任由烟雾在空中画了条弧线。
 
-""我需要监视 $ssat_systemName 的 $ssat_marketName}。有消息说你废话不多做事利索。"" $heOrShe飞了一口提神烟，""我可不能在轨道那块儿被抓。毕竟之前在那儿留了点案底。""你看到金牙闪耀，才注意到$hisOrHer应该是笑了一下。
+""我需要监视 $ssat_systemName 的 $ssat_marketName。有消息说你废话不多做事利索。"" $heOrShe飞了一口提神烟，""我可不能在轨道那块儿被抓。毕竟之前在那儿留了点案底。""你看到金牙闪耀，才注意到$hisOrHer应该是笑了一下。
 
 ""放心，我会提供间谍卫星的。你只要负责把卫星弄到轨道上就好，记得别让巡逻队跟着你。这就跟抢个卢德朝圣者一样简单，不是吗？一笔就能赚 $ssat_reward 星币。搞不？""","contact_acceptBar:接受
 contact_declineBarNoContinue:拒绝",
@@ -26745,9 +26745,9 @@ SetTextHighlightColors $extr_factionColor h h
 Highlight ""海盗"" $extr_reward $extr_marines
 Call $extr_ref showMap ""目标：$extr_marketName""","这个$manOrWoman坐在桌旁的昏暗处，桌上并没有摆酒。虽穿得和普通技术官差不多，但从话语间能听出$heOrShe才是这儿负责发号施令的人，就是不知道是以前还是最近才上任的。
 
-""$playerName 舰长，"" $heOrShe说，""我方的一名高级特工渗透了在 $extr_marketName 的一名{海盗}军阀。他已经暴露并且受到监禁。当前的任务目标是以任何可行手段将其撤离 $extr_marketName，但如果我们动用正规编制的海军将会造成政治上的... 不便。对此，我们提供 $extr_reward 星币，作为让我方特工安全返回的报酬。""
+""$playerName 舰长，"" $heOrShe说，""我方的一名高级特工渗透了在 $extr_marketName 的一名海盗军阀。他已经暴露并且受到监禁。当前的任务目标是以任何可行手段将其撤离 $extr_marketName，但如果我们动用正规编制的海军将会造成政治上的... 不便。对此，我们提供 $extr_reward 星币，作为让我方特工安全返回的报酬。""
 
-""{海盗}可能会预料到你的袭击。但我们有关于他们防御系统的情报。"" 这个$manOrWoman把数据平板放在桌上供你检查。
+""海盗可能会预料到你的袭击。但我们有关于他们防御系统的情报。"" 这个$manOrWoman把数据平板放在桌上供你检查。
 
 你快速审了一遍内容，并预计你需要大约 $extr_marines 陆战队员来执行这项任务。","contact_acceptBar:接受
 contact_declineBarNoContinue:拒绝",
@@ -26776,7 +26776,7 @@ extrOfferTextContact3,DialogOptionSelected,"$option == extr_start
 $extr_variation == LUDDIC_PATH_BASE","$missionId = extr
 SetTextHighlightColors $extr_factionColor h h
 Highlight ""卢德左径"" $extr_reward $extr_marines
-Call $extr_ref showMap ""目标：$extr_marketName ""","""我方的一名特工渗透了在 $extr_marketName 的一个卢德武装教派。"" $HeOrShe和你交换了一下眼色。""对，就是 卢德左径}。我们得知这名特工已经被扣押了。当前的任务目标是不择手段将其救回，而我相信你是执行这个任务的最佳人选。"" $HeOrShe叹气到。""毕竟出于...宗教上的考虑，我们不能让海军打着自己的旗号去执行这一行动。因此我们必须拜托你。救回我们的特工，我们将支付你 $extr_reward 星币作为报酬。""
+Call $extr_ref showMap ""目标：$extr_marketName ""","""我方的一名特工渗透了在 $extr_marketName 的一个卢德武装教派。"" $HeOrShe和你交换了一下眼色。""对，就是 卢德左径。我们得知这名特工已经被扣押了。当前的任务目标是不择手段将其救回，而我相信你是执行这个任务的最佳人选。"" $HeOrShe叹气到。""毕竟出于...宗教上的考虑，我们不能让海军打着自己的旗号去执行这一行动。因此我们必须拜托你。救回我们的特工，我们将支付你 $extr_reward 星币作为报酬。""
 
 $hisOrHer在控制面板上轻触几下，随即你收到了一份数据，""这是左径分子的防御布局。我们至少不会让你盲目地冲进去。""
 
@@ -27015,7 +27015,7 @@ CBRemnantStation3,CBRemnantStationOfferDesc,$personFaction.id == luddic_path,Hig
 ""自伟大的 AI 圣战以来，如此腐败的堡垒一直矗立在那里，这在上天的眼中是一种亵渎。霸主 隐藏它们的存在的原因我们不得而知，但是，"" $personName $rank 带着更大的热情说道，""这正是我们从神圣真空中清除这些机器恶魔的正义之路。""
 
 ""要是我能带领一支舰队去完成这项任务就好了 —— 唉，左径战舰已经为数不多了，而要集结兵力去攻下这样一个目标会带来...不必要的关注。所以，我们舍弃了我们的荣耀，并向你提供 $bcb_reward 星币来完成这个神圣的任务 —— 在 $bcb_days 天之内，只因善者停歇之时，邪恶蠢蠢欲动。你愿意接受吗？""",,
-CBEnemyStation,CBEnemyStationOfferDesc,,Highlight $bcb_reward $bcb_dist $bcb_days,"""我们需要拿下一个敌方空间站。"" $heOrShe用手指轻敲了几下$hisOrHer的数据平板，看着你，""这是一项艰巨的任务。"" $heOrShe平静地说，""但也会有相应的报酬，{$bcb_reward 星币。""
+CBEnemyStation,CBEnemyStationOfferDesc,,Highlight $bcb_reward $bcb_dist $bcb_days,"""我们需要拿下一个敌方空间站。"" $heOrShe用手指轻敲了几下$hisOrHer的数据平板，看着你，""这是一项艰巨的任务。"" $heOrShe平静地说，""但也会有相应的报酬，$bcb_reward 星币。""
 
 $personName $Rank 向你展示了位于 $bcb_systemName 中的 $bcb_fleetName。""位于 $bcb_dist 光年外，我们希望任务能在 $bcb_days 内完成，这样我们的...其他工作可以继续进行。你不必担心那些事，只要专注于这项任务，就能得到报酬。你觉得你能行吗？""",,
 ,,,,,,
@@ -27082,7 +27082,7 @@ unset $locr_blockFirstSurvey",,,# block first instance of survey option in order
 # LOCRM - Miners variant,,,,,,
 LOCRMremoveBecauseColony,MarketPostDock,"$locr_miners
 $market.isPlayerOwned","unset $locr_miners
-Highlight ""标记着等待你的处理""",在进入殖民地数据领域后，你收到一些低优先级的更新，其中有一份次要报告被{标记着等待你的处理}。,locrm_removeBecauseColony2:查看报告,
+Highlight ""标记着等待你的处理""",在进入殖民地数据领域后，你收到一些低优先级的更新，其中有一份次要报告被标记着等待你的处理。,locrm_removeBecauseColony2:查看报告,
 LOCRMremoveBecauseColony2,DialogOptionSelected,$option == locrm_removeBecauseColony2,"AddTextSmall ""失联矿工获救"" highlight
 AddPopGrowth 3 90 ""被救出的失联矿工""
 FireBest MarketPostDock","有一个小队的矿工被勘探公司抛弃，在 $name 的表面被救出。
@@ -27111,9 +27111,9 @@ LOCRMcontact2,DialogOptionSelected,$option == locrm_contact2,"$contacted = true
 Highlight ""136 间船员宿舍"" ""12 单位的重型机械""
 FireAll LOCRMhubOptions","犹豫片刻后，$personName迅速补充道：""我们有熟练的技术人员和操作员。有丰富的太空飞行经验。我们很乐意在回家的旅程中作为船员工作""。
 
-$HeOrShe上传了一份显示相关技能的人员名单。运送这些矿工需要 136 间船员宿舍}。
+$HeOrShe上传了一份显示相关技能的人员名单。运送这些矿工需要 136 间船员宿舍。
 
-""还有，呃..."" $HeOrShe环顾$hisOrHer的临时庇护所，""这里还有些设备。至少有 12 单位的重型机械}可以回收。既然公司把它们留下了，为什么不拿走呢？""",,
+""还有，呃..."" $HeOrShe环顾$hisOrHer的临时庇护所，""这里还有些设备。至少有 12 单位的重型机械可以回收。既然公司把它们留下了，为什么不拿走呢？""",,
 LOCRMcontact1again,DialogOptionSelected,"$option == locrm_contact1
 $contacted","$option = locrm_contact2
 FireBest DialogOptionSelected","""舰长！"" 矿工 $post 面带希望，但又十分忧虑。""我想再恳求您一次，您能否帮助我们回到核心星区？虽然我们的生命维持系统可以维持几个星历年，但这里实在是非常无聊。"" $HeOrShe双手交叉。""而且在这待着也没有工钱可拿。""",,
@@ -27127,7 +27127,7 @@ $saidIonStorm","$option = locrm_contact2
 FireBest DialogOptionSelected","""舰长！"" 矿工 $post 看上去犹豫不决。""您回来了。我相信...离子风暴...没有造成太大破坏吧？我想再恳求您一次，您能帮助我们吗？虽然我们的生命维持系统可以维持几个星历年，但这里实在是非常无聊。"" $HeOrShe双手交叉。""而且在这待着也没有工钱可拿。""",,
 LOCRMcontact2again,DialogOptionSelected,"$option == locrm_contact2
 $contacted","Highlight ""136 间船员宿舍"" ""12 单位的重型机械""
-FireAll LOCRMhubOptions",根据已经转交给你的记录，运送这些矿工需要 136 间船员宿舍}。他们还提出能帮你从工地回收 12 单位的重型机械}。,,
+FireAll LOCRMhubOptions",根据已经转交给你的记录，运送这些矿工需要 136 间船员宿舍。他们还提出能帮你从工地回收 12 单位的重型机械。,,
 #LOCRMhubOptPayment,LOCRMhubOptions,!$askedAboutPayment,,,"locrm_askPayment:""It's a long way to the core. With the cost of fuel and supplies...""",
 LOCRMhubOptWhatMining,LOCRMhubOptions,!$askedMining,,,"locrm_askWhatMining:""你们在开采什么？有先调查过吗？",
 LOCRMhubOptWhoLeftYou,LOCRMhubOptions,!$askedWhoLeftYou,,,"locrm_askWhoLeftYou:""谁把你们扔在这了？哪个公司？""",
@@ -27158,9 +27158,9 @@ LOCRMaskPayment,DialogOptionSelected,$option == locrm_askPayment,"Highlight ""13
 $askedAboutPayment = true
 FireAll LOCRMhubOptions","$HeOrShe抑制住了某种情绪，在犹豫片刻后，急促地说道：""我们有熟练的技术人员和操作员。有丰富的太空飞行经验。而且我们很...乐意在回家的旅程中作为船员工作""。
 
-矿工们的头领上传了一份显示相关技能的人员名单。运送这些矿工需要 136 间船员宿舍}。
+矿工们的头领上传了一份显示相关技能的人员名单。运送这些矿工需要 136 间船员宿舍。
 
-""还有，呃..."" $HeOrShe环顾$hisOrHer的临时庇护所，""这里还有些设备。至少有 12 单位的重型机械}可以回收。既然公司把它们留下了，为什么不拿走呢？""",,
+""还有，呃..."" $HeOrShe环顾$hisOrHer的临时庇护所，""这里还有些设备。至少有 12 单位的重型机械可以回收。既然公司把它们留下了，为什么不拿走呢？""",,
 LOCRMaskWhoLeftYou,DialogOptionSelected,$option == locrm_askWhoLeftYou,$askedWhoLeftYou = true,"这个问题让 $personName 感到有些别扭。
 
 ""我知道我说的只是气话，舰长。但在现在这个时代...很多矿工都在找工作，而那些招聘中介，他们会互相交换信息。""
@@ -27183,7 +27183,7 @@ $market.mc:ore_ultrarich","Highlight ""富饶的矿床""
 $askedMining = true
 FireAll LOCRMhubOptions","""啊，这里可是个好地方！"" $HeOrShe在说着这话时脸上带着明显的自豪。
 
-""根据 人之领 的标准评级，这里可是被分类为具有{富饶的矿床}。""
+""根据 人之领 的标准评级，这里可是被分类为具有富饶的矿床。""
 
 ""如果有了合适的矿场和设备...这么说，您可以喂饱大半个核心世界的精炼厂。不幸的是，那些吸血鬼带走了完整的勘测数据，但如果您自己勘测一遍，您就会亲眼看到我们这里有多少宝藏。就我而言，这些都该是您的。""",,
 LOCRMsurveyVolatiles,DialogOptionSelected,"$option == locrm_askWhatMining
@@ -27191,7 +27191,7 @@ $market.mc:volatiles_plentiful","Highlight ""富足的挥发物""
 $askedMining = true
 FireAll LOCRMhubOptions","""啊，这里可是个好地方！"" $HeOrShe在说着这话时脸上带着明显的自豪。
 
-""根据 人之领 的标准评级，这里可是被分类为具有{富足的挥发物}。""
+""根据 人之领 的标准评级，这里可是被分类为具有富足的挥发物。""
 
 ""如果有了合适的矿场和设备...这么说，您可以喂饱大半个核心世界的燃料生产业。不幸的是，那些吸血鬼带走了完整的勘测数据，但如果您自己勘测一遍，您就会亲眼看到我们这里有多少宝藏。就我而言，这些都该是您的。""",,
 LOCRMsurveyOrganics,DialogOptionSelected,"$option == locrm_askWhatMining
@@ -27199,7 +27199,7 @@ $market.mc:organics_plentiful","Highlight ""富足的有机物""
 $askedMining = true
 FireAll LOCRMhubOptions","""啊，这里可是个好地方！"" $HeOrShe在说着这话时脸上带着明显的自豪。
 
-""根据 人之领 的标准评级，这里可是被分类为具有{富足的有机物}。""
+""根据 人之领 的标准评级，这里可是被分类为具有富足的有机物。""
 
 ""随便找个地方架起钻井平台，都几乎能获得高纯度的矿藏！不幸的是，那些吸血鬼带走了完整的勘测数据，但如果您自己勘测一遍，您就会亲眼看到我们这里有多少宝藏。就我而言，这些都该是您的。""",,
 LOCRMsurveyRareOre,DialogOptionSelected,"$option == locrm_askWhatMining
@@ -27207,7 +27207,7 @@ $market.mc:rare_ore_ultrarich","Highlight ""富饶的稀有元素""
 $askedMining = true
 FireAll LOCRMhubOptions","""啊，这里可是个好地方！"" $HeOrShe在说着这话时脸上带着明显的自豪。
 
-""根据 人之领 的标准评级，这里可是被分类为具有{富饶的稀有元素}。""
+""根据 人之领 的标准评级，这里可是被分类为具有富饶的稀有元素。""
 
 ""如果有了合适的矿场和设备...这么说，您可以喂饱大半个核心世界的精炼厂。不幸的是，那些吸血鬼带走了完整的勘测数据，但如果您自己勘测一遍，您就会亲眼看到我们这里有多少宝藏。就我而言，这些都该是您的。""",,
 #LOCRMofferHypercomm,DialogOptionSelected,$option == locrm_contactSomeone,,"""If that's what we can get, then that'll have to do."" The miner crew-boss frowns.
@@ -27230,7 +27230,7 @@ LOCRMoffloadMiners,MarketPostDock,"$player.locr_minersOnBoard
 $marketSize > 3
 $player.crew > 136
 !$noOffloadMiners","Highlight ""卸下从边缘勘测点救出的矿工""
-$locrm_decisionPosed = true 0",你到达了一个适合{卸下从边缘勘测点救出的矿工}的殖民地。,"locrm_offloadMiners2:用穿梭机把救出的矿工送到 $name
+$locrm_decisionPosed = true 0",你到达了一个适合卸下从边缘勘测点救出的矿工的殖民地。,"locrm_offloadMiners2:用穿梭机把救出的矿工送到 $name
 locrm_offloadMiners2no:还不是时候",
 LOCRMoffloadMiners2,DialogOptionSelected,$option == locrm_offloadMiners2,"AddCommodity crew -105
 AddXP 5000
@@ -27245,7 +27245,7 @@ LOCRMoffloadMinersOwnColony,MarketPostDock,"$player.locr_minersToPlayerColony
 !$locrm_decisionPosed
 $market.isPlayerOwned
 $player.crew > 136","Highlight ""适合安置获救矿工""
-$locrm_decisionPosed = true 0",你已经到达了你管辖下的殖民地其中一个{适合安置获救矿工}的星球。,"locrm_offloadMinersOwnColony2:用穿梭机把救出的矿工送到 $name
+$locrm_decisionPosed = true 0",你已经到达了你管辖下的殖民地其中一个适合安置获救矿工的星球。,"locrm_offloadMinersOwnColony2:用穿梭机把救出的矿工送到 $name
 locrm_offloadMiners2no:还不是时候",
 LOCRMoffloadMinersOwnColony2,DialogOptionSelected,$option == locrm_offloadMinersOwnColony2,"AddCommodity crew -105
 AddXP 5000
@@ -27274,7 +27274,7 @@ FireBest DialogOptionSelected","The image fuzzes, freezes, then comes back to li
 # LOCRP - Pirate variant,,,,,,
 LOCRPremoveBecauseColony,MarketPostDock,"$locr_pirate
 $market.isPlayerOwned","unset $locr_pirate
-Highlight ""标记着等待你的处理""",在进入殖民地数据领域后，你收到一些低优先级的更新，其中有一份次要报告被{标记着等待你的处理}。,locrp_removeBecauseColony2:查看报告,
+Highlight ""标记着等待你的处理""",在进入殖民地数据领域后，你收到一些低优先级的更新，其中有一份次要报告被标记着等待你的处理。,locrp_removeBecauseColony2:查看报告,
 LOCRPremoveBecauseColony2,DialogOptionSelected,$option == locrp_removeBecauseColony2,"AddTextSmall ""被困海盗已获救"" highlight
 AddPopGrowth 2 90 ""获救的被困海盗""
 FireBest MarketPostDock","一小队海盗在 $name 表面的紧急避难所被救出，他们被困在偏远地区的废弃太空船附近。
@@ -27451,13 +27451,13 @@ LOCRPofferWorkLuddicNo,DialogOptionSelected,$option == locrp_luddicNo,"$option =
 FireBest DialogOptionSelected","""太棒了！"" $HeOrShe松了一口气，""您真是有远见，呃，愿卢德保佑你什么的。""",,
 LOCRPofferTransportSpace,DialogOptionSelected,$option == locrp_offerTransport,"$madeFirstTransportOffer = true
 Highlight ""54 间船员宿舍""
-FireAll LOCRPtransportHub","""如果你愿意提供交通工具，那你... 我们需要 54 间船员宿舍}来容纳帮派里剩下的人。虽然如果按照真肉做的手臂和腿脚来算的话，大概只能数出四十多个。"" 这位海盗冷酷地笑着说。
+FireAll LOCRPtransportHub","""如果你愿意提供交通工具，那你... 我们需要 54 间船员宿舍来容纳帮派里剩下的人。虽然如果按照真肉做的手臂和腿脚来算的话，大概只能数出四十多个。"" 这位海盗冷酷地笑着说。
 
 ""我们都是有经验的船员，纯纯正正的太空佬，精明能干。你找不到比这更忠诚的一帮流氓了！""",,
 LOCRPofferWorkSpace,DialogOptionSelected,"$option == locrp_offerTransport
 $player.offeredLostPiratesWork","$madeFirstTransportOffer = true
 Highlight ""54 间船员宿舍""
-FireAll LOCRPtransportHub","""如果你愿意提供工作，那你... 我们需要 54 间船员宿舍}来容纳帮派里剩下的人。虽然如果按照真肉做的手臂和腿脚来算的话，大概只能数出四十多个。"" 这位海盗冷酷地笑着说。
+FireAll LOCRPtransportHub","""如果你愿意提供工作，那你... 我们需要 54 间船员宿舍来容纳帮派里剩下的人。虽然如果按照真肉做的手臂和腿脚来算的话，大概只能数出四十多个。"" 这位海盗冷酷地笑着说。
 
 ""我们都是有经验的船员，纯纯正正的太空佬。你找不到比这更忠诚的一帮流氓了！""",,
 LOCRPtransportHubShuttlesLie,LOCRPtransportHub,$player.liedToStrandedPirates,,,"locrp_transportLie:""是啊，是啊... 我会派穿梭机来接你们上来的。"" (准备禁闭室)",
@@ -27541,7 +27541,7 @@ LOCRPoffloadPirates,MarketPostDock,"$player.locr_piratesOnBoard
 $marketSize > 3
 $faction.id == pirates
 $player.crew > 54","Highlight ""卸下你救下来的受困海盗们""
-$locrp_decisionPosed = true 0",你来到了一个足够无法无天的太空港，正合适{卸下你救下来的受困海盗们}。,"locrp_offloadPirates2:用穿梭机把受困的海盗送到 $name
+$locrp_decisionPosed = true 0",你来到了一个足够无法无天的太空港，正合适卸下你救下来的受困海盗们。,"locrp_offloadPirates2:用穿梭机把受困的海盗送到 $name
 locrp_offloadPiratesNo:不，告诉他们下一站会停在一个更好的港口。",
 LOCRPoffloadPiratesNext,MarketPostDock,"$player.locr_piratesOnBoard
 !$locrp_decisionPosed 
@@ -27549,7 +27549,7 @@ $player.locrp_toldNextPort
 $marketSize > 3
 $faction.id == pirates
 $player.crew > 54","unset $player.locrp_toldNextPort
-Highlight ""卸下你救下来的受困海盗们""",你来到了另一个足够无法无天的太空港，正合适{卸下你救下来的受困海盗们}。,locrp_offloadPirates2:用穿梭机把受困的海盗送到 $name,"# could expand on this, but it's a bit of a rabbit hole -dgb"
+Highlight ""卸下你救下来的受困海盗们""",你来到了另一个足够无法无天的太空港，正合适卸下你救下来的受困海盗们。,locrp_offloadPirates2:用穿梭机把受困的海盗送到 $name,"# could expand on this, but it's a bit of a rabbit hole -dgb"
 LOCRPoffloadPiratesNo,DialogOptionSelected,$option == locrp_offloadPiratesNo,"$player.locrp_toldNextPort = true
 FireBest MarketPostDock",海盗们颇有微词，但是他们接受了你保证下一个太空港就是最后一站的承诺。,,
 LOCRPoffloadPirates2,DialogOptionSelected,$option == locrp_offloadPirates2,"AddCommodity crew -47
@@ -27564,7 +27564,7 @@ $marketSize > 3
 $faction.id == pirates
 $player.crew > 54
 $player.makingLostPiratesActLuddic","Highlight ""卸下你救下来的受困海盗们""
-$locrp_decisionPosed = true 0",你来到了另一个足够无法无天的太空港，正合适{卸下你救下来的受困海盗们}。海盗们普遍认为卢德教义的严谨纪律实在和他们刀尖上舔血的生活方式不太适合，因此都迫不及待地想要离开。,locrp_offloadPiratesLuddic2:用穿梭机把海盗们送到 $name,
+$locrp_decisionPosed = true 0",你来到了另一个足够无法无天的太空港，正合适卸下你救下来的受困海盗们。海盗们普遍认为卢德教义的严谨纪律实在和他们刀尖上舔血的生活方式不太适合，因此都迫不及待地想要离开。,locrp_offloadPiratesLuddic2:用穿梭机把海盗们送到 $name,
 LOCRPoffloadPiratesLuddic2,DialogOptionSelected,$option == locrp_offloadPiratesLuddic2,"AddCommodity crew -53
 AddXP 5000
 unset $player.locr_piratesOnBoard
@@ -27640,7 +27640,7 @@ EndConversation NO_CONTINUE","你安排了你的属下对接和当地官方交�
 # LOCRL - Luddic variant,,,,,,
 LOCRLremoveBecauseColonyA,MarketPostDock,"$locr_luddic
 !$locrl_contacted
-$market.isPlayerOwned","Highlight ""标记着等待你的处理""",在进入殖民地数据领域后，你收到一些低优先级的更新，其中有一份次要报告被{标记着等待你的处理}。,locrl_removeBecauseColonyA:查看报告,
+$market.isPlayerOwned","Highlight ""标记着等待你的处理""",在进入殖民地数据领域后，你收到一些低优先级的更新，其中有一份次要报告被标记着等待你的处理。,locrl_removeBecauseColonyA:查看报告,
 LOCRLremoveBecauseColonyA2,DialogOptionSelected,$option == locrl_removeBecauseColonyA,"unset $locr_luddic
 AddTextSmall ""卢德异端获救"" highlight
 AddPopGrowth 5 90 ""被救回的卢德异端""
@@ -27651,7 +27651,7 @@ FireBest MarketPostDock","一小群异端卢德信徒在 $name 地表的一个�
 殖民地地方安全部将重点关注该团体，以防他们从事激进的左径活动。",,
 LOCRLremoveBecauseColonyB,MarketPostDock,"$locr_luddic
 $locrl_contacted
-$market.isPlayerOwned","Highlight ""标记着等待你的处理""",在进入殖民地数据领域后，你收到一些低优先级的更新，其中有一份次要报告被{标记着等待你的处理}。,locrl_removeBecauseColonyB:查看报告,
+$market.isPlayerOwned","Highlight ""标记着等待你的处理""",在进入殖民地数据领域后，你收到一些低优先级的更新，其中有一份次要报告被标记着等待你的处理。,locrl_removeBecauseColonyB:查看报告,
 LOCRLremoveBecauseColonyB2,DialogOptionSelected,$option == locrl_removeBecauseColonyB,"unset $locr_luddic
 unset $entity.locrl_contacted
 AddTextSmall ""卢德异端获救"" highlight
@@ -27969,7 +27969,7 @@ $marketSize > 3
 $faction.id == luddic_church
 $player.crew > 198
 !$market.locrlf_market","Highlight ""适合卸下你从边缘星系救出的卢德异端""
-$locrl_askedDropoff = true 0",你们来到了一个由 银河救赎教会 控制的殖民地，这里{适合卸下你从边缘星系救出的卢德异端}。,"locrl_offloadHeretics2:用穿梭机把救出的异端送到 $name
+$locrl_askedDropoff = true 0",你们来到了一个由 银河救赎教会 控制的殖民地，这里适合卸下你从边缘星系救出的卢德异端。,"locrl_offloadHeretics2:用穿梭机把救出的异端送到 $name
 locrl_offloadNotYet:还不是时候",# assume player is faithful/church com
 LOCRLoffloadToChurch2,DialogOptionSelected,$option == locrl_offloadHeretics2,"AddCommodity crew -198
 AddXP 5000
@@ -27986,7 +27986,7 @@ $marketSize > 3
 $faction.id == luddic_church
 $player.crew > 198
 !$market.locrlf_market","Highlight ""适合卸下你从边缘星系救出的卢德异端""
-$locrl_askedDropoff = true 0",你们来到了一个由 银河救赎教会 控制的殖民地，这里{适合卸下你从边缘星系救出的卢德异端}。,"locrl_offloadLuddics2:用穿梭机把救出的异端送到 $name
+$locrl_askedDropoff = true 0",你们来到了一个由 银河救赎教会 控制的殖民地，这里适合卸下你从边缘星系救出的卢德异端。,"locrl_offloadLuddics2:用穿梭机把救出的异端送到 $name
 locrl_offloadNotYet:还不是时候",# assume player is NOT faithful/church com
 LOCRLoffloadToChurchSecular2,DialogOptionSelected,$option == locrl_offloadLuddics2,"AddCommodity crew -198
 AddXP 5000
@@ -28002,7 +28002,7 @@ $marketSize > 3
 $faction.id == luddic_path
 $player.crew > 198
 !$market.locrlf_market","Highlight ""适合卸下你从边缘星系救出的卢德异端""
-$locrl_askedDropoff = true 0",你们来到了一个由 卢德左径 控制的殖民地，这里{适合卸下你从边缘星系救出的卢德异端}。,"locrl_offloadHereticsToPath0:用穿梭机把救出的异端送到 $name
+$locrl_askedDropoff = true 0",你们来到了一个由 卢德左径 控制的殖民地，这里适合卸下你从边缘星系救出的卢德异端。,"locrl_offloadHereticsToPath0:用穿梭机把救出的异端送到 $name
 locrl_offloadNotYet:还不是时候",
 LOCRLoffloadToPathMarket2,DialogOptionSelected,$option == locrl_offloadHereticsToPath0,BeginConversation POST:administrator,"The somewhat unconventional body that passes for the port authority has pointed questions as you arrange to offload nearly two hundred heretics from the far fringe.
 
@@ -28098,7 +28098,7 @@ Call $locrlf_ref showMap ""Target: $locrlf_systemName""","""这帮异端花了�
 
 $locrlf_HeOrShe掏出$locrlf_hisOrHer的廉价数据平板。
 
-""你能帮我找到他们不？就当是为了教会？弄明白他们最后怎么样了，把消息带给我，然后我会转告给大祭司 。我手头有批给这次行动的资金，{$locrlf_rewardAmount 星币。只要你给我带来这帮异端下场的确凿证据，这笔钱就是你的。"" ","
+""你能帮我找到他们不？就当是为了教会？弄明白他们最后怎么样了，把消息带给我，然后我会转告给大祭司 。我手头有批给这次行动的资金，$locrlf_rewardAmount 星币。只要你给我带来这帮异端下场的确凿证据，这笔钱就是你的。"" ","
 
 ",
 locrlfOfferBarCynicalRewardAsk,DialogOptionSelected,$option == locrlf_offerBarCynicalRewardAsk,"AdjustRep $locrlf_person INHOSPITABLE -1
@@ -28129,7 +28129,7 @@ Call $locrlf_ref showMap ""Target: $locrlf_systemName""","""这帮伪信徒，�
 
 ""你能找到他们吗？就当是为了教会？""
 
- ""弄明白他们最后怎么样了，把消息带给我，然后我会转告给大祭司。我手头有批给这次行动的资金，{$locrlf_rewardAmount 星币 。只要你带来这帮异端的消息，这笔钱就是你的了。""",,
+ ""弄明白他们最后怎么样了，把消息带给我，然后我会转告给大祭司。我手头有批给这次行动的资金，$locrlf_rewardAmount 星币 。只要你带来这帮异端的消息，这笔钱就是你的了。""",,
 locrlfOfferTextContact2optA,locrlfOfferTextContact2opts,"$player.luddicAttitudeCynical > 1
 !$player.locrlf_negotiatedHigherRate","SetTooltip locrlf_offerCynicalRewardAsk ""You're cynical enough to see through the performance of piety these so-called 'Faithful' put on. In the end, all that matters are credits and power.""",,"locrlf_offerCynicalRewardAsk:""The Church is giving you more than $locrlf_rewardAmount credits for the job, aren't they.""",
 locrlfOfferTextContact2optB,locrlfOfferTextContact2opts,,,,locrlf_offerAcceptFirstContact:Accept,
@@ -28308,7 +28308,7 @@ Call $avipt_ref showMap ""目的地：$avipt_marketName""","你摆出一副严�
 
 看来这招很管用。
 
-这位自称家财万贯、名声显赫且人脉广阔之人士，已经预先支付了 $avipt_reward 星币，要求在 $avipt_timelimit 天内专程前往 $avipt_marketName}。然而，预定的舰船却在昨晚悄然离港，连任何能让你为其辩解的音讯都没留下。这完全是 ""一桩骇人听闻的丑闻""，让 ""全体太空舰长本就狼藉不堪的声誉再次雪上加霜""。
+这位自称家财万贯、名声显赫且人脉广阔之人士，已经预先支付了 $avipt_reward 星币，要求在 $avipt_timelimit 天内专程前往 $avipt_marketName。然而，预定的舰船却在昨晚悄然离港，连任何能让你为其辩解的音讯都没留下。这完全是 ""一桩骇人听闻的丑闻""，让 ""全体太空舰长本就狼藉不堪的声誉再次雪上加霜""。
 
 听罢这段糟糕的经历，你点了点头，脸上适时浮现出凝重而同情的神色。","avipt_textBarAccept:提出以相同费用为 VIP 提供运输服务
 avipt_textBarDecline:尝试结束对话
@@ -28443,7 +28443,7 @@ rdsmOfferTextContact,DialogOptionSelected,$option == rdsm_start,"$missionId = rd
 SetTextHighlights $rdsm_planetName $rdsm_systemName $rdsm_dist $rdsm_reward
 Call $global.rdsm_ref showMap ""目标：$rdsm_planetName""","""我们的合作一直很高效，"" $heOrShe说，""我相信你能完成这个简单的任务。""
 
-$HeOrShe滑动数据平板，召唤出一张星图。""在距离这里 $rdsm_dist 光年处，{$rdsm_systemName 中的 $rdsm_planetName 上，有一座废弃的 $rdsm_target。它曾属于 $rdsm_megacorpName 集团，但那已经是 200 星历年以前的事情了。""
+$HeOrShe滑动数据平板，召唤出一张星图。""在距离这里 $rdsm_dist 光年处，$rdsm_systemName 中的 $rdsm_planetName 上，有一座废弃的 $rdsm_target。它曾属于 $rdsm_megacorpName 集团，但那已经是 200 星历年以前的事情了。""
 
 ""我会给你提供一个数据核心和一份关于 $rdsm_target 的准确示意图。找到我需要的数据核心，用我给你的数据核心替换原有那个。做的自然点，让它看起来就像大崩塌以来一直未被触碰过。""
 
@@ -28455,7 +28455,7 @@ $option == rdsm_start","$missionId = rdsm
 SetTextHighlights $rdsm_planetName $rdsm_systemName $rdsm_dist $rdsm_reward
 Call $global.rdsm_ref showMap ""目标：$rdsm_planetName""","""我们的合作一直很高效，"" $heOrShe说，""我相信你能完成这个简单的任务。""
 
-$HeOrShe滑动数据平板，召唤出一张星图。""在距离这里 $rdsm_dist 光年处，{$rdsm_systemName 中的 $rdsm_planetName 上，有一座废弃的 $rdsm_target。它曾属于 $rdsm_megacorpName 集团，但那已经是 200 星历年以前的事情了。""
+$HeOrShe滑动数据平板，召唤出一张星图。""在距离这里 $rdsm_dist 光年处，$rdsm_systemName 中的 $rdsm_planetName 上，有一座废弃的 $rdsm_target。它曾属于 $rdsm_megacorpName 集团，但那已经是 200 星历年以前的事情了。""
 
 ""我会给你提供一个数据核心和一份关于 $rdsm_target 的准确示意图。找到我需要的数据核心，用我给你的数据核心替换原有那个。做的自然点，让它看起来就像大崩塌以来一直未被触碰过。""
 
@@ -28743,7 +28743,7 @@ Call $market.smug_ref updateData
 $smug_playerHasEnough","$smug_noCompleteShown = true 0
 SetTextHighlightColors bad bad
 Highlight ""需要关闭应答器"" ""避开巡逻队的注意""
-FireBest MarketPostDock",运送 $smug_commodityName 时{需要关闭应答器}，并且{避开巡逻队的注意}。,,
+FireBest MarketPostDock",运送 $smug_commodityName 时需要关闭应答器，并且避开巡逻队的注意。,,
 smug_notEnough,MarketPostDock,"$market.smug_target score:1000
 !$smug_noCompleteShown
 Call $market.smug_ref updateData
@@ -28841,7 +28841,7 @@ Call $tabo_ref showMap ""目标：$tabo_marketName ""","""$playerName 舰长，"
 
 $HeOrShe抿了一口水晶杯里的无色液体，随后点了几下$hisOrHer的数据平板，隐私场隔绝了声音，领域外的景象也变得模糊了起来。
 
-""我需要一支精锐但不在编制内的舰队，以对 $tabo_dist 光年外的 $tabo_marketName 进行战术轰炸。如果你能按照相关指示执行任务，{$tabo_reward 星币将会汇到你的账户内。""
+""我需要一支精锐但不在编制内的舰队，以对 $tabo_dist 光年外的 $tabo_marketName 进行战术轰炸。如果你能按照相关指示执行任务，$tabo_reward 星币将会汇到你的账户内。""
 
 一只手拿着杯子，$faction $rank 又操作了几下数据平板，然后将它滑向了你。屏幕上显示着驻军人数，布防状况之类的详细情报。在礼貌地浏览了报告后，你估计自己需要大约 $tabo_fuel 燃料来进行轰炸。$rank 注视着你，当你抬头时，对方扬起眉毛。""接这任务吗？""","contact_acceptBar:接受
 contact_declineBarNoContinue:拒绝",
@@ -28964,14 +28964,14 @@ SetTextHighlightColors h h h h $jabr_factionColor
 Highlight $jabr_marketName $jabr_dist $jabr_reward $jabr_marines $jabr_marketFaction
 Call $jabr_ref showMap ""目标：$jabr_marketName ""","当你走近时，这个$jabr_manOrWoman一言不发地打量着你。片刻之后，$jabr_heOrShe似乎觉得你够格了，便把一个廉价的数据平板从桌子那边滑了过来。上面显示着一份个人资料和一个安全设施的结构图。
 
-$jabr_heOrShe轻声解释道：""我需要一次解救行动，任务对象正被...呃...非法监禁在 $jabr_dist 光年之外的 $jabr_marketName}。我的赞助人可以为此提供 $jabr_reward 星币。"" $jabr_manOrWoman等待你的答复，双眼反射出依稀可见的光芒，犹如星宿。
+$jabr_heOrShe轻声解释道：""我需要一次解救行动，任务对象正被...呃...非法监禁在 $jabr_dist 光年之外的 $jabr_marketName。我的赞助人可以为此提供 $jabr_reward 星币。"" $jabr_manOrWoman等待你的答复，双眼反射出依稀可见的光芒，犹如星宿。
 
 你扫视了资料，他们调查得很彻底。你估计大约需要 $jabr_marines 名陆战队员才能完成这次任务。袭击 $jabr_marketFactionArticle $jabr_marketFaction 的监狱设施可能会对你的声望造成影响。你可以采取一些措施来避免暴露身份，但这些手段无法完全摆脱官方的怀疑。","contact_acceptBar:接受
 contact_declineBarNoContinue:拒绝",
 jabrOfferTextContact1,DialogOptionSelected,$option == jabr_start,"$missionId = jabr
 SetTextHighlightColors h $jabr_factionColor h
 Highlight $jabr_dist $jabr_marketFaction $jabr_reward $jabr_marines
-Call $jabr_ref showMap ""目标：$jabr_marketName ""","""任务是从 $jabr_dist 光年外的 $jabr_marketName 上解救目标。最好能不留痕迹，但这种情况有时我们也没法掌控。尽量不要太得罪了 $jabr_marketFaction}，否则就可能引起不必要的关注。任务目标获释后，{$jabr_reward 星币会被打进你的账户。""
+Call $jabr_ref showMap ""目标：$jabr_marketName ""","""任务是从 $jabr_dist 光年外的 $jabr_marketName 上解救目标。最好能不留痕迹，但这种情况有时我们也没法掌控。尽量不要太得罪了 $jabr_marketFaction，否则就可能引起不必要的关注。任务目标获释后，$jabr_reward 星币会被打进你的账户。""
 
 ""我怀疑他们正在为应对突袭做准备，所以我想办法搞到了这个。"" $HeOrShe按了按 TriPad，你的数据平板上收到了驻军部署以及反渗透措施的详细报告。快速浏览之后你觉得需要 $jabr_marines 名陆战队员才能完成这次任务。","contact_accept:接受
 contact_decline:拒绝",
@@ -29070,14 +29070,14 @@ sitmOfferTextContact1,DialogOptionSelected,$option == sitm_start,"$missionId = s
 Highlight $sitm_price
 DoCanAffordCheck $sitm_price contact_accept false","$HeOrShe思考了一会儿，然后冷冷地说，""有件事我得告诉你，这种线人，他们不是完全可靠的。不要误解我的意思，我对所提供的信息的有效性很有信心 —— 我想说的是他们可能会把相同的数据卖给多个利益相关方。所以如果你要接受，你得准备好和其他寻宝者打交道。""
 
-""目标所在位置的价格是 $sitm_price}，十分合理。你觉得呢？""","contact_accept:接受
+""目标所在位置的价格是 $sitm_price，十分合理。你觉得呢？""","contact_accept:接受
 contact_decline:拒绝",
 sitmOfferTextContact1_villain,DialogOptionSelected,"$option == sitm_start
 $voice == villain","$missionId = sitm
 Highlight $sitm_price
 DoCanAffordCheck $sitm_price contact_accept false","$HeOrShe似乎在思考着什么，不一会后对方语气冰冷地开口了，""我希望我们之后能继续合作，所以我得给你个警告 —— 不要忽视它。为了将利益最大化，我已经把相同的数据卖给了多个利益相关方。所以如果你要接受，你得准备好和其他寻宝者打交道。"" $HeOrShe露出了期待的微笑，""那地方离核心星区很远；你可以直接干掉他们的舰队，掠夺他们的补给，没人会知道。""
 
-""{$sitm_price 星币换位置信息，很合理。你要参加这个危险的游戏吗？""","contact_accept:接受
+""$sitm_price 星币换位置信息，很合理。你要参加这个危险的游戏吗？""","contact_accept:接受
 contact_decline:拒绝",
 sitmPostAccept,ContactPostAccept,$missionId == sitm,"RemoveCommodity credits $sitm_price
 Call $sitm_ref repSuccess
@@ -29191,7 +29191,7 @@ Highlight $fwt_thingDesc
 SetStoryOption fwt_bluffPirate general ""对海盗虚张声势来得到 $entity.fwt_thing ""
 $fwt_piratePayment = 10,000 0","显示器投影着大量的全息噪点，等到它变清晰后，你看到了一个趾高气昂的海盗舰长。
 
-""啊，看看你带领的$shipOrFleet，非常漂亮，不是吗？有个小道消息告诉我现在你手上有 $fwt_thingDesc}，但是在下个星历日，我就会成为持有 $fwt_itOrThem 的人了。你明白我的意思吗，舰长？如果你的$shipOrFleet遭遇了不幸，那就太令人惋惜了。""
+""啊，看看你带领的$shipOrFleet，非常漂亮，不是吗？有个小道消息告诉我现在你手上有 $fwt_thingDesc，但是在下个星历日，我就会成为持有 $fwt_itOrThem 的人了。你明白我的意思吗，舰长？如果你的$shipOrFleet遭遇了不幸，那就太令人惋惜了。""
 
 $HeOrShe装模作样地深思熟虑起来：""现在我就在这里等着。你是会做出明智的决定，友好地把 $fwt_itOrThem 交给我呢？还是等我把你的$shipOrFleet炸出轨道后，在真空中挣扎呢？好好想想吧。""","cutCommLink:拒绝，关闭通讯，并开始给武器充能
 fwt_bluffPirate:虚张声势以摆脱海盗
@@ -33957,7 +33957,7 @@ $global.didTTrepBribe == 2",,"""我都不知道我怎么还在和你联系。"" 
 ttContactBribeRep10mOffer,DialogOptionSelected,$option == ttContact_bribeRep3,"SetTextHighlights ""10,000,000""
 DoCanAffordCheck 10000000 ttContact_bribeRep10mAccept false","$HeOrShe深深地叹了口气，身体往后一靠，用手揉了揉脸。最后，$heOrShe站起身来，面向全息通讯装置。
 
-""{10,000,000 星币。仔细数好后面的零，舰长。""","ttContact_bribeRep10mAccept:""去做。现在就给你打钱。""
+""10,000,000 星币。仔细数好后面的零，舰长。""","ttContact_bribeRep10mAccept:""去做。现在就给你打钱。""
 ttContact_bribeRep10mOutrageous:""这看起来也太荒谬了。""
 ttContact_bribeRepDecline:拒绝",
 ttContactBribeRep10mOutrageous,DialogOptionSelected,$option == ttContact_bribeRep10mOutrageous,RemoveOption ttContact_bribeRep10mOutrageous,"""是吗？太好了！"" $heOrShe恶狠狠地说道。
@@ -34710,7 +34710,7 @@ $option == sdtu_ramMarinesA","$option = sdtu_ramSafehouse6 0
 FireBest DialogOptionSelected",,,
 sdtuRamSafehouse5,DialogOptionSelected,$option == sdtu_ramSafehouse5,"SetTextHighlights ""Horacio Caden""
 $did_ramSafehouse5 = true 0
-FireAll SDTURamSafehouseReactions","""下一个，是卫队最高副首长 Horacio Caden}。按照辛达的法规，他是 最高元首 之下第一人。而且，那宣誓保卫 Philip Andrada 人身安全，确保他那高远的政治精神愿景完美无缺的 狮心卫队，也在副队长的统领之下。""
+FireAll SDTURamSafehouseReactions","""下一个，是卫队最高副首长 Horacio Caden。按照辛达的法规，他是 最高元首 之下第一人。而且，那宣誓保卫 Philip Andrada 人身安全，确保他那高远的政治精神愿景完美无缺的 狮心卫队，也在副队长的统领之下。""
 
 Ram 咬牙切齿，怒火中烧。""Caden 很明显辜负了他的职责。他就是个照本宣科的白痴，只知道一遍遍重复雄狮的话语，却完全对它们无知无觉！雄狮的教导没有在他心中熊熊燃烧，而我们不同！""
 
@@ -38224,7 +38224,7 @@ cutCommLink:切断通讯链接",
 pirateStationKingBusinessSel,DialogOptionSelected,$option == psk_discussBusiness,"Highlight ""总收入的 10%""
 FireAll PirateStationKingBizOptions","""那就谈，那就谈啊。跟文明人打交道就是让人高兴。"" 海盗挤出一个自满的笑容。
 
-""边缘星区可危险啦！"" $heOrShe解释道。""而且我的人可都得吃饭。我提议你分给我你殖民地{总收入的 10%}。我保证我的伙伴们会，呃，保护你的商路并看住那些想通过打劫过活的拾荒者们。","
+""边缘星区可危险啦！"" $heOrShe解释道。""而且我的人可都得吃饭。我提议你分给我你殖民地总收入的 10%。我保证我的伙伴们会，呃，保护你的商路并看住那些想通过打劫过活的拾荒者们。","
 
 
 
@@ -38234,7 +38234,7 @@ $player.untrustworthy > 0
 $player.untrustworthy <= 2","Highlight ""总收入的 10%""
 FireAll PirateStationKingBizOptions","""我们也想，我们也想啊。"" 海盗脸上没有一丝笑容。""但话说回来。你嘴上说着 '生意'，可是我可不是傻子 —— 我听过你背信弃义的事情了。我是个海盗，但是我至少光明正大地杀人越货。""
 
-$HeOrShe似乎没有意识到自己的话里的逻辑问题，自顾自地说了下去。""但我也是有名地宽宏大度，所以我给你个修复你名声的机会：分给我你殖民地{总收入的 10%}。我的伙伴们会保护你的商路并看住那些想通过打劫过活的拾荒者们。""
+$HeOrShe似乎没有意识到自己的话里的逻辑问题，自顾自地说了下去。""但我也是有名地宽宏大度，所以我给你个修复你名声的机会：分给我你殖民地总收入的 10%。我的伙伴们会保护你的商路并看住那些想通过打劫过活的拾荒者们。""
 
 $HeOrShe挤出了个微笑来体现自己的愿意和解的诚意。",,
 pirateStationKingBusinessSelUntrustedBad,DialogOptionSelected,"$option == psk_discussBusiness
@@ -38598,7 +38598,7 @@ PLDealArgumentsDefeatedBlockade,PLDealArguments,"$player.defeatedLeagueBlockade
 PLDealArgumentsDefeatedPunEx,PLDealArguments,$player.defeatedLeaguePunEx,,,"rh_defeatedBlockade:""我击败了你们的惩戒远征队。你们试图诉诸武力，但失败了。""",
 PLDealArgumentsHannanCut,PLDealArguments,,,,"rh_hannanBribe:""也许可以直接向 Hannan 氏族支付 $hannanBribePercent 的费用，以促成这项协议？""",
 PLDealArgumentsHannanNanoforge,PLDealArguments,"HA_CMD kazeronNanoforgeMissing
-PlayerHasCargo pristine_nanoforge","Highlight ""完好的纳米锻炉""",,"rh_nanoforge:""据说 Kazeron 上的那个 完好的纳米锻炉}...不见了。我正好有一个备用的，可以捐赠给联盟。""",
+PlayerHasCargo pristine_nanoforge","Highlight ""完好的纳米锻炉""",,"rh_nanoforge:""据说 Kazeron 上的那个 完好的纳米锻炉...不见了。我正好有一个备用的，可以捐赠给联盟。""",
 PLDealArgumentsHannanDEV,PLDealArguments,$global.isDevMode,SetOptionColor rh_dealArgumentDev gray,,rh_dealArgumentDev:DEV just add the the argument counter vs Reynard,
 PLDealArgumentsNeverMind,PLDealArguments,,,,"rh_goBack:""还是算了吧。""",
 RHdealArgumentDev,DialogOptionSelected,$option == rh_dealArgumentDev,$dealArgumentsMade++,"DEV added +1 to dealArgumentsMade, value is now: $dealArgumentsMade",,
@@ -38649,13 +38649,13 @@ FireBest PLCheckArgumentsEnough","Reynard Hannan 的脸上露出了一丝勉强�
 PLCheckArgumentsEnoughA,PLCheckArgumentsEnough,$dealArgumentsMade == 1,,Reynard 表面上看起来乐于接受，但实际上并未被说服。你感觉到还需要一个强有力的论点才能赢得这场谈判。,,
 PLCheckArgumentsEnough,PLCheckArgumentsEnough,$dealArgumentsMade >= 2,,,rh_continueToGoodDeal:继续,
 rh_continueToGoodDealSel,DialogOptionSelected,$option == rh_continueToGoodDeal,"Highlight ""免除联盟成员政权通常应缴纳的会费""
-$madeGoodDeal = true 0","""我必须承认，你让我感到惊讶，$playerName，"" 他说道，""而当我 —— 作为大统领 —— 说出这句话时，我自己也感到惊讶，英仙座联盟 议会将会同意{免除联盟成员政权通常应缴纳的会费}。""
+$madeGoodDeal = true 0","""我必须承认，你让我感到惊讶，$playerName，"" 他说道，""而当我 —— 作为大统领 —— 说出这句话时，我自己也感到惊讶，英仙座联盟 议会将会同意免除联盟成员政权通常应缴纳的会费。""
 
 Reynard Hannan 露出了政客们惯常的灿烂笑容，仿佛这本来就是他的计划。","rh_acceptMembership:""我接受修改后的联盟成员条件。""
 cutCommLink:拒绝",
 rh_continueToGoodDealSelWeary,DialogOptionSelected,"$option == rh_continueToGoodDeal
 $weary","Highlight ""免除联盟成员政权通常应缴纳的会费""
-$madeGoodDeal = true 0","""我必须承认，你让我感到惊讶，$playerName，"" 他说到，""而当我 —— 作为大统领 —— 说出这句话时，我自己也感到惊讶，英仙座联盟 议会将会同意{免除联盟成员政权通常应缴纳的会费}。""
+$madeGoodDeal = true 0","""我必须承认，你让我感到惊讶，$playerName，"" 他说到，""而当我 —— 作为大统领 —— 说出这句话时，我自己也感到惊讶，英仙座联盟 议会将会同意免除联盟成员政权通常应缴纳的会费。""
 
 Reynard Hannan 努力地挤出一个安抚的微笑，但这笑容显得有些勉强。看来，他在谈判中通常不会让对方如此轻易地占到便宜。","rh_acceptMembership:""我接受修改后的联盟成员条件。""
 cutCommLink:拒绝",
@@ -38840,7 +38840,7 @@ $player.numTimesLeftLeague >= 1","AdjustRepActivePerson VENGEFUL -50
 SetTextHighlightColors bad
 Highlight ""再也不能加入联盟""","Reynard 闭上双眼片刻，"" $playerName，你犯下了几个糟糕的错误。"" 他的声音充满着虚伪的哀伤，""你原本很有潜力，能够成为伟业的一部分，能够建立永恒的丰功伟绩。""
 
- ""一次又一次，你还是在选择混乱。你这种野蛮人治下的流氓政治实体...将{再也不能加入联盟}。""
+ ""一次又一次，你还是在选择混乱。你这种野蛮人治下的流氓政治实体...将再也不能加入联盟。""
 
 ""不必担心下一次封锁了，舰长。"" 他轻蔑地吐出了这个低微的头衔，双眼闪烁寒光，如同冷冻舱上的结霜一般冰冷，""总有一天，我们会来找你的，等我们到来的时候，我们会全副武装。""",,
 PLLeaveNeverMind2,PLLeaveNeverMind,$id == reynard_hannan score:100,,"""啊，和我想的一样。"" Reynard 装出一副通情达理的样子，如释重负道，""如此粗鲁的失言，听起来确实是你的风格。"" ",,
@@ -39136,7 +39136,7 @@ $player.untrustworthy > 2",,"你解释了你的立场。速子科技 $Post 看�
 ""速子科技 在危机公关方面有丰富的经验，我猜测我们可以说服某些高管理解您过去的行为。"" $HeOrShe灿烂地笑了笑，""毕竟，我们的核心价值观之一就是 '跳出思维定势'。""
 
 $HisOrHer的态度无缝切换到谈判模式，""所以，如果您同意的话，我想向您提出一个谦逊的提议...""",ttMakeDeal2:审查提议,
-ttMakeDealOptSelContact2,DialogOptionSelected,$option == ttMakeDeal2,"SetTextHighlights ""提高你方殖民地的流通性""","$PersonName 审查了一堆打包好的条款。包括共享某些航线和商品期货预测数据、贸易船队的共同安全协议、共享场域和港口服务管理。这实际上意味着，根据你方殖民地的市场规模，{提高你方殖民地的流通性}，相应地，也提高 速子科技 的流通性。
+ttMakeDealOptSelContact2,DialogOptionSelected,$option == ttMakeDeal2,"SetTextHighlights ""提高你方殖民地的流通性""","$PersonName 审查了一堆打包好的条款。包括共享某些航线和商品期货预测数据、贸易船队的共同安全协议、共享场域和港口服务管理。这实际上意味着，根据你方殖民地的市场规模，提高你方殖民地的流通性，相应地，也提高 速子科技 的流通性。
 
 ""'垄断联盟' 这个词听起来不太好听，"" $heOrShe说道，""我更喜欢 —— 市场营销部门也同意这一点 —— 将我们向你们提出的建议视为一种战略伙伴关系，这将提升 速子科技 的股价，提高客户满意度，并且，"" $heOrShe露出贪婪的笑容，""让我们双方获取大量星币。""","ttDealConfirm:确认交易
 cutCommLink:切断通讯链接",
@@ -39162,7 +39162,7 @@ $player.untrustworthy > 2",,"""首先，"" 他说，""你不要叫我 'Rayan'。
 ""当然，这只是比喻。"" Rayan 的脸上开始露出凶狠的笑容。""除非...好吧，让我们来谈谈细节。""",ttMakeDealArroyo2:继续,
 ttMakeDealOptSelContactArroyo2,DialogOptionSelected,$option == ttMakeDealArroyo2,"SetTextHighlights ""提高流通性""","Arroyo 调出了一份共享文档，并迅速整理出打包好的条款，准备提交给 速子科技 最高层级的联络人。包括共享某些航线和商品期货预测数据、贸易船队的共同安全协议、共享场域和港口服务管理。
 
-这实际上将根据 速子科技 殖民地的市场规模总和而让你的殖民地{提高流通性}，相应地，也会根据你殖民地的市场规模总和而提高 速子科技 的流通性。
+这实际上将根据 速子科技 殖民地的市场规模总和而让你的殖民地提高流通性，相应地，也会根据你殖民地的市场规模总和而提高 速子科技 的流通性。
 
 ""这虽然还不是个 '垄断联盟'，但已经是个很好的开始，"" Rayan 说道。""你们双方都获得了机会，当然，"" $heOrShe露出贪婪的笑容，""我因为安排了这笔交易并剔除了一些高层中的自命不凡的家伙而得到了我的那份提成。这是双赢的局面，双赢，再双赢。""
 
@@ -39441,7 +39441,7 @@ lcMakeDealSel,DialogOptionSelected,$option == lcMakeDeal,"SetTextHighlights ""�
 
 ""卢德骑士团执行着保护信徒的神圣使命，是的，他们渴望展现自己的信仰。然而，我们不应该让 '骄傲' 滋生 '愤怒'，对吗？""
 
-""一次妥协，一次{合作}，或许能够解决这个局面。""","lcMakeDealIntroA:""妥协？是骑士团先挑起的争端，而且毫无理由！""
+""一次妥协，一次合作，或许能够解决这个局面。""","lcMakeDealIntroA:""妥协？是骑士团先挑起的争端，而且毫无理由！""
 lcMakeDealIntroB:""那让我们从让教会召回那些无缘无故入侵的骑士开始吧。""
 lcMakeDealIntroC:""我才是受害者，应该由我来提出要求。""",
 lcMakeDealIntroA,DialogOptionSelected,$option == lcMakeDealIntroA,"$option = lcMakeDealIntro2 0
@@ -41041,7 +41041,7 @@ $global.preparingExecutor = true 7
 $removeSpecialModifications = false
 MakeNearbyFleetsNonHostile sindrian_diktat pk 20000 8","面前的图像中，Volturn 上身着动力装甲的士兵正在 '获得解放' 的人民的欢呼致意中列队前行。而很快那个辛达强权 $Rank 就带着一副刚被训斥过的神色接入了通讯。
 
-""我的上级批准了你那些...请求。"" $heOrShe说道，脸色就像吃了条虫子般难看，""我们需要{一个星期}的时间来安排，到时候再回来敲定这笔交易。""
+""我的上级批准了你那些...请求。"" $heOrShe说道，脸色就像吃了条虫子般难看，""我们需要一个星期的时间来安排，到时候再回来敲定这笔交易。""
 
 ""另外，尽管这并非我本意，但附近的巡逻队已经都接到了...容忍你存在的...建议。""
 
@@ -41054,7 +41054,7 @@ $global.preparingExecutor = true 7
 $removeSpecialModifications = true
 MakeNearbyFleetsNonHostile sindrian_diktat pk 20000 8","面前的图像中，Volturn 上被 '解放' 的人民们正在向着列队行军的士兵欢呼致意。而很快那个辛达强权 $Rank 就带着一副刚被训斥过的神色接入了通讯。
 
-""我的上级批准了你那些...有辱人格的勒索。"" $heOrShe说道，脸色就像吃了条虫子般难看，""我们需要{一个星期}的时间来安排，到时候再回来敲定这笔交易。""
+""我的上级批准了你那些...有辱人格的勒索。"" $heOrShe说道，脸色就像吃了条虫子般难看，""我们需要一个星期的时间来安排，到时候再回来敲定这笔交易。""
 
 ""另外，就我个人而言，我更愿意把你当作恐怖分子来逮捕并处决。但附近的巡逻队都收到了...容忍你存在的...建议。""
 
@@ -43252,7 +43252,7 @@ $market.mc:comm_relay
 $market.daysExisted > 120
 $global.daysSinceStart > 600
 $player.ability:fracture_jump
-RollProbability 0.3","Highlight ""一条给您的讯息""","当你的$shipOrFleet与当地交通管制系统传输信息时，通讯军官向你请求指示。""$PlayerSirOrMadam，有{一条给您的讯息}。它一直存储在本地的通讯网络内直到我们在地方当局登记的应答器代码激活了它。""","gaDHO_hook0:""帮我转到我的 TriPad 上。""",
+RollProbability 0.3","Highlight ""一条给您的讯息""","当你的$shipOrFleet与当地交通管制系统传输信息时，通讯军官向你请求指示。""$PlayerSirOrMadam，有一条给您的讯息。它一直存储在本地的通讯网络内直到我们在地方当局登记的应答器代码激活了它。""","gaDHO_hook0:""帮我转到我的 TriPad 上。""",
 gaDHOhook0,DialogOptionSelected,$option == gaDHO_hook0,"$global.gaDHO_didInvite = true
 BeginConversation elek
 SetPersonPortrait elek ""elek2""","一位男士出现在你屏幕上。画质模糊，声音断断续续。看来他并没有付费购买高质量的传输和缓存服务。
@@ -43508,7 +43508,7 @@ $global.gaDHO_elekRevealedZGRasPatron = true
 $global.gaDHO_elekRevealedTriTachyonAsPatron = true
 FireAll gaDHOvisitElekHub","他神色骤变。
 
-""Zunya Glamor-Rotanev}，速子科技的特殊采购部总监，其实是她在赞助我的项目。她是一位极具远见的女性，远超我对这样一家表面以盈利为导向的企业中居高位者的预期。""
+""Zunya Glamor-Rotanev，速子科技的特殊采购部总监，其实是她在赞助我的项目。她是一位极具远见的女性，远超我对这样一家表面以盈利为导向的企业中居高位者的预期。""
 
 ""我把这些知道的透露给你，舰长，就是相信你会守口如瓶。"" 他说道，郑重其事地点了头。",,
 gaDHOvisitElekHubSelC,DialogOptionSelected,$option == gaDHO_visitElekHubSelC,,"""问得好。"" Elek 点了点数据平板，一边转向他的全息显示屏。
@@ -44362,9 +44362,9 @@ $madeRewardDemand = true 0","他明显不怎么高兴，但似乎被你的论点
 他拿起数据平板，打开一个链接。他的手指以一种不必要的力度敲击着设备。
 
 ""我会付给你 50,000 星币作为报酬。"" ","gaDHO_visitElekAltTransferData:传输从传感器阵列中恢复的数据
-gaDHO_visitElekAltIntroBusiness100k:""不够，要 100,000}。""",
+gaDHO_visitElekAltIntroBusiness100k:""不够，要 100,000。""",
 gaDHOvisitElekAltIntroBusiness100k,DialogOptionSelected,$option == gaDHO_visitElekAltIntroBusiness100k,"Highlight ""100,000""","""不，"" 他几乎是从牙缝里挤出了这句话。""我已经为你破例，甚至折损了我的原则 —— 更不必说我的尊严 —— 来满足你的要求。要么接受我承诺给另一位自由佣兵的合理报酬，要么就从我眼前消失。""","gaDHO_visitElekAltTransferData:传输从传感器阵列中恢复的数据
-gaDHO_visitElekAltIntroPiracy:""100,000}，否则我就走人。""",
+gaDHO_visitElekAltIntroPiracy:""100,000，否则我就走人。""",
 gaDHOvisitElekAltIntroPiracy,DialogOptionSelected,$option == gaDHO_visitElekAltIntroPiracy,"$ignorePlayerCommRequests = true
 AdjustRepActivePerson HOSTILE -25
 $option = gaDHO_visitElekAltIntroPiracyOut 0
@@ -44443,7 +44443,7 @@ $global.gaDHO_gotReward = true
 $option = gaDHO_visitElekAltPaymentOut
 FireBest DialogOptionSelected","他点了点数据平板。""好了。这点不愉快解决后，我们可以专注于真正重要的事物 —— 数据。""",,
 gaDHOvisitElekAltPayment100k,DialogOptionSelected,$option == gaDHO_visitElekAltPayment100k,"Highlight ""75,000""
-AdjustRepActivePerson HOSTILE -1","""这简直是海盗行径！我最多就给你 75,000}，不可能再多半个星币，$playerSirOrMadam。"" 他激动地说道。
+AdjustRepActivePerson HOSTILE -1","""这简直是海盗行径！我最多就给你 75,000，不可能再多半个星币，$playerSirOrMadam。"" 他激动地说道。
 
 ""这种斤斤计较的讨价还价，实在有损我这样一位受人尊敬的院士的身份。""","gaDHO_visitElekAltPayment75k:""我接受。""
 gaDHO_visitElekAltIntroPiracy:""100,000，否则我就走人。""",
@@ -44647,7 +44647,7 @@ adonyaTell2,DialogOptionSelected,$option == adonya_tell2,"Highlight ""穿越了�
 
 那是个高压且危险的项目，当然，危险不是针对她。她的工作集中在理论与计算方面。Adonya 点点头，额头上忧虑的皱纹更深了。
 
-你解释道，结果并未完全符合预期，但你们确实利用所谓的 ""双面神"" 装置 穿越了星门}，并创造了历史 —— 这是两百多个星历年以来的首次实现此类航行。而这一切的实现，都建立在 Scylla Coureuse 院士的理论突破与工程师 Elissa Zal 的实践基础之上。",adonya_tell3:继续,
+你解释道，结果并未完全符合预期，但你们确实利用所谓的 ""双面神"" 装置 穿越了星门，并创造了历史 —— 这是两百多个星历年以来的首次实现此类航行。而这一切的实现，都建立在 Scylla Coureuse 院士的理论突破与工程师 Elissa Zal 的实践基础之上。",adonya_tell3:继续,
 adonyaTell3,DialogOptionSelected,$option == adonya_tell3,$global.talkedtoAdonyaAfterGAATG = true,"""噢！"" 你的话让 Adonya 容光焕发，""我真高兴她又和 Elissa 重逢了，多好的姑娘，就是有点怪，总在琢磨些什么。不过这就是我的 Scylla。""
 
 ""我觉得她的品味是随我，"" Adonya 用说悄悄话的语调说道。

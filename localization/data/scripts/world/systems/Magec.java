@@ -108,7 +108,7 @@ public class Magec {
 		magec3a.setCustomDescriptionId("planet_tibicena");
 		
 			SectorEntityToken achaman_station = system.addCustomEntity("achaman_enterprise_station", 
-																		"Achaman Enterprise Station",
+																		"Achaman 企业空间站",
 																		"station_side04",
 																		"tritachyon");
 			
