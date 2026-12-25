@@ -128,7 +128,7 @@
     {
         "key": "rules.csv#AVIPTtextBar2$text",
         "original": "You put on a look of stern and stoic authority, that look your bridge officers whisper about as your 'captain face' when they think you can't hear them.\n\nThis seems to do the trick.\n\nThis individual - wealthy, important, and well-connected, by their own description - paid $avipt_reward credits upfront for priority transport within $avipt_timelimit days to $avipt_marketName, but the ship left port early last night without a word for reasons you cannot fathom. This is 'a shocking disgrace' which 'besmirches the already dubious name of all space-captainry'.\n\nYou nod, your expression suitably grim at hearing of such terrible treatment.",
-        "translation": "你摆出一副严肃沉稳的威严神情，就是那个被舰桥军官私下称为 \"舰长脸\" 的样子。\n\n看来这招很管用。\n\n这位自称家财万贯、名声显赫且人脉广阔之人士，已经预先支付了 $avipt_reward 星币，要求在 $avipt_timelimit 天内专程前往 $avipt_marketName}。然而，预定的舰船却在昨晚悄然离港，连任何能让你为其辩解的音讯都没留下。这完全是 \"一桩骇人听闻的丑闻\"，让 \"全体太空舰长本就狼藉不堪的声誉再次雪上加霜\"。\n\n听罢这段糟糕的经历，你点了点头，脸上适时浮现出凝重而同情的神色。",
+        "translation": "你摆出一副严肃沉稳的威严神情，就是那个被舰桥军官私下称为 \"舰长脸\" 的样子。\n\n看来这招很管用。\n\n这位自称家财万贯、名声显赫且人脉广阔之人士，已经预先支付了 $avipt_reward 星币，要求在 $avipt_timelimit 天内专程前往 $avipt_marketName。然而，预定的舰船却在昨晚悄然离港，连任何能让你为其辩解的音讯都没留下。这完全是 \"一桩骇人听闻的丑闻\"，让 \"全体太空舰长本就狼藉不堪的声誉再次雪上加霜\"。\n\n听罢这段糟糕的经历，你点了点头，脸上适时浮现出凝重而同情的神色。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07638"
     },
@@ -5959,7 +5959,7 @@
     {
         "key": "rules.csv#BFFImmBornBuyerOptHubFno$script",
         "original": "SetEnabled bffi_mmBornDoBuyer false\nSetTooltip bffi_mmBornBuyerColony \"Requires at least 500,000 credits or an alternate means of establishing your legitimacy.\"\nSetTooltipHighlights \"500,000 credits\" \"alternate means\"",
-        "translation": "SetEnabled bffi_mmBornDoBuyer false\nSetTooltip bffi_mmBornBuyerColony \"需要至少{500,000 星币}或能证明你合法身份的{其他凭证}。\"\nSetTooltipHighlights \"500,000 星币\" \"其他凭证\"",
+        "translation": "SetEnabled bffi_mmBornDoBuyer false\nSetTooltip bffi_mmBornBuyerColony \"需要至少500,000 星币或能证明你合法身份的其他凭证。\"\nSetTooltipHighlights \"500,000 星币\" \"其他凭证\"",
         "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：02826"
     },
@@ -6085,7 +6085,7 @@
     {
         "key": "rules.csv#BFFImmBornDoRaid2$text",
         "original": "It is estimated that roughly 100 marines will be required to pull off the operation.\n\nYour marines will be equipped with an eclectic mix of equipment to allow them to pose as high-level pirates. They will be secretly infiltrated into Olinadu as, variously, spacer crew on shore-leave, contract technicians, and ne'er-do-wells looking to spend ill-gotten gains somewhere away from heavy law enforcement.\n\nIt goes without saying that you shall need to approach Olinadu with your $shipOrFleet's transponder off. Menes' overly charitable outlook on your character and generalized inattention to his official duties should allow you to join his 'party' with little oversight about how you actually got there.",
-        "translation": "据估计，大约需要{100 名陆战队员}才能完成这次任务。\n\n你的陆战队员将配备乱七八糟的装备来冒充高级海盗。他们将以各种身份秘密渗透到 Olinadu 上，比如上岸休假的太空船员、合同制技术员，以及想在远离严密执法的地方挥霍不义之财的无赖。\n\n不用说，你需要在$shipOrFleet{应答器关闭}的情况下接近 Olinadu。Menes 对你身份的过分慷慨和他对公务的普遍疏忽，应该能让你几乎不受监督地加入他的 '派对'，并且不会让人在意你是怎么去到那里的。",
+        "translation": "据估计，大约需要100 名陆战队员才能完成这次任务。\n\n你的陆战队员将配备乱七八糟的装备来冒充高级海盗。他们将以各种身份秘密渗透到 Olinadu 上，比如上岸休假的太空船员、合同制技术员，以及想在远离严密执法的地方挥霍不义之财的无赖。\n\n不用说，你需要在$shipOrFleet应答器关闭的情况下接近 Olinadu。Menes 对你身份的过分慷慨和他对公务的普遍疏忽，应该能让你几乎不受监督地加入他的 '派对'，并且不会让人在意你是怎么去到那里的。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：02869"
     },
@@ -8101,7 +8101,7 @@
     {
         "key": "rules.csv#BFFIonBoardYarb3$text",
         "original": "\"The question, then, is how Horus Yaribay, the nominal gens leader, views Menes Yaribay's recent interest in religious artifacts.\"\n\nBornanew flips through his paper book, not really taking the time to read the dense notes therein. He runs a finger across lists of names.\n\n\"Not long ago Menes Yaribay was assigned the office of demarch, in essence the executive administrator, of Olinadu in the Kumari Kandam system. It is not a prestigious post. Olinadu is a small mining colony and the system is rife with Luddic Path activity. It is a dangerous, corrupt place.\"\n\nBornanew eye's return to you. \"This is why I need your help.\"",
-        "translation": "\"那么，问题就在于，名义上的氏族领袖 Horus Yaribay 如何看待 Menes Yaribay 最近对宗教圣物的兴趣。\"\n\nBornanew 翻着他的纸质本子，但并没有花太长时间去读里面密密麻麻的笔记。他的手指划过一列列名字。\n\n\"不久前，Menes Yaribay 被指派到 Kumari Kandam 星系的 Olinadu 担任统领，实际上就是行政总管。这不算是个显赫的职位。{Olinadu 是一个小型矿业殖民地，而且那个星系里 卢德左径 活动猖獗。是个危险、腐败的地方。\"\n\nBornanew 的目光回到你身上。\"这就是我需要你帮助的原因。\"",
+        "translation": "\"那么，问题就在于，名义上的氏族领袖 Horus Yaribay 如何看待 Menes Yaribay 最近对宗教圣物的兴趣。\"\n\nBornanew 翻着他的纸质本子，但并没有花太长时间去读里面密密麻麻的笔记。他的手指划过一列列名字。\n\n\"不久前，Menes Yaribay 被指派到 Kumari Kandam 星系的 Olinadu 担任统领，实际上就是行政总管。这不算是个显赫的职位。Olinadu 是一个小型矿业殖民地，而且那个星系里 卢德左径 活动猖獗。是个危险、腐败的地方。\"\n\nBornanew 的目光回到你身上。\"这就是我需要你帮助的原因。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：02716"
     },
@@ -8213,7 +8213,7 @@
     {
         "key": "rules.csv#BFFIonBoardYarbStart$text",
         "original": "Novice Bornanew speaks from the head of the table on which he has placed a paper notebook. He seems disinclined to use the shared workspace of the holo visualization suite; you're not even sure he brought a datapad.\n\n\"...collector who now possesses this duplicate relic is a man by the name Menes Yaribay, a minor member of Gens Yaribay of Kazeron,\" he looks to you for a sign of recognition.",
-        "translation": "见习修士 Bornanew 在桌首发言，面前放着一本纸质笔记本。他似乎不太愿意使用全息可视化套件的共享工作区；你甚至不确定他有没有带数据平板。\n\n\"...现在拥有这件复制圣物的收藏家名叫{Menes Yaribay}，是 Kazeron 上 Yaribay 氏族的一个小角色，\" 说到这，他用眼神询问了一下你是否认识这个人。",
+        "translation": "见习修士 Bornanew 在桌首发言，面前放着一本纸质笔记本。他似乎不太愿意使用全息可视化套件的共享工作区；你甚至不确定他有没有带数据平板。\n\n\"...现在拥有这件复制圣物的收藏家名叫Menes Yaribay，是 Kazeron 上 Yaribay 氏族的一个小角色，\" 说到这，他用眼神询问了一下你是否认识这个人。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：02707"
     },
@@ -13428,7 +13428,7 @@
     {
         "key": "rules.csv#BFINaskConflicts2$text",
         "original": "Another finger, \"The Luddic Path has much to gain from discord within the Church, and they have proximity to... the problem.\"\n\nNext finger, \"Though it is possible that the criminal underworld has found a means of profit here, possibly Kanta's organization. The pirate queen has an especial taste for desecration, though has demonstrated no particular hatred for the Church beyond her habitual misanthropy.\" He lets his hands fall.\n\n\"Beyond that, I grasp for tenuous threads, captain.\"",
-        "translation": "他又伸出一根手指，\"{卢德左径 能从教会内部的纷争中拿到很多好处，而且他们与这次...问题关系密切。\"\n\n接着是下一根手指，\"尽管有可能是作恶多端的黑道集团发现这一行有利可图，或许是 Kanta 那一派。那个海盗女王有着亵渎圣物的特殊癖好，但在一贯的厌世行径以外，她没有表现得特别憎恨教会。\" 他垂下了双手。\n\n\"除了这些，我就只剩一些微不足道的线索了，舰长。\"",
+        "translation": "他又伸出一根手指，\"卢德左径 能从教会内部的纷争中拿到很多好处，而且他们与这次...问题关系密切。\"\n\n接着是下一根手指，\"尽管有可能是作恶多端的黑道集团发现这一行有利可图，或许是 Kanta 那一派。那个海盗女王有着亵渎圣物的特殊癖好，但在一贯的厌世行径以外，她没有表现得特别憎恨教会。\" 他垂下了双手。\n\n\"除了这些，我就只剩一些微不足道的线索了，舰长。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：02685"
     },
@@ -13442,7 +13442,7 @@
     {
         "key": "rules.csv#BFINaskCredits$text",
         "original": "\"My apologies,\" he says, opening a battered notebook. \"I am unused to this sort of, of bookkeeping.\"\n\n\"Yes, 50,000 upfront, and another 50,000 credits upon resolution. It is hoped that the false artifact might be removed from consideration, one way or another.\"\n\nHe gives you a questioning look. \"Without causing an interfactional incident, that is.\"",
-        "translation": "\"抱歉，\" 他说着，翻开了一本破旧的笔记本。\"我不太习惯做这种，这种记账的事。\"\n\n\"对的，先付 50,000}，问题解决后再付 50,000 星币。不管通过何种方式，我们希望这件虚假圣物能被排除出人们的视线之外。\"\n\n他用探询的目光看着你。\"也就是说，不能引发势力间的冲突。\"",
+        "translation": "\"抱歉，\" 他说着，翻开了一本破旧的笔记本。\"我不太习惯做这种，这种记账的事。\"\n\n\"对的，先付 50,000，问题解决后再付 50,000 星币。不管通过何种方式，我们希望这件虚假圣物能被排除出人们的视线之外。\"\n\n他用探询的目光看着你。\"也就是说，不能引发势力间的冲突。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：02680"
     },
@@ -13694,7 +13694,7 @@
     {
         "key": "rules.csv#BFINremindReward$text",
         "original": "\"Of course,\" he says, opening a battered notebook. \"The Church anticipates expenses. Well,\" he grimaces, \"Reverend Archcurate Jaspis does.\"\n\n\"Yes, 50,000 upfront, and another 50,000 credits upon satisfactory resolution. It is hoped that the false artifact might be removed from consideration, one way or another.\"\n\nHe gives you a questioning look. \"Without causing an interfactional incident, that is.\"",
-        "translation": "\"当然，\" 他说着，翻开了一本破旧的笔记本。\"教会 会预支费用。好吧，\" 他皱眉，\"是 Jaspis 宗师大人会预支费用。\"\n\n\"对，先付 50,000}，问题解决后再付 50,000 星币。不管通过何种方式，我们希望这件虚假圣物能被排除出人们的视线之外。\"\n\n他用探询的目光看着你。\"也就是说，不能引发势力间的冲突。\"",
+        "translation": "\"当然，\" 他说着，翻开了一本破旧的笔记本。\"教会 会预支费用。好吧，\" 他皱眉，\"是 Jaspis 宗师大人会预支费用。\"\n\n\"对，先付 50,000，问题解决后再付 50,000 星币。不管通过何种方式，我们希望这件虚假圣物能被排除出人们的视线之外。\"\n\n他用探询的目光看着你。\"也就是说，不能引发势力间的冲突。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：02681"
     },
@@ -15213,7 +15213,7 @@
     {
         "key": "rules.csv#CBEnemyStation$text",
         "original": "\"We need an enemy station taken out,\" $heOrShe taps $hisOrHer datapad a couple times with a finger, watching you, just letting that sink in. \"It's a big job,\" $heOrShe says steadily, \"With a reward to match. $bcb_reward credits.\"\n\n$Rank $personName pulls up a display showing $bcb_fleetName, in the $bcb_systemName. \"That's $bcb_dist light-years away and we expect the operation to be done within $bcb_days days so that our... other arrangements may proceed. You don't have to worry about them, just focus on the job and you'll be paid. Think you can handle it?\"",
-        "translation": "\"我们需要拿下一个敌方空间站。\" $heOrShe用手指轻敲了几下$hisOrHer的数据平板，看着你，\"这是一项艰巨的任务。\" $heOrShe平静地说，\"但也会有相应的报酬，{$bcb_reward 星币。\"\n\n$personName $Rank 向你展示了位于 $bcb_systemName 中的 $bcb_fleetName。\"位于 $bcb_dist 光年外，我们希望任务能在 $bcb_days 内完成，这样我们的...其他工作可以继续进行。你不必担心那些事，只要专注于这项任务，就能得到报酬。你觉得你能行吗？\"",
+        "translation": "\"我们需要拿下一个敌方空间站。\" $heOrShe用手指轻敲了几下$hisOrHer的数据平板，看着你，\"这是一项艰巨的任务。\" $heOrShe平静地说，\"但也会有相应的报酬，$bcb_reward 星币。\"\n\n$personName $Rank 向你展示了位于 $bcb_systemName 中的 $bcb_fleetName。\"位于 $bcb_dist 光年外，我们希望任务能在 $bcb_days 内完成，这样我们的...其他工作可以继续进行。你不必担心那些事，只要专注于这项任务，就能得到报酬。你觉得你能行吗？\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07295"
     },
@@ -18601,7 +18601,7 @@
     {
         "key": "rules.csv#GARRPirateMainOptions$text",
         "original": "The pirate claps $hisOrHer hands and looks back to you with all the eagerness of a lamprey. \"You have my money, yes? $gaRR_costHigh credits, to my comms ID, and you can have your big wet scientist back.\"",
-        "translation": "海盗拍了拍手，对你露出七鳃鳗般渴望的笑容。\"你把我的钱带来了，对吧？{$gaRR_costHigh 星币，打我通讯 ID 上，然后你就可以把您的大科学家接走了。\"",
+        "translation": "海盗拍了拍手，对你露出七鳃鳗般渴望的笑容。\"你把我的钱带来了，对吧？$gaRR_costHigh 星币，打我通讯 ID 上，然后你就可以把您的大科学家接走了。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：06668"
     },
@@ -22941,7 +22941,7 @@
     {
         "key": "rules.csv#LKEaskMazalotBar2$options",
         "original": "lke_mazBarBribe1kOffer:\"Just info? Let's call it 1,000 credits.\"\nlke_mazBarBribe3kOffer:\"I'm in a hurry, how's 3,000 credits?\"\nlke_mazBarReturn:\"Sorry, friend. Tap's run dry.\" (leave)",
-        "translation": "lke_mazBarBribe1kOffer:\"只要一些消息？那就 1,000 星币吧。\"\nlke_mazBarBribe3kOffer:\"我有些急事，{3,000 星币怎么样？\"\nlke_mazBarReturn:\"抱歉，我的朋友。水龙头里没水了。\" (离开) ",
+        "translation": "lke_mazBarBribe1kOffer:\"只要一些消息？那就 1,000 星币吧。\"\nlke_mazBarBribe3kOffer:\"我有些急事，3,000 星币怎么样？\"\nlke_mazBarReturn:\"抱歉，我的朋友。水龙头里没水了。\" (离开) ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：02229"
     },
@@ -25517,7 +25517,7 @@
     {
         "key": "rules.csv#LKEmazQMTryYaribayA3$text",
         "original": "\"Everyone knows the Path comes through here. They say, don't touch that crate? You don't touch that crate. Gotta be careful or they make sure you remember who runs things. And who's that? Nile Virens.\"",
-        "translation": "\"所有人都知道这儿 卢德左径 说了算。他们说，别碰那箱子？那你就别碰。小心点，要不他们就会让你知道谁才是老大。谁是老大呢？{Nile Virens}。\"",
+        "translation": "\"所有人都知道这儿 卢德左径 说了算。他们说，别碰那箱子？那你就别碰。小心点，要不他们就会让你知道谁才是老大。谁是老大呢？Nile Virens。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：02183"
     },
@@ -26049,7 +26049,7 @@
     {
         "key": "rules.csv#LKEmazalotFreebieAdvance2$text",
         "original": "And indeed, as your comms officer explains, it turns out that one Nile Virens figures prominently in Mazalot as the leader (alleged) of the local branch of the Luddic Path, though none of the mainstream media or data outlets state this apparently unspoken-by-agreement fact. Virens legally runs a number of charities; Pather fronts (allegedly), and owns properties in most of the significant Luddic-majority settlements on Mazalot.\n\nIt's not difficult to read between the lines. Just dangerous.\n\nUnless you are someone who employs top-credit bodyguards and operates a private battlefleet.",
-        "translation": "确实，正如你的通讯军官所说，{Nile Virens 在 Mazalot 上扮演的一个重要角色其实是 卢德左径 当地分支的领导者 (据传)，尽管没有任何主流媒体或小道消息点明过这一不言而喻的事实。Virens 合法经营着数个慈善机构，其实都是掩护左径组织的前台 (据传)，且在 Mazalot 大多数重要的卢德聚集地中持有地产。\n\n这很危险。听懂这个弦外之意应该不难。\n\n除非能有个雇佣了顶级保镖，并坐拥一支私人作战舰队的家伙。",
+        "translation": "确实，正如你的通讯军官所说，Nile Virens 在 Mazalot 上扮演的一个重要角色其实是 卢德左径 当地分支的领导者 (据传)，尽管没有任何主流媒体或小道消息点明过这一不言而喻的事实。Virens 合法经营着数个慈善机构，其实都是掩护左径组织的前台 (据传)，且在 Mazalot 大多数重要的卢德聚集地中持有地产。\n\n这很危险。听懂这个弦外之意应该不难。\n\n除非能有个雇佣了顶级保镖，并坐拥一支私人作战舰队的家伙。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：02276"
     },
@@ -29262,7 +29262,7 @@
     {
         "key": "rules.csv#LOCRLoffloadToChurch$text",
         "original": "You've arrived at a colony controlled by the Church of Galactic Redemption suitable for offloading the Luddic heretics you rescued from the fringe.",
-        "translation": "你们来到了一个由 银河救赎教会 控制的殖民地，这里{适合卸下你从边缘星系救出的卢德异端}。",
+        "translation": "你们来到了一个由 银河救赎教会 控制的殖民地，这里适合卸下你从边缘星系救出的卢德异端。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07547"
     },
@@ -29297,7 +29297,7 @@
     {
         "key": "rules.csv#LOCRLoffloadToChurchSecular$text",
         "original": "You've arrived at a colony controlled by the Church of Galactic Redemption suitable for offloading the Luddic heretics you rescued from the fringe.",
-        "translation": "你们来到了一个由 银河救赎教会 控制的殖民地，这里{适合卸下你从边缘星系救出的卢德异端}。",
+        "translation": "你们来到了一个由 银河救赎教会 控制的殖民地，这里适合卸下你从边缘星系救出的卢德异端。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07549"
     },
@@ -29465,7 +29465,7 @@
     {
         "key": "rules.csv#LOCRLoffloadToPathMarket$text",
         "original": "You've arrived at a colony controlled by the Luddic Path suitable for offloading the heretics you rescued from the fringe.",
-        "translation": "你们来到了一个由 卢德左径 控制的殖民地，这里{适合卸下你从边缘星系救出的卢德异端}。",
+        "translation": "你们来到了一个由 卢德左径 控制的殖民地，这里适合卸下你从边缘星系救出的卢德异端。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07552"
     },
@@ -29507,7 +29507,7 @@
     {
         "key": "rules.csv#LOCRLremoveBecauseColonyA$text",
         "original": "Amid the low-priority updates you receive upon entering the colonial datasphere, a minor report is flagged for your attention.",
-        "translation": "在进入殖民地数据领域后，你收到一些低优先级的更新，其中有一份次要报告被{标记着等待你的处理}。",
+        "translation": "在进入殖民地数据领域后，你收到一些低优先级的更新，其中有一份次要报告被标记着等待你的处理。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07470"
     },
@@ -29542,7 +29542,7 @@
     {
         "key": "rules.csv#LOCRLremoveBecauseColonyB$text",
         "original": "Amid the low-priority updates you receive upon entering the colonial datasphere, a minor report is flagged for your attention.",
-        "translation": "在进入殖民地数据领域后，你收到一些低优先级的更新，其中有一份次要报告被{标记着等待你的处理}。",
+        "translation": "在进入殖民地数据领域后，你收到一些低优先级的更新，其中有一份次要报告被标记着等待你的处理。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07472"
     },
@@ -29717,7 +29717,7 @@
     {
         "key": "rules.csv#LOCRMaskPayment$text",
         "original": "$HeOrShe suppressing some emotion and, after a moment of hesitation, hastily speaks, \"We've got skilled techs, and operators. Lots of spacefaring experience. We'd be... happy to work as crew for the passage home.\"\n\nThe miners' leader uploads a passenger manifest displaying relevant skill-sets. It will require 136 crew berths to transport these miners.\n\n\"And, um.\" $HeOrShe looks around the temporary shelter $heOrShe is occupying. \"There's equipment. Heavy Machinery, at least 12 units that could be salvaged. The Company just left it behind, so why not take it?\"",
-        "translation": "$HeOrShe抑制住了某种情绪，在犹豫片刻后，急促地说道：\"我们有熟练的技术人员和操作员。有丰富的太空飞行经验。而且我们很...乐意在回家的旅程中作为船员工作\"。\n\n矿工们的头领上传了一份显示相关技能的人员名单。运送这些矿工需要 136 间船员宿舍}。\n\n\"还有，呃...\" $HeOrShe环顾$hisOrHer的临时庇护所，\"这里还有些设备。至少有 12 单位的重型机械}可以回收。既然公司把它们留下了，为什么不拿走呢？\"",
+        "translation": "$HeOrShe抑制住了某种情绪，在犹豫片刻后，急促地说道：\"我们有熟练的技术人员和操作员。有丰富的太空飞行经验。而且我们很...乐意在回家的旅程中作为船员工作\"。\n\n矿工们的头领上传了一份显示相关技能的人员名单。运送这些矿工需要 136 间船员宿舍。\n\n\"还有，呃...\" $HeOrShe环顾$hisOrHer的临时庇护所，\"这里还有些设备。至少有 12 单位的重型机械可以回收。既然公司把它们留下了，为什么不拿走呢？\"",
         "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07347"
     },
@@ -29857,7 +29857,7 @@
     {
         "key": "rules.csv#LOCRMcontact2$text",
         "original": "After a moment of hesitation, $personName quickly adds \"We've got skilled techs, and operators. Lots of spacefaring experience. We'd be happy to crew for the passage home.\"\n\n$HeOrShe uploads a workcrew manifest displaying relevant skills. It would require 136 crew berths to transport the miners.\n\n\"And, um.\" $HeOrShe looks around $hisOrHer temporary shelter. \"There's equipment. At least 12 units of heavy machinery could be recovered. The company just left it behind, so why not take it?\"",
-        "translation": "犹豫片刻后，$personName迅速补充道：\"我们有熟练的技术人员和操作员。有丰富的太空飞行经验。我们很乐意在回家的旅程中作为船员工作\"。\n\n$HeOrShe上传了一份显示相关技能的人员名单。运送这些矿工需要 136 间船员宿舍}。\n\n\"还有，呃...\" $HeOrShe环顾$hisOrHer的临时庇护所，\"这里还有些设备。至少有 12 单位的重型机械}可以回收。既然公司把它们留下了，为什么不拿走呢？\"",
+        "translation": "犹豫片刻后，$personName迅速补充道：\"我们有熟练的技术人员和操作员。有丰富的太空飞行经验。我们很乐意在回家的旅程中作为船员工作\"。\n\n$HeOrShe上传了一份显示相关技能的人员名单。运送这些矿工需要 136 间船员宿舍。\n\n\"还有，呃...\" $HeOrShe环顾$hisOrHer的临时庇护所，\"这里还有些设备。至少有 12 单位的重型机械可以回收。既然公司把它们留下了，为什么不拿走呢？\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07328"
     },
@@ -29871,7 +29871,7 @@
     {
         "key": "rules.csv#LOCRMcontact2again$text",
         "original": "Per the records already transmitted to you, it will require 136 crew berths to transport these miners. They also offered to recover 12 units of heavy machinery from the worksite.",
-        "translation": "根据已经转交给你的记录，运送这些矿工需要 136 间船员宿舍}。他们还提出能帮你从工地回收 12 单位的重型机械}。",
+        "translation": "根据已经转交给你的记录，运送这些矿工需要 136 间船员宿舍。他们还提出能帮你从工地回收 12 单位的重型机械。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07332"
     },
@@ -30053,7 +30053,7 @@
     {
         "key": "rules.csv#LOCRMoffloadMiners$text",
         "original": "You've arrived at a colony suitable for offloading the miners you rescued from the fringe survey site.",
-        "translation": "你到达了一个适合{卸下从边缘勘测点救出的矿工}的殖民地。",
+        "translation": "你到达了一个适合卸下从边缘勘测点救出的矿工的殖民地。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07361"
     },
@@ -30095,7 +30095,7 @@
     {
         "key": "rules.csv#LOCRMoffloadMinersOwnColony$text",
         "original": "You've arrived at a colony under your administration suitable for resettlement of the rescued miners.",
-        "translation": "你已经到达了你管辖下的殖民地其中一个{适合安置获救矿工}的星球。",
+        "translation": "你已经到达了你管辖下的殖民地其中一个适合安置获救矿工的星球。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07364"
     },
@@ -30130,7 +30130,7 @@
     {
         "key": "rules.csv#LOCRMremoveBecauseColony$text",
         "original": "Amid the low-priority updates you receive upon entering the colonial datasphere, a minor report is flagged for your attention.",
-        "translation": "在进入殖民地数据领域后，你收到一些低优先级的更新，其中有一份次要报告被{标记着等待你的处理}。",
+        "translation": "在进入殖民地数据领域后，你收到一些低优先级的更新，其中有一份次要报告被标记着等待你的处理。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07321"
     },
@@ -30186,7 +30186,7 @@
     {
         "key": "rules.csv#LOCRMsurveyOre$text",
         "original": "\"Aye, this place is a real find!\" $HeOrShe speaks with obvious pride.\n\n\"By the Domain standard rating these are classified as ultra-rich ore deposits.\"\n\n\"With a proper mine site, and equipment, and... well, you could feed refineries across half the core. Unfortunately the bloodsuckers took off with the full survey data, but if you ran your own, you'd see for yourself what a bounty we've got here. All yours, as far as I'm concerned.\"",
-        "translation": "\"啊，这里可是个好地方！\" $HeOrShe在说着这话时脸上带着明显的自豪。\n\n\"根据 人之领 的标准评级，这里可是被分类为具有{富饶的矿床}。\"\n\n\"如果有了合适的矿场和设备...这么说，您可以喂饱大半个核心世界的精炼厂。不幸的是，那些吸血鬼带走了完整的勘测数据，但如果您自己勘测一遍，您就会亲眼看到我们这里有多少宝藏。就我而言，这些都该是您的。\"",
+        "translation": "\"啊，这里可是个好地方！\" $HeOrShe在说着这话时脸上带着明显的自豪。\n\n\"根据 人之领 的标准评级，这里可是被分类为具有富饶的矿床。\"\n\n\"如果有了合适的矿场和设备...这么说，您可以喂饱大半个核心世界的精炼厂。不幸的是，那些吸血鬼带走了完整的勘测数据，但如果您自己勘测一遍，您就会亲眼看到我们这里有多少宝藏。就我而言，这些都该是您的。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07353"
     },
@@ -30200,7 +30200,7 @@
     {
         "key": "rules.csv#LOCRMsurveyOrganics$text",
         "original": "\"Aye, this place is a real find!\" $HeOrShe speaks with obvious pride.\n\n\"By the Domain standard rating these are classified as plentiful organics deposits.\"\n\n\"Set down a drill-rig almost anywhere and you'll hit high-purity take! Unfortunately the bloodsuckers took off with the full survey data, but if you ran your own, you'd see for yourself what a bounty you've got here. And it's all yours, as far as I'm concerned.\"",
-        "translation": "\"啊，这里可是个好地方！\" $HeOrShe在说着这话时脸上带着明显的自豪。\n\n\"根据 人之领 的标准评级，这里可是被分类为具有{富足的有机物}。\"\n\n\"随便找个地方架起钻井平台，都几乎能获得高纯度的矿藏！不幸的是，那些吸血鬼带走了完整的勘测数据，但如果您自己勘测一遍，您就会亲眼看到我们这里有多少宝藏。就我而言，这些都该是您的。\"",
+        "translation": "\"啊，这里可是个好地方！\" $HeOrShe在说着这话时脸上带着明显的自豪。\n\n\"根据 人之领 的标准评级，这里可是被分类为具有富足的有机物。\"\n\n\"随便找个地方架起钻井平台，都几乎能获得高纯度的矿藏！不幸的是，那些吸血鬼带走了完整的勘测数据，但如果您自己勘测一遍，您就会亲眼看到我们这里有多少宝藏。就我而言，这些都该是您的。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07355"
     },
@@ -30214,7 +30214,7 @@
     {
         "key": "rules.csv#LOCRMsurveyRareOre$text",
         "original": "\"Aye, this place is a real find!\" $HeOrShe speaks with obvious pride.\n\n\"By the Domain standard rating these are classified as ultra-rich rare ore deposits.\"\n\n\"With a proper operation, you could feed half the refineries of the core worlds. Unfortunately the bloodsuckers took off with the full survey data, but if you ran your own, you'd see for yourself what a bounty you've got here. All yours, as far as I'm concerned.\"",
-        "translation": "\"啊，这里可是个好地方！\" $HeOrShe在说着这话时脸上带着明显的自豪。\n\n\"根据 人之领 的标准评级，这里可是被分类为具有{富饶的稀有元素}。\"\n\n\"如果有了合适的矿场和设备...这么说，您可以喂饱大半个核心世界的精炼厂。不幸的是，那些吸血鬼带走了完整的勘测数据，但如果您自己勘测一遍，您就会亲眼看到我们这里有多少宝藏。就我而言，这些都该是您的。\"",
+        "translation": "\"啊，这里可是个好地方！\" $HeOrShe在说着这话时脸上带着明显的自豪。\n\n\"根据 人之领 的标准评级，这里可是被分类为具有富饶的稀有元素。\"\n\n\"如果有了合适的矿场和设备...这么说，您可以喂饱大半个核心世界的精炼厂。不幸的是，那些吸血鬼带走了完整的勘测数据，但如果您自己勘测一遍，您就会亲眼看到我们这里有多少宝藏。就我而言，这些都该是您的。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07356"
     },
@@ -30228,7 +30228,7 @@
     {
         "key": "rules.csv#LOCRMsurveyVolatiles$text",
         "original": "\"Aye, this place is a real find!\" $HeOrShe speaks with obvious pride.\n\n\"By the Domain standard rating these are classified as plentiful volatiles deposits.\"\n\n\"With a proper extraction operation you could feed half the fuel production of the core! Imagine. Unfortunately the bloodsuckers took off with the full survey data, but if you ran your own, you'd see for yourself what a bounty you've got here. And it's all yours, as far as I'm concerned.\"",
-        "translation": "\"啊，这里可是个好地方！\" $HeOrShe在说着这话时脸上带着明显的自豪。\n\n\"根据 人之领 的标准评级，这里可是被分类为具有{富足的挥发物}。\"\n\n\"如果有了合适的矿场和设备...这么说，您可以喂饱大半个核心世界的燃料生产业。不幸的是，那些吸血鬼带走了完整的勘测数据，但如果您自己勘测一遍，您就会亲眼看到我们这里有多少宝藏。就我而言，这些都该是您的。\"",
+        "translation": "\"啊，这里可是个好地方！\" $HeOrShe在说着这话时脸上带着明显的自豪。\n\n\"根据 人之领 的标准评级，这里可是被分类为具有富足的挥发物。\"\n\n\"如果有了合适的矿场和设备...这么说，您可以喂饱大半个核心世界的燃料生产业。不幸的是，那些吸血鬼带走了完整的勘测数据，但如果您自己勘测一遍，您就会亲眼看到我们这里有多少宝藏。就我而言，这些都该是您的。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07354"
     },
@@ -30760,7 +30760,7 @@
     {
         "key": "rules.csv#LOCRPofferTransportSpace$text",
         "original": "\"If you're offering transport, you are... we'd need 54 crew berths to take what's left of the gang. Though if we're just countin' real flesh-and-blood arms and legs, they'd only count for forty or so,\" the pirate laughs grimly.\n\n\"We're experienced crew, spacers one and all that can work our way home. You'll not have a more loyal pack of rogues!\"",
-        "translation": "\"如果你愿意提供交通工具，那你... 我们需要 54 间船员宿舍}来容纳帮派里剩下的人。虽然如果按照真肉做的手臂和腿脚来算的话，大概只能数出四十多个。\" 这位海盗冷酷地笑着说。\n\n\"我们都是有经验的船员，纯纯正正的太空佬，精明能干。你找不到比这更忠诚的一帮流氓了！\"",
+        "translation": "\"如果你愿意提供交通工具，那你... 我们需要 54 间船员宿舍来容纳帮派里剩下的人。虽然如果按照真肉做的手臂和腿脚来算的话，大概只能数出四十多个。\" 这位海盗冷酷地笑着说。\n\n\"我们都是有经验的船员，纯纯正正的太空佬，精明能干。你找不到比这更忠诚的一帮流氓了！\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07427"
     },
@@ -30865,7 +30865,7 @@
     {
         "key": "rules.csv#LOCRPofferWorkSpace$text",
         "original": "\"If you're offering work, you are... we'd need 54 crew berths to take what's left of the gang. Though if we're just countin' real flesh-and-blood arms and legs, they'd only count for forty or so,\" the pirate laughs grimly.\n\n\"We're experienced crew, spacers one and all. You'll not have a more loyal pack of rogues!\"",
-        "translation": "\"如果你愿意提供工作，那你... 我们需要 54 间船员宿舍}来容纳帮派里剩下的人。虽然如果按照真肉做的手臂和腿脚来算的话，大概只能数出四十多个。\" 这位海盗冷酷地笑着说。\n\n\"我们都是有经验的船员，纯纯正正的太空佬。你找不到比这更忠诚的一帮流氓了！\"",
+        "translation": "\"如果你愿意提供工作，那你... 我们需要 54 间船员宿舍来容纳帮派里剩下的人。虽然如果按照真肉做的手臂和腿脚来算的话，大概只能数出四十多个。\" 这位海盗冷酷地笑着说。\n\n\"我们都是有经验的船员，纯纯正正的太空佬。你找不到比这更忠诚的一帮流氓了！\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07428"
     },
@@ -30886,7 +30886,7 @@
     {
         "key": "rules.csv#LOCRPoffloadPirates$text",
         "original": "You've arrived at a suitably lawless starport to offload the formerly marooned pirates you rescued. ",
-        "translation": "你来到了一个足够无法无天的太空港，正合适{卸下你救下来的受困海盗们}。",
+        "translation": "你来到了一个足够无法无天的太空港，正合适卸下你救下来的受困海盗们。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07448"
     },
@@ -30921,7 +30921,7 @@
     {
         "key": "rules.csv#LOCRPoffloadPiratesLuddic$text",
         "original": "You've arrived at a suitably lawless starport to offload the formerly marooned pirates you rescued. They are eager to go, as they've found that Luddic discipline is a poor fit for their swashbuckling lifestyle.",
-        "translation": "你来到了另一个足够无法无天的太空港，正合适{卸下你救下来的受困海盗们}。海盗们普遍认为卢德教义的严谨纪律实在和他们刀尖上舔血的生活方式不太适合，因此都迫不及待地想要离开。",
+        "translation": "你来到了另一个足够无法无天的太空港，正合适卸下你救下来的受困海盗们。海盗们普遍认为卢德教义的严谨纪律实在和他们刀尖上舔血的生活方式不太适合，因此都迫不及待地想要离开。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07452"
     },
@@ -30956,7 +30956,7 @@
     {
         "key": "rules.csv#LOCRPoffloadPiratesNext$text",
         "original": "You've arrived at the next suitably lawless starport to offload the formerly marooned pirates you rescued.",
-        "translation": "你来到了另一个足够无法无天的太空港，正合适{卸下你救下来的受困海盗们}。",
+        "translation": "你来到了另一个足够无法无天的太空港，正合适卸下你救下来的受困海盗们。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07449"
     },
@@ -31082,7 +31082,7 @@
     {
         "key": "rules.csv#LOCRPremoveBecauseColony$text",
         "original": "Amid the low-priority updates you receive upon entering the colonial datasphere, a minor report is flagged for your attention.",
-        "translation": "在进入殖民地数据领域后，你收到一些低优先级的更新，其中有一份次要报告被{标记着等待你的处理}。",
+        "translation": "在进入殖民地数据领域后，你收到一些低优先级的更新，其中有一份次要报告被标记着等待你的处理。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07376"
     },
@@ -35205,7 +35205,7 @@
     {
         "key": "rules.csv#PLDealArgumentsHannanNanoforge$options",
         "original": "rh_nanoforge:\"Rumor is Kazeron's pristine nanoforge is... missing. I would donate a spare I happen to have.\"",
-        "translation": "rh_nanoforge:\"据说 Kazeron 上的那个 完好的纳米锻炉}...不见了。我正好有一个备用的，可以捐赠给联盟。\"",
+        "translation": "rh_nanoforge:\"据说 Kazeron 上的那个 完好的纳米锻炉...不见了。我正好有一个备用的，可以捐赠给联盟。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：10381"
     },
@@ -35359,7 +35359,7 @@
     {
         "key": "rules.csv#PLLeaveThreatsD2$text",
         "original": "Reynard closes his eyes for a moment, \"You've made a series of terrible errors, $playerName,\" he says, voice filled with mock-sorrow. \"You had such potential. To be part of something greater; to build something lasting, something beautiful.\"\n\n\"Again and again you chose chaos. A barbarian-led rogue polity like yours... will never be allowed to rejoin the League.\"\n\n\"Don't worry about another blockade, captain,\" he spits the low title, his eyes shining like the frost of a cryopod. \"Someday, we will come for you. And when we come, we will come with fire.\"",
-        "translation": "Reynard 闭上双眼片刻，\" $playerName，你犯下了几个糟糕的错误。\" 他的声音充满着虚伪的哀伤，\"你原本很有潜力，能够成为伟业的一部分，能够建立永恒的丰功伟绩。\"\n\n \"一次又一次，你还是在选择混乱。你这种野蛮人治下的流氓政治实体...将{再也不能加入联盟}。\"\n\n\"不必担心下一次封锁了，舰长。\" 他轻蔑地吐出了这个低微的头衔，双眼闪烁寒光，如同冷冻舱上的结霜一般冰冷，\"总有一天，我们会来找你的，等我们到来的时候，我们会全副武装。\"",
+        "translation": "Reynard 闭上双眼片刻，\" $playerName，你犯下了几个糟糕的错误。\" 他的声音充满着虚伪的哀伤，\"你原本很有潜力，能够成为伟业的一部分，能够建立永恒的丰功伟绩。\"\n\n \"一次又一次，你还是在选择混乱。你这种野蛮人治下的流氓政治实体...将再也不能加入联盟。\"\n\n\"不必担心下一次封锁了，舰长。\" 他轻蔑地吐出了这个低微的头衔，双眼闪烁寒光，如同冷冻舱上的结霜一般冰冷，\"总有一天，我们会来找你的，等我们到来的时候，我们会全副武装。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：10436"
     },
@@ -40287,7 +40287,7 @@
     {
         "key": "rules.csv#ShroudedHullmodItemRCL5$text",
         "original": "You consider the undeniable possibility that the Luddic faith would view any use of this technology as literally demonic. You could be declared a heretical outlaw and hunted by the Knights of Ludd and Luddic Path alike.",
-        "translation": "你无法否认卢德信仰者极可能将此项技术的任何应用视为 真正的恶魔行径}。届时你或将被宣判为异端的法外之徒，同时遭到 卢德骑士团 与 卢德左径 的追猎。",
+        "translation": "你无法否认卢德信仰者极可能将此项技术的任何应用视为 真正的恶魔行径。届时你或将被宣判为异端的法外之徒，同时遭到 卢德骑士团 与 卢德左径 的追猎。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00165"
     },
@@ -40441,7 +40441,7 @@
     {
         "key": "rules.csv#ShroudedHullmodItemRCMantle6$text",
         "original": "You consider the undeniable possibility that the Luddic faith would view any use of this technology as literally demonic. You could be declared a heretical outlaw and hunted by the Knights of Ludd and Luddic Path alike.",
-        "translation": "你无法否认卢德信仰者极可能将此项技术的任何应用视为 真正的恶魔行径}。届时你或将被宣判为异端的法外之徒，同时遭到 卢德骑士团 与 卢德左径 的追猎。",
+        "translation": "你无法否认卢德信仰者极可能将此项技术的任何应用视为 真正的恶魔行径。届时你或将被宣判为异端的法外之徒，同时遭到 卢德骑士团 与 卢德左径 的追猎。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00151"
     },
@@ -40518,7 +40518,7 @@
     {
         "key": "rules.csv#ShroudedHullmodItemRCTH4$text",
         "original": "You consider the undeniable possibility that the Luddic faith would view any use of this technology as literally demonic. You could be declared a heretical outlaw and hunted by the Knights of Ludd and Luddic Path alike.",
-        "translation": "你无法否认卢德信仰者极可能将此项技术的任何应用视为 真正的恶魔行径}。届时你或将被宣判为异端的法外之徒，同时遭到 卢德骑士团 与 卢德左径 的追猎。",
+        "translation": "你无法否认卢德信仰者极可能将此项技术的任何应用视为 真正的恶魔行径。届时你或将被宣判为异端的法外之徒，同时遭到 卢德骑士团 与 卢德左径 的追猎。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00158"
     },
@@ -40623,7 +40623,7 @@
     {
         "key": "rules.csv#StrandedInDeepSpace2$text",
         "original": "The legendary smuggler captain who showed this trick to the senior tech made them promise never to tell a soul about it. But seeing as how she died some forty cycles previously, and given the current situation, the old spacer is willing to bend the spirit of the agreement slightly to get out of this mess.\n\nA modification to the hyperdrive field software will allow you to perform a kind of Transverse Jump directly to hyperspace from normal-space. It's also useful for jumping through sub-viable jump-points which are inaccessible when making hyperjumps within Domain-approved parameters. \n\nNav looks aghast and Engineering is shaking their head as they review the proposed modifications on a beaten-up TriPad.",
-        "translation": "把这个诀窍交给资深技术员的那位传奇走私舰长曾让这位技术员发誓绝不将此告知外人。不过她既然都已经过世四十多年了，考虑到当前的处境，这位老宇宙民同意稍微通融一下来收拾面前的烂摊子。\n\n对超空间驱动场的控制软件进行改动可以让你进行某种从正常空间直达超空间的 横轴跳跃}。这种技术也能让你使用人之领配置下无法使用的一些非理想跳跃点进行跳跃。\n\n领航官面露惊骇之色，工程师则对那个破烂 TriPad 上的改造方案大摇其头。",
+        "translation": "把这个诀窍交给资深技术员的那位传奇走私舰长曾让这位技术员发誓绝不将此告知外人。不过她既然都已经过世四十多年了，考虑到当前的处境，这位老宇宙民同意稍微通融一下来收拾面前的烂摊子。\n\n对超空间驱动场的控制软件进行改动可以让你进行某种从正常空间直达超空间的 横轴跳跃。这种技术也能让你使用人之领配置下无法使用的一些非理想跳跃点进行跳跃。\n\n领航官面露惊骇之色，工程师则对那个破烂 TriPad 上的改造方案大摇其头。",
         "stage": 0,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00291"
     },
@@ -40707,7 +40707,7 @@
     {
         "key": "rules.csv#SubstrateWeaponsPicked$text",
         "original": "Your technical officer and chief engineer pore over the schematics, arguing over implementation details. You are pleased to note that their disagreement plays out within a foundation built of professional respect.  \n\nShrouded Substrate available: $player.shroudedSubstrateAvailable unit(s).",
-        "translation": "你的技术军官与总工程师仔细研究着设计图，并就实施细节展开争论。你欣慰地注意到，他们的分歧建立在专业互敬的基础之上。\n\n可用的渊幕基质：{$player.shroudedSubstrateAvailable 单位。",
+        "translation": "你的技术军官与总工程师仔细研究着设计图，并就实施细节展开争论。你欣慰地注意到，他们的分歧建立在专业互敬的基础之上。\n\n可用的渊幕基质：$player.shroudedSubstrateAvailable 单位。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00137"
     },
@@ -46517,7 +46517,7 @@
     {
         "key": "rules.csv#adonyaTell2$text",
         "original": "With Zal's assistance, Scylla helped Provost Baird develop a method to open the Gate System.\n\nIt was a high-pressure project, and dangerous. Not for her, of course. Her job was on the theory and numbers side. Adonya nods, an extra wrinkle of concern on her forehead.\n\nIt didn't quite work out as expected, you explain, however you did manage to make history by using the so-called Janus Device to traverse the Gates, the first such trip in over 200 cycles. And it was made possible through Elissa Zal's engineering based on theoretical developments by Academician Scylla Coureuse.",
-        "translation": "在 Zal 的协助下，Scylla 帮助 Baird 院长开发了开启星门系统的方法。\n\n那是个高压且危险的项目，当然，危险不是针对她。她的工作集中在理论与计算方面。Adonya 点点头，额头上忧虑的皱纹更深了。\n\n你解释道，结果并未完全符合预期，但你们确实利用所谓的 \"双面神\" 装置 穿越了星门}，并创造了历史 —— 这是两百多个星历年以来的首次实现此类航行。而这一切的实现，都建立在 Scylla Coureuse 院士的理论突破与工程师 Elissa Zal 的实践基础之上。",
+        "translation": "在 Zal 的协助下，Scylla 帮助 Baird 院长开发了开启星门系统的方法。\n\n那是个高压且危险的项目，当然，危险不是针对她。她的工作集中在理论与计算方面。Adonya 点点头，额头上忧虑的皱纹更深了。\n\n你解释道，结果并未完全符合预期，但你们确实利用所谓的 \"双面神\" 装置 穿越了星门，并创造了历史 —— 这是两百多个星历年以来的首次实现此类航行。而这一切的实现，都建立在 Scylla Coureuse 院士的理论突破与工程师 Elissa Zal 的实践基础之上。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：11862"
     },
@@ -48330,7 +48330,7 @@
     {
         "key": "rules.csv#asebGivePlayerNDetectorOnAccept$text",
         "original": "Sebestyen jumps as if he just realized something.\n\n\"Captain! You might, ah, I've been authorized to provide you with a Neutrino Detector for the mission. Um, a technical crew is transferring the necessary equipment to your flagship, and,\" he taps his datapad, \"I've sent your sensors officer the documentation.\"\n\n\"We've found the Neutrino Detector very helpful for pinpointing interesting, um, all sorts of things while surveying distant systems. Power sources show up especially well, though sometimes you get a false signal. Oh, and one more thing! We haven't figured out a way to quite close the regenerative loop on the plasma reflector uh... and just be sure to stock extra volatiles in your cargo bay to keep the detector running.\"",
-        "translation": "Sebestyen 仿佛想到了某些事情般地跳了起来。\n\n\"舰长！你也许，呃，我被授权为你提供一个{中微子探测器}。嗯，技术人员正在把必要的设备转移到你的旗舰上，并且，\" 他敲击着数据平板，\"我已经把文档发给了你的传感器技官。\"\n\n\"我们发现中微子探测器在勘探远方星系时非常有用，它能精确定位，唔，各种有趣的事物。它特别适合用来寻找能量源，不过有时会收到假信号。哦，还有件事！我们还没办法很好地闭合等离子反射器上的正反馈回路... 呃，所以必须在你的货舱里准备好额外的{挥发物}来保持探测器的运行。\"",
+        "translation": "Sebestyen 仿佛想到了某些事情般地跳了起来。\n\n\"舰长！你也许，呃，我被授权为你提供一个中微子探测器。嗯，技术人员正在把必要的设备转移到你的旗舰上，并且，\" 他敲击着数据平板，\"我已经把文档发给了你的传感器技官。\"\n\n\"我们发现中微子探测器在勘探远方星系时非常有用，它能精确定位，唔，各种有趣的事物。它特别适合用来寻找能量源，不过有时会收到假信号。哦，还有件事！我们还没办法很好地闭合等离子反射器上的正反馈回路... 呃，所以必须在你的货舱里准备好额外的挥发物来保持探测器的运行。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：06205"
     },
@@ -48792,7 +48792,7 @@
     {
         "key": "rules.csv#asebScholarshipPitch$options",
         "original": "aseb_scholarship100k:\"I'll give 100,000 credits. For our future.\"\naseb_scholarship200k:\"Double it, 200,000 credits.\"\naseb_scholarship500k:\"Can you do 500,000 credits?\"\naseb_scholarshipBack:\"Ah, interesting. Perhaps another time?\"",
-        "translation": "aseb_scholarship100k:\"我将捐赠 100,000 星币}，为了我们的未来。\"\naseb_scholarship200k:\"翻一倍吧，200,000 星币}。\"\naseb_scholarship500k:\"500,000 星币 可以吗？\"\naseb_scholarshipBack:\"啊，有意思，也许下次吧？\"",
+        "translation": "aseb_scholarship100k:\"我将捐赠 100,000 星币，为了我们的未来。\"\naseb_scholarship200k:\"翻一倍吧，200,000 星币。\"\naseb_scholarship500k:\"500,000 星币 可以吗？\"\naseb_scholarshipBack:\"啊，有意思，也许下次吧？\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：06209"
     },
@@ -48820,7 +48820,7 @@
     {
         "key": "rules.csv#asebScholarshipPitchAgainSel$options",
         "original": "aseb_scholarship100k:\"I'll give 100,000 credits. For our future.\"\naseb_scholarship200k:\"Double it, 200,000 credits.\"\naseb_scholarship500k:\"Can you do 500,000 credits?\"\naseb_scholarshipBack:\"Ah, interesting. Perhaps another time?\"",
-        "translation": "aseb_scholarship100k:\"我将捐赠 100,000 星币}，为了我们的未来。\"\naseb_scholarship200k:\"翻一倍吧，200,000 星币}。\"\naseb_scholarship500k:\"500,000 星币 可以吗？\"\naseb_scholarshipBack:\"啊，有意思，也许下次吧？\"",
+        "translation": "aseb_scholarship100k:\"我将捐赠 100,000 星币，为了我们的未来。\"\naseb_scholarship200k:\"翻一倍吧，200,000 星币。\"\naseb_scholarship500k:\"500,000 星币 可以吗？\"\naseb_scholarshipBack:\"啊，有意思，也许下次吧？\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：06210"
     },
@@ -48946,7 +48946,7 @@
     {
         "key": "rules.csv#bairdIntro7$options",
         "original": "bairdIntro_archive:\"How can I get the Kallichore Archive from the Hegemony?\"\nbairdIntro_scylla:\"Do you have any leads on this Scylla Coureuse?\"",
-        "translation": "bairdIntro_archive:\"我怎样才能从 霸主 手上拿到 Kallichore 的档案}？\"\nbairdIntro_scylla:\"关于这个 Scylla Coureuse}，你有什么线索吗？\"",
+        "translation": "bairdIntro_archive:\"我怎样才能从 霸主 手上拿到 Kallichore 的档案？\"\nbairdIntro_scylla:\"关于这个 Scylla Coureuse，你有什么线索吗？\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：04336"
     },
@@ -48960,7 +48960,7 @@
     {
         "key": "rules.csv#bairdIntro7$text",
         "original": "\"I need you to recover Kallichore's secret archive. We need his data from that experiment, and all the others that led up to it. The Hegemony will have kept it. They keep everything. Evidence, you see.\"\n\n\"We shall also need Academician Scylla Coureuse. She was a hyperspace physics researcher, the keystone of the theory team behind the jump-point experiments. The Hegemony, small-minded as they are, only arrested team leaders in the first sweep. They didn't understand that the underlying theory being tested was largely written by one particular academician who was... not suitable for leadership.\"\n\n\"I need you to find her.\"",
-        "translation": "\"我需要你找回 Kallichore 的秘密档案}。我们需要他那次实验的数据，以及所有导致那次实验的其他前置数据。霸主肯定会把这些资料留在手上。他们保存一切。作为证据，你懂的。\"\n\n\"此外我们还需要 Scylla Coureuse 院士。她是一位超空间物理学研究员，跳跃点实验背后理论小组的基石。霸主向来目光短浅，在一开始只逮捕了项目负责人。他们想不到，当时测试的基础理论主要是由一位... 不适合担任领导的院士撰写的\"\n\n\"我需要你找到她。\"",
+        "translation": "\"我需要你找回 Kallichore 的秘密档案。我们需要他那次实验的数据，以及所有导致那次实验的其他前置数据。霸主肯定会把这些资料留在手上。他们保存一切。作为证据，你懂的。\"\n\n\"此外我们还需要 Scylla Coureuse 院士。她是一位超空间物理学研究员，跳跃点实验背后理论小组的基石。霸主向来目光短浅，在一开始只逮捕了项目负责人。他们想不到，当时测试的基础理论主要是由一位... 不适合担任领导的院士撰写的\"\n\n\"我需要你找到她。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：04336"
     },
@@ -49471,7 +49471,7 @@
     {
         "key": "rules.csv#bairdIntro_whatSel$text",
         "original": "\"My predecessor, Provost Tomas Kallichore, led a series of misguided hyperspace manipulation experiments. Ah, how to put it in layman's terms?\"\n\nBaird looks troubled to have to do this, sighs, then speaks: \"Captain. Your ships fly through hyperspace with special engines. The Gate network of the Domain was similar, but also very different. Kallichore thought there might be a way to use starship hyperdrives to re-open the Gates.\"\n\n\"Obviously it went terribly wrong, and the Galatia system was cut off from hyperspace when the jump-points were disrupted beyond usability. Though we hear some yahoo found a way to cross unstable jump-points; an act well beyond irresponsible considering the chance of a cascading resonance event- ah, I apologize. That is irrelevant.\"",
-        "translation": "\"我的前任，Tomas Kallichore 院长，领导了一系列错误的超空间操纵实验。呃，怎么说得通俗一点呢？\"\n\n看起来这确实让 Baird 很伤脑筋，她叹了口气，然后开口：\"舰长，你的舰船全都利用着特殊的引擎以在超空间航行，这和 人之领 的星门网络有点类似，但也非常不同。而 Kallichore 当时认为可能有办法利用星舰的超空间引擎来 重新打开星门}。\"\n\n\"显然这些实验出了大问题，当跳跃点被扰乱到无法使用时，Galatia 星系也与超空间隔绝了。虽然我们听说一些疯子找到了穿越不稳定跳跃点的方法，但考虑到可能引发级联共振事件的风险，这种行为已经不能只用不负责任来形容了 —— 啊，抱歉，这与当前的话题没什么关系。\"",
+        "translation": "\"我的前任，Tomas Kallichore 院长，领导了一系列错误的超空间操纵实验。呃，怎么说得通俗一点呢？\"\n\n看起来这确实让 Baird 很伤脑筋，她叹了口气，然后开口：\"舰长，你的舰船全都利用着特殊的引擎以在超空间航行，这和 人之领 的星门网络有点类似，但也非常不同。而 Kallichore 当时认为可能有办法利用星舰的超空间引擎来 重新打开星门。\"\n\n\"显然这些实验出了大问题，当跳跃点被扰乱到无法使用时，Galatia 星系也与超空间隔绝了。虽然我们听说一些疯子找到了穿越不稳定跳跃点的方法，但考虑到可能引发级联共振事件的风险，这种行为已经不能只用不负责任来形容了 —— 啊，抱歉，这与当前的话题没什么关系。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：04334"
     },
@@ -50542,7 +50542,7 @@
     {
         "key": "rules.csv#cTap_printEffect$text",
         "original": "Your TriPad chimes in with a helpful analysis: if brought online, this structure allows a colony within 10 light-years to establish 1 additional industry, provided it has a hypershunt tap installed and can maintain a healthy supply of transplutonics.\n\nAncient schematics in the TriPad's memory indicate a particular cargo area dedicated to storing these \"taps\", but salvage crews report that it is empty.\n\nThat Tri-Tachyon would have this information so readily available in their standard orbital works expert system database gives you just a moment of pause.",
-        "translation": "你的 TriPad 提供了一个有用的分析结果：如果启动，这个设施允许 10 光年内的殖民地建立一个额外的工业设施，前提是在殖民地安装一个{超分流阀门}，并能保证充足的稀有元素供应。\n\n储存在 TriPad 记忆体中的古老蓝图显示，设施中有一个用于存放这些 \"阀门\" 的专用货物区，但打捞人员报告说它是空的。\n\n速子科技 居然在他们的标准轨道工业设施专家系统数据库里准备了这么详尽的信息，这让你稍微愣了一下。",
+        "translation": "你的 TriPad 提供了一个有用的分析结果：如果启动，这个设施允许 10 光年内的殖民地建立一个额外的工业设施，前提是在殖民地安装一个超分流阀门，并能保证充足的稀有元素供应。\n\n储存在 TriPad 记忆体中的古老蓝图显示，设施中有一个用于存放这些 \"阀门\" 的专用货物区，但打捞人员报告说它是空的。\n\n速子科技 居然在他们的标准轨道工业设施专家系统数据库里准备了这么详尽的信息，这让你稍微愣了一下。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：04131"
     },
@@ -50955,7 +50955,7 @@
     {
         "key": "rules.csv#cheapComTextRemoteBar$text",
         "original": "$HeOrShe looks up, \"You're a trader, running a merchant fleet?\" You mumble something inconclusive. \"Oh, that's perfect,\" $heOrShe says.\n\n\"We've got a stockpile of $cheapCom_quantity units of $cheapCom_commodityName $cheapCom_marketOnOrAt $cheapCom_marketName that we need to get rid of as soon as possible - that's $cheapCom_dist light-years away. If you could help me out, I'd accept $cheapCom_pricePerUnit credits per unit, which makes it $cheapCom_totalPrice total. A real bargain, captain!\"\n\n$HeOrShe shows you $hisOrHer TriPad displaying a comms contact ID, \"Here, you'd need to speak with my associate, $cheapCom_personName to finalize the sale. I mean, if you're interested.\"",
-        "translation": "$HeOrShe抬头看着你，\"你是个商人吗？经营着一支舰队的那种？\" 你含糊不清地说了些有的没的话来应付$HeOrShe。\"哦，那太完美了。\" $HeOrShe说道。\n\n\"在 $cheapCom_marketName}，我们有 $cheapCom_quantity 单位的 $cheapCom_commodityName 滞销，急需脱手，但距离这儿有 $cheapCom_dist 光年。如果你能帮我处理掉这些库存，我保证以 $cheapCom_pricePerUnit 星币每单位的价格卖给你，合计 $cheapCom_totalPrice 星币。这可是个好机会啊，我亲爱的舰长同志。\"\n\n$HeOrShe给你展示了$HeOrShe的 TriPad，上面显示了一个通讯目录 ID，说道：\"这是我的合作伙伴，如果有兴趣的话，你可以找 $cheapCom_personName 谈谈以便签订合同。\"",
+        "translation": "$HeOrShe抬头看着你，\"你是个商人吗？经营着一支舰队的那种？\" 你含糊不清地说了些有的没的话来应付$HeOrShe。\"哦，那太完美了。\" $HeOrShe说道。\n\n\"在 $cheapCom_marketName，我们有 $cheapCom_quantity 单位的 $cheapCom_commodityName 滞销，急需脱手，但距离这儿有 $cheapCom_dist 光年。如果你能帮我处理掉这些库存，我保证以 $cheapCom_pricePerUnit 星币每单位的价格卖给你，合计 $cheapCom_totalPrice 星币。这可是个好机会啊，我亲爱的舰长同志。\"\n\n$HeOrShe给你展示了$HeOrShe的 TriPad，上面显示了一个通讯目录 ID，说道：\"这是我的合作伙伴，如果有兴趣的话，你可以找 $cheapCom_personName 谈谈以便签订合同。\"",
         "stage": 0,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07061"
     },
@@ -52733,7 +52733,7 @@
     {
         "key": "rules.csv#cpcOfferTextBar2$text",
         "original": "\"The other patron shakes their head and stands as you approach, making a civilian attempt at a salute as they leave.\n\nThe $personRank rolls $hisOrHer eyes then offers you a place at the table. \"You're interested in the production slots, captain\" $heOrShe says without greeting.\n\n\"It's beneath my dignity to make a sales pitch, so I shall simply state the terms. $cpc_maxCapacity credits worth of military-grade nanoforge production at $cpc_costPercent of base cost. Delivery of product within $cpc_days days. You can take the slots and provide your own blueprints, or we can input the order under my authority, in which case you would use mine. One or the other.\"",
-        "translation": "当你接近时，另一个人摇了摇头，起身站起，离开前试着敬了个军礼，但动作里却透出了平民的举止。\n\n$personRank 朝着对方的背影翻了个白眼，然后示意你就坐。\"看起来你对我们的生产空余有兴趣，舰长。\" $heOrShe开门见山。\n\n\"推销东西有损我的尊严，所以我就直接开条件好了。价值为至多 $cpc_maxCapacity 星币的军用纳米锻炉产能，收费为基础成本的 $cpc_costPercent}，产品交付会在 $cpc_days 天内完成。你买下使用权后，可以自己提供蓝图，也能以我的名义下单，用我的蓝图。二选一。\"",
+        "translation": "当你接近时，另一个人摇了摇头，起身站起，离开前试着敬了个军礼，但动作里却透出了平民的举止。\n\n$personRank 朝着对方的背影翻了个白眼，然后示意你就坐。\"看起来你对我们的生产空余有兴趣，舰长。\" $heOrShe开门见山。\n\n\"推销东西有损我的尊严，所以我就直接开条件好了。价值为至多 $cpc_maxCapacity 星币的军用纳米锻炉产能，收费为基础成本的 $cpc_costPercent，产品交付会在 $cpc_days 天内完成。你买下使用权后，可以自己提供蓝图，也能以我的名义下单，用我的蓝图。二选一。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07160"
     },
@@ -52894,7 +52894,7 @@
     {
         "key": "rules.csv#cpcOfferTextBarCoilGun4$text",
         "original": "The arms dealer taps a command and a privacy field blurs the rest of the bar, muffling its murmur.\n \n\"Right. I can supply custom construction of up to $cpc_maxCapacity credits worth of rare ships and weapons, at a very reasonable $cpc_costPercent of base cost. I guarantee delivery of product within $cpc_days days, and absolute discretion.\" $HeOrShe glances up to give you a hard look, \"I'm also very exacting about technical details.\"\n\n$HeOrShe sighs one more time, some degree of tension leaving $hisOrHer body, then slides the battered datapad over, \"See if there is anything to your taste.\"",
-        "translation": "军火商按了个指令，然后一个隐私场就把酒吧的其余部分变得模糊了起来，也遮掩了细语声。\n\n\"好吧。我能提供不超过 $cpc_maxCapacity 星币的定制稀有舰船和武器，价格定在非常合理的成本价的 $cpc_costPercent}。我可以保证在 $cpc_days 天以内送达产品，绝对保密，\" $HeOrShe对着你冷冷一瞥，\"另外，我对技术细节的要求也很苛刻。\"\n\n$HeOrShe又叹了口气，身体放松下了一些，然后把破旧不堪的数据平板滑了过来，\"看看你喜欢什么吧。\"",
+        "translation": "军火商按了个指令，然后一个隐私场就把酒吧的其余部分变得模糊了起来，也遮掩了细语声。\n\n\"好吧。我能提供不超过 $cpc_maxCapacity 星币的定制稀有舰船和武器，价格定在非常合理的成本价的 $cpc_costPercent。我可以保证在 $cpc_days 天以内送达产品，绝对保密，\" $HeOrShe对着你冷冷一瞥，\"另外，我对技术细节的要求也很苛刻。\"\n\n$HeOrShe又叹了口气，身体放松下了一些，然后把破旧不堪的数据平板滑了过来，\"看看你喜欢什么吧。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07171"
     },
@@ -55449,7 +55449,7 @@
     {
         "key": "rules.csv#extrOfferTextBar2$text",
         "original": "The $manOrWoman sits in the dark at a table with no drink. $HeOrShe is dressed as a common tech, but speaks as though $heOrShe holds, or has held, command.\n\n\"Captain $playerName,\" $heOrShe says. \"One of our top agents infiltrated the retinue of a pirate warlord $extr_marketOnOrAt $extr_marketName. They have been apprehended. Extraction by any means is now our mission objective, though political considerations make use of the flagged navy in this operation... awkward. Our offer to you is $extr_reward credits for successful return of our agent.\"\n\n\"The pirates will be expecting you, but we have intel on their defenses,\" the $manOrWoman places a datapad on the table.\n\nYou quickly review the contents and estimate that around $extr_marines marines are needed to execute the operation.",
-        "translation": "这个$manOrWoman坐在桌旁的昏暗处，桌上并没有摆酒。虽穿得和普通技术官差不多，但从话语间能听出$heOrShe才是这儿负责发号施令的人，就是不知道是以前还是最近才上任的。\n\n\"$playerName 舰长，\" $heOrShe说，\"我方的一名高级特工渗透了在 $extr_marketName 的一名{海盗}军阀。他已经暴露并且受到监禁。当前的任务目标是以任何可行手段将其撤离 $extr_marketName，但如果我们动用正规编制的海军将会造成政治上的... 不便。对此，我们提供 $extr_reward 星币，作为让我方特工安全返回的报酬。\"\n\n\"{海盗}可能会预料到你的袭击。但我们有关于他们防御系统的情报。\" 这个$manOrWoman把数据平板放在桌上供你检查。\n\n你快速审了一遍内容，并预计你需要大约 $extr_marines 陆战队员来执行这项任务。",
+        "translation": "这个$manOrWoman坐在桌旁的昏暗处，桌上并没有摆酒。虽穿得和普通技术官差不多，但从话语间能听出$heOrShe才是这儿负责发号施令的人，就是不知道是以前还是最近才上任的。\n\n\"$playerName 舰长，\" $heOrShe说，\"我方的一名高级特工渗透了在 $extr_marketName 的一名海盗军阀。他已经暴露并且受到监禁。当前的任务目标是以任何可行手段将其撤离 $extr_marketName，但如果我们动用正规编制的海军将会造成政治上的... 不便。对此，我们提供 $extr_reward 星币，作为让我方特工安全返回的报酬。\"\n\n\"海盗可能会预料到你的袭击。但我们有关于他们防御系统的情报。\" 这个$manOrWoman把数据平板放在桌上供你检查。\n\n你快速审了一遍内容，并预计你需要大约 $extr_marines 陆战队员来执行这项任务。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07232"
     },
@@ -55533,7 +55533,7 @@
     {
         "key": "rules.csv#extrOfferTextContact3$text",
         "original": "\"One of our agents infiltrated a militant Luddic sect $extr_marketOnOrAt $extr_marketName.\" $HeOrShe meets your eyes, \"Yes, Pathers. We know our agent was apprehended. Extraction by any means necessary is now our mission objective, and I believe you are best suited to carry out this mission.\" $HeOrShe sighs, \"We cannot use the flagged navy in this operation due to... religious considerations. So we come to you. Retrieve the agent and we will pay you $extr_reward credits.\"\n\nWith a few taps at $hisOrHer console you receive an incoming data stream, \"Intel on the Pathers' defenses. We won't be sending you in blind, at least.\"\n\nYou quickly review the intel and estimate that you'd need around $extr_marines marines to carry off this operation.",
-        "translation": "\"我方的一名特工渗透了在 $extr_marketName 的一个卢德武装教派。\" $HeOrShe和你交换了一下眼色。\"对，就是 卢德左径}。我们得知这名特工已经被扣押了。当前的任务目标是不择手段将其救回，而我相信你是执行这个任务的最佳人选。\" $HeOrShe叹气到。\"毕竟出于...宗教上的考虑，我们不能让海军打着自己的旗号去执行这一行动。因此我们必须拜托你。救回我们的特工，我们将支付你 $extr_reward 星币作为报酬。\"\n\n$hisOrHer在控制面板上轻触几下，随即你收到了一份数据，\"这是左径分子的防御布局。我们至少不会让你盲目地冲进去。\"\n\n你快速浏览了一遍情报，估计你需要至少大约 $extr_marines 名陆战队员来执行这项任务。",
+        "translation": "\"我方的一名特工渗透了在 $extr_marketName 的一个卢德武装教派。\" $HeOrShe和你交换了一下眼色。\"对，就是 卢德左径。我们得知这名特工已经被扣押了。当前的任务目标是不择手段将其救回，而我相信你是执行这个任务的最佳人选。\" $HeOrShe叹气到。\"毕竟出于...宗教上的考虑，我们不能让海军打着自己的旗号去执行这一行动。因此我们必须拜托你。救回我们的特工，我们将支付你 $extr_reward 星币作为报酬。\"\n\n$hisOrHer在控制面板上轻触几下，随即你收到了一份数据，\"这是左径分子的防御布局。我们至少不会让你盲目地冲进去。\"\n\n你快速浏览了一遍情报，估计你需要至少大约 $extr_marines 名陆战队员来执行这项任务。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07235"
     },
@@ -56359,7 +56359,7 @@
     {
         "key": "rules.csv#fwtOpenCommPirates$text",
         "original": "The display flickers with holo-snow before resolving into a swaggering pirate captain.\n\n\"Ah look at you there, what a fine $shipOrFleet. A little birdie told me you have $fwt_thingDesc and come next shift I'm going to be the one a-holding $fwt_itOrThem. Do you see my meaning, captain? It'd be a crying shame if anything happened to your fine $shipOrFleet.\"\n\n$HeOrShe pretends to be pondering deeply, \"Now, 'way I see this going, are you gonna make the smart choice and hand $fwt_itOrThem over all peaceful-like, or are you gonna be sucking vacuum after I blow your $shipOrFleet out of orbit? Think, now, think.\"",
-        "translation": "显示器投影着大量的全息噪点，等到它变清晰后，你看到了一个趾高气昂的海盗舰长。\n\n\"啊，看看你带领的$shipOrFleet，非常漂亮，不是吗？有个小道消息告诉我现在你手上有 $fwt_thingDesc}，但是在下个星历日，我就会成为持有 $fwt_itOrThem 的人了。你明白我的意思吗，舰长？如果你的$shipOrFleet遭遇了不幸，那就太令人惋惜了。\"\n\n$HeOrShe装模作样地深思熟虑起来：\"现在我就在这里等着。你是会做出明智的决定，友好地把 $fwt_itOrThem 交给我呢？还是等我把你的$shipOrFleet炸出轨道后，在真空中挣扎呢？好好想想吧。\"",
+        "translation": "显示器投影着大量的全息噪点，等到它变清晰后，你看到了一个趾高气昂的海盗舰长。\n\n\"啊，看看你带领的$shipOrFleet，非常漂亮，不是吗？有个小道消息告诉我现在你手上有 $fwt_thingDesc，但是在下个星历日，我就会成为持有 $fwt_itOrThem 的人了。你明白我的意思吗，舰长？如果你的$shipOrFleet遭遇了不幸，那就太令人惋惜了。\"\n\n$HeOrShe装模作样地深思熟虑起来：\"现在我就在这里等着。你是会做出明智的决定，友好地把 $fwt_itOrThem 交给我呢？还是等我把你的$shipOrFleet炸出轨道后，在真空中挣扎呢？好好想想吧。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07876"
     },
@@ -57325,7 +57325,7 @@
     {
         "key": "rules.csv#gaATGIntroWrap1$text",
         "original": "The provost turns from you, to look out the diamond-matrix windows of her office. \"Once the High Hegemon's cooperation is settled, we can proceed to the active experimentation stage.\" \n\nYou can tell she's smiling now, as if she can't help herself, \"Coureuse's team is putting the finishing touches on a Gate scanner. We'll need more data, and we need you to collect it. Go and speak with her about this. Do whatever she requires.\"",
-        "translation": "院长转过身去，看向她办公室的金刚石方窗。\"等我们确定了至高霸主会合作，就可以进行到主动实验阶段了。\"\n\n你看出她在笑，好像不能自已。\" Coureuse 的团队马上就要完成{星门扫描仪}了。我们需要更多的数据，这需要你来收集。去跟她谈谈吧，尽量满足她的需求。\"",
+        "translation": "院长转过身去，看向她办公室的金刚石方窗。\"等我们确定了至高霸主会合作，就可以进行到主动实验阶段了。\"\n\n你看出她在笑，好像不能自已。\" Coureuse 的团队马上就要完成星门扫描仪了。我们需要更多的数据，这需要你来收集。去跟她谈谈吧，尽量满足她的需求。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：05542"
     },
@@ -59628,7 +59628,7 @@
     {
         "key": "rules.csv#gaATGgetScanner4$text",
         "original": "\"You'll have to be stationed fairly close to the Gate. And you must ensure that there are no active drive fields within the Gate diameter itself.\"\n\nShe focuses back on the display, \"Once you're in place, execute the precoded instructions. The data will encrypt itself and be sent back to me when you're in range of a hypercomm relay.\"\n\n\"We'll need to calibrate the hyperdimensional transform of course, so you'll need to scan six different Gates. We've already scanned the Galatia Gate, so it has to be six other Gates. Then comes the next step.\"",
-        "translation": "\"你得和星门保持相当近的距离。此外，你还必须确保星门附近没有其他活跃的驱动场。\" \n\n她的注意力再次回到显示屏上，\"你就位以后，只需要执行预先设定好的指令。扫描数据会被加密，待你靠近一处通讯中继站后就会自动传输到我这里。\"\n\n\"当然，我们还需要进一步校准超维度转换，所以你得{扫描六个不同的星门}。Galatia 星门已经被我们扫描过了，你需要扫描六个别的星门。然后就可以继续下一步了。\"",
+        "translation": "\"你得和星门保持相当近的距离。此外，你还必须确保星门附近没有其他活跃的驱动场。\" \n\n她的注意力再次回到显示屏上，\"你就位以后，只需要执行预先设定好的指令。扫描数据会被加密，待你靠近一处通讯中继站后就会自动传输到我这里。\"\n\n\"当然，我们还需要进一步校准超维度转换，所以你得扫描六个不同的星门。Galatia 星门已经被我们扫描过了，你需要扫描六个别的星门。然后就可以继续下一步了。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：05555"
     },
@@ -59649,7 +59649,7 @@
     {
         "key": "rules.csv#gaATGgetScanner5$text",
         "original": "\"...Provost Baird said I shouldn't talk about it,\" Coureuse says. \"But seeing as how you're in the line of fire...\"\n\nWithout thinking, she glances away, then speaks quietly. \"We've been calling it the Janus Device. I admit, it's premature to give it a name, but when the hyperphysics team gets excited...\" She shrugs helplessly. \"There's no stopping them.\"\n\n\"It's just-\" Coureuse notices a blinking display, \"The equipment transfer is complete, captain. You're good to go.\"",
-        "translation": "\"Baird 院长嘱咐我不要声张出去，\" Coureuse 说道。\"不过看在被推上火线的家伙是你的份上...\"\n\n像是不经意般，她把眼睛瞥向一边，小声地说道，\"我们把它称为 '双面神' 装置}。我承认现在给它起名还为时尚早，可一旦超物理学小组兴奋起来，\" 她无奈地耸了耸肩。\"就没有什么能拦住他们的了。\"\n\n\"那装置是 ——\" Coureuse 注意到了显示器上的闪光，\"设备转交已经完成了，舰长。你可以走了。\"",
+        "translation": "\"Baird 院长嘱咐我不要声张出去，\" Coureuse 说道。\"不过看在被推上火线的家伙是你的份上...\"\n\n像是不经意般，她把眼睛瞥向一边，小声地说道，\"我们把它称为 '双面神' 装置。我承认现在给它起名还为时尚早，可一旦超物理学小组兴奋起来，\" 她无奈地耸了耸肩。\"就没有什么能拦住他们的了。\"\n\n\"那装置是 ——\" Coureuse 注意到了显示器上的闪光，\"设备转交已经完成了，舰长。你可以走了。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：05556"
     },
@@ -65018,7 +65018,7 @@
     {
         "key": "rules.csv#gaBAPatherConfront$text",
         "original": "The Pather $personLastName is taken aback, \"Do you have any idea the risk I'm taking over this evil trinket? These credits you give could never offset the violation, the desecration- \"\n\n$HeOrShe clenches a fist and stops $himOrHerself. \"I understand. We all have a spiritual connection to the Creator, and though a tool of-\" $HeOrShe stops $himOrHerself again, \"-a tool, I will respect that you want to carry out an honest deal.\"\n\n$HeOrShe sighs. \"To the letter. So, as agreed, $gaBA_costNormal credits?\"",
-        "translation": "左径分子 $personLastName 大吃一惊，\"你知道我为这个邪恶的造物要承担多少风险吗？你给的这些星币根本无法弥补这侵犯和亵渎 ——\"\n\n$HeOrShe停顿了一下并握紧了拳头。\"我明白。我们都与造物主有精神上的联系，虽然需要借助某些工具 ——\" $HeOrShe再次打断了$himOrHerself，\"某些工具，我尊重你以真诚地进行交易。\"\n\n$HeOrShe叹了口气。\"要信守承诺。那么，按照约定，{$gaBA_costNormal 星币？\"",
+        "translation": "左径分子 $personLastName 大吃一惊，\"你知道我为这个邪恶的造物要承担多少风险吗？你给的这些星币根本无法弥补这侵犯和亵渎 ——\"\n\n$HeOrShe停顿了一下并握紧了拳头。\"我明白。我们都与造物主有精神上的联系，虽然需要借助某些工具 ——\" $HeOrShe再次打断了$himOrHerself，\"某些工具，我尊重你以真诚地进行交易。\"\n\n$HeOrShe叹了口气。\"要信守承诺。那么，按照约定，$gaBA_costNormal 星币？\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：06575"
     },
@@ -65109,7 +65109,7 @@
     {
         "key": "rules.csv#gaBAPatherThreaten$text",
         "original": "The Pather takes in your threat for a moment, then replies wearily, \"So you could captain, and I would be but dust returned again to the stars.\"\n\n$HeOrShe looks up, and says \"This is punishment. For my hubris, and for my pride. And by the Creator, I deserve it.\"\n\n\"Captain. Let us come to a resolution. If I receive no payment for this thing you want so badly, then I'm as good as dead anyway. I can go no lower than $gaBA_costVeryLow credits.\"",
-        "translation": "对于你的威胁，左径分子思考了片刻，随后疲倦地回答说，\"所以你能成为舰长，而我不过是终将魂归众星的无名小卒。\"\n\n$HeOrShe抬起头说，\"这是降罚，为我的傲慢，也为了我的骄傲。造物主啊，这是我自作自受。\"\n\n\"舰长，我们赶快做决定吧。如果我收不到你为此急需之物的付款，无异于我已死去。{$gaBA_costVeryLow 星币，不能再低了。\"",
+        "translation": "对于你的威胁，左径分子思考了片刻，随后疲倦地回答说，\"所以你能成为舰长，而我不过是终将魂归众星的无名小卒。\"\n\n$HeOrShe抬起头说，\"这是降罚，为我的傲慢，也为了我的骄傲。造物主啊，这是我自作自受。\"\n\n\"舰长，我们赶快做决定吧。如果我收不到你为此急需之物的付款，无异于我已死去。$gaBA_costVeryLow 星币，不能再低了。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：06577"
     },
@@ -65263,7 +65263,7 @@
     {
         "key": "rules.csv#gaBAPirateConfront$text",
         "original": "The pirate $personLastName is taken aback, \"Why captain, perhaps you're new to how things are done around here. We all have an angle- what's yours?\" $HeOrShe puts a finger to $hisOrHer chin in pretended contemplation, \"A no-nonsense, straight-shooter, come to carry out the deal by the letter. You'll see the Sector put right in no time!\"\n\n$HeOrShe gives a mocking look, and sighs. \"Just this once, perhaps. $gaBA_costNormal credits will do. And it's because I admire your idealism.\" \n\nYou suspect $heOrShe doesn't. Before you can respond, $heOrShe claps $hisOrHer hands and addresses you full-on once more: \"Accept my revised offer captain, or leave us both disappointed.\"",
-        "translation": "海盗 $personLastName 大吃一惊。\"为什么啊舰长，也许你对这里的运作方式感觉很陌生，我们都有属于自己的一条路子 —— 你的路子呢？\" $HeOrShe把$HeOrShe的手指放在下巴上，假装沉思，\"一个不苟言笑、直入主题的人，来处理这次的交易。我想这个星域也会在不远的将来恢复正常。\"\n\n$HeOrShe递了个嘲笑的眼神，并叹了口气。\"就这一次，也许。{$gaBA_costNormal 星币就能拿下。我欣赏你的理想主义。\"\n\n你怀疑$HeOrShe其实并不欣赏。在你做出反应之前，$HeOrShe拍了拍$HeOrShe手，再次对你说。\"接受我的新提议吧，舰长。否则我们都会失望而归。\"",
+        "translation": "海盗 $personLastName 大吃一惊。\"为什么啊舰长，也许你对这里的运作方式感觉很陌生，我们都有属于自己的一条路子 —— 你的路子呢？\" $HeOrShe把$HeOrShe的手指放在下巴上，假装沉思，\"一个不苟言笑、直入主题的人，来处理这次的交易。我想这个星域也会在不远的将来恢复正常。\"\n\n$HeOrShe递了个嘲笑的眼神，并叹了口气。\"就这一次，也许。$gaBA_costNormal 星币就能拿下。我欣赏你的理想主义。\"\n\n你怀疑$HeOrShe其实并不欣赏。在你做出反应之前，$HeOrShe拍了拍$HeOrShe手，再次对你说。\"接受我的新提议吧，舰长。否则我们都会失望而归。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：06593"
     },
@@ -65354,7 +65354,7 @@
     {
         "key": "rules.csv#gaBAPirateThreaten$text",
         "original": "The pirate's face freezes in a somewhat forced, you think, smile as $heOrShe glances at someone off-screen and gives a little shake of the head.\n\n\"Oh, you're simply wonderful, captain! And you're right,\" $heOrShe says, sweating now, \"You're bringing such business to our humble end of this Sector we all share, and I can appreciate that. The ransom credits? A formality- you understand, I can't simply give the package away. Imagine what my other customers would think! A token amount is all I ask, to maintain appearances. $gaBA_costVeryLow credits would prove to all that you don't need charity, then you can be on your way. I need to make some space in my warehouse anyway.\"",
-        "translation": "海盗的表情定格在那个有点勉强的微笑上，$HeOrShe瞥了屏幕外的某人，并微微摇了摇头。\n\n\"噢，你真的太顶了，舰长！你说的没错。\" $HeOrShe说道，此刻已经汗流浃背了，\"你把这样的生意带到了咱们共享的星域里那卑微的另一端，我很感谢。赎金？走个过场而已 —— 你懂的，我不能简单地把货送走，否则我的其他客户会怎样想！我只要求象征性的一点，来维持我的形象。{$gaBA_costVeryLow 星币可以向所有人证明你不需要施舍，然后你就可以上路了。反正我需要在我的仓库里面腾点位置。\"",
+        "translation": "海盗的表情定格在那个有点勉强的微笑上，$HeOrShe瞥了屏幕外的某人，并微微摇了摇头。\n\n\"噢，你真的太顶了，舰长！你说的没错。\" $HeOrShe说道，此刻已经汗流浃背了，\"你把这样的生意带到了咱们共享的星域里那卑微的另一端，我很感谢。赎金？走个过场而已 —— 你懂的，我不能简单地把货送走，否则我的其他客户会怎样想！我只要求象征性的一点，来维持我的形象。$gaBA_costVeryLow 星币可以向所有人证明你不需要施舍，然后你就可以上路了。反正我需要在我的仓库里面腾点位置。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：06595"
     },
@@ -68623,7 +68623,7 @@
     {
         "key": "rules.csv#gaDHOhookStart$text",
         "original": "As your $shipOrFleet trades pings with local traffic control, your comms officer calls for your attention. \"$PlayerSirOrMadam, there's a message for you. It was stored in the comm network until our transponder code was registered to the local authorities.\"",
-        "translation": "当你的$shipOrFleet与当地交通管制系统传输信息时，通讯军官向你请求指示。\"$PlayerSirOrMadam，有{一条给您的讯息}。它一直存储在本地的通讯网络内直到我们在地方当局登记的应答器代码激活了它。\"",
+        "translation": "当你的$shipOrFleet与当地交通管制系统传输信息时，通讯军官向你请求指示。\"$PlayerSirOrMadam，有一条给您的讯息。它一直存储在本地的通讯网络内直到我们在地方当局登记的应答器代码激活了它。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：11533"
     },
@@ -69316,7 +69316,7 @@
     {
         "key": "rules.csv#gaDHOvisitElekAltIntroBusiness$options",
         "original": "gaDHO_visitElekAltTransferData:Transfer the data recovered from the sensor array\ngaDHO_visitElekAltIntroBusiness100k:\"That's not enough. Make it 100k.\"",
-        "translation": "gaDHO_visitElekAltTransferData:传输从传感器阵列中恢复的数据\ngaDHO_visitElekAltIntroBusiness100k:\"不够，要 100,000}。\"",
+        "translation": "gaDHO_visitElekAltTransferData:传输从传感器阵列中恢复的数据\ngaDHO_visitElekAltIntroBusiness100k:\"不够，要 100,000。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：11795"
     },
@@ -69337,7 +69337,7 @@
     {
         "key": "rules.csv#gaDHOvisitElekAltIntroBusiness100k$options",
         "original": "gaDHO_visitElekAltTransferData:Transfer the data recovered from the sensor array\ngaDHO_visitElekAltIntroPiracy:\"100k or I walk.\"",
-        "translation": "gaDHO_visitElekAltTransferData:传输从传感器阵列中恢复的数据\ngaDHO_visitElekAltIntroPiracy:\"100,000}，否则我就走人。\"",
+        "translation": "gaDHO_visitElekAltTransferData:传输从传感器阵列中恢复的数据\ngaDHO_visitElekAltIntroPiracy:\"100,000，否则我就走人。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：11796"
     },
@@ -69505,7 +69505,7 @@
     {
         "key": "rules.csv#gaDHOvisitElekAltPayment100k$text",
         "original": "\"That's sheer piracy! I'll offer 75,000 and not a credit more, $playerSirOrMadam,\" he says, growing heated.\n\n\"This petty haggling is beneath the station of a respected academician such as myself.\"",
-        "translation": "\"这简直是海盗行径！我最多就给你 75,000}，不可能再多半个星币，$playerSirOrMadam。\" 他激动地说道。\n\n\"这种斤斤计较的讨价还价，实在有损我这样一位受人尊敬的院士的身份。\"",
+        "translation": "\"这简直是海盗行径！我最多就给你 75,000，不可能再多半个星币，$playerSirOrMadam。\" 他激动地说道。\n\n\"这种斤斤计较的讨价还价，实在有损我这样一位受人尊敬的院士的身份。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：11815"
     },
@@ -69932,7 +69932,7 @@
     {
         "key": "rules.csv#gaDHOvisitElekAskPatron3$text",
         "original": "Something breaks in his expression.\n\n\"Zunya Glamor-Rotanev, the Director of Special Acquisitions for the Tri-Tachyon corporation, in fact, is the patron of my project. She is a woman of great vision, far greater than I would have expected from such a lofty position in an ostensibly profit-driven enterprise.\"\n\n\"By revealing this to you, captain, I am trusting in your discretion,\" he says with a solemn nod.",
-        "translation": "他神色骤变。\n\n\"Zunya Glamor-Rotanev}，速子科技的特殊采购部总监，其实是她在赞助我的项目。她是一位极具远见的女性，远超我对这样一家表面以盈利为导向的企业中居高位者的预期。\"\n\n\"我把这些知道的透露给你，舰长，就是相信你会守口如瓶。\" 他说道，郑重其事地点了头。",
+        "translation": "他神色骤变。\n\n\"Zunya Glamor-Rotanev，速子科技的特殊采购部总监，其实是她在赞助我的项目。她是一位极具远见的女性，远超我对这样一家表面以盈利为导向的企业中居高位者的预期。\"\n\n\"我把这些知道的透露给你，舰长，就是相信你会守口如瓶。\" 他说道，郑重其事地点了头。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：11593"
     },
@@ -72060,7 +72060,7 @@
     {
         "key": "rules.csv#gaFCAskAroundKapteynBarMore$text",
         "original": "$gaFC_KBAHeOrShe sighs. \"Maybe. Look, this is a business. It's ... I'll need something more if I'm going to tell you this. $gaFC_kapteynBarBribeCost credits.\"\n\n$gaFC_KBAHeOrShe taps at $gaFC_KBAhisOrHer datapad and holds it out for you to confirm the transaction with your own.",
-        "translation": "$gaFC_KBAHeOrShe叹了一口气。\"也许吧。听着，这是一笔交易，这是...如果你想从我这得到更多情报，那就给我更多报酬，{$gaFC_kapteynBarBribeCost 星币。\"\n\n$gaFC_KBAHeOrShe点击了一下$gaFC_KBAhisOrHer的数据平板，并将它转向你，让你确认汇款细节。",
+        "translation": "$gaFC_KBAHeOrShe叹了一口气。\"也许吧。听着，这是一笔交易，这是...如果你想从我这得到更多情报，那就给我更多报酬，$gaFC_kapteynBarBribeCost 星币。\"\n\n$gaFC_KBAHeOrShe点击了一下$gaFC_KBAhisOrHer的数据平板，并将它转向你，让你确认汇款细节。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：04939"
     },
@@ -72368,7 +72368,7 @@
     {
         "key": "rules.csv#gaFCFikenhildAdonyaB2$text",
         "original": "\"Ah,\" Adonya looks rather pleased now, \"You fancy spies with your titles and gadgets didn't figure her out?\" She laughs, \"And now you've got to ask an old woman for help? Oh don't worry,\" she says, setting her tea down, \"I'll tell you, captain.\"\n \n\"Elissa Zal. Such a nice girl. Could have been the best thing that ever happened to Scylla. But,\" she shakes her head, \"an offer from the Galatia Academy came first. Full scholarship from the office of the Provost. Sikar was thrilled; his little scientist got the chance he never had.\"\n\nShe trails off, with a sad look.",
-        "translation": "\"啊，你们这些有一堆酷炫称号和厉害玩意儿的大间谍们，居然还没搞清那是谁？\" Adonya 乐了，她揶揄着放下了茶，\"现在你还得找个老太太帮忙？放心吧舰长，我都会告诉你的。\"\n\n\"Elissa Zal}，真是个好姑娘。她本来会是 Scylla 一辈子的朋友。但，\" 她摇了摇头，\" Galatia 学院先发来了录取通知。由院长提供全额奖学金。Sikar 当时激动得要命，他家的小科学家得到了他从未有过的机会。\"\n\n她的话音渐低，点点悲伤溢于言表。",
+        "translation": "\"啊，你们这些有一堆酷炫称号和厉害玩意儿的大间谍们，居然还没搞清那是谁？\" Adonya 乐了，她揶揄着放下了茶，\"现在你还得找个老太太帮忙？放心吧舰长，我都会告诉你的。\"\n\n\"Elissa Zal，真是个好姑娘。她本来会是 Scylla 一辈子的朋友。但，\" 她摇了摇头，\" Galatia 学院先发来了录取通知。由院长提供全额奖学金。Sikar 当时激动得要命，他家的小科学家得到了他从未有过的机会。\"\n\n她的话音渐低，点点悲伤溢于言表。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：04630"
     },
@@ -73649,7 +73649,7 @@
     {
         "key": "rules.csv#gaFCFikenhildVisit_stageA$text",
         "original": "Descending through pillars of stormcloud over sparkling seas, your shuttle glides toward 'Kay-arco', the cosmopolitan megapolis-arcology of Fikenhild. Dampers dull the shock of atmospheric entry to a whisper as you review Baird's list of Coureuse's associates, starting with the first entry.\n\nAdonya Coureuse is noted as a surviving parent, and lives in a pensioners' quarter.\n\nIt seems reasonable to start with her.",
-        "translation": "在波光粼粼的海面上，你的穿梭机穿过风暴云柱后开始下降，航向了 \"Kay 生态圈\" —— Fikenhild 的巨型生态理想城。你开始回顾 Baird 给出的与 Coureuse 有关联的人的名单，穿梭机上的阻尼力场将进入大气层的噪音减小到了耳语一般的程度。\n\nAdonya Coureuse}被标记为调查目标依然在世的家人，对方住在一个退休人员区。\n\n从她开始调查似乎不错。",
+        "translation": "在波光粼粼的海面上，你的穿梭机穿过风暴云柱后开始下降，航向了 \"Kay 生态圈\" —— Fikenhild 的巨型生态理想城。你开始回顾 Baird 给出的与 Coureuse 有关联的人的名单，穿梭机上的阻尼力场将进入大气层的噪音减小到了耳语一般的程度。\n\nAdonya Coureuse被标记为调查目标依然在世的家人，对方住在一个退休人员区。\n\n从她开始调查似乎不错。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：04567"
     },
@@ -73663,7 +73663,7 @@
     {
         "key": "rules.csv#gaFCFikenhildVisit_stageB$text",
         "original": "You review Baird's list of Coureuse's associates on Fikenhild. \n\nBione Lata is tagged as 'childhood friend', and lives in an exurb community. \n\nPerhaps she knows something more of Scylla Coureuse's personal connections from her early life. At the very least any other agent following similar leads would have had to have contacted Bione.",
-        "translation": "你开始回顾 Baird 给出的与 Coureuse 有关联并住在 Fikenhild 上的人的名单。\n\nBione Lata}是目标的一位 \"儿时玩伴\"，住在一个远郊社区。\n\n也许她对 Scylla Coureuse 早期的个人交际网络了解得更多。至少任何其他顺着类似线索进行追查的特工都应该联系过 Bione。",
+        "translation": "你开始回顾 Baird 给出的与 Coureuse 有关联并住在 Fikenhild 上的人的名单。\n\nBione Lata是目标的一位 \"儿时玩伴\"，住在一个远郊社区。\n\n也许她对 Scylla Coureuse 早期的个人交际网络了解得更多。至少任何其他顺着类似线索进行追查的特工都应该联系过 Bione。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：04568"
     },
@@ -74237,7 +74237,7 @@
     {
         "key": "rules.csv#gaFCKapteynBossBribeStart$text",
         "original": "The pirate boss leans forward. \"You have my attention, good captain.\"\n\n\"If you could come up with... let's say $gaFC_kapteynBribeCost reasons why I should help you out, it might be that I'd be so inclined.\"",
-        "translation": "海盗头子稍微往前倾了倾身子。\"你成功地吸引了我的注意力，明事理的舰长。\"\n\n\"如果你能支付...嗯，{$gaFC_kapteynBribeCost 星币，我就可以帮你 —— 并且十分愿意这么做。\"",
+        "translation": "海盗头子稍微往前倾了倾身子。\"你成功地吸引了我的注意力，明事理的舰长。\"\n\n\"如果你能支付...嗯，$gaFC_kapteynBribeCost 星币，我就可以帮你 —— 并且十分愿意这么做。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：04900"
     },
@@ -75217,7 +75217,7 @@
     {
         "key": "rules.csv#gaFCQuestionBioneElissaZal$text",
         "original": "Elissa Zal. This name is a new connection. You make a quick note on your TriPad.",
-        "translation": "Elissa Zal}，这个名字是新的线索，你在 TriPad 上迅速记下了这些信息。",
+        "translation": "Elissa Zal，这个名字是新的线索，你在 TriPad 上迅速记下了这些信息。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：04642"
     },
@@ -77296,7 +77296,7 @@
     {
         "key": "rules.csv#gaIntro2returnSeb7$text",
         "original": "\"Um.\" Sebestyen turns a new shade of red. \"Of course I don't, uh, I wouldn't use such a strong word with regard to... how about that reward for recovering the data core? $gaIntro2_credits credits, wasn't it?\" \n\nHe starts tapping desperately at his interface.",
-        "translation": "\"呃。\" Sebestyen 尴尬得脸红起来。\"我当然不会，呃，我不会用这么强烈的词来形容...让我们谈谈恢复数据核心的奖励怎么样？{$gaIntro2_credits 星币，对吧？\"\n\n他开始拼命敲击自己的操作界面。",
+        "translation": "\"呃。\" Sebestyen 尴尬得脸红起来。\"我当然不会，呃，我不会用这么强烈的词来形容...让我们谈谈恢复数据核心的奖励怎么样？$gaIntro2_credits 星币，对吧？\"\n\n他开始拼命敲击自己的操作界面。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：06765"
     },
@@ -77394,7 +77394,7 @@
     {
         "key": "rules.csv#gaIntro2start2$text",
         "original": "Your sensors officer activates the audio output: a garbled loop, wailing in and out of coherence. A recorded voice? \n\n\"The transmitter must be damaged. But with a little work,\" a hint of pride enters their voice, \"There.\"\n\n\"-ment of the Galatia Academy. If found, I implore you to return the data core to the academy for a reward of 18,000 credits authorized by Provost Tomas Kallichore. Message will repeat.\"",
-        "translation": "传感器技官开启音频输出：一段无法辨识的杂音在循环播放，其中夹杂着断断续续的啸叫声。似乎是一段录音？\n\n\"发射器肯定损坏了，但只要这样稍微操作一下...\" 技官解释的语调带着一丝自豪，\"走你。\"\n\n\"—— Galatia 学院}。若有人发现此物，恳请将数据核心归还学院，可获得由院长 Tomas Kallichore 授权的 18,000 星币酬金。信息将重复播放。\"",
+        "translation": "传感器技官开启音频输出：一段无法辨识的杂音在循环播放，其中夹杂着断断续续的啸叫声。似乎是一段录音？\n\n\"发射器肯定损坏了，但只要这样稍微操作一下...\" 技官解释的语调带着一丝自豪，\"走你。\"\n\n\"—— Galatia 学院。若有人发现此物，恳请将数据核心归还学院，可获得由院长 Tomas Kallichore 授权的 18,000 星币酬金。信息将重复播放。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：06730"
     },
@@ -80110,7 +80110,7 @@
     {
         "key": "rules.csv#gaOpCanAccept$text",
         "original": "You have $player.fuel fuel, $player.supplies supplies, and $player.machinery units of heavy machinery.",
-        "translation": "你有 $player.fuel 单位燃料，{$player.supplies 单位补给和 $player.machinery 单位重型机械。",
+        "translation": "你有 $player.fuel 单位燃料，$player.supplies 单位补给和 $player.machinery 单位重型机械。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：06534"
     },
@@ -80124,7 +80124,7 @@
     {
         "key": "rules.csv#gaOpCanNotAccept$text",
         "original": "You only have $player.fuel fuel, $player.supplies supplies, and $player.machinery units of heavy machinery - not enough to accede to the core's demands.",
-        "translation": "你只有 $player.fuel 单位燃料，{$player.supplies 单位补给和 $player.machinery 单位重型机械。不足以满足 AI 核心的要求。",
+        "translation": "你只有 $player.fuel 单位燃料，$player.supplies 单位补给和 $player.machinery 单位重型机械。不足以满足 AI 核心的要求。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：06535"
     },
@@ -80243,7 +80243,7 @@
     {
         "key": "rules.csv#gaOpMissionText$text",
         "original": "Sebestyen quickly skims his datapad. \"This one is pretty standard, it's just... well, the research outpost on $gaOp_planetName is pretty remote I guess? That's why the $gaOp_department Department wants a, uh, an expert like you to handle transport.\"\n\n\"Yes, so $gaOp_planetName is in the $gaOp_systemName system, about $gaOp_dist light-years away.\" The academician pauses for a moment, thinking about just how far away this is.\n\n\"Um. Right, you just need to drop off the half dozen or so researchers. They have budget for, oh, $gaOp_reward credits as payment. What do you think?\"",
-        "translation": "Sebestyen 迅速浏览了他的数据平板。\"这个很常规，只是...嗯，我估计 $gaOp_planetName 上的研究前哨站大概相当远？这就是为什么 $gaOp_department 部门需要一个，嗯，像你这样的专家来负责运送。\"\n\n\"是的，所以 $gaOp_planetName 是在 $gaOp_systemName 星系内，大约 $gaOp_dist 光年开外。\"院士停顿了一会，思考这到底有多远。\n\n\"嗯。好的，你只需要把大概五六个研究员送到那。预算提供了...噢，{$gaOp_reward 星币作为报酬，你觉得如何？\"",
+        "translation": "Sebestyen 迅速浏览了他的数据平板。\"这个很常规，只是...嗯，我估计 $gaOp_planetName 上的研究前哨站大概相当远？这就是为什么 $gaOp_department 部门需要一个，嗯，像你这样的专家来负责运送。\"\n\n\"是的，所以 $gaOp_planetName 是在 $gaOp_systemName 星系内，大约 $gaOp_dist 光年开外。\"院士停顿了一会，思考这到底有多远。\n\n\"嗯。好的，你只需要把大概五六个研究员送到那。预算提供了...噢，$gaOp_reward 星币作为报酬，你觉得如何？\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：06497"
     },
@@ -80712,7 +80712,7 @@
     {
         "key": "rules.csv#gaOpPlanetRogueAINegotiate2$text",
         "original": "You glance through the list of demands sent by the AI: A small transport shuttle, a few varieties of maintenance drones. $gaOp_supplies units of supplies, $gaOp_machinery units of heavy machinery, and $gaOp_fuel units of antimatter fuel. This type of shuttle can't make hyperspace, but there's no telling what this AI could do with this list of demands.",
-        "translation": "你扫了一眼 AI 送过来的要求清单：一台小型运输穿梭机，几种不同的维护无人机。{$gaOp_supplies 单位补给，{$gaOp_machinery 单位重型机械，还有 $gaOp_fuel 单位反物质燃料。这种类型的穿梭机不能进入超空间，但不知道 AI 能用这个清单上的东西做什么。",
+        "translation": "你扫了一眼 AI 送过来的要求清单：一台小型运输穿梭机，几种不同的维护无人机。$gaOp_supplies 单位补给，$gaOp_machinery 单位重型机械，还有 $gaOp_fuel 单位反物质燃料。这种类型的穿梭机不能进入超空间，但不知道 AI 能用这个清单上的东西做什么。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：06532"
     },
@@ -82364,7 +82364,7 @@
     {
         "key": "rules.csv#gaPZ_calHamatsu4$text",
         "original": "A hyperspace nav overlay appears, \"Hybrasil is here. The Hamatsu fueled up and planned to travel to $gaPZ_relaySystem. Whether they made it, I don't know. Outer Fringe, no hypercomm coverage. They could have changed course. That rad-addled Tri-Tach engineer was tight-lipped about her intentions and ensured that the contract had my captain bound to follow changes in flight plan by her order.\"\n\nIbrahim swipes the display away, and it is replaced by a schematic of the Hamatsu, with certain additions to the drive field inductors highlighted. \"These are the modifications she had done. If we're agreed that you'll find the Hamatsu for me, captain... \"\n\nShe looks to you, waiting for an answer.",
-        "translation": "一份超空间导航数据出现了：\"Hybrasil 星系在这里，Hamatsu 号已经加满了燃料，计划前往 $gaPZ_relaySystem}。我不知道他们是否去了那里，因为那是边缘星区，没有通讯网络覆盖。他们可能中途改变了路线。那个脑袋像被辐射烤坏了的速子工程师对她的意图守口如瓶，但我们的合同确保了舰长必须按照她的命令，随时进行航行计划的变更。\"\n\nIbrahim 将显示出的地图移走，取而代之的是 Hamatsu 号的示意图，驱动场感应器上做出的改动已经被高亮标记了出来。\"这些就是她所做的改装。帮我找回 Hamatsu 号，舰长，拜托了...\"\n\n她看着你，等着你的回答。",
+        "translation": "一份超空间导航数据出现了：\"Hybrasil 星系在这里，Hamatsu 号已经加满了燃料，计划前往 $gaPZ_relaySystem。我不知道他们是否去了那里，因为那是边缘星区，没有通讯网络覆盖。他们可能中途改变了路线。那个脑袋像被辐射烤坏了的速子工程师对她的意图守口如瓶，但我们的合同确保了舰长必须按照她的命令，随时进行航行计划的变更。\"\n\nIbrahim 将显示出的地图移走，取而代之的是 Hamatsu 号的示意图，驱动场感应器上做出的改动已经被高亮标记了出来。\"这些就是她所做的改装。帮我找回 Hamatsu 号，舰长，拜托了...\"\n\n她看着你，等着你的回答。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：05235"
     },
@@ -83876,7 +83876,7 @@
     {
         "key": "rules.csv#gaPZ_returnArroyo3$text",
         "original": "\"They didn't want to be followed,\" says Arroyo, looking somewhere off-comms, \"I would assume the flight plan logged with the port authority is worthless. Someone has to know something though. Hmm.\" Data scrolls on his desk display.\n\n\"The Hamatsu is owned by one Callisto Ibrahim.\" he looks up at you, \"Heard of her? No? Bit of a reputation. My former partner hired her once a while back. She lied up and down on her credentials,\" he shrugs. \"But it worked out. Respect the con. Anyway, she's operating a few small fleets out of Agreus in the Arcadia system these days.\"\n\nArroyo's eye twitches in a certain way and the display records disappear.",
-        "translation": "\"但是这至少意味着他们不想被人跟踪，\" Arroyo 看了看通讯画面以外的某处，数据在他桌面的投影仪上滚动着，\"我猜港务局记录的航行计划在这方面给不了我们帮助。总得有人知道些什么，嗯...\"\n\n\"Hamatsu 号的主人叫 Callisto Ibrahim}。\" 他抬头看着你，\"听说过她吗？没有？其实她还有点名气，我以前的合伙人雇过她。她的证书从头到尾都是谎言...\" 他耸耸肩，\"但你得承认这很有用。不管怎么说，她最近在 Arcadia 星系的 Agreus 运营着几支小舰队。\"\n\nArroyo 的眼角抽了抽，他面前的资料记录消失了。",
+        "translation": "\"但是这至少意味着他们不想被人跟踪，\" Arroyo 看了看通讯画面以外的某处，数据在他桌面的投影仪上滚动着，\"我猜港务局记录的航行计划在这方面给不了我们帮助。总得有人知道些什么，嗯...\"\n\n\"Hamatsu 号的主人叫 Callisto Ibrahim。\" 他抬头看着你，\"听说过她吗？没有？其实她还有点名气，我以前的合伙人雇过她。她的证书从头到尾都是谎言...\" 他耸耸肩，\"但你得承认这很有用。不管怎么说，她最近在 Arcadia 星系的 Agreus 运营着几支小舰队。\"\n\nArroyo 的眼角抽了抽，他面前的资料记录消失了。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：05203"
     },
@@ -85388,7 +85388,7 @@
     {
         "key": "rules.csv#gaRH_noHamatsu1$text",
         "original": "\"Of course! The Hamatsu was my life for many cycles.\"\n\n\"Kelise Astraia? Got what was coming. She knew the risks, and was fool enough not to play it safe when compounding those risks.\" Ibrahim curls her lip, \"People like her get good spacers killed.\" She pauses, \"I'm already trying to forget about her.\"\n\n\"So. Captain. Want a job? I'd like the Hamatsu back. Fix it up, give it a new life. Stars beyond, there's a ship that deserves a second chance. I have no idea how I'm supposed to get a salvage vessel into this half-baked jump-point you described, so it's gonna be up to you.\" \n\nShe looks you over again, with that assessors sweep, \"I'll make it worthwhile. Call it 100,000 credits for the hull, in any state.\"",
-        "translation": "\"当然了！Hamatsu 号陪伴了我许多年。\"\n\n\"至于 Kelise Astraia？她活该。她知道风险有多大，但在考虑这些风险时，她太笨了，没有谨慎行事。\" Ibrahim 噘着嘴，似乎很不满。\"像她这样的人会害死很多优秀的太空船员。\"她停顿了一下，\"我已经在尝试忘掉她了。\"\n\n\"所以，舰长，想要再来一份工作吗？我想取回 Hamatsu 号，修好它，给它一次新生 —— 繁星在上，这艘船值得 —— 但是我不知道该怎么让救援船进入你说的这个未成型的跳跃点，所以这得靠你了。\"\n\n她又看向了你，带着评估一般的目光：\"这次任务的酬劳不会让你失望的，{100,000 星币应该足够把这艘船带回来了。\"",
+        "translation": "\"当然了！Hamatsu 号陪伴了我许多年。\"\n\n\"至于 Kelise Astraia？她活该。她知道风险有多大，但在考虑这些风险时，她太笨了，没有谨慎行事。\" Ibrahim 噘着嘴，似乎很不满。\"像她这样的人会害死很多优秀的太空船员。\"她停顿了一下，\"我已经在尝试忘掉她了。\"\n\n\"所以，舰长，想要再来一份工作吗？我想取回 Hamatsu 号，修好它，给它一次新生 —— 繁星在上，这艘船值得 —— 但是我不知道该怎么让救援船进入你说的这个未成型的跳跃点，所以这得靠你了。\"\n\n她又看向了你，带着评估一般的目光：\"这次任务的酬劳不会让你失望的，100,000 星币应该足够把这艘船带回来了。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：05280"
     },
@@ -86060,7 +86060,7 @@
     {
         "key": "rules.csv#gaRRPirateConfront$text",
         "original": "The pirate $personLastName reels back a half-step, looking hurt. \"That wasn't- captain, captain. Are you new to this? That must be it.\" The pirate produces a long, wheezing sigh.\n\n\"I can see you're just going to make trouble over this. It isn't my job to educate you in how the world works out here, and if this is how you act, you're going to have a,\" $heOrShe looks you over, and sneers, \"-a long, painful education.\"\n\n\"So. I give up. Let it be $gaRR_costNormal credits then, I don't care. Take this screeching egg-head away, I beg you.\"",
-        "translation": "海盗 $personLastName 向后退了半步，一副很受伤的样子。\"唉不是...舰长，舰长啊，您是头一回干这事吗？我猜肯定是这样。\" 海盗故意长长地叹了口气。\n\n\"看得出来，你迟早得因此惹上麻烦。我没空教你这里的行事准则，并且要是你以后还是这种作风的话...\" $heOrShe望着你，冷笑道，\"那你估计还得被痛苦地教育个挺长时间的。\"\n\n\"算了，我认了。{$gaRR_costNormal 星币就行，我无所谓了。赶紧把这个叽喳怪叫的秃头领走吧，我可谢谢您了。\"",
+        "translation": "海盗 $personLastName 向后退了半步，一副很受伤的样子。\"唉不是...舰长，舰长啊，您是头一回干这事吗？我猜肯定是这样。\" 海盗故意长长地叹了口气。\n\n\"看得出来，你迟早得因此惹上麻烦。我没空教你这里的行事准则，并且要是你以后还是这种作风的话...\" $heOrShe望着你，冷笑道，\"那你估计还得被痛苦地教育个挺长时间的。\"\n\n\"算了，我认了。$gaRR_costNormal 星币就行，我无所谓了。赶紧把这个叽喳怪叫的秃头领走吧，我可谢谢您了。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：06674"
     },
@@ -86501,7 +86501,7 @@
     {
         "key": "rules.csv#gaTJMissionText5$text",
         "original": "Sebestyen re-reads his datapad with a concerned look, then adds \"There's... a way to get back to hyperspace without using a jump-point. It might be useful.\" \n\nHe looks up at you, perhaps wondering if you'll think him insane, \"It's not a joke. Before the Hegemony arrested so many of our top hyperspace researchers after the, ah, big incident, one of them - Academician Scylla Coureuse - was working on this theory, and we were very close to finding an application for a sort of Transverse Jump which could move a ship directly to hyperspace from normal-space.\" \n\nHe puts down the datapad, looking worried, \"Theoretically.\"",
-        "translation": "Sebestyen 焦虑地又重新看了看他的数据平板，然后补充道，\"其实还有一种方法，可以不通过跳跃点就能返回超空间，可能会有用。\"\n\n他抬头看着你，猜测着这个点子会不会让你觉得他很疯狂。\"我真没开玩笑。在之前的那场... 呃... 大事故中，霸主 逮捕了我们许多的顶尖超空间研究员。{Scylla Coureuse 院士就在其中，她当时正在研究一种理论，并差点能把一种类似于{横轴跳跃}的理论付诸于应用了。这种方法可以让舰船从正常空间直接进入到超空间。\"\n\n他放下数据平板，忧心忡忡地说道：\"理论上是可行的。\"",
+        "translation": "Sebestyen 焦虑地又重新看了看他的数据平板，然后补充道，\"其实还有一种方法，可以不通过跳跃点就能返回超空间，可能会有用。\"\n\n他抬头看着你，猜测着这个点子会不会让你觉得他很疯狂。\"我真没开玩笑。在之前的那场... 呃... 大事故中，霸主 逮捕了我们许多的顶尖超空间研究员。Scylla Coureuse 院士就在其中，她当时正在研究一种理论，并差点能把一种类似于横轴跳跃的理论付诸于应用了。这种方法可以让舰船从正常空间直接进入到超空间。\"\n\n他放下数据平板，忧心忡忡地说道：\"理论上是可行的。\"",
         "stage": 0,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：06698"
     },
@@ -86634,7 +86634,7 @@
     {
         "key": "rules.csv#gaTJPlanetContact3$text",
         "original": "A space ops team ushers the freed academician into a debriefing chamber. \"Captain,\" $gaTJ_heOrShe says with panic in $gaTJ_hisOrHer eyes, \"There's no time. They got a signal out before the comms went down. I've got this,\" $gaTJ_heOrShe fumbles with a pouch on $gaTJ_hisOrHer vacuum rig, pulling out the datachip from earlier.\n\n\"It's a software patch. Roots and modifies hyperdrive field software. Then, on command, you can engage Transverse Jump. Jump from normal to hyperspace,\" a manic gleam comes into $gaTJ_researcherName's eyes, \"Anywhere.\"",
-        "translation": "一支太空行动小组将逃出生天的院士领进了一间简报室。\"舰长。\" $gaTJ_heOrShe说道，眼里充满了惊慌，\"我们的时间不多了，他们在通讯被瘫痪之前就发出了一道警报。不过我拿到了这个。\" $gaTJ_heOrShe从太空服上的一个小兜里摸出一张数据芯片，正是$gaTJ_heOrShe之前提到的那张。\n\n\"这里面是一个软件补丁，可以破解并修改超空间驱动场的控制程序。之后，你就可以随时下令，使用{横轴跳跃}从普通空间跳入超空间。\" $gaTJ_researcherName 的眼中闪过一丝按耐不住的兴奋，\"在任何地方都可以。\"",
+        "translation": "一支太空行动小组将逃出生天的院士领进了一间简报室。\"舰长。\" $gaTJ_heOrShe说道，眼里充满了惊慌，\"我们的时间不多了，他们在通讯被瘫痪之前就发出了一道警报。不过我拿到了这个。\" $gaTJ_heOrShe从太空服上的一个小兜里摸出一张数据芯片，正是$gaTJ_heOrShe之前提到的那张。\n\n\"这里面是一个软件补丁，可以破解并修改超空间驱动场的控制程序。之后，你就可以随时下令，使用横轴跳跃从普通空间跳入超空间。\" $gaTJ_researcherName 的眼中闪过一丝按耐不住的兴奋，\"在任何地方都可以。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：06712"
     },
@@ -86676,7 +86676,7 @@
     {
         "key": "rules.csv#gaTJPlanetContactHaveTJ$text",
         "original": "\"You... what?\" $gaTJ_researcherName looks at you, confused. \"I've heard rumors. Just spacers' stories, I thought. There's no way you could tune the hyperdrive field that accurately on manual control. And if you made one mistake...\" \n\n$gaTJ_HeOrShe shakes $gaTJ_hisOrHer head, forlorn in the conclusion that $gaTJ_heOrShe has been rescued by a captain whose primary reactor is missing some shielding.\n\nYou take the datachip from $gaTJ_researcherName's trembling hand. Provost Baird wants this thing, so she'll get it. You order the academician to be seen to quarters - and watched - as you return to the bridge to decide whether to Transverse Jump directly to hyperspace or deal with the incoming mercs the old-fashioned way.",
-        "translation": "\"你已经...啥？\" $gaTJ_researcherName 一头雾水地看着你。\"我倒是听说过一些类似的传言，但我以为只是些太空佬编的故事罢了。在使用手动控制的情况下，你不可能把超空间驱动场调节得那么精确。但凡有一点误差，你就会...\"\n\n$gaTJ_HeOrShe大摇其头，绝望地认为自己的救命恩人，竟是一位脑子被船上主反应堆的辐射照坏了的疯子。\n\n你从 $gaTJ_researcherName 颤抖的手中接过了数据芯片，既然 Baird 院长想要这东西，那就给她吧。你下令将院士送至宿舍 —— 并对其保持监视 —— 而你回到舰桥，考虑着是应该直接{横轴跳跃}进超空间，还是用老办法来对付那些雇佣兵。",
+        "translation": "\"你已经...啥？\" $gaTJ_researcherName 一头雾水地看着你。\"我倒是听说过一些类似的传言，但我以为只是些太空佬编的故事罢了。在使用手动控制的情况下，你不可能把超空间驱动场调节得那么精确。但凡有一点误差，你就会...\"\n\n$gaTJ_HeOrShe大摇其头，绝望地认为自己的救命恩人，竟是一位脑子被船上主反应堆的辐射照坏了的疯子。\n\n你从 $gaTJ_researcherName 颤抖的手中接过了数据芯片，既然 Baird 院长想要这东西，那就给她吧。你下令将院士送至宿舍 —— 并对其保持监视 —— 而你回到舰桥，考虑着是应该直接横轴跳跃进超空间，还是用老办法来对付那些雇佣兵。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：06715"
     },
@@ -88069,7 +88069,7 @@
     {
         "key": "rules.csv#genericGreetingNeedTOff$text",
         "original": "After a short wait, your connection request is accepted. The $manOrWoman starts to speak, then glances off-screen and closes the connection, leaving you looking at static.\n\nYou realize that you'll need to come back with your transponder turned off before you're able to do business with this person.",
-        "translation": "短暂的等待过后，你的连接请求被接受了。一个$manOrWoman接通了通讯，瞄了一眼屏幕后就切断了连接，丢下你在屏幕前盯着满屏杂讯。\n\n你意识到，要想和这人交易，就得{关闭应答器}再来找$HeOrShe。",
+        "translation": "短暂的等待过后，你的连接请求被接受了。一个$manOrWoman接通了通讯，瞄了一眼屏幕后就切断了连接，丢下你在屏幕前盯着满屏杂讯。\n\n你意识到，要想和这人交易，就得关闭应答器再来找$HeOrShe。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07043"
     },
@@ -88139,7 +88139,7 @@
     {
         "key": "rules.csv#generic_refuseToDealKnownInhospitable$text",
         "original": "After a short wait, your connection request is accepted. $personName looks at you for a while before speaking.\n\n\"And why would someone on the wrong side of $marketName's authorities want to get in touch with me?\"\n\nYou consider that perhaps coming back with your transponder off and without attracting any undue attention might be a better approach.",
-        "translation": "短暂的等待过后，你的连接请求被接受了。$personName 看了你好一会儿才开口说话。\n\n\"为什么会有个和 $marketName 当局作对的人想要和我联系？\"\n\n你考虑到，也许{关闭应答器}，在避免受到任何不必要的注意的情况下回来可能是一个更好的方法。",
+        "translation": "短暂的等待过后，你的连接请求被接受了。$personName 看了你好一会儿才开口说话。\n\n\"为什么会有个和 $marketName 当局作对的人想要和我联系？\"\n\n你考虑到，也许关闭应答器，在避免受到任何不必要的注意的情况下回来可能是一个更好的方法。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00954"
     },
@@ -88230,7 +88230,7 @@
     {
         "key": "rules.csv#gh_deployGateSel$text",
         "original": "The Gate Hauler rests in space, a potent mass jealously cradling its legendary cargo. It awaits final confirmation to deploy the Gate.\n\nAs it happens, the go-code requests telemetry from the Gate Hauler's launch as a pass-key. After several tense seconds, the re-launch telemetry appears to be accepted as valid input, and executive access is granted to your command console.  \n\nFunctionality is limited: Gate deployment can only be targeted broadly at a star system or roughly equivalent celestial structure. The Hauler's programming allows for no fine control and will select its own stable location. The process is irreversible and the order can not be countermanded once given. After deployment, the Gate Hauler will automatically dismantle itself, presumably to become feedstock for the next glorious expansion of the Domain's frontier.\n\nA single word blinks on your command interface. DEPLOY?",
-        "translation": "星门运输舰停驻于深空之中，其庞大的身躯充满妒意地环绕着其传说中的货物。它等待着部署 星门 的最终指示。\n\n在部署过程中，启动程序会需要星门运输舰发射时的遥测数据作为密码。在紧张的几秒过去之后，重新发射时的遥测数据作为可用数据被接收，全权控制权转移到了你的控制台上。\n\n可供你操控的功能有限：星门部署只能大概选定一个星系或类似的天体结构。运输舰的程序不接受微操，会自行选择一个稳定点。这个流程不可逆，指示给出便不能再撤回。部署之后，星门运输舰会自行拆解，大概是为了 人之领 伟大边境的新一波扩张提供原材料。\n\n你的控制台上闪烁着一个词语。{部署？",
+        "translation": "星门运输舰停驻于深空之中，其庞大的身躯充满妒意地环绕着其传说中的货物。它等待着部署 星门 的最终指示。\n\n在部署过程中，启动程序会需要星门运输舰发射时的遥测数据作为密码。在紧张的几秒过去之后，重新发射时的遥测数据作为可用数据被接收，全权控制权转移到了你的控制台上。\n\n可供你操控的功能有限：星门部署只能大概选定一个星系或类似的天体结构。运输舰的程序不接受微操，会自行选择一个稳定点。这个流程不可逆，指示给出便不能再撤回。部署之后，星门运输舰会自行拆解，大概是为了 人之领 伟大边境的新一波扩张提供原材料。\n\n你的控制台上闪烁着一个词语。部署？",
         "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00325"
     },
@@ -91009,7 +91009,7 @@
     {
         "key": "rules.csv#igr_greetingTOn$text",
         "original": "After a short wait, your connection request is accepted.\n\n$personName looks at you suspiciously.\n\n\"As I'm sure you're aware, I'm currently conducting a highly sensitive investigation, and have no time for idle chatter. Certainly not with someone that's known to be a person of interest.\"\n\nThe slight emphasis on \"known\" gives you the feeling that you might get further if you came into port without broadcasting your identity by turning off your transponder.",
-        "translation": "短暂的等待过后，你的连接请求被接受了。\n\n$personName 用怀疑地目光看着你。\n\n\"我相信你应该清楚，我目前正在负责进行一项非常敏感的调查行动，没有时间闲聊。更何况来的人还是个众所周知的调查嫌疑人。\"\n\n在 众所周知 这四个字上微妙的强调给你一种感觉，如果{关闭你的应答器}隐瞒身份进入港口，事情可能会有更多进展。",
+        "translation": "短暂的等待过后，你的连接请求被接受了。\n\n$personName 用怀疑地目光看着你。\n\n\"我相信你应该清楚，我目前正在负责进行一项非常敏感的调查行动，没有时间闲聊。更何况来的人还是个众所周知的调查嫌疑人。\"\n\n在 众所周知 这四个字上微妙的强调给你一种感觉，如果关闭你的应答器隐瞒身份进入港口，事情可能会有更多进展。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：01057"
     },
@@ -92031,7 +92031,7 @@
     {
         "key": "rules.csv#ise_greetingTOn$text",
         "original": "After a short wait, your connection request is accepted.\n\n$personName looks at you suspiciously.\n\n\"As I'm sure you're aware, I'm currently conducting a highly sensitive investigation, and have no time for idle chatter.\"\n\nYou get the feeling that you might get further if you came into port without broadcasting your identity by turning off your transponder.",
-        "translation": "短暂的等待过后，你的连接请求被接受了。\n\n$personName 用怀疑的目光看着你。\n\n\"我相信你应该清楚，我目前正在负责进行一项非常敏感的调查行动，没有时间和你闲聊。\"\n\n你有种感觉，如果{关闭你的应答器}隐瞒身份进入港口，事情可能会有更多的进展。",
+        "translation": "短暂的等待过后，你的连接请求被接受了。\n\n$personName 用怀疑的目光看着你。\n\n\"我相信你应该清楚，我目前正在负责进行一项非常敏感的调查行动，没有时间和你闲聊。\"\n\n你有种感觉，如果关闭你的应答器隐瞒身份进入港口，事情可能会有更多的进展。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：01049"
     },
@@ -92101,7 +92101,7 @@
     {
         "key": "rules.csv#ise_offerBribeSelNotEnough$text",
         "original": "\"Your interest in the matter is duly noted, but it doesn't sound like you're really ready to help me resolve this misunderstanding. Something more like, oh, $ise_bribeAmountDGS credits? That could facilitate a proper investigation.\"\n\n\"Now I have fascinating reports about you to read over, so come back when you're serious.\"",
-        "translation": "\"我非常理解你对事态的关切，但听上去你似乎还没做好协助我解决这个误会的准备。这还需要大概，嗯，{$ise_bribeAmountDGS 星币左右？才能促成一次合理的调查。\"\n\n\"然后现在我还有一堆关于你的精彩报告要读，所以下次你认真决定要做这件事的时候再来找我。\"",
+        "translation": "\"我非常理解你对事态的关切，但听上去你似乎还没做好协助我解决这个误会的准备。这还需要大概，嗯，$ise_bribeAmountDGS 星币左右？才能促成一次合理的调查。\"\n\n\"然后现在我还有一堆关于你的精彩报告要读，所以下次你认真决定要做这件事的时候再来找我。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：01054"
     },
@@ -92199,7 +92199,7 @@
     {
         "key": "rules.csv#jabrOfferTextBar1$text",
         "original": "The $jabr_manOrWoman looks you over as you approach. After a moment, $jabr_heOrShe seems satisfied and slides a cheap datapad across the table. It displays a personnel file and the schematics of a secure facility.\n\nIn a quiet voice $jabr_heOrShe explains, \"I need an extract of the subject from, ah, unjust confinement $jabr_marketOnOrAt $jabr_marketName, $jabr_dist light-years away. My benefactor offers a payment of $jabr_reward credits to secure the subject's liberation.\" The $jabr_manOrWoman awaits your reply, eyes visible only as two constellations of reflected light.\n\nYou skim the schematics; they're thorough. You estimate that around $jabr_marines marines would be required to carry off this operation. Assaulting $jabr_marketFactionArticle $jabr_marketFaction prison could also have an impact on your reputation; measures can be taken to reduce identifiability, but they can't completely avert official suspicion.",
-        "translation": "当你走近时，这个$jabr_manOrWoman一言不发地打量着你。片刻之后，$jabr_heOrShe似乎觉得你够格了，便把一个廉价的数据平板从桌子那边滑了过来。上面显示着一份个人资料和一个安全设施的结构图。\n\n$jabr_heOrShe轻声解释道：\"我需要一次解救行动，任务对象正被...呃...非法监禁在 $jabr_dist 光年之外的 $jabr_marketName}。我的赞助人可以为此提供 $jabr_reward 星币。\" $jabr_manOrWoman等待你的答复，双眼反射出依稀可见的光芒，犹如星宿。\n\n你扫视了资料，他们调查得很彻底。你估计大约需要 $jabr_marines 名陆战队员才能完成这次任务。袭击 $jabr_marketFactionArticle $jabr_marketFaction 的监狱设施可能会对你的声望造成影响。你可以采取一些措施来避免暴露身份，但这些手段无法完全摆脱官方的怀疑。",
+        "translation": "当你走近时，这个$jabr_manOrWoman一言不发地打量着你。片刻之后，$jabr_heOrShe似乎觉得你够格了，便把一个廉价的数据平板从桌子那边滑了过来。上面显示着一份个人资料和一个安全设施的结构图。\n\n$jabr_heOrShe轻声解释道：\"我需要一次解救行动，任务对象正被...呃...非法监禁在 $jabr_dist 光年之外的 $jabr_marketName。我的赞助人可以为此提供 $jabr_reward 星币。\" $jabr_manOrWoman等待你的答复，双眼反射出依稀可见的光芒，犹如星宿。\n\n你扫视了资料，他们调查得很彻底。你估计大约需要 $jabr_marines 名陆战队员才能完成这次任务。袭击 $jabr_marketFactionArticle $jabr_marketFaction 的监狱设施可能会对你的声望造成影响。你可以采取一些措施来避免暴露身份，但这些手段无法完全摆脱官方的怀疑。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07816"
     },
@@ -92220,7 +92220,7 @@
     {
         "key": "rules.csv#jabrOfferTextContact1$text",
         "original": "\"I would simply like you to extract the subject from confinement on $jabr_marketOnOrAt $jabr_marketName, located $jabr_dist light-years away. Doing it quietly would be preferable, but sometimes these matters escape our control. Try not to offend the $jabr_marketFaction too much; it would draw unwanted attention. Once you liberate the subject, you will receive $jabr_reward credits to your accounts.\"\n\n\"I suspect that they're expecting a break attempt, so I acquired this.\" $HeOrShe taps at a TriPad and your corresponding system receives detailed reports on the troop deployments and infiltration defenses of $jabr_marketName. A quick review suggests that you'd need around $jabr_marines marines to carry off the operation.",
-        "translation": "\"任务是从 $jabr_dist 光年外的 $jabr_marketName 上解救目标。最好能不留痕迹，但这种情况有时我们也没法掌控。尽量不要太得罪了 $jabr_marketFaction}，否则就可能引起不必要的关注。任务目标获释后，{$jabr_reward 星币会被打进你的账户。\"\n\n\"我怀疑他们正在为应对突袭做准备，所以我想办法搞到了这个。\" $HeOrShe按了按 TriPad，你的数据平板上收到了驻军部署以及反渗透措施的详细报告。快速浏览之后你觉得需要 $jabr_marines 名陆战队员才能完成这次任务。",
+        "translation": "\"任务是从 $jabr_dist 光年外的 $jabr_marketName 上解救目标。最好能不留痕迹，但这种情况有时我们也没法掌控。尽量不要太得罪了 $jabr_marketFaction，否则就可能引起不必要的关注。任务目标获释后，$jabr_reward 星币会被打进你的账户。\"\n\n\"我怀疑他们正在为应对突袭做准备，所以我想办法搞到了这个。\" $HeOrShe按了按 TriPad，你的数据平板上收到了驻军部署以及反渗透措施的详细报告。快速浏览之后你觉得需要 $jabr_marines 名陆战队员才能完成这次任务。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07817"
     },
@@ -94341,7 +94341,7 @@
     {
         "key": "rules.csv#lcMakeDealSel$text",
         "original": "\"Ah.\" $HeOrShe folds $hisOrHer hands together, altogether too serene.\n\n\"The Knights of Ludd perform a holy mission to protect the Faithful and, yes, they are eager to demonstrate their faith. However, we should not allow Pride to breed Wrath, yes?\"\n\n\"A compromise, a concordat, could resolve this situation.\"",
-        "translation": "\"啊。\" $HeOrShe将$hisOrHer的双手合十，显得异常平静。\n\n\"卢德骑士团执行着保护信徒的神圣使命，是的，他们渴望展现自己的信仰。然而，我们不应该让 '骄傲' 滋生 '愤怒'，对吗？\"\n\n\"一次妥协，一次{合作}，或许能够解决这个局面。\"",
+        "translation": "\"啊。\" $HeOrShe将$hisOrHer的双手合十，显得异常平静。\n\n\"卢德骑士团执行着保护信徒的神圣使命，是的，他们渴望展现自己的信仰。然而，我们不应该让 '骄傲' 滋生 '愤怒'，对吗？\"\n\n\"一次妥协，一次合作，或许能够解决这个局面。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：10581"
     },
@@ -94964,7 +94964,7 @@
     {
         "key": "rules.csv#lkeChalcedonBarBribeWalk$text",
         "original": "The Mammonite laughs, and calls out to you, almost pleading. \"Wait, wait! 2,000 credits. Final offer. It is charity, almost! Very Luddic!\"",
-        "translation": "玛门之仆大笑起来，几乎是恳求地冲你喊道：\"等等，等等！{2,000 星币}。最终报价。这简直是慈善了！非常有卢德精神！\"",
+        "translation": "玛门之仆大笑起来，几乎是恳求地冲你喊道：\"等等，等等！2,000 星币。最终报价。这简直是慈善了！非常有卢德精神！\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：01978"
     },
@@ -94985,7 +94985,7 @@
     {
         "key": "rules.csv#lkeChalcedonBarBribeWalkB$text",
         "original": "The Mammonite laughs, and calls out to you. \"Wait, wait,\" and stands up to shout for the whole teahouse, \"This one, tough negotiator! Watch out, credits are hidden behind Fortress Shield. No one gets in!\" \n\nOther spaces stare, some murmuring disapproval, others laughing.\n\nThe Mammonite sits, rattling the tea-set, and grins at you. \"2,000 credits. Is spacelane robbery, but I like you.\"",
-        "translation": "玛门之仆笑了起来，对你说：\"等等，等等！\" 他站起来朝着整个茶馆喊道：\"这家伙，砍价一把好手！小心，他把星币藏在堡垒护盾后面。谁都拿不走！\" \n\n其他宇宙民看了过来，一些人喃喃地表达不满，另一些人则大笑。\n\n他坐下，晃动着茶具，冲你咧嘴笑道：\"{2,000 星币}。简直是拦路抢劫，但我欣赏你。\"",
+        "translation": "玛门之仆笑了起来，对你说：\"等等，等等！\" 他站起来朝着整个茶馆喊道：\"这家伙，砍价一把好手！小心，他把星币藏在堡垒护盾后面。谁都拿不走！\" \n\n其他宇宙民看了过来，一些人喃喃地表达不满，另一些人则大笑。\n\n他坐下，晃动着茶具，冲你咧嘴笑道：\"2,000 星币。简直是拦路抢劫，但我欣赏你。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：01979"
     },
@@ -96602,7 +96602,7 @@
     {
         "key": "rules.csv#lkeJaspisStart$text",
         "original": "She closes her eyes and bows her head, hands held together. You would swear she is saying a quiet prayer.\n\nHer blind eyes open, and she looks at you across the comm-link.\n\n\"His name is Jethro Bornanew,\" she says.",
-        "translation": "她闭上眼睛，垂下头颅，双手合十。你发誓，她一定是在无声地默念祈祷。\n\n她睁开自己那失明的双眼，隔着通讯链接看向你。\n\n\"他的名字是 Jethro Bornanew}。\" 她开口道。",
+        "translation": "她闭上眼睛，垂下头颅，双手合十。你发誓，她一定是在无声地默念祈祷。\n\n她睁开自己那失明的双眼，隔着通讯链接看向你。\n\n\"他的名字是 Jethro Bornanew。\" 她开口道。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：01853"
     },
@@ -97071,7 +97071,7 @@
     {
         "key": "rules.csv#lkeMazBarAgentOptBribe$options",
         "original": "lke_mazBarAgentRespBribe:\"6,000 credits, then?\"",
-        "translation": "lke_mazBarAgentRespBribe:\"{6,000 星币，然后呢？\"",
+        "translation": "lke_mazBarAgentRespBribe:\"6,000 星币，然后呢？\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：02237"
     },
@@ -97127,7 +97127,7 @@
     {
         "key": "rules.csv#lkeMazBarAgentRespArchcurate$text",
         "original": "\"Yeah? Well good for Ludd.\" The agent holds up his datapad, which blinks a flash at you for a quick holo to register your 'crime'.\n\n\"Maybe you can pay your fine with all those tithes you Luddies collect from little old grannies. And it is,\" another couple taps, \"5,000 credits.\"",
-        "translation": "\"哦？那卢德可真好。\" 特工举起数据平板，随着一阵闪烁，他迅速地给你拍了一张全息影像，好用来登记你的 '罪行'。\n\n\"或许你可以掏出你们这些卢德佬从可怜的老奶奶们那里收来的什一税，来支付你的罚金。而这个数额是，\" 他又在平板上敲了几下，\"{5,000 星币。\"",
+        "translation": "\"哦？那卢德可真好。\" 特工举起数据平板，随着一阵闪烁，他迅速地给你拍了一张全息影像，好用来登记你的 '罪行'。\n\n\"或许你可以掏出你们这些卢德佬从可怜的老奶奶们那里收来的什一税，来支付你的罚金。而这个数额是，\" 他又在平板上敲了几下，\"5,000 星币。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：02242"
     },
@@ -97351,7 +97351,7 @@
     {
         "key": "rules.csv#lkeMazBarAgentRespSiyavong4$text",
         "original": "Before long, you have the munisec officer silent and near-tears across from you in a booth while you browse local security reports on their datapad using their own login.\n\nYou find exactly what you need - Nile Virens, local Pather strongman. Operates compounds in all the major Luddic population centers.\n\nAfter transferring the information to your own TriPad you toss the officer's datapad across the table. He is too slow to catch it, and it clatters to the ground.",
-        "translation": "没过多久，你们坐进了一个小隔间。你对面的地方安全部的官员正在努力憋住眼泪，而你，拿着这位官员的平板，用着这位官员的账号，浏览着本地安全报告。\n\n你准确无误地找到了你要的东西 —— Nile Virens}，本地左径分子中的铁腕人物。在所有重要的卢德人口中心，都有他经营的院落。\n\n把信息传输到自己的 TriPad 之后，你隔着桌子把这个官员的数据平板丢了过去。他慢了一拍，没能接住，平板摔到地上咔哒作响。",
+        "translation": "没过多久，你们坐进了一个小隔间。你对面的地方安全部的官员正在努力憋住眼泪，而你，拿着这位官员的平板，用着这位官员的账号，浏览着本地安全报告。\n\n你准确无误地找到了你要的东西 —— Nile Virens，本地左径分子中的铁腕人物。在所有重要的卢德人口中心，都有他经营的院落。\n\n把信息传输到自己的 TriPad 之后，你隔着桌子把这个官员的数据平板丢了过去。他慢了一拍，没能接住，平板摔到地上咔哒作响。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：02267"
     },
@@ -97407,7 +97407,7 @@
     {
         "key": "rules.csv#lkeMazBarFineEyeContact$text",
         "original": "His eyes stare with the dumb authority of a machine set to an aggression routine. There is no human connection, no empathy. You can only imagine this as the look given by a gamma AI stripped of its theory of mind in some dim Tri-Tachyon blacksite.\n\n\"The fine,\" he says, \"Is 5,000 credits.\"",
-        "translation": "他的眼神死板而权威，就像一台设定了攻击程序的机器。没有人与人之间的联系，没有同理心。在你的想像中，只有一个身处速子科技秘密空间站，被剥夺了情感模块的 Gamma 级 AI 才能有此等表情。\n\n\"罚款，\" 他说，\"{5,000 星币。\"",
+        "translation": "他的眼神死板而权威，就像一台设定了攻击程序的机器。没有人与人之间的联系，没有同理心。在你的想像中，只有一个身处速子科技秘密空间站，被剥夺了情感模块的 Gamma 级 AI 才能有此等表情。\n\n\"罚款，\" 他说，\"5,000 星币。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：02252"
     },
@@ -98541,7 +98541,7 @@
     {
         "key": "rules.csv#locrlfOfferTextBar2$text",
         "original": "\"These heretics pooled money and bought an old transport, then they left for some fringe system to 'begin anew'. Possibly they're all dead. Forgive me; with Ludd, for all that I know. Nonetheless, a non-believing scavenger was the last to spot them, apparently burning toward... a particular system.\"\n\n$locrlf_HeOrShe reveals $locrlf_hisOrHer cheap datapad.\n\n\"Will you find them? For the Church? Find out what came of them. Bring news back to me, and then I will report to, to the archcurate. I've been provided with funds for the operation, $locrlf_rewardAmount credits. They are yours after you bring back conclusive data on the fate of the heretics.\"",
-        "translation": "\"这帮异端花了笔钱买了艘旧运输船，启程去某个边缘星系 '重新开始' 。他们多半都死了。噢对不起，卢德在上，我就只知道这些。不管如何，最后目击他们的是一位不信教的拾荒者，他们似乎正向着个特定星系一头扎过去。\" \n\n$locrlf_HeOrShe掏出$locrlf_hisOrHer的廉价数据平板。\n\n\"你能帮我找到他们不？就当是为了教会？弄明白他们最后怎么样了，把消息带给我，然后我会转告给大祭司 。我手头有批给这次行动的资金，{$locrlf_rewardAmount 星币。只要你给我带来这帮异端下场的确凿证据，这笔钱就是你的。\" ",
+        "translation": "\"这帮异端花了笔钱买了艘旧运输船，启程去某个边缘星系 '重新开始' 。他们多半都死了。噢对不起，卢德在上，我就只知道这些。不管如何，最后目击他们的是一位不信教的拾荒者，他们似乎正向着个特定星系一头扎过去。\" \n\n$locrlf_HeOrShe掏出$locrlf_hisOrHer的廉价数据平板。\n\n\"你能帮我找到他们不？就当是为了教会？弄明白他们最后怎么样了，把消息带给我，然后我会转告给大祭司 。我手头有批给这次行动的资金，$locrlf_rewardAmount 星币。只要你给我带来这帮异端下场的确凿证据，这笔钱就是你的。\" ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07576"
     },
@@ -98639,7 +98639,7 @@
     {
         "key": "rules.csv#locrlfOfferTextContact2$text",
         "original": "\"These false-believers, heretics, pooled money and bought an old transport, then left for some fringe system to 'begin anew', whatever that means. Possibly they're all dead - forgive me, or with Ludd for all that I know. Nonetheless, a non-believing scavenger was the last to spot them burning toward a particular system.\"\n\n\"Will you find them? For the Church?\"\n\n\"Discover what came of them. Bring news back to me, and then I will report to the archcurate. I've been provided with funds for the operation, $locrlf_rewardAmount credits. It's yours after you bring back news of the heretics.\"",
-        "translation": "\"这帮伪信徒，异端，花了笔钱买了艘旧运输船，启程去某个边缘星系 '重新开始'，也不知他们这么说到底是什么意思。他们多半都死了。噢对不起，卢德在上，我就只知道这些。不管如何，他们最后的目击者是一位不信教的拾荒者，他们似乎正向着个特定星系一头扎过去。\" \n\n\"你能找到他们吗？就当是为了教会？\"\n\n \"弄明白他们最后怎么样了，把消息带给我，然后我会转告给大祭司。我手头有批给这次行动的资金，{$locrlf_rewardAmount 星币 。只要你带来这帮异端的消息，这笔钱就是你的了。\"",
+        "translation": "\"这帮伪信徒，异端，花了笔钱买了艘旧运输船，启程去某个边缘星系 '重新开始'，也不知他们这么说到底是什么意思。他们多半都死了。噢对不起，卢德在上，我就只知道这些。不管如何，他们最后的目击者是一位不信教的拾荒者，他们似乎正向着个特定星系一头扎过去。\" \n\n\"你能找到他们吗？就当是为了教会？\"\n\n \"弄明白他们最后怎么样了，把消息带给我，然后我会转告给大祭司。我手头有批给这次行动的资金，$locrlf_rewardAmount 星币 。只要你带来这帮异端的消息，这笔钱就是你的了。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07584"
     },
@@ -102335,7 +102335,7 @@
     {
         "key": "rules.csv#lppHookCurateInfoDump$text",
         "original": "$HeOrShe clears $hisOrHer throat, then gives a practiced speech: \"Taken together, these shrines form the Pilgrim's Path. It is not merely a linear path through space. Though of course,\" $heOrShe takes a patient tone, \"In secular use the name has been given to the major shipping lanes between Church and Hegemony-controlled volumes.\" \n\nThe curate continues, \"The Pilgrim's Path is a spiritual journey unique to each individual as they explore and discover their faith through our shared teachings, the holy Word gifted to us by the Creator who touched the prophet Ludd. The faithful are encouraged to make a pilgrimage at least once in their life, if they are able.\"",
-        "translation": "$HeOrShe清了清嗓子，开始进行一段熟练的说明。\"如果在太空中画一条线，把这些圣地串在一起，就形成了{朝圣者之路}。对我们来说，它可不仅仅是一条穿过太空的路程。话虽如此...\" $heOrShe慢条斯理地说道，\"在世俗语境中，这个名字常被用来指代来往于教会和霸主控制的星际空间之间的重要航道。\"\n\n祭司继续说下去。\"对每个人来说，{朝圣者之路}是他们独一无二的精神旅程，他们通过我们共同的教义，也就是曾感动先知卢德的造物主赐予我们的圣言，来探索和发现自己的信仰。我们鼓励信众，若有能力的情况下，在他们的一生中至少应当进行一次朝圣之旅。\"",
+        "translation": "$HeOrShe清了清嗓子，开始进行一段熟练的说明。\"如果在太空中画一条线，把这些圣地串在一起，就形成了朝圣者之路。对我们来说，它可不仅仅是一条穿过太空的路程。话虽如此...\" $heOrShe慢条斯理地说道，\"在世俗语境中，这个名字常被用来指代来往于教会和霸主控制的星际空间之间的重要航道。\"\n\n祭司继续说下去。\"对每个人来说，朝圣者之路是他们独一无二的精神旅程，他们通过我们共同的教义，也就是曾感动先知卢德的造物主赐予我们的圣言，来探索和发现自己的信仰。我们鼓励信众，若有能力的情况下，在他们的一生中至少应当进行一次朝圣之旅。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：01227"
     },
@@ -107522,7 +107522,7 @@
     {
         "key": "rules.csv#lptOfferTextBarRich$text",
         "original": "You approach the pilgrim, who smiles and puts $lpt_hisOrHer hands together. From $lpt_hisOrHer confident disposition and quality clothing it is clear that $lpt_heOrShe comes from wealth somewhat at odds with Ludd's ascetic reputation.\n\n\"Blessed day. Captain, I presume?\" $lpt_heOrShe says. \"I wish to arrange transport for myself and my party to the $lpt_visitTargetName - on $lpt_entityName, of course - in the $lpt_systemName. Naturally I shall provide payment. Would $lpt_reward credits be worth a journey of $lpt_dist light-years?\"",
-        "translation": "你靠近了朝圣者，$lpt_hisOrHer微笑着合起了双手。从$lpt_hisOrHer自信的气质和优质的服饰来看，$lpt_hisOrHer显然出身优渥，而这与卢德作为苦修的名声也颇有些格格不入。\n\n\"愿您蒙福。舰长，我猜？\" $lpt_hisOrHer说道，\"我想为我和我的队伍安排一趟去 $lpt_systemName 的 $lpt_entityName 圣地的旅途。当然，我会付钱，{$lpt_reward 星币值得你走 $lpt_dist 光年吗？\"",
+        "translation": "你靠近了朝圣者，$lpt_hisOrHer微笑着合起了双手。从$lpt_hisOrHer自信的气质和优质的服饰来看，$lpt_hisOrHer显然出身优渥，而这与卢德作为苦修的名声也颇有些格格不入。\n\n\"愿您蒙福。舰长，我猜？\" $lpt_hisOrHer说道，\"我想为我和我的队伍安排一趟去 $lpt_systemName 的 $lpt_entityName 圣地的旅途。当然，我会付钱，$lpt_reward 星币值得你走 $lpt_dist 光年吗？\"",
         "stage": 0,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07614"
     },
@@ -108096,7 +108096,7 @@
     {
         "key": "rules.csv#marketPostOpenNoTrade$text",
         "original": "$TheFactionLong $factionIsOrAre $relAdjective towards you, and the port authority refuses your request for docking clearance after you identify yourself.\n\nYou might be able to establish contact with underground parties if you come in with the transponder turned off.",
-        "translation": "鉴于 $TheFactionLong 与你处于 $relAdjective 关系，港务局拒绝了你的停靠许可。\n\n不过你要是{关闭应答器}的话，倒是有可能与这儿的地下组织建立联系。",
+        "translation": "鉴于 $TheFactionLong 与你处于 $relAdjective 关系，港务局拒绝了你的停靠许可。\n\n不过你要是关闭应答器的话，倒是有可能与这儿的地下组织建立联系。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00358"
     },
@@ -108138,7 +108138,7 @@
     {
         "key": "rules.csv#marketPostOpenNoTradeOffOpen$text",
         "original": "$TheFactionLong $factionIsOrAre $relAdjective towards you, and the port authority refuses your request for docking clearance after you identify yourself.\n\nThe refusal is rather perfunctory and you get the impression that turning off your transponder to prevent identification might yield better results.",
-        "translation": "鉴于 $TheFactionLong 与你处于 $relAdjective 关系，港务局拒绝了你的入港许可。\n\n对方拒绝的理由相当敷衍，你觉得只需{关闭你的应答器}就可轻松混入。",
+        "translation": "鉴于 $TheFactionLong 与你处于 $relAdjective 关系，港务局拒绝了你的入港许可。\n\n对方拒绝的理由相当敷衍，你觉得只需关闭你的应答器就可轻松混入。",
         "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00361"
     },
@@ -108439,7 +108439,7 @@
     {
         "key": "rules.csv#mercs_leavingInitial$text",
         "original": "As your $shipOrFleet docks at $entity.name, you receive a high-priority call from one of the mercenary officers in your employment.",
-        "translation": "当你的$shipOrFleet在 $entity.name 停靠时，你收到了来自你的一名雇佣军官的{高优先级通讯请求}。",
+        "translation": "当你的$shipOrFleet在 $entity.name 停靠时，你收到了来自你的一名雇佣军官的高优先级通讯请求。",
         "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：04156"
     },
@@ -108824,7 +108824,7 @@
     {
         "key": "rules.csv#mpm_greetingNeedTOff$text",
         "original": "After a short wait, your connection request is accepted.\n\n\"What? A shipment of $mpm_commodityName? I'm afraid I wouldn't know anyone interested in that sort of thing.\"\n\nOn the balance of things, perhaps waltzing into port without you turning your transponder off in order to get in touch with an underworld figure, wasn't the best idea you've ever had.",
-        "translation": "短暂的等待过后，你的连接请求被接受了。\n\n\"什么？一批 $mpm_commodityName？恐怕我不认识对这种东西感兴趣的人。\"\n\n平心而论，你没有{关闭你的应答器}，就亮着你的身份大摇大摆地进入太空港去和一位黑道人物碰头，这恐怕算不上什么你这辈子最好的主意。",
+        "translation": "短暂的等待过后，你的连接请求被接受了。\n\n\"什么？一批 $mpm_commodityName？恐怕我不认识对这种东西感兴趣的人。\"\n\n平心而论，你没有关闭你的应答器，就亮着你的身份大摇大摆地进入太空港去和一位黑道人物碰头，这恐怕算不上什么你这辈子最好的主意。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00956"
     },
@@ -110952,7 +110952,7 @@
     {
         "key": "rules.csv#pirateStationKingBusinessSel$text",
         "original": "\"So we do, so we do. It is pleasing that you've decided to be civilized about it,\" the pirate puts on a self-satisfied smile.\n\n\"The fringe is dangerous!\" $heOrShe explains, \"And my people hungry. I propose that you provide me with 10% of the gross income of your colony. I shall see that my compatriots, ah, protect your trade lanes and rein in the desperate scavengers who might feel enticed to raid for much-needed supplies.\"",
-        "translation": "\"那就谈，那就谈啊。跟文明人打交道就是让人高兴。\" 海盗挤出一个自满的笑容。\n\n\"边缘星区可危险啦！\" $heOrShe解释道。\"而且我的人可都得吃饭。我提议你分给我你殖民地{总收入的 10%}。我保证我的伙伴们会，呃，保护你的商路并看住那些想通过打劫过活的拾荒者们。",
+        "translation": "\"那就谈，那就谈啊。跟文明人打交道就是让人高兴。\" 海盗挤出一个自满的笑容。\n\n\"边缘星区可危险啦！\" $heOrShe解释道。\"而且我的人可都得吃饭。我提议你分给我你殖民地总收入的 10%。我保证我的伙伴们会，呃，保护你的商路并看住那些想通过打劫过活的拾荒者们。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：10283"
     },
@@ -110987,7 +110987,7 @@
     {
         "key": "rules.csv#pirateStationKingBusinessSelUntrusted$text",
         "original": "\"So we do, so we do.\" The pirate does not smile. \"And yet. You say 'business', but I'm no fool - I've heard of your treachery. Call me a pirate, but I rob and kill honestly.\"\n\n$HeOrShe continues without considering $himOrHerself to have made any kind of contradiction, \"I am also known for my forgiving moods. So I shall offer you a chance to repair your reputation: give me 10% of the gross income from your colony. My compatriots will protect your trade lanes and rein in the desperate scavengers who might feel enticed to raid for much-needed supplies.\"\n\n$HeOrShe puts on a conciliatory grin.",
-        "translation": "\"我们也想，我们也想啊。\" 海盗脸上没有一丝笑容。\"但话说回来。你嘴上说着 '生意'，可是我可不是傻子 —— 我听过你背信弃义的事情了。我是个海盗，但是我至少光明正大地杀人越货。\"\n\n$HeOrShe似乎没有意识到自己的话里的逻辑问题，自顾自地说了下去。\"但我也是有名地宽宏大度，所以我给你个修复你名声的机会：分给我你殖民地{总收入的 10%}。我的伙伴们会保护你的商路并看住那些想通过打劫过活的拾荒者们。\"\n\n$HeOrShe挤出了个微笑来体现自己的愿意和解的诚意。",
+        "translation": "\"我们也想，我们也想啊。\" 海盗脸上没有一丝笑容。\"但话说回来。你嘴上说着 '生意'，可是我可不是傻子 —— 我听过你背信弃义的事情了。我是个海盗，但是我至少光明正大地杀人越货。\"\n\n$HeOrShe似乎没有意识到自己的话里的逻辑问题，自顾自地说了下去。\"但我也是有名地宽宏大度，所以我给你个修复你名声的机会：分给我你殖民地总收入的 10%。我的伙伴们会保护你的商路并看住那些想通过打劫过活的拾荒者们。\"\n\n$HeOrShe挤出了个微笑来体现自己的愿意和解的诚意。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：10284"
     },
@@ -111876,7 +111876,7 @@
     {
         "key": "rules.csv#pk_executorInsistSel2$text",
         "original": "An image of soldiers in power armor marching to the cheers of the 'liberated' citizens of Volturn is interrupted by the cowed-looking Diktat $Rank.\n\n\"My superior approved your... request,\" $heOrShe says, looking like $heOrShe ate something rotten. \"It'll take one week to make the arrangements. Return to me then to complete the trade.\"\n\n\"I will add that, against my personal wishes, nearby patrols have received the... suggestion... to tolerate your presence.\"\n\nWith that said, $heOrShe slams the comms shutoff.",
-        "translation": "面前的图像中，Volturn 上身着动力装甲的士兵正在 '获得解放' 的人民的欢呼致意中列队前行。而很快那个辛达强权 $Rank 就带着一副刚被训斥过的神色接入了通讯。\n\n\"我的上级批准了你那些...请求。\" $heOrShe说道，脸色就像吃了条虫子般难看，\"我们需要{一个星期}的时间来安排，到时候再回来敲定这笔交易。\"\n\n\"另外，尽管这并非我本意，但附近的巡逻队已经都接到了...容忍你存在的...建议。\"\n\n说完这句话，$heOrShe狠狠挂掉了通讯链接。",
+        "translation": "面前的图像中，Volturn 上身着动力装甲的士兵正在 '获得解放' 的人民的欢呼致意中列队前行。而很快那个辛达强权 $Rank 就带着一副刚被训斥过的神色接入了通讯。\n\n\"我的上级批准了你那些...请求。\" $heOrShe说道，脸色就像吃了条虫子般难看，\"我们需要一个星期的时间来安排，到时候再回来敲定这笔交易。\"\n\n\"另外，尽管这并非我本意，但附近的巡逻队已经都接到了...容忍你存在的...建议。\"\n\n说完这句话，$heOrShe狠狠挂掉了通讯链接。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：10969"
     },
@@ -111897,7 +111897,7 @@
     {
         "key": "rules.csv#pk_executorSpecialSel$text",
         "original": "An image of soldiers marching to the cheers of the 'liberated' citizens of Volturn is interrupted by the cowed-looking Diktat $Rank.\n\n\"My superior approved your... your demeaning extortion,\" $heOrShe says with a face like $heOrShe has eaten something rotten. \"It'll take one week to make the arrangements. Return then to complete the trade.\"\n\n\"I will add that, against my personal recommendation that you be arrested and executed as a terrorist, nearby patrols have received the... suggestion... to tolerate your presence.\"\n\nWith that said, $heOrShe slams the comms shutoff.",
-        "translation": "面前的图像中，Volturn 上被 '解放' 的人民们正在向着列队行军的士兵欢呼致意。而很快那个辛达强权 $Rank 就带着一副刚被训斥过的神色接入了通讯。\n\n\"我的上级批准了你那些...有辱人格的勒索。\" $heOrShe说道，脸色就像吃了条虫子般难看，\"我们需要{一个星期}的时间来安排，到时候再回来敲定这笔交易。\"\n\n\"另外，就我个人而言，我更愿意把你当作恐怖分子来逮捕并处决。但附近的巡逻队都收到了...容忍你存在的...建议。\"\n\n说完这句话，$heOrShe狠狠挂掉了通讯链接。",
+        "translation": "面前的图像中，Volturn 上被 '解放' 的人民们正在向着列队行军的士兵欢呼致意。而很快那个辛达强权 $Rank 就带着一副刚被训斥过的神色接入了通讯。\n\n\"我的上级批准了你那些...有辱人格的勒索。\" $heOrShe说道，脸色就像吃了条虫子般难看，\"我们需要一个星期的时间来安排，到时候再回来敲定这笔交易。\"\n\n\"另外，就我个人而言，我更愿意把你当作恐怖分子来逮捕并处决。但附近的巡逻队都收到了...容忍你存在的...建议。\"\n\n说完这句话，$heOrShe狠狠挂掉了通讯链接。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：10970"
     },
@@ -113927,7 +113927,7 @@
     {
         "key": "rules.csv#psi_pilotBarter$text",
         "original": "You haggle with $himOrHer over price, making the point that there is - allegedly - some hostile force at this red planet, and further, $heOrShe has already sold the information to someone else. \"Yes, yes,\" $heOrShe says, \"But I know you space-captains. You just love a mystery. You'll never let it lie. Like we should have.\" \n\nEventually you work out a figure of $psi_credits for the pilot's information.",
-        "translation": "你开始向$heOrShe杀价，指出红色行星那边已经有敌对势力守着 —— 至少据说如此，还有$heOrShe应该已经把这情报卖给过其他人了。\"没错，没错...\" $heOrShe接口到，\"但我可很了解你们这些太空舰长是什么人，你们就是喜欢这种神秘的东西，不是吗？你和我都懂，你瞒不住这种兴趣的。\"\n\n最终飞行员拿那份情报对你开价 $psi_credits}。",
+        "translation": "你开始向$heOrShe杀价，指出红色行星那边已经有敌对势力守着 —— 至少据说如此，还有$heOrShe应该已经把这情报卖给过其他人了。\"没错，没错...\" $heOrShe接口到，\"但我可很了解你们这些太空舰长是什么人，你们就是喜欢这种神秘的东西，不是吗？你和我都懂，你瞒不住这种兴趣的。\"\n\n最终飞行员拿那份情报对你开价 $psi_credits。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：04178"
     },
@@ -115712,7 +115712,7 @@
     {
         "key": "rules.csv#rdsmOfferTextContact$text",
         "original": "\"Our partnership has been productive,\" $heOrShe says, \"I trust you can handle the simple requirements of this task.\" \n\n$HeOrShe taps at a datapad, summoning a starmap. \"There is an abandoned $rdsm_target on $rdsm_planetName in the $rdsm_systemName, $rdsm_dist light-years away. It was once property of the $rdsm_megacorpName megacorporation, not that it's mattered for 200 cycles.\"\n\n\"I will provide you with a datacore and a precise diagram of the $rdsm_target. Exchange my datacore for the one you will find per my specifications. Make it look natural, like it's been untouched since the Collapse.\" \n\n\"If there's anything else around to plunder in the colony, have at it. My only concern is that the datacore is in place and the one you find is returned here to me. You'll be paid $rdsm_reward credits when you return to me with the datacore.\"",
-        "translation": "\"我们的合作一直很高效，\" $heOrShe说，\"我相信你能完成这个简单的任务。\"\n\n$HeOrShe滑动数据平板，召唤出一张星图。\"在距离这里 $rdsm_dist 光年处，{$rdsm_systemName 中的 $rdsm_planetName 上，有一座废弃的 $rdsm_target。它曾属于 $rdsm_megacorpName 集团，但那已经是 200 星历年以前的事情了。\"\n\n\"我会给你提供一个数据核心和一份关于 $rdsm_target 的准确示意图。找到我需要的数据核心，用我给你的数据核心替换原有那个。做的自然点，让它看起来就像大崩塌以来一直未被触碰过。\"\n\n\"如果殖民地周围还有其它有价值的东西，尽管带走。我唯一关心的是，我的数据核心要放在原位，而你找到的那个要拿回来给我。等你带着数据核心回来时，我会付你 $rdsm_reward 星币。\"",
+        "translation": "\"我们的合作一直很高效，\" $heOrShe说，\"我相信你能完成这个简单的任务。\"\n\n$HeOrShe滑动数据平板，召唤出一张星图。\"在距离这里 $rdsm_dist 光年处，$rdsm_systemName 中的 $rdsm_planetName 上，有一座废弃的 $rdsm_target。它曾属于 $rdsm_megacorpName 集团，但那已经是 200 星历年以前的事情了。\"\n\n\"我会给你提供一个数据核心和一份关于 $rdsm_target 的准确示意图。找到我需要的数据核心，用我给你的数据核心替换原有那个。做的自然点，让它看起来就像大崩塌以来一直未被触碰过。\"\n\n\"如果殖民地周围还有其它有价值的东西，尽管带走。我唯一关心的是，我的数据核心要放在原位，而你找到的那个要拿回来给我。等你带着数据核心回来时，我会付你 $rdsm_reward 星币。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07672"
     },
@@ -115733,7 +115733,7 @@
     {
         "key": "rules.csv#rdsmOfferTextContactDeciv$text",
         "original": "\"Our partnership has been productive,\" $heOrShe says, \"I trust you can handle the simply requirements of this task.\" \n\n$HeOrShe taps at a datapad, summoning a starmap. \"There is an abandoned $rdsm_target on $rdsm_planetName in $rdsm_systemName, $rdsm_dist light-years away. It was once property of the $rdsm_megacorpName megacorporation, not that it's mattered for 200 cycles.\"\n\n\"I will provide you with a datacore and a precise diagram of the $rdsm_target. Exchange my datacore for the one you will find per my specifications. Make it look natural, like it's been untouched since the Collapse.\" \n\n\"If there's anything else around to plunder in the colony, have at it. My only concern is that the my datacore is in place and the one you find is returned here to me. And one more thing...\"",
-        "translation": "\"我们的合作一直很高效，\" $heOrShe说，\"我相信你能完成这个简单的任务。\"\n\n$HeOrShe滑动数据平板，召唤出一张星图。\"在距离这里 $rdsm_dist 光年处，{$rdsm_systemName 中的 $rdsm_planetName 上，有一座废弃的 $rdsm_target。它曾属于 $rdsm_megacorpName 集团，但那已经是 200 星历年以前的事情了。\"\n\n\"我会给你提供一个数据核心和一份关于 $rdsm_target 的准确示意图。找到我需要的数据核心，用我给你的数据核心替换原有那个。做的自然点，让它看起来就像大崩塌以来一直未被触碰过。\"\n\n\"如果殖民地周围还有其它有价值的东西，尽管带走。我唯一关心的是，我的数据核心要放在原位，而你找到的那个要拿回来给我。另外，还有一件事...\"",
+        "translation": "\"我们的合作一直很高效，\" $heOrShe说，\"我相信你能完成这个简单的任务。\"\n\n$HeOrShe滑动数据平板，召唤出一张星图。\"在距离这里 $rdsm_dist 光年处，$rdsm_systemName 中的 $rdsm_planetName 上，有一座废弃的 $rdsm_target。它曾属于 $rdsm_megacorpName 集团，但那已经是 200 星历年以前的事情了。\"\n\n\"我会给你提供一个数据核心和一份关于 $rdsm_target 的准确示意图。找到我需要的数据核心，用我给你的数据核心替换原有那个。做的自然点，让它看起来就像大崩塌以来一直未被触碰过。\"\n\n\"如果殖民地周围还有其它有价值的东西，尽管带走。我唯一关心的是，我的数据核心要放在原位，而你找到的那个要拿回来给我。另外，还有一件事...\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07673"
     },
@@ -117840,7 +117840,7 @@
     {
         "key": "rules.csv#rh_continueToGoodDealSel$text",
         "original": "\"I must admit, you've surprised me, $playerName,\" he says, \"and I surprise myself when I speak - as Prime Demarchon - that the League council will agree to waive the usual dues owed by member polities of the Persean League.\"\n\nReynard Hannan summons a glowing politician's smile, looking for all the worlds as if this was his plan all along.",
-        "translation": "\"我必须承认，你让我感到惊讶，$playerName，\" 他说道，\"而当我 —— 作为大统领 —— 说出这句话时，我自己也感到惊讶，英仙座联盟 议会将会同意{免除联盟成员政权通常应缴纳的会费}。\"\n\nReynard Hannan 露出了政客们惯常的灿烂笑容，仿佛这本来就是他的计划。",
+        "translation": "\"我必须承认，你让我感到惊讶，$playerName，\" 他说道，\"而当我 —— 作为大统领 —— 说出这句话时，我自己也感到惊讶，英仙座联盟 议会将会同意免除联盟成员政权通常应缴纳的会费。\"\n\nReynard Hannan 露出了政客们惯常的灿烂笑容，仿佛这本来就是他的计划。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：10393"
     },
@@ -117861,7 +117861,7 @@
     {
         "key": "rules.csv#rh_continueToGoodDealSelWeary$text",
         "original": "\"I must admit, you've surprised me, $playerName,\" he says, \"and I surprise myself when I speak - as Prime Demarchon - that the League council will agree to waive the usual dues owed by member polities of the Persean League.\"\n\nReynard Hannan makes a strained attempt at an appeasing smile. It appears that his negotiations do not usually go so well for the other party.",
-        "translation": "\"我必须承认，你让我感到惊讶，$playerName，\" 他说到，\"而当我 —— 作为大统领 —— 说出这句话时，我自己也感到惊讶，英仙座联盟 议会将会同意{免除联盟成员政权通常应缴纳的会费}。\"\n\nReynard Hannan 努力地挤出一个安抚的微笑，但这笑容显得有些勉强。看来，他在谈判中通常不会让对方如此轻易地占到便宜。",
+        "translation": "\"我必须承认，你让我感到惊讶，$playerName，\" 他说到，\"而当我 —— 作为大统领 —— 说出这句话时，我自己也感到惊讶，英仙座联盟 议会将会同意免除联盟成员政权通常应缴纳的会费。\"\n\nReynard Hannan 努力地挤出一个安抚的微笑，但这笑容显得有些勉强。看来，他在谈判中通常不会让对方如此轻易地占到便宜。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：10394"
     },
@@ -120003,7 +120003,7 @@
     {
         "key": "rules.csv#sal_tutorial_storyPointUse1$script",
         "original": "ShowDefaultVisual\nAddText \"This ship is not easily recoverable, but it would be very useful in the upcoming fight against the miner forces guarding the jump-point.\"\nAddText \"You can use a story point to make a ship recoverable. Do this now, by selecting the appropriate option after exploring the derelict.\"\nSetTextHighlightColors story\nSetTextHighlights \"appropriate option\"",
-        "translation": "ShowDefaultVisual\nAddText \"这艘舰船难以修复，但它在随后与守卫跳跃点的矿工部队的战斗中会非常有用。\"\nAddText \"你可以用一个故事点来使一艘舰船可以被修复。现在就做吧，在探索废弃的船只时选择{适当的选项}。\"\nSetTextHighlightColors story\nSetTextHighlights \"适当的选项\"",
+        "translation": "ShowDefaultVisual\nAddText \"这艘舰船难以修复，但它在随后与守卫跳跃点的矿工部队的战斗中会非常有用。\"\nAddText \"你可以用一个故事点来使一艘舰船可以被修复。现在就做吧，在探索废弃的船只时选择适当的选项。\"\nSetTextHighlightColors story\nSetTextHighlights \"适当的选项\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：01071"
     },
@@ -126800,7 +126800,7 @@
     {
         "key": "rules.csv#sdtuRamSafehouse5$text",
         "original": "\"Next, Guard High Deputy Executor Horacio Caden. By the decree of Diktat, he holds the second-in-command rank to the Supreme Executor, and leads the Lion's Guard which is sworn to protect the person of Philip Andrada and the integrity of his political and spiritual vision.\"\n\nRam clenches his jaw; anger now showing through. \"Caden has clearly failed. He is a dogmatic simpleton, repeating the words of the Lion without feeling them, knowing them! They do not BURN in his heart as they do in ours!\" \n\nCaptain Ram is almost shouting toward the ceiling. Perhaps addressing Caden and the other misguided followers of the Sindrian Diktat.",
-        "translation": "\"下一个，是卫队最高副首长 Horacio Caden}。按照辛达的法规，他是 最高元首 之下第一人。而且，那宣誓保卫 Philip Andrada 人身安全，确保他那高远的政治精神愿景完美无缺的 狮心卫队，也在副队长的统领之下。\"\n\nRam 咬牙切齿，怒火中烧。\"Caden 很明显辜负了他的职责。他就是个照本宣科的白痴，只知道一遍遍重复雄狮的话语，却完全对它们无知无觉！雄狮的教导没有在他心中熊熊燃烧，而我们不同！\"\n\n海军上校 Ram 几乎是冲着天花板大喊大叫。也或许，这场演说是冲着 Caden 和 辛达强权 那些误入歧途的拥护者来的。",
+        "translation": "\"下一个，是卫队最高副首长 Horacio Caden。按照辛达的法规，他是 最高元首 之下第一人。而且，那宣誓保卫 Philip Andrada 人身安全，确保他那高远的政治精神愿景完美无缺的 狮心卫队，也在副队长的统领之下。\"\n\nRam 咬牙切齿，怒火中烧。\"Caden 很明显辜负了他的职责。他就是个照本宣科的白痴，只知道一遍遍重复雄狮的话语，却完全对它们无知无觉！雄狮的教导没有在他心中熊熊燃烧，而我们不同！\"\n\n海军上校 Ram 几乎是冲着天花板大喊大叫。也或许，这场演说是冲着 Caden 和 辛达强权 那些误入歧途的拥护者来的。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：09356"
     },
@@ -129327,7 +129327,7 @@
     {
         "key": "rules.csv#shroudedSubstrateOptSelF$text",
         "original": "\"$PlayerSirOrMadam,\" they say once more in unison.\n\nShrouded Substrate available: $player.shroudedSubstrateAvailable unit(s).",
-        "translation": "\"$playerSirOrMadam。\" 他们再一次异口同声说道。\n\n可用的渊幕基质：{$player.shroudedSubstrateAvailable 单位。",
+        "translation": "\"$playerSirOrMadam。\" 他们再一次异口同声说道。\n\n可用的渊幕基质：$player.shroudedSubstrateAvailable 单位。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00133"
     },
@@ -129348,7 +129348,7 @@
     {
         "key": "rules.csv#shroudedSubstrateWasAnalyzed$text",
         "original": "You consult with your technical officer and engineering chief in a small briefing room overlooking a workbay adapted to store and analyze the unusual specimens you've found. They are poring over schematics, deep in an argument over implementation details. You are pleased to note that their disagreement plays out within a foundation built of professional respect.  \n\nThey notice you and, in unison, say \"$PlayerSirOrMadam.\"\n\nShrouded Substrate available: $player.shroudedSubstrateAvailable unit(s).",
-        "translation": "你与你的技术军官和工程主管在一间小型简报室里进行商讨，房间俯瞰着一个为储存和分析你发现的异常样本而改造的工作舱。他们正仔细研究着设计图，并就实施细节展开争论。你欣慰地注意到，他们的分歧建立在专业互敬的基础之上。\n\n他们注意到了你，并异口同声地说了声 \"$playerSirOrMadam。\"\n\n可用的渊幕基质：{$player.shroudedSubstrateAvailable 单位。",
+        "translation": "你与你的技术军官和工程主管在一间小型简报室里进行商讨，房间俯瞰着一个为储存和分析你发现的异常样本而改造的工作舱。他们正仔细研究着设计图，并就实施细节展开争论。你欣慰地注意到，他们的分歧建立在专业互敬的基础之上。\n\n他们注意到了你，并异口同声地说了声 \"$playerSirOrMadam。\"\n\n可用的渊幕基质：$player.shroudedSubstrateAvailable 单位。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00135"
     },
@@ -129453,7 +129453,7 @@
     {
         "key": "rules.csv#sitmOfferTextContact1$text",
         "original": "$HeOrShe considers something for a moment, then relents, \"I should also warn you that this informant, they are not completely reliable. Don't take me wrong, I am confident in the validity of the information provided - it is more that they have a way of selling the same data to multiple interested parties. So if you accept, be prepared to deal with other treasure-hunters.\" \n\n\"So let's call it $sitm_price credits for the location data. Very reasonable. What do you say?\"",
-        "translation": "$HeOrShe思考了一会儿，然后冷冷地说，\"有件事我得告诉你，这种线人，他们不是完全可靠的。不要误解我的意思，我对所提供的信息的有效性很有信心 —— 我想说的是他们可能会把相同的数据卖给多个利益相关方。所以如果你要接受，你得准备好和其他寻宝者打交道。\"\n\n\"目标所在位置的价格是 $sitm_price}，十分合理。你觉得呢？\"",
+        "translation": "$HeOrShe思考了一会儿，然后冷冷地说，\"有件事我得告诉你，这种线人，他们不是完全可靠的。不要误解我的意思，我对所提供的信息的有效性很有信心 —— 我想说的是他们可能会把相同的数据卖给多个利益相关方。所以如果你要接受，你得准备好和其他寻宝者打交道。\"\n\n\"目标所在位置的价格是 $sitm_price，十分合理。你觉得呢？\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07848"
     },
@@ -129474,7 +129474,7 @@
     {
         "key": "rules.csv#sitmOfferTextContact1_villain$text",
         "original": "$HeOrShe considers something for a moment, then relents, \"I do wish for you to continue being useful to me in the future, so I will give you a warning - heed it well. I have already sold this information to several other interested parties in order to maximize my profits. If you accept, be prepared to deal with these other treasure-seekers.\" $HeOrShe smiles in anticipation, \"It will be far from the core worlds; you could burn their fleets from the sky, plunder their supplies, and none would be the wiser.\" \n\n\"$sitm_price credits for the location data. Very reasonable. Will you choose to participate in this most dangerous game?\"",
-        "translation": "$HeOrShe似乎在思考着什么，不一会后对方语气冰冷地开口了，\"我希望我们之后能继续合作，所以我得给你个警告 —— 不要忽视它。为了将利益最大化，我已经把相同的数据卖给了多个利益相关方。所以如果你要接受，你得准备好和其他寻宝者打交道。\" $HeOrShe露出了期待的微笑，\"那地方离核心星区很远；你可以直接干掉他们的舰队，掠夺他们的补给，没人会知道。\"\n\n\"{$sitm_price 星币换位置信息，很合理。你要参加这个危险的游戏吗？\"",
+        "translation": "$HeOrShe似乎在思考着什么，不一会后对方语气冰冷地开口了，\"我希望我们之后能继续合作，所以我得给你个警告 —— 不要忽视它。为了将利益最大化，我已经把相同的数据卖给了多个利益相关方。所以如果你要接受，你得准备好和其他寻宝者打交道。\" $HeOrShe露出了期待的微笑，\"那地方离核心星区很远；你可以直接干掉他们的舰队，掠夺他们的补给，没人会知道。\"\n\n\"$sitm_price 星币换位置信息，很合理。你要参加这个危险的游戏吗？\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07849"
     },
@@ -129642,7 +129642,7 @@
     {
         "key": "rules.csv#smug_checkCompletionNotSneaking$text",
         "original": "Making the $smug_commodityName delivery requires coming in with your transponder turned off, and without attracting the attention of patrols.",
-        "translation": "运送 $smug_commodityName 时{需要关闭应答器}，并且{避开巡逻队的注意}。",
+        "translation": "运送 $smug_commodityName 时需要关闭应答器，并且避开巡逻队的注意。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07741"
     },
@@ -132330,7 +132330,7 @@
     {
         "key": "rules.csv#ssatOfferTextBarUW$text",
         "original": "Despite the anonymous work-suit, you note the fine tracery of unnatural scars and insolent swagger that suggest this $manOrWoman is connected to organized crime.\n\n$HeOrShe flicks some ash from a smoldering stim-stick onto the table, then offers a seat with the same hand, the smoke tracing an arc in the air.\n\n\"I need eyes on $ssat_marketName, in the $ssat_systemName. Word is you're quiet and can get jobs done.\" A drag from the stim-stick. \"I can't afford being caught there, even in orbit. Got a bit of a record.\" You see a smile by the glint off $hisOrHer teeth.\n\n\"I'll provide the spysat package. Make sure no patrols are on your tail when you deploy it in orbit. Easy as robbing a Luddie pilgrim, yeah? Pay is $ssat_reward credits. You in?\"",
-        "translation": "虽然只是穿着没什么个性的业务西装，但你留意到了这个$manOrWoman身上用精美的彩色纹身都掩盖不住的严重伤疤，和$heOrShe傲慢无礼的态度。这应该是个和犯罪团伙有些关系的家伙。\n\n$HeOrShe把提神烟的烟灰弹到了桌面上，用夹着烟的手对你做了个请坐的手势，任由烟雾在空中画了条弧线。\n\n\"我需要监视 $ssat_systemName 的 $ssat_marketName}。有消息说你废话不多做事利索。\" $heOrShe飞了一口提神烟，\"我可不能在轨道那块儿被抓。毕竟之前在那儿留了点案底。\"你看到金牙闪耀，才注意到$hisOrHer应该是笑了一下。\n\n\"放心，我会提供间谍卫星的。你只要负责把卫星弄到轨道上就好，记得别让巡逻队跟着你。这就跟抢个卢德朝圣者一样简单，不是吗？一笔就能赚 $ssat_reward 星币。搞不？\"",
+        "translation": "虽然只是穿着没什么个性的业务西装，但你留意到了这个$manOrWoman身上用精美的彩色纹身都掩盖不住的严重伤疤，和$heOrShe傲慢无礼的态度。这应该是个和犯罪团伙有些关系的家伙。\n\n$HeOrShe把提神烟的烟灰弹到了桌面上，用夹着烟的手对你做了个请坐的手势，任由烟雾在空中画了条弧线。\n\n\"我需要监视 $ssat_systemName 的 $ssat_marketName。有消息说你废话不多做事利索。\" $heOrShe飞了一口提神烟，\"我可不能在轨道那块儿被抓。毕竟之前在那儿留了点案底。\"你看到金牙闪耀，才注意到$hisOrHer应该是笑了一下。\n\n\"放心，我会提供间谍卫星的。你只要负责把卫星弄到轨道上就好，记得别让巡逻队跟着你。这就跟抢个卢德朝圣者一样简单，不是吗？一笔就能赚 $ssat_reward 星币。搞不？\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07210"
     },
@@ -133289,7 +133289,7 @@
     {
         "key": "rules.csv#tOffCargoScanClean$text",
         "original": "$PersonRank $personName looks vaguely displeased.\n\n\"If I catch you running with the transponder off again, you won't get off so easily.\"\n\nThe comm link is cut before you have a chance to respond.",
-        "translation": "$personName $PersonRank 看上去很失望。\n\n\"如果再让我抓到你关着{应答器}晃悠，事情就不会这么简单了。\"\n\n没等你做出回应，通讯链接就被切断了。",
+        "translation": "$personName $PersonRank 看上去很失望。\n\n\"如果再让我抓到你关着应答器晃悠，事情就不会这么简单了。\"\n\n没等你做出回应，通讯链接就被切断了。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：01021"
     },
@@ -133583,7 +133583,7 @@
     {
         "key": "rules.csv#taboOfferTextBar$text",
         "original": "\"Captain $playerName,\" $heOrShe says with a cool nod as you approach. \"Your reputation precedes you.\"\n\n$HeOrShe sips something transparent from a small crystal glass then taps $hisOrHer datapad; a privacy field blurs and muffles the surroundings.\n\n\"I require a well-led but irregular force willing to perform a tactical bombardment of $tabo_marketName, $tabo_dist light-years away. If this operation were performed to mission parameters, $tabo_reward credits could be routed to your account.\"\n\nGlass in one hand, the $faction $rank taps $hisOrHer datapad again and slides it toward you. The display shows garrison numbers, defense parameters, and detailed intelligence. You politely survey the report and estimate that you'd need around $tabo_fuel fuel to carry out the proposed bombardment. The $rank is watching you, and as you look up raises an eyebrow. \"Are you in?\"",
-        "translation": "\"$playerName 舰长，\" 在你走近时，$heOrShe严肃地点了点头，\"你可是名声在外。\"\n\n$HeOrShe抿了一口水晶杯里的无色液体，随后点了几下$hisOrHer的数据平板，隐私场隔绝了声音，领域外的景象也变得模糊了起来。\n\n\"我需要一支精锐但不在编制内的舰队，以对 $tabo_dist 光年外的 $tabo_marketName 进行战术轰炸。如果你能按照相关指示执行任务，{$tabo_reward 星币将会汇到你的账户内。\"\n\n一只手拿着杯子，$faction $rank 又操作了几下数据平板，然后将它滑向了你。屏幕上显示着驻军人数，布防状况之类的详细情报。在礼貌地浏览了报告后，你估计自己需要大约 $tabo_fuel 燃料来进行轰炸。$rank 注视着你，当你抬头时，对方扬起眉毛。\"接这任务吗？\"",
+        "translation": "\"$playerName 舰长，\" 在你走近时，$heOrShe严肃地点了点头，\"你可是名声在外。\"\n\n$HeOrShe抿了一口水晶杯里的无色液体，随后点了几下$hisOrHer的数据平板，隐私场隔绝了声音，领域外的景象也变得模糊了起来。\n\n\"我需要一支精锐但不在编制内的舰队，以对 $tabo_dist 光年外的 $tabo_marketName 进行战术轰炸。如果你能按照相关指示执行任务，$tabo_reward 星币将会汇到你的账户内。\"\n\n一只手拿着杯子，$faction $rank 又操作了几下数据平板，然后将它滑向了你。屏幕上显示着驻军人数，布防状况之类的详细情报。在礼貌地浏览了报告后，你估计自己需要大约 $tabo_fuel 燃料来进行轰炸。$rank 注视着你，当你抬头时，对方扬起眉毛。\"接这任务吗？\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07773"
     },
@@ -134143,7 +134143,7 @@
     {
         "key": "rules.csv#ttContactBribeRep10mOffer$text",
         "original": "$HeOrShe sighs deeply, leaning back and, rubbing $hisOrHer face with $hisOrHer hands. Finally, $heOrShe gets back up to face the holo-feed.\n\n\"10,000,000 credits. Count those zeroes carefully, captain.\"",
-        "translation": "$HeOrShe深深地叹了口气，身体往后一靠，用手揉了揉脸。最后，$heOrShe站起身来，面向全息通讯装置。\n\n\"{10,000,000 星币。仔细数好后面的零，舰长。\"",
+        "translation": "$HeOrShe深深地叹了口气，身体往后一靠，用手揉了揉脸。最后，$heOrShe站起身来，面向全息通讯装置。\n\n\"10,000,000 星币。仔细数好后面的零，舰长。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：09108"
     },
@@ -134423,7 +134423,7 @@
     {
         "key": "rules.csv#ttMakeDealOptSelContact2$text",
         "original": "$PersonName reviews a package of terms. Data-sharing of certain nav charts and commodity futures projections, mutual safety protocols for trade fleets, shared field and in-dock servicing arrangements. What it amounts to is increased accessibility for your colonies' trade based on market size- and, proportionally, for Tri-Tachyon as well. \n\n\"'Cartel' is such an unpleasant word,\" $heOrShe says. \"I prefer - and Marketing agrees with this - to think of our proposal to you as a strategic partnership which will enhance Tri-Tachyon shareholder value, increase customer satisfaction, and,\" $heOrShe smiles hungrily, \"make us both a lot of credits.\"",
-        "translation": "$PersonName 审查了一堆打包好的条款。包括共享某些航线和商品期货预测数据、贸易船队的共同安全协议、共享场域和港口服务管理。这实际上意味着，根据你方殖民地的市场规模，{提高你方殖民地的流通性}，相应地，也提高 速子科技 的流通性。\n\n\"'垄断联盟' 这个词听起来不太好听，\" $heOrShe说道，\"我更喜欢 —— 市场营销部门也同意这一点 —— 将我们向你们提出的建议视为一种战略伙伴关系，这将提升 速子科技 的股价，提高客户满意度，并且，\" $heOrShe露出贪婪的笑容，\"让我们双方获取大量星币。\"",
+        "translation": "$PersonName 审查了一堆打包好的条款。包括共享某些航线和商品期货预测数据、贸易船队的共同安全协议、共享场域和港口服务管理。这实际上意味着，根据你方殖民地的市场规模，提高你方殖民地的流通性，相应地，也提高 速子科技 的流通性。\n\n\"'垄断联盟' 这个词听起来不太好听，\" $heOrShe说道，\"我更喜欢 —— 市场营销部门也同意这一点 —— 将我们向你们提出的建议视为一种战略伙伴关系，这将提升 速子科技 的股价，提高客户满意度，并且，\" $heOrShe露出贪婪的笑容，\"让我们双方获取大量星币。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：10510"
     },
@@ -134458,7 +134458,7 @@
     {
         "key": "rules.csv#ttMakeDealOptSelContactArroyo2$text",
         "original": "Arroyo pulls up a shared document context and rapidly assembles a package of terms to present to his contacts at the highest levels of Tri-Tachyon: Data-sharing of certain nav charts and commodity futures projections, mutual safety protocols for trade fleets, shared field and in-dock servicing arrangements. \n\nWhat it amounts to is increased accessibility for your colonies' proportional to their market size. And, in turn, proportional gains to Tri-Tachyon's trade access.\n\n\"It's not exactly a cartel, but it's a good first step,\" Rayan says. \"You both gain opportunities and, of course,\" his smile returns, \"I get my percentage for arranging the deal while cutting down a few upjumped vac-heads in the executive corps. Win-win-win.\"\n\nHe leans back, admiring his work. \"It's a good deal, $playerName. I suggest you take it.\"",
-        "translation": "Arroyo 调出了一份共享文档，并迅速整理出打包好的条款，准备提交给 速子科技 最高层级的联络人。包括共享某些航线和商品期货预测数据、贸易船队的共同安全协议、共享场域和港口服务管理。\n\n这实际上将根据 速子科技 殖民地的市场规模总和而让你的殖民地{提高流通性}，相应地，也会根据你殖民地的市场规模总和而提高 速子科技 的流通性。\n\n\"这虽然还不是个 '垄断联盟'，但已经是个很好的开始，\" Rayan 说道。\"你们双方都获得了机会，当然，\" $heOrShe露出贪婪的笑容，\"我因为安排了这笔交易并剔除了一些高层中的自命不凡的家伙而得到了我的那份提成。这是双赢的局面，双赢，再双赢。\"\n\n他向后靠去，欣赏着自己的成果。\"这是一笔不错的交易，$playerName。我建议你接受它。\"",
+        "translation": "Arroyo 调出了一份共享文档，并迅速整理出打包好的条款，准备提交给 速子科技 最高层级的联络人。包括共享某些航线和商品期货预测数据、贸易船队的共同安全协议、共享场域和港口服务管理。\n\n这实际上将根据 速子科技 殖民地的市场规模总和而让你的殖民地提高流通性，相应地，也会根据你殖民地的市场规模总和而提高 速子科技 的流通性。\n\n\"这虽然还不是个 '垄断联盟'，但已经是个很好的开始，\" Rayan 说道。\"你们双方都获得了机会，当然，\" $heOrShe露出贪婪的笑容，\"我因为安排了这笔交易并剔除了一些高层中的自命不凡的家伙而得到了我的那份提成。这是双赢的局面，双赢，再双赢。\"\n\n他向后靠去，欣赏着自己的成果。\"这是一笔不错的交易，$playerName。我建议你接受它。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：10514"
     },
@@ -134808,7 +134808,7 @@
     {
         "key": "rules.csv#ttli_extendLoanText$text",
         "original": "$HeOrShe frowns in a passable emulation of human disappointment. \"I'm so sorry to hear that. But,\" $heOrShe smiles again, \"we can make an opportunity of this.\"\n\nYour payment deadline is extended by $ttli_extensionDays days and the owed amount increased to $ttli_repaymentAmount. The Tri-Tachyon \"investor\" explains also, before cutting the connection, that certain actions must be taken \"to emphasize how seriously I take our business relationship.\"\n\nYou consider that you may have to watch your back from now on.",
-        "translation": "$HeOrShe皱了皱眉头，挤出个还算像人类的失望表情。\"我很遗憾听到这个消息，不过...\" $HeOrShe忽然又把笑容挂到了脸上，\"但我们可以对此特别宽限一次。\"\n\n你的还款期限被准许延后 $ttli_extensionDays 天，但需偿还的欠款也被增加到了 $ttli_repaymentAmount}。速子 \"投资者\" 在切断通讯前还郑重地建议你把握好这次机会，以免其采取某些措施 \"来强调我是有多么看重我们之间的商业伙伴关系。\"\n\n看来今后得多多提防了。",
+        "translation": "$HeOrShe皱了皱眉头，挤出个还算像人类的失望表情。\"我很遗憾听到这个消息，不过...\" $HeOrShe忽然又把笑容挂到了脸上，\"但我们可以对此特别宽限一次。\"\n\n你的还款期限被准许延后 $ttli_extensionDays 天，但需偿还的欠款也被增加到了 $ttli_repaymentAmount。速子 \"投资者\" 在切断通讯前还郑重地建议你把握好这次机会，以免其采取某些措施 \"来强调我是有多么看重我们之间的商业伙伴关系。\"\n\n看来今后得多多提防了。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：04093"
     },
@@ -134822,7 +134822,7 @@
     {
         "key": "rules.csv#ttli_extendLoanTextMajor$text",
         "original": "$HeOrShe frowns perfectly, then looks off to the side, talking as if to $himOrHerself, \"Perhaps the motivation has been insufficient. How shall we solve this?\" The investor continues, saying that $heOrShe anticipated this situation and magnanimously explains that your payment deadline is extended by $ttli_extensionDays days and the owed amount increased to $ttli_repaymentAmount. \"By the way, additional incentives shall be entertained,\" $heOrShe says with a strange smile before closing the link.\n\nYou consider that you may have to watch your back.",
-        "translation": "$HeOrShe完美地皱起了眉头，并将目光移向一旁，仿佛在自语般地说到：\"难道是积极性不够？这问题我们该怎么解决？\" 随后投资者继续和你交谈，说$heOrShe已经预料到了这种情况，并宽宏大量地将你的还款期限延长 $ttli_extensionDays 天，不过欠款金额被提高到 $ttli_repaymentAmount}。在关闭链接前，$heOrShe忽然带着古怪的微笑低声说道：\"顺便一提，额外的激励措施已经安排上了。\"\n\n你觉得自己今后得多提防着些了。",
+        "translation": "$HeOrShe完美地皱起了眉头，并将目光移向一旁，仿佛在自语般地说到：\"难道是积极性不够？这问题我们该怎么解决？\" 随后投资者继续和你交谈，说$heOrShe已经预料到了这种情况，并宽宏大量地将你的还款期限延长 $ttli_extensionDays 天，不过欠款金额被提高到 $ttli_repaymentAmount。在关闭链接前，$heOrShe忽然带着古怪的微笑低声说道：\"顺便一提，额外的激励措施已经安排上了。\"\n\n你觉得自己今后得多提防着些了。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：04094"
     },
@@ -135452,7 +135452,7 @@
     {
         "key": "rules.csv#tut_mainContactProbe3$text",
         "original": "\"As to where it is, my data indicates it's somewhere beyond the orbit of Pontus - get there, then head out beyond the asteroid belt, and use an \"Active Sensor Burst\". You should at the very least get a sensor contact with the probe.\n\nHead towards it, perform salvage, and bring back an AI core.\n\n(\"Pontus\" is a gas giant in the outer system. To see its name on the map, you might have to turn off the \"Inhabited\" option in the map filter.)",
-        "translation": "\"至于它在哪儿，我这边的数据显示它应该在 Pontus 轨道外侧的某处 —— 飞到那，航行到小行星带的外侧，然后使用 '主动传感器扫描'}。你至少会定位到那个探测器的传感器信号。\n\n驶向那里，进行打捞，取回 AI 核心。\"\n\n(\"Pontus\" 是该星系外部的一颗气态巨行星。想在地图上看到它的名字，你可能需在地图过滤器中关闭 \"有人居住\" 的选项。)",
+        "translation": "\"至于它在哪儿，我这边的数据显示它应该在 Pontus 轨道外侧的某处 —— 飞到那，航行到小行星带的外侧，然后使用 '主动传感器扫描'。你至少会定位到那个探测器的传感器信号。\n\n驶向那里，进行打捞，取回 AI 核心。\"\n\n(\"Pontus\" 是该星系外部的一颗气态巨行星。想在地图上看到它的名字，你可能需在地图过滤器中关闭 \"有人居住\" 的选项。)",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：03918"
     },
@@ -135634,7 +135634,7 @@
     {
         "key": "rules.csv#tut_mainContactStabilized2$text",
         "original": "\"If you do manage to run out of fuel somehow, and get stuck in an uninhabited system - and that'd be a real feat on the Galatia-Corvus route, let me tell you - you can always issue a \"Distress Call\" and wait for help to arrive.\"",
-        "translation": "\"如果你真的想方设法用光了燃料，并被困在一个无人定居的星系里 —— 我跟你讲，这在 Galatia 到 Corvus 的航路上还真是个前所未有的壮举 —— 不过就算真的那样，你总可以发出 \"求救呼号\"}，等待救援到达就行。\"",
+        "translation": "\"如果你真的想方设法用光了燃料，并被困在一个无人定居的星系里 —— 我跟你讲，这在 Galatia 到 Corvus 的航路上还真是个前所未有的壮举 —— 不过就算真的那样，你总可以发出 \"求救呼号\"，等待救援到达就行。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：03939"
     },
@@ -135718,7 +135718,7 @@
     {
         "key": "rules.csv#tut_mainGetDataGoDark$text",
         "original": "\"First off, make sure to turn off your transponder once you undock. I've instructed the security detachment not to give you any trouble about that.\n\nIf you're lucky, the pirates may even think you're one of their own and let you approach Derinkuyu without any trouble. Still, it makes sense to \"Go Dark\" as you get closer, to make sure they can't get too good a reading on your fleet. You can also approach along the asteroid belt - that'll give you almost perfect cover, as long as you're moving slowly.\"",
-        "translation": "\"首先，确保你离港后立即关掉{应答器}。我已经和治安特遣队打过招呼，他们不会来找你麻烦。\n\n如果你足够走运，那些海盗甚至会把你当成是自己人，让你顺利靠近 Derinkuyu，畅通无阻。不过在你接近的时候，也可以考虑使用 '匿踪' 来避免他们过于清晰地获得你的舰队情报。你也可以沿着小行星带靠过去 —— 只要你保持缓速航行，它们能为你提供完美的掩护。\"",
+        "translation": "\"首先，确保你离港后立即关掉应答器。我已经和治安特遣队打过招呼，他们不会来找你麻烦。\n\n如果你足够走运，那些海盗甚至会把你当成是自己人，让你顺利靠近 Derinkuyu，畅通无阻。不过在你接近的时候，也可以考虑使用 '匿踪' 来避免他们过于清晰地获得你的舰队情报。你也可以沿着小行星带靠过去 —— 只要你保持缓速航行，它们能为你提供完美的掩护。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：03905"
     },

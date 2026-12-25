@@ -302,15 +302,15 @@
 	},
 	"ranks":{
 		"ranks":{
-			"spaceCommander":{"name":"Deacon-Captain"},
+			"spaceCommander":{"name":"执事舰长"},
 		},
 		"posts":{
-			"patrolCommander":{"name":"Deacon-Captain"},
-			"fleetCommander":{"name":"Curate-Commander"},
-			"baseCommander":{"name":"Bishop-Governor"},
-			"administrator":{"name":"Sub-presbyter Orbis"},
-			"genericMilitary":{"name":"Knight-Commander"},
-			"portmaster":{"name":"Portwatcher"},
+			"patrolCommander":{"name":"执事舰长"},
+			"fleetCommander":{"name":"教士指挥官"},
+			"baseCommander":{"name":"主教总督"},
+			"administrator":{"name":"行星副长老"},
+			"genericMilitary":{"name":"骑士长"},
+			"portmaster":{"name":"港区监视者"},
 			"quartermaster":{"name":"Purser"},
 		},
 	},
@@ -353,15 +353,15 @@
 		},
 	},
 	"fleetTypeNames":{
-		"trade":"Faithful Convoy",
-		"smallTrader":"Faithful Trader",
-		"tradeLiner":"Pilgrimage",
+		"trade":"信徒商队",
+		"smallTrader":"虔诚商人",
+		"tradeLiner":"朝圣团",
 		
-		"patrolSmall":"Watchers",
-		"patrolMedium":"Righteous Flotilla",
-		"patrolLarge":"Holy Armada",
+		"patrolSmall":"看护者",
+		"patrolMedium":"正义分舰队",
+		"patrolLarge":"神圣无敌舰队",
 		
-		"inspectionFleet":"Hallowed Arbiter",
+		"inspectionFleet":"神圣仲裁者",
 		
 		#"mercScout":"Seeker",
 		#"mercBountyHunter":"Judgment-bringer",
@@ -369,7 +369,7 @@
 		#"mercPatrol":"Crusading Fleet",
 		#"mercArmada":"Crusading Armada",
 		
-		"taskForce":"Blessed Mission",
+		"taskForce":"赐福使团",
 	},
 	
 	

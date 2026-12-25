@@ -53,7 +53,7 @@ public class MicroBurnStats extends BaseShipSystemScript {
 					Global.getCombatEngine() != null && Global.getCombatEngine().getPlayerShip() == ship) {
 				Global.getCombatEngine().maintainStatusForPlayerShip(STATUS_KEY,
 						Global.getSettings().getSpriteName("ui", "icon_tactical_plasma_burn"),
-						"RESIDUAL PLASMA", "IMPROVED MANEUVERABILITY", false);
+						"残余等离子体", "机动性提高", false);
 				if (POST_ENGINE_BOOST_SPEED > 0) {
 					Global.getCombatEngine().maintainStatusForPlayerShip(STATUS_KEY2,
 							Global.getSettings().getSpriteName("ui", "icon_tactical_plasma_burn"),

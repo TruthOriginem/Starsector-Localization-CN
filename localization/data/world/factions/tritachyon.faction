@@ -297,17 +297,17 @@
 	},
 	"ranks":{
 		"ranks":{
-			"spaceAdmiral":{"name":"Senior Operation Manager"},
-			"spaceCommander":{"name":"Operation Manager"},
+			"spaceAdmiral":{"name":"高级运营经理"},
+			"spaceCommander":{"name":"运营经理"},
 			
-			"factionLeader":{"name":"CEO"},
+			"factionLeader":{"name":"首席执行官"},
 		},
 		"posts":{
-			"factionLeader":{"name":"CEO"},
-			"patrolCommander":{"name":"Patrol Director"},
-			"fleetCommander":{"name":"Fleet Director"},
-			"baseCommander":{"name":"Base Director"},
-			"intelligenceDirector":{"name":"Director of Special Acquisitions"},
+			"factionLeader":{"name":"首席执行官"},
+			"patrolCommander":{"name":"巡逻总监"},
+			"fleetCommander":{"name":"舰队总监"},
+			"baseCommander":{"name":"基地总监"},
+			"intelligenceDirector":{"name":"特殊采购部总监"},
 		},
 	},
 	"voices":{
@@ -343,23 +343,23 @@
 		},
 	},	
 	"fleetTypeNames":{
-		"trade":"Corporate Trader",
-		"tradeLiner":"TriWay Spaceline Flight",
-		"tradeSmuggler":"Expedited Trader",
-		"smallTrader":"Distribution Convoy",
+		"trade":"企业商队",
+		"tradeLiner":"TriWay 星际航班",
+		"tradeSmuggler":"加急商队",
+		"smallTrader":"配送船队",
 		
-		"patrolSmall":"Security Patrol",
-		"patrolMedium":"Security Flotilla",
-		"patrolLarge":"Capital Assurance Fleet",
+		"patrolSmall":"安保巡逻队",
+		"patrolMedium":"安保分舰队",
+		"patrolLarge":"资产保障舰队",
 		
-		"inspectionFleet":"QA Inspector",
-		"taskForce":"Special Affairs Fleet",
+		"inspectionFleet":"质检员",
+		"taskForce":"特别事务舰队",
 		
-		"foodReliefFleet":"Relief Convoy",
+		"foodReliefFleet":"救援舰队",
 		
 		#"mercScout":"Contract Scout",
-		"mercBountyHunter":"Retrieval Contractor",
-		"mercPrivateer":"Security Contractor",
+		"mercBountyHunter":"回收承包商",
+		"mercPrivateer":"安保承包商",
 		#"mercPatrol":"Contracted Patrol",
 		#"mercArmada":"Contracted Armada",
 	}

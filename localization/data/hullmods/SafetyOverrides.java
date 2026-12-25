@@ -86,8 +86,8 @@ public class SafetyOverrides extends BaseHullMod {
 
 		if (CREW_LOSS > 0f) {
 			if (SALARY_MULT > 0) {
-				tooltip.addPara("Crew casualties during combat are increased, even if the ship has not taken "
-						+ "any hull damage. Hazard pay increases monthly crew salaries by %s", 10f, Misc.getHighlightColor(), 
+				tooltip.addPara("即使舰船没有受到任何船体损伤，"
+						+ "战斗中的船员伤亡也会增加。由于需要支付危险津贴，船员月薪提高 %s。", 10f, Misc.getHighlightColor(), 
 						"" + (int) Math.round((SALARY_MULT - 1f) * 100f) + "%");
 			} else {
 				tooltip.addPara("Crew casualties during combat are increased, even if the ship has not taken "

@@ -33,12 +33,12 @@
 		"seniorExecutive":{"name":"高级主管"},
 		"agent":{"name":"探员"},
 		"specialAgent":{"name":"特工"},
-		"artificialIntelligence":{"name":"Artificial Intelligence"},
+		"artificialIntelligence":{"name":"人工智能"},
 		
 		"pilot":{"name":"引航员"},
 		"unknown":{name:"身份不明"},
-		"criminal":{name:"Criminal"},
-		"fugitive":{name:"Fugitive"},
+		"criminal":{name:"罪犯"},
+		"fugitive":{name:"逃亡者"},
 		
 		"brother":{name:"修士"},
 		"sister":{name:"修女"},
@@ -62,7 +62,7 @@
 		"stationCommander":{"name":"空间站指挥官"},
 		"outpostCommander":{"name":"前哨指挥官"},
 		"portmaster":{"name":"港口主管"},
-		"personnelOfficer":{"name":"Personnel Officer"},
+		"personnelOfficer":{"name":"人事官"},
 		
 		"intelligenceDirector":{"name":"情报局局长"},
 		"guardLeader":{"name":"特种部队总管"},
@@ -98,7 +98,7 @@
 		"smuggler":{"name":"走私者"},
 		"fence":{"name":"销赃犯"},
 		"armsDealer":{"name":"军火商"},
-		"underworldBoss":{"name":"Underworld Boss"},
+		"underworldBoss":{"name":"黑帮头目"},
 		
 		"citizen":{"name":"公民"},
 		"boss":{"name":"头目"},
@@ -114,8 +114,8 @@
 		
 		"provost":{name:"院长"},
 		"academician":{name:"院士"},
-		"associate_academician":{name:"Associate Academician"},
-		"assistant_academician":{name:"Assistant Academician"},
+		"associate_academician":{name:"副院士"},
+		"assistant_academician":{name:"助理院士"},
 		
 		"securityChief":{name:"安保主管"},
 		"doctor":{name:"博士"},
@@ -140,11 +140,11 @@
 		"novice":{"name":"见习修士"},
 		"pilgrim":{"name":"朝圣者"},
 		
-		"exile":{"name":"Exile"},
+		"exile":{"name":"流放者"},
 		
-		"gammaCore":{"name":"Gamma Core"},
-		"betaCore":{"name":"Beta Core"},
-		"alphaCore":{"name":"Alpha Core"},
+		"gammaCore":{"name":"Gamma 核心"},
+		"betaCore":{"name":"Beta 核心"},
+		"alphaCore":{"name":"Alpha 核心"},
 		
 	},
 }

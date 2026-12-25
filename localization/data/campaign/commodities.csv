@@ -3,7 +3,7 @@ name,id,demand class,base price,sell price mult,export value,price variability,u
 燃料,fuel,fuel,25,,750,3,1,,military,1000,0,graphics/icons/cargo/fuel.png,ui_cargo_fuel,ui_cargo_fuel_drop,0.75,2,500,1500,,37500,0.6,,
 船员,crew,crew,50,,0,3,1,,"crew, personnel",1000,0,graphics/icons/cargo/crew02.png,ui_cargo_crew,ui_cargo_crew_drop,0.8,3.1,200,500,,25000,0.6,,
 陆战队员,marines,marines,200,,0,3,1,,"marines, military, personnel",1000,0,graphics/icons/cargo/marine.png,ui_cargo_marines,ui_cargo_marines_drop,0.9,3.4,200,100,,20000,0.6,,
-Domain-grade Parts,parts,parts,10000,0.025,,0,1,,nonecon,1000,1,graphics/icons/cargo/domain_parts.png,ui_cargo_parts,ui_cargo_parts_drop,0.975,,,,,,1,,
+人之领规格部件,parts,parts,10000,0.025,,0,1,,nonecon,1000,1,graphics/icons/cargo/domain_parts.png,ui_cargo_parts,ui_cargo_parts_drop,0.975,,,,,,1,,
 ,,,,,,,,,,,,,,,,,,,,,,,
 食品,food,food,20,,1000,3,1,,food,1000,1,graphics/icons/cargo/food.png,ui_cargo_food,ui_cargo_food_drop,13,1,500,2000,,40000,1,,
 有机物,organics,organics,30,,500,3,1,,,1000,1,graphics/icons/cargo/organics.png,ui_cargo_organics,ui_cargo_organics_drop,12,0,500,1500,,45000,1,,

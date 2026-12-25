@@ -541,14 +541,14 @@
     {
         "key": "starfarer_obf.jar#000086",
         "original": "Lost %s credits",
-        "translation": "失去 {%s} 星币",
+        "translation": "失去 %s 星币",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000010#method_000025\n原始名：com.fs.starfarer.campaign.CampaignState.showShuttleDialog"
     },
     {
         "key": "starfarer_obf.jar#000087",
         "original": "Gained %s credits",
-        "translation": "获得 {%s} 星币",
+        "translation": "获得 %s 星币",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000010#method_000025\n原始名：com.fs.starfarer.campaign.CampaignState.showShuttleDialog"
     },
@@ -2200,14 +2200,14 @@
     {
         "key": "starfarer_obf.jar#000338",
         "original": "Putting blueprints into production requires a colony with %s (industry). Production quality can be improved by acquiring a %s (item).",
-        "translation": "如需将蓝图投入生产，至少需要一处拥有 {%s} (设施) 的殖民地。同时也可通过获得 {%s} (物品) 提高生产质量。",
+        "translation": "如需将蓝图投入生产，至少需要一处拥有 %s (设施) 的殖民地。同时也可通过获得 %s (物品) 提高生产质量。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000033#method_000090\n原始名：com.fs.starfarer.campaign.command.CustomProductionPanel.addInfoMessageIfNeeded"
     },
     {
         "key": "starfarer_obf.jar#000339",
         "original": "%s can be built at any colony, while a %s can be found as salvage in the abandoned systems outside the core worlds.",
-        "translation": "%s 可在任何殖民地上建造。而 {%s} 则可在核心星区之外的废弃星系中通过打捞获得。",
+        "translation": "%s 可在任何殖民地上建造。而 %s 则可在核心星区之外的废弃星系中通过打捞获得。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000033#method_000090\n原始名：com.fs.starfarer.campaign.command.CustomProductionPanel.addInfoMessageIfNeeded"
     },
@@ -2396,7 +2396,7 @@
     {
         "key": "starfarer_obf.jar#000366",
         "original": "The maximum order value is %s, but you only have %s credits available.",
-        "translation": "最大订单价值为 {%s}，但你只有 {%s} 星币可用。",
+        "translation": "最大订单价值为 %s，但你只有 %s 星币可用。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000034#method_000094\n原始名：com.fs.starfarer.campaign.command.CustomProductionPanel$1.createImpl"
     },
@@ -2424,7 +2424,7 @@
     {
         "key": "starfarer_obf.jar#000370",
         "original": "Total production capacity: %s",
-        "translation": "总生产能力：{%s}",
+        "translation": "总生产能力：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000036#method_000096\n原始名：com.fs.starfarer.campaign.command.CustomProductionPanel$3.createImpl"
     },
@@ -2802,14 +2802,14 @@
     {
         "key": "starfarer_obf.jar#000425",
         "original": "Putting blueprints into production requires a colony with %s (industry). Production quality can be improved by acquiring a %s (item).",
-        "translation": "如需将蓝图投入生产，至少需要一处拥有 {%s} (设施) 的殖民地。同时也可通过获得 {%s} (物品) 提高生产质量。",
+        "translation": "如需将蓝图投入生产，至少需要一处拥有 %s (设施) 的殖民地。同时也可通过获得 %s (物品) 提高生产质量。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000046#method_000110\n原始名：com.fs.starfarer.campaign.command.if.addInfoMessageIfNeeded"
     },
     {
         "key": "starfarer_obf.jar#000426",
         "original": "%s can be built at any colony, while a %s can be found as salvage in the abandoned systems outside the core worlds.",
-        "translation": "%s 可在任何殖民地上建造。而 {%s} 则可在核心星区之外的废弃星系中通过打捞获得。",
+        "translation": "%s 可在任何殖民地上建造。而 %s 则可在核心星区之外的废弃星系中通过打捞获得。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000046#method_000110\n原始名：com.fs.starfarer.campaign.command.if.addInfoMessageIfNeeded"
     },
@@ -3208,7 +3208,7 @@
     {
         "key": "starfarer_obf.jar#000485",
         "original": "Ship hull and weapon quality increased by %s.",
-        "translation": "船体和武器质量提高 {%s}。",
+        "translation": "船体和武器质量提高 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000046#method_000112\n原始名：com.fs.starfarer.campaign.command.if.createTooltip"
     },
@@ -3229,7 +3229,7 @@
     {
         "key": "starfarer_obf.jar#000488",
         "original": "Fleet size increased by %s.",
-        "translation": "舰队规模提高 {%s}。",
+        "translation": "舰队规模提高 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000046#method_000112\n原始名：com.fs.starfarer.campaign.command.if.createTooltip"
     },
@@ -3460,14 +3460,14 @@
     {
         "key": "starfarer_obf.jar#000521",
         "original": "A size %s %s colony located ",
-        "translation": "该 {%s} 规模的 {%s} 殖民地位于 ",
+        "translation": "该 %s 规模的 %s 殖民地位于 ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000051#method_000120\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#000522",
         "original": ". Its current stability is %s.",
-        "translation": "。其目前的稳定性为 {%s}。",
+        "translation": "。其目前的稳定性为 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000051#method_000120\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$1.createImpl"
     },
@@ -3509,7 +3509,7 @@
     {
         "key": "starfarer_obf.jar#000528",
         "original": " is %s. ",
-        "translation": " 行星当前的环境因素，其危险等级被评估为 {%s} ",
+        "translation": " 行星当前的环境因素，其危险等级被评估为 %s ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000052#method_000121\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$2.createImpl"
     },
@@ -3551,14 +3551,14 @@
     {
         "key": "starfarer_obf.jar#000534",
         "original": "The hazard rating results in a %s upkeep multiplier.",
-        "translation": "该危险等级会让维护费用改变为 {%s}。",
+        "translation": "该危险等级会让维护费用改变为 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000052#method_000121\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$2.createImpl"
     },
     {
         "key": "starfarer_obf.jar#000535",
         "original": "The hazard rating results in a %s upkeep multiplier, and ",
-        "translation": "该危险等级不仅让维护费用改变为 {%s}，还会",
+        "translation": "该危险等级不仅让维护费用改变为 %s，还会",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000052#method_000121\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$2.createImpl"
     },
@@ -3586,21 +3586,21 @@
     {
         "key": "starfarer_obf.jar#000539",
         "original": "The net monthly income for this colony is %s.",
-        "translation": "该殖民地的月净收入为 {%s}。",
+        "translation": "该殖民地的月净收入为 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000053#method_000122\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$3.createImpl"
     },
     {
         "key": "starfarer_obf.jar#000540",
         "original": "The net monthly upkeep for this colony is %s.",
-        "translation": "该殖民地的月净维护费为 {%s}。",
+        "translation": "该殖民地的月净维护费为 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000053#method_000122\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$3.createImpl"
     },
     {
         "key": "starfarer_obf.jar#000541",
         "original": "Income multiplier: %s",
-        "translation": "收益乘数：{%s}",
+        "translation": "收益乘数：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000053#method_000122\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$3.createImpl"
     },
@@ -3614,7 +3614,7 @@
     {
         "key": "starfarer_obf.jar#000543",
         "original": "Upkeep multiplier: %s",
-        "translation": "维护乘数：{%s}",
+        "translation": "维护乘数：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000053#method_000122\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$3.createImpl"
     },
@@ -3642,14 +3642,14 @@
     {
         "key": "starfarer_obf.jar#000547",
         "original": "Local income: %s",
-        "translation": "当地收益：{%s}",
+        "translation": "当地收益：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000053#method_000122\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$3.createImpl"
     },
     {
         "key": "starfarer_obf.jar#000548",
         "original": "Exports: %s",
-        "translation": "出口总额：{%s}",
+        "translation": "出口总额：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000053#method_000122\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$3.createImpl"
     },
@@ -3663,21 +3663,21 @@
     {
         "key": "starfarer_obf.jar#000550",
         "original": "Industry and structure upkeep: %s",
-        "translation": "工业设施与其他设施的维护费：{%s}",
+        "translation": "工业设施与其他设施的维护费：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000053#method_000122\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$3.createImpl"
     },
     {
         "key": "starfarer_obf.jar#000551",
         "original": "Shortage countering: %s",
-        "translation": "应对短缺：{%s}",
+        "translation": "应对短缺：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000053#method_000122\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$3.createImpl"
     },
     {
         "key": "starfarer_obf.jar#000552",
         "original": "Hazard pay: %s",
-        "translation": "危险津贴：{%s}",
+        "translation": "危险津贴：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000053#method_000122\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$3.createImpl"
     },
@@ -3705,14 +3705,14 @@
     {
         "key": "starfarer_obf.jar#000556",
         "original": "Growth point total: %s",
-        "translation": "总人口增长值：{%s}",
+        "translation": "总人口增长值：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000054#method_000123\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$5.createImpl"
     },
     {
         "key": "starfarer_obf.jar#000557",
         "original": "For a size %s colony, this translates into a %s monthly growth rate.",
-        "translation": "基于一处 {%s} 规模的殖民地，将换算出每月发展度为 {%s}。",
+        "translation": "基于一处 %s 规模的殖民地，将换算出每月发展度为 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000054#method_000123\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$5.createImpl"
     },
@@ -3782,7 +3782,7 @@
     {
         "key": "starfarer_obf.jar#000567",
         "original": "Post-Collapse, lacking easy access to both population and resources, the maximum size a colony can reach in a reasonable time is %s.",
-        "translation": "大崩塌 后，因缺乏便捷获取人口与资源的方式，而导致一处殖民地在合理时间内能达到的最大规模被限制在 {%s}。",
+        "translation": "大崩塌 后，因缺乏便捷获取人口与资源的方式，而导致一处殖民地在合理时间内能达到的最大规模被限制在 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000055#method_000124\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$6.createImpl"
     },
@@ -3817,7 +3817,7 @@
     {
         "key": "starfarer_obf.jar#000573",
         "original": "Accessibility: %s",
-        "translation": "流通性：{%s}",
+        "translation": "流通性：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000056#method_000125\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$7.createImpl"
     },
@@ -3831,21 +3831,21 @@
     {
         "key": "starfarer_obf.jar#000575",
         "original": "Same-faction imports and exports limited to %s units",
-        "translation": "势力内部的进出口量被限制为 {%s} 单位",
+        "translation": "势力内部的进出口量被限制为 %s 单位",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000056#method_000125\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$7.createImpl"
     },
     {
         "key": "starfarer_obf.jar#000576",
         "original": "Other imports and exports limited to %s units",
-        "translation": "其他方向的进出口量被限制为 {%s} 单位",
+        "translation": "其他方向的进出口量被限制为 %s 单位",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000056#method_000125\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$7.createImpl"
     },
     {
         "key": "starfarer_obf.jar#000577",
         "original": "Market share of exports multiplied by %s",
-        "translation": "出口市场份额 {%s}",
+        "translation": "出口市场份额 %s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000056#method_000125\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$7.createImpl"
     },
@@ -3873,14 +3873,14 @@
     {
         "key": "starfarer_obf.jar#000581",
         "original": " is a size %s %s colony located ",
-        "translation": "是一个规模为 {%s} 的 {%s} 殖民地，位于 ",
+        "translation": "是一个规模为 %s 的 %s 殖民地，位于 ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000057#method_000126\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$8.createImpl"
     },
     {
         "key": "starfarer_obf.jar#000582",
         "original": ". Its current stability is %s.",
-        "translation": "。其目前的稳定性为 {%s}。",
+        "translation": "。其目前的稳定性为 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000057#method_000126\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$8.createImpl"
     },
@@ -3901,7 +3901,7 @@
     {
         "key": "starfarer_obf.jar#000585",
         "original": "Available: %s",
-        "translation": "库存量：{%s}",
+        "translation": "库存量：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000057#method_000126\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$8.createImpl"
     },
@@ -3915,28 +3915,28 @@
     {
         "key": "starfarer_obf.jar#000587",
         "original": "Maximum demand: %s",
-        "translation": "最大需求量：{%s}",
+        "translation": "最大需求量：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000057#method_000126\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$8.createImpl"
     },
     {
         "key": "starfarer_obf.jar#000588",
         "original": "Excess stockpiles: %s units.",
-        "translation": "库存过剩：{%s} 单位。",
+        "translation": "库存过剩：%s 单位。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000057#method_000126\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$8.createImpl"
     },
     {
         "key": "starfarer_obf.jar#000589",
         "original": "Local deficit: %s units.",
-        "translation": "库存缺口：{%s} 单位。",
+        "translation": "库存缺口：%s 单位。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000057#method_000126\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$8.createImpl"
     },
     {
         "key": "starfarer_obf.jar#000590",
         "original": "Can be bought for %s and sold for %s per unit, assuming a batch of %s units traded.",
-        "translation": "能以 {%s} 的价格买进，或以 {%s} 的价格卖出，交易量如果超过 {%s} 单位，价格将会有所波动。",
+        "translation": "能以 %s 的价格买进，或以 %s 的价格卖出，交易量如果超过 %s 单位，价格将会有所波动。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000057#method_000126\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$8.createImpl"
     },
@@ -3950,28 +3950,28 @@
     {
         "key": "starfarer_obf.jar#000592",
         "original": "Accessibility: %s",
-        "translation": "流通性：{%s}",
+        "translation": "流通性：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000057#method_000126\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$8.createImpl"
     },
     {
         "key": "starfarer_obf.jar#000593",
         "original": "Same-faction imports and exports limited to %s units",
-        "translation": "势力内部的进出口量被限制为 {%s} 单位",
+        "translation": "势力内部的进出口量被限制为 %s 单位",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000057#method_000126\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$8.createImpl"
     },
     {
         "key": "starfarer_obf.jar#000594",
         "original": "Other imports and exports limited to %s units",
-        "translation": "其他方向的进出口量被限制为 {%s} 单位",
+        "translation": "其他方向的进出口量被限制为 %s 单位",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000057#method_000126\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$8.createImpl"
     },
     {
         "key": "starfarer_obf.jar#000595",
         "original": "Market share of exports multiplied by %s",
-        "translation": "出口市场份额 {%s}",
+        "translation": "出口市场份额 %s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000057#method_000126\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$8.createImpl"
     },
@@ -4321,7 +4321,7 @@
     {
         "key": "starfarer_obf.jar#000646",
         "original": "Having more than the maximum number results in a stability penalty for all your colonies, while having less results in a stability bonus. The penalty or bonus is %s for each colony over or under the limit.",
-        "translation": "殖民地超过你的管理上限时，所有殖民地的稳定性均会降低。对于超过或低于管理上限的每个殖民地，给予 {%s} 稳定性增益或惩罚。",
+        "translation": "殖民地超过你的管理上限时，所有殖民地的稳定性均会降低。对于超过或低于管理上限的每个殖民地，给予 %s 稳定性增益或惩罚。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000061#method_000134\n原始名：com.fs.starfarer.campaign.command.OutpostListPanel$1.createImpl"
     },
@@ -4335,7 +4335,7 @@
     {
         "key": "starfarer_obf.jar#000648",
         "original": "Having more than the maximum number of colonies under your personal control results in a stability penalty for all your colonies, while having less results in a stability bonus. The penalty or bonus is %s for each colony over or under the limit.",
-        "translation": "当你掌握的殖民地超过你的管理上限时，所有殖民地的稳定性均会降低。对于超过或低于管理上限的每个殖民地，给予 {%s} 稳定性增益或惩罚。",
+        "translation": "当你掌握的殖民地超过你的管理上限时，所有殖民地的稳定性均会降低。对于超过或低于管理上限的每个殖民地，给予 %s 稳定性增益或惩罚。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000062#method_000135\n原始名：com.fs.starfarer.campaign.command.OutpostListPanel$2.createImpl"
     },
@@ -5189,7 +5189,7 @@
     {
         "key": "starfarer_obf.jar#000813",
         "original": "Toggle whether this intel is tagged \"important\". [%s]",
-        "translation": "切换该信息是否被归纳为 \"重要\"。[{%s}] ",
+        "translation": "切换该信息是否被归纳为 \"重要\"。[%s] ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000082#method_000162\n原始名：com.fs.starfarer.campaign.comms.v2.A$1.createImpl"
     },
@@ -5567,7 +5567,7 @@
     {
         "key": "starfarer_obf.jar#000869",
         "original": " capacity and is using an extra %s supplies per day",
-        "translation": " 超载，每天将消耗额外 {%s} 单位的补给",
+        "translation": " 超载，每天将消耗额外 %s 单位的补给",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000090#method_000182\n原始名：com.fs.starfarer.campaign.fleet.NoFuelDriftScript.printOverCapacityWarning"
     },
@@ -5581,7 +5581,7 @@
     {
         "key": "starfarer_obf.jar#000871",
         "original": " ships and is using an extra %s supplies per day",
-        "translation": " 艘，每天将消耗额外 {%s} 单位的补给",
+        "translation": " 艘，每天将消耗额外 %s 单位的补给",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000090#method_000182\n原始名：com.fs.starfarer.campaign.fleet.NoFuelDriftScript.printOverCapacityWarning"
     },
@@ -6680,21 +6680,21 @@
     {
         "key": "starfarer_obf.jar#001182",
         "original": "The current transaction will not affect the availability of %s.",
-        "translation": "当前的贸易行为不会影响 {%s} 的流通性。",
+        "translation": "当前的贸易行为不会影响 %s 的流通性。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000110#method_000215\n原始名：com.fs.starfarer.campaign.ui.J$o$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#001183",
         "original": "The current transaction will increase the availability of %s by %s.",
-        "translation": "当前的贸易行为将使 {%s} 的流通性提高 {%s}。",
+        "translation": "当前的贸易行为将使 %s 的流通性提高 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000110#method_000215\n原始名：com.fs.starfarer.campaign.ui.J$o$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#001184",
         "original": "The current transaction will reduce the availability of %s by %s.",
-        "translation": "当前贸易行为将使 {%s} 的流通性降低 {%s}。",
+        "translation": "当前贸易行为将使 %s 的流通性降低 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000110#method_000215\n原始名：com.fs.starfarer.campaign.ui.J$o$1.createImpl"
     },
@@ -7254,14 +7254,14 @@
     {
         "key": "starfarer_obf.jar#001273",
         "original": " is a size %s colony under %s control.",
-        "translation": " 这处规模为 {%s} 的殖民地现归于 {%s} 的统治之下。",
+        "translation": " 这处规模为 %s 的殖民地现归于 %s 的统治之下。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000132#method_000243\n原始名：com.fs.starfarer.campaign.ui.intel.int.afterSizeFirstChanged"
     },
     {
         "key": "starfarer_obf.jar#001274",
         "original": " has a hazard rating of %s.",
-        "translation": " 的危险等级为 {%s}。",
+        "translation": " 的危险等级为 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000132#method_000243\n原始名：com.fs.starfarer.campaign.ui.intel.int.afterSizeFirstChanged"
     },
@@ -7296,7 +7296,7 @@
     {
         "key": "starfarer_obf.jar#001279",
         "original": " has a hazard rating of %s.",
-        "translation": " 的危险等级为 {%s}。",
+        "translation": " 的危险等级为 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000132#method_000243\n原始名：com.fs.starfarer.campaign.ui.intel.int.afterSizeFirstChanged"
     },
@@ -7513,7 +7513,7 @@
     {
         "key": "starfarer_obf.jar#001310",
         "original": "Attitude: ",
-        "translation": "关系：{",
+        "translation": "关系：",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000137#method_000248\n原始名：com.fs.starfarer.campaign.ui.intel.SelectedFactionInfo.class.null"
     },
@@ -8206,7 +8206,7 @@
     {
         "key": "starfarer_obf.jar#001409",
         "original": " currently bring in %s per month, before overhead.",
-        "translation": " 带来了每月 {%s} 的收入，成本另计。",
+        "translation": " 带来了每月 %s 的收入，成本另计。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000141#method_000258\n原始名：com.fs.starfarer.campaign.ui.marketinfo.CommodityDetailDialog.updateTextDescription"
     },
@@ -8640,7 +8640,7 @@
     {
         "key": "starfarer_obf.jar#001473",
         "original": "Available: %s",
-        "translation": "库存量：{%s}",
+        "translation": "库存量：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000149#method_000267\n原始名：com.fs.starfarer.campaign.ui.marketinfo.CommodityTooltipFactory$1.createImpl"
     },
@@ -8661,7 +8661,7 @@
     {
         "key": "starfarer_obf.jar#001478",
         "original": "Maximum demand: %s",
-        "translation": "最大需求量：{%s}",
+        "translation": "最大需求量：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000149#method_000267\n原始名：com.fs.starfarer.campaign.ui.marketinfo.CommodityTooltipFactory$1.createImpl"
     },
@@ -8682,7 +8682,7 @@
     {
         "key": "starfarer_obf.jar#001481",
         "original": " controls %s of the export market share for ",
-        "translation": " 拥有 {%s} 的出口市场份额，但 ",
+        "translation": " 拥有 %s 的出口市场份额，但 ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000149#method_000267\n原始名：com.fs.starfarer.campaign.ui.marketinfo.CommodityTooltipFactory$1.createImpl"
     },
@@ -8717,7 +8717,7 @@
     {
         "key": "starfarer_obf.jar#001486",
         "original": " is exporting %s ",
-        "translation": " 的出口量为 {%s} ",
+        "translation": " 的出口量为 %s ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000149#method_000267\n原始名：com.fs.starfarer.campaign.ui.marketinfo.CommodityTooltipFactory$1.createImpl"
     },
@@ -8731,14 +8731,14 @@
     {
         "key": "starfarer_obf.jar#001488",
         "original": " and controls %s of the global market share.",
-        "translation": " 仅占全星域市场份额的 {%s}。",
+        "translation": " 仅占全星域市场份额的 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000149#method_000267\n原始名：com.fs.starfarer.campaign.ui.marketinfo.CommodityTooltipFactory$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#001489",
         "original": " is exporting %s ",
-        "translation": " 的出口量为 {%s} ",
+        "translation": " 的出口量为 %s ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000149#method_000267\n原始名：com.fs.starfarer.campaign.ui.marketinfo.CommodityTooltipFactory$1.createImpl"
     },
@@ -8752,7 +8752,7 @@
     {
         "key": "starfarer_obf.jar#001491",
         "original": " and controls %s of the global market share. ",
-        "translation": " 占全星域市场份额的 {%s}。",
+        "translation": " 占全星域市场份额的 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000149#method_000267\n原始名：com.fs.starfarer.campaign.ui.marketinfo.CommodityTooltipFactory$1.createImpl"
     },
@@ -8773,7 +8773,7 @@
     {
         "key": "starfarer_obf.jar#001494",
         "original": " is profitably exporting %s ",
-        "translation": " 的每月出口量为 {%s} ",
+        "translation": " 的每月出口量为 %s ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000149#method_000267\n原始名：com.fs.starfarer.campaign.ui.marketinfo.CommodityTooltipFactory$1.createImpl"
     },
@@ -8787,14 +8787,14 @@
     {
         "key": "starfarer_obf.jar#001496",
         "original": " and controls %s of the global market share. Exports bring in %s per month.",
-        "translation": " 占全星域市场份额的 {%s}。且每月带来 {%s} 的收益。",
+        "translation": " 占全星域市场份额的 %s。且每月带来 %s 的收益。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000149#method_000267\n原始名：com.fs.starfarer.campaign.ui.marketinfo.CommodityTooltipFactory$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#001497",
         "original": "Exports are reduced by %s due to insufficient accessibility.",
-        "translation": "由于流通性不足，导致出口量降低 {%s}。",
+        "translation": "由于流通性不足，导致出口量降低 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000149#method_000267\n原始名：com.fs.starfarer.campaign.ui.marketinfo.CommodityTooltipFactory$1.createImpl"
     },
@@ -8822,7 +8822,7 @@
     {
         "key": "starfarer_obf.jar#001501",
         "original": " controls %s of the export market share for ",
-        "translation": " 拥有 {%s} 的出口市场份额，对于 ",
+        "translation": " 拥有 %s 的出口市场份额，对于 ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000150#method_000268\n原始名：com.fs.starfarer.campaign.ui.marketinfo.CommodityTooltipFactory$2.createImpl"
     },
@@ -8857,7 +8857,7 @@
     {
         "key": "starfarer_obf.jar#001506",
         "original": " is exporting %s ",
-        "translation": " 的出口量为 {%s} ",
+        "translation": " 的出口量为 %s ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000150#method_000268\n原始名：com.fs.starfarer.campaign.ui.marketinfo.CommodityTooltipFactory$2.createImpl"
     },
@@ -8871,14 +8871,14 @@
     {
         "key": "starfarer_obf.jar#001508",
         "original": " and controls %s of the global market share. Exports bring in %s per month.",
-        "translation": " 占全星域市场份额的 {%s}。且每月带来 {%s} 的收益。",
+        "translation": " 占全星域市场份额的 %s。且每月带来 %s 的收益。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000150#method_000268\n原始名：com.fs.starfarer.campaign.ui.marketinfo.CommodityTooltipFactory$2.createImpl"
     },
     {
         "key": "starfarer_obf.jar#001509",
         "original": "Exports are reduced by %s due to insufficient accessibility.",
-        "translation": "由于流通性不足，导致出口量降低 {%s}。",
+        "translation": "由于流通性不足，导致出口量降低 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000150#method_000268\n原始名：com.fs.starfarer.campaign.ui.marketinfo.CommodityTooltipFactory$2.createImpl"
     },
@@ -9389,7 +9389,7 @@
     {
         "key": "starfarer_obf.jar#001582",
         "original": "Forces available to be assigned. Higher raid effectiveness allows more objectives to be targeted with a single raid. One marine unit is available for every %s raid effectiveness. The current raid effectiveness is %s and %s marine units are available.",
-        "translation": "可分配的部队。更高的劫掠效率代表可在一次劫掠中锁定更多的目标。每有 {%s} 的劫掠效率就可以多部署一个部队，当前劫掠效率为 {%s}，且你有 {%s} 个部队可用。",
+        "translation": "可分配的部队。更高的劫掠效率代表可在一次劫掠中锁定更多的目标。每有 %s 的劫掠效率就可以多部署一个部队，当前劫掠效率为 %s，且你有 %s 个部队可用。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000155#method_000277\n原始名：com.fs.starfarer.campaign.ui.marketinfo.GroundRaidTargetPickerDialog$1.createImpl"
     },
@@ -9403,7 +9403,7 @@
     {
         "key": "starfarer_obf.jar#001584",
         "original": "Holding some forces in reserve will reduce the casualties suffered by your marines by %s per unit, but the reserves will not directly contribute to achieving any objectives.",
-        "translation": "为各部队保留一些预备队可降低每支部队 {%s} 的伤亡，但他们的作用仅限于此。",
+        "translation": "为各部队保留一些预备队可降低每支部队 %s 的伤亡，但他们的作用仅限于此。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000155#method_000277\n原始名：com.fs.starfarer.campaign.ui.marketinfo.GroundRaidTargetPickerDialog$1.createImpl"
     },
@@ -9452,14 +9452,14 @@
     {
         "key": "starfarer_obf.jar#001591",
         "original": "Projected casualties: %s",
-        "translation": "预计伤亡人数：{%s}",
+        "translation": "预计伤亡人数：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000156#method_000278\n原始名：com.fs.starfarer.campaign.ui.marketinfo.GroundRaidTargetPickerDialog$2.createImpl"
     },
     {
         "key": "starfarer_obf.jar#001592",
         "original": "You have %s ",
-        "translation": "目前有 {%s} 名",
+        "translation": "目前有 %s 名",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000156#method_000278\n原始名：com.fs.starfarer.campaign.ui.marketinfo.GroundRaidTargetPickerDialog$2.createImpl"
     },
@@ -9473,7 +9473,7 @@
     {
         "key": "starfarer_obf.jar#001594",
         "original": "in this operation are %s ",
-        "translation": "伤亡人数为 {%s} 名",
+        "translation": "伤亡人数为 %s 名",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000156#method_000278\n原始名：com.fs.starfarer.campaign.ui.marketinfo.GroundRaidTargetPickerDialog$2.createImpl"
     },
@@ -9599,7 +9599,7 @@
     {
         "key": "starfarer_obf.jar#001612",
         "original": "Spent %s",
-        "translation": "花费 {%s}",
+        "translation": "花费 %s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000162#method_000284\n原始名：com.fs.starfarer.campaign.ui.marketinfo.IndustryListPanel.dialogDismissed"
     },
@@ -9641,14 +9641,14 @@
     {
         "key": "starfarer_obf.jar#001618",
         "original": "Structures such as spaceports or orbital stations do not count against this limit. Colonies that exceed this limit for any reason have their stability reduced by %s.",
-        "translation": "诸如太空港或轨道空间站等建筑将不计入这一限制。而因任何原因超过这一限制的殖民地，均降低 {%s} 点稳定性。",
+        "translation": "诸如太空港或轨道空间站等建筑将不计入这一限制。而因任何原因超过这一限制的殖民地，均降低 %s 点稳定性。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000164#method_000287\n原始名：com.fs.starfarer.campaign.ui.marketinfo.IndustryListPanel$3.createImpl"
     },
     {
         "key": "starfarer_obf.jar#001619",
         "original": "Industries on %s:",
-        "translation": "{%s} 当前的工业设施：",
+        "translation": "%s 当前的工业设施：",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000164#method_000287\n原始名：com.fs.starfarer.campaign.ui.marketinfo.IndustryListPanel$3.createImpl"
     },
@@ -9991,7 +9991,7 @@
     {
         "key": "starfarer_obf.jar#001668",
         "original": "- Multiplier for income from exports (%s to %s)",
-        "translation": "- 出口收益增值率 ({%s} 至 {%s})",
+        "translation": "- 出口收益增值率 (%s 至 %s)",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000170#method_000295\n原始名：com.fs.starfarer.campaign.ui.marketinfo.NearbyMarketDialog$1.createImpl"
     },
@@ -10075,7 +10075,7 @@
     {
         "key": "starfarer_obf.jar#001680",
         "original": "Spent %s",
-        "translation": "花费 {%s}",
+        "translation": "花费 %s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000173#method_000299\n原始名：com.fs.starfarer.campaign.ui.marketinfo.O0Oo.actionPerformed"
     },
@@ -10103,7 +10103,7 @@
     {
         "key": "starfarer_obf.jar#001684",
         "original": "Able to counter up to the penalty from recent unrest, minus one, at a cost of %s per point.",
-        "translation": "能抵消最近一次的动荡惩罚，每恢复一点稳定性的成本为 {%s}。",
+        "translation": "能抵消最近一次的动荡惩罚，每恢复一点稳定性的成本为 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000173#method_000300\n原始名：com.fs.starfarer.campaign.ui.marketinfo.O0Oo.createUI"
     },
@@ -10383,7 +10383,7 @@
     {
         "key": "starfarer_obf.jar#001724",
         "original": ", ",
-        "translation": "}，",
+        "translation": "，",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000176#method_000305\n原始名：com.fs.starfarer.campaign.ui.marketinfo.PlanetSurveyPanel.showColonizeScreen"
     },
@@ -10404,14 +10404,14 @@
     {
         "key": "starfarer_obf.jar#001727",
         "original": ", ",
-        "translation": "}，",
+        "translation": "，",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000176#method_000305\n原始名：com.fs.starfarer.campaign.ui.marketinfo.PlanetSurveyPanel.showColonizeScreen"
     },
     {
         "key": "starfarer_obf.jar#001728",
         "original": "and a colony established here would likely be eradicated in short order.",
-        "translation": "如果在此建立殖民地，将很有可能在 {短期内遭到根除}。",
+        "translation": "如果在此建立殖民地，将很有可能在 短期内遭到根除。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000176#method_000305\n原始名：com.fs.starfarer.campaign.ui.marketinfo.PlanetSurveyPanel.showColonizeScreen"
     },
@@ -10425,7 +10425,7 @@
     {
         "key": "starfarer_obf.jar#001730",
         "original": " has a hazard rating of %s. ",
-        "translation": " 的危险等级为 {%s}。",
+        "translation": " 的危险等级为 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000176#method_000305\n原始名：com.fs.starfarer.campaign.ui.marketinfo.PlanetSurveyPanel.showColonizeScreen"
     },
@@ -10460,14 +10460,14 @@
     {
         "key": "starfarer_obf.jar#001735",
         "original": "A colony established here would have an accessibility of %s, assuming a spaceport was constructed.",
-        "translation": "如果在此建造一处太空港，那么预测该殖民地将具备 {%s} 的流通性。",
+        "translation": "如果在此建造一处太空港，那么预测该殖民地将具备 %s 的流通性。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000176#method_000305\n原始名：com.fs.starfarer.campaign.ui.marketinfo.PlanetSurveyPanel.showColonizeScreen"
     },
     {
         "key": "starfarer_obf.jar#001736",
         "original": "Shipping limits per commodity: %s unit(s) in-faction, %s unit(s) to and from other factions.",
-        "translation": "己方势力每件商品的运输限制为：{%s} 单位，而其他势力则为 {%s} 单位。",
+        "translation": "己方势力每件商品的运输限制为：%s 单位，而其他势力则为 %s 单位。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000176#method_000305\n原始名：com.fs.starfarer.campaign.ui.marketinfo.PlanetSurveyPanel.showColonizeScreen"
     },
@@ -10586,7 +10586,7 @@
     {
         "key": "starfarer_obf.jar#001753",
         "original": " has a hazard rating of %s on the standard scale.",
-        "translation": " 标准规模为 {%s} 危险等级。",
+        "translation": " 标准规模为 %s 危险等级。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000176#method_000308\n原始名：com.fs.starfarer.campaign.ui.marketinfo.PlanetSurveyPanel.sizeChanged"
     },
@@ -10712,7 +10712,7 @@
     {
         "key": "starfarer_obf.jar#001771",
         "original": "In addition, you've used %s bonus experience.",
-        "translation": "此外，你已经使用了 {%s} 额外经验。",
+        "translation": "此外，你已经使用了 %s 额外经验。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000178#method_000310\n原始名：com.fs.starfarer.campaign.ui.marketinfo.PlanetSurveyPanel$9.createImpl"
     },
@@ -10754,7 +10754,7 @@
     {
         "key": "starfarer_obf.jar#001777",
         "original": "Using what's available in the stockpiles to counter any current shortages would have an estimated cost of %s per month.",
-        "translation": "如果使用库存中的可用物资来应对当前短缺，估计每月需花费 {%s}。",
+        "translation": "如果使用库存中的可用物资来应对当前短缺，估计每月需花费 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000180#method_000312\n原始名：com.fs.starfarer.campaign.ui.marketinfo.ShippingPanel$1.createImpl"
     },
@@ -11146,35 +11146,35 @@
     {
         "key": "starfarer_obf.jar#001833",
         "original": "Spent %s",
-        "translation": "花费 {%s}",
+        "translation": "花费 %s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000182#method_000316\n原始名：com.fs.starfarer.campaign.ui.marketinfo.o0oo.dialogDismissed"
     },
     {
         "key": "starfarer_obf.jar#001834",
         "original": "Received %s",
-        "translation": "收到 {%s}",
+        "translation": "收到 %s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000182#method_000316\n原始名：com.fs.starfarer.campaign.ui.marketinfo.o0oo.dialogDismissed"
     },
     {
         "key": "starfarer_obf.jar#001835",
         "original": "Received %s",
-        "translation": "收到 {%s}",
+        "translation": "收到 %s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000182#method_000316\n原始名：com.fs.starfarer.campaign.ui.marketinfo.o0oo.dialogDismissed"
     },
     {
         "key": "starfarer_obf.jar#001836",
         "original": "Received %s",
-        "translation": "收到 {%s}",
+        "translation": "收到 %s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000182#method_000316\n原始名：com.fs.starfarer.campaign.ui.marketinfo.o0oo.dialogDismissed"
     },
     {
         "key": "starfarer_obf.jar#001837",
         "original": "Received %s",
-        "translation": "收到 {%s}",
+        "translation": "收到 %s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000182#method_000316\n原始名：com.fs.starfarer.campaign.ui.marketinfo.o0oo.dialogDismissed"
     },
@@ -11209,7 +11209,7 @@
     {
         "key": "starfarer_obf.jar#001842",
         "original": "Currently under construction. Cancel construction for a %s refund.",
-        "translation": "正在建设中。如取消施工，将获得 {%s} 的退款。",
+        "translation": "正在建设中。如取消施工，将获得 %s 的退款。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000185#method_000319\n原始名：com.fs.starfarer.campaign.ui.marketinfo.o0oo$5.createImpl"
     },
@@ -11230,21 +11230,21 @@
     {
         "key": "starfarer_obf.jar#001845",
         "original": " Cancel the upgrade for a %s refund.",
-        "translation": " 取消升级将获得 {%s} 的退款。",
+        "translation": " 取消升级将获得 %s 的退款。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000186#method_000320\n原始名：com.fs.starfarer.campaign.ui.marketinfo.o0oo$6.createImpl"
     },
     {
         "key": "starfarer_obf.jar#001846",
         "original": "Shut down all operations for a %s refund.",
-        "translation": "终止所有操作并退还 {%s}。",
+        "translation": "终止所有操作并退还 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000187#method_000321\n原始名：com.fs.starfarer.campaign.ui.marketinfo.o0oo$8.createImpl"
     },
     {
         "key": "starfarer_obf.jar#001847",
         "original": "Equivalent to downgrading and then shutting down for upgraded industries and structures. Returns %s of the construction costs.",
-        "translation": "相当于降级，然后关闭升级后的工业设施或其他设施，并返还 {%s} 的建筑成本。",
+        "translation": "相当于降级，然后关闭升级后的工业设施或其他设施，并返还 %s 的建筑成本。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000187#method_000321\n原始名：com.fs.starfarer.campaign.ui.marketinfo.o0oo$8.createImpl"
     },
@@ -11895,7 +11895,7 @@
     {
         "key": "starfarer_obf.jar#001940",
         "original": ", ",
-        "translation": "}，",
+        "translation": "，",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000195#method_000336\n原始名：com.fs.starfarer.campaign.ui.marketinfo.g.createUI"
     },
@@ -11944,7 +11944,7 @@
     {
         "key": "starfarer_obf.jar#001952",
         "original": "Received %s",
-        "translation": "收到 {%s}",
+        "translation": "收到 %s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000196#method_000339\n原始名：com.fs.starfarer.campaign.ui.marketinfo.r.actionPerformed"
     },
@@ -12924,21 +12924,21 @@
     {
         "key": "starfarer_obf.jar#002101",
         "original": "Hazard pay and other financial incentives or investments meant to drive increased immigration to this colony. The growth rate bonus is equal to the colony's hazard rating based penalty to immigration, plus an additional %s points. Each point of growth costs %s per month.",
-        "translation": "危险津贴与其他财政奖励或投资，均可推动该殖民地的移民提高。增长率奖励等于该殖民地的危险等级所带来的移民惩罚，再加上额外 {%s} 点的奖励。而一个增长点的每月成本为 {%s}。",
+        "translation": "危险津贴与其他财政奖励或投资，均可推动该殖民地的移民提高。增长率奖励等于该殖民地的危险等级所带来的移民惩罚，再加上额外 %s 点的奖励。而一个增长点的每月成本为 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000205#method_000360\n原始名：com.fs.starfarer.campaign.ui.marketinfo.G$2.createImpl"
     },
     {
         "key": "starfarer_obf.jar#002102",
         "original": "For this colony, the total incentive cost is %s per month.",
-        "translation": "对于该殖民地来说，每月总激励成本为 {%s}。",
+        "translation": "对于该殖民地来说，每月总激励成本为 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000205#method_000360\n原始名：com.fs.starfarer.campaign.ui.marketinfo.G$2.createImpl"
     },
     {
         "key": "starfarer_obf.jar#002103",
         "original": "Spent so far this month: %s",
-        "translation": "本月至今的支出：{%s}",
+        "translation": "本月至今的支出：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000205#method_000360\n原始名：com.fs.starfarer.campaign.ui.marketinfo.G$2.createImpl"
     },
@@ -12994,14 +12994,14 @@
     {
         "key": "starfarer_obf.jar#002111",
         "original": "Spent %s",
-        "translation": "花费 {%s}",
+        "translation": "花费 %s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000208#method_000364\n原始名：com.fs.starfarer.campaign.ui.marketinfo.whilesuper.actionPerformed"
     },
     {
         "key": "starfarer_obf.jar#002112",
         "original": "Recovered %s",
-        "translation": "恢复 {%s}",
+        "translation": "恢复 %s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000208#method_000364\n原始名：com.fs.starfarer.campaign.ui.marketinfo.whilesuper.actionPerformed"
     },
@@ -13022,7 +13022,7 @@
     {
         "key": "starfarer_obf.jar#002115",
         "original": "The approximate cost of %s additional population growth is %s.",
-        "translation": "每提高 {%s} 的人口增长，就得花费 {%s}。",
+        "translation": "每提高 %s 的人口增长，就得花费 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000208#method_000365\n原始名：com.fs.starfarer.campaign.ui.marketinfo.whilesuper.createUI"
     },
@@ -13043,7 +13043,7 @@
     {
         "key": "starfarer_obf.jar#002118",
         "original": "Already invested funds can be withdrawn at %s of the original value.",
-        "translation": "如果撤销补贴，将只会返回 {%s} 的星币。",
+        "translation": "如果撤销补贴，将只会返回 %s 的星币。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000208#method_000365\n原始名：com.fs.starfarer.campaign.ui.marketinfo.whilesuper.createUI"
     },
@@ -13225,21 +13225,21 @@
     {
         "key": "starfarer_obf.jar#002144",
         "original": "fuel: %d",
-        "translation": "燃料：{%d}",
+        "translation": "燃料：%d",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000212#<init>\n原始名：com.fs.starfarer.campaign.ui.super.Object.<init>"
     },
     {
         "key": "starfarer_obf.jar#002145",
         "original": "max range: %d ly",
-        "translation": "最大范围：{%d} 光年",
+        "translation": "最大范围：%d 光年",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000212#<init>\n原始名：com.fs.starfarer.campaign.ui.super.Object.<init>"
     },
     {
         "key": "starfarer_obf.jar#002146",
         "original": "speed: %s ly/day",
-        "translation": "速度：{%s} 光年/天",
+        "translation": "速度：%s 光年/天",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000212#<init>\n原始名：com.fs.starfarer.campaign.ui.super.Object.<init>"
     },
@@ -14296,7 +14296,7 @@
     {
         "key": "starfarer_obf.jar#002313",
         "original": "Press %s to retreat",
-        "translation": "按 {%s} 撤退",
+        "translation": "按 %s 撤退",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000223#<init>\n原始名：com.fs.starfarer.o0OO.OoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.return.<init>"
     },
@@ -14310,14 +14310,14 @@
     {
         "key": "starfarer_obf.jar#002315",
         "original": "\nPress %s to open map and select new flagship",
-        "translation": "\n按 {%s} 打开地图并选择一艘新旗舰",
+        "translation": "\n按 %s 打开地图并选择一艘新旗舰",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000223#method_000392\n原始名：com.fs.starfarer.o0OO.OoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.return.ÔÖO000"
     },
     {
         "key": "starfarer_obf.jar#002316",
         "original": "Press %s to transfer command to selected ship",
-        "translation": "按 {%s} 将指挥部转移至被选中的舰船",
+        "translation": "按 %s 将指挥部转移至被选中的舰船",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000223#method_000392\n原始名：com.fs.starfarer.o0OO.OoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.return.ÔÖO000"
     },
@@ -14331,7 +14331,7 @@
     {
         "key": "starfarer_obf.jar#002318",
         "original": "\nPress %s to select which ships to deploy",
-        "translation": "\n按 {%s} 来选择要部署的舰船",
+        "translation": "\n按 %s 来选择要部署的舰船",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000223#method_000392\n原始名：com.fs.starfarer.o0OO.OoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.return.ÔÖO000"
     },
@@ -14345,7 +14345,7 @@
     {
         "key": "starfarer_obf.jar#002320",
         "original": "\nPress %s to select which ships to deploy",
-        "translation": "\n按 {%s} 来选择要部署的舰船",
+        "translation": "\n按 %s 来选择要部署的舰船",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000223#method_000392\n原始名：com.fs.starfarer.o0OO.OoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.return.ÔÖO000"
     },
@@ -14359,14 +14359,14 @@
     {
         "key": "starfarer_obf.jar#002322",
         "original": "\nPress %s to open map and select new flagship",
-        "translation": "\n按 {%s} 打开地图并选择一艘新旗舰",
+        "translation": "\n按 %s 打开地图并选择一艘新旗舰",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000223#method_000392\n原始名：com.fs.starfarer.o0OO.OoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.return.ÔÖO000"
     },
     {
         "key": "starfarer_obf.jar#002323",
         "original": "Press %s to transfer command to selected ship",
-        "translation": "按 {%s} 将指挥部转移至被选中的舰船",
+        "translation": "按 %s 将指挥部转移至被选中的舰船",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000223#method_000392\n原始名：com.fs.starfarer.o0OO.OoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.return.ÔÖO000"
     },
@@ -14996,7 +14996,7 @@
     {
         "key": "starfarer_obf.jar#002414",
         "original": "Base value: %s",
-        "translation": "基础价值：{%s}",
+        "translation": "基础价值：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000233#method_000411\n原始名：com.fs.starfarer.codex2.CodexDetailPanel.showDetail"
     },
@@ -15017,7 +15017,7 @@
     {
         "key": "starfarer_obf.jar#002417",
         "original": "Type: %s",
-        "translation": "类型：{%s}",
+        "translation": "类型：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000233#method_000411\n原始名：com.fs.starfarer.codex2.CodexDetailPanel.showDetail"
     },
@@ -15031,7 +15031,7 @@
     {
         "key": "starfarer_obf.jar#002420",
         "original": "This is a d-mod - usually a result of near-permanent damage suffered by the hull - and can only be removed with a full restoration at a dockyard.",
-        "translation": "这是一个{D-插件}，它代表船体已经遭受了永久性的损伤，只能在船坞内通过全面修复将其移除。",
+        "translation": "这是一个D-插件，它代表船体已经遭受了永久性的损伤，只能在船坞内通过全面修复将其移除。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000233#method_000411\n原始名：com.fs.starfarer.codex2.CodexDetailPanel.showDetail"
     },
@@ -15087,7 +15087,7 @@
     {
         "key": "starfarer_obf.jar#002429",
         "original": "Base value: %s",
-        "translation": "基础价值：{%s}",
+        "translation": "基础价值：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000233#method_000411\n原始名：com.fs.starfarer.codex2.CodexDetailPanel.showDetail"
     },
@@ -15101,7 +15101,7 @@
     {
         "key": "starfarer_obf.jar#002432",
         "original": "Base value: %s",
-        "translation": "基础价值：{%s}",
+        "translation": "基础价值：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000233#method_000411\n原始名：com.fs.starfarer.codex2.CodexDetailPanel.showDetail"
     },
@@ -15171,7 +15171,7 @@
     {
         "key": "starfarer_obf.jar#002442",
         "original": "Base value: %s per unit",
-        "translation": "基础价值：{%s} 每单位",
+        "translation": "基础价值：%s 每单位",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000233#method_000411\n原始名：com.fs.starfarer.codex2.CodexDetailPanel.showDetail"
     },
@@ -15192,7 +15192,7 @@
     {
         "key": "starfarer_obf.jar#002445",
         "original": "Type: %s",
-        "translation": "类型：{%s}",
+        "translation": "类型：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000233#method_000411\n原始名：com.fs.starfarer.codex2.CodexDetailPanel.showDetail"
     },
@@ -15227,14 +15227,14 @@
     {
         "key": "starfarer_obf.jar#002450",
         "original": "Can be upgraded to: %s",
-        "translation": "可升级至：{%s}",
+        "translation": "可升级至：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000233#method_000411\n原始名：com.fs.starfarer.codex2.CodexDetailPanel.showDetail"
     },
     {
         "key": "starfarer_obf.jar#002451",
         "original": "Can be upgraded from: %s",
-        "translation": "可从此升级：{%s}",
+        "translation": "可从此升级：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000233#method_000411\n原始名：com.fs.starfarer.codex2.CodexDetailPanel.showDetail"
     },
@@ -15255,14 +15255,14 @@
     {
         "key": "starfarer_obf.jar#002454",
         "original": "Construction cost: %s",
-        "translation": "建造成本：{%s}",
+        "translation": "建造成本：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000233#method_000411\n原始名：com.fs.starfarer.codex2.CodexDetailPanel.showDetail"
     },
     {
         "key": "starfarer_obf.jar#002455",
         "original": "Third party data provided by %s. The Tri-Tachyon corporation is not responsible for the accuracy or reliability of information supplied by external sources. By accessing this Codex adjunct, you acknowledge and agree to relieve Tri-Tachyon of any liability and responsibility for any damages resulting from use or cognition of third party data.",
-        "translation": "此第三方数据由 {%s} 提供。速子科技 不对任何外部资料来源的准确性和可靠性负责。访问此第三方数据，即表示您充分知晓并同意免除 速子科技 对于您使用或认知此数据而产生的任何损失的一切义务和责任。",
+        "translation": "此第三方数据由 %s 提供。速子科技 不对任何外部资料来源的准确性和可靠性负责。访问此第三方数据，即表示您充分知晓并同意免除 速子科技 对于您使用或认知此数据而产生的任何损失的一切义务和责任。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000234#method_000412\n原始名：com.fs.starfarer.codex2.CodexDetailPanel$2.createImpl"
     },
@@ -15304,7 +15304,7 @@
     {
         "key": "starfarer_obf.jar#002461",
         "original": "Shortcuts: [%s] [%s]",
-        "translation": "快捷键：[{%s}] [{%s}]",
+        "translation": "快捷键：[%s] [%s]",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000236#method_000416\n原始名：com.fs.starfarer.codex2.CodexDialog$2.createImpl"
     },
@@ -15325,7 +15325,7 @@
     {
         "key": "starfarer_obf.jar#002464",
         "original": "Shortcuts: [%s] [%s]",
-        "translation": "快捷键：[{%s}] [{%s}]",
+        "translation": "快捷键：[%s] [%s]",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000237#method_000417\n原始名：com.fs.starfarer.codex2.CodexDialog$3.createImpl"
     },
@@ -15346,7 +15346,7 @@
     {
         "key": "starfarer_obf.jar#002467",
         "original": "Shortcuts: [%s] [%s]",
-        "translation": "快捷键：[{%s}] [{%s}]",
+        "translation": "快捷键：[%s] [%s]",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000238#method_000418\n原始名：com.fs.starfarer.codex2.CodexDialog$4.createImpl"
     },
@@ -15367,7 +15367,7 @@
     {
         "key": "starfarer_obf.jar#002470",
         "original": "Shortcuts: [%s]",
-        "translation": "快捷键：[{%s}]",
+        "translation": "快捷键：[%s]",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000239#method_000419\n原始名：com.fs.starfarer.codex2.CodexDialog$5.createImpl"
     },
@@ -16046,7 +16046,7 @@
     {
         "key": "starfarer_obf.jar#002579",
         "original": "  Score: %d%%",
-        "translation": "分数：{%d%%}",
+        "translation": "分数：%d%%",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000245#method_000435\n原始名：com.fs.starfarer.combat.C.E.o00000"
     },
@@ -16221,7 +16221,7 @@
     {
         "key": "starfarer_obf.jar#002604",
         "original": "  Score: %d%%",
-        "translation": "分数：{%d%%}",
+        "translation": "分数：%d%%",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000245#method_000435\n原始名：com.fs.starfarer.combat.C.E.o00000"
     },
@@ -16347,42 +16347,42 @@
     {
         "key": "starfarer_obf.jar#002622",
         "original": "The \"%s\", a friendly %s-class vessel, has taken heavy damage",
-        "translation": "\"{%s}\"，一艘友军 {%s}-级 舰船，受到严重损坏",
+        "translation": "\"%s\"，一艘友军 %s-级 舰船，受到严重损坏",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000248#method_000441\n原始名：com.fs.starfarer.combat.entities.Ship.reportHeavyDamage"
     },
     {
         "key": "starfarer_obf.jar#002623",
         "original": "A friendly %s-class vessel has taken heavy damage",
-        "translation": "友军 {%s}-级 舰船已严重受损",
+        "translation": "友军 %s-级 舰船已严重受损",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000248#method_000441\n原始名：com.fs.starfarer.combat.entities.Ship.reportHeavyDamage"
     },
     {
         "key": "starfarer_obf.jar#002624",
         "original": "The %s, a friendly %s-class vessel, has been destroyed",
-        "translation": "\"{%s}\"，一艘友军 {%s}-级 舰船，已被摧毁",
+        "translation": "\"%s\"，一艘友军 %s-级 舰船，已被摧毁",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000248#method_000442\n原始名：com.fs.starfarer.combat.entities.Ship.sendShipDestroyedMessage"
     },
     {
         "key": "starfarer_obf.jar#002625",
         "original": "A friendly %s-class vessel has been destroyed",
-        "translation": "友军 {%s}-级 舰船已被摧毁",
+        "translation": "友军 %s-级 舰船已被摧毁",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000248#method_000442\n原始名：com.fs.starfarer.combat.entities.Ship.sendShipDestroyedMessage"
     },
     {
         "key": "starfarer_obf.jar#002626",
         "original": "The %s, a hostile %s-class vessel, has been destroyed",
-        "translation": "\"{%s}\"，一艘敌军 {%s}-级 舰船，已被摧毁",
+        "translation": "\"%s\"，一艘敌军 %s-级 舰船，已被摧毁",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000248#method_000442\n原始名：com.fs.starfarer.combat.entities.Ship.sendShipDestroyedMessage"
     },
     {
         "key": "starfarer_obf.jar#002627",
         "original": "A hostile %s-class vessel has been destroyed",
-        "translation": "敌军 {%s}-级 舰船已被摧毁",
+        "translation": "敌军 %s-级 舰船已被摧毁",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000248#method_000442\n原始名：com.fs.starfarer.combat.entities.Ship.sendShipDestroyedMessage"
     },
@@ -17110,28 +17110,28 @@
     {
         "key": "starfarer_obf.jar#002731",
         "original": "fuel: %d",
-        "translation": "燃料：{%d}",
+        "translation": "燃料：%d",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000270#<init>\n原始名：com.fs.starfarer.coreui.oOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.I.<init>"
     },
     {
         "key": "starfarer_obf.jar#002732",
         "original": "max range: %d ly",
-        "translation": "最大范围：{%d} 光年",
+        "translation": "最大范围：%d 光年",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000270#<init>\n原始名：com.fs.starfarer.coreui.oOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.I.<init>"
     },
     {
         "key": "starfarer_obf.jar#002733",
         "original": "speed: %s ly/day",
-        "translation": "速度：{%s} 光年/天",
+        "translation": "速度：%s 光年/天",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000270#<init>\n原始名：com.fs.starfarer.coreui.oOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.I.<init>"
     },
     {
         "key": "starfarer_obf.jar#002734",
         "original": "%d light years",
-        "translation": "{%d} 光年",
+        "translation": "%d 光年",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000270#method_000473\n原始名：com.fs.starfarer.coreui.oOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.I.Oô0000"
     },
@@ -17439,7 +17439,7 @@
     {
         "key": "starfarer_obf.jar#002780",
         "original": "Calibrating: %s ",
-        "translation": "正在校准：{%s}",
+        "translation": "正在校准：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000274#method_000482\n原始名：com.fs.starfarer.coreui.oOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.T.o00000"
     },
@@ -18118,14 +18118,14 @@
     {
         "key": "starfarer_obf.jar#002883",
         "original": "Bought %s for %d credits",
-        "translation": "购买 {%s} 需要 {%d} 星币",
+        "translation": "购买 %s 需要 %d 星币",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000299#method_000516\n原始名：com.fs.starfarer.coreui.E.dialogDismissed"
     },
     {
         "key": "starfarer_obf.jar#002884",
         "original": "Sold %s for %d credits",
-        "translation": "出售 {%s} 获得 {%d} 星币",
+        "translation": "出售 %s 获得 %d 星币",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000299#method_000516\n原始名：com.fs.starfarer.coreui.E.dialogDismissed"
     },
@@ -18139,7 +18139,7 @@
     {
         "key": "starfarer_obf.jar#002886",
         "original": "Buy for %s credits?\n\n(Space to confirm, Esc to cancel.)",
-        "translation": "以 {%s} 星币 购买？\n\n(按 空格 确认，按 ESC 取消)",
+        "translation": "以 %s 星币 购买？\n\n(按 空格 确认，按 ESC 取消)",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000299#method_000517\n原始名：com.fs.starfarer.coreui.E.showBuyConfirmDialog"
     },
@@ -18153,7 +18153,7 @@
     {
         "key": "starfarer_obf.jar#002888",
         "original": "Sell for %s credits?\n\n(Space to confirm, Esc to cancel.)",
-        "translation": "以 {%s} 星币 出售？\n\n(按 空格 确认，按 ESC 取消)",
+        "translation": "以 %s 星币 出售？\n\n(按 空格 确认，按 ESC 取消)",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000299#method_000518\n原始名：com.fs.starfarer.coreui.E.showSellConfirmDialog"
     },
@@ -18223,7 +18223,7 @@
     {
         "key": "starfarer_obf.jar#002898",
         "original": "\n\nYou will also receive %s bonus experience based on the s-mods you've built into this hull.",
-        "translation": "\n\n你还会获得 {%s} 额外经验，基于你为该船体内置的 S-插件。",
+        "translation": "\n\n你还会获得 %s 额外经验，基于你为该船体内置的 S-插件。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000302#method_000523\n原始名：com.fs.starfarer.coreui.E$o$2.o00000"
     },
@@ -18608,7 +18608,7 @@
     {
         "key": "starfarer_obf.jar#002955",
         "original": "Retraining an officer requires a %s and grants %s bonus experience.",
-        "translation": "重新训练军官需要一个 {%s}，并给予 {%s} 的额外经验。",
+        "translation": "重新训练军官需要一个 %s，并给予 %s 的额外经验。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000314#method_000539\n原始名：com.fs.starfarer.coreui.R.sizeChanged"
     },
@@ -18881,14 +18881,14 @@
     {
         "key": "starfarer_obf.jar#003010",
         "original": "Learning a skill requires one skill point. Some skills can be made \"elite\" after they are learned, this requires a ",
-        "translation": "学习一个技能需要一个技能点。而有些技能在学习后可通过花费一个{",
+        "translation": "学习一个技能需要一个技能点。而有些技能在学习后可通过花费一个",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000319#method_000548\n原始名：com.fs.starfarer.coreui.l$5.createImpl"
     },
     {
         "key": "starfarer_obf.jar#003011",
         "original": " point instead of a skill point.",
-        "translation": "点}来将其升级成 \"精英技能\"。",
+        "translation": "点来将其升级成 \"精英技能\"。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000319#method_000548\n原始名：com.fs.starfarer.coreui.l$5.createImpl"
     },
@@ -18923,7 +18923,7 @@
     {
         "key": "starfarer_obf.jar#003016",
         "original": "You will gain %s skill ",
-        "translation": "当您等级提升时，您将获得 {%s} 个技能",
+        "translation": "当您等级提升时，您将获得 %s 个技能",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000319#method_000548\n原始名：com.fs.starfarer.coreui.l$5.createImpl"
     },
@@ -18937,21 +18937,21 @@
     {
         "key": "starfarer_obf.jar#003018",
         "original": "%s skill points will be available after you reach the maximum level.",
-        "translation": "将总共获得 {%s} 个技能点。",
+        "translation": "将总共获得 %s 个技能点。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000319#method_000548\n原始名：com.fs.starfarer.coreui.l$5.createImpl"
     },
     {
         "key": "starfarer_obf.jar#003019",
         "original": "Using ",
-        "translation": "花费{",
+        "translation": "花费",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000320#method_000549\n原始名：com.fs.starfarer.coreui.l$6.createImpl"
     },
     {
         "key": "starfarer_obf.jar#003020",
         "original": " points enables you to take actions that are in some way exceptional.",
-        "translation": "点}可以让您采取一些特殊的行动。",
+        "translation": "点可以让您采取一些特殊的行动。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000320#method_000549\n原始名：com.fs.starfarer.coreui.l$6.createImpl"
     },
@@ -19021,7 +19021,7 @@
     {
         "key": "starfarer_obf.jar#003030",
         "original": " points grant bonus experience, which doubles your experience gain ",
-        "translation": "点将给予{额外经验}，并使您接下来获得的经验值翻倍，",
+        "translation": "点将给予额外经验，并使您接下来获得的经验值翻倍，",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000320#method_000549\n原始名：com.fs.starfarer.coreui.l$6.createImpl"
     },
@@ -19231,28 +19231,28 @@
     {
         "key": "starfarer_obf.jar#003060",
         "original": "Current level: %s (maximum).",
-        "translation": "当前等级：{%s} (最大值)。",
+        "translation": "当前等级：%s (最大值)。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000327#method_000559\n原始名：com.fs.starfarer.coreui.Oo0o$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#003061",
         "original": "%s out of %s experience gained.",
-        "translation": "%s 经验 - {%s} 经验 (每一百万经验可获得 1 个 故事点)。",
+        "translation": "%s 经验 - %s 经验 (每一百万经验可获得 1 个 故事点)。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000327#method_000559\n原始名：com.fs.starfarer.coreui.Oo0o$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#003062",
         "original": "Current level: %s, maximum is %s.",
-        "translation": "当前等级：{%s}，最高 {%s}。",
+        "translation": "当前等级：%s，最高 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000327#method_000559\n原始名：com.fs.starfarer.coreui.Oo0o$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#003063",
         "original": "%s out of %s experience gained towards next level.",
-        "translation": "当前：{%s} 经验，升级共需 {%s} 经验。",
+        "translation": "当前：%s 经验，升级共需 %s 经验。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000327#method_000559\n原始名：com.fs.starfarer.coreui.Oo0o$1.createImpl"
     },
@@ -19273,7 +19273,7 @@
     {
         "key": "starfarer_obf.jar#003066",
         "original": "You will gain %s skill ",
-        "translation": "当您等级提升时，您将获得 {%s} 个技能",
+        "translation": "当您等级提升时，您将获得 %s 个技能",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000327#method_000559\n原始名：com.fs.starfarer.coreui.Oo0o$1.createImpl"
     },
@@ -19294,14 +19294,14 @@
     {
         "key": "starfarer_obf.jar#003074",
         "original": "You have %s bonus experience. Bonus experience doubles your experience gains until it's used up, and is acquired by using ",
-        "translation": "您有 {%s} 点额外经验。额外经验将使您接下来获得的经验翻倍，直至用完为止，您可通过特定方式使用{",
+        "translation": "您有 %s 点额外经验。额外经验将使您接下来获得的经验翻倍，直至用完为止，您可通过特定方式使用",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000327#method_000559\n原始名：com.fs.starfarer.coreui.Oo0o$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#003075",
         "original": " points in certain ways.",
-        "translation": "点}来获得它们。",
+        "translation": "点来获得它们。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000327#method_000559\n原始名：com.fs.starfarer.coreui.Oo0o$1.createImpl"
     },
@@ -19329,14 +19329,14 @@
     {
         "key": "starfarer_obf.jar#003079",
         "original": "After reaching the maximum level, bonus experience %s your experience gains instead.",
-        "translation": "到达最高等级后，额外经验会将您的经验获得提高至原来的 {%s}。",
+        "translation": "到达最高等级后，额外经验会将您的经验获得提高至原来的 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000327#method_000559\n原始名：com.fs.starfarer.coreui.Oo0o$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#003080",
         "original": "After reaching the maximum level, bonus experience increases your experience gains by %s instead.",
-        "translation": "到达最高等级后，额外经验会将您的经验获取量提高至 {%s}。",
+        "translation": "到达最高等级后，额外经验会将您的经验获取量提高至 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000327#method_000559\n原始名：com.fs.starfarer.coreui.Oo0o$1.createImpl"
     },
@@ -19581,7 +19581,7 @@
     {
         "key": "starfarer_obf.jar#003118",
         "original": "Integrate the AI core into the ship, increasing its level by %s and granting it an additional skill. After being integrated, the core can not be removed by any means short of scuttling the ship.",
-        "translation": "将 AI 核心集成到舰船中，提高 {%s} 个等级并获得一个额外技能。进行集成后将无法移除该核心，除非将舰船放弃。",
+        "translation": "将 AI 核心集成到舰船中，提高 %s 个等级并获得一个额外技能。进行集成后将无法移除该核心，除非将舰船放弃。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000329#method_000565\n原始名：com.fs.starfarer.coreui.t$1.createImpl"
     },
@@ -19609,7 +19609,7 @@
     {
         "key": "starfarer_obf.jar#003122",
         "original": "Select a skill to raise to the elite level. Officers in your fleet can have a maximum of %s elite ",
-        "translation": "选择一个技能来升级成 精英技能。你的军官每人最多可拥有 {%s} 个精英",
+        "translation": "选择一个技能来升级成 精英技能。你的军官每人最多可拥有 %s 个精英",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000330#method_000566\n原始名：com.fs.starfarer.coreui.t$2.createImpl"
     },
@@ -19693,7 +19693,7 @@
     {
         "key": "starfarer_obf.jar#003134",
         "original": "This officer is a mercenary, hired for a limited duration contract %s ",
-        "translation": "这名雇佣军官于 {%s} ",
+        "translation": "这名雇佣军官于 %s ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000333#method_000569\n原始名：com.fs.starfarer.coreui.t$7.createImpl"
     },
@@ -19714,7 +19714,7 @@
     {
         "key": "starfarer_obf.jar#003137",
         "original": "is %s days. If there's a credit shortfall at the end of a month, ",
-        "translation": "合同规定受雇者需履约至少 {%s} 天才可离开。",
+        "translation": "合同规定受雇者需履约至少 %s 天才可离开。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000333#method_000569\n原始名：com.fs.starfarer.coreui.t$7.createImpl"
     },
@@ -19784,7 +19784,7 @@
     {
         "key": "starfarer_obf.jar#003147",
         "original": "    - Increases the AI core's level by %s and grants an additional skill",
-        "translation": "    - 将 AI核心 的等级提高 {%s} 并获得一项额外技能",
+        "translation": "    - 将 AI核心 的等级提高 %s 并获得一项额外技能",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000335#method_000573\n原始名：com.fs.starfarer.coreui.t$11.createDescription"
     },
@@ -20491,7 +20491,7 @@
     {
         "key": "starfarer_obf.jar#003251",
         "original": "The maximum number of mods you can build into this ship is %s. ",
-        "translation": "你最多可在这艘船上内置 {%s} 个船体插件。那些初始就内置于船体内的插件将不计入这一限制当中。",
+        "translation": "你最多可在这艘船上内置 %s 个船体插件。那些初始就内置于船体内的插件将不计入这一限制当中。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000347#method_000596\n原始名：com.fs.starfarer.coreui.refit.ModPickerDialogV3$PermaModInfoWidget$9.createImpl"
     },
@@ -20589,7 +20589,7 @@
     {
         "key": "starfarer_obf.jar#003265",
         "original": "Hullmods costing less than %s ordnance points grant bonus experience, with cheaper hullmods granting more.",
-        "translation": "内置装配点低于 {%s} 点的船体插件将可以获得 额外经验，并且装配点越低，额外经验 也就越高。",
+        "translation": "内置装配点低于 %s 点的船体插件将可以获得 额外经验，并且装配点越低，额外经验 也就越高。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000347#method_000596\n原始名：com.fs.starfarer.coreui.refit.ModPickerDialogV3$PermaModInfoWidget$9.createImpl"
     },
@@ -20617,7 +20617,7 @@
     {
         "key": "starfarer_obf.jar#003269",
         "original": "Since such a hullmod is already built into the hull, enhancing it always grants %s bonus experience.",
-        "translation": "由于此类插件本身已经内置在船体内，因此进行强化能获得 {%s} 额外经验。",
+        "translation": "由于此类插件本身已经内置在船体内，因此进行强化能获得 %s 额外经验。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000347#method_000596\n原始名：com.fs.starfarer.coreui.refit.ModPickerDialogV3$PermaModInfoWidget$9.createImpl"
     },
@@ -20722,7 +20722,7 @@
     {
         "key": "starfarer_obf.jar#003284",
         "original": "This ship already has the maximum of %s built-in hullmods, and does not have any built-in hullmods that can be enhanced.",
-        "translation": "该舰船已经达到了最大为 {%s} 的内置插件的上限，且没有其他可被强化的船体标准内置插件。",
+        "translation": "该舰船已经达到了最大为 %s 的内置插件的上限，且没有其他可被强化的船体标准内置插件。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000349#method_000598\n原始名：com.fs.starfarer.coreui.refit.ModWidget$1.createImpl"
     },
@@ -20932,7 +20932,7 @@
     {
         "key": "starfarer_obf.jar#003318",
         "original": ". You have ",
-        "translation": "}。你有 ",
+        "translation": "。你有 ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000352#method_000602\n原始名：com.fs.starfarer.coreui.refit.R.actionPerformed"
     },
@@ -20967,7 +20967,7 @@
     {
         "key": "starfarer_obf.jar#003323",
         "original": ". You only have ",
-        "translation": "}。你只有 ",
+        "translation": "。你只有 ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000352#method_000602\n原始名：com.fs.starfarer.coreui.refit.R.actionPerformed"
     },
@@ -21590,7 +21590,7 @@
     {
         "key": "starfarer_obf.jar#003412",
         "original": "When the number of ships in your fleet exceeds %s, numerous logistical challenges manifest themselves, increasing the entire fleet's maintenance supply use by %s for every ship above the maximum.",
-        "translation": "当你舰队中的舰船数量超过 {%s} 艘时，其带来的众多后勤挑战将会立刻体现，每超过一艘船，维护所需的补给就会提高 {%s}。",
+        "translation": "当你舰队中的舰船数量超过 %s 艘时，其带来的众多后勤挑战将会立刻体现，每超过一艘船，维护所需的补给就会提高 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000369#method_000629\n原始名：com.fs.starfarer.coreui.refit.auto.FleetActionMenu$1.createImpl"
     },
@@ -21625,14 +21625,14 @@
     {
         "key": "starfarer_obf.jar#003417",
         "original": "Your fleet is %s ",
-        "translation": "目前有 {%s} 艘",
+        "translation": "目前有 %s 艘",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000369#method_000629\n原始名：com.fs.starfarer.coreui.refit.auto.FleetActionMenu$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#003418",
         "original": " above the maximum and is using %s additional supplies per day.",
-        "translation": "船超过了舰队数量的上限，因此每天需多消耗 {%s} 点补给。",
+        "translation": "船超过了舰队数量的上限，因此每天需多消耗 %s 点补给。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000369#method_000629\n原始名：com.fs.starfarer.coreui.refit.auto.FleetActionMenu$1.createImpl"
     },
@@ -22087,7 +22087,7 @@
     {
         "key": "starfarer_obf.jar#003490",
         "original": "Each vent costs %s ordnance point and increases dissipation by %s flux per second.",
-        "translation": "每提高 {%s} 点耗散通道，就额外获得 {%s} 点幅能耗散。",
+        "translation": "每提高 %s 点耗散通道，就额外获得 %s 点幅能耗散。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000383#method_000649\n原始名：com.fs.starfarer.coreui.refit.Object$4.createImpl"
     },
@@ -22136,7 +22136,7 @@
     {
         "key": "starfarer_obf.jar#003497",
         "original": "Each capacitor costs %s ordnance point and increases flux capacity by %s.",
-        "translation": "每提高 {%s} 点幅能寄存器，就额外获得 {%s} 点幅能容量。",
+        "translation": "每提高 %s 点幅能寄存器，就额外获得 %s 点幅能容量。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000384#method_000650\n原始名：com.fs.starfarer.coreui.refit.Object$5.createImpl"
     },
@@ -22192,7 +22192,7 @@
     {
         "key": "starfarer_obf.jar#003505",
         "original": "When a ship's flux is at zero and it's not generating any flux, it receives a bonus of %s to top speed, as well as a boost to turn rate and acceleration.",
-        "translation": "当幅能为零时，该舰将获得 {%s} 点航速的奖励，其机动性也会提高。",
+        "translation": "当幅能为零时，该舰将获得 %s 点航速的奖励，其机动性也会提高。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000385#method_000651\n原始名：com.fs.starfarer.coreui.refit.Object$6.createImpl"
     },
@@ -22241,7 +22241,7 @@
     {
         "key": "starfarer_obf.jar#003512",
         "original": "The effective armor value can not go below %s of its original value, even if it's stripped away entirely, and damage reduction from armor can not exceed %s.",
-        "translation": "即使装甲完全破坏，装甲伤害减免也不会低于初始值的 {%s}，除此之外还不会超过 {%s}。",
+        "translation": "即使装甲完全破坏，装甲伤害减免也不会低于初始值的 %s，除此之外还不会超过 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000387#method_000653\n原始名：com.fs.starfarer.coreui.refit.Object$8.createImpl"
     },
@@ -22514,7 +22514,7 @@
     {
         "key": "starfarer_obf.jar#003551",
         "original": "There are a maximum of %s possible weapon groups.",
-        "translation": "最多只能有 {%s} 个武器组。",
+        "translation": "最多只能有 %s 个武器组。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000394#method_000662\n原始名：com.fs.starfarer.coreui.refit.wgd2.WeaponGroupDialogV2$2.createImpl"
     },
@@ -22535,7 +22535,7 @@
     {
         "key": "starfarer_obf.jar#003554",
         "original": "%s: all weapons will fire as rapidly as possible while the fire button is held down.",
-        "translation": "{%s}：所有武器均以最快速度进行同步开火。",
+        "translation": "%s：所有武器均以最快速度进行同步开火。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000395#method_000663\n原始名：com.fs.starfarer.coreui.refit.wgd2.WeaponGroupDialogV2$3.createImpl"
     },
@@ -22549,7 +22549,7 @@
     {
         "key": "starfarer_obf.jar#003556",
         "original": "%s: each press of the fire button will fire the selected weapon and switch to the next weapon in the group. Selecting the group repeatedly will also switch to the next weapon. If the fire button is held down, weapons will alternate firing at a rate that will approximately fire them as they are ready to fire, if possible.",
-        "translation": "{%s}：所有武器均以交替的方式进行逐一开火。",
+        "translation": "%s：所有武器均以交替的方式进行逐一开火。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000395#method_000663\n原始名：com.fs.starfarer.coreui.refit.wgd2.WeaponGroupDialogV2$3.createImpl"
     },
@@ -22563,7 +22563,7 @@
     {
         "key": "starfarer_obf.jar#003558",
         "original": "The %s fire mode is useful for missiles or other weapons where fine-grained control over the volume of fire - or of which weapons fire - is needed.",
-        "translation": "{%s} 模式对于导弹或其他需要精细控制火力的武器来说非常有用。",
+        "translation": "%s 模式对于导弹或其他需要精细控制火力的武器来说非常有用。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000395#method_000663\n原始名：com.fs.starfarer.coreui.refit.wgd2.WeaponGroupDialogV2$3.createImpl"
     },
@@ -22577,7 +22577,7 @@
     {
         "key": "starfarer_obf.jar#003560",
         "original": "If a weapon group is on %s, the weapons fire independently and the group's fire mode has no effect.",
-        "translation": "如果武器组处于 {%s} 状态，则组内武器将无视射击模式，自行独立开火。",
+        "translation": "如果武器组处于 %s 状态，则组内武器将无视射击模式，自行独立开火。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000395#method_000663\n原始名：com.fs.starfarer.coreui.refit.wgd2.WeaponGroupDialogV2$3.createImpl"
     },
@@ -22591,7 +22591,7 @@
     {
         "key": "starfarer_obf.jar#003562",
         "original": "Whether each group has %s turned on when combat starts. Autofire for weapon groups can also be toggled on and off during combat.",
-        "translation": "战斗开始时，每个武器组是否进行 {%s}。你也可以在战斗中按住 Ctrl + 数字键 来 开启/关闭。",
+        "translation": "战斗开始时，每个武器组是否进行 %s。你也可以在战斗中按住 Ctrl + 数字键 来 开启/关闭。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000396#method_000664\n原始名：com.fs.starfarer.coreui.refit.wgd2.WeaponGroupDialogV2$4.createImpl"
     },
@@ -23032,14 +23032,14 @@
     {
         "key": "starfarer_obf.jar#003630",
         "original": "Memory: ",
-        "translation": "内存：{",
+        "translation": "内存：",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000408#method_000682\n原始名：com.fs.starfarer.launcher.opengl.GLModPickerV2.setSelected"
     },
     {
         "key": "starfarer_obf.jar#003631",
         "original": "Author: ",
-        "translation": "作者：{",
+        "translation": "作者：",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000408#method_000682\n原始名：com.fs.starfarer.launcher.opengl.GLModPickerV2.setSelected"
     },
@@ -23858,7 +23858,7 @@
     {
         "key": "starfarer_obf.jar#003755",
         "original": "TARGET: %s",
-        "translation": "目标：{%s}",
+        "translation": "目标：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000433#method_000722\n原始名：com.fs.starfarer.renderers.oOOO.H.Ô00000"
     },
@@ -24376,14 +24376,14 @@
     {
         "key": "starfarer_obf.jar#003830",
         "original": "Mapping one for '%s' unbound.",
-        "translation": "请重新绑定 '{%s}' 的主按键。",
+        "translation": "请重新绑定 '%s' 的主按键。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000448#method_000748\n原始名：com.fs.starfarer.title.OoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.D.o00000"
     },
     {
         "key": "starfarer_obf.jar#003831",
         "original": "Mapping two for '%s' unbound.",
-        "translation": "请重新绑定 '{%s}' 的副按键。",
+        "translation": "请重新绑定 '%s' 的副按键。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000448#method_000748\n原始名：com.fs.starfarer.title.OoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.D.o00000"
     },
@@ -25608,7 +25608,7 @@
     {
         "key": "starfarer_obf.jar#004010",
         "original": "Congratulations!\n\nNew high score of %d%% for '%s'!\n\nPrevious high score was %d%%.",
-        "translation": "恭喜！\n\n新的最高分 {%d%%} 已于 '{%s}' 达成！\n\n此前的最高分为 {%d%%}。",
+        "translation": "恭喜！\n\n新的最高分 %d%% 已于 '%s' 达成！\n\n此前的最高分为 %d%%。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000456#method_000765\n原始名：com.fs.starfarer.title.TitleScreenState.showHSDialog"
     },
@@ -25762,7 +25762,7 @@
     {
         "key": "starfarer_obf.jar#004032",
         "original": "Use the Accelerated Ammo Feeder to deal damage faster. Press %s to activate it, and fire away.\n\nIf your flux maxes out from firing, just wait a bit so it can dissipate.",
-        "translation": "使用 加速填弹器 更快地造成伤害。按 {%s} 将其激活，并持续开火。\n\n如果您的幅能因开火而接近幅能上限，只需稍作等待即可让其自然耗散。",
+        "translation": "使用 加速填弹器 更快地造成伤害。按 %s 将其激活，并持续开火。\n\n如果您的幅能因开火而接近幅能上限，只需稍作等待即可让其自然耗散。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000458#method_000769\n原始名：com.fs.starfarer.tutorial.new.createScript"
     },
@@ -25944,7 +25944,7 @@
     {
         "key": "starfarer_obf.jar#004058",
         "original": "To maintain the engine boost for a ship with autofiring weapons, you can press %s to hold fire.\n\nCarriers will also need to press %s to pull back their fighters.",
-        "translation": "为了让一艘开启了自动开火的舰船维持零幅能加速增益，您可以按 {%s} 全舰停火。\n\n航母则还需要按 {%s} 让其战机回归到整备状态。",
+        "translation": "为了让一艘开启了自动开火的舰船维持零幅能加速增益，您可以按 %s 全舰停火。\n\n航母则还需要按 %s 让其战机回归到整备状态。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000458#method_000769\n原始名：com.fs.starfarer.tutorial.new.createScript"
     },
@@ -26147,7 +26147,7 @@
     {
         "key": "starfarer_obf.jar#004087",
         "original": "You can press %s to open and close the map, and %s to pause and unpause. To pan your view, right-click on an empty spot on the map and drag.\n\nYou can also see what your ships are doing by clicking on them and then selecting \"Show Video Feed\" from the context menu.\n\n<highlight>With the map open, select your interceptor wing and click \"Show Video Feed\" to follow along as it captures the Comm Relay.</highlight>",
-        "translation": "您可以按 {%s} 关闭或打开地图，并按 {%s} 暂停游戏或解除暂停。如需调整您的视野，在地图上按住右键并拖动鼠标。\n\n您也可以点击您的舰船并在命令列表中选择 \"接通视频信号\" 观察它们的行为。\n\n<highlight>打开地图，选择您的拦截机，并点击 \"接通视频信号\" 观察它们占领通讯中继站。</highlight>",
+        "translation": "您可以按 %s 关闭或打开地图，并按 %s 暂停游戏或解除暂停。如需调整您的视野，在地图上按住右键并拖动鼠标。\n\n您也可以点击您的舰船并在命令列表中选择 \"接通视频信号\" 观察它们的行为。\n\n<highlight>打开地图，选择您的拦截机，并点击 \"接通视频信号\" 观察它们占领通讯中继站。</highlight>",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000469#method_000790\n原始名：com.fs.starfarer.tutorial.A.return.o00000"
     },
@@ -26168,21 +26168,21 @@
     {
         "key": "starfarer_obf.jar#004090",
         "original": "Now that you've got more ships on the field, let's go take another objective. <highlight>There's a Sensor Array nearby - switch back to the map by pressing %s and order its capture. Remember to unpause the game afterwards by pressing %s, as switching to the map automatically pauses it.</highlight>\n\nNote that as Fleet Commander, you're giving the assignment to your whole fleet and not to a specific ship. Your subordinates will work out the details of which ships get which assignments.",
-        "translation": "现在您在战场上拥有更多舰船，让我们再占领一个目标。<highlight>这附近有一个传感器阵列 - 按 {%s} 回到地图并指派占领命令。指派命令后需要按 {%s} 解除暂停，因为打开地图将自动暂停游戏。</highlight>\n\n请注意，作为舰队指挥官，您指派的命令默认是对于舰队中的所有成员而不是某一特定舰船。细节将自动决策出由哪些舰船完成哪些命令。",
+        "translation": "现在您在战场上拥有更多舰船，让我们再占领一个目标。<highlight>这附近有一个传感器阵列 - 按 %s 回到地图并指派占领命令。指派命令后需要按 %s 解除暂停，因为打开地图将自动暂停游戏。</highlight>\n\n请注意，作为舰队指挥官，您指派的命令默认是对于舰队中的所有成员而不是某一特定舰船。细节将自动决策出由哪些舰船完成哪些命令。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000471#method_000793\n原始名：com.fs.starfarer.tutorial.A.String.Ò00000"
     },
     {
         "key": "starfarer_obf.jar#004091",
         "original": "Your flagship will enter the battlefield shortly. You can pilot it directly when the map is closed and give orders to other ships in your fleet when the map is open (remember, press %s to toggle the map).\n\nYou can also toggle the autopilot by pressing %s. It's useful when you want your flagship to fight while you're looking at the map, but do not want to pause the game.\n\n<highlight>Now, turn off the map and fly around for a bit. Remember to press %s to unpause, if needed.</highlight>",
-        "translation": "您的旗舰将稍后进入战场。您可以在关闭地图后驾驶它并在打开地图时为其余舰船指派命令 (按 {%s} 关闭或打开地图)。\n\n您也可以按 {%s} 切换自动驾驶。这在您希望在旗舰作战时空出心思观察地图时尤其有用，并且不会暂停游戏。\n\n<highlight>现在，关闭地图并航行一段距离。记得按 {%s} 在需要的时候解除暂停。</highlight>",
+        "translation": "您的旗舰将稍后进入战场。您可以在关闭地图后驾驶它并在打开地图时为其余舰船指派命令 (按 %s 关闭或打开地图)。\n\n您也可以按 %s 切换自动驾驶。这在您希望在旗舰作战时空出心思观察地图时尤其有用，并且不会暂停游戏。\n\n<highlight>现在，关闭地图并航行一段距离。记得按 %s 在需要的时候解除暂停。</highlight>",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000472#method_000794\n原始名：com.fs.starfarer.tutorial.A.o0OO.o00000"
     },
     {
         "key": "starfarer_obf.jar#004092",
         "original": "Well done! Now you've got more fleet points to play with (and an extra couple of command points from that Comm Relay, too), and it's time to deploy the rest of your fleet.\n\n<highlight>Go back to the map by pressing %s and click the \"Reinforcements\" button in the upper right corner of the screen, then deploy all of the remaining ships.</highlight>",
-        "translation": "干得不错！现在您有更多舰队部署点 (且通讯中继站为您提供了更多指挥点)，是时候将您舰队的剩余部分一并部署了。\n\n<highlight>按 {%s} 回到地图并按屏幕右上角的 \"增援\" 按钮，然后部署所有剩余舰船。</highlight>",
+        "translation": "干得不错！现在您有更多舰队部署点 (且通讯中继站为您提供了更多指挥点)，是时候将您舰队的剩余部分一并部署了。\n\n<highlight>按 %s 回到地图并按屏幕右上角的 \"增援\" 按钮，然后部署所有剩余舰船。</highlight>",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000472#method_000795\n原始名：com.fs.starfarer.tutorial.A.o0OO.Ò00000"
     },
@@ -26231,7 +26231,7 @@
     {
         "key": "starfarer_obf.jar#004099",
         "original": "Press %s and %s to turn, %s and %s to accelerate forward or back, and hold %s to bring your ship to a halt. Give this a try, and press \"Continue\" when you've got the hang of it.",
-        "translation": "按 {%s} 和 {%s} 旋转转向，{%s} 和 {%s} 加速或反方向加速，按 {%s} 把船停下来。您可以试操作一下，熟悉了后就点 \"继续\"。",
+        "translation": "按 %s 和 %s 旋转转向，%s 和 %s 加速或反方向加速，按 %s 把船停下来。您可以试操作一下，熟悉了后就点 \"继续\"。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000474#method_000798\n原始名：com.fs.starfarer.tutorial.A.createScript"
     },
@@ -26266,7 +26266,7 @@
     {
         "key": "starfarer_obf.jar#004104",
         "original": "Let's try strafing - hold down %s and press %s or %s to circle around the enemy ship. You'll also need to use %s and %s to manage the distance.\n\nContinue when you feel comfortable with it.",
-        "translation": "让我们来试试平移 - 按住 {%s} 然后按 {%s} 或 {%s} 绕着敌舰周旋。您也需要按 {%s} 或 {%s} 维持恰当的距离。\n\n熟悉这项操作之后即可继续。",
+        "translation": "让我们来试试平移 - 按住 %s 然后按 %s 或 %s 绕着敌舰周旋。您也需要按 %s 或 %s 维持恰当的距离。\n\n熟悉这项操作之后即可继续。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000474#method_000798\n原始名：com.fs.starfarer.tutorial.A.createScript"
     },
@@ -26280,7 +26280,7 @@
     {
         "key": "starfarer_obf.jar#004106",
         "original": "The Hammerhead's weapons are organized in three groups. Press %s, %s, and %s to switch between groups, and %s to fire the selected group.\n\nGive this a try, and continue when you're ready.",
-        "translation": "这艘锤头的武器被安置在三个武器组之中。按 {%s}，{%s} 与 {%s} 在不同的武器组之间切换，并按 {%s} 让选定的武器组开火。\n\n进行试射，并在您准备好进行下一步时继续。",
+        "translation": "这艘锤头的武器被安置在三个武器组之中。按 %s、%s 与 %s 在不同的武器组之间切换，并按 %s 让选定的武器组开火。\n\n进行试射，并在您准备好进行下一步时继续。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000474#method_000798\n原始名：com.fs.starfarer.tutorial.A.createScript"
     },
@@ -26301,14 +26301,14 @@
     {
         "key": "starfarer_obf.jar#004109",
         "original": "Hover over the enemy ship and press %s to target it.",
-        "translation": "将光标停留在敌舰上并按 {%s} 就可以锁定它。",
+        "translation": "将光标停留在敌舰上并按 %s 就可以锁定它。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000474#method_000798\n原始名：com.fs.starfarer.tutorial.A.createScript"
     },
     {
         "key": "starfarer_obf.jar#004110",
         "original": "You can press %s again to clear the target.\n\nNow, onto defenses - most ships use shields to defend against incoming damage.",
-        "translation": "您可以再次按 {%s} 解除锁定。\n\n现在，关注防御方面 - 大多数舰船使用护盾抵御来袭的攻击。",
+        "translation": "您可以再次按 %s 解除锁定。\n\n现在，关注防御方面 - 大多数舰船使用护盾抵御来袭的攻击。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000474#method_000798\n原始名：com.fs.starfarer.tutorial.A.createScript"
     },
@@ -26322,7 +26322,7 @@
     {
         "key": "starfarer_obf.jar#004112",
         "original": "The Hammerhead has front-facing shields, but some ships have omni-directional shields that can rotate to face threats from any direction.\n\n%s to turn on your shields.",
-        "translation": "锤头-级 拥有前向护盾，但有些舰船拥有全向护盾。全向护盾可以指向任意方向。\n\n{%s} 打开您的护盾。",
+        "translation": "锤头-级 拥有前向护盾，但有些舰船拥有全向护盾。全向护盾可以指向任意方向。\n\n%s 打开您的护盾。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000474#method_000798\n原始名：com.fs.starfarer.tutorial.A.createScript"
     },
@@ -26455,7 +26455,7 @@
     {
         "key": "starfarer_obf.jar#004131",
         "original": "%s to turn on your shields again and let the enemy keep firing at you.",
-        "translation": "{%s} 再次打开您的护盾，让敌人不断向您射击。",
+        "translation": "%s 再次打开您的护盾，让敌人不断向您射击。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000474#method_000798\n原始名：com.fs.starfarer.tutorial.A.createScript"
     },
@@ -26518,7 +26518,7 @@
     {
         "key": "starfarer_obf.jar#004140",
         "original": "Press %s to vent flux.",
-        "translation": "那么现在按 {%s} 来主动排幅。",
+        "translation": "那么现在按 %s 来主动排幅。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000474#method_000798\n原始名：com.fs.starfarer.tutorial.A.createScript"
     },
@@ -26567,7 +26567,7 @@
     {
         "key": "starfarer_obf.jar#004147",
         "original": "Press %s to enable autofire for the point-defense lasers in group 3. Make sure you have a different group selected - selecting an autofiring group will result in a manual override of its controls.",
-        "translation": "按下 {%s} 让位于编组 3 的点防御激光进入自动开火模式，然后确保您选定了另一个武器编组。自动开火模式编组被选定时将强制进入手动控制模式。",
+        "translation": "按下 %s 让位于编组 3 的点防御激光进入自动开火模式，然后确保您选定了另一个武器编组。自动开火模式编组被选定时将强制进入手动控制模式。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000474#method_000798\n原始名：com.fs.starfarer.tutorial.A.createScript"
     },
@@ -26616,7 +26616,7 @@
     {
         "key": "starfarer_obf.jar#004154",
         "original": "Press %s to activate the Accelerated Ammo Feeder and fire the Assault Chainguns (group 1) to see its effect.",
-        "translation": "您可以按 {%s} 激活加速填弹器，并用突击链炮开火看看它的效果吧。",
+        "translation": "您可以按 %s 激活加速填弹器，并用突击链炮开火看看它的效果吧。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000474#method_000798\n原始名：com.fs.starfarer.tutorial.A.createScript"
     },
@@ -26644,7 +26644,7 @@
     {
         "key": "starfarer_obf.jar#004158",
         "original": "%s to turn on your shields.",
-        "translation": "{%s} 打开您的护盾。",
+        "translation": "%s 打开您的护盾。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000477#method_000801\n原始名：com.fs.starfarer.tutorial.A$8.super"
     },
@@ -27288,7 +27288,7 @@
     {
         "key": "starfarer_obf.jar#004250",
         "original": "*Per unit prices assume buying or selling a batch of %s units. Each unit bought costs more as the market's supply is reduced, and each unit sold brings in less as demand is fulfilled.",
-        "translation": "* 每单位价格是基于一次性买入或卖出 {%s} 单位而预估的。随着市场供应量的降低，每单位买入的价格将随之提高，而随着需求得到满足，每单位卖出的价格也将降低。",
+        "translation": "* 每单位价格是基于一次性买入或卖出 %s 单位而预估的。随着市场供应量的降低，每单位买入的价格将随之提高，而随着需求得到满足，每单位卖出的价格也将降低。",
         "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000483#method_000812\n原始名：com.fs.starfarer.ui.impl.CargoTooltipFactory.o00000"
     },
@@ -27701,28 +27701,28 @@
     {
         "key": "starfarer_obf.jar#004313",
         "original": "%s to cycle weapon info",
-        "translation": "按 {%s} 循环显示其武器信息",
+        "translation": "按 %s 循环显示其武器信息",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000484#method_000814\n原始名：com.fs.starfarer.ui.impl.CargoTooltipFactory$2.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004314",
         "original": "%s to cycle weapon info",
-        "translation": "按 {%s} 循环显示其武器信息",
+        "translation": "按 %s 循环显示其武器信息",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000484#method_000814\n原始名：com.fs.starfarer.ui.impl.CargoTooltipFactory$2.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004315",
         "original": "Press %s for more info",
-        "translation": "按 {%s} 展开更多信息",
+        "translation": "按 %s 展开更多信息",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000484#method_000814\n原始名：com.fs.starfarer.ui.impl.CargoTooltipFactory$2.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004316",
         "original": "Press %s to hide",
-        "translation": "按 {%s} 隐藏上述额外信息",
+        "translation": "按 %s 隐藏上述额外信息",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000484#method_000814\n原始名：com.fs.starfarer.ui.impl.CargoTooltipFactory$2.createImpl"
     },
@@ -27757,7 +27757,7 @@
     {
         "key": "starfarer_obf.jar#004321",
         "original": "You own a total of %s ",
-        "translation": "你当前共拥有 {%s} 单位同类型的 ",
+        "translation": "你当前共拥有 %s 单位同类型的 ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000484#method_000814\n原始名：com.fs.starfarer.ui.impl.CargoTooltipFactory$2.createImpl"
     },
@@ -27792,35 +27792,35 @@
     {
         "key": "starfarer_obf.jar#004326",
         "original": "%s to cycle weapon info",
-        "translation": "按 {%s} 循环显示其武器信息",
+        "translation": "按 %s 循环显示其武器信息",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000485#method_000815\n原始名：com.fs.starfarer.ui.impl.CargoTooltipFactory$2$1.run"
     },
     {
         "key": "starfarer_obf.jar#004327",
         "original": "%s to cycle weapon info",
-        "translation": "按 {%s} 循环显示其武器信息",
+        "translation": "按 %s 循环显示其武器信息",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000485#method_000815\n原始名：com.fs.starfarer.ui.impl.CargoTooltipFactory$2$1.run"
     },
     {
         "key": "starfarer_obf.jar#004328",
         "original": "Press %s for more info",
-        "translation": "按 {%s} 展开更多信息",
+        "translation": "按 %s 展开更多信息",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000485#method_000815\n原始名：com.fs.starfarer.ui.impl.CargoTooltipFactory$2$1.run"
     },
     {
         "key": "starfarer_obf.jar#004329",
         "original": "Press %s to hide",
-        "translation": "按 {%s} 隐藏上述额外信息",
+        "translation": "按 %s 隐藏上述额外信息",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000485#method_000815\n原始名：com.fs.starfarer.ui.impl.CargoTooltipFactory$2$1.run"
     },
     {
         "key": "starfarer_obf.jar#004330",
         "original": "Excess stockpiles: %s units can be bought at a lower price.",
-        "translation": "库存过剩：可以用较低的价格购买 {%s} 单位。",
+        "translation": "库存过剩：可以用较低的价格购买 %s 单位。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000486#method_000816\n原始名：com.fs.starfarer.ui.impl.CargoTooltipFactory$3.createImpl"
     },
@@ -27834,7 +27834,7 @@
     {
         "key": "starfarer_obf.jar#004332",
         "original": "Local deficit: %s units can be sold at a higher price.",
-        "translation": "库存紧缺：可以用较高的价格出售 {%s} 单位。",
+        "translation": "库存紧缺：可以用较高的价格出售 %s 单位。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000486#method_000816\n原始名：com.fs.starfarer.ui.impl.CargoTooltipFactory$3.createImpl"
     },
@@ -27981,7 +27981,7 @@
     {
         "key": "starfarer_obf.jar#004353",
         "original": "*Per unit prices assume buying or selling a batch of %s units. Each unit bought costs more as the market's supply is reduced, and each unit sold brings in less as demand is fulfilled.",
-        "translation": "假设每一批的买入或卖出为 {%s} 单位，随着市场供应量的降低，每单位买入的成本将随之提高；而随着需求得到满足，每单位卖出的价格也将降低。",
+        "translation": "假设每一批的买入或卖出为 %s 单位，随着市场供应量的降低，每单位买入的成本将随之提高；而随着需求得到满足，每单位卖出的价格也将降低。",
         "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000486#method_000816\n原始名：com.fs.starfarer.ui.impl.CargoTooltipFactory$3.createImpl"
     },
@@ -28002,7 +28002,7 @@
     {
         "key": "starfarer_obf.jar#004356",
         "original": "You own a total of %s ",
-        "translation": "你当前共拥有 {%s} 单位同类型的 ",
+        "translation": "你当前共拥有 %s 单位同类型的 ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000487#method_000817\n原始名：com.fs.starfarer.ui.impl.CargoTooltipFactory$4.createImpl"
     },
@@ -28079,7 +28079,7 @@
     {
         "key": "starfarer_obf.jar#004367",
         "original": ", ",
-        "translation": "}，{",
+        "translation": "，",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000489#method_000819\n原始名：com.fs.starfarer.ui.impl.return$1.createImpl"
     },
@@ -28212,28 +28212,28 @@
     {
         "key": "starfarer_obf.jar#004386",
         "original": ", engaged in battle",
-        "translation": "}，正在参与战斗",
+        "translation": "，正在参与战斗",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000490#method_000822\n原始名：com.fs.starfarer.ui.impl.return$2.float.int"
     },
     {
         "key": "starfarer_obf.jar#004387",
         "original": ", under construction",
-        "translation": "}，正在建造中",
+        "translation": "，正在建造中",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000490#method_000822\n原始名：com.fs.starfarer.ui.impl.return$2.float.int"
     },
     {
         "key": "starfarer_obf.jar#004388",
         "original": ", undergoing repairs",
-        "translation": "}，正在维修中",
+        "translation": "，正在维修中",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000490#method_000822\n原始名：com.fs.starfarer.ui.impl.return$2.float.int"
     },
     {
         "key": "starfarer_obf.jar#004389",
         "original": ", ",
-        "translation": "}，{",
+        "translation": "，",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000490#method_000822\n原始名：com.fs.starfarer.ui.impl.return$2.float.int"
     },
@@ -28443,7 +28443,7 @@
     {
         "key": "starfarer_obf.jar#004419",
         "original": "Your fleet has a sensor profile of %s.*",
-        "translation": "当前舰队的传感器截面是 {%s}*。",
+        "translation": "当前舰队的传感器截面是 %s*。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000493#method_000825\n原始名：com.fs.starfarer.ui.impl.G$1.createImpl"
     },
@@ -28457,7 +28457,7 @@
     {
         "key": "starfarer_obf.jar#004421",
         "original": "The combined detection range is limited to %s units when in hyperspace.",
-        "translation": "在超空间中，探测范围将被限制在 {%s} 内。",
+        "translation": "在超空间中，探测范围将被限制在 %s 内。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000493#method_000825\n原始名：com.fs.starfarer.ui.impl.G$1.createImpl"
     },
@@ -28471,7 +28471,7 @@
     {
         "key": "starfarer_obf.jar#004423",
         "original": "A base sensor profile of %s, and %s ships with the highest sensor profile:",
-        "translation": "基础传感器截面是 {%s}，而 {%s} 艘舰船具有最高的传感器截面：",
+        "translation": "基础传感器截面是 %s，而 %s 艘舰船具有最高的传感器截面：",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000493#method_000825\n原始名：com.fs.starfarer.ui.impl.G$1.createImpl"
     },
@@ -28499,7 +28499,7 @@
     {
         "key": "starfarer_obf.jar#004427",
         "original": "Your fleet has a sensor strength of %s.*",
-        "translation": "当前舰队传感器探测强度是 {%s}*。",
+        "translation": "当前舰队传感器探测强度是 %s*。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000494#method_000826\n原始名：com.fs.starfarer.ui.impl.G$2.createImpl"
     },
@@ -28513,7 +28513,7 @@
     {
         "key": "starfarer_obf.jar#004429",
         "original": "The combined detection range is limited to %s units when in hyperspace.",
-        "translation": "在超空间中，探测范围将被限制在 {%s} 内。",
+        "translation": "在超空间中，探测范围将被限制在 %s 内。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000494#method_000826\n原始名：com.fs.starfarer.ui.impl.G$2.createImpl"
     },
@@ -28527,7 +28527,7 @@
     {
         "key": "starfarer_obf.jar#004431",
         "original": "A base sensor strength of %s, and %s ships with the highest sensor strength:",
-        "translation": "基础传感器探测强度是 {%s}，而 {%s} 艘舰船具有最高的传感器探测强度：",
+        "translation": "基础传感器探测强度是 %s，而 %s 艘舰船具有最高的传感器探测强度：",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000494#method_000826\n原始名：com.fs.starfarer.ui.impl.G$2.createImpl"
     },
@@ -28625,7 +28625,7 @@
     {
         "key": "starfarer_obf.jar#004445",
         "original": ", ",
-        "translation": "}，{",
+        "translation": "，",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000495#method_000827\n原始名：com.fs.starfarer.ui.impl.JumpPointTooltipFactory$1.createImpl"
     },
@@ -28919,7 +28919,7 @@
     {
         "key": "starfarer_obf.jar#004489",
         "original": "The fleet is carrying %s supplies and requires %s supplies per day.",
-        "translation": "舰队上有 {%s} 单位的补给，且每天需要消耗 {%s} 单位的补给。",
+        "translation": "舰队上有 %s 单位的补给，且每天需要消耗 %s 单位的补给。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000498#method_000831\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$1.createImpl"
     },
@@ -28933,56 +28933,56 @@
     {
         "key": "starfarer_obf.jar#004491",
         "original": "Ship maintenance: %s",
-        "translation": "舰船维护：{%s}",
+        "translation": "舰船维护：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000498#method_000831\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004492",
         "original": "Ship repairs & CR recovery: %s",
-        "translation": "舰船修理以及战备值 (CR) 恢复：{%s}",
+        "translation": "舰船修理以及战备值 (CR) 恢复：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000498#method_000831\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004493",
         "original": "Ship maintenance (mothballed): %s",
-        "translation": "舰船维护 (封存)：{%s}",
+        "translation": "舰船维护 (封存)：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000498#method_000831\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004494",
         "original": "Crew upkeep: %s",
-        "translation": "船员消耗：{%s}",
+        "translation": "船员消耗：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000498#method_000831\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004495",
         "original": "Marine upkeep: %s",
-        "translation": "陆战队员维护：{%s}",
+        "translation": "陆战队员维护：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000498#method_000831\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004496",
         "original": "Extra cargo capacity: %s",
-        "translation": "货物超载：{%s}",
+        "translation": "货物超载：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000498#method_000831\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004497",
         "original": "Extra fuel capacity: %s",
-        "translation": "燃料超载：{%s}",
+        "translation": "燃料超载：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000498#method_000831\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004498",
         "original": "Extra personnel capacity: %s",
-        "translation": "人员超载：{%s}",
+        "translation": "人员超载：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000498#method_000831\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$1.createImpl"
     },
@@ -29017,7 +29017,7 @@
     {
         "key": "starfarer_obf.jar#004503",
         "original": "All repairs should be finished in around %s days.",
-        "translation": "所有的修理会在 {%s} 天后完成。",
+        "translation": "所有的修理会在 %s 天后完成。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000499#method_000832\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$2.createImpl"
     },
@@ -29031,49 +29031,49 @@
     {
         "key": "starfarer_obf.jar#004505",
         "original": "The average combat readiness of non-mothballed ships is %s. The average maximum combat readiness is %s.",
-        "translation": "非封存舰船的平均战备值 (CR) 为 {%s}。最大平均战备值 (CR) 为 {%s}。",
+        "translation": "非封存舰船的平均战备值 (CR) 为 %s。最大平均战备值 (CR) 为 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000500#method_000833\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$3.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004506",
         "original": "However, the fleet's crew is understrength, and the effective average combat readiness is %s.",
-        "translation": "由于舰队的船员人数不足，导致平均战备值 (CR) 降至 {%s}。",
+        "translation": "由于舰队的船员人数不足，导致平均战备值 (CR) 降至 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000500#method_000833\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$3.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004507",
         "original": "The average combat readiness of non-mothballed ships is %s. The average maximum combat readiness is %s.",
-        "translation": "非封存舰船的平均战备值 (CR) 为 {%s}。最大平均战备值 (CR) 为 {%s}。",
+        "translation": "非封存舰船的平均战备值 (CR) 为 %s。最大平均战备值 (CR) 为 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000500#method_000833\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$3.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004508",
         "original": "The fleet's ships are, on average, losing CR at a rate of %s per day due to a lack of supplies.",
-        "translation": "由于缺乏补给，每天将降低 {%s} 的战备值 (CR)。",
+        "translation": "由于缺乏补给，每天将降低 %s 的战备值 (CR)。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000500#method_000833\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$3.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004509",
         "original": "The fleet's ships are, on average, losing CR at a rate of %s per day due to CR being above the maximum the fleet's crew can achieve.",
-        "translation": "由于战备值 (CR) 超过船员能力，因此每天将降低 {%s} 的战备值 (CR)。",
+        "translation": "由于战备值 (CR) 超过船员能力，因此每天将降低 %s 的战备值 (CR)。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000500#method_000833\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$3.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004510",
         "original": "The fleet's ships are, on average, losing CR at a rate of %s per day.",
-        "translation": "每天将降低 {%s} 的战备值 (CR)。",
+        "translation": "每天将降低 %s 的战备值 (CR)。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000500#method_000833\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$3.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004511",
         "original": "The fleet's ships are, on average, recovering CR at a rate of %s per day.",
-        "translation": "每天将恢复 {%s} 的战备值 (CR)。",
+        "translation": "每天将恢复 %s 的战备值 (CR)。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000500#method_000833\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$3.createImpl"
     },
@@ -29101,7 +29101,7 @@
     {
         "key": "starfarer_obf.jar#004515",
         "original": "Maximum burn level: %s",
-        "translation": "最大宇宙航速：{%s}",
+        "translation": "最大宇宙航速：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000502#method_000835\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$5.createImpl"
     },
@@ -29115,7 +29115,7 @@
     {
         "key": "starfarer_obf.jar#004517",
         "original": "This burn level translates to %s light years per day while in hyperspace.",
-        "translation": "该宇宙航速意味着每天可在超空间内行驶 {%s} 光年。",
+        "translation": "该宇宙航速意味着每天可在超空间内行驶 %s 光年。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000502#method_000835\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$5.createImpl"
     },
@@ -29143,14 +29143,14 @@
     {
         "key": "starfarer_obf.jar#004521",
         "original": "The total fuel capacity of your fleet is %s. The fleet is carrying %s fuel. Maintaining the excess capacity is costing %s supplies per day.",
-        "translation": "你的舰队的最大燃料容量为 {%s} 单位。当前承载了 {%s} 单位燃料。超载的燃料每天需消耗 {%s} 的补给进行维持。",
+        "translation": "你的舰队的最大燃料容量为 %s 单位。当前承载了 %s 单位燃料。超载的燃料每天需消耗 %s 的补给进行维持。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000503#method_000836\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$6.õ00000"
     },
     {
         "key": "starfarer_obf.jar#004522",
         "original": "The total fuel capacity of your fleet is %s. The fleet is carrying %s fuel.",
-        "translation": "你的舰队的最大燃料容量为 {%s} 单位。当前承载了 {%s} 单位燃料。",
+        "translation": "你的舰队的最大燃料容量为 %s 单位。当前承载了 %s 单位燃料。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000503#method_000836\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$6.õ00000"
     },
@@ -29171,7 +29171,7 @@
     {
         "key": "starfarer_obf.jar#004525",
         "original": "Traveling in hyperspace requires %s fuel per equivalent normal-space light year. At the maximum burn level of %s, this translates to %s fuel and %s light years per day.",
-        "translation": "从正常空间跳入超空间需消耗 {%s} 单位的燃料。当以 {%s} 的最大宇宙航速航行时，代表每天需要 {%s} 的燃料来航行 {%s} 光年。",
+        "translation": "从正常空间跳入超空间需消耗 %s 单位的燃料。当以 %s 的最大宇宙航速航行时，代表每天需要 %s 的燃料来航行 %s 光年。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000503#method_000836\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$6.õ00000"
     },
@@ -29206,14 +29206,14 @@
     {
         "key": "starfarer_obf.jar#004530",
         "original": "The total personnel capacity of your fleet is %s. There are %s crew and %s marine(s) - requiring %s capacity. Maintaining the excess capacity is costing %s supplies per day.",
-        "translation": "你的舰队总人员载量为 {%s}。当前有 {%s} 名船员和 {%s} 名陆战队员，总计需要 {%s} 的人员载量。超限的人员承载需要每天消耗 {%s} 的补给进行维持。",
+        "translation": "你的舰队总人员载量为 %s。当前有 %s 名船员和 %s 名陆战队员，总计需要 %s 的人员载量。超限的人员承载需要每天消耗 %s 的补给进行维持。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000505#method_000838\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$7.null"
     },
     {
         "key": "starfarer_obf.jar#004531",
         "original": "The total personnel capacity of your fleet is %s. There are %s crew and %s marine(s) using %s of the capacity.",
-        "translation": "你的舰队最大载员为 {%s} 单位。当前有 {%s} 名船员和 {%s} 名陆战队员，总计使用了 {%s} 单位的载员量。",
+        "translation": "你的舰队最大载员为 %s 单位。当前有 %s 名船员和 %s 名陆战队员，总计使用了 %s 单位的载员量。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000505#method_000838\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$7.null"
     },
@@ -29234,7 +29234,7 @@
     {
         "key": "starfarer_obf.jar#004534",
         "original": "The fleet requires %s skeleton crew for all ships to function optimally.",
-        "translation": "舰队至少需要 {%s} 名船员才能达到最佳状态。",
+        "translation": "舰队至少需要 %s 名船员才能达到最佳状态。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000505#method_000838\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$7.null"
     },
@@ -29276,14 +29276,14 @@
     {
         "key": "starfarer_obf.jar#004540",
         "original": "The total cargo capacity of your fleet is %s. The fleet's cargo requires %s capacity. Maintaining the excess capacity is costing %s supplies per day.",
-        "translation": "你的舰队的总载货量为 {%s} 单位。而当前已使用了 {%s} 单位。超载的货物每天需消耗 {%s} 的补给进行维持。",
+        "translation": "你的舰队的总载货量为 %s 单位。而当前已使用了 %s 单位。超载的货物每天需消耗 %s 的补给进行维持。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000508#method_000841\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$8.Ø00000"
     },
     {
         "key": "starfarer_obf.jar#004541",
         "original": "The total cargo capacity of your fleet is %s. The fleet's cargo is using %s of the capacity.",
-        "translation": "你的舰队的总载货量为 {%s} 单位。而当前已使用了 {%s} 单位。",
+        "translation": "你的舰队的总载货量为 %s 单位。而当前已使用了 %s 单位。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000508#method_000841\n原始名：com.fs.starfarer.ui.impl.LogisticsTooltipFactory$8.Ø00000"
     },
@@ -29346,35 +29346,35 @@
     {
         "key": "starfarer_obf.jar#004553",
         "original": "This %s is currently mothballed. It can not be deployed in battle.",
-        "translation": "这艘 {%s} 已被封存。它不能部署于战斗。",
+        "translation": "这艘 %s 已被封存。它不能部署于战斗。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000510#method_000843\n原始名：com.fs.starfarer.ui.impl.Oo0O$1.ö00000"
     },
     {
         "key": "starfarer_obf.jar#004554",
         "original": "The maximum CR for this %s is %d%%.",
-        "translation": "这艘 {%s} 战备值 (CR) 上限为 {%d%%}。",
+        "translation": "这艘 %s 战备值 (CR) 上限为 %d%%。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000510#method_000843\n原始名：com.fs.starfarer.ui.impl.Oo0O$1.ö00000"
     },
     {
         "key": "starfarer_obf.jar#004555",
         "original": "The maximum CR for this %s is %d%%. The factors contributing to it are:",
-        "translation": "这艘 {%s} 战备值 (CR) 上限为 {%d%%}。影响因素是：",
+        "translation": "这艘 %s 战备值 (CR) 上限为 %d%%。影响因素是：",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000510#method_000843\n原始名：com.fs.starfarer.ui.impl.Oo0O$1.ö00000"
     },
     {
         "key": "starfarer_obf.jar#004556",
         "original": "The current CR is %s. However, this %s's crew is under strength, and its CR when deployed is only %s.",
-        "translation": "目前的战备值 (CR) 是 {%s}。但鉴于该 {%s} 的船员数量不足，所以若部署于战斗中则将衰减至 {%s}。",
+        "translation": "目前的战备值 (CR) 是 %s。但鉴于该 %s 的船员数量不足，所以若部署于战斗中则将衰减至 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000510#method_000843\n原始名：com.fs.starfarer.ui.impl.Oo0O$1.ö00000"
     },
     {
         "key": "starfarer_obf.jar#004557",
         "original": "The current CR is %s.",
-        "translation": "目前的战备值 (CR) 是 {%s}。",
+        "translation": "目前的战备值 (CR) 是 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000510#method_000843\n原始名：com.fs.starfarer.ui.impl.Oo0O$1.ö00000"
     },
@@ -29388,21 +29388,21 @@
     {
         "key": "starfarer_obf.jar#004559",
         "original": "It is recovering %s CR per day.",
-        "translation": "每天恢复 {%s} 战备值 (CR)。",
+        "translation": "每天恢复 %s 战备值 (CR)。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000510#method_000843\n原始名：com.fs.starfarer.ui.impl.Oo0O$1.ö00000"
     },
     {
         "key": "starfarer_obf.jar#004560",
         "original": "It is losing %s of its CR per day due to being over the maximum.",
-        "translation": "由于超过战备值 (CR) 上限，所以每天将损失 {%s} 的战备值 (CR)。",
+        "translation": "由于超过战备值 (CR) 上限，所以每天将损失 %s 的战备值 (CR)。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000510#method_000843\n原始名：com.fs.starfarer.ui.impl.Oo0O$1.ö00000"
     },
     {
         "key": "starfarer_obf.jar#004561",
         "original": "It is losing %s of its CR per day due to a lack of supplies.",
-        "translation": "由于缺乏补给每天将降低 {%s} 战备值 (CR)。",
+        "translation": "由于缺乏补给每天将降低 %s 战备值 (CR)。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000510#method_000843\n原始名：com.fs.starfarer.ui.impl.Oo0O$1.ö00000"
     },
@@ -29528,7 +29528,7 @@
     {
         "key": "starfarer_obf.jar#004580",
         "original": "%s command point in %s second(s).",
-        "translation": "%s 指挥点每 {%s} 秒。",
+        "translation": "%s 指挥点每 %s 秒。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000512#method_000845\n原始名：com.fs.starfarer.ui.impl.O$1.createImpl"
     },
@@ -29577,7 +29577,7 @@
     {
         "key": "starfarer_obf.jar#004587",
         "original": "Your forces need to destroy, disable, or force to retreat %s deployment points worth of enemy ships. Points so far: %s.",
-        "translation": "你的舰队还需继续摧毁或迫使其撤退总共 {%s} 部署点的敌舰。当前进度：{%s}。",
+        "translation": "你的舰队还需继续摧毁或迫使其撤退总共 %s 部署点的敌舰。当前进度：%s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000513#method_000846\n原始名：com.fs.starfarer.ui.impl.O$2.createImpl"
     },
@@ -29612,7 +29612,7 @@
     {
         "key": "starfarer_obf.jar#004592",
         "original": "Design type: ",
-        "translation": "设计类型：{",
+        "translation": "设计类型：",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000514#review_site_004592\n原始名：com.fs.starfarer.prototype.Utils.o00000"
     },
@@ -29675,7 +29675,7 @@
     {
         "key": "starfarer_obf.jar#004606",
         "original": "Stability: %s",
-        "translation": "稳定性：{%s}",
+        "translation": "稳定性：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000515#method_000848\n原始名：com.fs.starfarer.ui.impl.Objectsuper$1.createImpl"
     },
@@ -29689,7 +29689,7 @@
     {
         "key": "starfarer_obf.jar#004608",
         "original": "Fleet size: %s",
-        "translation": "舰队规模：{%s}",
+        "translation": "舰队规模：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000516#method_000849\n原始名：com.fs.starfarer.ui.impl.Objectsuper$2.createImpl"
     },
@@ -29710,7 +29710,7 @@
     {
         "key": "starfarer_obf.jar#004611",
         "original": "Ship quality: %s, an average of %s ",
-        "translation": "舰船质量：{%s}，平均每艘有 {%s} ",
+        "translation": "舰船质量：%s，平均每艘有 %s ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000516#method_000849\n原始名：com.fs.starfarer.ui.impl.Objectsuper$2.createImpl"
     },
@@ -29731,7 +29731,7 @@
     {
         "key": "starfarer_obf.jar#004614",
         "original": "Ground defense strength: %s",
-        "translation": "地面防御战力：{%s}",
+        "translation": "地面防御战力：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000517#method_000850\n原始名：com.fs.starfarer.ui.impl.Objectsuper$3.createImpl"
     },
@@ -30333,7 +30333,7 @@
     {
         "key": "starfarer_obf.jar#004710",
         "original": "Base value: ",
-        "translation": "基础价值：{",
+        "translation": "基础价值：",
         "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000523#method_000861\n原始名：com.fs.starfarer.ui.impl.StandardTooltipV2$15.advance"
     },
@@ -30354,14 +30354,14 @@
     {
         "key": "starfarer_obf.jar#004713",
         "original": "Affects: %s and %s",
-        "translation": "影响：{%s} 与 {%s",
+        "translation": "影响：%s 与 %s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000525#method_000863\n原始名：com.fs.starfarer.ui.impl.StandardTooltipV2$3.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004714",
         "original": "Affects: %s",
-        "translation": "影响：{%s}",
+        "translation": "影响：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000525#method_000863\n原始名：com.fs.starfarer.ui.impl.StandardTooltipV2$3.createImpl"
     },
@@ -30508,7 +30508,7 @@
     {
         "key": "starfarer_obf.jar#004740",
         "original": "Press %s to open Codex",
-        "translation": "按 {%s} 打开数据百科",
+        "translation": "按 %s 打开数据百科",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000525#method_000863\n原始名：com.fs.starfarer.ui.impl.StandardTooltipV2$3.createImpl"
     },
@@ -30718,7 +30718,7 @@
     {
         "key": "starfarer_obf.jar#004770",
         "original": "Maximum burn: ",
-        "translation": "最高航速：{",
+        "translation": "最高航速：",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000531#method_000874\n原始名：com.fs.starfarer.ui.impl.StandardTooltipV2$9.advanceImpl"
     },
@@ -30893,7 +30893,7 @@
     {
         "key": "starfarer_obf.jar#004795",
         "original": "Maximum burn: ",
-        "translation": "最高航速：{",
+        "translation": "最高航速：",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000531#method_000877\n原始名：com.fs.starfarer.ui.impl.StandardTooltipV2$9.ÖOO000"
     },
@@ -30935,7 +30935,7 @@
     {
         "key": "starfarer_obf.jar#004801",
         "original": "Requires a %s and does not grant any bonus experience.",
-        "translation": "需要一个 {%s}，且不给予任何 额外经验。",
+        "translation": "需要一个 %s，且不给予任何 额外经验。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000532#method_000881\n原始名：com.fs.starfarer.ui.impl.StandardTooltipV2Expandable.addStoryPointUseInfo"
     },
@@ -30949,7 +30949,7 @@
     {
         "key": "starfarer_obf.jar#004803",
         "original": "Requires a %s and grants %s bonus experience.",
-        "translation": "需要一个 {%s}，且给予 {%s} 额外经验。",
+        "translation": "需要一个 %s，且给予 %s 额外经验。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000532#method_000881\n原始名：com.fs.starfarer.ui.impl.StandardTooltipV2Expandable.addStoryPointUseInfo"
     },
@@ -30963,7 +30963,7 @@
     {
         "key": "starfarer_obf.jar#004805",
         "original": "Requires %s and does not grant any bonus experience.",
-        "translation": "需要 {%s}，且不给予任何 额外经验。",
+        "translation": "需要 %s，且不给予任何 额外经验。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000532#method_000881\n原始名：com.fs.starfarer.ui.impl.StandardTooltipV2Expandable.addStoryPointUseInfo"
     },
@@ -30977,7 +30977,7 @@
     {
         "key": "starfarer_obf.jar#004807",
         "original": "Requires %s and grants %s bonus experience for each point.",
-        "translation": "需要 {%s}，且每点给予 {%s} 额外经验。",
+        "translation": "需要 %s，且每点给予 %s 额外经验。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000532#method_000881\n原始名：com.fs.starfarer.ui.impl.StandardTooltipV2Expandable.addStoryPointUseInfo"
     },
@@ -31019,7 +31019,7 @@
     {
         "key": "starfarer_obf.jar#004813",
         "original": "Only %s ",
-        "translation": "只有 {%s} 个 ",
+        "translation": "只有 %s 个 ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000532#method_000881\n原始名：com.fs.starfarer.ui.impl.StandardTooltipV2Expandable.addStoryPointUseInfo"
     },
@@ -31033,14 +31033,14 @@
     {
         "key": "starfarer_obf.jar#004815",
         "original": " ... and %s more",
-        "translation": " ... 以及 {%s} 种更多的",
+        "translation": " ... 以及 %s 种更多的",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000532#method_000882\n原始名：com.fs.starfarer.ui.impl.StandardTooltipV2Expandable.addTable"
     },
     {
         "key": "starfarer_obf.jar#004816",
         "original": "    ... and %s other items.",
-        "translation": "    ... 和 {%s} 种其他物品。",
+        "translation": "    ... 和 %s 种其他物品。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000532#method_000883\n原始名：com.fs.starfarer.ui.impl.StandardTooltipV2Expandable.showCargo"
     },
@@ -31075,7 +31075,7 @@
     {
         "key": "starfarer_obf.jar#004821",
         "original": "    ... and %s other ships.",
-        "translation": "    ... 和 {%s} 艘其他舰船。",
+        "translation": "    ... 和 %s 艘其他舰船。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000532#method_000886\n原始名：com.fs.starfarer.ui.impl.StandardTooltipV2Expandable.showShips"
     },
@@ -31117,7 +31117,7 @@
     {
         "key": "starfarer_obf.jar#004827",
         "original": ", ",
-        "translation": "}，{",
+        "translation": "，",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000533#method_000887\n原始名：com.fs.starfarer.ui.impl.StarSystemTooltipFactory$1.createImpl"
     },
@@ -31131,28 +31131,28 @@
     {
         "key": "starfarer_obf.jar#004829",
         "original": "The wing only has %s (out of %s) fighters remaining.",
-        "translation": "战机只有 {%s} (损失 {%s}) 架剩余。",
+        "translation": "战机只有 %s (损失 %s) 架剩余。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000534#method_000888\n原始名：com.fs.starfarer.ui.impl.String$1.Ö00000"
     },
     {
         "key": "starfarer_obf.jar#004830",
         "original": "The wing has its full complement of %s fighters.",
-        "translation": "战机拥有满编的 {%s} 架剩余。",
+        "translation": "战机拥有满编的 %s 架剩余。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000534#method_000888\n原始名：com.fs.starfarer.ui.impl.String$1.Ö00000"
     },
     {
         "key": "starfarer_obf.jar#004831",
         "original": "Because the fleet has ships with flight decks, there are %s fighter chassis available to replace losses in combat (%s CR per chassis).",
-        "translation": "由于舰队中存在带有飞行甲板的舰船，有 {%s} 套战机底盘可用于补充战斗中的损失 (%s 战备值 (CR) 每架)。",
+        "translation": "由于舰队中存在带有飞行甲板的舰船，有 %s 套战机底盘可用于补充战斗中的损失 (%s 战备值 (CR) 每架)。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000534#method_000888\n原始名：com.fs.starfarer.ui.impl.String$1.Ö00000"
     },
     {
         "key": "starfarer_obf.jar#004832",
         "original": "There are no fighter chassis available to replace losses in combat (%s CR per chassis). Because the fleet has ships with flight decks, replacements will become available as the wing recovers CR.",
-        "translation": "当前没有可用于补充战斗中损失的战机底盘 ({%s} 战备值 (CR) 每架)。由于舰队中存在带有飞行甲板的舰船，随着战机联队恢复 CR，替补战机将逐步到位。",
+        "translation": "当前没有可用于补充战斗中损失的战机底盘 (%s 战备值 (CR) 每架)。由于舰队中存在带有飞行甲板的舰船，随着战机联队恢复 CR，替补战机将逐步到位。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000534#method_000888\n原始名：com.fs.starfarer.ui.impl.String$1.Ö00000"
     },
@@ -31299,21 +31299,21 @@
     {
         "key": "starfarer_obf.jar#004853",
         "original": "Monthly salary: %s (unassigned, reduced to %s)",
-        "translation": "月薪：{%s} (未上任，减薪至 {%s}) ",
+        "translation": "月薪：%s (未上任，减薪至 %s) ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000536#method_000890\n原始名：com.fs.starfarer.ui.impl.classsuper$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004854",
         "original": "Monthly salary: %s",
-        "translation": "月薪：{%s}",
+        "translation": "月薪：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000536#method_000890\n原始名：com.fs.starfarer.ui.impl.classsuper$1.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004855",
         "original": "Monthly salary: %s",
-        "translation": "月薪：{%s}",
+        "translation": "月薪：%s",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000536#method_000890\n原始名：com.fs.starfarer.ui.impl.classsuper$1.createImpl"
     },
@@ -31334,7 +31334,7 @@
     {
         "key": "starfarer_obf.jar#004858",
         "original": "This officer is a mercenary with %s ",
-        "translation": "该 雇佣军官，其合同还有 {%s} ",
+        "translation": "该 雇佣军官，其合同还有 %s ",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000536#method_000890\n原始名：com.fs.starfarer.ui.impl.classsuper$1.createImpl"
     },
@@ -31649,28 +31649,28 @@
     {
         "key": "starfarer_obf.jar#004903",
         "original": "The base battle size is %s points. It is increased by %s points due to the presence of an orbital station. The base battle size can be adjusted in gameplay settings. The larger side gets at most %s of the battle size in deployment points, which for the current battle size is up to %s points.",
-        "translation": "当前基础战斗规模为 {%s} 点。但因轨道空间站的存在，它将提高 {%s} 点。你可在游戏设置中对其进行调整。占据优势的一方最多获得 {%s} 的部署点，因此就目前而言，优势方最多只有 {%s} 点。",
+        "translation": "当前基础战斗规模为 %s 点。但因轨道空间站的存在，它将提高 %s 点。你可在游戏设置中对其进行调整。占据优势的一方最多获得 %s 的部署点，因此就目前而言，优势方最多只有 %s 点。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000542#method_000900\n原始名：com.fs.starfarer.ui.impl.M$2.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004904",
         "original": "The maximum battle size is %s points. It can be adjusted in gameplay settings. The larger side gets at most %s of the battle size in deployment points, which for the current battle size is up to %s points.",
-        "translation": "当前的 战斗规模为 {%s} 点。你可在游戏设置中 对其进行调整。占据优势的一方最多获得 {%s} 的部署点，因此就目前而言，优势方最多只有 {%s} 点。",
+        "translation": "当前的 战斗规模为 %s 点。你可在游戏设置中 对其进行调整。占据优势的一方最多获得 %s 的部署点，因此就目前而言，优势方最多只有 %s 点。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000542#method_000900\n原始名：com.fs.starfarer.ui.impl.M$2.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004905",
         "original": "This is a simulation battle, and each side can deploy up to the maximum of %s points.",
-        "translation": "这是一场模拟战斗，每方可部署最多 {%s} 点部署点。",
+        "translation": "这是一场模拟战斗，每方可部署最多 %s 点部署点。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000542#method_000900\n原始名：com.fs.starfarer.ui.impl.M$2.createImpl"
     },
     {
         "key": "starfarer_obf.jar#004906",
         "original": "%s, and certain skills, will increase the available deployment points, but only up to %s of the battle size. You currently have %s bonus deployment points from skills and objectives.",
-        "translation": "%s}，和某些技能会提高可用的部署点，但最多只能提高战斗规模的 {%s}。目前技能和目标点给予了 {%s} 的部署点奖励。",
+        "translation": "%s，和某些技能会提高可用的部署点，但最多只能提高战斗规模的 %s。目前技能和目标点给予了 %s 的部署点奖励。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000542#method_000900\n原始名：com.fs.starfarer.ui.impl.M$2.createImpl"
     },
@@ -31684,7 +31684,7 @@
     {
         "key": "starfarer_obf.jar#004908",
         "original": "%s will increase the available deployment points, but only up to %s of the battle size. You currently have the maximum possible deployment points.",
-        "translation": "{%s} 可获得额外的部署点，但最多只能 达到战斗规模的 {%s}。而你目前获得的部署点已达到上限。",
+        "translation": "%s 可获得额外的部署点，但最多只能 达到战斗规模的 %s。而你目前获得的部署点已达到上限。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000542#method_000900\n原始名：com.fs.starfarer.ui.impl.M$2.createImpl"
     },
@@ -31698,7 +31698,7 @@
     {
         "key": "starfarer_obf.jar#004910",
         "original": "Your forces can currently deploy ships worth up to %s points total, which is %s of battle size. The enemy can deploy up to %s points, which is %s.",
-        "translation": "你的舰队目前可以部署总价值为 {%s} 点的战舰，占战斗规模的 {%s}。而敌人可以部署价值为 {%s} 点的舰船，占总比的 {%s}。",
+        "translation": "你的舰队目前可以部署总价值为 %s 点的战舰，占战斗规模的 %s。而敌人可以部署价值为 %s 点的舰船，占总比的 %s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000542#method_000900\n原始名：com.fs.starfarer.ui.impl.M$2.createImpl"
     },
@@ -31712,7 +31712,7 @@
     {
         "key": "starfarer_obf.jar#004912",
         "original": "Danger: ",
-        "translation": "威胁等级：{",
+        "translation": "威胁等级：",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000543#<init>\n原始名：com.fs.starfarer.ui.impl.A.<init>"
     },
@@ -31768,42 +31768,42 @@
     {
         "key": "starfarer_obf.jar#004924",
         "original": "The average hull integrity for this %s is %s. The average armor integrity is %s.",
-        "translation": "%s 的平均船体结构值是 {%s} 而平均装甲完整性是 {%s} 。",
+        "translation": "%s 的平均船体结构值是 %s 而平均装甲完整性是 %s 。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000546#method_000905\n原始名：com.fs.starfarer.ui.impl.P$1.float"
     },
     {
         "key": "starfarer_obf.jar#004925",
         "original": "Hull integrity: %s. Armor: %s.",
-        "translation": "船体结构值：{%s}。装甲完整性：{%s}。",
+        "translation": "船体结构值：%s。装甲完整性：%s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000546#method_000905\n原始名：com.fs.starfarer.ui.impl.P$1.float"
     },
     {
         "key": "starfarer_obf.jar#004926",
         "original": "The average hull integrity for this %s is %s. The average armor integrity is %s.",
-        "translation": "%s 的平均船体结构值是 {%s} 而平均装甲完整性是 {%s} 。",
+        "translation": "%s 的平均船体结构值是 %s 而平均装甲完整性是 %s 。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000546#method_000905\n原始名：com.fs.starfarer.ui.impl.P$1.float"
     },
     {
         "key": "starfarer_obf.jar#004927",
         "original": "Hull integrity: %s. Armor: %s.",
-        "translation": "船体结构值：{%s}。装甲完整性：{%s}。",
+        "translation": "船体结构值：%s。装甲完整性：%s。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000546#method_000905\n原始名：com.fs.starfarer.ui.impl.P$1.float"
     },
     {
         "key": "starfarer_obf.jar#004928",
         "original": "This %s is not undergoing repairs because it is mothballed.",
-        "translation": "舰船 {%s} 停止维修，因为已被封存。",
+        "translation": "舰船 %s 停止维修，因为已被封存。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000546#method_000905\n原始名：com.fs.starfarer.ui.impl.P$1.float"
     },
     {
         "key": "starfarer_obf.jar#004929",
         "original": "Repairs on this %s are currently suspended.",
-        "translation": "修理 {%s} 目前暂停。",
+        "translation": "修理 %s 目前暂停。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000546#method_000905\n原始名：com.fs.starfarer.ui.impl.P$1.float"
     },
@@ -31817,7 +31817,7 @@
     {
         "key": "starfarer_obf.jar#004931",
         "original": "Finishing all repairs on this %s will take %s days.",
-        "translation": "完成 {%s} 所有的维修工作需要 {%s} 天。",
+        "translation": "完成 %s 所有的维修工作需要 %s 天。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000546#method_000905\n原始名：com.fs.starfarer.ui.impl.P$1.float"
     },

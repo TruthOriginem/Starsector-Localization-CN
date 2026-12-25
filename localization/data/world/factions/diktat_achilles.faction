@@ -8,13 +8,13 @@
 	"secondaryUIColor":[220,185,55,255],
 	"secondarySegments":6,
 	
-	"displayName":"Sindrian Reformers",
-	"entityNamePrefix":"Sindrian Reformer",
-	"personNamePrefix":"Sindrian Reformer",
+	"displayName":"辛达改革派",
+	"entityNamePrefix":"辛达改革派",
+	"personNamePrefix":"辛达改革派",
 	
 	"logo":"graphics/factions/sindrian_diktat_reformer.png",
 	"crest":"graphics/factions/crest_sindrian_diktat_reformer.png",
-	"displayNameWithArticle":"the Reformed Sindrian Diktat",
+	"displayNameWithArticle":"新辛达强权",
 	"shipNamePrefix":"RSDS",
 	"shipNameSources":{
 		#"DIKTAT":2,
@@ -290,27 +290,27 @@
 	},	
 	"ranks":{
 		"ranks":{
-			"factionLeader":{"name":"Supreme Executor"},
+			"factionLeader":{"name":"最高元首"},
 		},
 		"posts":{
-			"factionLeader":{"name":"Supreme Executor"},
-			"guardLeader":{"name":"Leader of Executive Guard"},
-			"militaryAdministrator":{"name":"Controller-General"},
+			"factionLeader":{"name":"最高元首"},
+			"guardLeader":{"name":"元首卫队长"},
+			"militaryAdministrator":{"name":"总监理官"},
 		},
 	},
 	"fleetTypeNames":{
-		"trade":"Mercantile Convoy",
-		"tradeLiner":"Liner Convoy",
-		"smallTrader":"Trader",
+		"trade":"大型商队",
+		"tradeLiner":"客运舰队",
+		"smallTrader":"商队",
 		
-		"patrolSmall":"Fast Picket",
-		"patrolMedium":"Patrol",
-		"patrolLarge":"Detachment",
+		"patrolSmall":"纠察队",
+		"patrolMedium":"巡逻队",
+		"patrolLarge":"特遣队",
 		
-		"inspectionFleet":"Internal Security Fleet",
-		"taskForce":"Task Force",
+		"inspectionFleet":"内部安全舰队",
+		"taskForce":"专责小组",
 		
-		"foodReliefFleet":"Relief Convoy",
+		"foodReliefFleet":"救援舰队",
 	},
 },
 
