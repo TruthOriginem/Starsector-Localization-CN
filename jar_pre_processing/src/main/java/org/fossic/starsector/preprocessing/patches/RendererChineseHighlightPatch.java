@@ -162,7 +162,8 @@ public final class RendererChineseHighlightPatch implements JarPatch {
         require(normalize(op, 26, 6) && normalize(op, 49, 7) && local(op[32], ASTORE, 10)
                 && local(op[39], ILOAD, 8) && local(op[53], ILOAD, 4) && local(op[54], ISTORE, 11)
                 && local(op[56], ISTORE, 12) && local(op[58], ALOAD, 6) && local(op[59], ALOAD, 7)
-                && call(op[61], STRING, "indexOf", "(Ljava/lang/String;I)I") && local(op[71], ILOAD, 1)
+                && call(op[61], STRING, "indexOf", "(Ljava/lang/String;I)I") && local(op[62], ISTORE, 13)
+                && local(op[70], ISTORE, 14) && local(op[71], ILOAD, 1)
                 && local(op[338], ISTORE, 12) && local(op[340], ISTORE, 4) && local(op[360], ISTORE, 12)
                 && op[366] instanceof IincInsnNode color && color.var == 3 && color.incr == 1, "term loop drift");
         require(local(op[81], ILOAD, 13) && local(op[195], ILOAD, 14)
@@ -223,10 +224,16 @@ public final class RendererChineseHighlightPatch implements JarPatch {
         var accept = new LabelNode();
         var next = new LabelNode();
         var enough = new LabelNode();
+        // Only a retry can revisit the first strict hit. Accept it before relaxed numeric checks.
+        body.insertBefore(op[71], seq(iload(13), iload(first), new JumpInsnNode(IF_ICMPEQ, accept)));
         body.insertBefore(op[337], seq(iload(retry), new JumpInsnNode(IFLT, accept),
                 iload(first), new JumpInsnNode(IFGE, next), iload(13), istore(first),
                 next, new IincInsnNode(request, 1), iload(request), iload(9), new JumpInsnNode(IF_ICMPGE, enough),
-                load(10), iload(8), new InsnNode(AALOAD), load(10), iload(request), new InsnNode(AALOAD),
+                // Slot 7 already has stock LF-to-space normalization. Match it without modifying the array.
+                load(10), iload(request), new InsnNode(AALOAD), new JumpInsnNode(IFNULL, next),
+                load(7), load(10), iload(request), new InsnNode(AALOAD),
+                new IntInsnNode(BIPUSH, '\n'), new IntInsnNode(BIPUSH, ' '),
+                new MethodInsnNode(INVOKEVIRTUAL, STRING, "replace", "(CC)" + TEXT),
                 new MethodInsnNode(INVOKEVIRTUAL, STRING, "equals", "(Ljava/lang/Object;)Z"),
                 new JumpInsnNode(IFEQ, next), new JumpInsnNode(GOTO, advance),
                 enough, iload(first), istore(13), iload(first), load(7),

@@ -146,6 +146,8 @@ final class RendererChineseHighlightPatchTest {
         patched.check("-------------000-", "费用123,456元，另付456元", "456");
         patched.check("---------000", "代价1.23%折扣23%", "23%");
         patched.check("-------", "价格1.23元", "23");
+        patched.check("-------0", "1.2元 1.2", "2", "2");
+        patched.check("-------0-1-", "1.2元 1.2 2元", "2", "2");
         patched.check("--000000-", "价格123.45元", "123.45");
         assertEquals("------------------000--", patched.mark("费用123,456元，另付456元",
                 "费用\n12\n3,4\n56元，\n另付\n456\n元", true, "456"));
@@ -160,6 +162,8 @@ final class RendererChineseHighlightPatchTest {
         var patched = engine(true);
         patched.check("------00--11", "重型工业, 工业, 工业", "工业", "工业");
         patched.check("--00--11", "重型工业, 工业", "工业", "工业");
+        patched.check("-000--111-", "甲乙 丙 {乙 丙}", "乙 丙", "乙\n丙");
+        patched.check("-000--111-", "甲乙 丙 {乙 丙}", "乙\n丙", null, "", "乙 丙");
         patched.check("----------00---11---22-", "由霸主控制，独立，{霸主}，{独立}，{霸主}", "霸主", "独立", "霸主");
         patched.check("------00--11----", "重型工业, 工业, 工业, 工业", "工业", "工业");
         assertEquals("-------0-0--", patched.mark("核心区：  霸主舰队", "核心区：\n  霸\n主舰队", true, "霸主"));

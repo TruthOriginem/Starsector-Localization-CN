@@ -40,7 +40,7 @@ final class Rc10StructureAllowlist {
             body	starfarer_obf.jar	com/fs/starfarer/campaign/comms/v2/EventsPanel	o00000(Lcom/fs/starfarer/campaign/command/M;Z)V	342/73/38	342/73/38	6e8ad49d94cf530dca04945a7615657a03f0de3b9cced5fdc2ad35c97921c8e7
             body	fs.common_obf.jar	com/fs/graphics/A/Object	Ø00000(Ljava/lang/String;)V	60/14/3	100/18/9	ec97bab541f68b2b3e80455a87245a1fbcb5307789d8033318ea32633f669fde
             body	fs.common_obf.jar	com/fs/graphics/A/Object	Ô00000(Ljava/lang/String;)V	60/14/3	100/18/9	a46d5108365a3fceef3bb85a0e668ac8a99c0532cab88d85af94ca6aa2cde6fe
-            body	fs.common_obf.jar	com/fs/graphics/A/Object	o00000(Z[Ljava/lang/String;)V	375/17/91	450/20/106	c6293984da100b217476eab887d73b9b2b6bd7a1ec85f72a70f0e2d12d56d3bb
+            body	fs.common_obf.jar	com/fs/graphics/A/Object	o00000(Z[Ljava/lang/String;)V	375/17/91	458/21/108	9af7b635a5f18cedb8a225e49ab4f1b7eb5a482c08bada7b442844db76d5316f
             body	fs.common_obf.jar	com/fs/graphics/A/Object	Ô00000(I)Z	37/0/7	56/0/10	2e58763ab73c0b10fff87a44938081023b0a2bd2cbeaf97ee38bf999a25e587a
             helper	fs.common_obf.jar	com/fs/graphics/A/Object	fossic$highlightLineMap(Ljava/lang/String;Ljava/lang/String;)[I	0/0/0	126/18/22	0ccb3e195bb1f99b0f66445ddb48e2de76dfe37765c2ad6592ba778d68af5fb1
             helper	fs.common_obf.jar	com/fs/graphics/A/Object	fossic$highlightBoundary(Ljava/lang/String;II)C	0/0/0	74/11/15	c64235c0d4a6cd5f7e5fa9c201e5250e5d989849091ed9b56a3b7f6c9fd487db
