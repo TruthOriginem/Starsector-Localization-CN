@@ -214,20 +214,12 @@ def _validate_market(writes: dict[str, str]) -> None:
     if not selected:
         return
     for key in selected:
-        prefix = writes[key]
-        if (
-            not prefix.endswith('{')
-            or not prefix[:-1].strip()
-            or any(c in prefix[:-1] for c in '{}')
-        ):
-            raise ValueError(f'{key}: 市场前缀须以单个左花括号结尾')
+        if not re.search(r'[^\s{}]', writes[key]):
+            raise ValueError(f'{key}: 市场前缀须有正文')
     # BaseHubMission 的隐藏基地、殖民地各有星系内与超空间两条路径。
     for key in _api(5048, 5049, 5050, 5051, 5057, 5058, 5059, 5060, 5061):
         if not writes.get(key, '').strip():
             raise ValueError(f'市场模板缺少后段 {key}')
-    for key in _api(5048, 5050, 5057, 5059):
-        if not writes[key].startswith('}'):
-            raise ValueError(f'市场模板 {key} 须以右花括号开头')
 
 
 def _once(name: str, text: str, mark: str) -> None:

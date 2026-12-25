@@ -56,13 +56,7 @@ class WriteDependenciesCommodityShowTotalTest {
 
     @Test
     void acceptsCompleteGroupInBothIntegratedAndStandaloneValidation() throws Exception {
-        prepare(VALID);
-        var apiPlan = OrdinaryShadowMain.readManifest(tiny(), manifest(API_JAR), API_JAR);
-        var obfPlan = OrdinaryShadowMain.readManifest(tiny(), manifest(OBF_JAR), OBF_JAR);
-        String errValidate = captureErr(() -> WriteDependencies.validate(apiPlan, obfPlan));
-        String errStandalone = captureErr(() -> WriteDependencies.requireStandalone(apiPlan));
-        assertFalse(errValidate.contains("SS_WARN:"), errValidate);
-        assertFalse(errStandalone.contains("SS_WARN:"), errStandalone);
+        assertQuiet(VALID);
     }
 
     @Test
@@ -87,9 +81,10 @@ class WriteDependenciesCommodityShowTotalTest {
     }
 
     @Test
-    void warnsOnSpacesAndBracesAndRejectsPlaceholderOrSourceDriftOn002271() throws Exception {
+    void acceptsPriceBoundariesButRejectsPlaceholderOrSourceDrift() throws Exception {
         var base = VALID.get("002271");
-        for (var warningTranslation : List.of(
+        for (var translation : List.of(
+                "总价为%s。你有%s可用。",
                 "总价为 %s。你有 %s 可用。",
                 "总价为 %s  。你有 %s 可用。",
                 "总价为 %s\u00a0。你有 %s 可用。",
@@ -97,9 +92,9 @@ class WriteDependenciesCommodityShowTotalTest {
                 "总价为 {%s} 。你有 {%s} 可用。",
                 "总价为 {%s}。你有 {%s} 可用。",
                 "总价为 %s 。你有 %s可用。")) {
-            var warnPlan = new LinkedHashMap<>(VALID);
-            warnPlan.put("002271", new Entry("002271", base.ordinal(), base.original(), warningTranslation));
-            assertWarnOnly(warnPlan, "002271");
+            var rows = new LinkedHashMap<>(VALID);
+            rows.put("002271", new Entry("002271", base.ordinal(), base.original(), translation));
+            assertQuiet(rows);
         }
         for (var badTranslation : List.of(
                 "总价为 %s 。你有 %d 可用。",
@@ -118,17 +113,17 @@ class WriteDependenciesCommodityShowTotalTest {
     }
 
     @Test
-    void warnsOnBracesAndSpacesAndRejectsPlaceholderOrSourceDriftOnCapacityEntries() throws Exception {
+    void acceptsCapacityBoundariesButRejectsPlaceholderOrSourceDrift() throws Exception {
         for (var id : List.of("002265", "002267", "002269")) {
             var base = VALID.get(id);
-            for (var warningTranslation : List.of(
+            for (var translation : List.of(
                     "你的舰队还能储存 {%s} 单位。",
                     "你的舰队还能储存%s单位。",
                     "你的舰队还能储存  %s 单位。",
                     "你的舰队还能储存\u00a0%s 单位。")) {
-                var warnPlan = new LinkedHashMap<>(VALID);
-                warnPlan.put(id, new Entry(id, base.ordinal(), base.original(), warningTranslation));
-                assertWarnOnly(warnPlan, id);
+                var rows = new LinkedHashMap<>(VALID);
+                rows.put(id, new Entry(id, base.ordinal(), base.original(), translation));
+                assertQuiet(rows);
             }
             for (var badTranslation : List.of(
                     "你的舰队还能储存 %d 单位。",
@@ -157,14 +152,7 @@ class WriteDependenciesCommodityShowTotalTest {
                 "你的舰队还能储存 %1$s 单位的货物（100%%）。"));
         formatted.put("002271", new Entry("002271", 145, VALID.get("002271").original(),
                 "你有 %2$s 可用，总价 %1$s 。"));
-        prepare(formatted);
-        var apiPlan = OrdinaryShadowMain.readManifest(tiny(), manifest(API_JAR), API_JAR);
-        var obfPlan = OrdinaryShadowMain.readManifest(tiny(), manifest(OBF_JAR), OBF_JAR);
-        String err = captureErr(() -> WriteDependencies.validate(apiPlan, obfPlan));
-        assertTrue(err.contains("SS_WARN: " + API_JAR + "#002271"), err);
-        assertFalse(err.contains("002265"), err);
-        assertFalse(err.contains("002267"), err);
-        assertFalse(err.contains("002269"), err);
+        assertQuiet(formatted);
 
         var real = new LinkedHashMap<String, Entry>();
         real.put("002265", new Entry("002265", 47, VALID.get("002265").original(),
@@ -175,23 +163,17 @@ class WriteDependenciesCommodityShowTotalTest {
                 "你的舰队还能储存 {%s} 单位的货物。"));
         real.put("002271", new Entry("002271", 145, VALID.get("002271").original(),
                 "总价为 {%s}。你有 {%s} 可用。"));
-        prepare(real);
-        var realApi = OrdinaryShadowMain.readManifest(tiny(), manifest(API_JAR), API_JAR);
-        var realObf = OrdinaryShadowMain.readManifest(tiny(), manifest(OBF_JAR), OBF_JAR);
-        String realErr = captureErr(() -> WriteDependencies.validate(realApi, realObf));
-        for (var id : VALID.keySet()) {
-            assertTrue(realErr.contains("SS_WARN: " + API_JAR + "#" + id), realErr);
-        }
+        assertQuiet(real);
     }
 
-    private void assertWarnOnly(Map<String, Entry> rows, String expectedId) throws Exception {
+    private void assertQuiet(Map<String, Entry> rows) throws Exception {
         prepare(rows);
         var apiPlan = OrdinaryShadowMain.readManifest(tiny(), manifest(API_JAR), API_JAR);
         var obfPlan = OrdinaryShadowMain.readManifest(tiny(), manifest(OBF_JAR), OBF_JAR);
         String validateErr = captureErr(() -> WriteDependencies.validate(apiPlan, obfPlan));
-        assertTrue(validateErr.contains("SS_WARN: " + API_JAR + "#" + expectedId), validateErr);
+        assertFalse(validateErr.contains("SS_WARN:"), validateErr);
         String standaloneErr = captureErr(() -> WriteDependencies.requireStandalone(apiPlan));
-        assertTrue(standaloneErr.contains("SS_WARN: " + API_JAR + "#" + expectedId), standaloneErr);
+        assertFalse(standaloneErr.contains("SS_WARN:"), standaloneErr);
     }
 
     private static String captureErr(Runnable action) {

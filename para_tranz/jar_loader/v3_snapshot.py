@@ -159,7 +159,8 @@ _FORMAT = re.compile(
     r'(?P<width>[0-9]+)?(?:\.(?P<precision>[0-9]+))?'
     r'(?:(?P<date>[tT])(?P<date_conversion>[HIklMSLNpzZsQBbhAaCYyjmdeRTrDFc])|(?P<conversion>[bBhHsScCdoxXeEfgGaA%n]))'
 )
-_MARKERS = re.compile(r'\$[\w$]+|</?[A-Za-z][^>]*>|\[[A-Za-z/][^\]\r\n]*\]')
+# 游戏变量用 ASCII 标识符，紧邻的汉字和下一个 $ 变量不属于变量名。
+_MARKERS = re.compile(r'\$[A-Za-z0-9_]+|</?[A-Za-z][^>]*>|\[[A-Za-z/][^\]\r\n]*\]')
 
 
 @dataclass(frozen=True)

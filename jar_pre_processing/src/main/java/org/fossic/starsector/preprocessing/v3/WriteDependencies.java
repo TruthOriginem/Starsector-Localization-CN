@@ -191,8 +191,6 @@ final class WriteDependencies {
     private record ParsedFormat(List<Span> slots, int ordinary) {}
 
     private static void validateCommodityShowTotal(WritePlan plan) {
-        // BaseGetCommodityBarEvent.showTotalAndOptions() formats every line via addPara(..., String...)
-        // and highlights numbers with ASCII word boundaries; format slots are hard, braces/spaces warn.
         if (COMMODITY_SHOW_TOTAL_IDS.stream().noneMatch(id -> plan.change(api(id)) != null)) return;
         for (var id : COMMODITY_SHOW_TOTAL_IDS) {
             var key = api(id);
@@ -204,26 +202,12 @@ final class WriteDependencies {
                     : COMMODITY_CAPACITY_ORIGINALS.get(id);
             require(change.expected().equals(expectedOriginal),
                     "write dependency commodity-show-total: expected source drift for " + key);
-            var translated = change.translated();
-            var parsed = requireMatchingFormat("commodity-show-total", key, expectedOriginal, translated);
-            warnIfBraces(key, translated);
-            if (id.equals(COMMODITY_TOTAL_PRICE_ID)) {
-                var slots = parsed.slots();
-                boolean ok = slots.size() == 2
-                        && isSlotPeriodPattern(translated, slots.get(0))
-                        && isSlotAsciiBounded(translated, slots.get(1), true);
-                if (!ok) {
-                    warn(key + " 占位符缺少或异常 ASCII 空格边界，可能影响数字高亮或排版");
-                }
-            } else if (!areAllSlotsAsciiBounded(translated, parsed.slots(), true)) {
-                warn(key + " 占位符缺少或异常 ASCII 空格边界，可能影响数字高亮或排版");
-            }
+            requireMatchingFormat("commodity-show-total", key, expectedOriginal, change.translated());
         }
     }
 
     private static void validatePlanetHazard(WritePlan plan) {
         // The PRELIMINARY and FULL labels use the same template but separate LDCs.
-        // Runtime passes 1 String arg to addPara; format parity is hard, braces and trailing ASCII space warn.
         final String expectedOriginal = " has a hazard rating of %s.";
         for (var id : List.of("001274", "001279")) {
             var key = OBF_JAR + "#" + id;
@@ -233,16 +217,7 @@ final class WriteDependencies {
                     "write dependency planet-hazard: missing or blank member " + key);
             require(text.expected().equals(expectedOriginal),
                     "write dependency planet-hazard: expected source drift for " + key);
-            var translated = text.translated();
-            var parsed = requireMatchingFormat("planet-hazard", key, expectedOriginal, translated);
-            warnIfBraces(key, translated);
-            var slot = parsed.slots().get(0);
-            boolean hasTrailingAsciiSpace = slot.end() < translated.length()
-                    && translated.charAt(slot.end()) == ' '
-                    && (slot.end() + 1 >= translated.length() || translated.charAt(slot.end() + 1) != ' ');
-            if (!hasTrailingAsciiSpace) {
-                warn(key + " 占位符后缺少单个 ASCII 空格，可能影响危险度高亮或排版");
-            }
+            requireMatchingFormat("planet-hazard", key, expectedOriginal, text.translated());
         }
     }
 
@@ -253,22 +228,20 @@ final class WriteDependencies {
             "000581", " is a size %s %s colony located ",
             "000582", ". Its current stability is %s.");
 
-    private record Mtf8StandaloneRule(String id, String expected, int slots, boolean requireTrailingSpace) {}
+    private record Mtf8StandaloneRule(String id, String expected) {}
 
     private static final List<Mtf8StandaloneRule> MTF8_STANDALONE_RULES = List.of(
-            new Mtf8StandaloneRule("000585", "Available: %s", 1, false),
-            new Mtf8StandaloneRule("000587", "Maximum demand: %s", 1, false),
-            new Mtf8StandaloneRule("000588", "Excess stockpiles: %s units.", 1, true),
-            new Mtf8StandaloneRule("000589", "Local deficit: %s units.", 1, true),
+            new Mtf8StandaloneRule("000585", "Available: %s"),
+            new Mtf8StandaloneRule("000587", "Maximum demand: %s"),
+            new Mtf8StandaloneRule("000588", "Excess stockpiles: %s units."),
+            new Mtf8StandaloneRule("000589", "Local deficit: %s units."),
             new Mtf8StandaloneRule(
                     "000590",
-                    "Can be bought for %s and sold for %s per unit, assuming a batch of %s units traded.",
-                    3,
-                    true),
-            new Mtf8StandaloneRule("000592", "Accessibility: %s", 1, false),
-            new Mtf8StandaloneRule("000593", "Same-faction imports and exports limited to %s units", 1, true),
-            new Mtf8StandaloneRule("000594", "Other imports and exports limited to %s units", 1, true),
-            new Mtf8StandaloneRule("000595", "Market share of exports multiplied by %s", 1, false));
+                    "Can be bought for %s and sold for %s per unit, assuming a batch of %s units traded."),
+            new Mtf8StandaloneRule("000592", "Accessibility: %s"),
+            new Mtf8StandaloneRule("000593", "Same-faction imports and exports limited to %s units"),
+            new Mtf8StandaloneRule("000594", "Other imports and exports limited to %s units"),
+            new Mtf8StandaloneRule("000595", "Market share of exports multiplied by %s"));
 
     private static void validateMarketTooltipFactory8(WritePlan plan) {
         if (MTF8_HEADER_IDS.stream().anyMatch(id -> plan.change(obf(id)) != null)) {
@@ -288,36 +261,16 @@ final class WriteDependencies {
                 var parsed = requireMatchingFormat("colony-header-location", key, expectedOriginal, translated,
                         id.equals("000582") ? 3 : 1, ordinary);
                 ordinary = parsed.ordinary();
-                warnIfBraces(key, translated);
-                switch (id) {
-                    case "000579" -> {
-                        if (!translated.equals(" ")) {
-                            warn(key + " 译文非单个 ASCII 空格，可能影响殖民地位置拼接排版");
-                        }
+                // The two location alternatives supply the separator after the colony description.
+                if (id.equals("000579") && !translated.equals(" ")) {
+                    warn(key + " 译文非单个 ASCII 空格，可能影响殖民地位置拼接排版");
+                } else if (id.equals("000580") && (!translated.startsWith(" ") || translated.startsWith("  "))) {
+                    warn(key + " 缺少或多余前导 ASCII 空格，可能影响殖民地位置拼接排版");
+                } else if (id.equals("000581")) {
+                    char last = translated.charAt(translated.length() - 1);
+                    if (Character.isWhitespace(last) || Character.isSpaceChar(last)) {
+                        warn(key + " 末尾含空白字符，可能与位置片段产生多余空格");
                     }
-                    case "000580" -> {
-                        if (!translated.startsWith(" ") || translated.startsWith("  ")) {
-                            warn(key + " 缺少或多余前导 ASCII 空格，可能影响殖民地位置拼接排版");
-                        }
-                    }
-                    case "000581" -> {
-                        if (!translated.isEmpty()) {
-                            char last = translated.charAt(translated.length() - 1);
-                            if (Character.isWhitespace(last) || Character.isSpaceChar(last)) {
-                                warn(key + " 末尾含空白字符，可能与位置片段产生多余空格");
-                            }
-                        }
-                        if (!areAllSlotsAsciiBounded(translated, parsed.slots(), true)) {
-                            warn(key + " 占位符缺少或异常 ASCII 空格边界，可能影响数字高亮或排版");
-                        }
-                    }
-                    case "000582" -> {
-                        var slot = parsed.slots().get(0);
-                        if (!isSlotPeriodPattern(translated, slot)) {
-                            warn(key + " 占位符缺少 ASCII 空格边界或句号格式异常，可能影响高亮或排版");
-                        }
-                    }
-                    default -> throw new IllegalStateException("unexpected header id: " + id);
                 }
             }
         }
@@ -330,12 +283,7 @@ final class WriteDependencies {
                     "write dependency market-tooltip-8: missing or blank member " + key);
             require(rule.expected().equals(change.expected()),
                     "write dependency market-tooltip-8: expected source drift for " + key);
-            var parsed = requireMatchingFormat("market-tooltip-8", key, rule.expected(), translated);
-            require(parsed.slots().size() == rule.slots(), "market-tooltip-8: invalid slot count for " + key);
-            warnIfBraces(key, translated);
-            if (!areAllSlotsAsciiBounded(translated, parsed.slots(), rule.requireTrailingSpace())) {
-                warn(key + " 占位符缺少或异常 ASCII 空格边界，可能影响数字高亮或排版");
-            }
+            requireMatchingFormat("market-tooltip-8", key, rule.expected(), translated);
         }
     }
 
@@ -363,12 +311,7 @@ final class WriteDependencies {
             require(rule.expected().equals(change.expected()),
                     "write dependency player-xp-bonus-max-mult: expected source drift for " + key);
             var parsed = requireMatchingFormat("player-xp-bonus-max-mult", key, rule.expected(), translated);
-            warnIfBraces(key, translated);
             if (id.equals("003079") || id.equals("003080")) {
-                var slot = parsed.slots().get(0);
-                if (!isSlotPeriodPattern(translated, slot)) {
-                    warn(key + " 占位符缺少 ASCII 空格边界或句号格式异常，可能影响高亮或排版");
-                }
                 if (!normalizeSentenceForComparison(translated, parsed.slots())
                         .equals(normalizeSentenceForComparison(rule.translated(), List.of()))) {
                     warn(key + " 整句表述与已验证译文不同，请核对上下文衔接");
@@ -422,34 +365,6 @@ final class WriteDependencies {
         return new ParsedFormat(slots, ordinary);
     }
 
-    private static boolean areAllSlotsAsciiBounded(String text, List<Span> slots, boolean requireTrailingOnAll) {
-        for (var slot : slots) {
-            if (!isSlotAsciiBounded(text, slot, requireTrailingOnAll)) return false;
-        }
-        return true;
-    }
-
-    private static boolean isSlotAsciiBounded(String text, Span slot, boolean requireTrailing) {
-        int start = slot.start();
-        int end = slot.end();
-        if (start < 1 || text.charAt(start - 1) != ' ') return false;
-        if (start >= 2 && text.charAt(start - 2) == ' ') return false;
-        if (end < text.length()) {
-            if (text.charAt(end) != ' ') return false;
-            return end + 1 >= text.length() || text.charAt(end + 1) != ' ';
-        }
-        return !requireTrailing;
-    }
-
-    private static boolean isSlotPeriodPattern(String text, Span slot) {
-        int start = slot.start();
-        int end = slot.end();
-        return start >= 1
-                && text.charAt(start - 1) == ' '
-                && (start < 2 || text.charAt(start - 2) != ' ')
-                && text.startsWith(" 。", end);
-    }
-
     private static boolean isValidMultiplierTranslation(
             String translated, String expectedCoreCn, String expectedDigit) {
         String compact = stripBracesAndWhitespace(translated);
@@ -500,12 +415,6 @@ final class WriteDependencies {
 
     private static boolean hasAnyWhitespace(String text) {
         return text.codePoints().anyMatch(cp -> Character.isWhitespace(cp) || Character.isSpaceChar(cp));
-    }
-
-    private static void warnIfBraces(String key, String translated) {
-        if (translated.contains("{") || translated.contains("}")) {
-            warn(key + " 译文含花括号，可能影响游戏内显示或高亮");
-        }
     }
 
     private static void warn(String message) {

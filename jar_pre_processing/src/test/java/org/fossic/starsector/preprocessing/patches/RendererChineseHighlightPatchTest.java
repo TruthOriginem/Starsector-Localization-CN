@@ -53,18 +53,18 @@ final class RendererChineseHighlightPatchTest {
 
     @Test
     void onlyRelaxesReviewedBoundariesAndPreservesNumbers() {
-        assertEquals('由', RendererChineseHighlightPatch.boundary("由", 0, -1));
-        assertEquals('由', RendererChineseHighlightPatch.boundary("由", 0, 4));
+        assertEquals('由', RendererChineseHighlightPatch.boundary("由", 0, -1, true));
+        assertEquals('由', RendererChineseHighlightPatch.boundary("由", 0, 4, true));
         for (var c : "由𠀀，。；：？！、（）【】《》〈〉［］「」『』“”‘’…—·％．".codePoints().toArray()) {
             var text = Character.toString(c);
-            for (int i = 0; i < text.length(); i++) assertEquals(' ', RendererChineseHighlightPatch.boundary(text, i, -2));
+            for (int i = 0; i < text.length(); i++) assertEquals(' ', RendererChineseHighlightPatch.boundary(text, i, -2, true));
         }
         for (char c : "x9_¢￥βＡ１".toCharArray()) {
-            assertEquals(c, RendererChineseHighlightPatch.boundary(String.valueOf(c), 0, -2));
+            assertEquals(c, RendererChineseHighlightPatch.boundary(c + "a", 0, -2, true));
         }
         for (String amount : List.of("1，2", "１．２", "1．2", "１，２", "1,2", "1.2")) {
-            assertEquals(amount.charAt(1), RendererChineseHighlightPatch.boundary(amount, 1, -1));
-            assertEquals('0', RendererChineseHighlightPatch.boundary(amount, 1, -2));
+            assertEquals(amount.charAt(1), RendererChineseHighlightPatch.boundary(amount, 1, -1, true));
+            assertEquals('0', RendererChineseHighlightPatch.boundary(amount, 1, -2, true));
         }
     }
 
@@ -137,6 +137,24 @@ final class RendererChineseHighlightPatchTest {
         patched.check("-------", "１２３．４５６", "１２３", "４５６");
         patched.check("------", "售价123¢", "123");
         patched.check("--00--", "𠀀霸主𠀀", "霸主");
+    }
+
+    @Test
+    void retriesBothSidesOfHanAndAlphanumericEdgesWithoutSplittingTokens() throws Exception {
+        var patched = engine(true);
+        patched.check("00011", "100能量", "100", "能量");
+        patched.check("--00011--", "造成100能量伤害", "100", "能量");
+        patched.check("00111", "能量100", "能量", "100");
+        patched.check("--00011", "提高25%装甲", "25%", "装甲");
+        patched.check("00011-", "EMP伤害2", "EMP", "伤害");
+        patched.check("-00-", "A𠀀2", "𠀀");
+        patched.check("------00", "100能量 能量", "能量");
+        patched.check("---00-11", "100能量 能量", "能量", "能量");
+        assertEquals("000-1-1", patched.mark("100能量", "100\n能\n量", true, "100", "能量"));
+        patched.check("------", "1000能量", "100", "00");
+        patched.check("------", "EMP2伤害", "MP2", "EMP");
+        patched.check("--------", "1,000能量值", "000");
+        patched.check("-------", "12.5能量值", "5");
     }
 
     @Test

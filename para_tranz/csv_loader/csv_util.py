@@ -159,24 +159,10 @@ def parse_highlight_params(input_text: str) -> List[str]:
     return result
 
 
-def rules_csv_find_text_highlight_targets_adjacent_to_non_space(
-    text: str, highlights: Set[str]
-) -> Set[str]:
-    """
-    找到文本中左右存在非空格和英文引号的高亮string
-
-    Args:
-        text (str): 文本
-
-    Returns:
-        Set[str]: 左右存在非空格和英文引号的高亮string集合
-    """
-    return {
-        highlight
-        for highlight in highlights
-        if not re.search(
-            rf'(?:^|[ {{}}"\']){re.escape(highlight)}(?:$|[ {{}}"\'])',
-            text,
-            re.MULTILINE,
-        )
-    }
+def rules_csv_has_highlight_target(text: str, target: str) -> bool:
+    """按原样匹配高亮目标，但不能只匹配整数、小数或千分位数字的一部分。"""
+    if not target or not (target[0].isdecimal() or target[-1].isdecimal()):
+        return target in text
+    left = r'(?<!\d)(?<!\d[.,，．])' if target[0].isdecimal() else ''
+    right = r'(?!\d|[.,，．]\d)' if target[-1].isdecimal() else ''
+    return re.search(left + re.escape(target) + right, text) is not None

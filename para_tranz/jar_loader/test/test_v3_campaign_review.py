@@ -224,9 +224,13 @@ class CampaignReviewTest(unittest.TestCase):
     def test_market_dependency_is_one_way(self) -> None:
         independent = self.group('order-days', ('days', '天'), ('day', '天'))
         prefix = min(review._MARKET & review._ON_OR_AT)
-        self.entries[prefix] = ('Go to ', '前往{')
-        for k in review._api(5048, 5049, 5050, 5051, 5057, 5058, 5059, 5060, 5061):
-            self.entries[k] = ('market', '}，市场')
+        self.entries[prefix] = ('Go to ', '前往')
+        for k in review._api(5048, 5050):
+            self.entries[k] = (', ', '，')
+        for k in review._api(5057, 5059):
+            self.entries[k] = (', a size %s ', '，规模：%s，')
+        for k in review._api(5049, 5051, 5058, 5060, 5061):
+            self.entries[k] = ('in hyperspace', '位于超空间')
         obf = SnapshotFiles(
             self.root / 'obf.tsv', self.root / 'obf.json', self.root / 'obf'
         )
@@ -245,8 +249,21 @@ class CampaignReviewTest(unittest.TestCase):
         self.assertEqual(self.load(obf), set(self.entries) | {at, on})
         with self.assertRaisesRegex(ValueError, '市场模板'):
             self.load(obf, key='starfarer.api.jar#005057', stage=0)
-        with self.assertRaisesRegex(ValueError, '市场前缀'):
-            self.load(obf, key=prefix, value='前往')
+        with self.assertRaisesRegex(ValueError, '格式参数'):
+            self.load(obf, key='starfarer.api.jar#005057', value='，规模：')
+        for text in ('', '　', '{'):
+            with (
+                self.subTest(text=text),
+                self.assertRaisesRegex(ValueError, '市场前缀'),
+            ):
+                self.load(obf, key=prefix, value=text)
+
+        self.entries[prefix] = ('Go to ', '前往{')
+        for k in review._api(5048, 5050):
+            self.entries[k] = (', ', '}，')
+        for k in review._api(5057, 5059):
+            self.entries[k] = (', a size %s ', '}，规模：{%s}，')
+        self.assertEqual(self.load(obf), set(self.entries) | {at, on})
         obf.snapshot.write_text(
             json.dumps([_row('at', '在', key=at), _row('on', '', key=on)]),
             encoding='utf-8',

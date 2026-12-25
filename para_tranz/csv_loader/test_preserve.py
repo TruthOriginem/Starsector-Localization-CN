@@ -221,6 +221,50 @@ class CsvPreserveTest(unittest.TestCase):
             csv.save_file()
         self.assertEqual(path.read_bytes(), data)
 
+    def test_highlights_allow_natural_chinese_in_text_and_options(self):
+        data = b'id,text,script,options\n1,Hello,,leave:Leave\n'
+        csv, _ = self.csv_file(data, name='rules.csv')
+        row = csv.translation_id_data[('1',)]
+        row['text'] = '可能在短期内被摧毁。售价：123,456。'
+        row['options'] = 'leave:立即离开此地'
+        row['script'] = 'Highlight "短期内被摧毁" "123,456" "离开" $runtime'
+        with self.assertNoLogs(csv.logger, level='WARNING'):
+            csv.validate_before_save()
+
+    def test_highlights_require_matching_text_and_complete_numbers(self):
+        data = b'id,text,script,options\n1,Hello,,leave:Leave\n'
+        csv, _ = self.csv_file(data, name='rules.csv')
+        row = csv.translation_id_data[('1',)]
+        row['text'] = '售价：123,456。折扣：7.5%。库存：２，３４５。倍率：１．２。'
+        row['options'] = 'leave:立即离开'
+        for target in (
+            '撤退',
+            '立即 离开',
+            '123',
+            '456',
+            '23',
+            '7',
+            '5%',
+            '３４５',
+            '２',
+        ):
+            with self.subTest(target=target):
+                row['script'] = f'SetTextHighlights "{target}"'
+                with self.assertLogs(csv.logger, level='WARNING') as logs:
+                    csv.validate_before_save()
+                self.assertIn('缺失了高亮命令目标', logs.output[0])
+
+    def test_highlights_do_not_hide_missing_tokens_or_line_changes(self):
+        data = b'id,text,script\n1,Hello $market,\n'
+        csv, _ = self.csv_file(data, name='rules.csv')
+        row = csv.translation_id_data[('1',)]
+        row['text'] = '即将抵达\n目的地。'
+        row['script'] = 'Highlight "抵达"'
+        with self.assertLogs(csv.logger, level='WARNING') as logs:
+            csv.validate_before_save()
+        self.assertIn('缺失了原文中的token', logs.output[0])
+        self.assertIn('原文行数', logs.output[1])
+
     def test_duplicate_highlights_rejected_without_writing(self):
         data = b'id,text,script\r\n1,Hello,"Highlight one\nHighlight two"\r\n'
         csv, path = self.csv_file(data, name='rules.csv')
