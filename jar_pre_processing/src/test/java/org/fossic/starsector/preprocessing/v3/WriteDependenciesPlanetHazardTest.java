@@ -28,37 +28,31 @@ class WriteDependenciesPlanetHazardTest {
     @TempDir Path temp;
 
     @Test
-    void separateBranchesAllowReviewIndependentlyAndKeepTheAsciiHighlightBoundary() throws Exception {
+    void acceptsIndependentBranchesWithOrWithoutHighlightBoundaries() throws Exception {
         var tiny = Files.writeString(temp.resolve("map.tiny"), MAP);
         var api = OrdinaryShadowMain.readManifest(tiny, Files.writeString(temp.resolve("api.tsv"), ""), API_JAR);
         for (var id : List.of("001274", "001279")) {
-            for (var clean : List.of("的危险等级为 %s 。", " 的危险等级为 %1$s 。", " 的危险等级为 %40s （100%%）。")) {
+            for (var clean : List.of("的危险等级为%s。", "危险等级 %s", "的危险等级为 %s 。", " 的危险等级为 %1$s 。",
+                    " 的危险等级为 %40s （100%%）。",
+                    "的危险等级为 %s。",
+                    "的危险等级为 %s\u00a0。",
+                    "的危险等级为 %s  。",
+                    " 的危险等级为 {%s}。",
+                    " 的危险等级为 {%s} 。")) {
                 var obf = plan(tiny, id, ORIGINAL, clean);
                 String errValidate = captureErr(() -> WriteDependencies.validate(api, obf));
-                String errStandalone = captureErr(() -> WriteDependencies.requireStandalone(obf));
                 assertFalse(errValidate.contains("SS_WARN:"), errValidate);
+                String errStandalone = captureErr(() -> WriteDependencies.requireStandalone(obf));
                 assertFalse(errStandalone.contains("SS_WARN:"), errStandalone);
             }
         }
     }
 
     @Test
-    void warnsOnBracesOrMissingAsciiBoundaryAndRejectsPlaceholderOrSourceDriftOnBothPaths() throws Exception {
+    void rejectsPlaceholderOrSourceDriftOnBothPaths() throws Exception {
         var tiny = Files.writeString(temp.resolve("map.tiny"), MAP);
         var api = OrdinaryShadowMain.readManifest(tiny, Files.writeString(temp.resolve("api.tsv"), ""), API_JAR);
         for (var id : List.of("001274", "001279")) {
-            for (var warningOnly : List.of(
-                    "的危险等级为 %s。",
-                    "的危险等级为 %s\u00a0。",
-                    "的危险等级为 %s  。",
-                    " 的危险等级为 {%s}。",
-                    " 的危险等级为 {%s} 。")) {
-                var obf = plan(tiny, id, ORIGINAL, warningOnly);
-                String errValidate = captureErr(() -> WriteDependencies.validate(api, obf));
-                assertTrue(errValidate.contains("SS_WARN: " + OBF_JAR + "#" + id), errValidate);
-                String errStandalone = captureErr(() -> WriteDependencies.requireStandalone(obf));
-                assertTrue(errStandalone.contains("SS_WARN: " + OBF_JAR + "#" + id), errStandalone);
-            }
             for (var invalid : List.of(
                     "危险等级 %s %s 。",
                     "危险等级 %d 。",
@@ -71,10 +65,6 @@ class WriteDependenciesPlanetHazardTest {
                         error.getMessage());
                 assertThrows(IllegalArgumentException.class, () -> WriteDependencies.requireStandalone(obf));
             }
-            // "危险等级 %s" has 1 valid %s with no trailing ASCII space: now warns instead of throwing.
-            var noTrailingSpace = plan(tiny, id, ORIGINAL, "危险等级 %s");
-            assertTrue(captureErr(() -> WriteDependencies.validate(api, noTrailingSpace))
-                    .contains("SS_WARN: " + OBF_JAR + "#" + id));
             var noPlaceholder = plan(tiny, id, ORIGINAL, "危险等级未知。");
             assertThrows(IllegalArgumentException.class, () -> WriteDependencies.validate(api, noPlaceholder));
             var stale = plan(tiny, id, "stale source", "危险等级 %s 。");

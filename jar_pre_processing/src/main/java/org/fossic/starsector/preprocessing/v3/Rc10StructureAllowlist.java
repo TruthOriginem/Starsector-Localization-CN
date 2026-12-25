@@ -40,10 +40,10 @@ final class Rc10StructureAllowlist {
             body	starfarer_obf.jar	com/fs/starfarer/campaign/comms/v2/EventsPanel	o00000(Lcom/fs/starfarer/campaign/command/M;Z)V	342/73/38	342/73/38	6e8ad49d94cf530dca04945a7615657a03f0de3b9cced5fdc2ad35c97921c8e7
             body	fs.common_obf.jar	com/fs/graphics/A/Object	Ø00000(Ljava/lang/String;)V	60/14/3	100/18/9	ec97bab541f68b2b3e80455a87245a1fbcb5307789d8033318ea32633f669fde
             body	fs.common_obf.jar	com/fs/graphics/A/Object	Ô00000(Ljava/lang/String;)V	60/14/3	100/18/9	a46d5108365a3fceef3bb85a0e668ac8a99c0532cab88d85af94ca6aa2cde6fe
-            body	fs.common_obf.jar	com/fs/graphics/A/Object	o00000(Z[Ljava/lang/String;)V	375/17/91	458/21/108	9af7b635a5f18cedb8a225e49ab4f1b7eb5a482c08bada7b442844db76d5316f
+            body	fs.common_obf.jar	com/fs/graphics/A/Object	o00000(Z[Ljava/lang/String;)V	375/17/91	460/21/108	18bb6738f7a04147d83a78c367ca5f395d28b88fea2c5ba198431d6a5a4384f9
             body	fs.common_obf.jar	com/fs/graphics/A/Object	Ô00000(I)Z	37/0/7	56/0/10	2e58763ab73c0b10fff87a44938081023b0a2bd2cbeaf97ee38bf999a25e587a
             helper	fs.common_obf.jar	com/fs/graphics/A/Object	fossic$highlightLineMap(Ljava/lang/String;Ljava/lang/String;)[I	0/0/0	126/18/22	0ccb3e195bb1f99b0f66445ddb48e2de76dfe37765c2ad6592ba778d68af5fb1
-            helper	fs.common_obf.jar	com/fs/graphics/A/Object	fossic$highlightBoundary(Ljava/lang/String;II)C	0/0/0	74/11/15	c64235c0d4a6cd5f7e5fa9c201e5250e5d989849091ed9b56a3b7f6c9fd487db
+            helper	fs.common_obf.jar	com/fs/graphics/A/Object	fossic$highlightBoundary(Ljava/lang/String;IIZ)C	0/0/0	110/16/24	c34ffcf02be3eeb2fd2e8289f43d1b22ea2cc4fa1d98a162b6035b28678ea9f5
             body	starfarer.api.jar	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/special/BreadcrumbSpecial	getLocationDescription(Lcom/fs/starfarer/api/campaign/SectorEntityToken;Z)Ljava/lang/String;	211/75/19	213/75/19	25c5bcecd3929827820002cac8680cee0bafef2a4cb2a36967be506aadee503d
             body	starfarer.api.jar	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/special/BreadcrumbSpecial	getStarTypeName(Lcom/fs/starfarer/api/campaign/PlanetAPI;)Ljava/lang/String;	31/7/4	31/7/4	53c64445f779780377d46483a38bd96fc7aded89fd69ff40211d677117ba2dca
             body	starfarer.api.jar	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/special/BreadcrumbSpecial	getStarColorName(Lcom/fs/starfarer/api/campaign/PlanetAPI;)Ljava/lang/String;	55/15/8	55/15/8	39ab2bc1d4c837b5c061135a1c7a3527e9ba06d70ca7120fcaf40671a9cfebc5

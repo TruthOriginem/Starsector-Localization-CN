@@ -105,20 +105,11 @@ final class WriteDependenciesMarketTooltipFactory8Test {
     }
 
     @Test
-    void warnsOnSpacesAndBracesAndRejectsInvalidPlaceholdersOrBlankMembersOnHeaderGroup() throws Exception {
+    void warnsOnlyOnLocationJoinAndRejectsInvalidSlotsOrBlankHeaderMembers() throws Exception {
         Map<String, List<String>> warningById = Map.of(
                 "000579", List.of("  ", "\u00a0", "在", "{ }"),
                 "000580", List.of("超空间内", "  超空间内", "\u00a0超空间内", "{超空间内}"),
-                "000581", List.of(
-                        "是一个规模为 %s 的 %s 殖民地，位于 ",
-                        "是一个规模为 {%s} 的 {%s} 殖民地，位于",
-                        "是一个规模为 {%s} 的 {%s} 殖民地，位于 ",
-                        "是一个规模为%s的 %s 殖民地，位于"),
-                "000582", List.of(
-                        "。其目前的稳定性为 %s。",
-                        "。其目前的稳定性为 {%s}。",
-                        "。其目前的稳定性为%s 。",
-                        "。其目前的稳定性为 %s  。"));
+                "000581", List.of("是一个规模为 %s 的 %s 殖民地，位于 "));
         for (var entry : warningById.entrySet()) {
             var orig = VALID_HEADER.get(entry.getKey());
             for (var warnTr : entry.getValue()) {
@@ -129,6 +120,10 @@ final class WriteDependenciesMarketTooltipFactory8Test {
                 assertTrue(err.contains("SS_WARN: " + OBF_JAR + "#" + entry.getKey()), err);
             }
         }
+
+        assertQuietTranslations(VALID_HEADER, Map.of(
+                "000581", List.of("是一个规模为 {%s} 的 {%s} 殖民地，位于", "是一个规模为%s的%s殖民地，位于"),
+                "000582", List.of("。其目前的稳定性为%s。", "。其目前的稳定性为 {%s}。", "。其目前的稳定性为 %s  。")));
 
         Map<String, List<String>> invalidById = Map.of(
                 "000579", List.of("", "%s", "100%"),
@@ -166,8 +161,8 @@ final class WriteDependenciesMarketTooltipFactory8Test {
     }
 
     @Test
-    void warnsOnHighlightSpacesAndBracesAndRejectsFormatErrorsOnStandaloneEntries() throws Exception {
-        Map<String, List<String>> warningById = Map.of(
+    void acceptsStandaloneBoundariesButRejectsFormatErrors() throws Exception {
+        assertQuietTranslations(VALID_STANDALONE, Map.of(
                 "000585", List.of("库存量：%s", "库存量：{%s}", "库存量：  %s"),
                 "000587", List.of("最大需求量：%s", "最大需求量：{%s}"),
                 "000588", List.of("库存过剩：%s 单位。", "库存过剩： %s单位。", "库存过剩：{%s} 单位。"),
@@ -179,17 +174,7 @@ final class WriteDependenciesMarketTooltipFactory8Test {
                 "000592", List.of("流通性：%s", "流通性：\u00a0%s", "流通性：{%s}"),
                 "000593", List.of("势力内部的进出口量被限制为%s 单位", "势力内部的进出口量被限制为 {%s} 单位"),
                 "000594", List.of("其他方向的进出口量被限制为 %s单位", "其他方向的进出口量被限制为 {%s} 单位"),
-                "000595", List.of("出口市场份额乘以%s", "出口市场份额乘以 {%s}", "出口市场份额 {%s}"));
-        for (var entry : warningById.entrySet()) {
-            var orig = VALID_STANDALONE.get(entry.getKey());
-            for (var warnTr : entry.getValue()) {
-                var rows = new LinkedHashMap<>(VALID_STANDALONE);
-                rows.put(entry.getKey(), new Entry(orig.id(), orig.ordinal(), orig.original(), warnTr));
-                prepare(rows);
-                String err = captureErr(this::validate);
-                assertTrue(err.contains("SS_WARN: " + OBF_JAR + "#" + entry.getKey()), err);
-            }
-        }
+                "000595", List.of("出口市场份额乘以%s", "出口市场份额乘以 {%s}", "出口市场份额 {%s}")));
 
         Map<String, List<String>> invalidById = Map.of(
                 "000585", List.of(" ", "库存量： %d", "库存量： %2$s"),
@@ -234,6 +219,19 @@ final class WriteDependenciesMarketTooltipFactory8Test {
         prepare(rows);
         var error = assertThrows(IllegalArgumentException.class, this::validate);
         assertTrue(error.getMessage().contains("#000582"));
+    }
+
+    private void assertQuietTranslations(Map<String, Entry> group, Map<String, List<String>> alternatives) throws Exception {
+        for (var entry : alternatives.entrySet()) {
+            var orig = group.get(entry.getKey());
+            for (var translation : entry.getValue()) {
+                var rows = new LinkedHashMap<>(group);
+                rows.put(orig.id(), new Entry(orig.id(), orig.ordinal(), orig.original(), translation));
+                prepare(rows);
+                String err = captureErr(this::validate);
+                assertFalse(err.contains("SS_WARN:"), err);
+            }
+        }
     }
 
     @FunctionalInterface

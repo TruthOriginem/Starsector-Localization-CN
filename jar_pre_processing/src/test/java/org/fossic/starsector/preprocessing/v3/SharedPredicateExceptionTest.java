@@ -95,6 +95,25 @@ final class SharedPredicateExceptionTest {
         assertDoesNotThrow(() -> SharedPredicateGuard.check(OWNER, method, Map.of(87, PREFIX, 93, SUFFIX)));
     }
 
+    @Test void compactPriceBoundariesStillRequireExactSitesAndDistinctLabels() {
+        for (var entry : Map.of(
+                87, new SharedPredicateGuard.Change(PREFIX.key(), PREFIX.source(), "出售：每单位"),
+                116, new SharedPredicateGuard.Change("starfarer_obf.jar#004708", "Price: ", "购买：每单位"),
+                142, new SharedPredicateGuard.Change("starfarer_obf.jar#004710", "Base value: ", "基础价值：")).entrySet()) {
+            int at = entry.getKey();
+            var prefix = entry.getValue();
+            var method = priceMethod(false, at, prefix.source());
+            var suffix = new SharedPredicateGuard.Change(
+                    Map.of(87, SUFFIX.key(), 116, "starfarer_obf.jar#004709", 142, "starfarer_obf.jar#004711").get(at),
+                    SUFFIX.source(), "。");
+            assertDoesNotThrow(() -> SharedPredicateGuard.check(OWNER, method, Map.of(at, prefix, at + 6, suffix)));
+            reject(method, Map.of(at, new SharedPredicateGuard.Change(prefix.key(), prefix.source(),
+                    at == 87 ? "购买：每单位" : "出售：每单位")));
+            reject(method, Map.of(at, new SharedPredicateGuard.Change(prefix.key(), prefix.source(), "{基础价值：}")));
+            reject(priceMethod(true, at, prefix.source()), Map.of(at, prefix));
+        }
+    }
+
     @Test void baseValueUsesTheSameCacheButMustNotCollideWithBuyOrSell() {
         var base = new SharedPredicateGuard.Change("starfarer_obf.jar#004710", "Base value: ", "基础价值：{");
         var unit = new SharedPredicateGuard.Change("starfarer_obf.jar#004711", SUFFIX.source(), SUFFIX.translation());

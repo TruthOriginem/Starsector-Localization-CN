@@ -2,6 +2,7 @@ import base64
 import json
 import tempfile
 import unittest
+import warnings
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
@@ -644,6 +645,24 @@ class SnapshotTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, '格式参数'):
                     import_snapshot(self.manifest, self.snapshot, self.writes)
                 self.assertEqual(self.writes.read_bytes(), b'previous')
+
+    def test_display_markers_next_to_chinese(self) -> None:
+        original = '[C] The $shortName is in <b>$marketName</b>: %s'
+        self.put_manifest(_tsv(original))
+        text = '[C]该$shortName位于<b>$marketName</b>：%1$s'
+        with warnings.catch_warnings():
+            warnings.simplefilter('error')
+            self.put_snapshot([_row(original, text)])
+            self.assertEqual(
+                import_snapshot(self.manifest, self.snapshot, self.writes), 1
+            )
+        for marker in ('$shortName', '$marketName', '[C]', '</b>'):
+            with (
+                self.subTest(marker=marker),
+                self.assertWarnsRegex(UserWarning, '变量或标签'),
+            ):
+                self.put_snapshot([_row(original, text.replace(marker, ''))])
+                import_snapshot(self.manifest, self.snapshot, self.writes)
 
     def test_only_verified_concatenations_share_format_arguments(self) -> None:
         for owner, method, desc, ids, ordinals, source, target in (

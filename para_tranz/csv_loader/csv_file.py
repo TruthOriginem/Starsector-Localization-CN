@@ -15,7 +15,7 @@ from para_tranz.csv_loader.csv_util import (
     rules_csv_extract_highlight_targets_from_script,
     rules_csv_extract_option_ids,
     rules_csv_find_missing_csv_tokens,
-    rules_csv_find_text_highlight_targets_adjacent_to_non_space,
+    rules_csv_has_highlight_target,
     rules_csv_max_highlight_commands_per_paragraph,
 )
 from para_tranz.utils.util import (
@@ -242,7 +242,6 @@ class CsvFile(DataFile):
                             f'({translated_value.count(chr(10)) + 1})不一致，请检查'
                         )
 
-                # 高亮目标检查：存在性 + 包围字符合法性
                 # SetTextHighlights 的目标可以出现在 text 或 options 任意一列中
                 script = translated_row['script']
                 highlights = rules_csv_extract_highlight_targets_from_script(script)
@@ -265,7 +264,9 @@ class CsvFile(DataFile):
                         + translated_row.get('options', '')
                     )
                     missing_highlights = {
-                        h for h in checkable_highlights if h not in translated_combined
+                        h
+                        for h in checkable_highlights
+                        if not rules_csv_has_highlight_target(translated_combined, h)
                     }
                     if missing_highlights:
                         self.logger.warning(
@@ -275,26 +276,6 @@ class CsvFile(DataFile):
                             f'译文数据或script列内容(key="'
                             f"""{self.generate_string_key(row_id, 'script')}")"""
                         )
-
-                    # 检查各列中的高亮目标是否被合法字符包围
-                    for col, col_value in [
-                        ('text', translated_row['text']),
-                        ('options', translated_row.get('options', '')),
-                    ]:
-                        highlights_in_col = {
-                            h for h in checkable_highlights if h in col_value
-                        }
-                        not_surrounded = (
-                            rules_csv_find_text_highlight_targets_adjacent_to_non_space(
-                                col_value, highlights_in_col
-                            )
-                        )
-                        if not_surrounded:
-                            self.logger.warning(
-                                f'key="{self.generate_string_key(row_id, col)}" 的译文'
-                                f'数据中高亮命令目标 {not_surrounded} 左右存在非英文标'
-                                f'点和空格的字符，请检查'
-                            )
         self.logger.info(
             f'校验 {relative_path(self.translation_path)} 中的译文数据完成'
         )

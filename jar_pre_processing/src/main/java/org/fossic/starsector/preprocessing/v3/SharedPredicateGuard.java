@@ -144,19 +144,26 @@ final class SharedPredicateGuard {
                 && m.name.equals(name) && m.desc.equals("()Ljava/lang/String;");
     }
 
-    // These reviewed fragments keep sell, buy and base value labels distinct. New translations
-    // need another cache-collision review; do not infer exceptions from other UI methods.
-    private static final Map<Integer, Change> PRICE_SITES = Map.of(
-            87, new Change("starfarer_obf.jar#004706", "Sells for: ", "出售：每单位 "),
-            93, new Change("starfarer_obf.jar#004707", " per unit.", " 。"),
-            116, new Change("starfarer_obf.jar#004708", "Price: ", "购买：每单位 "),
-            122, new Change("starfarer_obf.jar#004709", " per unit.", " 。"),
-            142, new Change("starfarer_obf.jar#004710", "Base value: ", "基础价值：{"),
-            148, new Change("starfarer_obf.jar#004711", " per unit.", " 。"));
+    // Only the boundary next to the dynamic price may differ. Keep the three cache labels distinct.
+    private record PriceSite(String key, String source, String originalTranslation, String compactTranslation) {
+        boolean accepts(Change change) {
+            return key.equals(change.key()) && source.equals(change.source())
+                    && (originalTranslation.equals(change.translation()) || compactTranslation.equals(change.translation()));
+        }
+    }
+
+    private static final Map<Integer, PriceSite> PRICE_SITES = Map.of(
+            87, new PriceSite("starfarer_obf.jar#004706", "Sells for: ", "出售：每单位 ", "出售：每单位"),
+            93, new PriceSite("starfarer_obf.jar#004707", " per unit.", " 。", "。"),
+            116, new PriceSite("starfarer_obf.jar#004708", "Price: ", "购买：每单位 ", "购买：每单位"),
+            122, new PriceSite("starfarer_obf.jar#004709", " per unit.", " 。", "。"),
+            142, new PriceSite("starfarer_obf.jar#004710", "Base value: ", "基础价值：{", "基础价值："),
+            148, new PriceSite("starfarer_obf.jar#004711", " per unit.", " 。", "。"));
 
     // The only comparison is against this label's previous text. On a miss it is displayed and cached.
     private static boolean priceCache(List<AbstractInsnNode> ops, int at, Change change, Set<Use> uses) {
-        if (ops.size() != 210 || !change.equals(PRICE_SITES.get(at))
+        var site = PRICE_SITES.get(at);
+        if (ops.size() != 210 || site == null || !site.accepts(change)
                 || !uses.equals(Set.of(new Use(164, 0), new Use(168, 1), new Use(171, 1)))) return false;
         return local(ops.get(161), ALOAD, 2) && local(ops.get(162), ALOAD, 0)
                 && cache(ops.get(163), GETFIELD) && call(ops.get(164), "java/lang/String", "equals", "(Ljava/lang/Object;)Z")

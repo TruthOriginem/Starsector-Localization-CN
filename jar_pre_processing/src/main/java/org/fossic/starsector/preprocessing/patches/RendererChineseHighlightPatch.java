@@ -40,7 +40,7 @@ public final class RendererChineseHighlightPatch implements JarPatch {
     private static final String MAP = "fossic$highlightLineMap";
     private static final String MAP_DESC = "(Ljava/lang/String;Ljava/lang/String;)[I";
     private static final String BOUNDARY = "fossic$highlightBoundary";
-    private static final String BOUNDARY_DESC = "(Ljava/lang/String;II)C";
+    private static final String BOUNDARY_DESC = "(Ljava/lang/String;IIZ)C";
     private static final int RELAXED = -2;
 
     public record Target(String owner, String highlightMany, String highlightMatch, String highlightFirst,
@@ -86,8 +86,15 @@ public final class RendererChineseHighlightPatch implements JarPatch {
         return j == shown.length() ? offsets : null;
     }
 
-    static char boundary(String text, int i, int retry) {
+    static char boundary(String text, int i, int retry, boolean left) {
         char c = text.charAt(i);
+        // The non-empty match lies immediately inside this edge. For e.g. 100|能量,
+        // use the Han side in both directions: still reject on the strict pass, but
+        // signal a Chinese retry even when the outside character itself is ASCII.
+        if (c < 128 && Character.isLetterOrDigit(c)
+                && Character.isIdeographic(left ? text.codePointAt(i + 1) : text.codePointBefore(i))) {
+            return retry == RELAXED ? ' ' : text.charAt(left ? i + 1 : i - 1);
+        }
         if (retry != RELAXED) return c;
         // Stock permits a comma or dot on the left. Do not expose a fractional or thousands
         // suffix just because the character on the right became a Chinese word boundary.
@@ -188,7 +195,7 @@ public final class RendererChineseHighlightPatch implements JarPatch {
             body.set(op[i], load(6));
         }
         for (int i : new int[]{84, 196}) {
-            body.insertBefore(op[i], iload(retry));
+            body.insertBefore(op[i], seq(iload(retry), new InsnNode(i == 84 ? ICONST_1 : ICONST_0)));
             body.set(op[i], helper(BOUNDARY, BOUNDARY_DESC));
         }
         for (int i : new int[]{346, 351}) {
@@ -205,7 +212,7 @@ public final class RendererChineseHighlightPatch implements JarPatch {
                 && local(op[185], ILOAD, 14) && local(op[186], ISTORE, 11) && op[187].getOpcode() == GOTO
                 && local(op[316], ILOAD, 14) && local(op[317], ISTORE, 11) && op[318].getOpcode() == GOTO
                 && op[337].getOpcode() == ICONST_1 && op[55].getOpcode() == ICONST_0, "strict scan drift");
-        // retry: -1 until a non-ASCII rejection, then its position, -2 on the only retry.
+        // retry: -1 until a Chinese boundary rejection, then its position, -2 on the only retry.
         // The ordinary ASCII and loose paths never search twice.
         int first = retry + 1, request = retry + 2;
         var scan = new LabelNode();

@@ -82,10 +82,10 @@ final class WriteDependenciesPlayerXpBonusMaxMultTest {
     }
 
     @Test
-    void warnsOnSpacesBracesAndSentenceStyleAndRejectsPlaceholdersOrMistranslatedMultipliers() throws Exception {
-        Map<String, List<String>> warningById = Map.of(
-                "003077", List.of(" 三倍", "{三倍}", "3倍", "增至三倍"),
-                "003078", List.of("四倍 ", "{四倍}", "4倍", "增至四倍"),
+    void acceptsMultiplierAndSentenceHighlightBoundariesSilently() throws Exception {
+        Map<String, List<String>> alternatives = Map.of(
+                "003077", List.of("{三倍}"),
+                "003078", List.of("{四倍}"),
                 "003079", List.of(
                         "到达最高等级后，额外经验会将您的经验获得提高至原来的%s。",
                         "到达最高等级后，额外经验会将您的经验获得提高至原来的 %s。",
@@ -93,15 +93,32 @@ final class WriteDependenciesPlayerXpBonusMaxMultTest {
                         "到达最高等级后，额外经验会将您的经验获得提高至原来的\u00a0%s\u00a0。",
                         "到达最高等级后，额外经验会将您的经验获得提高至原来的  %s 。",
                         "到达最高等级后，额外经验会将您的经验获得提高至原来的 {%s} 。",
-                        "到达最高等级后，额外经验会将您的经验获得提高至原来的 {%s}。",
-                        "到达最高等级后，额外经验会将您的经验获取量提高至 %s 。"),
+                        "到达最高等级后，额外经验会将您的经验获得提高至原来的 {%s}。"),
                 "003080", List.of(
                         "到达最高等级后，额外经验会将您的经验获取量提高至%s。",
                         "到达最高等级后，额外经验会将您的经验获取量提高至 %s。",
                         "到达最高等级后，额外经验会将您的经验获取量提高至%s 。",
                         "到达最高等级后，额外经验会将您的经验获取量提高至 {%s} 。",
-                        "到达最高等级后，额外经验会将您的经验获取量提高至 {%s}。",
-                        "到达最高等级后，额外经验会将您的经验获得提高至原来的 %s 。"));
+                        "到达最高等级后，额外经验会将您的经验获取量提高至 {%s}。"));
+        for (var entry : alternatives.entrySet()) {
+            var orig = VALID_GROUP.get(entry.getKey());
+            for (var translation : entry.getValue()) {
+                var rows = new LinkedHashMap<>(VALID_GROUP);
+                rows.put(orig.id(), new Entry(orig.id(), orig.ordinal(), orig.original(), translation));
+                prepare(rows);
+                String err = captureErr(this::validate);
+                assertFalse(err.contains("SS_WARN:"), err);
+            }
+        }
+    }
+
+    @Test
+    void warnsOnJoinAndWordingDriftAndRejectsBadSlotsOrMultipliers() throws Exception {
+        Map<String, List<String>> warningById = Map.of(
+                "003077", List.of(" 三倍", "3倍", "增至三倍"),
+                "003078", List.of("四倍 ", "4倍", "增至四倍"),
+                "003079", List.of(VALID_GROUP.get("003080").translated()),
+                "003080", List.of(VALID_GROUP.get("003079").translated()));
         for (var entry : warningById.entrySet()) {
             var orig = VALID_GROUP.get(entry.getKey());
             for (var warnTr : entry.getValue()) {
