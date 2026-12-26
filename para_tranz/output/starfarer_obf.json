@@ -3866,14 +3866,14 @@
     {
         "key": "starfarer_obf.jar#000580",
         "original": "in hyperspace",
-        "translation": "超空间内",
+        "translation": " 超空间内",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000057#method_000126\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$8.createImpl"
     },
     {
         "key": "starfarer_obf.jar#000581",
         "original": " is a size %s %s colony located ",
-        "translation": "是一个规模为 %s 的 %s 殖民地，位于 ",
+        "translation": "是一个规模为 %s 的 %s 殖民地，位于",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000057#method_000126\n原始名：com.fs.starfarer.campaign.command.MarketTooltipFactory$8.createImpl"
     },
@@ -19378,7 +19378,7 @@
     {
         "key": "starfarer_obf.jar#003086",
         "original": " when this bonus XP is used up.",
-        "translation": " 。",
+        "translation": "。",
         "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000327#method_000559\n原始名：com.fs.starfarer.coreui.Oo0o$1.createImpl"
     },
@@ -20505,7 +20505,7 @@
     {
         "key": "starfarer_obf.jar#003253",
         "original": " point for each hullmod and ",
-        "translation": "点，并根据",
+        "translation": "点，",
         "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000347#method_000596\n原始名：com.fs.starfarer.coreui.refit.ModPickerDialogV3$PermaModInfoWidget$9.createImpl"
     },
@@ -27981,7 +27981,7 @@
     {
         "key": "starfarer_obf.jar#004353",
         "original": "*Per unit prices assume buying or selling a batch of %s units. Each unit bought costs more as the market's supply is reduced, and each unit sold brings in less as demand is fulfilled.",
-        "translation": "假设每一批的买入或卖出为 %s 单位，随着市场供应量的降低，每单位买入的成本将随之提高；而随着需求得到满足，每单位卖出的价格也将降低。",
+        "translation": "* 每单位价格是基于一次性买入或卖出 %s 单位而预估的。随着市场供应量的降低，每单位买入的价格将随之提高，而随着需求得到满足，每单位卖出的价格也将降低。",
         "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_obf.class_000486#method_000816\n原始名：com.fs.starfarer.ui.impl.CargoTooltipFactory$3.createImpl"
     },

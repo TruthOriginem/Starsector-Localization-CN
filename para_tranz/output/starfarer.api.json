@@ -2914,7 +2914,7 @@
     {
         "key": "starfarer.api.jar#000430",
         "original": ", is already well-established and is not affected by your recent actions",
-        "translation": "，你最近的行动没有影响你们的关系",
+        "translation": "，双方关系已稳固，未受你最近的行动影响",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000052#method_000086\n原始名：com.fs.starfarer.api.impl.campaign.CoreReputationPlugin.addNoChangeMessage"
     },
@@ -2963,21 +2963,21 @@
     {
         "key": "starfarer.api.jar#000437",
         "original": " by your recent actions",
-        "translation": " 你最近的行为",
+        "translation": "你最近的行动",
         "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000052#method_000086\n原始名：com.fs.starfarer.api.impl.campaign.CoreReputationPlugin.addNoChangeMessage"
     },
     {
         "key": "starfarer.api.jar#000438",
         "original": " by this.",
-        "translation": " 这样。",
+        "translation": "此事",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000052#method_000086\n原始名：com.fs.starfarer.api.impl.campaign.CoreReputationPlugin.addNoChangeMessage"
     },
     {
         "key": "starfarer.api.jar#000439",
         "original": " by your recent actions",
-        "translation": " 你最近的行为",
+        "translation": "你最近的行动",
         "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000052#method_000086\n原始名：com.fs.starfarer.api.impl.campaign.CoreReputationPlugin.addNoChangeMessage"
     },
@@ -8248,7 +8248,7 @@
     {
         "key": "starfarer.api.jar#001214",
         "original": "The bonus is doubled due to the faithful ",
-        "translation": "增益已翻倍，因为位于 ",
+        "translation": "增益已翻倍，因为位于",
         "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000113#method_000230\n原始名：com.fs.starfarer.api.impl.campaign.econ.LuddicMajority.addConditions"
     },
@@ -35590,7 +35590,7 @@
     {
         "key": "starfarer.api.jar#005237",
         "original": " Survey Data",
-        "translation": " 调查数据",
+        "translation": "调查数据",
         "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000510#method_001352\n原始名：com.fs.starfarer.api.impl.campaign.plog.PlaythroughLog.reportPlayerColonizedPlanet"
     },
@@ -36703,21 +36703,21 @@
     {
         "key": "starfarer.api.jar#005431",
         "original": "ship",
-        "translation": "的舰船",
+        "translation": "舰船的呼叫",
         "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000543#method_001440\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.HailPlayer.execute"
     },
     {
         "key": "starfarer.api.jar#005432",
         "original": "fleet",
-        "translation": "的舰队",
+        "translation": "舰队的呼叫",
         "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000543#method_001440\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.HailPlayer.execute"
     },
     {
         "key": "starfarer.api.jar#005433",
         "original": "You're being hailed by the ",
-        "translation": "你遭遇到了 ",
+        "translation": "你正在接收来自 ",
         "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000543#method_001440\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.HailPlayer.execute"
     },
@@ -39664,7 +39664,7 @@
     {
         "key": "starfarer.api.jar#005867",
         "original": "giant",
-        "translation": "巨行星",
+        "translation": "巨星",
         "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000584#method_001534\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.salvage.special.BreadcrumbSpecial.getStarTypeName"
     },
@@ -49387,7 +49387,7 @@
     {
         "key": "starfarer.api.jar#007265",
         "original": "Increases the minimum crew by %s to account for pilots and flight crews. Increases the ship's deployment points and supply cost to recover from deployment by %s for every %s ordnance points spent on fighters, or by at least %s point. This comes with a proportional increase in combat readiness lost per deployment.",
-        "translation": "为补充飞行员和整备人员，提高 %s 最低船员需求。提高舰船部署点与战后恢复所需补给 %s 点 (每在舰载机上花费 %s 装配点)，且至少提高 %s 点。同时还会提高舰船部署消耗的战备值。",
+        "translation": "为补充飞行员和整备人员，提高 %s 最低船员需求。提高舰船部署点与战后恢复所需补给 %s 点 (每在舰载机上花费 %s 装配点)，且至少提高 %s 点。每次部署损失的战备值也会按比例增加。",
         "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000968#method_002107\n原始名：com.fs.starfarer.api.impl.hullmods.ConvertedHangar.addPostDescriptionSection"
     },
