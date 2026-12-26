@@ -15653,7 +15653,9 @@ $global.playerReceivingGAStipend",,,3:gaMeetingStipend:问问之前提到的津�
 gaMeetingScholarship,DialogOptionSelected,$option == gaMeetingScholarship,"$player.askedScholarship = true 0
 FireAll GARequestMeeting5extras","你成功让 Baird 院长大吃一惊。她陷入了沉默长达数秒以厘清你的发言。
 
-""我明白了，"" 她终于回过神来：""呃，跟我的助理谈谈吧，他会安排的。"" 院长用力摇了一下头，就像要把这个想法从头里甩出去。
+""我明白了，"" 她终于回过神来：""呃，跟我的助理谈谈吧，他会安排的。""
+
+院长用力摇了一下头，就像要把这个想法从头里甩出去。
 
 ""行吧，我们谈到哪了来着。""",,
 gaMeetingStipend,DialogOptionSelected,$option == gaMeetingStipend,"$askedStipend = true 0
@@ -24521,7 +24523,9 @@ $gaRR_variation == PIRATE",,"""呃这个..."" 你的主意让 Sebestyen 显得�
 
 ""好吧，理论上来说""，他笑得很灿烂，""这些资金是 '根据回收附录 A 中所列项目之所需，向受雇者'—— 也就是您 ——'所发放的行动资金'。所以，如果您能在不使用这些资金的情况下完成任务，您就可以留下这笔额外的钱。呃，希望您不是通过，呃...那种方法来...呃..."" Sebestyen 显得很不舒服，他闭上了眼睛并深吸了一口气。","gaRR_briefing3:""不用担心，我挺擅长通过谈判来解决问题的""",
 gaRRMissionTextPirate3,DialogOptionSelected,"$option == gaRR_briefing3
-$gaRR_variation == PIRATE","Call $global.gaRR_ref showMap ""目标：$gaRR_marketName ""","Sebestyen 院士抬起头来，显然对此感到欣慰。""那么，您同意接下这项任务？""","gaRR_accept:接受
+$gaRR_variation == PIRATE","Call $global.gaRR_ref showMap ""目标：$gaRR_marketName ""","Sebestyen 院士抬起头来，显然对此感到欣慰。
+
+""那么，您同意接下这项任务？""","gaRR_accept:接受
 aseb_decline:拒绝",
 gaRRMissionTextChurch,DialogOptionSelected,"$option == gaRR_start
 $gaRR_variation == CHURCH",$missionId = gaRR,"""呃，现在的情况是 $gaRR_department 院系的 $gaRR_researcherName 院士在执行科研任务时，大概是在卢德...我是说，银河救赎教会 的巡逻区域附近，被卢德骑士团给绑...呃，给拦截了。
@@ -24541,7 +24545,9 @@ $gaRR_variation == CHURCH",,"""呃这个..."" 你的主意让 Sebestyen 显得�
 
 ""好吧，理论上来说""，他笑得很灿烂，""这些资金是 '根据回收附录A中所列项目之所需，向受雇者'—— 也就是您 ——'所发放的行动资金'。所以，如果您能在不使用这些资金的情况下完成任务，您就可以留下这笔额外的钱。呃，希望您不是通过，呃...那种方法来...呃..."" Sebestyen 显得很不舒服，他闭上了眼睛并深吸了一口气。","gaRR_briefing3:""不用担心，我挺擅长通过谈判来解决问题的""",
 gaRRMissionTextChurch3,DialogOptionSelected,"$option == gaRR_briefing3
-$gaRR_variation == CHURCH",,"Sebestyen 院士抬起头来，显然对此感到欣慰。""那么，您同意接下这项任务？""","gaRR_accept:接受
+$gaRR_variation == CHURCH",,"Sebestyen 院士抬起头来，显然对此感到欣慰。
+
+""那么，您同意接下这项任务？""","gaRR_accept:接受
 aseb_decline:拒绝",
 gaRRMissionAccept,DialogOptionSelected,$option == gaRR_accept,"AddCredits $gaRR_costNormal
 $option = aseb_accept 0
@@ -25005,7 +25011,9 @@ gaIntro2returnSeb4,DialogOptionSelected,$option == gaIntro2_returnSeb4,$player.h
 ""当然，重要的是我需要关注到学院内外人员的感受，以及他们对...Elek 院士的感想。有些人 —— 当然不是我 —— 可能会说他，嗯。""
 
 Sebestyn 开始从他内心的阴暗角落寻找词语以进行描述，然后继续道，""他的行为举止令人不快。""","gaIntro2_returnSeb5:""令人不快？仅此而已吗？""",
-gaIntro2returnSeb5,DialogOptionSelected,$option == gaIntro2_returnSeb5,,"""我的意思是。"" Sebestyen 面露难色，""是吗？当然，那些，呃...有这种想法的人不会把这看作小事，这使相关，呃...院系之间的协调工作变得更复杂了。""","gaIntro2_returnSeb6:""对 Elek 让你的工作变得麻烦这一点我深表歉意。""
+gaIntro2returnSeb5,DialogOptionSelected,$option == gaIntro2_returnSeb5,,"""我的意思是。"" Sebestyen 面露难色，""是吗？""
+
+""当然，那些，呃...有这种想法的人不会把这看作小事，这使相关，呃...院系之间的协调工作变得更复杂了。""","gaIntro2_returnSeb6:""对 Elek 让你的工作变得麻烦这一点我深表歉意。""
 gaIntro2_returnSeb7:""你有多讨厌 Elek？""
 gaIntro2_returnSeb2:""那么报酬如何呢？""",
 gaIntro2returnSeb6,DialogOptionSelected,$option == gaIntro2_returnSeb6,,"""舰长，请别这样。"" 他说道，""你无需道歉。我的工作是进行联络并协调人事关系，Baird 院长选我的原因是我...我很擅长这个！""
@@ -25530,9 +25538,13 @@ soeDuelPrepLeaveWontHold,DialogOptionSelected,$option == soe_duelPrepLeaveWontHo
 ""再择良日吧，舰长。""
 
 你还没来得及回答，她就转身朝庄园走了回去。",soe_duelPrepLeaveEnd:离开,
-soeDuelPrepLeaveBravado,DialogOptionSelected,$option == soe_duelPrepLeaveBravado,,"""嗯，确实。"" 她说，脸上笑容重现，""再择良日吧，舰长。"" 你还没来得及回答，她就转身朝庄园建筑群走了回去。",soe_duelPrepLeaveEnd:离开,
+soeDuelPrepLeaveBravado,DialogOptionSelected,$option == soe_duelPrepLeaveBravado,,"""嗯，确实。"" 她说，脸上笑容重现。
+
+""再择良日吧，舰长。"" 你还没来得及回答，她就转身朝庄园建筑群走了回去。",soe_duelPrepLeaveEnd:离开,
 soeDuelPrepLeaveDatingSim,DialogOptionSelected,$option == soe_duelPrepLeaveDatingSim,"AdjustRepPerson neriene_rao FRIENDLY 1
-$player.soe_wasNiceToNeriene = true","""我也这么想，"" 她说，脸上笑容重现。她看起来还想说什么，但取而代之地，她点了点头后转身朝庄园建筑群走了回去 —— 在你能做出答复之前。",soe_duelPrepLeaveEnd:离开,
+$player.soe_wasNiceToNeriene = true","""我也这么想，"" 她说，脸上笑容重现。
+
+她看起来还想说什么，但取而代之地，她点了点头后转身朝庄园建筑群走了回去 —— 在你能做出答复之前。",soe_duelPrepLeaveEnd:离开,
 soeDuelPrepLeaveRude,DialogOptionSelected,$option == soe_duelPrepLeaveRude,"AdjustRepPerson neriene_rao SUSPICIOUS -5
 $player.soe_wasRudeToNeriene = true",她看起来受到了不小的打击，张开嘴想说些什么，但很快一言不发地闭上嘴，转身朝庄园建筑群走了回去。,soe_duelPrepLeaveEnd:离开,
 soeDuelPrepLeaveEnd,DialogOptionSelected,$option == soe_duelPrepLeaveEnd,"Call $global.soe_ref cleanUpMusicPlayer
@@ -29550,12 +29562,16 @@ $global.jethroName Bornanew 的影像不时出现抖动，随后基于自动化�
 ,,,,,,
 # Moyra Standfast,,,,,,
 greetingStandfastDefault,PickGreeting,$id == standfast score:1000,"BeginConversation standfast
-FireAll PopulateOptions","通讯花了点时间才连上，而且传输有些不稳定，就好像是通过了什么受损或者过载的中继设备一样。不论如何，神龛祭司 Standfast 出现了。
+FireAll PopulateOptions","通讯花了点时间才连上，而且传输有些不稳定，就好像是通过了什么受损或者过载的中继设备一样。
+
+不论如何，神龛祭司 Standfast 出现了。
 
 ""看看风把谁给吹来了。"" 她说道，""今日一位上天之仆从能帮你些什么？""",,
 greetingStandfastSDcom,PickGreeting,"$id == standfast score:1000
 $player.commissionFactionId == sindrian_diktat","BeginConversation standfast
-FireAll PopulateOptions","通讯花了点时间才连上，而且传输有些不稳定，就好像是通过了什么受损或者过载的中继设备一样。不论如何，神龛祭司 Standfast 出现了。
+FireAll PopulateOptions","通讯花了点时间才连上，而且传输有些不稳定，就好像是通过了什么受损或者过载的中继设备一样。
+
+不论如何，神龛祭司 Standfast 出现了。
 
 ""真信者回来了。"" 她冷冷地说道，""来谈新的妥协方案了？""",0:cutCommLinkPolite:切断通讯链接,
 SDRgreetingStandfastFromReynard,PickGreeting,"$id == standfast score:1000
@@ -30422,7 +30438,9 @@ raoNerieneConvOut2,DialogOptionSelected,$option == rao_nerieneConvOut2,"
 $option = rao_nerieneConvOutPitchCheck 0
 FireBest DialogOptionSelected","""是的，"" 他说道，一边长久地凝视着你，随后补充道，""当然，她的志向是她自己的事。""",,
 raoNerieneConvOut3,DialogOptionSelected,$option == rao_nerieneConvOut4,"$option = rao_nerieneConvOutPitchCheck 0
-FireBest DialogOptionSelected","""Neriene 曾是个天才。她通过放弃这门艺术所表达的反抗..."" 他移开目光。
+FireBest DialogOptionSelected","""Neriene 曾是个天才。她通过放弃这门艺术所表达的反抗...""
+
+他移开目光。
 
 ""确实击中了要害，"" 他轻声说道，将手放在胸前，""总之，不需要我这样的老头子来告诉你该怎么想。她的志向是她自己的事。""",,
 raoNerieneConvOutPitchCheckA,DialogOptionSelected,"$option == rao_nerieneConvOutPitchCheck
@@ -30448,7 +30466,9 @@ $global.sdtu_hintedRaoInvolvement
 #!$global.sd7s_inProgress
 !$global.sd7s_missionComplete",,,"rao_askDiktatMerc2:""在 Askonia 星系边缘的一名佣兵叫我去趟 Ragnar。我猜测那人的意思是让我来见你。""",
 raoAskDiktatMerc2,DialogOptionSelected,$option == rao_askDiktatMerc2,"FireAll MostLuddicEthosRefresh
-$askedAboutDiktatMerc = true","""是吗，"" 他漫不经心地说道，""我倒好奇那个人为何要这么说。""","rao_askDiktatMerc3:""我认为那个人曾为你效力。且被命令不准向他人透露。""","# btw to get this the player has, or had, a Heg commission"
+$askedAboutDiktatMerc = true","""是吗，"" 他漫不经心地说道。
+
+""我倒好奇那个人为何要这么说。""","rao_askDiktatMerc3:""我认为那个人曾为你效力。且被命令不准向他人透露。""","# btw to get this the player has, or had, a Heg commission"
 raoAskDiktatMerc3,DialogOptionSelected,$option == rao_askDiktatMerc3,"SetTooltip rao_askDiktatMerc4c ""一切都是为了钱。""","他扬起一侧眉毛，神情依然随意。
 
 ""如果是我雇佣了这个佣兵，想必会就对方如此轻易就供出了雇主的身份而感到十分恼火。幸好 霸主 有禁止雇佣佣兵的官方政策。""","rao_askDiktatMerc4a:""什么？霸主 明明经常雇佣佣兵。""
@@ -31262,7 +31282,9 @@ They begin in a surprisingly conciliatory tone, ""Look friend, Kanta won't be se
 They smile crookedly.","kd_landingDeniedMust:""I really must speak with Kanta.""
 kd_landingDeniedStopMe:""Are you going to stop me?""
 kd_landingDeniedOtherOptions:See what else can be bought on Kanta's Den",
-kdLandingDeniedMust,DialogOptionSelected,$option == kd_landingDeniedMust,RemoveOption kd_landingDeniedMust,"那人露出了一个遗憾的神色。""就和我说的那样，只有亲戚或者你是这片星域的尸体中哪个小角落里的领主才行。这就是规矩。""",,
+kdLandingDeniedMust,DialogOptionSelected,$option == kd_landingDeniedMust,RemoveOption kd_landingDeniedMust,"那人露出了一个遗憾的神色。
+
+""就和我说的那样，只有亲戚或者你是这片星域的尸体中哪个小角落里的领主才行。这就是规矩。""",,
 kdLandingDeniedStopMe,DialogOptionSelected,$option == kd_landingDeniedStopMe,RemoveOption kd_landingDeniedStopMe,"""不，朋友。""
 
 那人回头看了眼在雕刻着骷髅图案的巨大装甲门旁边晃悠的一队重装暴徒。
@@ -36090,7 +36112,9 @@ AdjustRepActivePerson FRIENDLY 5","""哦，你是自卫盟约的人？我们两�
 ""还有，呃...愿卢德赐福于你？"" $HeOrShe略带尴尬地补充道。","sdtu_umbraTrickVIPending1:""也赐福于你。那么，这个特工的事...""",
 sdtuUmbraTrickVIPOptionG2,DialogOptionSelected,$option == sdtu_umbraTrickVIPG,"$global.toldARCplayerIsSiyavong = true
 $player.ethosLiar++
-AdjustRepActivePerson FRIENDLY 1","""啊，你从联盟来的呀。"" $HeOrShe抬了抬$hisOrHer的下巴，""英仙座联盟 是一伙信奉军国主义的压迫者同盟，但和 辛达强权 相比，还不算那么可憎。Siyavong 公民，我方将接受贵方的援助。"" $heOrShe说道，语气颇显大方。","sdtu_umbraTrickVIPending1:""您的宽宏大量是一种美德。那么这个特工...""",
+AdjustRepActivePerson FRIENDLY 1","""啊，你从联盟来的呀。"" $HeOrShe抬了抬$hisOrHer的下巴，""英仙座联盟 是一伙信奉军国主义的压迫者同盟。""
+
+""但和 辛达强权 相比，还不算那么可憎。Siyavong 公民，我方将接受贵方的援助。"" $heOrShe说道，语气颇显大方。","sdtu_umbraTrickVIPending1:""您的宽宏大量是一种美德。那么这个特工...""",
 sdtuUmbraTrickVIPOpt2imoinu,DialogOptionSelected,"$option == sdtu_umbraTrickVIPG
 $id == imoinu_kato","$player.ethosLiar++
 $judged = true
@@ -38565,7 +38589,9 @@ $player.leftLeagueWhenGoodDeal score:1000",,"""你还记得我们曾经拥有的
 ""我记得。"" 他的表情非常平静。",cutCommLinkNoText:切断通讯链接,
 plReynardHannanJoinSelYes,DialogOptionSelected,"$option == rh_joinLeague
 HA_CMD canJoinLeague
-HA_CMD updateLeagueData",,"Reynard Hannan 赞许地看着你。""琐事无穷无尽，但你只需要关注最重要的事项。这并不复杂。""","rh_joinLeague2:""继续...""",
+HA_CMD updateLeagueData",,"Reynard Hannan 赞许地看着你。
+
+""琐事无穷无尽，但你只需要关注最重要的事项。这并不复杂。""","rh_joinLeague2:""继续...""",
 plReynardHannanJoinSelYesVote,DialogOptionSelected,"$option == rh_joinLeague
 HA_CMD canJoinLeague
 HA_CMD updateLeagueData
