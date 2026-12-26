@@ -56,17 +56,12 @@ class RulesHighlightsTest(unittest.TestCase):
         )
         self.assertIn('横向跃迁', projected(pair)['rules.csv#gaTJMissionText5$script'])
 
-    def test_bad_commands_missing_ambiguous_or_reordered_targets_fail(self):
+    def test_bad_commands_and_incomplete_bindings_fail(self):
         for pair in (
             self.briefing((1, 1), script=''),
             self.briefing((0, 1), script=_CN.replace(_FIRE, '')),
             self.briefing((0, 1), script=_CN + _FIRE),
             self.briefing((1, 5), script=_CN.replace('横轴跳跃', '$variable')),
-            self.briefing((1, 5), '横轴跳跃 Scylla Coureuse'),
-            self.briefing((1, 5), 'Scylla Coureuse 横轴跳跃和横轴跳跃'),
-            self.briefing((1, 0), 'Scylla Coureuse 横轴跳跃 Transverse Jump'),
-            self.briefing((1, 0), 'Scylla Coureuse'),
-            self.briefing((1, 1), 'Scylla Coureuse 研究横向跃迁'),
         ):
             with self.subTest(pair=pair), self.assertRaisesRegex(ValueError, '高亮'):
                 projected(pair)
@@ -74,6 +69,25 @@ class RulesHighlightsTest(unittest.TestCase):
         pair.pop('rules.csv#gaTJMissionText5$text')
         with self.assertRaisesRegex(ValueError, '缺少'):
             projected(pair)
+
+    def test_uncertain_display_targets_warn_without_blocking_or_using_drafts(self):
+        for stage, body, expected in (
+            (5, '横轴跳跃 Scylla Coureuse', _CN),
+            (5, 'Scylla Coureuse 横轴跳跃和横轴跳跃', _CN),
+            (0, 'Scylla Coureuse 横轴跳跃 Transverse Jump', _EN),
+            (0, 'Scylla Coureuse', _EN),
+            (0, 'Scylla Coureuse 横轴跳跃和横轴跳跃', _EN),
+            (1, 'Scylla Coureuse 研究横向跃迁', _CN),
+        ):
+            with self.subTest(stage=stage, body=body):
+                pair = self.briefing((1, stage), body)
+                messages = []
+                result = projected(pair, warn=messages.append)
+                key = 'rules.csv#gaTJMissionText5$script'
+                self.assertEqual(result[key], expected)
+                self.assertEqual(result, projected(pair))
+                self.assertEqual(len(messages), 1)
+                self.assertIn(key, messages[0])
 
     def test_published_and_draft_values_round_trip_without_reading_drafts(self):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))

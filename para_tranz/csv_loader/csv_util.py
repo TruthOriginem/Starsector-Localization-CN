@@ -6,7 +6,7 @@ REGEX_IGNORED_TOKENS = re.compile(
     r'([Pp]ersonLastName|[Pp]layerSirOrMadam|[Pp]layerName|ranks?|[Oo]nOrAt|[Ii]sOrAre|[Hh]isOrHer|[Hh]eOrShe|[Hh]imOrHer|[Hh]imOrHerself|shipOrFleet|[Aa]OrAn|[Bb]rotherOrSister|marketFactionArticle)'
 )
 REGEX_HIGHLIGHT_TARGET = re.compile(
-    r'^(SetTextHighlights|Highlight) (.*)(?:\n|$)', re.MULTILINE
+    r'^[ \t]*(SetTextHighlights|Highlight)[ \t]+(.*)$', re.MULTILINE
 )
 REGEX_OPTION_ID = re.compile(r'^\s*((?:\d+:)?[A-Za-z0-9_]+):', re.MULTILINE)
 REGEX_HIGHLIGHT_COMMAND = re.compile(
@@ -134,15 +134,13 @@ def rules_csv_extract_highlight_targets_from_script(script: str) -> Set[str]:
     return highlights
 
 
-_REGEX_HIGHLIGHT_PARAM = re.compile(
-    r'"((?:[^"\\]|\\.)*)"|\$[a-zA-Z0-9][a-zA-Z0-9_.]+[a-zA-Z0-9]'
-)
+_REGEX_HIGHLIGHT_PARAM = re.compile(r'"((?:[^"\\]|\\.)*)"|[^"\s]+')
 
 
 def parse_highlight_params(input_text: str) -> List[str]:
     """
     从 Highlight / SetTextHighlights 命令的参数中提取高亮目标。
-    支持带引号的字符串（如 "word"）和 $token 形式的变量。
+    双引号包住的短语为一个目标；未加双引号的文字、数字和 $token 按空白分开。
 
     Args:
         input_text (str): 命令参数部分

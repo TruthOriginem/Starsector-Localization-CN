@@ -103,7 +103,7 @@ Jar 的稳定键、绑定与联审组见 [Jar v3 本地快照](../../para_tranz/
 | 不明舰船 | 12 条 `SHIP.text2` 和 Jar 比较值共同决定是否回退；校验实际 CSV，防止混用、误匹配及丢失第三段。 |
 | 设置文件 | 从原版保留设计色键和值，为有效译名增加同色别名，拒绝重名和空白；开启 `cjkMode`、`showCNTranslationCredits`。导出时校验生成结果，沿用快照译名。 |
 | 剧情规则 | `rules.csv` 与 `askoniaCrisis2.csv` 写入前检查 `script`、`options` 等控制字段不能被译成空串。`rules.csv#ARCduringStandoffUnrest$script` 与 Jar 共用 `ARC insurgent activity` 作为动乱计时键，须保留完整原文。单独改译会把同一原因拆成两条计时记录。 |
-| 剧情高亮 | `rules.csv` 的 `StrandedInDeepSpace2`、`gaTJMissionText5`、`mercs_leavingInitial` 按[生效正文确定高亮参数](../../ss_tool/rules_highlights.py)，选项独立生效。正文回退时用英文目标；只有脚本未生效时，从正文匹配已核实的短语，不使用草稿。学院简报把人名和跳跃术语放在同一条命令中，保留后续 `FireBest`。目标缺失、重复或顺序错误时，须一起核对正文和脚本。导出核对生成结果后保留快照中的脚本译文和状态。 |
+| 剧情高亮 | `rules.csv` 的 `StrandedInDeepSpace2`、`gaTJMissionText5`、`mercs_leavingInitial` 按[生效正文确定高亮参数](../../ss_tool/rules_highlights.py)，选项独立生效。正文回退时用英文目标；只有脚本未生效时，从正文匹配已核实的短语，不使用草稿。学院简报把人名和跳跃术语放在同一条命令中，保留后续 `FireBest`。目标缺失、重复或顺序不明时提示核对，无法确定时不猜译。控制命令损坏仍会阻断生成。导出核对生成结果后保留快照中的脚本译文和状态。 |
 
 新增规则时在适配层声明匹配范围和读写阶段。复杂规则用独立模块，在渲染后和导出前复核派生结果；用定向测试覆盖正常往返、空译与草稿回退、碰撞、控制字段损坏和无关文件不变。不要给通用加载器增加依赖工作区或平台的默认路径。
 
@@ -119,7 +119,7 @@ Jar 的稳定键、绑定与联审组见 [Jar v3 本地快照](../../para_tranz/
 ```
 
 `id_column_name` 指定能唯一标识行的列名，组合键使用列名数组。`text_column_names` 列出需提取的列。
-剧情中的选项 ID、排序前缀、脚本命令及变量有控制作用，不能作为显示文本随意改写。已逐条核实的[中文合段](../../para_tranz/csv_loader/reviewed_reflows.json)仅在键、原文和译文完全匹配时免除行数提示。原版遗留的[高亮异常](../../para_tranz/csv_loader/rules_review.py)只对指定行和命令生效，不能据此忽略同文的其他对话。
+剧情中的选项 ID、排序前缀、脚本命令及变量有控制作用，不能作为显示文本随意改写。实际换行与原文不一致、高亮目标缺失时保留警告，即使问题来自原版。警告不阻断生成。只有确认无误的显示差异才免除对应提示。
 
 ## 添加新 JSON/游戏数据文件
 

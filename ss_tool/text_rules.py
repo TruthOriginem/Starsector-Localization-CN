@@ -131,7 +131,7 @@ def prepare_render(obj, rows, entries, dest: Path) -> bool:
         if obj.path.as_posix() == 'data/campaign/rules.csv':
             _check_arc_unrest(rows)
             _admiral_conditions(obj, prepare=True)
-            projected = rules_highlights.projected(entries)
+            projected = rules_highlights.projected(entries, warn=obj.logger.warning)
             for row in rows:
                 if row.key in projected:
                     row.translation = projected[row.key]

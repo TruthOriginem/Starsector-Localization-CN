@@ -1,6 +1,7 @@
 """RC10 剧情正文和静态高亮的联动。只在生成时派生参数，不回写词条。"""
 
 import re
+from collections.abc import Callable
 
 from para_tranz.utils.util import String
 from para_tranz.values import has_translation
@@ -30,7 +31,9 @@ def _effective(entry: String) -> str:
     return entry.original
 
 
-def projected(entries: dict[str, String]) -> dict[str, str]:
+def projected(
+    entries: dict[str, String], *, warn: Callable[[str], None] | None = None
+) -> dict[str, str]:
     """按生效正文选择高亮。返回须在渲染及反向导出时核对的正文和脚本。"""
     result = {}
     for rule, (template, english, chinese) in _BINDINGS.items():
@@ -56,23 +59,30 @@ def projected(entries: dict[str, String]) -> dict[str, str]:
         )
         if not match or not (target := match[1]).strip():
             raise ValueError(f'{script_key} 高亮命令或控制字段不匹配')
+        # 仅在生成时报告显示疑点，回读时不重复提示。不能确定译名时保留生效脚本。
+        problem = None
         if not has_translation(text.translation, text.stage):
             target = english
         elif not has_translation(script.translation, script.stage):
-            # 只接受正文中唯一出现的已核实短语，不读取脚本草稿。
             matches = [word for word in (english, chinese) if word in body]
-            if len(matches) != 1:
-                raise ValueError(f'{text_key} 高亮目标不明确，请同时翻译对应脚本')
-            target = matches[0]
-        if template == _BRIEFING and (
-            body.count('Scylla Coureuse') != 1
-            or body.find(target) < body.find('Scylla Coureuse') + len('Scylla Coureuse')
-        ):
-            raise ValueError(
-                f'{text_key} 高亮目标须先出现 Scylla Coureuse，再出现 {target}'
+            if len(matches) == 1 and body.count(matches[0]) == 1:
+                target = matches[0]
+            else:
+                problem = '无法从正文唯一确定高亮词，保留英文高亮'
+        if not problem and body.count(target) != 1:
+            problem = f'正文中高亮词「{target}」缺失或重复'
+        if (
+            not problem
+            and template == _BRIEFING
+            and (
+                body.count('Scylla Coureuse') != 1
+                or body.find(target)
+                < body.find('Scylla Coureuse') + len('Scylla Coureuse')
             )
-        if body.count(target) != 1:
-            raise ValueError(f'{script_key} 高亮目标须在正文中恰好出现一次：{target}')
+        ):
+            problem = f'正文中应先出现一次 Scylla Coureuse，再出现 {target}'
+        if problem and warn:
+            warn(f'{script_key}：{problem}，请核对正文和高亮脚本')
         result[text_key] = body
         result[script_key] = template.format(target)
     return result

@@ -9,7 +9,7 @@ from para_tranz.config import (
     IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS,
     REMOVE_TRANSLATION_WHEN_ORIGINAL_IS_EMPTY,
 )
-from para_tranz.csv_loader import csv_preserve, rules_review
+from para_tranz.csv_loader import csv_preserve
 from para_tranz.csv_loader.csv_util import (
     rules_csv_count_highlight_commands,
     rules_csv_extract_highlight_targets_from_script,
@@ -226,13 +226,6 @@ class CsvFile(DataFile):
                     if translated_value and (
                         original_value.count('\n') != translated_value.count('\n')
                     ):
-                        if col == 'text' and rules_review.reviewed_reflow(
-                            self.path,
-                            self.generate_string_key(row_id, col),
-                            original_value,
-                            translated_value,
-                        ):
-                            continue
                         # 译文会把 script 中多条高亮命令合并为一条（修复游戏的
                         # 高亮重置问题），扣除高亮命令行数后行数一致则不告警
                         if col == 'script' and (
@@ -275,10 +268,6 @@ class CsvFile(DataFile):
                         for h in checkable_highlights
                         if not rules_csv_has_highlight_target(translated_combined, h)
                     }
-                    if missing_highlights:
-                        missing_highlights -= rules_review.stock_missing(
-                            self.path, row_id, original_row, translated_row
-                        )
                     if missing_highlights:
                         self.logger.warning(
                             f'key="{self.generate_string_key(row_id, "text")}" / "'

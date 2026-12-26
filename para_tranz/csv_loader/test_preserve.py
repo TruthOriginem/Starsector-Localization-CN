@@ -3,7 +3,6 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from para_tranz.csv_loader import rules_review
 from para_tranz.csv_loader.csv_file import CsvFile
 from para_tranz.utils.util import String
 
@@ -228,45 +227,19 @@ class CsvPreserveTest(unittest.TestCase):
         key = (rule_id,)
         return csv, csv.original_id_data[key], csv.translation_id_data[key]
 
-    def test_reviewed_reflows_only_suppress_text_line_counts(self):
-        self.assertEqual(len(rules_review._REVIEWED_REFLOWS), 13)
-        for key, pair in rules_review._REVIEWED_REFLOWS.items():
-            with self.subTest(key=key):
-                csv, original, row = self.rule(
-                    key.removeprefix('rules.csv#').removesuffix('$text')
-                )
-                original['text'], row['text'] = pair
-                row['script'] = 'Highlight "缺失目标"'
-                with self.assertLogs(csv.logger, level='WARNING') as logs:
-                    csv.validate_before_save()
-                self.assertEqual(len(logs.output), 1)
-                self.assertIn('缺失了高亮命令目标', logs.output[0])
-
-    def test_reviewed_reflow_requires_exact_key_path_and_both_texts(self):
-        rule = 'gaRRMissionTextPirate3'
-        path = 'data/campaign/rules.csv'
-        source = 'Academician Sebestyen looks up, reassured.\n\n"So you\'ll do it?"'
-        target = (
+    def test_dialogue_reflow_still_warns(self):
+        csv, original, row = self.rule('gaRRMissionTextPirate3')
+        original['text'] = (
+            'Academician Sebestyen looks up, reassured.\n\n"So you\'ll do it?"'
+        )
+        row['text'] = (
             'Sebestyen 院士抬起头来，显然对此感到欣慰。"那么，您同意接下这项任务？"'
         )
-        csv, original, row = self.rule(rule, path)
-        original['text'], row['text'] = source, target
-        with self.assertNoLogs(csv.logger, level='WARNING'):
+        with self.assertLogs(csv.logger, level='WARNING') as logs:
             csv.validate_before_save()
-        for name, rule_id, before, after in (
-            (path, rule, source + '!', target),
-            (path, rule, source, target + '!'),
-            (path, 'other', source, target),
-            ('other/rules.csv', rule, source, target),
-        ):
-            with self.subTest(name=name, rule=rule_id, before=before):
-                csv, original, row = self.rule(rule_id, name)
-                original['text'], row['text'] = before, after
-                with self.assertLogs(csv.logger, level='WARNING') as logs:
-                    csv.validate_before_save()
-                self.assertIn('原文行数', logs.output[0])
+        self.assertIn('原文行数(3)与译文行数(1)不一致', logs.output[0])
 
-    def test_stock_bribe_only_suppresses_known_highlight(self):
+    def test_stock_bribe_warns_alongside_token_and_line_changes(self):
         csv, original, row = self.rule('ise_offerBribeSelNotEnough')
         original['script'] = row['script'] = (
             'SetTextHighlights $ise_bribeAmountDGSSetShortcut cutCommLink "ESCAPE"'
@@ -275,7 +248,8 @@ class CsvPreserveTest(unittest.TestCase):
         row['text'] = '支付\n星币'
         with self.assertLogs(csv.logger, level='WARNING') as logs:
             csv.validate_before_save()
-        self.assertEqual(len(logs.output), 2)
+        self.assertEqual(len(logs.output), 3)
+        self.assertIn('ESCAPE', logs.output[2])
         self.assertIn('缺失了原文中的token', logs.output[0])
         self.assertIn('原文行数', logs.output[1])
         row['text'] = '支付 $ise_bribeAmountDGS 星币'
@@ -285,21 +259,17 @@ class CsvPreserveTest(unittest.TestCase):
         self.assertIn('新增目标', logs.output[0])
         self.assertIn('ESCAPE', logs.output[0])
 
-    def test_stock_threats_do_not_cover_same_script_neighbor(self):
+    def test_stock_threats_and_neighbor_warn_if_target_missing(self):
         prefix = 'AdjustRepActivePerson VENGEFUL -50\nSetTextHighlightColors bad\n'
         for rule in ('PLLeaveThreatsC2', 'PLLeaveThreatsD2'):
             csv, original, row = self.rule(rule)
             original['script'] = prefix + 'Highlight "will never be allowed to rejoin"'
             row['script'] = prefix + 'Highlight "再也不能加入联盟"'
-            if rule == 'PLLeaveThreatsC2':
-                with self.assertNoLogs(csv.logger, level='WARNING'):
-                    csv.validate_before_save()
-                original['text'] += ' will never be allowed to rejoin'
             with self.assertLogs(csv.logger, level='WARNING') as logs:
                 csv.validate_before_save()
             self.assertIn('再也不能加入联盟', logs.output[0])
 
-    def test_stock_hyder_requires_unchanged_fallback(self):
+    def test_stock_hyder_warns_even_on_unchanged_fallback(self):
         csv, original, row = self.rule(
             'SDSErelayHyderInterruptAngry3', 'data/campaign/rules/askoniaCrisis2.csv'
         )
@@ -309,14 +279,22 @@ class CsvPreserveTest(unittest.TestCase):
             'Highlight "critical high interest"\nResumeNormalMusic\n'
             'EndConversation DO_NOT_FIRE\nHideVisual'
         )
-        with self.assertNoLogs(csv.logger, level='WARNING'):
-            csv.validate_before_save()
-        row['options'] = 'leave:离开'
         with self.assertLogs(csv.logger, level='WARNING') as logs:
             csv.validate_before_save()
         self.assertIn('critical high interest', logs.output[0])
         row['options'] = 'wrong:离开'
         with self.assertRaisesRegex(ValueError, '选项ID'):
+            csv.validate_before_save()
+
+    def test_bare_highlight_arguments_are_checked_alongside_quoted_phrases(self):
+        csv, _, row = self.rule('gaKAReturnToAcademy11b')
+        row['text'] = '星门。Alpha Site，售价 10,000。'
+        row['script'] = 'Highlight Gates "Alpha Site" 10,000 $runtime'
+        with self.assertLogs(csv.logger, level='WARNING') as logs:
+            csv.validate_before_save()
+        self.assertIn("{'Gates'}", logs.output[0])
+        row['script'] = 'SetTextHighlights\t星门 "Alpha Site" 10,000 $runtime'
+        with self.assertNoLogs(csv.logger, level='WARNING'):
             csv.validate_before_save()
 
     def test_highlights_allow_natural_chinese_in_text_and_options(self):
