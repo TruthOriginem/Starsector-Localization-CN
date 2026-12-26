@@ -121,7 +121,7 @@
     {
         "key": "rules.csv#AVIPTtextBar2$script",
         "original": "$missionId = avipt\nSetTextHighlights $avipt_reward $avipt_reward $avipt_timelimit $avipt_marketName terrible\nCall $avipt_ref showMap \"Destination: $avipt_marketName\"",
-        "translation": "$missionId = avipt\nSetTextHighlights $avipt_reward $avipt_reward $avipt_timelimit $avipt_marketName terrible\nCall $avipt_ref showMap \"目的地：$avipt_marketName\"",
+        "translation": "$missionId = avipt\nSetTextHighlights $avipt_reward $avipt_reward $avipt_timelimit $avipt_marketName \"糟糕\"\nCall $avipt_ref showMap \"目的地：$avipt_marketName\"",
         "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07638"
     },
@@ -5476,7 +5476,7 @@
     {
         "key": "rules.csv#BFFImenesPartySteal8$text",
         "original": "It takes a slightly more than polite tug to overcome Menes' inertia, but finally he's dislodged from Bornanew's spectacle toward another of the handful of chambers making up this 'inner sanctum'.\n\nMenes keeps glancing back toward Bornanew as he explains the story of one or another object: A captain's uniform of the Fourteenth Battlegroup, sword and all, from the period of the Cold Passage; a bottle of spirits from some core Domain star system near Old Earth; a pistol once owned by the Warlord Leonis; the crystalline xenocoral of a species extinct for half a billion years collected by the Exploraria.",
-        "translation": "要让 Menes 动起来，你使的劲有些超出了有礼的范畴，不过最终还是成功把他从 Bornanew 的演出里拉走，带到了 '内部密室' 中的另外一个房间里。\n\nMenes 讲述着一件件物品的故事，一边不时回头看看 Bornanew：藏品中有 第十四战斗群 冷寂远航 期间的一套指挥官制服，连佩剑都在；有产自旧地球附近某个 人之领 核心星系的酒瓶；有曾属于军阀 Leonis 的手枪；还有 探险队 收集的、已灭绝五亿年的异星珊瑚晶体。",
+        "translation": "要让 Menes 动起来，你使的劲有些超出了有礼的范畴，不过最终还是成功把他从 Bornanew 的演出里拉走，带到了 '内部密室' 中的另外一个房间里。\n\nMenes 讲述着一件件物品的故事，一边不时回头看看 Bornanew：藏品中有 第十四战斗群 冷寂远航 期间的一套指挥官制服，连佩剑都在；有产自旧地球附近某个 人之领 核心星系的一瓶烈酒；有曾属于军阀 Leonis 的手枪；还有 探险队 收集的、已灭绝五亿年的异星珊瑚晶体。",
         "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：02934"
     },
@@ -11496,7 +11496,7 @@
     {
         "key": "rules.csv#BFFItalkToEngineer12$text",
         "original": "\"That's all I got, captain,\" she says, reversing the specimen insertion procedure and returning your containment vessel. \"Good mystery. Hope it doesn't get you shot.\"\n\nShe hands the vessel to Bornanew, then claps her hands together. \"That'll be 10,000 credits.\"",
-        "translation": "\"我这边能查到的就这些了，舰长。\" 她说着，将样本取出装置恢复至初始状态，随即将你的密封容器递了回来。\"这案子可真是够离奇的。但愿你别因此惹祸上身，落得个被灭口的下场。\"\n\n她把容器交给 Bornanew，随后拍了拍手。\"承惠 10000 星币。\"",
+        "translation": "\"我这边能查到的就这些了，舰长。\" 她说着，将样本取出装置恢复至初始状态，随即将你的密封容器递了回来。\"这案子可真是够离奇的。但愿你别因此惹祸上身，落得个被灭口的下场。\"\n\n她把容器交给 Bornanew，随后拍了拍手。\"承惠 10,000 星币。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：03156"
     },
@@ -50542,7 +50542,7 @@
     {
         "key": "rules.csv#cTap_printEffect$text",
         "original": "Your TriPad chimes in with a helpful analysis: if brought online, this structure allows a colony within 10 light-years to establish 1 additional industry, provided it has a hypershunt tap installed and can maintain a healthy supply of transplutonics.\n\nAncient schematics in the TriPad's memory indicate a particular cargo area dedicated to storing these \"taps\", but salvage crews report that it is empty.\n\nThat Tri-Tachyon would have this information so readily available in their standard orbital works expert system database gives you just a moment of pause.",
-        "translation": "你的 TriPad 提供了一个有用的分析结果：如果启动，这个设施允许 10 光年内的殖民地建立一个额外的工业设施，前提是在殖民地安装一个超分流阀门，并能保证充足的稀有元素供应。\n\n储存在 TriPad 记忆体中的古老蓝图显示，设施中有一个用于存放这些 \"阀门\" 的专用货物区，但打捞人员报告说它是空的。\n\n速子科技 居然在他们的标准轨道工业设施专家系统数据库里准备了这么详尽的信息，这让你稍微愣了一下。",
+        "translation": "你的 TriPad 提供了一个有用的分析结果：如果启动，这个设施允许 10 光年内的殖民地建立 1 个额外的工业设施，前提是在殖民地安装一个超分流阀门，并能保证充足的稀有元素供应。\n\n储存在 TriPad 记忆体中的古老蓝图显示，设施中有一个用于存放这些 \"阀门\" 的专用货物区，但打捞人员报告说它是空的。\n\n速子科技 居然在他们的标准轨道工业设施专家系统数据库里准备了这么详尽的信息，这让你稍微愣了一下。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：04131"
     },
@@ -55505,7 +55505,7 @@
     {
         "key": "rules.csv#extrOfferTextContact2$script",
         "original": "$missionId = extr\nSetTextHighlightColors $extr_factionColor h h\nHighlight pirate $extr_reward $extr_marines\nCall $extr_ref showMap \"Target: $extr_marketName\"",
-        "translation": "$missionId = extr\nSetTextHighlightColors $extr_factionColor h h\nHighlight pirate $extr_reward $extr_marines\nCall $extr_ref showMap \"目标：$extr_marketName \"",
+        "translation": "$missionId = extr\nSetTextHighlightColors $extr_factionColor h h\nHighlight \"海盗\" $extr_reward $extr_marines\nCall $extr_ref showMap \"目标：$extr_marketName \"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07233"
     },
@@ -79081,7 +79081,7 @@
     {
         "key": "rules.csv#gaKAReturnToAcademy11b$script",
         "original": "Highlight Gates",
-        "translation": "Highlight Gates",
+        "translation": "Highlight \"星门\"",
         "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：04478"
     },
@@ -81405,7 +81405,7 @@
     {
         "key": "rules.csv#gaPZIntro5$script",
         "original": "Highlight 'Alpha Site'",
-        "translation": "Highlight 'Alpha Site'",
+        "translation": "Highlight \"'阿尔法研究站'\"",
         "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：05140"
     },
@@ -81433,7 +81433,7 @@
     {
         "key": "rules.csv#gaPZIntro6b$script",
         "original": "Highlight 'Project Ziggurat'",
-        "translation": "Highlight 'Project Ziggurat'",
+        "translation": "Highlight \"'通灵塔项目'\"",
         "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：05142"
     },

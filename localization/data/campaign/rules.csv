@@ -10691,7 +10691,7 @@ Menes 一直盯着他，嘴角挂着若有若无的微笑。","bffi_mpSteal7:""M
 BFFImenesPartySteal7,DialogOptionSelected,$option == bffi_mpSteal7,,"""嗯？哦。对的。当然，舰长，"" 他说着，眼睛却还一直盯着看。",bffi_mpSteal8:轻轻把 Menes 拉走，询问他收藏的其他物品,
 BFFImenesPartySteal8,DialogOptionSelected,$option == bffi_mpSteal8,HideSecondPerson,"要让 Menes 动起来，你使的劲有些超出了有礼的范畴，不过最终还是成功把他从 Bornanew 的演出里拉走，带到了 '内部密室' 中的另外一个房间里。
 
-Menes 讲述着一件件物品的故事，一边不时回头看看 Bornanew：藏品中有 第十四战斗群 冷寂远航 期间的一套指挥官制服，连佩剑都在；有产自旧地球附近某个 人之领 核心星系的酒瓶；有曾属于军阀 Leonis 的手枪；还有 探险队 收集的、已灭绝五亿年的异星珊瑚晶体。","bffi_mpSteal9a:""太惊人了。让人不禁思考我们要怎么应对 冷寂远航。Menes？""
+Menes 讲述着一件件物品的故事，一边不时回头看看 Bornanew：藏品中有 第十四战斗群 冷寂远航 期间的一套指挥官制服，连佩剑都在；有产自旧地球附近某个 人之领 核心星系的一瓶烈酒；有曾属于军阀 Leonis 的手枪；还有 探险队 收集的、已灭绝五亿年的异星珊瑚晶体。","bffi_mpSteal9a:""太惊人了。让人不禁思考我们要怎么应对 冷寂远航。Menes？""
 bffi_mpSteal9b:""难以置信。得付出什么才能让你办一场品酒会呢？Menes？""
 bffi_mpSteal9c:""真有意思。你觉得 Leonis 用这把枪射杀过什么人吗，Menes？""
 bffi_mpSteal9d:""真奇妙。不知道我能不能在边缘星区找到更多这样的异种生命。Menes？""",
@@ -11563,7 +11563,7 @@ $didKnownAsk ",,,"bffi_talkToEngineer12:""还有其它线索么？""",
 BFFItalkToEngineer12,DialogOptionSelected,$option == bffi_talkToEngineer12,"SetTextHighlights 10,000
 FireAll BFFItalkToEngineer12opts","""我这边能查到的就这些了，舰长。"" 她说着，将样本取出装置恢复至初始状态，随即将你的密封容器递了回来。""这案子可真是够离奇的。但愿你别因此惹祸上身，落得个被灭口的下场。""
 
-她把容器交给 Bornanew，随后拍了拍手。""承惠 10000 星币。""",,
+她把容器交给 Bornanew，随后拍了拍手。""承惠 10,000 星币。""",,
 BFFItalkToEngineer12optDev1,BFFItalkToEngineer12opts,"$global.isDevMode
 $player.ethosCynical < 2",SetOptionColor BFFI_talkToEngineer12optDev1sel gray,,BFFI_talkToEngineer12optDev1sel:DEV set player.ethosCynical to 2,
 BFFItalkToEngineer12optDev2,BFFItalkToEngineer12opts,"$global.isDevMode
@@ -15019,7 +15019,7 @@ $usable
 $beingRepaired",FireBest CTapPrintEffect,该设施目前正在进行自动化的自我修复，应该会在短期内完成。,100:defaultLeave:离开,
 cTap_printEffect,DialogOptionSelected,$option == cTap_continue,"SetTextHighlights 10 1 ""超分流阀门""
 FireBest CTapCheckCanAfford
-FireBest CTapDisableRepairOptionIfNeeded","你的 TriPad 提供了一个有用的分析结果：如果启动，这个设施允许 10 光年内的殖民地建立一个额外的工业设施，前提是在殖民地安装一个超分流阀门，并能保证充足的稀有元素供应。
+FireBest CTapDisableRepairOptionIfNeeded","你的 TriPad 提供了一个有用的分析结果：如果启动，这个设施允许 10 光年内的殖民地建立 1 个额外的工业设施，前提是在殖民地安装一个超分流阀门，并能保证充足的稀有元素供应。
 
 储存在 TriPad 记忆体中的古老蓝图显示，设施中有一个用于存放这些 ""阀门"" 的专用货物区，但打捞人员报告说它是空的。
 
@@ -16342,7 +16342,7 @@ $option = gaKA_return11b 0
 FireBest DialogOptionSelected",她继续说了下去，无视了你的回应。,,
 gaKAReturnToAcademy11b3,DialogOptionSelected,$option == gaKA_return11b3,"$option = gaKA_return11b 0
 FireBest DialogOptionSelected",她继续说了下去，无视了你的沉默。,,
-gaKAReturnToAcademy11b,DialogOptionSelected,$option == gaKA_return11b,Highlight Gates,"""舰长，这是为了再次连通整个银河。听到这里你应该知道了：星门。这一切都是为了星门。""
+gaKAReturnToAcademy11b,DialogOptionSelected,$option == gaKA_return11b,"Highlight ""星门""","""舰长，这是为了再次连通整个银河。听到这里你应该知道了：星门。这一切都是为了星门。""
 
 Baird 点了点数据平板，全息投影仪投射出了一个三维的网状结构地图。你认出了这张图片：这是人之领星门网络在英仙座星域的结构图。在一片很显眼的区域中交织出的密集点就是你们称呼为核心世界的地方。
 
@@ -18785,13 +18785,13 @@ gaPZIntro4,DialogOptionSelected,$option == gaPZ_introCont4,"BeginConversation ba
 ShowSecondPerson gargoyle","你又一次走进了院长的办公室。Baird 的桌子看上去比平时更乱，上面放着数据存储核心、转接设备和一个奇怪的哑光灰色盒子。
 
 ""很好，你来了，我相信 Gargoyle 应该会通过通讯器来加入会谈。"" Baird 恼火地瞟了一眼桌上的便携式全息通讯器，从显示上的全像来看，通讯另一头的黑客显然心不在焉地盯着别的东西。",gaPZ_introCont5:继续,
-gaPZIntro5,DialogOptionSelected,$option == gaPZ_introCont5,Highlight 'Alpha Site',"Baird 把身子转向了你，开始了她的发言。""在解密并检查 Kallichore 的档案之后 ——"" 这引起了 Gargoyle 的注意，""我们现在有了前任院长与 速子科技 高层勾结的确凿证据。""
+gaPZIntro5,DialogOptionSelected,$option == gaPZ_introCont5,"Highlight ""'阿尔法研究站'""","Baird 把身子转向了你，开始了她的发言。""在解密并检查 Kallichore 的档案之后 ——"" 这引起了 Gargoyle 的注意，""我们现在有了前任院长与 速子科技 高层勾结的确凿证据。""
 
 ""速子科技 在核心世界之外一个代号为 '阿尔法研究站' 的地方进行被 霸主 禁止的研究。这些已经记录下来的通讯文件被算法剥离后或许能推测出其含义的上下文描述。然而，"" Baird 停顿了一下，似乎在享受自己知晓你所不了解的一些事情的时刻。","gaPZ_introCont6a:等着她说下去
 gaPZ_introCont6b:""然而？""",
 gaPZIntro6a,DialogOptionSelected,$option == gaPZ_introCont6a,"$option = gaPZ_introCont6b 0
 FireBest DialogOptionSelected",,,
-gaPZIntro6b,DialogOptionSelected,$option == gaPZ_introCont6b,Highlight 'Project Ziggurat',"""有很多迹象表明，这其中有一名参与者的姓氏是 'Astraia'。我们几乎可以断定，这个人就是 ——""
+gaPZIntro6b,DialogOptionSelected,$option == gaPZ_introCont6b,"Highlight ""'通灵塔项目'""","""有很多迹象表明，这其中有一名参与者的姓氏是 'Astraia'。我们几乎可以断定，这个人就是 ——""
 
 Gargoyle 打断道：""Kelise Astraia，前武器工程师，受雇于 速子科技，在 Hybrasil 星系的 Culann 星际锻炉工作。考虑到高层似乎认为此人对这个项目至关重要，她的薪水未免低得令人生疑。""
 
@@ -26754,7 +26754,7 @@ contact_declineBarNoContinue:拒绝",
 extrOfferTextContact2,DialogOptionSelected,"$option == extr_start
 $extr_variation == PIRATE_BASE","$missionId = extr
 SetTextHighlightColors $extr_factionColor h h
-Highlight pirate $extr_reward $extr_marines
+Highlight ""海盗"" $extr_reward $extr_marines
 Call $extr_ref showMap ""目标：$extr_marketName ""","""我方的一名高级特工渗透了在 $extr_marketName 的一名海盗军阀。此人已经被发现并且被监禁了。当前的任务目标是以任何可行手段将其撤离 $extr_marketName，我相信你最适合执行这个任务。"" $HeOrShe叹气到，""如果我们让海军大张旗鼓地参与这项行动的话会带来一些政治上的...不便。所以我们找到了你。我们提供 $extr_reward 星币，作为我方特工安全返回的奖励。""
 
 $hisOrHer在控制面板上轻触几下，你收到一个数据流传入，""这是海盗的防御布局。至少我们不会让你盲目地冲进去。""
@@ -28303,7 +28303,7 @@ AVIPTtextBar1,DialogOptionSelected,$option == avipt_textBar1,,"你友善地打�
 最后的三个词，每个都伴随着对方的巴掌狠狠地拍在吧台上。你看着每次拍击过后，旁边那杯本就没动过的酒水都有小小的浪花飞溅出杯缘。","avipt_textBar2:展现一下你的领导魅力
 avipt_textBarDecline:趁机离开",
 AVIPTtextBar2,DialogOptionSelected,$option == avipt_textBar2,"$missionId = avipt
-SetTextHighlights $avipt_reward $avipt_reward $avipt_timelimit $avipt_marketName terrible
+SetTextHighlights $avipt_reward $avipt_reward $avipt_timelimit $avipt_marketName ""糟糕""
 Call $avipt_ref showMap ""目的地：$avipt_marketName""","你摆出一副严肃沉稳的威严神情，就是那个被舰桥军官私下称为 ""舰长脸"" 的样子。
 
 看来这招很管用。

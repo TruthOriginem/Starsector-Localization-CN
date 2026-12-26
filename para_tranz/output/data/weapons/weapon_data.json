@@ -625,7 +625,7 @@
     {
         "key": "weapon_data.csv#disintegrator$customPrimary",
         "original": "Each shot deals an additional 1000 damage to armor over 10 seconds. This damage is not reduced by armor, and, when hitting fighters, can leak through to hull once armor is stripped.",
-        "translation": "每一发炮弹都会对装甲造成 %s 额外伤害，该伤害会在 %s 秒内逐渐生效，并无视装甲减伤。命中战机时，该伤害还可在剥离装甲后可穿透至船体。",
+        "translation": "每一发炮弹都会对装甲造成 %s 额外伤害，该伤害会在 %s 秒内逐渐生效，并无视装甲减伤。命中战机时，该伤害还可在剥离装甲后穿透至船体。",
         "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n文件：weapon_data.csv\n行：00114"
     },
