@@ -1072,7 +1072,7 @@ StrandedInDeepSpace1,DialogOptionSelected,$option == strandedInDeepSpace1,,"年�
 你的领航军官深吸一口气，正打算用各种训斥的言语回敬此人，但是老宇宙民的下一句更快一步，""好消息是俺了解直接跳进超空间的可能性。但风险挺大，"" 此人一边说着一边低下了头，""风险挺大。""
 
 ""不过，"" 此人咧嘴一笑，""总比不得不把军官们煮了吃要好，对不？""","strandedInDeepSpace2:""资深技术员，你有什么提议？""",
-StrandedInDeepSpace2,DialogOptionSelected,$option == strandedInDeepSpace2,"SetTextHighlights ""横轴跳跃""","The legendary smuggler captain who showed this trick to the senior tech made them promise never to tell a soul about it. But seeing as how she died some forty cycles previously, and given the current situation, the old spacer is willing to bend the spirit of the agreement slightly to get out of this mess.
+StrandedInDeepSpace2,DialogOptionSelected,$option == strandedInDeepSpace2,"SetTextHighlights ""Transverse Jump""","The legendary smuggler captain who showed this trick to the senior tech made them promise never to tell a soul about it. But seeing as how she died some forty cycles previously, and given the current situation, the old spacer is willing to bend the spirit of the agreement slightly to get out of this mess.
 
 A modification to the hyperdrive field software will allow you to perform a kind of Transverse Jump directly to hyperspace from normal-space. It's also useful for jumping through sub-viable jump-points which are inaccessible when making hyperjumps within Domain-approved parameters. 
 
@@ -15118,7 +15118,7 @@ oc_endOfficerConvContSel,DialogOptionSelected,$option == endOfficerConvCont,Fire
 ,,,,,,
 "# arrived at market, check whether some mercenary officers try to leave",,,,,,
 mercs_leavingInitial,MarketPostDock,"$tradeMode != NONE
-MarketCMD checkMercsLeaving score:500","Highlight ""high-priority call""",当你的$shipOrFleet在 $entity.name 停靠时，你收到了来自你的一名雇佣军官的高优先级通讯请求。,mercs_answer:接受通讯请求,
+MarketCMD checkMercsLeaving score:500","Highlight ""高优先级通讯请求""",当你的$shipOrFleet在 $entity.name 停靠时，你收到了来自你的一名雇佣军官的高优先级通讯请求。,mercs_answer:接受通讯请求,
 mercs_leavingOpenComm,DialogOptionSelected,$option == mercs_answer,FireBest MercsLeavingGreeting,,,
 mercs_checkLeaving,MercsLeavingGreeting,,"ShowPersonVisual
 FireBest MercLeavingOptions","""您好，指挥官！我的合同期满了。我有幸感到我们双方都从这个合约中受益匪浅。
@@ -24751,7 +24751,7 @@ Call $global.gaTJ_ref showMap ""目标：$gaTJ_planetName""","""太好了。"" S
 ""那个研究基地位于 $gaTJ_systemName 星系中的 $gaTJ_planetName 上，且距此 $gaTJ_dist 光年。""
 
 ""您得避开那些，呃... 佣兵巡逻队。我相信他们一定会守住所有跳跃点的出入口。所以如果您想安全进入星系，可以找个大点的重力井跳进去。之后便可直接前往秘密研究基地，并用我提供的加密频率来联系 $gaTJ_researcherName 院士。$gaTJ_HeOrShe应该能暂时关闭基地的安全系统，而这足以为$gaTJ_HeOrShe登上你的舰队争取到足够多的时间。",gaTJ_briefing5:继续,
-gaTJMissionText5,DialogOptionSelected,$option == gaTJ_briefing5,"SetTextHighlights ""Scylla Coureuse"" ""横轴跳跃""
+gaTJMissionText5,DialogOptionSelected,$option == gaTJ_briefing5,"SetTextHighlights ""Scylla Coureuse"" ""Transverse Jump""
 FireBest gaTJ_briefing5response","Sebestyen re-reads his datapad with a concerned look, then adds ""There's... a way to get back to hyperspace without using a jump-point. It might be useful."" 
 
 He looks up at you, perhaps wondering if you'll think him insane, ""It's not a joke. Before the Hegemony arrested so many of our top hyperspace researchers after the, ah, big incident, one of them - Academician Scylla Coureuse - was working on this theory, and we were very close to finding an application for a sort of Transverse Jump which could move a ship directly to hyperspace from normal-space."" 

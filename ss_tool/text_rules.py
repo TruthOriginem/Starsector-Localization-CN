@@ -7,7 +7,13 @@ from para_tranz.csv_loader.csv_file import CsvFile
 from para_tranz.json_loader.json_file import JsonFile
 from para_tranz.utils.util import String
 from para_tranz.values import has_translation
-from ss_tool import hullmods, intel_tags, settings, unidentified_vessel
+from ss_tool import (
+    hullmods,
+    intel_tags,
+    rules_highlights,
+    settings,
+    unidentified_vessel,
+)
 
 # 人物面板按文字相等省略重复职位。只绑定同一势力内会并列的军衔和职位。
 _TITLES = {
@@ -125,6 +131,10 @@ def prepare_render(obj, rows, entries, dest: Path) -> bool:
         if obj.path.as_posix() == 'data/campaign/rules.csv':
             _check_arc_unrest(rows)
             _admiral_conditions(obj, prepare=True)
+            projected = rules_highlights.projected(entries)
+            for row in rows:
+                if row.key in projected:
+                    row.translation = projected[row.key]
         for row in rows:
             if not row.translation and row.key.rsplit('$', 1)[-1] in (
                 'options',
@@ -151,6 +161,10 @@ def verify_rendered(obj, entries, rows) -> None:
     if isinstance(obj, CsvFile) and obj.path.as_posix() == 'data/campaign/rules.csv':
         _check_arc_unrest(rows)
         _admiral_conditions(obj, prepare=False)
+        for key, expected in rules_highlights.projected(entries).items():
+            rule, column = key.removeprefix('rules.csv#').rsplit('$', 1)
+            if obj.translation_id_data[(rule,)][column] != expected:
+                raise ValueError(f'剧情高亮联审实写值不匹配：{key}')
     if obj.path.suffix == '.faction':
         prefix = obj.path.as_posix() + '$.'
         if obj.path.stem in _TITLES:
@@ -194,6 +208,12 @@ def verify_rendered(obj, entries, rows) -> None:
 
 
 def export_value(obj, entry: String, previous: String) -> str:
+    # 派生脚本已与生效正文一起核验，导出时保留原快照的译文和草稿。
+    if (
+        obj.path.as_posix() == 'data/campaign/rules.csv'
+        and entry.key in rules_highlights.SCRIPT_KEYS
+    ):
+        return previous.translation
     # 设计色别名是派生结果，不能当作原有设计色键的人工改译。
     if obj.path.as_posix() == settings.PATH:
         return previous.translation
