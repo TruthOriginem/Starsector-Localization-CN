@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from para_tranz.values import has_translation
+from para_tranz.version import GAME_VERSION as TARGET_VERSION
 
 from . import v3_campaign_review as campaign
 from .v3_catalog import _BINDINGS_HEADER, _location, _parse_text, _rows
@@ -161,6 +162,24 @@ _FORMAT = re.compile(
 )
 # 游戏变量用 ASCII 标识符，紧邻的汉字和下一个 $ 变量不属于变量名。
 _MARKERS = re.compile(r'\$[A-Za-z0-9_]+|</?[A-Za-z][^>]*>|\[[A-Za-z/][^\]\r\n]*\]')
+# 按键设置、模拟器开关和存档空槽的括号是显示文字。仅认可完整的原译文对。
+_DISPLAY_LABELS = {
+    'starfarer_obf.jar#003828': ('<none>', '<未指定>'),
+    'starfarer_obf.jar#003829': ('<press a key>', '<按一个键来指定按键>'),
+    'starfarer_obf.jar#004869': (' [off]', ' [关闭]'),
+    'starfarer_obf.jar#004870': (' [on]', ' [开启]'),
+    'starfarer_obf.jar#004871': (' [on]', ' [开启]'),
+    'starfarer_obf.jar#004872': (' [off]', ' [关闭]'),
+    'starfarer_obf.jar#005056': ('<empty slot>', '<空槽位>'),
+}
+_SALVAGE_ARTICLE_SITES = _keys(_API, 5880, 5926, 5999)
+# RC10 的 CORE_CHARACTER 固定为 C，原版设置页不可改。按钮初始化自动补 [C]，
+# advanceImpl 随后整串覆写，普通态和升级提醒必须与初始化配套。
+_CHARACTER_TAB = {
+    'starfarer_obf.jar#004994': ('Character', '角色技能'),
+    'starfarer_obf.jar#005042': ('Character +', '角色技能 [C] +'),
+    'starfarer_obf.jar#005043': ('Character', '角色技能 [C]'),
+}
 
 
 @dataclass(frozen=True)
@@ -365,12 +384,15 @@ def _validate_translations(
             separator.join(translations[key] for key in keys),
         )
         joined.update(keys)
+    character_tab = TARGET_VERSION == '0.98.5a-RC10' and all(
+        key in translations and (sites[key].original, translations[key]) == pair
+        for key, pair in _CHARACTER_TAB.items()
+    )
     for key, translation in translations.items():
         original = sites[key].original
-        if key in joined:
-            _warn_display(key, original, translation)
-        else:
+        if key not in joined:
             _validate_write(key, original, translation)
+        _warn_display(key, original, translation, character_tab=character_tab)
 
 
 def _validate_controls(sites: dict[str, _Site], translations: dict[str, str]) -> None:
@@ -508,7 +530,6 @@ def _validate_write(key: str, original: str, translation: str) -> None:
             raise ValueError(f'{key}: 须保留一个 {symbol}')
         if key in _EXTERNAL_MULTIPLIER and '×' in translation:
             raise ValueError(f'{key}: 倍率已带 ×')
-    _warn_display(key, original, translation)
 
 
 def _validate_format(key: str, original: str, translation: str) -> None:
@@ -516,12 +537,27 @@ def _validate_format(key: str, original: str, translation: str) -> None:
         raise ValueError(f'{key}: 格式参数的数量、类型或对应关系不一致')
 
 
-def _warn_display(key: str, original: str, translation: str) -> None:
+def _warn_display(
+    key: str, original: str, translation: str, *, character_tab: bool = False
+) -> None:
     # The dollar in a Formatter index (e.g. %2$s) does not introduce a game token.
     def markers(text: str) -> Counter[str]:
         return Counter(_MARKERS.findall(_FORMAT.sub(' ', text)))
 
-    if markers(original) != markers(translation):
+    expected, actual = markers(original), markers(translation)
+    # 三处打捞提示的英文冠词可省略，实体名仍须恰好出现一次。
+    omitted_article = (
+        key in _SALVAGE_ARTICLE_SITES
+        and original.startswith('While exploring $aOrAn $nameInText, ')
+        and expected == {'$aOrAn': 1, '$nameInText': 1}
+        and actual == {'$nameInText': 1}
+    )
+    if (
+        expected != actual
+        and not omitted_article
+        and not (character_tab and key in _CHARACTER_TAB)
+        and _DISPLAY_LABELS.get(key) != (original, translation)
+    ):
         warnings.warn(f'{key}: 变量或标签有变化，请检查', stacklevel=2)
     if any(
         unicodedata.category(c) in {'Cc', 'Cf', 'Cs'} and c not in '\n\t'

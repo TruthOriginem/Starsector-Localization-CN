@@ -221,6 +221,82 @@ class CsvPreserveTest(unittest.TestCase):
             csv.save_file()
         self.assertEqual(path.read_bytes(), data)
 
+    def rule(self, rule_id, name='data/campaign/rules.csv'):
+        data = f'id,text,script,options\n{rule_id},Hello,,leave:Leave\n'
+        csv, _ = self.csv_file(data.encode(), name=name)
+        key = (rule_id,)
+        return csv, csv.original_id_data[key], csv.translation_id_data[key]
+
+    def test_dialogue_reflow_still_warns(self):
+        csv, original, row = self.rule('gaRRMissionTextPirate3')
+        original['text'] = (
+            'Academician Sebestyen looks up, reassured.\n\n"So you\'ll do it?"'
+        )
+        row['text'] = (
+            'Sebestyen 院士抬起头来，显然对此感到欣慰。"那么，您同意接下这项任务？"'
+        )
+        with self.assertLogs(csv.logger, level='WARNING') as logs:
+            csv.validate_before_save()
+        self.assertIn('原文行数(3)与译文行数(1)不一致', logs.output[0])
+
+    def test_stock_bribe_warns_alongside_token_and_line_changes(self):
+        csv, original, row = self.rule('ise_offerBribeSelNotEnough')
+        original['script'] = row['script'] = (
+            'SetTextHighlights $ise_bribeAmountDGSSetShortcut cutCommLink "ESCAPE"'
+        )
+        original['text'] = 'Pay $ise_bribeAmountDGS'
+        row['text'] = '支付\n星币'
+        with self.assertLogs(csv.logger, level='WARNING') as logs:
+            csv.validate_before_save()
+        self.assertEqual(len(logs.output), 3)
+        self.assertIn('ESCAPE', logs.output[2])
+        self.assertIn('缺失了原文中的token', logs.output[0])
+        self.assertIn('原文行数', logs.output[1])
+        row['text'] = '支付 $ise_bribeAmountDGS 星币'
+        row['script'] += ' "新增目标"'
+        with self.assertLogs(csv.logger, level='WARNING') as logs:
+            csv.validate_before_save()
+        self.assertIn('新增目标', logs.output[0])
+        self.assertIn('ESCAPE', logs.output[0])
+
+    def test_stock_threats_and_neighbor_warn_if_target_missing(self):
+        prefix = 'AdjustRepActivePerson VENGEFUL -50\nSetTextHighlightColors bad\n'
+        for rule in ('PLLeaveThreatsC2', 'PLLeaveThreatsD2'):
+            csv, original, row = self.rule(rule)
+            original['script'] = prefix + 'Highlight "will never be allowed to rejoin"'
+            row['script'] = prefix + 'Highlight "再也不能加入联盟"'
+            with self.assertLogs(csv.logger, level='WARNING') as logs:
+                csv.validate_before_save()
+            self.assertIn('再也不能加入联盟', logs.output[0])
+
+    def test_stock_hyder_warns_even_on_unchanged_fallback(self):
+        csv, original, row = self.rule(
+            'SDSErelayHyderInterruptAngry3', 'data/campaign/rules/askoniaCrisis2.csv'
+        )
+        original['script'] = row['script'] = (
+            '$global.sdse_hyderDeniedNegotiations = true\n'
+            'AddTextSmall "Hyder unequivocally rejects your assistance" highlight\n'
+            'Highlight "critical high interest"\nResumeNormalMusic\n'
+            'EndConversation DO_NOT_FIRE\nHideVisual'
+        )
+        with self.assertLogs(csv.logger, level='WARNING') as logs:
+            csv.validate_before_save()
+        self.assertIn('critical high interest', logs.output[0])
+        row['options'] = 'wrong:离开'
+        with self.assertRaisesRegex(ValueError, '选项ID'):
+            csv.validate_before_save()
+
+    def test_bare_highlight_arguments_are_checked_alongside_quoted_phrases(self):
+        csv, _, row = self.rule('gaKAReturnToAcademy11b')
+        row['text'] = '星门。Alpha Site，售价 10,000。'
+        row['script'] = 'Highlight Gates "Alpha Site" 10,000 $runtime'
+        with self.assertLogs(csv.logger, level='WARNING') as logs:
+            csv.validate_before_save()
+        self.assertIn("{'Gates'}", logs.output[0])
+        row['script'] = 'SetTextHighlights\t星门 "Alpha Site" 10,000 $runtime'
+        with self.assertNoLogs(csv.logger, level='WARNING'):
+            csv.validate_before_save()
+
     def test_highlights_allow_natural_chinese_in_text_and_options(self):
         data = b'id,text,script,options\n1,Hello,,leave:Leave\n'
         csv, _ = self.csv_file(data, name='rules.csv')
