@@ -22,7 +22,10 @@ _BINDINGS = {
         '高优先级通讯请求',
     ),
 }
-SCRIPT_KEYS = frozenset(f'rules.csv#{rule}$script' for rule in _BINDINGS)
+REVIEW_GROUPS = {
+    rule: (f'rules.csv#{rule}$text', f'rules.csv#{rule}$script') for rule in _BINDINGS
+}
+SCRIPT_KEYS = frozenset(script for _, script in REVIEW_GROUPS.values())
 
 
 def _effective(entry: String) -> str:
@@ -37,8 +40,7 @@ def projected(
     """按生效正文选择高亮。返回须在渲染及反向导出时核对的正文和脚本。"""
     result = {}
     for rule, (template, english, chinese) in _BINDINGS.items():
-        text_key = f'rules.csv#{rule}$text'
-        script_key = f'rules.csv#{rule}$script'
+        text_key, script_key = REVIEW_GROUPS[rule]
         if text_key not in entries and script_key not in entries:
             continue
         if text_key not in entries or script_key not in entries:

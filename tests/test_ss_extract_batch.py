@@ -115,6 +115,9 @@ class ExtractBatchTests(unittest.TestCase):
                 )
                 self.assertTrue(row['context'].startswith(CONTEXT_HEADER + '\n'))
                 self.assertIn('Example.render', row['context'])
+                self.assertEqual(
+                    '查看本组词条' in row['context'], row['key'].endswith('#000002')
+                )
 
     def test_reject_invalid_existing_duplicate_and_unlisted_keys(self):
         for key, message in [

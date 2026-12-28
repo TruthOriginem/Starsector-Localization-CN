@@ -2,6 +2,7 @@ import csv
 import json
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
@@ -9,6 +10,7 @@ from para_tranz.json_loader.alexson.parser import AlexsonParser
 from para_tranz.utils.util import DataFile
 from ss_tool import intel_tags, jars, texts
 from ss_tool import unidentified_vessel as vessel
+from ss_tool.review_groups import render_text
 
 
 class IntelAndVesselTest(unittest.TestCase):
@@ -116,7 +118,21 @@ class IntelAndVesselTest(unittest.TestCase):
                 )
                 for path in (self.desc, self.tags):
                     actual = self.export / path.relative_to(self.snapshot)
-                    self.assertEqual(texts._entries(actual), texts._entries(path))
+                    self.assertEqual(
+                        texts._entries(actual),
+                        {
+                            k: replace(
+                                v,
+                                context=render_text(
+                                    path.relative_to(self.snapshot).as_posix(),
+                                    k,
+                                    v.context,
+                                    3489,
+                                ),
+                            )
+                            for k, v in texts._entries(path).items()
+                        },
+                    )
         self.assertEqual(self.stock_tags.read_bytes(), stock)
         raw = texts._group(self.repo, self.game, self.core, include_intel_tags=False)
         self.assertEqual(len(texts._extracted(raw[intel_tags.PATH])), 1)
@@ -181,7 +197,16 @@ class IntelAndVesselTest(unittest.TestCase):
         self.render()
         vessel.verify(self.loc / vessel.PATH, 'unidentified vessel')
         texts.export_texts(self.repo, self.game, self.snapshot, self.loc, self.export)
-        self.assertEqual(texts._entries(self.export / vessel.SNAPSHOT), entries)
+        self.assertEqual(
+            texts._entries(self.export / vessel.SNAPSHOT),
+            {
+                k: replace(
+                    v,
+                    context=render_text(vessel.SNAPSHOT.as_posix(), k, v.context, 3489),
+                )
+                for k, v in entries.items()
+            },
+        )
         for key in vessel.KEYS:
             if entries[key].stage == 0:
                 entries[key].stage = 1

@@ -27,6 +27,10 @@ SUFFIX = 'any hull damage. Hazard pay increases monthly crew salaries by %s'
 SAFETY = {f'{JAVA}#"{PREFIX}":0': PREFIX, f'{JAVA}#"{SUFFIX}"': SUFFIX}
 
 
+def manufacturer_keys(ids: tuple[str, ...]) -> tuple[str, ...]:
+    return tuple(f'hull_mods.csv#{item}${COLUMN}' for item in ids)
+
+
 def _group(entries: dict[str, String], originals: dict[str, str]) -> dict[str, str]:
     for key, original in originals.items():
         if key not in entries or entries[key].original != original:
@@ -52,7 +56,7 @@ def effective(snapshot: Path, entries: dict[str, String]) -> dict[str, str]:
     result = {}
     if snapshot == Path(CSV).with_suffix('.json'):
         for original, label, ids in MANUFACTURERS:
-            originals = {f'hull_mods.csv#{item}${COLUMN}': original for item in ids}
+            originals = dict.fromkeys(manufacturer_keys(ids), original)
             values = _group(entries, originals)
             if values != originals and set(values.values()) != {label}:
                 raise ValueError(f'船插制造商 {original} 必须统一译为「{label}」')

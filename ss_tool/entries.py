@@ -8,11 +8,11 @@ from http.client import HTTPException, HTTPSConnection
 from pathlib import Path
 from urllib.parse import urlencode
 
-from para_tranz.config import CONTEXT_HEADER, MAX_STRING_KEY_LENGTH
+from para_tranz.config import CONTEXT_HEADER, MAX_STRING_KEY_LENGTH, PROJECTS
+from ss_tool import review_groups
 from ss_tool.files import collect_files, unique_members
 from ss_tool.migration import VALID_STAGES, is_retired
 
-PROJECTS = (3489, 21794)
 _AGENT = 87444
 _FIELDS = ('key', 'original', 'translation', 'context', 'stage')
 
@@ -165,7 +165,7 @@ def _check_delete(row, detail, original):
         )
 
 
-def _local_target(repo, operation, file, key, original):
+def _local_target(repo, operation, file, key, original, project):
     # 平台文件名只作为清单键，不能拼成本机路径。只上传已审过的快照行。
     path = collect_files(repo / 'para_tranz/output', '有效快照').get(file)
     if not path or path.suffix != '.json':
@@ -204,6 +204,10 @@ def _local_target(repo, operation, file, key, original):
         or target['translation'] != ''
     ):
         raise ValueError('只允许补充原文一致且包含当前版本头的状态 0 空译词条')
+    groups = review_groups.file_index(repo, file, keys)
+    target['context'] = review_groups.render(
+        target['context'], groups.get(key), project
+    )
     return target
 
 
@@ -244,7 +248,7 @@ def maintain(
             raise ValueError('只读复核不能带确认码')
         _audit(folder, project, file, operation, key, original, entry_id)
         return
-    target = _local_target(repo, operation, file, key, original)
+    target = _local_target(repo, operation, file, key, original, project)
     if confirm is None:
         if folder.exists():
             raise ValueError('预览请使用全新目录')

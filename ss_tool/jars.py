@@ -17,7 +17,7 @@ from para_tranz.jar_loader.v3_snapshot import (
     export_snapshot,
     import_snapshots,
 )
-from ss_tool import texts, unidentified_vessel
+from ss_tool import review_groups, texts, unidentified_vessel
 from ss_tool.files import collect_files, temporary_root, unique_members
 from ss_tool.stock import GAME_VERSION, PLATFORM
 
@@ -282,10 +282,12 @@ def _append_entries(
         mappings=repo / 'jar_pre_processing/mappings',
     )
     candidates = {r['key']: r for r in json.loads(empty.read_text(encoding='utf-8'))}
+    groups = review_groups.jar_index(repo, jar, set(candidates))
     for key in keys:
         if key not in candidates:
             raise ValueError(f'未找到 {key}，请先审核并补齐稳定清单、绑定和编号账本')
         target = candidates[key]
+        target['context'] = review_groups.render(target['context'], groups.get(key))
         if not target['original'].strip():
             raise ValueError(f'{key} 新增词条原文不能为空白')
         rows.append(target)
@@ -345,17 +347,29 @@ def extract_entry(repo: Path, snapshot: Path, work: Path, key: str) -> None:
     )
 
 
-def refresh_contexts(repo: Path, snapshot: Path, work: Path) -> None:
+def refresh_contexts(
+    repo: Path,
+    snapshot: Path,
+    work: Path,
+    *,
+    project: int = review_groups.DEFAULT_PROJECT,
+) -> None:
     """仅在同步或导出的暂存目录刷新上下文，复用刚校验过的完整清单。"""
     for jar in TRANSLATABLE:
         path = snapshot / f'{jar.removesuffix(".jar")}.json'
         if not path.is_file():
             raise ValueError(f'缺少已校验快照：{path}')
+        groups = review_groups.jar_index(
+            repo, jar, {row['key'] for row in json.loads(path.read_bytes())}
+        )
         export_snapshot(
             work / f'{jar}.manifest.tsv',
             path,
             reference_version=GAME_VERSION,
             mappings=repo / 'jar_pre_processing/mappings',
+            format_context=lambda key, text, groups=groups: review_groups.render(
+                text, groups.get(key), project
+            ),
         )
 
 

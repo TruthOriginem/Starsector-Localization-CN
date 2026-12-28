@@ -8,6 +8,7 @@ import tempfile
 import unicodedata
 import warnings
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -281,7 +282,8 @@ def _read_display_percent_sites(path: Path, sites: dict[str, _Site]) -> set[str]
     return approved
 
 
-def _read_review_groups(path: Path, sites: dict[str, _Site]) -> dict[str, list[str]]:
+def review_table(path: Path, keys: set[str]) -> dict[str, list[str]]:
+    """按物理文件校验成员归属。翻译导航和实际写入共用此表。"""
     groups: dict[str, list[str]] = {}
     membership: dict[str, str] = {}
     with path.open(encoding='utf-8') as stream:
@@ -295,7 +297,7 @@ def _read_review_groups(path: Path, sites: dict[str, _Site]) -> dict[str, list[s
             group, key = fields
             if not _REVIEW_GROUP.fullmatch(group):
                 raise ValueError(f'{label}: invalid review group ID {group!r}')
-            if key not in sites:
+            if key not in keys:
                 raise ValueError(f'{label}: unknown review group key {key!r}')
             if (previous := membership.get(key)) is not None:
                 if previous == group:
@@ -307,6 +309,12 @@ def _read_review_groups(path: Path, sites: dict[str, _Site]) -> dict[str, list[s
             groups.setdefault(group, []).append(key)
     if not groups:
         raise ValueError(f'{path}: expected at least one review group member')
+    return groups
+
+
+def _read_review_groups(path: Path, sites: dict[str, _Site]) -> dict[str, list[str]]:
+    groups = review_table(path, set(sites))
+    membership = {key for members in groups.values() for key in members}
     for name, keys in _DESIGN_SIZE_GROUPS.items():
         if name in groups or (keys - {'starfarer_obf.jar#004592'}).intersection(sites):
             if set(groups.get(name, ())) != keys:
@@ -590,6 +598,7 @@ def export_snapshot(
     reference_version: str,
     include_drafts: bool = False,
     mappings: Path | None = None,
+    format_context: Callable[[str, str], str] | None = None,
 ) -> int:
     """首次导出可选 stage 0 草稿；已有完整快照仅刷新上下文。"""
     if not GAME_VERSION.fullmatch(reference_version):
@@ -615,6 +624,8 @@ def export_snapshot(
         for row in rows:
             key = row['key']
             context = merge_context(key, headers[key], row)
+            if format_context is not None:
+                context = format_context(key, context)
             if context != row.get('context'):
                 row['context'] = context
                 changed = True
@@ -627,11 +638,13 @@ def export_snapshot(
                 'original': site.original,
                 'translation': site.draft if include_drafts else '',
                 'stage': 0,
-                'context': headers[site.key],
+                'context': format_context(site.key, headers[site.key])
+                if format_context is not None
+                else headers[site.key],
             }
             for site in sites.values()
         ]
-    text = json.dumps(rows, ensure_ascii=False, indent=2) + '\n'
+    text = json.dumps(rows, ensure_ascii=False, indent=4)
     _write_output(output, text, *inputs)
     return len(rows)
 
@@ -656,6 +669,10 @@ _STORY_GROUPS = {
     'recovery-bonus-xp',
     'difficult-recovery-cost',
 }
+
+
+def shares_story(group: str) -> bool:
+    return group.startswith('story-') or group in _STORY_GROUPS
 
 
 def import_snapshots(sources: list[SnapshotFiles]) -> int:
@@ -685,7 +702,7 @@ def import_snapshots(sources: list[SnapshotFiles]) -> int:
         if source.review_groups is not None:
             groups = _read_review_groups(source.review_groups, sites)
             for group, members in groups.items():
-                if group.startswith('story-') or group in _STORY_GROUPS:
+                if shares_story(group):
                     story.update(members)
         # 仅明确要求同退的组等待空草稿，其他组仍须检查缺译。
         wait_for_empty = {
@@ -782,6 +799,28 @@ _CRISIS_LABELS = _keys(
     3449,
     3452,
 )
+
+
+def related_keys() -> dict[str, tuple[str, ...]]:
+    """除整组回退外，译者还需要同时看到拼接、同译和判等所依赖的词条。"""
+    groups = {
+        **campaign.related_keys(),
+        'officer-reactivate': (
+            *_HIGHLIGHT_GROUPS['officer-reactivate-info'],
+            *_HIGHLIGHT_GROUPS['officer-reactivate-remote'],
+        ),
+        'character-button': tuple(_CHARACTER_TAB),
+        'tabs': _keys(_OBF, *(n for ids in _TAB_CHAINS.values() for n in ids)),
+        'weapon-slots': _keys(_OBF, *range(4397, 4407), *_BAY),
+        'antialiasing': _keys(_OBF, *_AA_SUFFIX, *_AA_OFF),
+    }
+    for name, keys in _PROMPT_DEPENDENCIES.items():
+        groups[name] = (*_DISPLAY_GROUPS[name], *keys)
+    groups['crisis-outcome'] += _CRISIS_LABELS
+    for jar, _, _, _, members, _ in _JOINED_FORMATS:
+        keys = _keys(jar, *(n for n, _ in members))
+        groups[f'format-{keys[0][-6:]}'] = keys
+    return groups
 
 
 def _validate_joined_prompts(writes: dict[str, str]) -> None:

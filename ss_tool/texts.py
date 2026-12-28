@@ -4,14 +4,13 @@ import json
 from collections import defaultdict
 from pathlib import Path, PurePosixPath
 
-from para_tranz.config import text_context
 from para_tranz.csv_loader.csv_file import CsvFile
 from para_tranz.java_loader.java_file import JavaSourceFile
 from para_tranz.json_loader.json_file import JsonFile, _parse_path_segments
 from para_tranz.txt_loader.txt_file import TxtFile
 from para_tranz.utils.util import DataFile, String
 from para_tranz.values import has_translation
-from ss_tool import text_rules
+from ss_tool import review_groups, text_rules
 from ss_tool.exclusions import EXCLUDED
 
 
@@ -210,7 +209,13 @@ def render_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
 
 
 def export_texts(
-    repo: Path, game: Path, snapshot: Path, localization: Path, dest: Path
+    repo: Path,
+    game: Path,
+    snapshot: Path,
+    localization: Path,
+    dest: Path,
+    *,
+    project: int = review_groups.DEFAULT_PROJECT,
 ) -> None:
     repo, game, snapshot, localization, dest = map(
         Path, (repo, game, snapshot, localization, dest)
@@ -248,6 +253,9 @@ def export_texts(
                 entry.translation = previous.translation
             else:
                 entry.translation = rendered
-            entry.stage, entry.context = previous.stage, text_context(previous.context)
+            entry.stage = previous.stage
+            entry.context = review_groups.render_text(
+                name, key, previous.context, project
+            )
             strings.append(entry)
         DataFile.write_json_strings(dest / name, strings)

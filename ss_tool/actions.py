@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 from uuid import uuid4
 
-from ss_tool import files, jars, stock, texts
+from ss_tool import files, jars, review_groups, stock, texts
 
 _REPO = Path(__file__).resolve().parents[1]
 _MARKER = 'starsector-core/starfarer.api.zip'
@@ -118,6 +118,12 @@ def _deliver(repo: Path, game: Path, command: str, work: Path, options: dict) ->
 def run(command: str, **options) -> int:
     repo = _REPO
     snapshot = repo / 'para_tranz/output'
+    if command == 'review-groups':
+        rows = review_groups.catalog(repo)
+        print('group\tfile\tkey')
+        for row in rows:
+            print(*row, sep='\t')
+        return 0
     if command == 'search':
         _search(snapshot, options['query'])
         return 0
@@ -162,13 +168,16 @@ def run(command: str, **options) -> int:
         with tempfile.TemporaryDirectory(prefix='ss-', dir=temp) as tmp:
             work = Path(tmp)
             if command == 'export':
+                project = options.get('project', review_groups.DEFAULT_PROJECT)
                 dest = work / 'snapshot'
                 jars.validate_jars(repo, snapshot, work / 'jars')
-                texts.export_texts(repo, game, snapshot, repo / 'localization', dest)
+                texts.export_texts(
+                    repo, game, snapshot, repo / 'localization', dest, project=project
+                )
                 for jar in jars.TRANSLATABLE:
                     name = jar.removesuffix('.jar') + '.json'
                     shutil.copy2(snapshot / name, dest / name)
-                jars.refresh_contexts(repo, dest, work / 'jars')
+                jars.refresh_contexts(repo, dest, work / 'jars', project=project)
                 target = (
                     options.get('output')
                     or repo / 'build' / f'export-{uuid4().hex[:8]}'
