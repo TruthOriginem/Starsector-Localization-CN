@@ -93,7 +93,7 @@
     {
         "key": "skill_data.csv#bulk_transport$description",
         "original": "You can no more escape the economy than you can escape gravity. It surrounds us, contains us, uplifts us. It bound the galaxy together once, and will again.",
-        "translation": "就像不能摆脱引力一样，人无法摆脱经济。经济包围着我们，容纳着我们。经济曾将银河联系在一起，也会再度如此。",
+        "translation": "就像不能摆脱引力一样，人无法摆脱经济。经济环绕着我们，包容着我们，托举着我们。经济曾将银河维系在一起，未来也必将再度如此。",
         "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n文件：skill_data.csv\n行：00041"
     },
@@ -114,7 +114,7 @@
     {
         "key": "skill_data.csv#carrier_group$description",
         "original": "The stats tell us they'll be evaporated in a wall of flak before a half dozen missions, but we still want to be 'em. Once they're in the cockpit they're the only ones of all of us who have control over their own destiny.",
-        "translation": "统计数据说他们会被防空弹幕全数蒸发，活不过六次出击任务。但是我们还是向往着成为他们中的一员。只要进了驾驶舱，他们才是舰队里唯一能完全掌握自己命运的人。",
+        "translation": "统计数据说，他们活不过六次出击任务就会被防空弹幕全数蒸发。但我们还是想成为他们中的一员。只要进了驾驶舱，他们才是舰队里唯一能完全掌握自己命运的人。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：skill_data.csv\n行：00019"
     },
@@ -136,7 +136,7 @@
         "key": "skill_data.csv#colony_management$description",
         "original": "Where there is life, that is the throne of God, and all that is good can be found there.",
         "translation": "凡有普罗众生，皆为神之宝座，一切良善，尽在其中。",
-        "stage": 1,
+        "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n文件：skill_data.csv\n行：00066"
     },
     {
@@ -157,7 +157,7 @@
         "key": "skill_data.csv#combat_endurance$description",
         "original": "Through calamity, the Fourteenth endured. \nThrough hegemony, the Domain endures. \nThrough duty, humanity shall endure.",
         "translation": "坚韧不拔，曾引导十四战群渡过灾难。\n坚持不懈，正引导霸主重建人之领。\n艰苦奋斗，将引导人类达成使命。",
-        "stage": 5,
+        "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n文件：skill_data.csv\n行：00003"
     },
     {
@@ -198,8 +198,8 @@
     {
         "key": "skill_data.csv#coordinated_maneuvers$description",
         "original": "Sir- incoming hostiles burning hard. Big ones. Count two. No, three. More... there's too many! High energy read. Contact in six.",
-        "translation": "长官，来袭的敌舰正在全速前进，有一艘 —— 两艘，不，三艘，还在增加... 他们数量太多了！高能读数确认，六秒后接敌。",
-        "stage": 1,
+        "translation": "长官，来袭的敌舰正在全速前进。大型目标 —— 两艘，不，三艘，还在增加... 他们数量太多了！高能读数确认，六秒后接敌。",
+        "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n文件：skill_data.csv\n行：00015"
     },
     {
@@ -234,7 +234,7 @@
         "key": "skill_data.csv#cybernetic_augmentation$author",
         "original": "\"Doctor\" Wyatt Cydonia (alias), COMSEC intercept",
         "translation": "Wyatt Cydonia \"医生\" (化名)，出自 COMSEC 截获的通讯内容",
-        "stage": 1,
+        "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n文件：skill_data.csv\n行：00033"
     },
     {
@@ -282,7 +282,7 @@
     {
         "key": "skill_data.csv#derelict_contingent$description",
         "original": "They think we're trash, the execs and admirals in their shiny starships. They threw us away the second it went bad. But it's us the Sector got built on and it's us that'll cut 'em down.",
-        "translation": "我们都是垃圾，闪亮星舰里的高管和上将们就是这么想的。我们随处可抛，只要形势不妙他们马上就会这么做。但我们才是这片星域的脊梁！站在上面的他们都是留着给我们去砍的！",
+        "translation": "我们都是垃圾，闪亮星舰里的高管和上将们就是这么想的。我们随处可抛，只要形势不妙他们马上就会这么做。但我们才是这片星域的脊梁！砍翻那帮混蛋的也只会是我们。",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：skill_data.csv\n行：00049"
     },
@@ -387,8 +387,8 @@
     {
         "key": "skill_data.csv#fighter_uplink$description",
         "original": "The fighter jocks spin legends around themselves, but they're just the tip of a spear which I alone command.",
-        "translation": "那些开战机的老粗总是吹嘘着他们的传奇，但他们只不过是我手中长矛的矛尖罢了。",
-        "stage": 5,
+        "translation": "那些开战机的老粗总是吹嘘着他们的传奇，但他们不过是长矛的矛尖罢了。而这一整柄长矛，由我一人执掌。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：skill_data.csv\n行：00018"
     },
     {
@@ -471,8 +471,8 @@
     {
         "key": "skill_data.csv#helmsmanship$description",
         "original": "It sings when you push the mix just right, like, [humming]. Everything is right in the world, from the stars down to your bones. Coming off a shift, it’s like I just woke up. [laughing] Words can't tell it.",
-        "translation": "燃料混合推得刚刚好的话，引擎就会唱出歌来，像这样 [轻哼]。浑然天成，万物合一。这样干上一班的感觉和刚睡醒一样舒服。[大笑] 这种感觉没法告诉你。",
-        "stage": 1,
+        "translation": "燃料混合推得刚刚好的话，引擎就会唱出歌来，像这样 [轻哼]。浑然天成，万物合一。这样干上一班的感觉和刚睡醒一样舒服。[大笑] 这种感觉真是说不出来。",
+        "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n文件：skill_data.csv\n行：00002"
     },
     {
@@ -513,7 +513,7 @@
     {
         "key": "skill_data.csv#hypercognition$description",
         "original": "A limitless machine given every datum, every human thought to combine and recombine into variants beyond count. Ask, and an appropriate answer is produced.\nYet I find myself not satisfied that being fooled proves such a grandiose proposition.",
-        "translation": "一台无限的机器，被赋予了所有数据、所有人之思想，用以无穷组合与再组合。只需提问，就可得到合适答案。\n然而，我发现自己并不满足于被愚弄地证明了一个如此宏大的命题。",
+        "translation": "一台无限的机器，被赋予了所有数据、所有人之思想，用以无穷组合与再组合。只需提问，就可得到合适答案。\n然而，我仍难以信服，仅仅是被蒙蔽便能证明如此宏大的命题。",
         "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n文件：skill_data.csv\n行：00057"
     },
@@ -555,8 +555,8 @@
     {
         "key": "skill_data.csv#industrial_planning$description",
         "original": "A barren but promising world well-situated to become the center of culture and industry of Magec. SIE models project vast investment in resource exploitation from Guayota’s Disk.",
-        "translation": "一个荒芜但具有潜力的星球，位置便于成为 Magec 的文化和工业中心，虚拟模型预计在开发 Guayota 吸积盘的资源上将需要大量投资。",
-        "stage": 1,
+        "translation": "一个荒芜但具有潜力的星球，位置优越，有望成为 Magec 的文化和工业中心。虚拟模型预计对于 Guayota 吸积盘的资源开发活动将吸引巨额投资。",
+        "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n文件：skill_data.csv\n行：00048"
     },
     {
@@ -618,7 +618,7 @@
     {
         "key": "skill_data.csv#navigation$description",
         "original": "Spend enough time out here and it becomes second nature. It's how I move when I dream. Not all of us get that. Lots do.",
-        "translation": "只要功夫给够了，这就能成为你的第二本能。我做梦的时候都能掌舵，即使不是每个人都有这样的天分，但大部分人能做到。",
+        "translation": "只要功夫给够了，这就能成为你的第二本能。我做梦的时候都能掌舵，即使不是每个人都有这样的天分，但能做到的也不少。",
         "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n文件：skill_data.csv\n行：00027"
     },
@@ -660,8 +660,8 @@
     {
         "key": "skill_data.csv#officer_management$description",
         "original": "The outlook was grim, so I promised the merc captains double combat bonus. With all the casualties I only had to pay out to half of them. Worked out fine.",
-        "translation": "作战形势严峻，我只好向佣兵船长们开出了双倍的作战报酬。结果伤亡惨重，我只用给剩下来的一半人付钱，还是挺划算的。",
-        "stage": 1,
+        "translation": "作战形势严峻，我只好向佣兵舰长们开出了双倍的作战报酬。结果伤亡惨重，我只需给剩下来的一半人付钱，还是挺划算的。",
+        "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n文件：skill_data.csv\n行：00021"
     },
     {
@@ -793,7 +793,7 @@
     {
         "key": "skill_data.csv#point_defense$description",
         "original": "Me, I don't take with them lasers and the like. Puts on a hell of a lightshow, ya'sure, but nothing stops incoming blips like the wall of DU from a good Vulcan matrix.",
-        "translation": "我？我对那种什么激光可不感冒。的确，乱七八糟的灯光秀是很好看啊，但真要挡住那些飞过来的 \"小亮点\" 的话，没有什么能比得上火神炮阵列的贫铀弹幕。",
+        "translation": "我？我对那种什么激光可不感冒。的确，乱七八糟的灯光秀是挺炫酷的，但真要挡住那些飞过来的小亮点的话，没有什么能比得上火神炮阵列打出的贫铀弹幕。",
         "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n文件：skill_data.csv\n行：00007"
     },
@@ -821,7 +821,7 @@
     {
         "key": "skill_data.csv#polarized_armor$name",
         "original": "Polarized Plating",
-        "translation": "极化装甲",
+        "translation": "极化镀层",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：skill_data.csv\n行：00045"
     },
@@ -1003,7 +1003,7 @@
     {
         "key": "skill_data.csv#support_doctrine$description",
         "original": "Not every cadet has talent, skill, or even two brain cells to rub together, but by hell and radiation they'll graduate with discipline.",
-        "translation": "不是每个学员都拥有出色的天赋或技能，有的脑子甚至还不怎么灵光，但倘若穿凿炼狱历尽辐射，他们终将在秩序与纪律下毕业。",
+        "translation": "有的学员没天分，有的没本事，有的甚至脑子都不怎么灵光。但冲着地狱和辐射发誓，他们毕业时都得给我学会什么叫令行禁止。",
         "stage": 5,
         "context": "版本：0.98.5a-RC10/v3\n文件：skill_data.csv\n行：00023"
     },

@@ -319,7 +319,7 @@
         "original": "Unidentified Vessel",
         "translation": "不明舰船",
         "stage": 5,
-        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00607"
+        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00607\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00282%3C%2Fa%3E\" target=\"_blank\">00282</a>"
     },
     {
         "key": "descriptions.csv#('aspect', 'SHIP')$text3",
@@ -354,13 +354,13 @@
         "original": "Unidentified Vessel",
         "translation": "不明舰船",
         "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00093"
+        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00093\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00282%3C%2Fa%3E\" target=\"_blank\">00282</a>"
     },
     {
         "key": "descriptions.csv#('assault_unit', 'SHIP')$text3",
         "original": "UNKNOWN ENTRY\n\nPlease register your Tri-Tachyon datapad to receive the latest news and updates.",
-        "translation": "",
-        "stage": 0,
+        "translation": "未知条目\n\n请注册您的速子科技数据平板以获得最新资讯与功能升级。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00093"
     },
     {
@@ -401,8 +401,8 @@
     {
         "key": "descriptions.csv#('asteroid_base', 'CUSTOM')$text1",
         "original": "This asteroid has been hollowed out, reinforced, and stabilized to provide a secure habitable volume.",
-        "translation": "",
-        "stage": 0,
+        "translation": "这颗小行星经过了挖空、加固和稳定处理，以提供一个安全的宜居空间。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00503"
     },
     {
@@ -2230,13 +2230,13 @@
         "original": "Unidentified Vessel",
         "translation": "不明舰船",
         "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00096"
+        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00096\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00282%3C%2Fa%3E\" target=\"_blank\">00282</a>"
     },
     {
         "key": "descriptions.csv#('fabricator_unit', 'SHIP')$text3",
         "original": "UNKNOWN ENTRY\n\nPlease register your Tri-Tachyon datapad to receive the latest news and updates.",
-        "translation": "",
-        "stage": 0,
+        "translation": "未知条目\n\n请注册您的速子科技数据平板以获得最新资讯与功能升级。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00096"
     },
     {
@@ -2251,7 +2251,7 @@
         "original": "Unidentified Vessel",
         "translation": "不明舰船",
         "stage": 5,
-        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00610"
+        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00610\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00282%3C%2Fa%3E\" target=\"_blank\">00282</a>"
     },
     {
         "key": "descriptions.csv#('facet', 'SHIP')$text3",
@@ -3147,13 +3147,13 @@
         "original": "Unidentified Vessel",
         "translation": "不明舰船",
         "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00094"
+        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00094\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00282%3C%2Fa%3E\" target=\"_blank\">00282</a>"
     },
     {
         "key": "descriptions.csv#('hive_unit', 'SHIP')$text3",
         "original": "UNKNOWN ENTRY\n\nPlease register your Tri-Tachyon datapad to receive the latest news and updates.",
-        "translation": "",
-        "stage": 0,
+        "translation": "未知条目\n\n请注册您的速子科技数据平板以获得最新资讯与功能升级。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00094"
     },
     {
@@ -3222,8 +3222,8 @@
     {
         "key": "descriptions.csv#('hurricane', 'WEAPON')$text1",
         "original": "Launches a missile that splits into multiple warheads on closing with the target. Especially devastating to enemies with their shields down.\n\nThe Hurricane is an old but reliable multiple-missile delivery system with an integrated targeting computer which provides hit solution as munitions are released. The second-stage sub-missile swarm features only enough fuel for short-range maneuvers to deliver a shaped charge warhead effective against enemy armor. These characteristics make the Hurricane a good kill-weapon, favored by gunnery officers against large, fluxed-out or poorly shielded targets.",
-        "translation": "能发射在接近目标时分裂成多个小型高爆弹头的导弹。可轻松重创那些失去护盾保护的大型舰船。\n\n飓风 MIRV 发射系统是扩张纪元末期所设计出的先进武器，旨在发射一种能投射多枚小型高爆制导弹头的动力运载舱。这些拥有锥形装药的小导弹不仅能有效破坏装甲，其内置的弹道计算机可确保所有弹头均可命中目标，且破坏力也足以威胁所有类型的舰船。而整合这些特点的飓风导弹使其成为了战场上闻风丧胆的杀戮利器，而炮手只会在接到彻底摧毁目标的命令时才会发射飓风 MIRV。",
-        "stage": 0,
+        "translation": "能发射在接近目标时分裂成多个小型高爆弹头的导弹。可轻松重创那些失去护盾保护的大型舰船。\n\n飓风 MIRV 是一种老旧但可靠的多导弹投放系统，配有集成瞄准计算机，可在弹药释放时进行命中解算。其二级子导弹群仅携带足够进行短程机动的燃料，用于投送可有效对抗敌方装甲的聚能装药弹头。这些特性使 飓风 MIRV 成为了战场上闻风丧胆的杀戮利器，深受炮术官青睐，常用于打击大型、幅能过载或护盾薄弱的目标。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00055"
     },
     {
@@ -4055,8 +4055,8 @@
     {
         "key": "descriptions.csv#('microburn', 'SHIP_SYSTEM')$text5",
         "original": "The ship's top speed is briefly increased to approximately {{600}} su/second.\n\nAfter system deactivation, residual plasma in the engine manifolds provides greatly increased maneuverability for several seconds.",
-        "translation": "舰船的最高航速在短时间内提高至大约 {{600}}。",
-        "stage": 0,
+        "translation": "舰船的最高航速在短时间内提高至大约 {{600}}。\n\n系统关闭后，引擎歧管中残留的等离子体会在数秒内大幅提高机动性。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00307"
     },
     {
@@ -4659,13 +4659,13 @@
         "original": "Unidentified Vessel",
         "translation": "不明舰船",
         "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00092"
+        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00092\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00282%3C%2Fa%3E\" target=\"_blank\">00282</a>"
     },
     {
         "key": "descriptions.csv#('overseer_unit', 'SHIP')$text3",
         "original": "UNKNOWN ENTRY\n\nPlease register your Tri-Tachyon datapad to receive the latest news and updates.",
-        "translation": "",
-        "stage": 0,
+        "translation": "未知条目\n\n请注册您的速子科技数据平板以获得最新资讯与功能升级。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00092"
     },
     {
@@ -4685,8 +4685,8 @@
     {
         "key": "descriptions.csv#('parts', 'RESOURCE')$text1",
         "original": "High-quality ship parts required to repair d-mods. While more valuable than supplies, these generally can not be sold for very much by a salvager as trust in parts of doubtful provenance is low. The cost of factory-made parts bearing a faction seal is another matter.",
-        "translation": "",
-        "stage": 0,
+        "translation": "修复 D-插件 所需的高质量舰船零件。其价值高于补给，但由于人们对来路不明的零件缺乏信任，打捞员通常无法将其卖出高价。由工厂生产且带有势力印章的零件，则往往价格颇高。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00178"
     },
     {
@@ -5007,8 +5007,8 @@
     {
         "key": "descriptions.csv#('planet_athulf', 'CUSTOM')$text3",
         "original": "Athulf is traditionally considered a personal possession of whoever happens to be the King of Fikenhild, and offers important income for a King who is not otherwise wealthy. Court dress is extravagant and the noblesse oblige of kingship is demanding. The subjects of Athulf also form an important core of support. Treated well, they offer a strong voting block to the sitting King. But when strikes and riots ravage the rich mines of Athulf, it is understood to be a clear sign that Westernesse shall soon choose a new King.",
-        "translation": "Athulf 自古以来都被认为是 Fikenhild 国王的私人财产，如果某一任国王恰好不善于敛财，那么此地将成为此人的重要收入来源。奢靡的宫廷服饰暗示着此地王权应尽的贵族义务，Athulf 的臣民们也自发地构成了一股重要的支持力量，来为善待他们的当权国王提供选举票数。但合久必分，当罢工与暴乱打破 Athulf 的平静，这就意味着 Westernesse 星系将很快迎来新王的登基。",
-        "stage": 0,
+        "translation": "Athulf 自古以来都被认为是 Fikenhild 国王的私人财产，对于除此之外并不富裕的国王而言，此地将成为此人的重要收入来源。宫廷服饰极为奢华，而王位所伴随的贵族义务也颇为沉重。Athulf 的臣民们也是一股重要的支持力量，若能善待他们，他们便会为现任国王提供强有力的票仓。但当罢工与暴乱打破 Athulf 的平静，这就意味着 Westernesse 星系很快就要另选新王。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00514"
     },
     {
@@ -5378,15 +5378,15 @@
     {
         "key": "descriptions.csv#('planet_horn', 'CUSTOM')$text1",
         "original": "A supermassive terrestrial world, the crushingly high gravity of Horn prevents both human habitation and economical resource extraction. There is little desirable anyway on this world of violent quakes, massive slumbering calderas, and endless ash plains pock-marked by meteor impacts.",
-        "translation": "拥有超大质量的岩质行星，其压垮一切的极高重力使得 Horn 几乎完全不适合殖民和开展盈利性资源开采作业。频繁的剧烈地震与大量可随时爆发的火山，更是让这颗布满陨石坑的灰烬星球化为毫无利益可取的炼狱。",
-        "stage": 0,
+        "translation": "拥有超大质量的岩质行星，其压垮一切的极高重力使得 Horn 几乎完全不适合殖民和开展盈利性资源开采作业。这颗星球上毫无令人向往之物，这里只有剧烈的地震、巨大的休眠破火山口，以及布满陨石撞击坑的无尽火山灰平原。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00513"
     },
     {
         "key": "descriptions.csv#('planet_ilm', 'CUSTOM')$text1",
         "original": "No matter who rules Mazalot, there is money to be made on Ilm in the factories and on the ice-fields whose exports feed capital into this poor system. The youth of Mazalot come here to work and send their paychecks home. Many stray from the path of Ludd. In spite of this, Ilm manages to avoid purges and war because no matter who rules on Mazalot, there is money to be made on Ilm.",
-        "translation": "无论谁统治着 Mazalot ，他们都会利用 Ilm 的冰原和生产设施大赚特赚，并为贫穷的 Zagan 星系不分昼夜地注入资本的力量。大批来自 Mazalot 的青年受此地吸引并来此工作，将他们的薪水寄给远在天边的家人，且多数将最终在他们的卢德修业之道上误入歧途。秉承着这种精神，当地政府避开了多次的围剿和战乱，毕竟无论是谁统治着 Mazalot，位于 Ilm 的设施都大有赚头。",
-        "stage": 0,
+        "translation": "无论谁统治着 Mazalot，Ilm 的冰原和生产设施总是有钱可赚，并为贫穷的 Zagan 星系不分昼夜地注入资本的力量。大批来自 Mazalot 的青年受此地吸引并来此工作，将他们的薪水寄给远在天边的家人。许多人就此在他们的卢德修业之道上误入歧途。秉承着这种精神，当地政府避开了多次的围剿和战乱，毕竟无论是谁统治着 Mazalot，Ilm 永远有钱可赚。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00508"
     },
     {
@@ -6631,8 +6631,8 @@
     {
         "key": "descriptions.csv#('rocky_ice', 'PLANET')$text1",
         "original": "A frozen world of methane and ammonia. Water-ice is as hard as rock and may be found in mountainous outcroppings and boulders. A thin atmosphere of volatiles may form only to freeze again in a long, lonely cycle. Most craters are filled in as this \"snow\" is deposited over the aeons.",
-        "translation": "由甲烷、氨所组成的冰冻行星，如岩石般坚硬的冰川随处可见。被阳光照射的冰川会缓慢释放出稀薄的大气，而暗面则只能沉寂于寒冷之中。绝大部分陨石坑都随着时间推移被 \"雪\" 填平。",
-        "stage": 0,
+        "translation": "由甲烷、氨所组成的冰冻行星。如岩石般坚硬的冰川随处可见。挥发物有时会形成稀薄的大气，却又会在漫长而孤寂的周期中再度冻结。绝大部分陨石坑都随着亿万年的不断沉积而被 \"雪\" 填平。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00268"
     },
     {
@@ -6997,7 +6997,7 @@
         "original": "Unidentified Vessel",
         "translation": "不明舰船",
         "stage": 5,
-        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00608"
+        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00608\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00282%3C%2Fa%3E\" target=\"_blank\">00282</a>"
     },
     {
         "key": "descriptions.csv#('shard_left', 'SHIP')$text3",
@@ -7018,7 +7018,7 @@
         "original": "Unidentified Vessel",
         "translation": "不明舰船",
         "stage": 5,
-        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00609"
+        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00609\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00282%3C%2Fa%3E\" target=\"_blank\">00282</a>"
     },
     {
         "key": "descriptions.csv#('shard_right', 'SHIP')$text3",
@@ -7031,7 +7031,7 @@
         "key": "descriptions.csv#('shepherd', 'SHIP')$text1",
         "original": "The Ko Combine r450 \"Shepherd\" sets the standard for civilian drone tenders with unmatched reliability, low cost, and internal volume given to crew comfort. A wildly popular combat modification package has been assembled by various survivalist and pirate groups, the \"HK\" mod, which consists of specifications to up-armor the hull for combat and supercharge factory-spec systems for greater burst speed and weapon function. Even modified, the Shepherd is fragile, so as in civilian life it relies on a swarm of “Borer” utility drones to do its work.\n\nThe \"Borer\" is built on a hardy, maneuverable semi-autonomous drone chassis with shielding suitable for hazardous operations in which high radiation or physical impacts may be expected. Commonly used in mining applications, they have also found use in salvage, ordnance disposal, and even fission meltdown clean-up. The HK mod package gives specifications for altering the primary cutting beam's focus and patches the rudimentary AI with crude tactical algorithms pirated from obsolete Domain Colonial Garrison drone software. Appendices of the mod package recommend caution when employing HK-modified drones in non-combat situations.",
         "translation": "Ko 联合实业 的 R450 \"牧羊人\" 凭借其可靠性能，低成本以及舒适乘坐空间，成为了民用无人机补给舰的典范之作。而各类生存主义者或海盗团伙随后拼凑出了一套广受欢迎的战斗改装模组用以安装到该类舰船上，这种名为 \"HK\" 的模组不仅提供了可靠的额外装甲，且加装了能提高舰船速度与武器效果的超频装置。可即使经过改装，该舰依然非常脆弱，所以就像作为民用舰船的日子那样，它一般依靠实用的螟蜂无人机来代为完成工作。\n\n\"螟蜂\" 无人机是基于结实且易操作的半自动无人机的基础框架上改进而成，配备了能在高辐射危险环境下进行工作的外部涂层，常用作于采矿作业、打捞、排爆、甚至是清理核心熔毁。为其安装的 HK 模组不仅提高了切割激光器的聚焦程度，还用仿自于 人之领殖民地驻军 的无人机战术软件将其基础 AI 进行升级。要注意的是，这种模组的附件特别标注了在非战斗情况下使用进行过 HK 模组升级的无人机需要格外慎重。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00395"
     },
     {
@@ -7142,8 +7142,8 @@
     {
         "key": "descriptions.csv#('shrouded_eye', 'SHIP')$text3",
         "original": "UNKNOWN ENTRY\n\nPlease register your Tri-Tachyon datapad to receive the latest news and updates.",
-        "translation": "",
-        "stage": 0,
+        "translation": "未知条目\n\n请注册您的速子科技数据平板以获得最新资讯与功能升级。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00614"
     },
     {
@@ -7163,8 +7163,8 @@
     {
         "key": "descriptions.csv#('shrouded_maelstrom', 'SHIP')$text3",
         "original": "UNKNOWN ENTRY\n\nPlease register your Tri-Tachyon datapad to receive the latest news and updates.",
-        "translation": "",
-        "stage": 0,
+        "translation": "未知条目\n\n请注册您的速子科技数据平板以获得最新资讯与功能升级。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00615"
     },
     {
@@ -7184,8 +7184,8 @@
     {
         "key": "descriptions.csv#('shrouded_maw', 'SHIP')$text3",
         "original": "UNKNOWN ENTRY\n\nPlease register your Tri-Tachyon datapad to receive the latest news and updates.",
-        "translation": "",
-        "stage": 0,
+        "translation": "未知条目\n\n请注册您的速子科技数据平板以获得最新资讯与功能升级。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00616"
     },
     {
@@ -7205,8 +7205,8 @@
     {
         "key": "descriptions.csv#('shrouded_tendril', 'SHIP')$text3",
         "original": "UNKNOWN ENTRY\n\nPlease register your Tri-Tachyon datapad to receive the latest news and updates.",
-        "translation": "",
-        "stage": 0,
+        "translation": "未知条目\n\n请注册您的速子科技数据平板以获得最新资讯与功能升级。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00613"
     },
     {
@@ -7226,8 +7226,8 @@
     {
         "key": "descriptions.csv#('shrouded_vortex', 'SHIP')$text3",
         "original": "UNKNOWN ENTRY\n\nPlease register your Tri-Tachyon datapad to receive the latest news and updates.",
-        "translation": "",
-        "stage": 0,
+        "translation": "未知条目\n\n请注册您的速子科技数据平板以获得最新资讯与功能升级。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00612"
     },
     {
@@ -7296,8 +7296,8 @@
     {
         "key": "descriptions.csv#('sindrian_diktat', 'FACTION')$text1",
         "original": "The Sindrian Diktat is a polity founded in a relatively recent Hegemony military intervention in the Askonia system led by Admiral Philip Andrada, formerly of the Hegemony Navy.\n\nAndrada's Hegemony psych profile describes him as \"intelligent, charismatic, yet prone to narcissistic excess\".\n\nIn his words, the Diktat was \"formed in the crucible of the Askonia Crisis and with it a new people: a race of humans with emboldened spirit and clarity of purpose; stronger, possessing the will and determination to overcome the divisions and petty parliamentary politics that bred only chaos when tested by the collapse of the Gate System.\" It is considered by the Sector at large to be a military dictatorship.",
-        "translation": "辛达强权 是一个最近因 霸主 军事介入 Askonia 星系而产生的政治团体。那次干预由前 霸主 海军上将 Philip Andrada 所领导。他在 霸主 心理档案中的记录是 \"机智而富有领导力，但有过于自恋的倾向\"。按照他的说法，辛达强权 \"于 Askonia 危机的磨炼中崛起，新一代人民昂扬奋发、英勇无畏、目标清晰、意志坚定、团结一心，足以克服大崩塌所带来的危机，将那些只会造成混乱的短视星际议会政治扫入历史的角落。\" 但整个星域的人们认为，他们不过只是个想在乱世获取利益的军事独裁政体。",
-        "stage": 0,
+        "translation": "辛达强权 是在 霸主 不久前对 Askonia 星系的一次军事干预中建立的政权。领导此次干预的是曾效力于 霸主海军 的 Philip Andrada 海军上将。\n\n霸主 为 Andrada 建立的心理档案称其为 \"机智且富有个人魅力，但有过于自恋的倾向\"。\n\n按照他的说法，辛达强权 \"于 Askonia 危机的磨炼中崛起，新一代人民昂扬奋发、英勇无畏、目标清晰、意志坚定、团结一心，足以克服大崩塌所带来的危机，将那些只会造成混乱的短视星际议会政治扫入历史的角落。\" 但星域各界普遍认为，他们充其量只是个军事独裁政体。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00400"
     },
     {
@@ -7312,13 +7312,13 @@
         "original": "Unidentified Vessel",
         "translation": "不明舰船",
         "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00091"
+        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00091\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00282%3C%2Fa%3E\" target=\"_blank\">00282</a>"
     },
     {
         "key": "descriptions.csv#('skirmish_unit', 'SHIP')$text3",
         "original": "UNKNOWN ENTRY\n\nPlease register your Tri-Tachyon datapad to receive the latest news and updates.",
-        "translation": "",
-        "stage": 0,
+        "translation": "未知条目\n\n请注册您的速子科技数据平板以获得最新资讯与功能升级。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00091"
     },
     {
@@ -7366,8 +7366,8 @@
     {
         "key": "descriptions.csv#('squall', 'WEAPON')$text1",
         "original": "Medium-range anti-shield missiles intended to be used in the opening round of a combat encounter to disable the shields of an unwary opponent, opening up an opportunity for high-damage anti-armor projectiles to be deployed in the immediate aftermath of the Squall salvo.\n\nInterchangeable missile pods were designed to allow for ease of rapid reloading of the impressive 20-shot Squall salvo, but the high mass of the pods and finicky mechanicals of the missile autoloaders make the process unwieldy; the reload-timing falls somewhat below the original Domain Armada specifications. Nonetheless, the Squall is a terrifying weapon system when deployed against shield-reliant combatants as it forces a captain with insufficient point defense system to deactivate their shields or submit to high shield flux which may lead to overload. ",
-        "translation": "这种中程反护盾导弹旨在战斗开幕阶段，迅速瓦解那些处在开阔区域内的敌舰护盾。它能在暴风骤雨般的打击后，为紧随而来的反装甲火炮弹幕提供重创目标的机会。\n\n其独特的弹药供给系统能像换弹夹般迅速更换装载有 20 枚风暴火箭弹的弹药舱。但高度复杂的弹药舱与娇气的自动装弹机让这一重装过程的失败率非常之高，因此为提高稳定性，而导致它的上弹开火等流程的所需时间高于 人之领 海军的基本要求。尽管如此，暴风 MLRS 仍是一种可怕的武器系统，能够有效应对过于依赖护盾的载体，并逼迫未配备足够点防武器的舰长们做出艰难抉择，是关闭护盾来承受反装甲弹幕的打击，还是持续承受高压火力直至反应堆过载。",
-        "stage": 0,
+        "translation": "这种中程反护盾导弹旨在战斗开幕阶段，迅速瓦解那些处在开阔区域内的敌舰护盾。它能在暴风骤雨般的打击后，为紧随而来的反装甲火炮弹幕提供重创目标的机会。\n\n其独特的弹药供给系统能像换弹夹般迅速更换装载有 20 枚风暴火箭弹的弹药舱。但发射舱过于沉重，导弹自动装填机的机械装置又十分娇气，导致装填过程颇为繁琐，它的上弹开火等流程的所需时间高于 人之领 海军的基本要求。尽管如此，暴风 MLRS 仍是一种可怕的武器系统，能够有效应对过于依赖护盾的载体，并逼迫未配备足够点防武器的舰长们做出艰难抉择，是关闭护盾来承受反装甲弹幕的打击，还是持续承受高压火力直至反应堆过载。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00474"
     },
     {
@@ -7389,13 +7389,13 @@
         "original": "Unidentified Vessel",
         "translation": "不明舰船",
         "stage": 1,
-        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00095"
+        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00095\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00282%3C%2Fa%3E\" target=\"_blank\">00282</a>"
     },
     {
         "key": "descriptions.csv#('standoff_unit', 'SHIP')$text3",
         "original": "UNKNOWN ENTRY\n\nPlease register your Tri-Tachyon datapad to receive the latest news and updates.",
-        "translation": "",
-        "stage": 0,
+        "translation": "未知条目\n\n请注册您的速子科技数据平板以获得最新资讯与功能升级。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00095"
     },
     {
@@ -7744,8 +7744,8 @@
     {
         "key": "descriptions.csv#('station_laicaille', 'CUSTOM')$text1",
         "original": "Just another space habitat in the path of Warlord Leonis' conquests, Laicaille was seen, conquered, then left in the grip of a loyal lieutenant. That short-lived rule was overturned by an admittedly less fearsome pirate king backed by the Mayasurian Navy. This won a long-standing admiration for the polity of Mayasura which led to Laicaille being an early, loud, and tiny supporter of the formation of the Persean League.",
-        "translation": "作为知名军阀 Leonis 在本星系的征服之路上的另一目标，Laicaille 很快被盯上并沦陷，Leonis 将此地交给了他忠实的中尉管理并迅速离开。在一场 英仙座联盟 与 卢德教会 的边境冲突中，那位短命的统治者被由 Kazeron 无敌舰队支持的海盗王所推翻。那个海盗王很快成为了 英仙座联盟 的新晋成员，也使得 Laicaille 成为了联盟在本星系力量中合法的一部分。",
-        "stage": 0,
+        "translation": "作为知名军阀 Leonis 在本星系的征服之路上的另一目标，Laicaille 很快被盯上并沦陷，Leonis 将此地交给了他忠实的中尉管理并迅速离开。那段短命的统治很快被由 Kazeron 无敌舰队支持的另一名相对拟人的海盗王所推翻。此举为 Mayasura 政权赢得了 Laicaille 民众长久以来的敬仰，也使得 Laicaille 成为了英仙座联盟成立时一名渺小但呼声响亮的早期支持者。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00532"
     },
     {
@@ -8178,8 +8178,8 @@
     {
         "key": "descriptions.csv#('tempest', 'SHIP')$text1",
         "original": "An asymmetric, advanced, and relatively recent design, the Tempest-class is the quintessential attack frigate - fast, deadly and difficult to destroy.",
-        "translation": "在扩张纪元末期设计出的先进且不对称的护卫舰。暴雨-级 具备攻击护卫舰所应拥有的精髓：高速、致命、难以摧毁。",
-        "stage": 0,
+        "translation": "在相对近期才设计出的先进且不对称的护卫舰。暴雨-级 具备攻击护卫舰所应拥有的精髓：高速、致命、难以摧毁。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00139"
     },
     {
@@ -8278,7 +8278,7 @@
         "original": "Unidentified Vessel",
         "translation": "不明舰船",
         "stage": 5,
-        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00611"
+        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00611\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00282%3C%2Fa%3E\" target=\"_blank\">00282</a>"
     },
     {
         "key": "descriptions.csv#('tesseract', 'SHIP')$text3",
@@ -8360,8 +8360,8 @@
     {
         "key": "descriptions.csv#('tundra', 'PLANET')$text1",
         "original": "A terran-extreme variant world with a nitrogen-oxygen atmosphere maintained by a relatively subdued biosphere that exists largely within the oceans that undergo periodic freeze-thaw cycles. The surface is very cold indeed, but it is human-viable if precautions are observed. Carbon dioxide may freeze out of the atmosphere at the poles during the local winter.",
-        "translation": "拥有极端环境的类地行星，其氮氧大气层由一个主要存在于周期性解冻的海洋中的脆弱生物圈维持。这颗行星的表面温度非常低，一旦到达冬季，两极大气层中的二氧化碳甚至会凝固，但如果有足够的预防措施，这里仍能被视为适宜人类居住。",
-        "stage": 0,
+        "translation": "拥有极端环境的类地行星，其氮氧大气层由一个主要存在于周期性地结冰和解冻的海洋中的脆弱生物圈维持。这颗行星的表面温度非常低，一旦到达冬季，两极大气层中的二氧化碳甚至会凝固，但如果有足够的预防措施，这里仍能被视为适宜人类居住。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00248"
     },
     {
@@ -8726,7 +8726,7 @@
         "original": "Unidentified Vessel",
         "translation": "不明舰船",
         "stage": 5,
-        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00176"
+        "context": "版本：0.98.5a-RC10/v3\n文件：descriptions.csv\n行：00176\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00282%3C%2Fa%3E\" target=\"_blank\">00282</a>"
     },
     {
         "key": "descriptions.csv#('ziggurat', 'SHIP')$text3",
