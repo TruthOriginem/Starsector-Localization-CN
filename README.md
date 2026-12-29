@@ -6,8 +6,7 @@
 
 ## 下载汉化
 
-**0.98.5a-RC10** 的汉化包发布信息请以[远星论坛](https://www.fossic.org/)公告为准。旧版 [0.98a-RC8 中文汉化包](https://www.fossic.org/thread-19430-1-1.html) 仅适用于对应版本，请勿用于 RC10。
-安装前请核对游戏版本并备份配置，按发布帖说明操作。不要用 GitHub 源码压缩包直接覆盖游戏目录。
+汉化包下载和安装说明请查看[远星论坛](https://www.fossic.org/)的发布帖。安装前请核对游戏版本并备份配置。不要将 GitHub 源码压缩包直接覆盖到游戏目录。
 
 ## 参与汉化
 
@@ -15,10 +14,6 @@
 申请入群时**请注明你的来历和英语水平**，英语水平需达到 **CET6** 或更高。
 
 申请通过后，请参照[翻译指南](docs/paratranz/tut_translator.md)在 ParaTranz 上参与翻译。只翻译上下文首行为 `版本：0.98.5a-RC10/v3` 的词条。看到「关联词条组」时，点击五位编号即可查看同组词条，一起核对译法。
-
-## 历史版本
-
-[标签 `0.98`](https://github.com/TruthOriginem/Starsector-Localization-CN/tree/0.98) 保留了 0.98a-RC8 的主线源码。0.98 和 0.97 的历史分支分别归档于 `legacy-098-*` 和 `legacy-097-*`。
 
 ## 维护工具（Windows）
 
@@ -40,7 +35,7 @@ uv run --locked ss search 'Unknown Location'
 | `uv run ss export` | 从本地汉化文本和快照生成独立导出目录，不上传。 |
 | `uv run ss extract --key '完整 Jar 键'` | 从已审核的映射提取状态 0 空译，不上传。单键默认写入本地快照；多个键须在 `--key` 后一起列出，并用 `--output` 指定新目录。 |
 | `uv run ss sync` | 下载并校验词条，更新工作区快照和汉化文本。`--project ID` 核对配置并只用新导出；`--from-dir PATH` 从本地同步，同样会写工作区。 |
-| `uv run ss entries add` / `delete` | 仅供已切换到目标版本的项目日常补词或清理误建空项。预览也会读取平台，须先获授权，确认后才写入。 |
+| `uv run ss entries add` / `delete` | 用于当前版本的日常补词或清理误建空项。预览也会读取平台，须先获授权，确认后才写入。 |
 | `uv run ss build` | 用干净检出的当前提交和原版重新构建，输出到 `build/`。 |
 | `uv run ss package` | 自动构建，默认在 `dist/` 生成三种字体的独立 EXE 和 ZIP；`--full` 单独生成含游戏的完整包。 |
 

@@ -1,8 +1,10 @@
 # AGENTS.md
 
-《远行星号》中文汉化项目。发布与参与方式见 [README](README.md)，工具目标版本见 [GAME_VERSION](para_tranz/version.py)。版本迁移决策见 [#113](https://github.com/TruthOriginem/Starsector-Localization-CN/issues/113) 及其子任务中。
+《远行星号》中文汉化项目。发布与参与方式见 [README](README.md)，工具目标版本见 [GAME_VERSION](para_tranz/version.py)。
 
 **当前版本边界：** `ss`、正式快照和汉化文本均对应 0.98.5a-RC10，词条格式为 v3。仅使用正式项目 3489 的导出更新快照。
+
+文档只说明当前版本的行为、操作和约束。更新时直接修订对应段落，版本变迁和变更记录留在 Issue、PR 或提交历史中。
 
 ## 工作区与命令
 
@@ -18,7 +20,7 @@
 
 - [正式项目 3489](https://paratranz.cn/projects/3489) 和演练项目 `21794` 分开操作。平台读写均须明确授权，包括 `entries` 预览。写入前备份，更新使用安全增量模式，保留沿用词条的 ID、历史和评论。新词条交管理员确认；`entries` 仅处理日常补词和已确认误建的空项。
 - 清理 ParaTranz 时，只有旧版本才适用的词条暂留平台，注明最后适用版本，不进有效快照。当前版本确认不需要的词条（含开发、调试选项和日志专用文本）从提取范围、快照和平台直接删除，不用隐藏或退役标记代替删除。逐项核对用途、文件、完整键和平台 ID，按 ID 删除后回读核验。Jar 稳定编号仍永久退役。
-- 正式迁移按[人工迁移手册](docs/paratranz/migration.md)执行，读取、导出、写入、评论和恢复均只用 `jnxyp-agent`。不得复用演练项目的文件 ID、词条 ID 或回执。仅署名或贡献统计变化不阻塞；旧历史或评论缺失、错位或无法核实时停止。
+- 正式迁移按[人工迁移手册](docs/paratranz/migration.md)执行，读取、导出、写入、评论和恢复均只用 `jnxyp-agent`。不得复用演练项目的文件 ID、词条 ID 或回执。仅署名或贡献统计变化不阻塞；词条历史或评论缺失、错位或无法核实时停止。
 - 所有有效词条都要校验。状态 0 保留草稿，生成时使用目标版本原文；非空草稿命中不可拆分的联审组时整组回退。其他状态的非空译文照用。空译仅在状态 1、5 写入空串，其余回退原文。
 - 非 Jar 提取见 [映射配置](para_tranz/para_tranz_map.json)。Jar 编号、绑定与联审见 [v3 校验](para_tranz/jar_v3/README.md)。补映射前核实原版调用路径、用途、同文不同位置及非显示引用，不能只凭常量号或同文决定写入。
 
@@ -27,7 +29,7 @@
 - 在干净检出运行 `uv run ss build` 或 `uv run ss package`，均从源码构建，不自动同步。上游更新或 rebase 后，即使无冲突或仅版本号变化，也须重新执行[完整 Jar 管线](jar_pre_processing/README.md)并核对结果。独立补丁分支按对应构建说明执行。
 - 禁止手动合并 Jar、替换或移植 `.class` / ZIP 条目、拼接或沿用任一侧旧 Jar。先解决源码、配置和映射冲突，再重新生成。
 - `fonts/` 存放字体素材，`packaging/` 存放安装器和原版清单。同一提交用 `--font` 选择 `lantinghei`、`simsong`、`zongyi`，默认 `all`。包内 `branch` 分别为 `master`、`font-simsong`、`font-zongyi`，无需切换分支。
-- 日常开发以 `master` 为基线。`0.98` 标签保留旧版主线。`legacy-097-*` 和 `legacy-098-*` 仅供存档，除非用户明确点名，批量操作均排除这些分支。
+- 日常开发以 `master` 为基线。`legacy-097-*` 和 `legacy-098-*` 仅供存档，除非用户明确点名，批量操作均排除这些分支。
 
 ## 离线检查
 
