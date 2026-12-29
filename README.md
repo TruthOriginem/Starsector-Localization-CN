@@ -1,33 +1,29 @@
 # Starsector-Localization-CN
 
-本项目为《远行星号》游戏的中文翻译项目。
+《远行星号》中文汉化项目已完成 **0.98.5a-RC10** 迁移。主分支 `master` 和 [ParaTranz 正式项目](https://paratranz.cn/projects/3489) 均已切换到该版本，翻译和校对工作仍在继续。
 
-当前发布版本为 **0.98a-RC8**。[0.98.5a-RC10 迁移进度与决策见 #113](https://github.com/TruthOriginem/Starsector-Localization-CN/issues/113)。
+[参与汉化](#参与汉化) · [翻译指南](docs/paratranz/tut_translator.md) · [译文格式规范](docs/paratranz/format_standard.md) · [术语参考表](https://paratranz.cn/projects/3489/terms)
 
 ## 下载汉化
 
-请到远星论坛下载 [0.98a-RC8 中文汉化包](https://www.fossic.org/thread-19430-1-1.html)，按发布帖说明安装。
-请先核对游戏版本并备份配置。仓库源码压缩包不是安装包，不能直接覆盖游戏目录。
+**0.98.5a-RC10** 的汉化包发布信息请以[远星论坛](https://www.fossic.org/)公告为准。旧版 [0.98a-RC8 中文汉化包](https://www.fossic.org/thread-19430-1-1.html) 仅适用于对应版本，请勿用于 RC10。
+安装前请核对游戏版本并备份配置，按发布帖说明操作。不要用 GitHub 源码压缩包直接覆盖游戏目录。
 
 ## 参与汉化
 
-如果想参与汉化或者想为汉化提出意见和建议，请通过 QQ 553816216 添加 **议长**的好友，或者申请加入 QQ 群 **788249918 汉化顾问团**，然后才申请加入本项目。
+想参与翻译或提出建议，请先添加 **议长** 为 QQ 好友（553816216），或申请加入 QQ 群 **788249918 汉化顾问团**，再申请加入 ParaTranz 项目。
 申请入群时**请注明你的来历和英语水平**，英语水平需达到 **CET6** 或更高。
 
-申请通过后，请参照[翻译指南](docs/paratranz/tut_translator.md)在 ParaTranz 上参与翻译。
+申请通过后，请参照[翻译指南](docs/paratranz/tut_translator.md)在 ParaTranz 上参与翻译。只翻译上下文首行为 `版本：0.98.5a-RC10/v3` 的词条。看到「关联词条组」时，点击五位编号即可查看同组词条，一起核对译法。
 
-## 译文格式规范
+## 历史版本
 
-请参见[远行星号译文格式规范](docs/paratranz/format_standard.md)
-
-## 译名表
-
-请参见[远行星号术语参考表](https://paratranz.cn/projects/3489/terms)
+[标签 `0.98`](https://github.com/TruthOriginem/Starsector-Localization-CN/tree/0.98) 保留了 0.98a-RC8 的主线源码。旧版字体和启动优化分支归档于 `legacy-098-*`，0.97 分支归档于 `legacy-097-*`。迁移记录见 [#113](https://github.com/TruthOriginem/Starsector-Localization-CN/issues/113)。
 
 ## 维护工具（Windows）
 
-在仓库根目录使用 uv 和 Python 3.14。本分支的 `ss`、正式词条快照和汉化文本均对应 **0.98.5a-RC10**。`ss` 不能用于安装上面的 RC8 发布包。同步正式快照时只使用 ParaTranz 项目 `3489` 的导出。
-交互终端运行 `uv run ss` 打开中文菜单；脚本请直接指定子命令。
+日常维护以 `master` 为基线。三种字体均从同一提交构建，用 `--font` 选择，无需切换分支。正式快照只使用 ParaTranz 项目 `3489` 的导出。
+在仓库根目录使用 uv 和 Python 3.14。交互终端运行 `uv run ss` 打开中文菜单；脚本请直接指定子命令。
 
 ```powershell
 uv sync --locked

@@ -2,7 +2,7 @@ name: Packaging checks
 
 on:
   push:
-    branches-ignore: [legacy-097-miko, legacy-097-miko-j23]
+    branches-ignore: ['legacy-097-*', 'legacy-098-*']
     paths:
       - 'pyproject.toml'
       - 'uv.lock'
@@ -17,7 +17,7 @@ on:
       - 'localization/localization_version.json'
       - '.github/workflows/packaging-check.yml'
   pull_request:
-    branches-ignore: [legacy-097-miko, legacy-097-miko-j23]
+    branches-ignore: ['legacy-097-*', 'legacy-098-*']
     paths:
       - 'pyproject.toml'
       - 'uv.lock'

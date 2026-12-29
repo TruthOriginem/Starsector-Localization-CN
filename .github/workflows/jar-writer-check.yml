@@ -2,10 +2,10 @@ name: Jar writer checks
 
 on:
   push:
-    branches-ignore: [legacy-097-miko, legacy-097-miko-j23]
+    branches-ignore: ['legacy-097-*', 'legacy-098-*']
     paths: ['jar_pre_processing/**', '.github/workflows/jar-writer-check.yml']
   pull_request:
-    branches-ignore: [legacy-097-miko, legacy-097-miko-j23]
+    branches-ignore: ['legacy-097-*', 'legacy-098-*']
     paths: ['jar_pre_processing/**', '.github/workflows/jar-writer-check.yml']
 
 permissions:

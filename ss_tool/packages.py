@@ -12,6 +12,7 @@ from pathlib import Path
 from ss_tool import installer, package_zip
 from ss_tool.stock import GAME_VERSION
 
+# 包内 branch 字段用于区分字体，不对应 Git 分支。
 _BRANCHES = {'lantinghei': 'master', 'simsong': 'font-simsong', 'zongyi': 'font-zongyi'}
 _README = (
     '独立汉化 ZIP 安装说明\r\n'
