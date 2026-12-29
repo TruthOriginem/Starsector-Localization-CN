@@ -2,7 +2,7 @@ name: ParaTranz checks
 
 on:
   push:
-    branches-ignore: [legacy-097-miko, legacy-097-miko-j23]
+    branches-ignore: ['legacy-097-*', 'legacy-098-*']
     paths:
       - 'ss_tool/**'
       - 'tests/**'
@@ -17,7 +17,7 @@ on:
       - '.gitmodules'
       - '.github/workflows/paratranz-check.yml'
   pull_request:
-    branches-ignore: [legacy-097-miko, legacy-097-miko-j23]
+    branches-ignore: ['legacy-097-*', 'legacy-098-*']
     paths:
       - 'ss_tool/**'
       - 'tests/**'
