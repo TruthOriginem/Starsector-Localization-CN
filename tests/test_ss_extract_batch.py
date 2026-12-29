@@ -35,6 +35,12 @@ class ExtractBatchTests(unittest.TestCase):
         self.before = _contents(self.snapshot)
         self.enterContext(patch.object(actions, '_REPO', self.repo))
         self.enterContext(
+            patch(
+                'ss_tool.review_groups.registry',
+                return_value={'api:example': '00001', 'obf:example': '00002'},
+            )
+        )
+        self.enterContext(
             patch.object(actions.stock, 'resolve_game_root', return_value=self.game)
         )
         self.enterContext(patch.object(actions, '_verify'))
@@ -115,6 +121,13 @@ class ExtractBatchTests(unittest.TestCase):
                 )
                 self.assertTrue(row['context'].startswith(CONTEXT_HEADER + '\n'))
                 self.assertIn('Example.render', row['context'])
+                self.assertEqual(
+                    '关联词条组：' in row['context'], row['key'].endswith('#000002')
+                )
+
+                if row['key'].endswith('#000002'):
+                    number = '00001' if path.stem == 'starfarer.api' else '00002'
+                    self.assertTrue(row['context'].endswith(f'>{number}</a>'))
 
     def test_reject_invalid_existing_duplicate_and_unlisted_keys(self):
         for key, message in [

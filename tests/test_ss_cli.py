@@ -56,6 +56,12 @@ class CliTests(unittest.TestCase):
             ),
             (['sync', '--from-dir', 'snapshot'], 'sync', {'from_dir': 'snapshot'}),
             (['export', '--output', 'out'], 'export', {'output': 'out'}),
+            (
+                ['export', '--project', '21794'],
+                'export',
+                {'output': None, 'project': 21794},
+            ),
+            (['review-groups'], 'review-groups', {}),
             (['build'], 'build', {'font': 'all'}),
             (
                 ['package', '--font', 'simsong', '--format', 'zip', '--full'],

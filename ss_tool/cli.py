@@ -4,6 +4,7 @@ import argparse
 import os
 import sys
 
+from para_tranz.config import PROJECTS
 from ss_tool.stock import GAME_VERSION as VERSION
 
 FONTS = ('all', 'lantinghei', 'simsong', 'zongyi')
@@ -95,6 +96,13 @@ def make_parser():
     )
     export = commands.add_parser('export', help='导出词条', description='导出词条')
     export.add_argument('--output', metavar='PATH', help='指定导出目录')
+    export.add_argument(
+        '--project',
+        type=int,
+        choices=PROJECTS,
+        default=argparse.SUPPRESS,
+        help='关联词条组链接目标项目，默认正式项目 3489；只导出，不上传',
+    )
     build = commands.add_parser(
         'build', help='构建汉化文件', description='构建汉化文件'
     )
@@ -115,6 +123,10 @@ def make_parser():
         'check', help='校验原版文件', description='校验原版文件'
     )
     check.add_argument('--full', action='store_true', help='校验整个原版目录')
+    commands.add_parser(
+        'review-groups',
+        help='列出关联词条组编号、描述、文件和完整键（TSV），不访问平台',
+    )
     search = commands.add_parser('search', help='搜索字符串', description='搜索字符串')
     search.add_argument('query', help='搜索内容')
     return parser

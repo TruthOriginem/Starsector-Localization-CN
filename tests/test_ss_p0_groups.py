@@ -1,10 +1,12 @@
 import json
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 from para_tranz.utils.util import DataFile
 from ss_tool import text_rules, texts
+from ss_tool.review_groups import render_text
 
 CSV = 'data/hullmods/hull_mods.csv'
 JAVA = 'data/hullmods/SafetyOverrides.java'
@@ -114,7 +116,13 @@ class HullmodGroupsTest(unittest.TestCase):
             self.assertEqual((self.loc / path).read_text(encoding='utf-8'), content)
         texts.export_texts(self.repo, self.game, self.snapshot, self.loc, self.export)
         for name, rows in self.files.items():
-            self.assertEqual(texts._entries(self.export / name), rows)
+            self.assertEqual(
+                texts._entries(self.export / name),
+                {
+                    k: replace(v, context=render_text(name, k, v.context, 3489))
+                    for k, v in rows.items()
+                },
+            )
             self.assertEqual(texts._entries(self.snapshot / name), rows)
 
     def test_ready_groups_and_independent_hud(self):

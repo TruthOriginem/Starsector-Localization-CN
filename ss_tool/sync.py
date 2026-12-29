@@ -13,8 +13,8 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from para_tranz.config import text_context
 from para_tranz.version import GAME_VERSION
+from ss_tool import review_groups
 from ss_tool.exclusions import EXCLUDED
 from ss_tool.files import (
     collect_files,
@@ -156,6 +156,7 @@ def _validate_and_filter_file(
     path: Path,
     expected: dict[str, str] | None,
     current_version: str,
+    project: int = review_groups.DEFAULT_PROJECT,
 ) -> list[dict[str, Any]]:
     rows = _read_json_list(path)
     if expected is None and not rows:
@@ -182,7 +183,9 @@ def _validate_and_filter_file(
                 raise ValueError(f'{rel}: 词条原文与当前清单不匹配：{key!r}')
             active = dict(row)
             if rel.startswith('data/'):
-                active['context'] = text_context(context)
+                active['context'] = review_groups.render_text(
+                    rel, key, context, project
+                )
             active_rows.append(active)
         elif not retired_old:
             if expected is None:
@@ -204,6 +207,7 @@ def _prepare_snapshot(
     input_dir: Path,
     manifest: dict[str, dict[str, str]],
     dest_snapshot: Path,
+    project: int = review_groups.DEFAULT_PROJECT,
 ) -> int:
     input_files = collect_files(input_dir, '输入词条目录')
     missing_files = manifest.keys() - input_files.keys()
@@ -221,7 +225,7 @@ def _prepare_snapshot(
     count = 0
     for rel, expected in manifest.items():
         active_rows = _validate_and_filter_file(
-            rel, input_files[rel], expected, GAME_VERSION
+            rel, input_files[rel], expected, GAME_VERSION, project
         )
         count += len(active_rows)
         out_path = dest_snapshot / rel
@@ -367,8 +371,12 @@ def sync(
 
     with tempfile.TemporaryDirectory(prefix='ss-sync-', dir=temp) as tmp:
         work_root = Path(tmp)
+        link_project = review_groups.DEFAULT_PROJECT
         if source_dir is None:
+            from para_tranz import config
             from para_tranz.utils.paratranz_api import download_paratranz_export
+
+            link_project = project or config.PARATRANZ_PROJECT_ID or link_project
 
             input_dir = work_root / 'download'
             input_dir.mkdir()
@@ -382,7 +390,7 @@ def sync(
             input_dir = source_dir
 
         staged_snapshot = work_root / 'snapshot'
-        count = _prepare_snapshot(input_dir, manifest, staged_snapshot)
+        count = _prepare_snapshot(input_dir, manifest, staged_snapshot, link_project)
         print(
             f'已核对 {len(manifest)} 个有效文件、{count:,} 条词条，'
             '正在校验 Jar 并生成汉化文本…',
@@ -397,7 +405,9 @@ def sync(
         jars = importlib.import_module('ss_tool.jars')
         texts = importlib.import_module('ss_tool.texts')
         jars.validate_jars(repo_root, staged_snapshot, jars_work)
-        jars.refresh_contexts(repo_root, staged_snapshot, jars_work)
+        jars.refresh_contexts(
+            repo_root, staged_snapshot, jars_work, project=link_project
+        )
         texts.render_texts(repo_root, game_root, staged_snapshot, texts_dest)
 
         staged_localization = work_root / 'localization'

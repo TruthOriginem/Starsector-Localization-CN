@@ -201,10 +201,14 @@ def with_confirmed_names(
     }
 
 
+_PREPOSITIONS = ('starfarer_obf.jar#000835', 'starfarer_obf.jar#000836')
+_MARKET_ENDINGS = _api(5048, 5049, 5050, 5051, 5057, 5058, 5059, 5060, 5061)
+
+
 def validate_prepositions(writes: dict[str, str]) -> None:
     """双包导入时单向检查，不把旧键或各个市场前缀并入同退组。"""
     if _ON_OR_AT.intersection(writes):
-        for key in ('starfarer_obf.jar#000835', 'starfarer_obf.jar#000836'):
+        for key in _PREPOSITIONS:
             if writes.get(key) != '':
                 raise ValueError(f'市场介词 {key} 必须写入空串')
 
@@ -217,7 +221,7 @@ def _validate_market(writes: dict[str, str]) -> None:
         if not re.search(r'[^\s{}]', writes[key]):
             raise ValueError(f'{key}: 市场前缀须有正文')
     # BaseHubMission 的隐藏基地、殖民地各有星系内与超空间两条路径。
-    for key in _api(5048, 5049, 5050, 5051, 5057, 5058, 5059, 5060, 5061):
+    for key in _MARKET_ENDINGS:
         if not writes.get(key, '').strip():
             raise ValueError(f'市场模板缺少后段 {key}')
 
@@ -296,6 +300,7 @@ def validate_fragment(key: str, original: str, translation: str) -> None:
 
 
 # RecentUnrest.add 和 counter 共用按字符串判等的 TimeoutTracker。
+_STABILIZED = 'starfarer_obf.jar#001679'
 UNREST = _api(*range(8113, 8138), 8193)
 # SDR_CMD、MarketCMD 的规则参数及未映射常量，RC10 两张规则表仍用英文。
 _RULE_REASONS = {
@@ -310,6 +315,29 @@ _FIXED_REASONS = _api(3788, 5214, 5553, 5581, 5582, 5601)
 _REASON_SUFFIXES = _api(2907, 3809, 5554, 5583, 5584, 5586, 5587, 5602)
 
 
+def related_keys() -> dict[str, tuple[str, ...]]:
+    """仅扩展译者的查看范围，单向依赖及同译检查不传播等待状态。"""
+    return {
+        'market-location': (
+            *sorted(_MARKET | _ON_OR_AT),
+            *_PREPOSITIONS,
+            *_MARKET_ENDINGS,
+        ),
+        'force-size': (*_SIZE.values(), *(k for name in _SIZE for k in GROUPS[name])),
+        'recent-unrest': (
+            *UNREST,
+            *_FIXED_REASONS,
+            *_REASON_SUFFIXES,
+            _STABILIZED,
+        ),
+        **{
+            f'campaign-{keys[0][-6:]}': keys
+            for keys in (*_SAME, *_DISTINCT)
+            if keys != tuple(_SIZE.values())
+        },
+    }
+
+
 def validate_unrest(originals: dict[str, str], writes: dict[str, str]) -> None:
     """在两包都选定生效值后检查，单包预览的殖民地稳定操作按英文处理。"""
     if originals.keys().isdisjoint(UNREST):
@@ -322,7 +350,7 @@ def validate_unrest(originals: dict[str, str], writes: dict[str, str]) -> None:
         raise ValueError('recent-unrest 不能只写入部分计时键')
     effective = originals | writes
     reserved = _RULE_REASONS | {effective[k] for k in _FIXED_REASONS if k in effective}
-    reserved.add(effective.get('starfarer_obf.jar#001679', 'Colony stabilized'))
+    reserved.add(effective.get(_STABILIZED, 'Colony stabilized'))
     suffixes = tuple(effective[k] for k in _REASON_SUFFIXES if k in effective)
     by_source: dict[str, str] = {}
     by_reason: dict[str, str] = {}

@@ -10,7 +10,7 @@ _NAMESPACE = {
     'starfarer.api.jar': 'starfarer_api',
     'starfarer_obf.jar': 'starfarer_obf',
 }
-_METHOD = r'(?:[\w$]+|<init>|<clinit>)'
+_METHOD = r'(?:[\w$]+|<(?:cl)?init>|&lt;(?:cl)?init&gt;)'
 _SYMBOL = rf'(?P<ns>starfarer_api|starfarer_obf)\.[\w$.]+#{_METHOD}'
 _HEADER = re.compile(
     rf'版本：{GAME_VERSION.pattern}/v3\r?\n中间名：{_SYMBOL}\r?\n'

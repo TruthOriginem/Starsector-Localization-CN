@@ -1,11 +1,13 @@
 import json
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 from para_tranz.utils.util import DataFile, String
 from ss_tool import text_rules, texts
+from ss_tool.review_groups import render_text
 from tests.test_ss_p1_data import FLEETS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -207,7 +209,13 @@ class TitlePairTest(unittest.TestCase):
         texts.export_texts(
             self.repo, self.core.parent, self.snapshot, self.dest, export
         )
-        self.assertEqual(texts._entries(export / SNAPSHOT), self.entries)
+        self.assertEqual(
+            texts._entries(export / SNAPSHOT),
+            {
+                k: replace(v, context=render_text(SNAPSHOT, k, v.context, 3489))
+                for k, v in self.entries.items()
+            },
+        )
         file = self.dest / (DIR + 'diktat_achilles.faction')
         data = json.loads(file.read_text(encoding='utf-8'))
         data['ranks']['posts']['factionLeader']['name'] = '半译'

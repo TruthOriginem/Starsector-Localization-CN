@@ -15,6 +15,8 @@ from ss_tool import (
     unidentified_vessel,
 )
 
+_ARC_UNREST = 'rules.csv#ARCduringStandoffUnrest$script'
+
 # 人物面板按文字相等省略重复职位。只绑定同一势力内会并列的军衔和职位。
 _TITLES = {
     'diktat_achilles': ('factionLeader', 'factionLeader', 'Supreme Executor'),
@@ -27,10 +29,39 @@ _TITLES = {
 }
 
 
-def _titles(faction: str, entries: dict[str, String]) -> dict[str, str]:
-    rank, post, original = _TITLES[faction]
+def title_keys(faction: str) -> tuple[str, str]:
+    rank, post, _ = _TITLES[faction]
     prefix = f'data/world/factions/{faction}.faction$.ranks.'
-    keys = (f'{prefix}ranks.{rank}.name', f'{prefix}posts.{post}.name')
+    return f'{prefix}ranks.{rank}.name', f'{prefix}posts.{post}.name'
+
+
+# 仅声明快照归属和组名。成员由与校验器共用的规则生成，不另抄一份词条键。
+REVIEW_GROUPS: dict[str, dict[str, tuple[str, ...]]] = {
+    'data/world/factions/factions_combined.json': {
+        f'title-{faction}': title_keys(faction) for faction in _TITLES
+    },
+    unidentified_vessel.SNAPSHOT.as_posix(): {
+        'unidentified-vessel': tuple(sorted(unidentified_vessel.KEYS)),
+    },
+    Path(hullmods.CSV).with_suffix('.json').as_posix(): {
+        'manufacturer-' + name.lower().replace(' ', '-'): hullmods.manufacturer_keys(
+            ids
+        )
+        for name, _, ids in hullmods.MANUFACTURERS
+    },
+    Path(hullmods.JAVA).with_suffix('.json').as_posix(): {
+        'safety-overrides': tuple(hullmods.SAFETY),
+    },
+    'data/campaign/rules.json': {
+        **rules_highlights.REVIEW_GROUPS,
+        'recent-unrest': (_ARC_UNREST,),
+    },
+}
+
+
+def _titles(faction: str, entries: dict[str, String]) -> dict[str, str]:
+    original = _TITLES[faction][2]
+    keys = title_keys(faction)
     if not any(key in entries for key in keys):
         return {}
     for key in keys:
@@ -74,7 +105,7 @@ def _check_arc_unrest(rows: list[String]) -> None:
     # 生成时 rows 已处理草稿回退，反向导出时取的是 CSV 实值。
     script = 'SDR_CMD addSDInsurgentActivity 1 "ARC insurgent activity"'
     for row in rows:
-        if row.key == 'rules.csv#ARCduringStandoffUnrest$script' and (
+        if row.key == _ARC_UNREST and (
             row.original != script or row.translation != script
         ):
             raise ValueError(
