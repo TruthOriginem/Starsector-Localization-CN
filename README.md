@@ -1,6 +1,6 @@
 # Starsector-Localization-CN
 
-《远行星号》中文汉化项目已完成 **0.98.5a-RC10** 迁移。主分支 `master` 和 [ParaTranz 正式项目](https://paratranz.cn/projects/3489) 均已切换到该版本，翻译和校对工作仍在继续。
+《远行星号》中文汉化项目。主分支 `master` 和 [ParaTranz 正式项目](https://paratranz.cn/projects/3489) 当前对应游戏版本 **0.98.5a-RC10**。
 
 [参与汉化](#参与汉化) · [翻译指南](docs/paratranz/tut_translator.md) · [译文格式规范](docs/paratranz/format_standard.md) · [术语参考表](https://paratranz.cn/projects/3489/terms)
 
@@ -18,7 +18,7 @@
 
 ## 历史版本
 
-[标签 `0.98`](https://github.com/TruthOriginem/Starsector-Localization-CN/tree/0.98) 保留了 0.98a-RC8 的主线源码。旧版字体和启动优化分支归档于 `legacy-098-*`，0.97 分支归档于 `legacy-097-*`。迁移记录见 [#113](https://github.com/TruthOriginem/Starsector-Localization-CN/issues/113)。
+[标签 `0.98`](https://github.com/TruthOriginem/Starsector-Localization-CN/tree/0.98) 保留了 0.98a-RC8 的主线源码。0.98 和 0.97 的历史分支分别归档于 `legacy-098-*` 和 `legacy-097-*`。
 
 ## 维护工具（Windows）
 

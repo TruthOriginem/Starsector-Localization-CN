@@ -1,6 +1,6 @@
 # AGENTS.md
 
-《远行星号》中文汉化项目。发布与参与方式见 [README](README.md)，工具目标版本见 [GAME_VERSION](para_tranz/version.py)。0.98.5a-RC10 迁移已完成，记录和决策见 [#113](https://github.com/TruthOriginem/Starsector-Localization-CN/issues/113) 及其子任务中。
+《远行星号》中文汉化项目。发布与参与方式见 [README](README.md)，工具目标版本见 [GAME_VERSION](para_tranz/version.py)。版本迁移决策见 [#113](https://github.com/TruthOriginem/Starsector-Localization-CN/issues/113) 及其子任务中。
 
 **当前版本边界：** `ss`、正式快照和汉化文本均对应 0.98.5a-RC10，词条格式为 v3。仅使用正式项目 3489 的导出更新快照。
 
@@ -27,7 +27,7 @@
 - 在干净检出运行 `uv run ss build` 或 `uv run ss package`，均从源码构建，不自动同步。上游更新或 rebase 后，即使无冲突或仅版本号变化，也须重新执行[完整 Jar 管线](jar_pre_processing/README.md)并核对结果。独立补丁分支按对应构建说明执行。
 - 禁止手动合并 Jar、替换或移植 `.class` / ZIP 条目、拼接或沿用任一侧旧 Jar。先解决源码、配置和映射冲突，再重新生成。
 - `fonts/` 存放字体素材，`packaging/` 存放安装器和原版清单。同一提交用 `--font` 选择 `lantinghei`、`simsong`、`zongyi`，默认 `all`。包内 `branch` 分别为 `master`、`font-simsong`、`font-zongyi`，无需切换分支。
-- 日常开发以 `master` 为基线。`0.98` 标签保留旧版主线。`legacy-097-*` 和 `legacy-098-*` 仅供存档，除非用户明确点名，批量操作均排除这些分支。常规构建不引入 `legacy-098-startup-optimization` 的动态字体、中文输入法或启动优化。
+- 日常开发以 `master` 为基线。`0.98` 标签保留旧版主线。`legacy-097-*` 和 `legacy-098-*` 仅供存档，除非用户明确点名，批量操作均排除这些分支。
 
 ## 离线检查
 
