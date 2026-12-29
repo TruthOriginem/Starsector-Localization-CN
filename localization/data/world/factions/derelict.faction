@@ -6,8 +6,8 @@
 	"displayNameLongWithArticle":"遗弃的人之领勘探舰",
 	"entityNamePrefix":"",
 	"personNamePrefix":"",
-	"personNamePrefixAOrAn":"",
-	"displayNameIsOrAre":"",
+	"personNamePrefixAOrAn":"a",
+	"displayNameIsOrAre":"are",
 	
 	"logo":"graphics/factions/domain_explorarium.png",
 	"crest":"graphics/factions/crest_domain_explorarium.png",
@@ -215,6 +215,7 @@
 		"allowsTransponderOffTrade":true, # to prevent cargoscan dialog from "patrols"
 		"postsNoBounties":true,
 		"fightToTheLast":true, # order a full assault instead of retreating, in most cases
+		"noBountyForDefeating":true,
 		"simulatorData":{
 			"showInSimulator":true,
 			"derelictAICores":true,

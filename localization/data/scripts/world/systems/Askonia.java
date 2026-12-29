@@ -87,7 +87,7 @@ public class Askonia {
 		a2.applySpecChanges();
 		
 			PlanetAPI a2a = system.addPlanet("cruor", a2, "Cruor", "rocky_unstable", 45, 80, 700, 25);
-			//a2a.setInteractionImage("illustrations", "desert_moons_ruins");
+			a2a.setInteractionImage("illustrations", "cruor");
 			a2a.setCustomDescriptionId("planet_cruor");
 			
 			system.addAsteroidBelt(a2, 50, 1100, 128, 40, 80, Terrain.ASTEROID_BELT, "Opis Ring");
@@ -115,7 +115,7 @@ public class Askonia {
 			a2b.setInteractionImage("illustrations", "volturn");
 			
 				// Salus nav buoy, in L5
-				SectorEntityToken salus_nav = system.addCustomEntity(null, "Salus 导航浮标", "nav_buoy", Factions.DIKTAT); 
+				SectorEntityToken salus_nav = system.addCustomEntity("askonia_nav_buoy", "Salus 导航浮标", "nav_buoy", Factions.DIKTAT); 
 				salus_nav.setCircularOrbitPointingDown( a2, 110-60, 1400, 45);
 			
 			system.addRingBand(a2, "misc", "rings_dust0", 256f, 1, Color.white, 256f, 1800, 70f);
@@ -183,7 +183,7 @@ public class Askonia {
 		a4.setInteractionImage("illustrations", "pirate_station");
 		
 		// makeshift sensor array in counter-orbit to Umbra
-		SectorEntityToken askonia_outer_array = system.addCustomEntity(null, "Askonia 边缘监听站", "sensor_array_makeshift", Factions.DIKTAT); 
+		SectorEntityToken askonia_outer_array = system.addCustomEntity("askonia_sensor_array", "Askonia 边缘监听站", "sensor_array_makeshift", Factions.DIKTAT); 
 		askonia_outer_array.setCircularOrbitPointingDown( star, 150+180, 11000, 600);
 	
 //		system.addOrbitalJunk(a1,

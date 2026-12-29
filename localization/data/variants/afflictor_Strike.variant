@@ -1,12 +1,13 @@
 {
     "displayName": "打击",
     "fluxCapacitors": 10,
-    "fluxVents": 7,
+    "fluxVents": 6,
     "goalVariant": true,
     "hullId": "afflictor",
     "hullMods": [
         "hardened_subsystems",
-        "fluxcoil"
+        "fluxcoil",
+        "adaptive_coils"
     ],
     "permaMods": [],
     "sMods": [],
@@ -14,7 +15,7 @@
     "weaponGroups": [
         {
             "autofire": false,
-            "mode": "ALTERNATING",
+            "mode": "LINKED",
             "weapons": {
                 "WS 002": "amblaster",
                 "WS 003": "amblaster"
@@ -22,10 +23,10 @@
         },
         {
             "autofire": false,
-            "mode": "ALTERNATING",
+            "mode": "LINKED",
             "weapons": {
-                "WS 001": "sabot",
-                "WS 004": "sabot"
+                "WS 001": "reaper",
+                "WS 004": "reaper"
             }
         },
         {

@@ -1,26 +1,23 @@
 import re
-from _csv import reader, writer
 from ast import literal_eval
-from csv import DictReader
-from dataclasses import asdict
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence, Set, Tuple, Union
+from typing import Dict, List, Set, Tuple, Union
 
 from para_tranz.config import (
+    CONTEXT_HEADER,
     EXPORTED_STRING_CONTEXT_PREFIX,
-    EXPORTED_STRING_CONTEXT_PREFIX_PREFIX,
     IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS,
     REMOVE_TRANSLATION_WHEN_ORIGINAL_IS_EMPTY,
 )
+from para_tranz.csv_loader import csv_preserve
 from para_tranz.csv_loader.csv_util import (
     rules_csv_count_highlight_commands,
     rules_csv_extract_highlight_targets_from_script,
     rules_csv_extract_option_ids,
     rules_csv_find_missing_csv_tokens,
-    rules_csv_find_text_highlight_targets_adjacent_to_non_space,
+    rules_csv_has_highlight_target,
     rules_csv_max_highlight_commands_per_paragraph,
 )
-from para_tranz.utils.mapping import PARA_TRANZ_MAP, CsvMapItem
 from para_tranz.utils.util import (
     DataFile,
     String,
@@ -28,7 +25,6 @@ from para_tranz.utils.util import (
     contains_english,
     make_logger,
     relative_path,
-    replace_weird_chars,
     should_write_translation,
 )
 
@@ -41,8 +37,8 @@ class CsvFile(DataFile):
         path: Path,
         id_column_name: Union[str, List[str]],
         text_column_names: Set[str],
-        original_path: Optional[Path] = None,
-        translation_path: Optional[Path] = None,
+        original_path: Path,
+        translation_path: Path,
         type: str = 'csv',
     ):
         super().__init__(path, type, original_path, translation_path)
@@ -106,14 +102,16 @@ class CsvFile(DataFile):
         return f'{self.path.name}#{row_id_str}${column}'
 
     # 将传入的 ParaTranz 词条数据对象中的译文数据合并到现有数据中
-    def update_strings(self, strings: List[String]) -> None:
+    def update_strings(
+        self, strings: List[String], *, allow_empty: bool = False
+    ) -> None:
         for s in strings:
             _, row_id_str, column = re.split('[#$]', s.key)
             # 将行ID字符串转换为元组，以便作为译文数据的key
             # 如果行ID是普通字符串，则转换为单元素元组，否则转换为元组
             row_id = literal_eval(row_id_str) if ',' in row_id_str else (row_id_str,)
             if IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS and not s.context.startswith(
-                EXPORTED_STRING_CONTEXT_PREFIX_PREFIX
+                CONTEXT_HEADER
             ):
                 self.logger.debug(
                     f'文件 {self.path} 中词条 key={s.key} 的上下文前缀与当前上下文前缀'
@@ -121,8 +119,7 @@ class CsvFile(DataFile):
                 )
                 continue
             if row_id in self.translation_id_data and row_id in self.original_id_data:
-                # 如果词条已翻译并且译文不为空
-                if should_write_translation(s):
+                if should_write_translation(s, allow_empty):
                     if self.original_id_data[row_id][column] == '':
                         self.logger.warning(
                             f'文件 {self.path} 中 {self.id_column_name}="{row_id}" 的'
@@ -155,6 +152,9 @@ class CsvFile(DataFile):
         self.logger.info(
             f'开始在保存前校验 {relative_path(self.translation_path)} 中的译文数据'
         )
+        is_rules = self.path.name == 'rules.csv' or self.path == Path(
+            'data/campaign/rules/askoniaCrisis2.csv'
+        )
         for row_id, translated_row in self.translation_id_data.items():
             if row_id not in self.original_id_data:
                 raise ValueError(
@@ -163,9 +163,11 @@ class CsvFile(DataFile):
                     f'{self.id_column_name}="{row_id}"，请删除该行或同步原文文件'
                 )
             original_row = self.original_id_data[row_id]
-            # 检查译文是否包含中文引号
+            # 原版英文也会用弯引号。逐格原样回退时不把原文当作译文。
             for col, translated_value in translated_row.items():
-                if '“' in translated_value or '”' in translated_value:
+                if translated_value != original_row.get(col) and (
+                    '“' in translated_value or '”' in translated_value
+                ):
                     raise ValueError(
                         f'key="{self.generate_string_key(row_id, col)}" 的词条中译文数'
                         f'据包含中文引号，请移除后再保存'
@@ -173,7 +175,7 @@ class CsvFile(DataFile):
             # 选项ID一致性检查：译文 options 列中各选项的ID必须与原文逐一相同，
             # ID 错误会导致游戏内找不到规则报错，或对话路由到错误分支。
             # 注意不能依赖 text 列非空：只添加选项的规则行 text 列为空
-            if self.path.name == 'rules.csv' and translated_row.get('options'):
+            if is_rules and translated_row.get('options'):
                 original_option_ids = rules_csv_extract_option_ids(
                     original_row.get('options', '')
                 )
@@ -192,7 +194,7 @@ class CsvFile(DataFile):
             # 高亮命令数量检查：游戏中每条 Highlight/SetTextHighlights 命令都会
             # 重置目标段落的全部已有高亮，同一段落多条时只有最后一条生效，
             # 译文中必须合并为一条多参数命令（AddText 之后为新段落，不受影响）
-            if self.path.name == 'rules.csv' and translated_row.get('script'):
+            if is_rules and translated_row.get('script'):
                 highlight_command_count = (
                     rules_csv_max_highlight_commands_per_paragraph(
                         translated_row['script']
@@ -208,8 +210,8 @@ class CsvFile(DataFile):
                         f'请合并为一条多参数命令'
                     )
 
-            # 针对 rules.csv 的特殊检查（译文不为空时）
-            if self.path.name == 'rules.csv' and translated_row['text']:
+            # 剧情规则表的特殊检查（译文不为空时）
+            if is_rules and translated_row['text']:
                 # 逐列检查：$var token 完整性 和 原译文行数一致性
                 for col, translated_value in translated_row.items():
                     original_value = original_row[col]
@@ -240,7 +242,6 @@ class CsvFile(DataFile):
                             f'({translated_value.count(chr(10)) + 1})不一致，请检查'
                         )
 
-                # 高亮目标检查：存在性 + 包围字符合法性
                 # SetTextHighlights 的目标可以出现在 text 或 options 任意一列中
                 script = translated_row['script']
                 highlights = rules_csv_extract_highlight_targets_from_script(script)
@@ -263,7 +264,9 @@ class CsvFile(DataFile):
                         + translated_row.get('options', '')
                     )
                     missing_highlights = {
-                        h for h in checkable_highlights if h not in translated_combined
+                        h
+                        for h in checkable_highlights
+                        if not rules_csv_has_highlight_target(translated_combined, h)
                     }
                     if missing_highlights:
                         self.logger.warning(
@@ -273,26 +276,6 @@ class CsvFile(DataFile):
                             f'译文数据或script列内容(key="'
                             f"""{self.generate_string_key(row_id, 'script')}")"""
                         )
-
-                    # 检查各列中的高亮目标是否被合法字符包围
-                    for col, col_value in [
-                        ('text', translated_row['text']),
-                        ('options', translated_row.get('options', '')),
-                    ]:
-                        highlights_in_col = {
-                            h for h in checkable_highlights if h in col_value
-                        }
-                        not_surrounded = (
-                            rules_csv_find_text_highlight_targets_adjacent_to_non_space(
-                                col_value, highlights_in_col
-                            )
-                        )
-                        if not_surrounded:
-                            self.logger.warning(
-                                f'key="{self.generate_string_key(row_id, col)}" 的译文'
-                                f'数据中高亮命令目标 {not_surrounded} 左右存在非英文标'
-                                f'点和空格的字符，请检查'
-                            )
         self.logger.info(
             f'校验 {relative_path(self.translation_path)} 中的译文数据完成'
         )
@@ -301,34 +284,16 @@ class CsvFile(DataFile):
     def save_file(self) -> None:
         self.validate_before_save()
 
-        with open(
-            self.translation_path,
-            'r',
-            errors='surrogateescape',
-            newline='',
-            encoding='utf-8',
-        ) as f:
-            csv = reader(f, strict=True)
-            real_column_names = csv.__next__()
-
-        # 部分csv的空列会被DictReader丢弃；为与源文件保持一致，根据原文件重新添加。
-        real_column_index = {
-            col: real_column_names.index(col) for col in self.column_names if col
-        }
-
-        rows = [real_column_names]
-
-        for dict_row in self.translation_data:
-            row = ['' for _ in range(len(real_column_names))]
-            for col, value in dict_row.items():
-                if col:
-                    # 将csv行内的\n替换为\r\n，避免写入时整个文件变成LF换行。
-                    # 将读取csv时使用的^n替换回\\n
-                    value = value.replace('^n', '\\n').replace('\n', '\r\n')
-                    row[real_column_index[col]] = value
-            rows.append(row)
-        with open(self.translation_path, 'w', newline='', encoding='utf-8') as f:
-            writer(f, strict=True).writerows(rows)
+        ids = self.id_column_name
+        result = csv_preserve.render(
+            self._source,
+            self.translation_data,
+            self.translation_id_data,
+            [ids] if isinstance(ids, str) else ids,
+            set(self.text_column_names),
+        )
+        csv_preserve.save(self.translation_path, self._source, result)
+        self._source = result
 
     # 检查当前数据的有效性，在读取完数据后调用
     def validate_after_load(self):
@@ -379,9 +344,11 @@ class CsvFile(DataFile):
             f'{len(self.original_data)} 行原文数据，其中未被注释且不为空的行数为 '
             f'{len(self.original_id_data)}'
         )
+        self._source = b''
         if self.translation_path.exists():
-            _, self.translation_data, self.translation_id_data = self.load_csv(
-                self.translation_path, self.id_column_name
+            self._source = self.translation_path.read_bytes()
+            _, self.translation_data, self.translation_id_data = self._parse_csv(
+                self.translation_path, self.id_column_name, self._source
             )
             self.logger.info(
                 f'从 {relative_path(self.translation_path)} 中加载了 '
@@ -401,78 +368,44 @@ class CsvFile(DataFile):
         :param id_column_name: id列名称，只有一列的话传入列名，有多列传入列名list
         :return: (列名列表, 数据list, id列内容到数据的映射dict)
         """
-        data = []
-        id_data = {}
-        with open(path, 'r', errors='surrogateescape', encoding='utf-8') as csv_file:
-            # 替换不可识别的字符，并将原文中的 \n 转换为 ^n，以与csv中的直接换行进行区分
-            csv_lines = [
-                replace_weird_chars(line).replace('\\n', '^n') for line in csv_file
-            ]
-            rows: List[Dict[str, str]] = list(DictReader(csv_lines))
-            if not rows:
-                raise ValueError(f'文件 {path} 为空或缺少数据行')
-            columns = list(rows[0].keys())
-            for i, row in enumerate(rows):
-                if isinstance(id_column_name, str):
-                    row_id = tuple([row[id_column_name]])
-                else:  # 存在多个 id column
-                    row_id = tuple([row[id] for id in id_column_name])
-
-                # 检查行内数据长度是否与文件一致
-                for col in row:
-                    if row[col] is None:
-                        row[col] = ''
-                        cls.logger.warning(
-                            f'文件 {path} 第 {i} 行 {id_column_name}="{row_id}" 内的值'
-                            f'数量不够，可能是缺少逗号'
-                        )
-
-                first_column = row[columns[0]]
-                # 只在 id-row mapping 中存储没有被注释, 且不为空的行
-                if not first_column.startswith('#') and any(row_id):
-                    if row_id in id_data:
-                        raise ValueError(
-                            f'文件 {path} 第 {i} 行 {id_column_name}="{row_id}" 的值在'
-                            f'文件中不唯一'
-                        )
-                    id_data[row_id] = row
-                data.append(row)
-        return columns, data, id_data
+        return cls._parse_csv(path, id_column_name, path.read_bytes())
 
     @classmethod
-    def load_files_from_config(cls) -> Sequence['CsvFile']:
-        """
-        根据 para_tranz_map.json 设置，批量读取原文、译文csv文件
-        :return: CsvFile文件对象列表
+    def _parse_csv(
+        cls, path: Path, id_column_name: Union[str, List[str]], source: bytes
+    ) -> Tuple[List[str], List[Dict], Dict[Tuple, Dict]]:
+        data = []
+        id_data = {}
+        rows = list(csv_preserve.projected_rows(source, missing=None))
+        if not rows:
+            raise ValueError(f'文件 {path} 为空或缺少数据行')
+        columns = list(rows[0].keys())
+        for i, row in enumerate(rows):
+            if isinstance(id_column_name, str):
+                row_id = tuple([row[id_column_name]])
+            else:  # 存在多个 id column
+                row_id = tuple([row[id] for id in id_column_name])
 
-        para_tranz_map.json 的格式如下：
-        [
-            {
-                "path": "csv文件路径，使用'/'作分隔符.csv",
-                "id_column_name": "csv中作为id的列名",
-                "text_column_names": [
-                  "需要翻译列的列名1",
-                  "需要翻译列的列名2"
-                ]
-            },
-            {
-                "path": "csv文件路径，使用'/'作分隔符.csv",
-                "id_column_name": ["作为id的列名1", "作为id的列名2"],
-                "text_column_names": [
-                  "需要翻译列的列名1",
-                  "需要翻译列的列名2"
-                ]
-            }
-        ]
-        """
-        cls.logger.info('开始读取游戏csv数据')
-        files = [
-            cls(**asdict(item))
-            for item in PARA_TRANZ_MAP
-            if isinstance(item, CsvMapItem)
-        ]
-        cls.logger.info('游戏csv数据读取完成')
-        return files
+            # 检查行内数据长度是否与文件一致
+            for col in row:
+                if row[col] is None:
+                    row[col] = ''
+                    cls.logger.warning(
+                        f'文件 {path} 第 {i} 行 {id_column_name}="{row_id}" 内的值'
+                        f'数量不够，可能是缺少逗号'
+                    )
+
+            first_column = row[columns[0]]
+            # 只在 id-row mapping 中存储没有被注释, 且不为空的行
+            if not first_column.startswith('#') and any(row_id):
+                if row_id in id_data:
+                    raise ValueError(
+                        f'文件 {path} 第 {i} 行 {id_column_name}="{row_id}" 的值在'
+                        f'文件中不唯一'
+                    )
+                id_data[row_id] = row
+            data.append(row)
+        return columns, data, id_data
 
     # 根据行ID，生成该行的词条上下文内容，用于辅助翻译
     def generate_row_context(self, row: dict) -> str:

@@ -28,14 +28,25 @@ import java.util.Set;
  * locals, jumps, and stack-map frames remain byte-for-byte equivalent.</p>
  */
 public final class TerrainStatusBarSeparatorPatch implements JarPatch {
-    private static final String TARGET_CLASS = "com/fs/starfarer/ui/newui/public.class";
-    private static final String TARGET_CLASS_NAME = "com/fs/starfarer/ui/newui/public";
-    private static final String TARGET_METHOD_NAME = "recreate";
     private static final String TARGET_METHOD_DESC = "()V";
-    private static final String TEXT_COMPONENT = "com/fs/starfarer/ui/d";
     private static final String PLUGIN =
             "com/fs/starfarer/api/campaign/CampaignTerrainPlugin";
     private static final String NAME_DESC = "()Ljava/lang/String;";
+
+    private final String targetClass;
+    private final String targetMethod;
+    private final String textComponent;
+
+    public TerrainStatusBarSeparatorPatch() {
+        this("com/fs/starfarer/ui/newui/public", "recreate", "com/fs/starfarer/ui/d");
+    }
+
+    /** Game-internal symbols resolved from the target version's symbol mapping. */
+    public TerrainStatusBarSeparatorPatch(String targetClass, String targetMethod, String textComponent) {
+        this.targetClass = targetClass;
+        this.targetMethod = targetMethod;
+        this.textComponent = textComponent;
+    }
 
     @Override
     public String id() {
@@ -54,12 +65,12 @@ public final class TerrainStatusBarSeparatorPatch implements JarPatch {
 
     @Override
     public Set<String> targetClasses() {
-        return Set.of(TARGET_CLASS);
+        return Set.of(targetClass + ".class");
     }
 
     @Override
     public PatchResult applyAndVerify(ClassNode classNode, PatchContext context) {
-        if (!TARGET_CLASS_NAME.equals(classNode.name)) {
+        if (!targetClass.equals(classNode.name)) {
             throw failure(context, "unexpected class " + classNode.name);
         }
         MethodNode method = requireTargetMethod(classNode, context);
@@ -82,13 +93,13 @@ public final class TerrainStatusBarSeparatorPatch implements JarPatch {
                 "replace the status-bar comma with invisible trailing spacing; no code-shape changes");
     }
 
-    private static MethodNode requireTargetMethod(ClassNode classNode, PatchContext context) {
+    private MethodNode requireTargetMethod(ClassNode classNode, PatchContext context) {
         List<MethodNode> methods = classNode.methods.stream()
-                .filter(method -> TARGET_METHOD_NAME.equals(method.name)
+                .filter(method -> targetMethod.equals(method.name)
                         && TARGET_METHOD_DESC.equals(method.desc))
                 .toList();
         if (methods.size() != 1) {
-            throw failure(context, "expected one recreate()V method, found " + methods.size());
+            throw failure(context, "expected one " + targetMethod + TARGET_METHOD_DESC + " method, found " + methods.size());
         }
         return methods.get(0);
     }
@@ -107,7 +118,7 @@ public final class TerrainStatusBarSeparatorPatch implements JarPatch {
         }
     }
 
-    private static void requireSeparatorConstruction(
+    private void requireSeparatorConstruction(
             LdcInsnNode separator,
             PatchContext context
     ) {
@@ -116,7 +127,7 @@ public final class TerrainStatusBarSeparatorPatch implements JarPatch {
         if (dup == null || dup.getOpcode() != Opcodes.DUP
                 || !(allocation instanceof TypeInsnNode type)
                 || type.getOpcode() != Opcodes.NEW
-                || !TEXT_COMPONENT.equals(type.desc)) {
+                || !textComponent.equals(type.desc)) {
             throw failure(context, "terrain separator construction has drifted");
         }
     }

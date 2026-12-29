@@ -6,6 +6,8 @@ import org.fossic.starsector.preprocessing.PatchException;
 import org.fossic.starsector.preprocessing.PatchResult;
 import org.junit.jupiter.api.Test;
 import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.commons.ClassRemapper;
+import org.objectweb.asm.commons.SimpleRemapper;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FrameNode;
 import org.objectweb.asm.tree.LabelNode;
@@ -13,6 +15,8 @@ import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 
 import java.nio.file.Path;
+import java.util.Map;
+import java.util.Set;
 import java.util.List;
 import java.util.zip.ZipFile;
 
@@ -50,6 +54,29 @@ final class TopMessageHighlightLayoutPatchTest {
     }
 
     @Test
+    void sizesUsingResolvedOwnersAndMembers() throws Exception {
+        ClassNode renamed = new ClassNode();
+        readRealClass().accept(new ClassRemapper(renamed, new SimpleRemapper(Map.of(
+                CLASS_NAME, "test/Message", LABEL, "test/Label", POSITION, "test/Position",
+                RENDERER, "test/Renderer", CLASS_NAME + ".o00000()V", "build",
+                CLASS_NAME + ".Ò00000", "text",
+                RENDERER + ".Ø00000(Ljava/lang/String;)V", "highlight"))));
+        var patch = new TopMessageHighlightLayoutPatch(new TopMessageHighlightLayoutPatch.Target(
+                "test/Message", "build", "test/Label", "test/Position", "test/Renderer",
+                "text", "highlight"));
+        var context = new PatchContext("starfarer_obf.jar", "test/Message.class");
+        assertEquals(Set.of(context.classPath()), patch.targetClasses());
+        patch.applyAndVerify(renamed, context).requireSuccess();
+
+        MethodNode method = renamed.methods.stream().filter(m -> m.name.equals("build"))
+                .findFirst().orElseThrow();
+        var layout = calls(method, "test/Label", "autoSize", "()Ltest/Position;").get(0);
+        var highlight = calls(method, "test/Renderer", "highlight", "(Ljava/lang/String;)V").get(0);
+        assertTrue(indexOf(method, layout) < indexOf(method, highlight));
+        assertThrows(PatchException.class, () -> patch.applyAndVerify(renamed, context));
+    }
+
+    @Test
     void rejectsAClassThatAlreadySizesInsideMessageCreation() throws Exception {
         ClassNode classNode = readRealClass();
         MethodNode method = targetMethod(classNode);
@@ -79,7 +106,7 @@ final class TopMessageHighlightLayoutPatchTest {
     }
 
     private static ClassNode readRealClass() throws Exception {
-        Path jar = Path.of("..", "game data", "starfarer_obf.jar").toAbsolutePath();
+        Path jar = org.fossic.starsector.preprocessing.StockFixture.rc8("starfarer_obf.jar").toAbsolutePath();
         String entry = CLASS_NAME + ".class";
         try (ZipFile zip = new ZipFile(jar.toFile())) {
             var zipEntry = zip.getEntry(entry);

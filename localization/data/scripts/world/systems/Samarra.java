@@ -100,7 +100,7 @@ public class Samarra {
 		
 		// Samarra Gate
 		SectorEntityToken samarra_gate = system.addCustomEntity("samarra_gate", // unique id
-				 "Samarra Gate", // name - if null, defaultName from custom_entities.json will be used
+				 "Samarra 之门", // name - if null, defaultName from custom_entities.json will be used
 				 "inactive_gate", // type of object, defined in custom_entities.json
 				 null); // faction
 		samarra_gate.setCircularOrbit(samarra_star, 210, 4250, 200);

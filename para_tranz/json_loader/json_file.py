@@ -4,16 +4,15 @@
 格式和非标准语法的前提下提取和写回翻译字符串。
 """
 
-from pathlib import Path
-from typing import Iterator, List, Optional, Sequence, Set, Tuple, Union, cast
+from collections.abc import Sequence
+from pathlib import Path, PurePosixPath
+from typing import Iterator, List, Optional, Set, Tuple, Union, cast
 
 from para_tranz.config import (
+    CONTEXT_HEADER,
     EXPORTED_STRING_CONTEXT_PREFIX,
-    EXPORTED_STRING_CONTEXT_PREFIX_PREFIX,
     IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS,
     MAX_STRING_KEY_LENGTH,
-    ORIGINAL_PATH,
-    PARA_TRANZ_PATH,
 )
 from para_tranz.json_loader.alexson.config import Config as AlexsonConfig
 from para_tranz.json_loader.alexson.parser import AlexsonParser
@@ -48,8 +47,23 @@ def _make_field_path(base: str, key: str) -> str:
     return f'{base}.{key}'
 
 
-def _parse_path_segments(text_path: str) -> List[str]:
+def _is_relative_file(name: str) -> bool:
+    path = PurePosixPath(name)
+    return (
+        bool(path.parts)
+        and not path.is_absolute()
+        and '..' not in path.parts
+        and path.as_posix() == name
+        and not any(c in name for c in '\\:*?[]')
+    )
+
+
+def _parse_path_segments(
+    text_path: str | dict, *, file_name: str | None = None
+) -> List[str]:
     """将 text_path 表达式解析为路径段列表。
+
+    不传文件名时校验全部规则；指定文件时，未命中的限定规则不参与遍历。
 
     Examples:
         '$.*.name'                  -> ['*', 'name']
@@ -59,6 +73,23 @@ def _parse_path_segments(text_path: str) -> List[str]:
         '$.*.*'                     -> ['*', '*']
         '$.designTypeColors.$key'   -> ['designTypeColors', '$key']
     """
+    if isinstance(text_path, dict):
+        if set(text_path) != {'path', 'files'} or not isinstance(
+            text_path['path'], str
+        ):
+            raise ValueError(f'限定文件的路径应只包含 path 和 files：{text_path!r}')
+        files = text_path['files']
+        if (
+            not isinstance(files, list)
+            or not files
+            or not all(isinstance(f, str) and _is_relative_file(f) for f in files)
+            or len(files) != len(set(files))
+        ):
+            raise ValueError(f'files 必须为非空、无重复的精确相对路径列表：{files!r}')
+        segments = _parse_path_segments(text_path['path'])
+        return segments if file_name is None or file_name in files else []
+    if not isinstance(text_path, str) or not text_path.startswith('$'):
+        raise ValueError(f'路径表达式必须以 $ 开头：{text_path!r}')
     path = text_path[1:]  # 去掉开头的 '$'
     segments: List[str] = []
 
@@ -247,13 +278,12 @@ class JsonFile(DataFile):
     def __init__(
         self,
         path: Union[str, Path],
-        text_paths: List[str],
-        original_path: Optional[Path] = None,
-        translation_path: Optional[Path] = None,
+        text_paths: Sequence[str | dict],
+        original_path: Path,
+        translation_path: Path,
         type: str = 'json',
-        output_path: Optional[Path] = None,
     ):
-        super().__init__(path, type, original_path, translation_path, output_path)
+        super().__init__(path, type, original_path, translation_path)
         self.text_paths = text_paths
         self._original_root: Optional[Root] = None
         self._translation_root: Optional[Root] = None
@@ -311,7 +341,7 @@ class JsonFile(DataFile):
         """遍历所有 text_paths，生成 (json_path, parent, accessor, is_key_rename)。"""
         for text_path in self.text_paths:
             try:
-                segments = _parse_path_segments(text_path)
+                segments = _parse_path_segments(text_path, file_name=self.file_name)
             except ValueError as e:
                 self.logger.warning(f'路径表达式解析失败 {text_path!r}：{e}')
                 continue
@@ -387,7 +417,9 @@ class JsonFile(DataFile):
 
         return strings
 
-    def update_strings(self, strings: List[String]) -> None:
+    def update_strings(
+        self, strings: List[String], *, allow_empty: bool = False
+    ) -> None:
         if self._translation_root is None:
             self.logger.warning(
                 f'译文文件不存在，无法更新：{relative_path(self.translation_path)}'
@@ -413,19 +445,19 @@ class JsonFile(DataFile):
 
             # 检查 context 版本前缀
             if IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS and pt_string.context:
-                if not pt_string.context.startswith(
-                    EXPORTED_STRING_CONTEXT_PREFIX_PREFIX
-                ):
+                if not pt_string.context.startswith(CONTEXT_HEADER):
                     self.logger.debug(f'跳过版本前缀不匹配的词条：{key}')
                     continue
 
-            if not should_write_translation(pt_string):
+            if not should_write_translation(pt_string, allow_empty):
                 continue
             translation = pt_string.translation
 
             exact_segs = _parse_exact_path(json_path)
 
             if is_key_rename:
+                if not translation:
+                    raise ValueError(f'JSON 键不可为空：{key}')
                 parent_segs = exact_segs[:-1]
                 old_key = str(accessor)
                 trans_parent = _navigate_exact(self._translation_root, parent_segs)
@@ -491,44 +523,3 @@ class JsonFile(DataFile):
         with open(self.translation_path, 'w', encoding='utf-8') as f:
             f.write(self._translation_root.to_alexson())
         self.logger.info(f'已保存译文文件：{relative_path(self.translation_path)}')
-
-    @classmethod
-    def load_files_from_config(cls) -> Sequence['JsonFile']:
-        from para_tranz.utils.mapping import PARA_TRANZ_MAP, JsonMapItem
-
-        files: List['JsonFile'] = []
-        for item in PARA_TRANZ_MAP:
-            if not isinstance(item, JsonMapItem):
-                continue
-
-            item_path = Path(item.path)
-            output_path = (
-                (PARA_TRANZ_PATH / item.combined_output)
-                if item.combined_output
-                else None
-            )
-
-            # 支持 glob 模式（如 data/missions/*/descriptor.json）
-            if '*' in item.path or '?' in item.path:
-                matched = sorted(ORIGINAL_PATH.glob(item.path))
-                if not matched:
-                    cls.logger.warning(f'glob 模式未匹配到任何文件：{item.path}')
-                for actual_path in matched:
-                    rel_path = actual_path.relative_to(ORIGINAL_PATH)
-                    files.append(
-                        cls(
-                            path=rel_path,
-                            text_paths=item.text_paths,
-                            output_path=output_path,
-                        )
-                    )
-            else:
-                files.append(
-                    cls(
-                        path=item_path,
-                        text_paths=item.text_paths,
-                        output_path=output_path,
-                    )
-                )
-
-        return files

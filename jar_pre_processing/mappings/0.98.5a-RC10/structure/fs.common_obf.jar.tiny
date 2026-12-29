@@ -1,0 +1,15 @@
+tiny	2	0	obf	intermediary
+c	com/fs/graphics/A/Object	patch/TextRenderer
+	m	(Ljava/lang/String;)V	Ø00000	highlightOne
+	m	([Ljava/lang/String;)V	o00000	highlightMany
+	m	([Ljava/awt/Color;)V	o00000	setHighlightColors
+	f	Ljava/awt/Color;	Ô00000	defaultHighlightColor
+	f	[Ljava/awt/Color;	õÓ0000	highlightColors
+	m	(Z[Ljava/lang/String;)V	o00000	highlightMatch
+	m	(Ljava/lang/String;)V	Ô00000	highlightLast
+	m	(II)V	Object	highlightRange
+	m	(I)Z	Ô00000	highlightStart
+	f	Ljava/lang/String;	oÒ0000	sourceText
+	f	Ljava/lang/String;	õo0000	layoutText
+	f	[Z	öÒ0000	highlightMask
+	f	[I	Oo0000	highlightIndices

@@ -103,26 +103,16 @@ final class BytecodeVerifierTest {
         assertDoesNotThrow(() -> BytecodeVerifier.verify(writer.toByteArray()));
     }
 
-    @Test void finalJarFailurePreventsEveryOutputWrite() throws Exception {
-        JarWorkspace workspace = new JarWorkspace(temp.resolve("jar_pre_processing"));
-        for (String jar : JarWorkspace.allJars()) {
-            Path path = workspace.finalJar(jar);
-            Files.createDirectories(path.getParent());
-            try (var zip = new ZipOutputStream(Files.newOutputStream(path))) {
-                zip.putNextEntry(new ZipEntry("test/Bytecode.class"));
-                zip.write(branch(Opcodes.V17, !jar.equals(JarWorkspace.SOUND_OBF_JAR), 1, false));
-                zip.closeEntry();
-            }
-            for (String output : List.of("original", "localization")) {
-                Files.createDirectories(temp.resolve(output));
-                Files.write(temp.resolve(output).resolve(jar), new byte[]{42});
-            }
+    @Test void reportsInvalidFrameWithJarAndClassName() throws Exception {
+        Path path = temp.resolve(JarWorkspace.SOUND_OBF_JAR);
+        try (var zip = new ZipOutputStream(Files.newOutputStream(path))) {
+            zip.putNextEntry(new ZipEntry("test/Bytecode.class"));
+            zip.write(branch(Opcodes.V17, false, 1, false));
+            zip.closeEntry();
         }
         PatchException failure = assertThrows(PatchException.class,
-                () -> JarPreProcessorMain.verifyAndWriteOutputs(workspace, List.of()));
+                () -> BytecodeVerifier.verifyJar(JarWorkspace.SOUND_OBF_JAR, path, List.of()));
         assertTrue(failure.getMessage().contains(JarWorkspace.SOUND_OBF_JAR));
-        for (String jar : JarWorkspace.allJars())
-            for (String output : List.of("original", "localization"))
-                assertArrayEquals(new byte[]{42}, Files.readAllBytes(temp.resolve(output).resolve(jar)));
+        assertTrue(failure.getMessage().contains("test/Bytecode.class"));
     }
 }

@@ -177,7 +177,7 @@ public class Corvus { // implements SectorGeneratorPlugin {
 			
 			// Pirate Station
 			SectorEntityToken pirateStation = system.addCustomEntity("corvus_pirate_station",
-					"Garnir Extraction Depot", "station_lowtech1", "pirates");
+					"Garnir 采掘仓库", "station_lowtech1", "pirates");
 			pirateStation.setCircularOrbitPointingDown(system.getEntityById("corvus_IIIa"), 45, 180, 20);		
 			pirateStation.setCustomDescriptionId("pirate_base_barad");
 			pirateStation.setInteractionImage("illustrations", "pirate_station");

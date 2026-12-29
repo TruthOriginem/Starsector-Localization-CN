@@ -6,7 +6,7 @@ REGEX_IGNORED_TOKENS = re.compile(
     r'([Pp]ersonLastName|[Pp]layerSirOrMadam|[Pp]layerName|ranks?|[Oo]nOrAt|[Ii]sOrAre|[Hh]isOrHer|[Hh]eOrShe|[Hh]imOrHer|[Hh]imOrHerself|shipOrFleet|[Aa]OrAn|[Bb]rotherOrSister|marketFactionArticle)'
 )
 REGEX_HIGHLIGHT_TARGET = re.compile(
-    r'^(SetTextHighlights|Highlight) (.*)(?:\n|$)', re.MULTILINE
+    r'^[ \t]*(SetTextHighlights|Highlight)[ \t]+(.*)$', re.MULTILINE
 )
 REGEX_OPTION_ID = re.compile(r'^\s*((?:\d+:)?[A-Za-z0-9_]+):', re.MULTILINE)
 REGEX_HIGHLIGHT_COMMAND = re.compile(
@@ -134,15 +134,13 @@ def rules_csv_extract_highlight_targets_from_script(script: str) -> Set[str]:
     return highlights
 
 
-_REGEX_HIGHLIGHT_PARAM = re.compile(
-    r'"((?:[^"\\]|\\.)*)"|\$[a-zA-Z0-9][a-zA-Z0-9_.]+[a-zA-Z0-9]'
-)
+_REGEX_HIGHLIGHT_PARAM = re.compile(r'"((?:[^"\\]|\\.)*)"|[^"\s]+')
 
 
 def parse_highlight_params(input_text: str) -> List[str]:
     """
     从 Highlight / SetTextHighlights 命令的参数中提取高亮目标。
-    支持带引号的字符串（如 "word"）和 $token 形式的变量。
+    双引号包住的短语为一个目标；未加双引号的文字、数字和 $token 按空白分开。
 
     Args:
         input_text (str): 命令参数部分
@@ -159,35 +157,10 @@ def parse_highlight_params(input_text: str) -> List[str]:
     return result
 
 
-def rules_csv_find_text_highlight_targets_adjacent_to_non_space(
-    text: str, highlights: Set[str]
-) -> Set[str]:
-    """
-    找到文本中左右存在非空格和英文引号的高亮string
-
-    Args:
-        text (str): 文本
-
-    Returns:
-        Set[str]: 左右存在非空格和英文引号的高亮string集合
-    """
-    return {
-        highlight
-        for highlight in highlights
-        if not re.search(
-            rf'(?:^|[ {{}}"\']){re.escape(highlight)}(?:$|[ {{}}"\'])',
-            text,
-            re.MULTILINE,
-        )
-    }
-
-
-if __name__ == '__main__':
-    script = (
-        'Highlight "关闭你的应答器"\nShowPersonVisual\nSetShortcut cutCommLink "ESCAPE"'
-    )
-    highlights = rules_csv_extract_highlight_targets_from_script(script)
-    print(highlights)
-
-    text = '你有种感觉，如果关闭你的应答器隐瞒身份进入港口，事情可能会有更多的进展。'
-    print(rules_csv_find_text_highlight_targets_adjacent_to_non_space(text, highlights))
+def rules_csv_has_highlight_target(text: str, target: str) -> bool:
+    """按原样匹配高亮目标，但不能只匹配整数、小数或千分位数字的一部分。"""
+    if not target or not (target[0].isdecimal() or target[-1].isdecimal()):
+        return target in text
+    left = r'(?<!\d)(?<!\d[.,，．])' if target[0].isdecimal() else ''
+    right = r'(?!\d|[.,，．]\d)' if target[-1].isdecimal() else ''
+    return re.search(left + re.escape(target) + right, text) is not None

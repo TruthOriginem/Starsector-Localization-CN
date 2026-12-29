@@ -6,6 +6,8 @@ import org.fossic.starsector.preprocessing.PatchException;
 import org.fossic.starsector.preprocessing.PatchResult;
 import org.junit.jupiter.api.Test;
 import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.commons.ClassRemapper;
+import org.objectweb.asm.commons.SimpleRemapper;
 import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
@@ -18,6 +20,8 @@ import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 
 import java.nio.file.Path;
+import java.util.Map;
+import java.util.Set;
 import java.util.List;
 import java.util.zip.ZipFile;
 
@@ -61,6 +65,25 @@ final class CampaignEntityTooltipHighlightLayoutPatchTest {
     }
 
     @Test
+    void movesLayoutUsingResolvedOwnersAndMembers() throws Exception {
+        ClassNode original = readRealClass();
+        ClassNode renamed = new ClassNode();
+        original.accept(new ClassRemapper(renamed, new SimpleRemapper(Map.of(
+                original.name, "test/Tooltip", LABEL, "test/Label", POSITION, "test/Position",
+                RENDERER, "test/Renderer", original.name + ".while.float()V", "build",
+                RENDERER + ".o00000([Ljava/lang/String;)V", "highlight",
+                RENDERER + ".o00000([Ljava/awt/Color;)V", "colors"))));
+        var patch = new CampaignEntityTooltipHighlightLayoutPatch(
+                new CampaignEntityTooltipHighlightLayoutPatch.Target(
+                        "test/Tooltip", "build", "test/Label", "test/Position", "test/Renderer",
+                        "highlight", "colors"));
+        var context = new PatchContext("starfarer_obf.jar", "test/Tooltip.class");
+        assertEquals(Set.of(context.classPath()), patch.targetClasses());
+        patch.applyAndVerify(renamed, context).requireSuccess();
+        assertThrows(PatchException.class, () -> patch.applyAndVerify(renamed, context));
+    }
+
+    @Test
     void rejectsAnAlreadyReorderedTooltip() throws Exception {
         ClassNode classNode = readRealClass();
         apply(classNode).requireSuccess();
@@ -100,7 +123,7 @@ final class CampaignEntityTooltipHighlightLayoutPatchTest {
     }
 
     private static ClassNode readRealClass() throws Exception {
-        Path jar = Path.of("..", "game data", "starfarer_obf.jar").toAbsolutePath();
+        Path jar = org.fossic.starsector.preprocessing.StockFixture.rc8("starfarer_obf.jar").toAbsolutePath();
         try (ZipFile zip = new ZipFile(jar.toFile())) {
             var entry = zip.getEntry(CampaignEntityTooltipHighlightLayoutPatch.TARGET_CLASS);
             if (entry == null) {

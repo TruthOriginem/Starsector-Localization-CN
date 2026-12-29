@@ -23,16 +23,30 @@ import java.util.Set;
 
 /** Lays out the campaign-entity faction line before resolving its highlights. */
 public final class CampaignEntityTooltipHighlightLayoutPatch implements JarPatch {
-    static final String TARGET_CLASS = "com/fs/starfarer/ui/impl/F$2.class";
-    private static final String TARGET_CLASS_NAME = "com/fs/starfarer/ui/impl/F$2";
-    private static final String TARGET_METHOD = "while.float";
+    private static final String RC8_OWNER = "com/fs/starfarer/ui/impl/F$2";
+    static final String TARGET_CLASS = RC8_OWNER + ".class";
     private static final String TARGET_METHOD_DESC = "()V";
-    private static final String LABEL = "com/fs/starfarer/ui/d";
-    private static final String LABEL_DESC = "L" + LABEL + ";";
-    private static final String POSITION = "com/fs/starfarer/ui/OO0O";
-    private static final String RENDERER = "com/fs/graphics/A/oo" + "O".repeat(254);
-    private static final String GET_RENDERER_DESC = "()L" + RENDERER + ";";
-    private static final String AUTO_SIZE_DESC = "(F)L" + POSITION + ";";
+    private final Target target;
+    private final String labelDescriptor;
+    private final String getRendererDescriptor;
+    private final String autoSizeDescriptor;
+
+    /** Names resolved from the target version's symbol mappings. */
+    public record Target(String owner, String method, String label, String position,
+                         String renderer, String highlightMethod, String setColorsMethod) {}
+
+    public CampaignEntityTooltipHighlightLayoutPatch() {
+        this(new Target(RC8_OWNER, "while.float",
+                "com/fs/starfarer/ui/d", "com/fs/starfarer/ui/OO0O",
+                "com/fs/graphics/A/oo" + "O".repeat(254), "o00000", "o00000"));
+    }
+
+    public CampaignEntityTooltipHighlightLayoutPatch(Target target) {
+        this.target = target;
+        this.labelDescriptor = "L" + target.label() + ";";
+        this.getRendererDescriptor = "()L" + target.renderer() + ";";
+        this.autoSizeDescriptor = "(F)L" + target.position() + ";";
+    }
 
     @Override
     public String id() {
@@ -51,23 +65,23 @@ public final class CampaignEntityTooltipHighlightLayoutPatch implements JarPatch
 
     @Override
     public Set<String> targetClasses() {
-        return Set.of(TARGET_CLASS);
+        return Set.of(target.owner() + ".class");
     }
 
     @Override
     public PatchResult applyAndVerify(ClassNode classNode, PatchContext context) {
-        if (!TARGET_CLASS_NAME.equals(classNode.name)) {
+        if (!target.owner().equals(classNode.name)) {
             throw failure(context, "unexpected class " + classNode.name);
         }
 
         MethodNode method = requireTargetMethod(classNode, context);
         MethodInsnNode highlight = uniqueCall(
-                method, RENDERER, "o00000", "([Ljava/lang/String;)V", context);
+                method, target.renderer(), target.highlightMethod(), "([Ljava/lang/String;)V", context);
         FieldInsnNode labelField = requireRendererReceiver(method, highlight, context);
         requireStringTargets(highlight, context);
 
         MethodInsnNode colors = uniqueCall(
-                method, RENDERER, "o00000", "([Ljava/awt/Color;)V", context);
+                method, target.renderer(), target.setColorsMethod(), "([Ljava/awt/Color;)V", context);
         FieldInsnNode colorLabelField = requireRendererReceiver(method, colors, context);
         if (!sameField(labelField, colorLabelField)) {
             throw failure(context, "highlight colors use a different label field");
@@ -91,10 +105,10 @@ public final class CampaignEntityTooltipHighlightLayoutPatch implements JarPatch
                 "layout campaign entity faction text before resolving faction and relation highlights");
     }
 
-    private static MethodNode requireTargetMethod(
+    private MethodNode requireTargetMethod(
             ClassNode classNode, PatchContext context) {
         List<MethodNode> matches = classNode.methods.stream()
-                .filter(method -> TARGET_METHOD.equals(method.name)
+                .filter(method -> target.method().equals(method.name)
                         && TARGET_METHOD_DESC.equals(method.desc))
                 .toList();
         if (matches.size() != 1) {
@@ -103,16 +117,16 @@ public final class CampaignEntityTooltipHighlightLayoutPatch implements JarPatch
         return matches.get(0);
     }
 
-    private static FieldInsnNode requireRendererReceiver(
-            MethodNode method, MethodInsnNode target, PatchContext context) {
+    private FieldInsnNode requireRendererReceiver(
+            MethodNode method, MethodInsnNode highlightCall, PatchContext context) {
         MethodInsnNode getRenderer = previousMatchingCall(
-                method, target, LABEL, "getRenderer", GET_RENDERER_DESC, context);
+                method, highlightCall, target.label(), "getRenderer", getRendererDescriptor, context);
         AbstractInsnNode fieldNode = previousExecutable(getRenderer);
         AbstractInsnNode loadNode = previousExecutable(fieldNode);
         if (!(fieldNode instanceof FieldInsnNode field)
                 || field.getOpcode() != Opcodes.GETFIELD
-                || !TARGET_CLASS_NAME.equals(field.owner)
-                || !LABEL_DESC.equals(field.desc)
+                || !target.owner().equals(field.owner)
+                || !labelDescriptor.equals(field.desc)
                 || !(loadNode instanceof VarInsnNode load)
                 || load.getOpcode() != Opcodes.ALOAD
                 || load.var != 0) {
@@ -121,10 +135,10 @@ public final class CampaignEntityTooltipHighlightLayoutPatch implements JarPatch
         return field;
     }
 
-    private static AbstractInsnNode requireRendererLoadStart(
-            MethodNode method, MethodInsnNode target, PatchContext context) {
+    private AbstractInsnNode requireRendererLoadStart(
+            MethodNode method, MethodInsnNode highlightCall, PatchContext context) {
         MethodInsnNode getRenderer = previousMatchingCall(
-                method, target, LABEL, "getRenderer", GET_RENDERER_DESC, context);
+                method, highlightCall, target.label(), "getRenderer", getRendererDescriptor, context);
         AbstractInsnNode field = previousExecutable(getRenderer);
         AbstractInsnNode load = previousExecutable(field);
         if (load == null) {
@@ -162,9 +176,9 @@ public final class CampaignEntityTooltipHighlightLayoutPatch implements JarPatch
                 context, "highlight target count");
     }
 
-    private static LayoutBlock requireLayoutBlock(
+    private LayoutBlock requireLayoutBlock(
             MethodNode method, FieldInsnNode labelField, PatchContext context) {
-        List<LayoutBlock> matches = calls(method, LABEL, "autoSizeToWidth", AUTO_SIZE_DESC)
+        List<LayoutBlock> matches = calls(method, this.target.label(), "autoSizeToWidth", autoSizeDescriptor)
                 .stream()
                 .map(call -> matchLayoutBlock(call, labelField))
                 .filter(java.util.Objects::nonNull)

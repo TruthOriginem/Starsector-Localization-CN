@@ -1,11 +1,11 @@
 package data.hullmods;
 
-import com.fs.starfarer.api.combat.BaseHullMod;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipAPI.HullSize;
+import com.fs.starfarer.api.impl.hullmods.BaseLogisticsHullMod;
 
-public class ConvertedFighterBay extends BaseHullMod {
+public class ConvertedFighterBay extends BaseLogisticsHullMod {
 
 	public static int CREW_REQ_PER_BAY = 20;
 	public static int MAX_CREW = 80;
@@ -42,11 +42,16 @@ public class ConvertedFighterBay extends BaseHullMod {
 		int builtIn = ship.getHullSpec().getBuiltInWings().size();
 		int bays = (int) Math.round(ship.getMutableStats().getNumFighterBays().getBaseValue());
 		if (builtIn <= 0 || bays > builtIn) return false;
-		return true;
+		return super.isApplicableToShip(ship);
 	}
 	
 	public String getUnapplicableReason(ShipAPI ship) {
-		return "该舰必须有且仅有内置战机";
+		int builtIn = ship.getHullSpec().getBuiltInWings().size();
+		int bays = (int) Math.round(ship.getMutableStats().getNumFighterBays().getBaseValue());
+		if (builtIn <= 0 || bays > builtIn) {
+			return "该舰必须有且仅有内置战机";
+		}
+		return super.getUnapplicableReason(ship);
 	}
 	
 	public String getSModDescriptionParam(int index, HullSize hullSize, ShipAPI ship) {

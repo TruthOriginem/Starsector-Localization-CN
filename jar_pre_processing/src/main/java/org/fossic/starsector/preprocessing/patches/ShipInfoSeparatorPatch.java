@@ -18,13 +18,18 @@ import java.util.Set;
 
 public final class ShipInfoSeparatorPatch implements JarPatch {
     private static final String STANDARD_TOOLTIP = "com/fs/starfarer/ui/impl/StandardTooltipV2.class";
-    private static final Set<String> TARGETS = Set.of(
-            "com/fs/starfarer/campaign/ui/S.class",
-            STANDARD_TOOLTIP,
-            "com/fs/starfarer/ui/newui/FleetMemberRecoveryDialog.class",
-            "com/fs/starfarer/ui/newui/G.class",
-            "com/fs/starfarer/ui/impl/FleetMemberOrdnancePanel.class"
-    );
+    private static final String ORDNANCE_PANEL = "com/fs/starfarer/ui/impl/FleetMemberOrdnancePanel.class";
+    private static final String RECOVERY_DIALOG = "com/fs/starfarer/ui/newui/FleetMemberRecoveryDialog.class";
+    private final Set<String> targets;
+
+    public ShipInfoSeparatorPatch() {
+        this("com/fs/starfarer/campaign/ui/S", "com/fs/starfarer/ui/newui/G");
+    }
+
+    public ShipInfoSeparatorPatch(String marketShipInfo, String fleetShipInfo) {
+        targets = Set.of(marketShipInfo + ".class", fleetShipInfo + ".class",
+                STANDARD_TOOLTIP, RECOVERY_DIALOG, ORDNANCE_PANEL);
+    }
 
     @Override
     public String id() {
@@ -43,7 +48,7 @@ public final class ShipInfoSeparatorPatch implements JarPatch {
 
     @Override
     public Set<String> targetClasses() {
-        return TARGETS;
+        return targets;
     }
 
     @Override
@@ -51,7 +56,7 @@ public final class ShipInfoSeparatorPatch implements JarPatch {
         if (STANDARD_TOOLTIP.equals(context.classPath())) {
             return verifyNoCurrentTarget(classNode, context);
         }
-        if ("com/fs/starfarer/ui/impl/FleetMemberOrdnancePanel.class".equals(context.classPath())) {
+        if (ORDNANCE_PANEL.equals(context.classPath())) {
             return patchOrdnancePanel(classNode, context);
         }
         return patchSimpleLastingDamageClass(classNode, context);

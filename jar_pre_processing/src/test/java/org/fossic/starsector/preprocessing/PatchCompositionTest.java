@@ -22,7 +22,7 @@ final class PatchCompositionTest {
             JarRewriter rewriter = new JarRewriter(patches);
             for (String jar : JarWorkspace.allJars()) {
                 Path generated = output.resolve(config.name()).resolve(jar);
-                rewriter.rewrite(jar, Path.of("..", "game data", jar), generated);
+                rewriter.rewrite(jar, org.fossic.starsector.preprocessing.StockFixture.rc8(jar), generated);
                 assertTrue(BytecodeVerifier.verifyJar(jar, generated, patches) > 0);
             }
         }));

@@ -1,10 +1,13 @@
 {
     "displayName": "突击",
-    "fluxCapacitors": 8,
+    "fluxCapacitors": 7,
     "fluxVents": 10,
     "goalVariant": true,
     "hullId": "centurion_LG",
-    "hullMods": ["armoredweapons"],
+    "hullMods": [
+        "armoredweapons",
+        "fluxdistributor"
+    ],
     "permaMods": [],
     "sMods": [],
     "variantId": "centurion_LG_Assault",

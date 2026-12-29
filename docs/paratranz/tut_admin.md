@@ -1,145 +1,141 @@
-# 也不麻烦的数据和版本管理指南
-- 在首次使用之前，您需要：
-    - 安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)，管理项目所需的 Python 3.14 和依赖。
-    - 安装`Git`版本管理系统。
-      - 可以从 [这里下载](https://git-scm.com/downloads)
-    - 克隆 [远行星号翻译存储库](https://github.com/TruthOriginem/Starsector-Localization-CN) 到本地。
-      - 命令：`git clone https://github.com/TruthOriginem/Starsector-Localization-CN.git`
-      - 克隆完成后，执行以下命令拉取子模块（submodule）：
-        ```bash
-        git submodule update --init
-        ```
-        > 本项目使用 [alexson](https://github.com/jnxyp/alexson) 作为子模块，用于处理游戏作者 Alex 风格的非标准 JSON 文件（含 `#` 注释、无引号枚举值等），以实现在修改翻译内容时完整保留原文件格式。
-    - 进入仓库的 `para_tranz/` 目录，准备环境并启动脚本：
-        ```powershell
-        uv sync --locked
-        uv run paratranz
-        ```
-    - 配置 ParaTranz API Key，以便脚本自动从平台下载数据：
-      - 复制项目目录下的`.env.example`为`.env`
-      - 用文本编辑器打开`.env`，填入你的 ParaTranz API Key：
-        ```
-        PARATRANZ_PROJECT_ID=3489
-        PARATRANZ_API_KEY=<你的API Key>
-        ```
-      - API Key 可在 [ParaTranz 个人页面](https://paratranz.cn/users/my) 的【设置】栏中找到 Token 并复制
-- 脚本将假设：
-  - 游戏原文文件位于 `项目目录/original` 文件夹
-  - 游戏译文文件位于 `项目目录/localization` 文件夹
-  - ParaTranz数据文件位于 `项目目录/para_tranz/output` 文件夹
+# 汉化管理员指南
 
-## 准备工作
-- 从仓库拉取更新，确保存储库文件和脚本为最新版本
-  - 命令：`git pull`
-  - 如果子模块有更新，还需执行：`git submodule update --init`
-  - 在 `para_tranz/` 内执行 `uv sync --locked` 同步环境。
-- 备份 ParaTranz 平台上的最新翻译数据（**在向平台上传数据前必须进行**，以防止平台上的特殊词条状态丢失）
-  - 运行脚本，选择`3 - 从 ParaTranz 平台下载最新导出并写回汉化文件`，等待完成
-  - 将生成的`para_tranz/output`文件夹内容提交到 git 作为备份
+## 准备环境
 
-## 从 git 导入原文和译文到 ParaTranz
-本操作将会把更新后的游戏原文和译文转换为ParaTranz使用的格式，并将其上传到该平台。
-
-在游戏版本更新后，或是通过git对csv文件进行修改后，需要进行本操作。
-
-在游戏版本更新后，需要首先设置新的词条导出上下文前缀，以便区分不同版本的词条
-- 用文本编辑器打开`项目目录/para_tranz/config.py`文件
-- 找到`EXPORTED_STRING_CONTEXT_PREFIX_PREFIX`变量，修改其中的游戏版本号
-  - 例如，当前游戏版本为`0.98-RC8`，则设置为`EXPORTED_STRING_CONTEXT_PREFIX_PREFIX = "版本：0.98-RC8 词条格式：v2"`
-
-（日后会尝试将此操作自动化）
-
-- 在 `para_tranz/` 内运行 `uv run paratranz`。
-- 选择`1 - 从原始和汉化文件导出 ParaTranz 词条`，等待程序执行完毕。
-  - 请注意程序执行过程中的警告`[Warning]`开头的输出内容。
-- 导出的文件存储在`项目目录/para_tranz/output`，打开该文件夹。
-- 打开ParaTranz上的 [项目文件管理](https://paratranz.cn/projects/3489/settings/files) 页面
-- 点击【上传文件】按钮右侧的下拉菜单
-  - 更新**游戏原文**选择【批量更新文件】
-  - 更新**译文**选择【批量导入译文】  
-  - ![][update_files]
-- 将`项目目录/para_tranz/output`中的`data`文件夹**整个拖入**弹出的上传文件框中
-  - ![][upload_folder]
-- 完成！
-
-## 将翻译完成的译文导入 git
-本操作将会从ParaTranz平台自动下载最新的汉化内容，并将其写回`localization`文件夹。
-
-当翻译完毕后，或是中途需要测试翻译时，需要进行本操作。
-
-- 在 `para_tranz/` 内运行 `uv run paratranz`。
-- 选择`3 - 从 ParaTranz 平台下载最新导出并写回汉化文件`，等待程序执行完毕。
-  - 请注意程序执行过程中的警告`[Warning]`开头的输出内容。
-- 完成！之后可以使用`localization`文件夹中的内容对游戏进行测试，或上传到 git。
-
-### 从预处理原文重新生成汉化 Jar
-
-普通导入会更新已有汉化 Jar 中的译文。删除平台词条或缩减映射白名单后，在 `para_tranz/` 内使用以下命令清理旧译文残留：
+从仓库根目录运行 `uv sync --locked`，使用 Python 3.14。需初始化仓库子模块。将环境变量
+`ORIGINAL_GAME_FOLDER` 指向仓库外的只读 Windows 游戏根目录，或按根目录 `.env.example` 配置本地 `.env`。
+临时目录应位于仓库和游戏目录之外。不要提交凭据、平台备份、游戏原版或构建产物。
 
 ```powershell
-uv run paratranz 2 --rebuild-jars
-# 或先下载平台最新数据，再重建导入
-uv run paratranz 3 --rebuild-jars
+$env:ORIGINAL_GAME_FOLDER = 'F:\Game\Starsector\0985-RC10'
+uv run --locked ss --version
+uv run --locked ss check
+uv run --locked ss check --full
 ```
 
-`--rebuild-jars` 仅对当前映射中的 Jar 生效，以预处理后的 `original/` 为基底应用当前允许的译文；
-其他文件类型仍按原流程导入。此选项不执行 Java 编译或 Jar 预处理，使用前需确保原文 Jar
-是当前分支对应的预处理产物，不能以此替代上游更新后的完整 Jar 生成管线。
+工具读取 `packaging/stock/` 中与游戏版本匹配的清单。普通命令核对所需输入，完整包还要求整树一致。
+清单缺失、版本不符或文件被修改时请先核对来源，不要用待检查的副本覆盖可信清单。
+Jar 校验及构建需要 JDK 17 或以上和预先缓存的 Maven Wrapper、插件及依赖，详见[构建说明](../../jar_pre_processing/README.md)。
+生成 EXE 还需要 Inno Setup 6；非默认安装路径可用 `ISCC_PATH` 指向编译器。
 
-缺少对应 ParaTranz JSON 时跳过该 Jar；JSON 为空数组时生成未翻译的原文 Jar。
-每个 Jar 在同盘临时目录完成生成后才替换 `localization/` 中的文件，内容相同则跳过替换。
-类加载、词条校验或文件写入失败会停止导入，保留当前 Jar 的正式文件；此前已经成功更新的其他
-文件不回滚。结束日志会汇总更新、内容未变化及缺少词条文件的数量。
+## 同步、导出和构建
 
-## 添加新 csv 文件
-该脚本根据`para_tranz_map.json`中的配置，查找并提取csv中需要翻译成的词条。
-该配置文件的格式如下：
-```json
-[
-    {
-        "path": "csv文件路径，使用'/'作分隔符.csv",
-        "id_column_name": "csv中作为id的列名",
-        "text_column_names": [
-          "需要翻译列的列名1",
-          "需要翻译列的列名2"
-        ]
-    },
-    {
-        "path": "csv文件路径，使用'/'作分隔符.csv",
-        "translation_path": "译文csv文件相对路径，如果和原文一样则不用填",
-        "id_column_name": "csv中作为id的列名",
-        "text_column_names": [
-          "需要翻译列的列名1",
-          "需要翻译列的列名2"
-        ]
-    },
-    {
-        "path": "csv文件路径，使用'/'作分隔符.csv",
-        "id_column_name": ["作为id的列名1", "作为id的列名2"],
-        "text_column_names": [
-          "需要翻译列的列名1",
-          "需要翻译列的列名2"
-        ]
-    }
-]
+- **同步会写工作区。** 先保存本地修改。在线同步从 `PARATRANZ_PROJECT_ID` 指定的项目读取，需要配置 `PARATRANZ_API_KEY`。正式项目 `3489` 和本分支快照均使用 `0.98.5a-RC10/v3`。演练项目 `21794` 请使用独立工作区和凭据。正式迁移及补录的所有平台操作，包括下载、导出和评论，均使用专用账号 `jnxyp-agent`。
+  获准更新正式快照后，运行 `uv run --locked ss sync --project 3489`。此处 `--project` 只核对配置中的项目号，不会切换项目，也不验证账号。项目不符时不联网，无权生成新导出时停止；请核对打印的项目号和导出编号。不指定项目时，若平台拒绝导出（403），工具会提示并尝试下载已有导出。
+  只用本地数据时，运行 `uv run --locked ss sync --from-dir 'F:\temp\snapshot'`，输入目录的相对结构与 `para_tranz/output/` 相同。
+  两种方式都以现有快照核对文件、键和原文，先在隔离目录校验 Jar 和渲染文本，再整体替换 `para_tranz/output/`、`localization/`。
+  校验失败即停止；不要跳过检查、手改成品或用状态隐藏错误。成功后以 `git status` 和 `git diff` 核对两处变化。
+- **导出不做同步。** `uv run --locked ss export --output 'F:\temp\new-export'` 重新提取非 Jar 文本，复制校验过的 Jar 快照并刷新上下文。
+  指定一个不存在的独立目录，省略时输出到 `build/` 下的新目录。导出的关联词条组链接默认指向正式项目，演练请加 `--project 21794`。导出不会覆盖快照，不会修改平台，也不负责分配新身份。
+- **切换游戏版本**请按[人工迁移手册](migration.md)在隔离副本建立新基准。日常同步不能接受另一版本的键集或原文。测试项目含演练专用的译文和新增键，不能用它的导出覆盖正式快照，也不要将正式预检当作一次 `sync`。
+- **构建和打包只读取本地输入。** 确认版本信息和工作树干净后运行 `uv run --locked ss build` 或 `uv run --locked ss package`。
+  字体、格式和输出目录见[根目录说明](../../README.md#维护工具windows)。打包会自行构建，不复用上一次的 Jar。
+
+### 维护关联词条组
+
+项目须启用 ParaTranz 的 HTML 上下文。`ss export` 和 `ss sync` 按本地映射重建链接，保留来源与人工附注，并将普通文本中的 `&`、`<`、`>` 转义。上下文只显示「关联词条组：00123」，点击数字查看同组词条。在线同步和 `ss entries add` 使用目标项目号；离线同步使用正式项目号。同步本身不更新平台上的上下文。
+
+[编号登记表](../../para_tranz/review_groups.tsv)每组一行，描述沿用规则名称，只用于本地对照。新组在表尾顺延五位编号，首号为 `00001`。改名时同步修改规则和描述，保留编号；合并时沿用其中一个编号，停用的编号保留在表中，不再分配。
+
+运行 `uv run --locked ss review-groups` 查看按编号排序的四列清单：编号、描述、平台文件、完整键。命令只读本地数据，不需要原版或凭据。例如：
+
+```powershell
+uv run --locked ss review-groups | Select-String '^00123\s'
 ```
 
-例如，`rules.csv`对应的配置如下：
+- [Jar 联审表](../../para_tranz/jar_v3/review_groups/)和[非 Jar 规则](../../ss_tool/text_rules.py)共用各自的写入校验成员。Jar 中额外需要对照的拼接、同译、判等关系在对应校验器的 `related_keys()` 中声明，优先复用已有键集合。
+- [导航生成器](../../ss_tool/review_groups.py)为独立 Jar 组的描述加 `api:` 或 `obf:` 前缀。跨文件成员使用相同描述，如 `recent-unrest` 对应 `00271`。成员直接归到同一组，不嵌套、不复制清单。新增关系若连接多个命名组，请合并为一个稳定 ID，并检查所有相关文件的导出差异。
+- 更新平台前核对目标项目号、成员和转义显示。已有词条只改 `context`，不要用整份导出覆盖线上译文和状态。点击编号，核对返回的文件和键。关联词条组仅供对照，不扩大构建时整组回退的范围。
+
+### 快照与渲染结果如何审核
+
+`para_tranz/output/` 保存当前词条的键、原文、译文、状态和上下文。保留 `localization/` 是为了让审核者通过 `git diff` 直接看到游戏实际使用的文本、配置和素材。每次同步同时检查两处：
+
+```powershell
+git status --short -- para_tranz/output localization
+git diff -- para_tranz/output localization
+```
+
+例如，把状态 0 的中文草稿改成另一版草稿，应只改变快照；审核后生效才会改变渲染结果。构建会用同一原版和快照重新渲染，要求文件集合恰好等于渲染结果加上 [STATIC_FILES](../../ss_tool/files.py) 列出的版本信息、许可、名称表和五张界面图。渲染文件必须逐字节一致，包括编码、空白和换行。不要直接修补成品、加入字体或 Jar 来消除差异。
+
+`ss export` 回读非 Jar 文本，与快照逐键核对原文，沿用状态和人工附注，刷新版本头。回退到英文的条目保留快照草稿；派生配置也不能反向覆盖词条。发现手工改动时只在独立导出目录审查，确认来源和状态后再按流程同步。Jar 译文从快照取得，不从成品反推。
+
+## 日常补词与删除误建空项
+
+`ss entries` 仅处理已切换到当前版本的项目中**已有文件的一条词条**，不创建文件、不改译文、不处理迁移或历史退役。跨版本操作请按[正式预检与分批切换](migration.md#5-正式预检与分批切换)核对旧 ID、历史和评论。
+
+1. **先取得明确授权，包括预览读取。** 指定项目（测试 `21794` 或正式 `3489`）、文件、键和操作，核对精确原文。暂停该文件的并发编辑，在 Git 外备份完整平台数据。由管理员向进程环境注入 `PARATRANZ_AGENT_API_KEY`，不在命令、日志或仓库写密钥。工具只接受 `jnxyp-agent`（UID `87444`），交叉核对账号和项目成员权限，不回退到下载密钥。更换专用账号或项目号时，须同步更新 [entries.py](../../ss_tool/entries.py) 的身份校验、项目白名单和项目提示。仍需配置 `ORIGINAL_GAME_FOLDER` 以保护路径。
+2. **补词**：先核对原版、映射和本地基准，确认新键需要翻译，补齐当前版本头及来源。在隔离副本用完整候选通过校验。目标在本地必须唯一、原文完全匹配、译文为空且状态为 0，线上不能有同键记录，包括隐藏和退役项。`add` 默认直接读取本地原文，避免手工转抄引号、换行与缩进；显式指定 `--original` 时要求逐字一致。
+3. **删除**：只限已人工确认误建的当前版本空项。必须提供平台实际 ID，本地该文件仍有效且不含目标键，线上 ID、键和原文完全一致，状态为 0，无译文、编辑历史、导入历史和评论。**删除不可逆，备份不能恢复原平台 ID。** 不得用 `ss entries` 清理已使用过的词条，也不要为了通过检查而从本地删键。当前版本不需要的词条按[迁移手册](migration.md)单独核实并删除，归属不明的记录先交管理员确认。
+
+**新增 Jar 词条示例。** 先在独立工作区核对原版调用路径、显示用途和控制引用，按 [Jar v3 规则](../../para_tranz/jar_v3/README.md) 更新编号账本、稳定清单、版本绑定和必要的 Tiny 映射。下例以演练项目 `21794` 的制作团队页为例，仅供说明。正式项目和测试项目均已存在 `#005106`，不要再次上传；实际操作时请替换项目、文件、键和日志目录。单键原地提取也可从菜单第 7 项进入。
+
+```powershell
+uv run --locked ss extract --key 'starfarer_obf.jar#005106'
+git diff -- para_tranz/jar_v3 para_tranz/output/starfarer_obf.json
+uv run --locked ss entries add --project 21794 --file starfarer_obf.json `
+    --key 'starfarer_obf.jar#005106' --journal 'F:\temp\entry-jar-01'
+```
+
+`extract` 只按完整键从已审核的绑定提取状态 0 空译，不按原文猜测，不带入映射草稿，不访问平台。单键省略 `--output` 时，校验通过后原地补入 `para_tranz/output/`。请核对原文和上下文，确认只新增预期词条。预览并确认上传后，在平台翻译并设为已翻译，再用同一工作区同步、检查差异、提交并打包。只改 Jar 译文时，`localization/` 可以没有变化，译文在构建时写入成品 Jar。
+
+**批量离线提取。** 两个 Jar 同时补词时，在同一个 `--key` 后列出本次全部缺键，**多键必须指定 `--output`**。下例的键请换成实际审核通过的新键：
+
+```powershell
+uv run --locked ss extract --key 'starfarer.api.jar#000123' 'starfarer_obf.jar#005107' `
+    --output 'F:\temp\jar-candidate'
+```
+
+指定 `--output` 时（包括单键），工具完整复制本地快照，在副本中按文件追加指定词条，最后一次性校验两个 Jar 的完整清单和跨包依赖。重复指定、键已存在、绑定缺失或仍有漏键都会停止，不发布部分结果。目标须为不存在的新目录，不能位于原版内或经过链接，仓库内仅允许 `build/` 或 `dist/` 下的路径。请将输出与 `para_tranz/output/` 对比审核。`ss entries add` 仍从当前工作区的 `para_tranz/output/` 读取单条，`ss sync` 也以它为有效键清单。获准补词后，在独立工作副本中以审核过的完整候选作为本地基准，逐条预览、确认和回读。待全部新键上线，再在该副本中从正式项目同步并核对差异。不要把离线候选直接作为正式快照提交。
+
+以下示范另外两个互相独立的测试项目预览。把参数换成实际值，文件名与快照的相对路径一致；日志父目录须已存在且访问受限，每次使用仓库和原版之外的全新子目录。
+
+```powershell
+uv run --locked ss entries add --project 21794 --file 'data/test.json' `
+    --key 'new.key' --original 'A new item' --journal 'F:\temp\entry-add-01'
+uv run --locked ss entries delete --project 21794 --file 'data/test.json' `
+    --key 'mistake.key' --original 'An item' --id 123 --journal 'F:\temp\entry-delete-01'
+```
+
+预览只读平台并保存 `plan.json`。逐项核对项目、文件 ID、目标 `target` 和含隐藏项的全文件前值 `before`。确认获准写入后，在**同一条命令**末尾追加 `--confirm <预览给出的确认码>`，沿用原日志目录。工具拒绝混有其他版本有效词条的文件，重新核验权限、目标和文件前值，独占创建 `intent.json`，发出一次请求，保存 `reply.json` 和 `after.json`。新增会核实实际 ID 与详情，增删均回读整份文件，确认其他条目未变才生成 `verified.json`。之后另行核对标准导出并同步。
+
+平台重查与写入之间仍有并发窗口。写入后若回读中断，**不要重发写请求**。保留日志，将原命令的 `--confirm` 及确认码替换成 `--verify-only`，其余参数不变。此操作只读平台和本次日志，不补写成功记录。它核对的是当前值：若上传的空译已被翻译，会提示状态变化。缺少回执或结果不一致时，按键、ID 和编辑历史人工查明状态。日志含平台数据，按备份管理，不入 Git。
+
+## 维护映射
+
+非 Jar 映射位于 `para_tranz/para_tranz_map.json`，`path` 相对于 `starsector-core/`，分隔符使用 `/`。
+汉化文本在 `localization/` 下保留相同路径。映射、原文和有效快照的键集必须一致。
+Jar 的稳定键、绑定与联审组见 [Jar v3 本地快照](../../para_tranz/jar_v3/README.md)。
+
+### 非 Jar 游戏规则
+
+[通用文本流程](../../ss_tool/texts.py)处理映射展开、读取、键和原文对账、状态应用与写入。游戏特例统一由 [text_rules.py](../../ss_tool/text_rules.py) 接入：
+
+| 规则 | 渲染与回读要求 |
+|---|---|
+| 船插制造商 | `Threat` 三项统一用「威胁」，`Shrouded Dweller` 三项统一用「渊幕原种」。各组独立生效，任一项状态 0 时该组回退。译名也会用于接口返回值、筛选和排序，须核对设计色；空值保持原样，由游戏归到 `Common`。 |
+| 安全协议超驰 | `SafetyOverrides.java` 的伤亡和补贴提示由两段组成，任一段状态 0 时两段一起回退，合计保留一个 `%s`。备用分支的同文句首不参与。 |
+| 情报标签 | [专用加载器](../../ss_tool/intel_tags.py)为 `data/config/tag_data.json` 补齐 17 项默认以英文 ID 显示的标签。保留英文 ID，只译 `name`。`putFirst` 计数和「重大事件」快捷键判定均读 ID，按钮显示译名。 |
+| 不明舰船 | 12 条 `SHIP.text2` 和 Jar 比较值共同决定是否回退；校验实际 CSV，防止混用、误匹配及丢失第三段。 |
+| 设置文件 | 从原版保留设计色键和值，为有效译名增加同色别名，拒绝重名和空白；开启 `cjkMode`、`showCNTranslationCredits`。导出时校验生成结果，沿用快照译名。 |
+| 剧情规则 | `rules.csv` 与 `askoniaCrisis2.csv` 写入前检查 `script`、`options` 等控制字段不能被译成空串。`rules.csv#ARCduringStandoffUnrest$script` 与 Jar 共用 `ARC insurgent activity` 作为动乱计时键，须保留完整原文。单独改译会把同一原因拆成两条计时记录。 |
+| 剧情高亮 | `rules.csv` 的 `StrandedInDeepSpace2`、`gaTJMissionText5`、`mercs_leavingInitial` 按[生效正文确定高亮参数](../../ss_tool/rules_highlights.py)，选项独立生效。正文回退时用英文目标；只有脚本未生效时，从正文匹配已核实的短语，不使用草稿。学院简报把人名和跳跃术语放在同一条命令中，保留后续 `FireBest`。目标缺失、重复或顺序不明时提示核对，无法确定时不猜译。控制命令损坏仍会阻断生成。导出核对生成结果后保留快照中的脚本译文和状态。 |
+
+新增规则时在适配层声明匹配范围和读写阶段。复杂规则用独立模块，在渲染后和导出前复核派生结果；用定向测试覆盖正常往返、空译与草稿回退、碰撞、控制字段损坏和无关文件不变。不要给通用加载器增加依赖工作区或平台的默认路径。
+
+### CSV
+
 ```json
 {
+    "type": "csv",
     "path": "data/campaign/rules.csv",
-    "translation_path": "data/campaign/rules汉化校对测试样本(手动替换以测试).csv",
     "id_column_name": "id",
-    "text_column_names": [
-      "text",
-      "options"
-    ]
+    "text_column_names": ["script", "text", "options"]
 }
 ```
-- 原文文件相对于`starsector-core`文件夹的路径是`data/campaign/rules.csv`
-- 译文文件的路径是`data/campaign/rules汉化校对测试样本(手动替换以测试).csv`
-- csv中含有id的列名是`id`，该id在文件中唯一，可以以此确定是哪一行
-- 需要翻译的列有`text`和`options`
+
+`id_column_name` 指定能唯一标识行的列名，组合键使用列名数组。`text_column_names` 列出需提取的列。
+剧情中的选项 ID、排序前缀、脚本命令及变量有控制作用，不能作为显示文本随意改写。实际换行与原文不一致、高亮目标缺失时保留警告，即使问题来自原版。警告不阻断生成。只有确认无误的显示差异才免除对应提示。
 
 ## 添加新 JSON/游戏数据文件
 
@@ -156,8 +152,8 @@ uv run paratranz 3 --rebuild-jars
 ```
 
 - `type`：固定为 `"json"`
-- `path`：文件路径（相对于 `original/` 文件夹），支持 glob 通配符（如 `data/variants/**/*.variant`）
-- `text_paths`：路径表达式列表，指定文件中哪些字段需要翻译
+- `path`：文件路径（相对于原版 `starsector-core/`），支持 glob 通配符（如 `data/variants/**/*.variant`）
+- `text_paths`：路径表达式列表，指定文件中哪些字段需要翻译。字符串规则适用于本组所有文件。仅部分文件需要某字段时，可写成 `{"path": "$.scopeStr2", "files": ["data/characters/skills/carrier_group.skill", "data/characters/skills/fighter_uplink.skill"]}`。`files` 为相对 `starsector-core/` 的精确路径，使用 `/`，不得留空、重复或使用通配符。维护技能范围时保留原有 `effectGroups` 规则，避免把废弃技能一并提取。
 
 ### `text_paths` 路径表达式语法
 
@@ -174,31 +170,36 @@ uv run paratranz 3 --rebuild-jars
 
 规则：
 - `*` 匹配对象的任意 key；`[*]` 匹配数组的任意下标（从 0 开始）
-- `.$key` 后缀表示翻译 key 名称本身，写回时会调用 `Object.rename_key()` 重命名
+- `.$key` 后缀表示翻译 key 名称本身，一般按译文重命名；`settings.json` 的设计配色保留原名并增加别名
 - key 中含特殊字符（如空格）时，生成的路径使用 `["key"]` 形式
 - 路径对应值不存在、不是字符串、为空字符串，或以 `$` 开头的模板变量（如 `$sender`）→ 静默跳过
-- 若该文件无可翻译词条，不会生成对应的 output 文件
+- 使用 `combined_output` 可把同组文件合并到一个快照；空原文不作为可译词条
 
 ### 注意事项
 
 - 对同一 Object 的同一层级，**不要同时**配置 `.$key`（重命名 key）和值路径（如 `.*`），否则 key 重命名先执行后，值替换找不到原始 key 会静默失败
 
-## 查找本次游戏更新后修改/添加的词条
-- 打开 [翻译界面](https://paratranz.cn/projects/3489/strings)。
-- 点击左上方搜索框右侧的漏斗状按钮，选择【高级筛选】
-  - ![][advance_filter]
-- 要查找**本次更新修改的词条**，请按【词条修改时间】进行筛选
-- 要查找**本次更新添加的词条**，请按【词条添加时间】进行筛选
-- 筛选时间设定为【晚于】上传文件的时间
-  - ![][filter_options] 
+## 在平台筛选词条
 
-## 词条 stage 的含义
-- 0：未翻译
-- 1：已翻译
-- 2：有疑问
-- 3：已检查（二校才有，本项目未启用）
-- 5：已审核
-- 9：已锁定，此状态下仅管理员可解锁，词条强制按译文导出
-- -1：已隐藏，此状态下词条强制按原文导出
+在[翻译界面](https://paratranz.cn/projects/3489/strings)打开[高级筛选](advance_filter.png)，
+按词条修改时间或添加时间设置[筛选条件](filter_options.png)，结合上传时段核对变化。
 
-由于本项目没有使用二次校对，所以不会有stage为3的词条。如果已经审核，stage为5
+## 词条状态
+
+| stage | 平台含义 |
+|---|---|
+| -1 | 已隐藏 |
+| 0 | 未翻译 |
+| 1 | 已翻译 |
+| 2 | 有疑问 |
+| 3 | 已检查（项目未启用二校） |
+| 5 | 已审核 |
+| 9 | 已锁定 |
+
+本地生成会校验全部当前词条。**状态 0 的译文只作草稿**，即使非空或只含空格，生成时也使用目标版本的英文原文。快照和回导保留草稿及状态，翻译完成后才写入译文。其他状态的非空译文（含空格）照用。
+
+非空草稿涉及不可拆分的联审组时，整组暂用原文，不改其他成员的译文或状态。例如两个 Jar 共用的故事点片段，以及 12 条不明舰船描述和对应的 Jar 判据。部分 [Jar 联审组](../../para_tranz/jar_v3/README.md#审阅原子组)遇到状态 0 的空稿也整组回退。百科快捷键的 `UNBOUND`（OBF `#005233`）按普通词条独立翻译。缺键、原文不符或有效译文校验失败仍须停止。
+
+空译且状态为 1 或 5 时实际写入空串；其他状态的空译回退原文。同用途迁移保留已确认空串及其原状态，即使原文有变化。新增和主动清空回退原文的词条使用空译、状态 0。
+
+仅旧版本适用的词条暂留平台，不进入当前快照。当前版本确认不需要的词条从提取范围、快照和平台直接删除。开发、调试和日志专用文本按[文件与完整键](../../para_tranz/excluded.json)排除。单独隐藏普通词条不会阻止写入。OBF 的[四处交易行 ID 前缀](../../para_tranz/jar_v3/README.md#单-jar-校验)仍在快照中校验，任何状态下都不写入 Jar。
