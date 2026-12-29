@@ -26,7 +26,7 @@
 包括混淆名、内部类、构造和静态初始化方法。展示省略描述符和指令序号，重载可以同名；
 定位仍以完整绑定为准。已有人工附注保留在三行之后。译文格式限制和待校疑问使用对应词条的评论，勿写入自动头或译文。退役项保留原上下文和版本标记。
 
-面向平台的 `ss export` 和 `ss sync` 会转义普通文本（例如 `&lt;init&gt;` 在页面显示为 `<init>`），并为联审成员生成一行组标记和一个「查看本组词条」链接。使用 `uv run --locked ss review-groups` 核对[扁平导航清单](../../docs/paratranz/tut_admin.md#维护联审导航)。例如两个 Jar 中依赖共享故事点前缀的成员统一归到 `[RG:story-points]`，具体写入条件仍由下方的校验规则决定。
+面向平台的 `ss export` 和 `ss sync` 会转义普通文本（例如 `&lt;init&gt;` 在页面显示为 `<init>`），并为关联词条生成一行「关联词条组：00123」，其中五位数字链接到同组词条。使用 `uv run --locked ss review-groups` 核对[扁平导航清单](../../docs/paratranz/tut_admin.md#维护关联词条组)。例如两个 Jar 中依赖共享故事点前缀的成员统一归到 `00273`（登记描述 `story-points`），具体写入条件仍由下方的校验规则决定。
 
 下例合并清单后，可运行 `uv run --locked python -B -X utf8 -m para_tranz.jar_loader.v3_snapshot export $manifest $snapshot --game-version 0.98.5a-RC10`。
 `$snapshot` 指向新的临时文件时生成空译快照，首次导出可加 `--include-drafts` 生成状态 0 的草稿。

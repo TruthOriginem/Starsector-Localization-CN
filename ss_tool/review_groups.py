@@ -3,6 +3,7 @@
 import json
 import re
 from collections.abc import Iterable, Mapping
+from functools import cache
 from html import escape
 from pathlib import Path
 from urllib.parse import urlencode
@@ -12,31 +13,55 @@ from para_tranz.jar_loader import v3_snapshot
 from ss_tool import text_rules
 
 _JARS = {'starfarer.api.jar': 'api', 'starfarer_obf.jar': 'obf'}
-_ID = r'[A-Za-z0-9][A-Za-z0-9_:-]*'
-# 只接管工具写入的完整行；附注可能在它之后，也可能包含类似的文字。
+_REGISTER = Path(__file__).resolve().parents[1] / 'para_tranz/review_groups.tsv'
+_DESCRIPTION = r'[A-Za-z0-9][A-Za-z0-9_:-]*'
+# 整行替换，兼容演练项目中按描述检索的旧链接。人工附注原样保留。
+_LINK = r'<a href="/projects/[0-9]+/strings\?context='
 _LINE = re.compile(
-    rf'\r?\n联审组：\[RG:({_ID})\] '
-    r'<a href="/projects/[0-9]+/strings\?context=[A-Za-z0-9_%:-]+" '
-    r'target="_blank">查看本组词条</a>(?=\r?\n|\Z)'
+    rf'\r?\n(?:关联词条组：{_LINK}%3E([0-9]{{5}})%3C%2Fa%3E" target="_blank">\1'
+    rf'|联审组：\[RG:{_DESCRIPTION}\] {_LINK}%5BRG%3A[A-Za-z0-9_%:-]+%5D" '
+    r'target="_blank">查看本组词条)</a>(?=\r?\n|\Z)'
 )
+
+
+@cache
+def registry(path: Path = _REGISTER) -> dict[str, str]:
+    """只读登记表。已分配的编号不会随成员、描述或输出顺序变化。"""
+    result = {}
+    with path.open(encoding='utf-8-sig') as stream:
+        if stream.readline().rstrip('\n') != 'id\tdescription':
+            raise ValueError(f'{path}: 关联词条组表头错误')
+        for n, line in enumerate(stream, 1):
+            number, _, description = line.rstrip('\n').partition('\t')
+            if number != f'{n:05d}' or n > 99999:
+                raise ValueError(f'{path}:{n + 1}: 关联词条组编号应为 {n:05d}')
+            if not re.fullmatch(_DESCRIPTION, description) or description in result:
+                raise ValueError(f'{path}:{n + 1}: 描述无效或重复：{description!r}')
+            result[description] = number
+    return result
+
+
+def group_id(description: str) -> str:
+    try:
+        return registry()[description]
+    except KeyError:
+        raise ValueError(f'请在 {_REGISTER} 登记关联词条组：{description}') from None
 
 
 def render(text: str, group: str | None, project: int = DEFAULT_PROJECT) -> str:
     """旧快照是纯文本，新快照已转义。只保留本工具产生的三种实体。"""
     plain = _LINE.sub('', text)
-    if re.search(r'\[RG:', plain, re.IGNORECASE):
-        raise ValueError('上下文包含保留的 [RG: 标记，请核对联审行或人工附注')
     plain = plain.replace('&lt;', '<').replace('&gt;', '>').replace('&amp;', '&')
     result = escape(plain, quote=False)
     if group is None:
         return result
-    if project not in PROJECTS or not re.fullmatch(_ID, group):
-        raise ValueError(f'无效的联审项目或组名：{project} / {group}')
-    marker = f'[RG:{group}]'
-    href = f'/projects/{project}/strings?' + urlencode({'context': marker})
-    return (
-        f'{result}\n联审组：{marker} <a href="{href}" target="_blank">查看本组词条</a>'
-    )
+    if project not in PROJECTS:
+        raise ValueError(f'无效的目标项目：{project}')
+    number = group_id(group)
+    # 平台按 HTML 源码搜索；用标签边界避开 CSV 行号、Jar 编号和普通数字。
+    query = urlencode({'context': f'>{number}</a>'})
+    href = f'/projects/{project}/strings?{query}'
+    return f'{result}\n关联词条组：<a href="{href}" target="_blank">{number}</a>'
 
 
 def _index(groups: Mapping[str, Iterable[str]]) -> dict[str, str]:
@@ -44,7 +69,7 @@ def _index(groups: Mapping[str, Iterable[str]]) -> dict[str, str]:
     for name, keys in groups.items():
         for key in keys:
             if index.setdefault(key, name) != name:
-                raise ValueError(f'{key} 有多个联审组：{index[key]} 和 {name}')
+                raise ValueError(f'{key} 有多个关联词条组：{index[key]} 和 {name}')
     return index
 
 
@@ -75,7 +100,9 @@ def jar_index(repo: Path, jar: str, keys: set[str]) -> dict[str, str]:
         if v3_snapshot.shares_story(name):
             ids.add('story-points')
         if len(ids) > 1:
-            raise ValueError(f'{path}: {name} 连接多个联审组，请合并：{sorted(ids)}')
+            raise ValueError(
+                f'{path}: {name} 连接多个关联词条组，请合并：{sorted(ids)}'
+            )
         group = ids.pop() if ids else f'{_JARS[jar]}:{name}'
         index.update(dict.fromkeys(members, group))
     return index
@@ -88,7 +115,7 @@ def file_index(repo: Path, file: str, keys: set[str]) -> dict[str, str]:
     return TEXT_INDEX.get(file, {})
 
 
-def catalog(repo: Path) -> list[tuple[str, str, str]]:
+def catalog(repo: Path) -> list[tuple[str, str, str, str]]:
     """按组列出所有成员，无需原版、平台或已生成的 context。"""
     files = [*TEXT_INDEX, *(jar.removesuffix('.jar') + '.json' for jar in _JARS)]
     rows = []
@@ -97,6 +124,8 @@ def catalog(repo: Path) -> list[tuple[str, str, str]]:
         keys = {row['key'] for row in json.loads(path.read_bytes())}
         groups = file_index(repo, file, keys)
         if missing := groups.keys() - keys:
-            raise ValueError(f'{file}: 缺少联审成员：{sorted(missing)}')
-        rows.extend((group, file, key) for key, group in groups.items())
+            raise ValueError(f'{file}: 缺少关联词条组成员：{sorted(missing)}')
+        rows.extend(
+            (group_id(group), group, file, key) for key, group in groups.items()
+        )
     return sorted(rows)

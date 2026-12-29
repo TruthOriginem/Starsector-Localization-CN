@@ -120,7 +120,7 @@ def run(command: str, **options) -> int:
     snapshot = repo / 'para_tranz/output'
     if command == 'review-groups':
         rows = review_groups.catalog(repo)
-        print('group\tfile\tkey')
+        print('id\tdescription\tfile\tkey')
         for row in rows:
             print(*row, sep='\t')
         return 0
