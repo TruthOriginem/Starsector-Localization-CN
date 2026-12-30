@@ -38,6 +38,7 @@ class JarAdapterTest(unittest.TestCase):
                 manifest,
                 cls.snapshot / f'{jar.removesuffix(".jar")}.json',
                 reference_version='0.98.5a-RC10',
+                mappings=REPO / 'jar_pre_processing/mappings',
             )
 
     @classmethod

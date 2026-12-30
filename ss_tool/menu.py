@@ -3,7 +3,7 @@
 import os
 import sys
 
-from ss_tool.cli import VERSION
+from para_tranz.version import GAME_VERSION as VERSION
 
 
 def _heading(text):

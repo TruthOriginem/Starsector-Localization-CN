@@ -8,16 +8,17 @@ from pathlib import Path
 from uuid import uuid4
 
 from ss_tool import files, jars, review_groups, stock, texts
+from ss_tool.paths import REPO_ROOT as _REPO
+from ss_tool.paths import RepoPaths
+from ss_tool.snapshots import check_snapshot
 
-_REPO = Path(__file__).resolve().parents[1]
 _MARKER = 'starsector-core/starfarer.api.zip'
-_MANIFEST = Path('packaging/stock') / f'{stock.GAME_VERSION}.windows.json'
 
 
 def _verify(repo: Path, game: Path, command: str, full: bool) -> None:
-    manifest = repo / _MANIFEST
+    manifest = RepoPaths(repo).stock_manifest
     if not manifest.is_file():
-        raise ValueError(f'缺少已确认的原版清单：{_MANIFEST}')
+        raise ValueError(f'缺少已确认的原版清单：{manifest.relative_to(repo)}')
     if repo.is_relative_to(game) or game.is_relative_to(repo):
         raise ValueError('原版目录与仓库必须相互独立')
     if full:
@@ -98,12 +99,12 @@ def _deliver(repo: Path, game: Path, command: str, work: Path, options: dict) ->
         packages.package(
             repo, game, builds, output, full=full, format=options['format']
         )
-        parent = repo / 'dist'
+        parent = RepoPaths(repo).dist
     else:
         for name, source in builds.items():
             (output / name).mkdir(parents=True)
             source.rename(output / name / 'localization')
-        parent = repo / 'build'
+        parent = RepoPaths(repo).build
     if build.ensure_clean(repo) != commit:
         raise ValueError('构建期间 Git 提交发生变化')
     dest = parent / f'{commit[:10]}-{uuid4().hex[:8]}'
@@ -117,7 +118,8 @@ def _deliver(repo: Path, game: Path, command: str, work: Path, options: dict) ->
 
 def run(command: str, **options) -> int:
     repo = _REPO
-    snapshot = repo / 'para_tranz/output'
+    paths = RepoPaths(repo)
+    snapshot = paths.snapshot
     if command == 'review-groups':
         rows = review_groups.catalog(repo)
         print('id\tdescription\tfile\tkey')
@@ -128,7 +130,7 @@ def run(command: str, **options) -> int:
         _search(snapshot, options['query'])
         return 0
     if command == 'check' and options.get('snapshot'):
-        count = texts.check_snapshot(snapshot)
+        count = check_snapshot(snapshot)
         print(f'本地快照质量检查完成：{count} 条词条。')
         return 0
     game = stock.resolve_game_root(repo)
@@ -167,7 +169,7 @@ def run(command: str, **options) -> int:
             update_version=options.get('update_version', True),
         )
         print(
-            f'已同步至 {snapshot} 和 {repo / "localization"}。'
+            f'已同步至 {snapshot} 和 {paths.localization}。'
             '请检查两处 git diff，提交后再打包。'
         )
     elif command in ('export', 'build', 'package'):
@@ -179,15 +181,14 @@ def run(command: str, **options) -> int:
                 dest = work / 'snapshot'
                 jars.validate_jars(repo, snapshot, work / 'jars')
                 texts.export_texts(
-                    repo, game, snapshot, repo / 'localization', dest, project=project
+                    repo, game, snapshot, paths.localization, dest, project=project
                 )
                 for jar in jars.TRANSLATABLE:
                     name = jar.removesuffix('.jar') + '.json'
                     shutil.copy2(snapshot / name, dest / name)
                 jars.refresh_contexts(repo, dest, work / 'jars', project=project)
                 target = (
-                    options.get('output')
-                    or repo / 'build' / f'export-{uuid4().hex[:8]}'
+                    options.get('output') or paths.build / f'export-{uuid4().hex[:8]}'
                 )
                 _publish(dest, Path(target), game)
             else:

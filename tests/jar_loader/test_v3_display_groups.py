@@ -5,8 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from para_tranz.jar_loader.test.test_v3_snapshot import _row, _tsv
 from para_tranz.jar_loader.v3_snapshot import import_snapshot
+from tests.jar_loader.test_v3_snapshot import _row, _tsv
 
 _REACTIVATE = ('Reassign to ship.', '将调回原舰。')
 _SHIP = ('to ship', '调回原舰')

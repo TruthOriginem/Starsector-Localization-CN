@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 from para_tranz.config import CONTEXT_HEADER
 from ss_tool import actions, jars
+from ss_tool.paths import RepoPaths
 
 
 def _write(path: Path, text: str) -> None:
@@ -50,7 +51,7 @@ class ExtractBatchTests(unittest.TestCase):
 
     def _fixture(self, jar: str, count: int) -> list[str]:
         # 同文不同位置，稳定清单带草稿；只有显式键可以决定追加哪一条。
-        data = self.repo / 'para_tranz/jar_v3'
+        paths = RepoPaths(self.repo)
         stem = jar.removesuffix('.jar')
         owner = 'shadow/' + stem.replace('.', '_') + '/Test'
         keys = [f'{jar}#{n:06d}' for n in range(1, count + 2)]
@@ -61,26 +62,20 @@ class ExtractBatchTests(unittest.TestCase):
             prefix = f'{key}\t{owner}\tshow\t()V\t'
             stable += prefix + '" Same "\t"映射草稿"\n'
             bindings += prefix + f'{n}\t" Same "\n'
-        _write(data / 'stable' / f'{jar}.tsv', stable)
+        _write(paths.jar_stable(jar), stable)
+        _write(paths.jar_bindings(jar), bindings)
         _write(
-            data / 'bindings' / jars._VERSION / 'post-display' / f'{jar}.tsv', bindings
-        )
-        _write(
-            data / 'review_groups' / f'{jar}.tsv',
+            paths.jar_review_groups(jar),
             f'group\tkey\nexample\t{keys[0]}\nexample\t{keys[1]}\n',
         )
         _write(
-            data / 'numbering' / f'{jar}.json',
+            paths.jar_numbering(jar),
             json.dumps(
                 {'nextEntryId': f'{count + 2:06d}', 'reserved': [], 'retired': []}
             ),
         )
         _write(
-            self.repo
-            / 'jar_pre_processing/mappings'
-            / jars._VERSION
-            / 'display'
-            / f'{jar}.tiny',
+            paths.platform_mappings / 'display' / f'{jar}.tiny',
             f'tiny\t2\t0\tobf\tintermediary\nc\tExample\t{owner}\n\tm\t()V\trender\tshow\n',
         )
         existing = {

@@ -9,9 +9,11 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 from para_tranz.config import CONTEXT_HEADER, MAX_STRING_KEY_LENGTH, PROJECTS
+from para_tranz.values import VALID_STAGES
 from ss_tool import review_groups
 from ss_tool.files import collect_files, unique_members
-from ss_tool.migration import VALID_STAGES, is_retired
+from ss_tool.migration import is_retired
+from ss_tool.paths import RepoPaths
 
 _AGENT = 87444
 _FIELDS = ('key', 'original', 'translation', 'context', 'stage')
@@ -167,7 +169,7 @@ def _check_delete(row, detail, original):
 
 def _local_target(repo, operation, file, key, original, project):
     # 平台文件名只作为清单键，不能拼成本机路径。只上传已审过的快照行。
-    path = collect_files(repo / 'para_tranz/output', '有效快照').get(file)
+    path = collect_files(RepoPaths(repo).snapshot, '有效快照').get(file)
     if not path or path.suffix != '.json':
         raise ValueError('本地有效快照中没有对应文件')
     rows = json.loads(

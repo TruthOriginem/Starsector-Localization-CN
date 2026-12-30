@@ -8,6 +8,8 @@ from types import SimpleNamespace
 from para_tranz.utils.util import DataFile, String
 from ss_tool import text_rules, texts
 from ss_tool.review_groups import render_text
+from ss_tool.snapshots import read_entries
+from tests.fixtures import copy_exclusions
 from tests.test_ss_p1_data import FLEETS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -132,6 +134,7 @@ class TitlePairTest(unittest.TestCase):
         self.core = self.repo / 'game/starsector-core'
         mapping = self.repo / 'para_tranz/para_tranz_map.json'
         mapping.parent.mkdir()
+        self.exclusions = copy_exclusions(self.repo)
         mapping.write_text(json.dumps([faction_map()]), encoding='utf-8')
         (self.core / DIR).mkdir(parents=True)
         self.pairs = []
@@ -158,7 +161,10 @@ class TitlePairTest(unittest.TestCase):
 
     def read(self, target):
         files = texts._group(self.repo, self.core.parent, target)[SNAPSHOT]
-        return {key: row for key, (_, row) in texts._extracted(files).items()}
+        return {
+            key: row
+            for key, (_, row) in texts._extracted(files, self.exclusions).items()
+        }
 
     def test_only_affected_pair_falls_back(self):
         for pair in self.pairs:
@@ -210,7 +216,7 @@ class TitlePairTest(unittest.TestCase):
             self.repo, self.core.parent, self.snapshot, self.dest, export
         )
         self.assertEqual(
-            texts._entries(export / SNAPSHOT),
+            read_entries(export / SNAPSHOT),
             {
                 k: replace(v, context=render_text(SNAPSHOT, k, v.context, 3489))
                 for k, v in self.entries.items()

@@ -5,14 +5,15 @@ import unittest
 from pathlib import Path
 
 from para_tranz.utils.util import DataFile
+from ss_tool.snapshots import check_snapshot
 from ss_tool.texts import (
     _extracted,
     _group,
-    check_snapshot,
     export_texts,
     render_texts,
     text_inputs,
 )
+from tests.fixtures import copy_exclusions
 
 
 class TextsTest(unittest.TestCase):
@@ -44,6 +45,7 @@ class TextsTest(unittest.TestCase):
         ]
         path = self.repo / 'para_tranz/para_tranz_map.json'
         path.parent.mkdir(parents=True)
+        self.exclusions = copy_exclusions(self.repo)
         path.write_text(json.dumps(self.mapping), encoding='utf-8')
         for path, content in {
             'data/test.csv': 'id,name\na,Hello\n',
@@ -67,7 +69,9 @@ class TextsTest(unittest.TestCase):
 
     def _seed_snapshot(self):
         for name, files in _group(self.repo, self.game, self.loc).items():
-            entries = [entry for _, entry in _extracted(files).values()]
+            entries = [
+                entry for _, entry in _extracted(files, self.exclusions).values()
+            ]
             for entry in entries:
                 entry.translation = ''
             DataFile.write_json_strings(self.snapshot / name, entries)

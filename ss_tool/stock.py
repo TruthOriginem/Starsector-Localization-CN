@@ -16,8 +16,8 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from para_tranz.version import GAME_VERSION as GAME_VERSION
+from ss_tool.paths import PLATFORM, RepoPaths
 
-PLATFORM = 'windows'
 HASH_ALGORITHM = 'sha256'
 MANIFEST_FORMAT = 'starsector-stock-manifest'
 SCHEMA_VERSION = 1
@@ -121,7 +121,7 @@ def resolve_game_root(repo: Path) -> Path:
         if not configured:
             raise StockError('环境变量 ORIGINAL_GAME_FOLDER 不能为空')
     else:
-        configured = _read_dotenv_game_folder(repo_abs / '.env')
+        configured = _read_dotenv_game_folder(RepoPaths(repo_abs).env)
         if configured is None:
             raise StockError('未配置 ORIGINAL_GAME_FOLDER（环境变量或仓库根 .env）')
 

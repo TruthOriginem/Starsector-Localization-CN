@@ -599,7 +599,7 @@ def export_snapshot(
     *,
     reference_version: str,
     include_drafts: bool = False,
-    mappings: Path | None = None,
+    mappings: Path,
     format_context: Callable[[str, str], str] | None = None,
 ) -> int:
     """首次导出可选 stage 0 草稿；已有完整快照仅刷新上下文。"""
@@ -610,10 +610,6 @@ def export_snapshot(
     headers = {}
     if sites:
         jar = next(iter(sites)).partition('#')[0]
-        if mappings is None:
-            mappings = (
-                Path(__file__).resolve().parents[2] / 'jar_pre_processing/mappings'
-            )
         names = DisplayNames(mappings, reference_version, jar)
         inputs.append(names.path)
         headers = {
@@ -1060,7 +1056,8 @@ def main(argv: list[str] | None = None) -> int:
                 args.output,
                 reference_version=args.game_version,
                 include_drafts=args.include_drafts,
-                mappings=args.mappings,
+                mappings=args.mappings
+                or Path(__file__).resolve().parents[2] / 'jar_pre_processing/mappings',
             )
         else:
             count = import_snapshot(

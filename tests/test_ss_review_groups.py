@@ -10,6 +10,8 @@ from para_tranz.config import CONTEXT_HEADER
 from para_tranz.jar_loader import v3_snapshot
 from para_tranz.jar_loader.v3_context import merge_context
 from ss_tool import entries, review_groups, sync
+from ss_tool.exclusions import load_exclusions
+from ss_tool.paths import RepoPaths
 from ss_tool.review_groups import render
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -146,7 +148,13 @@ class ReviewGroupsTest(unittest.TestCase):
             )
             source.write_text(json.dumps([row]), encoding='utf-8')
             dest = repo / 'copy'
-            sync._prepare_snapshot(base, {file: {key: 'text'}}, dest, 21794)
+            sync._prepare_snapshot(
+                base,
+                {file: {key: 'text'}},
+                dest,
+                load_exclusions(RepoPaths(ROOT).exclusions),
+                21794,
+            )
             target = entries._local_target(repo, 'add', file, key, None, 21794)
             self.assertEqual([target], json.loads((dest / file).read_bytes()))
             assert target is not None

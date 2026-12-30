@@ -40,7 +40,7 @@ def _needs_bracket_notation(key: str) -> bool:
     return bool(any(c in _SPECIAL_CHARS for c in key))
 
 
-def _make_field_path(base: str, key: str) -> str:
+def make_field_path(base: str, key: str) -> str:
     """将字段 key 拼接到路径 base 后，特殊字符使用 ["key"] 表示法。"""
     if _needs_bracket_notation(key):
         return f'{base}["{key}"]'
@@ -58,7 +58,7 @@ def _is_relative_file(name: str) -> bool:
     )
 
 
-def _parse_path_segments(
+def parse_path_segments(
     text_path: str | dict, *, file_name: str | None = None
 ) -> List[str]:
     """将 text_path 表达式解析为路径段列表。
@@ -86,7 +86,7 @@ def _parse_path_segments(
             or len(files) != len(set(files))
         ):
             raise ValueError(f'files 必须为非空、无重复的精确相对路径列表：{files!r}')
-        segments = _parse_path_segments(text_path['path'])
+        segments = parse_path_segments(text_path['path'])
         return segments if file_name is None or file_name in files else []
     if not isinstance(text_path, str) or not text_path.startswith('$'):
         raise ValueError(f'路径表达式必须以 $ 开头：{text_path!r}')
@@ -206,7 +206,7 @@ def _traverse_path(
             return
         for key in list(node.dict.keys()):
             child = node[key]
-            new_path = _make_field_path(current_path, key)
+            new_path = make_field_path(current_path, key)
             if rest:
                 yield from _traverse_path(child, rest, new_path)
             else:
@@ -231,7 +231,7 @@ def _traverse_path(
             return
         for key in list(node.dict.keys()):
             if key:
-                new_path = _make_field_path(current_path, key)
+                new_path = make_field_path(current_path, key)
                 yield (new_path, node, key, True)
 
     else:
@@ -341,7 +341,7 @@ class JsonFile(DataFile):
         """遍历所有 text_paths，生成 (json_path, parent, accessor, is_key_rename)。"""
         for text_path in self.text_paths:
             try:
-                segments = _parse_path_segments(text_path, file_name=self.file_name)
+                segments = parse_path_segments(text_path, file_name=self.file_name)
             except ValueError as e:
                 self.logger.warning(f'路径表达式解析失败 {text_path!r}：{e}')
                 continue

@@ -6,8 +6,8 @@ import unittest
 from pathlib import Path
 
 from para_tranz.jar_loader import v3_campaign_review as review
-from para_tranz.jar_loader.test.test_v3_snapshot import _row, _tsv
 from para_tranz.jar_loader.v3_snapshot import SnapshotFiles, import_snapshots
+from tests.jar_loader.test_v3_snapshot import _row, _tsv
 
 
 class CampaignReviewTest(unittest.TestCase):
@@ -24,7 +24,7 @@ class CampaignReviewTest(unittest.TestCase):
         self.table = (
             (
                 Path(__file__).resolve().parents[2]
-                / 'jar_v3/review_groups/starfarer.api.jar.tsv'
+                / 'para_tranz/jar_v3/review_groups/starfarer.api.jar.tsv'
             )
             .read_text(encoding='utf-8')
             .splitlines()[1:]

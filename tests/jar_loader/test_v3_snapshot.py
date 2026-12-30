@@ -14,6 +14,7 @@ _KEY = f'{_JAR}#004967'
 _OTHER = f'{_JAR}#004968'
 _UNGROUPED = f'{_JAR}#004969'
 _GROUP_HEADER = 'group\tkey\n'
+_MAPPINGS = Path(__file__).resolve().parents[2] / 'jar_pre_processing/mappings'
 _VERSION = '0.98.5a-RC9'
 _OWNER = 'shadow/starfarer_obf/class_000551'
 _DESCRIPTOR = '(Lshadow/starfarer_obf/class_000115;Ljava/util/List;)V'
@@ -83,7 +84,7 @@ class SnapshotTest(unittest.TestCase):
     def test_internal_rows_and_developer_only_variants_keep_stock(self) -> None:
         bindings = (
             Path(__file__).resolve().parents[2]
-            / 'jar_v3/bindings/0.98.5a-RC10/windows/post-display'
+            / 'para_tranz/jar_v3/bindings/0.98.5a-RC10/windows/post-display'
             / f'{_JAR}.tsv'
         )
         menu = {f'{_JAR}#002167', f'{_JAR}#002168'}
@@ -230,7 +231,13 @@ class SnapshotTest(unittest.TestCase):
             '原始名：com.fs.starfarer.ui.newui.FleetMemberRecoveryDialog.addToList'
         )
         self.assertEqual(
-            export_snapshot(self.manifest, self.snapshot, reference_version=_VERSION), 1
+            export_snapshot(
+                self.manifest,
+                self.snapshot,
+                reference_version=_VERSION,
+                mappings=_MAPPINGS,
+            ),
+            1,
         )
         self.assertEqual(
             json.loads(self.snapshot.read_text(encoding='utf-8')), [expected]
@@ -241,6 +248,7 @@ class SnapshotTest(unittest.TestCase):
             self.manifest,
             self.snapshot,
             reference_version=_VERSION,
+            mappings=_MAPPINGS,
             include_drafts=True,
         )
         expected['translation'] = '旧稿'
@@ -465,7 +473,9 @@ class SnapshotTest(unittest.TestCase):
     def test_tutorial_deploy_requires_exact_button_text_before_publish(self) -> None:
         lookup, button = f'{_JAR}#004217', f'{_JAR}#004887'
         table = (
-            Path(__file__).resolve().parents[2] / 'jar_v3/review_groups' / f'{_JAR}.tsv'
+            Path(__file__).resolve().parents[2]
+            / 'para_tranz/jar_v3/review_groups'
+            / f'{_JAR}.tsv'
         )
         rows = [
             line
@@ -796,7 +806,10 @@ class SnapshotTest(unittest.TestCase):
                 self.put_manifest(text)
                 with self.assertRaisesRegex(ValueError, error):
                     export_snapshot(
-                        self.manifest, self.snapshot, reference_version=_VERSION
+                        self.manifest,
+                        self.snapshot,
+                        reference_version=_VERSION,
+                        mappings=_MAPPINGS,
                     )
                 self.assertFalse(self.snapshot.exists())
 
@@ -832,7 +845,12 @@ class SnapshotTest(unittest.TestCase):
         with self.assertRaisesRegex(
             ValueError, 'reference_version must be a game version'
         ):
-            export_snapshot(self.manifest, self.snapshot, reference_version='Windows')
+            export_snapshot(
+                self.manifest,
+                self.snapshot,
+                reference_version='Windows',
+                mappings=_MAPPINGS,
+            )
         self.assertEqual(
             self.manifest.read_bytes(), _tsv('Name', '草稿').encode('utf-8')
         )

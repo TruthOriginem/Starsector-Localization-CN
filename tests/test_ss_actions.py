@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from ss_tool import actions, build, files, jars, packages, stock, sync, texts
+from tests.fixtures import copy_exclusions
 
 
 class ActionsTests(unittest.TestCase):
@@ -18,7 +19,8 @@ class ActionsTests(unittest.TestCase):
         self.core = self.game / 'starsector-core'
         self.snapshot = self.repo / 'para_tranz/output'
         self.snapshot.mkdir(parents=True)
-        self.manifest = self.repo / actions._MANIFEST
+        copy_exclusions(self.repo)
+        self.manifest = actions.RepoPaths(self.repo).stock_manifest
         self.enterContext(patch.object(actions, '_REPO', self.repo))
         self.enterContext(patch.dict(os.environ, ORIGINAL_GAME_FOLDER=str(self.game)))
         self.console = self.enterContext(redirect_stdout(io.StringIO()))

@@ -8,6 +8,7 @@ from pathlib import Path
 from ss_tool import jars, texts
 from ss_tool.files import STATIC_FILES, collect_files, is_reparse_point
 from ss_tool.packages import _BRANCHES, validate_metadata
+from ss_tool.paths import RepoPaths
 
 
 def ensure_clean(repo: Path) -> str:
@@ -32,16 +33,20 @@ def ensure_clean(repo: Path) -> str:
         'status', '--porcelain=v1', '--untracked-files=all', '--ignore-submodules=none'
     ):
         raise ValueError('Git 工作区存在未提交或未跟踪的文件')
+    paths = RepoPaths(repo)
+    inputs = (
+        paths.localization,
+        paths.fonts,
+        paths.snapshot,
+        paths.java_project / 'src',
+    )
     if git(
         'ls-files',
         '--others',
         '--ignored',
         '--exclude-standard',
         '--',
-        'localization',
-        'fonts',
-        'para_tranz/output',
-        'jar_pre_processing/src',
+        *(path.relative_to(repo).as_posix() for path in inputs),
     ):
         raise ValueError('构建输入包含 Git 忽略的文件')
     if git('rev-parse', '--verify', 'HEAD^{commit}') != head:
@@ -96,7 +101,8 @@ def assemble(repo: Path, game: Path, work: Path, font: str) -> dict[str, Path]:
     work.mkdir(parents=True, exist_ok=True)
     if any(work.iterdir()):
         raise ValueError('组装工作目录必须为空')
-    loc = repo / 'localization'
+    paths = RepoPaths(repo)
+    loc = paths.localization
     local = collect_files(loc, '汉化目录')
     if (
         any(path.suffix.lower() == '.jar' for path in local.values())
@@ -105,7 +111,7 @@ def assemble(repo: Path, game: Path, work: Path, font: str) -> dict[str, Path]:
         raise ValueError('localization 包含旧 Jar 或旧字体')
     info = json.loads((loc / 'localization_version.json').read_text(encoding='utf-8'))
     validate_metadata(info, 'master')
-    fonts = repo / 'fonts'
+    fonts = paths.fonts
     if is_reparse_point(fonts):
         raise ValueError('字体根目录不能是链接或联接点')
     common = _font_layer(fonts, 'common')
@@ -113,7 +119,7 @@ def assemble(repo: Path, game: Path, work: Path, font: str) -> dict[str, Path]:
     variants = {name: _font_layer(fonts, name) for name in names}
     rendered = work / 'texts'
     rendered.mkdir()
-    texts.render_texts(repo, game, repo / 'para_tranz/output', rendered)
+    texts.render_texts(repo, game, paths.snapshot, rendered)
     generated = collect_files(rendered, '渲染输出目录')
     if generated.keys() & STATIC_FILES:
         raise ValueError('渲染文本不能覆盖静态文件')
@@ -121,7 +127,7 @@ def assemble(repo: Path, game: Path, work: Path, font: str) -> dict[str, Path]:
     for rel, path in generated.items():
         if path.read_bytes() != local[rel].read_bytes():
             raise ValueError(f'快照与汉化文本不一致：{rel}')
-    built = jars.build_jars(repo, game, repo / 'para_tranz/output', work / 'jars')
+    built = jars.build_jars(repo, game, paths.snapshot, work / 'jars')
     result = {}
     for name, variant in variants.items():
         dest = work / 'output' / name
