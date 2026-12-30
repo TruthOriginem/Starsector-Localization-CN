@@ -67,6 +67,30 @@ class ActionsTests(unittest.TestCase):
         with self.assertRaises(stock.StockError):
             actions.run('check')
 
+    def test_snapshot_quality_is_read_only_and_independent_of_game(self):
+        self.manifest.unlink()
+        with patch.object(stock, 'resolve_game_root', side_effect=AssertionError):
+            with self.assertRaisesRegex(ValueError, '快照缺失或为空'):
+                actions.run('check', snapshot=True)
+            path = self.snapshot / 'data/hullmods/hull_mods.json'
+            path.parent.mkdir(parents=True)
+            row = dict(
+                key='hull_mods.csv#test$desc',
+                original='Add %s',
+                translation='增加',
+                context='',
+                stage=0,
+            )
+            data = json.dumps([row]).encode('utf-8')
+            path.write_bytes(data)
+            with self.assertLogs('ss_tool.quality', level='WARNING') as logs:
+                self.assertEqual(actions.run('check', snapshot=True), 0)
+            self.assertIn('草稿', logs.output[0])
+            self.assertEqual(path.read_bytes(), data)
+            path.write_text(json.dumps([dict(row, stage=5)]), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, '%s'):
+                actions.run('check', snapshot=True)
+
     def test_search_without_game_or_manifest(self):
         self.manifest.unlink()
         with self.assertRaisesRegex(ValueError, '缺少已确认'):

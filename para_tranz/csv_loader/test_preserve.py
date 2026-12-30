@@ -297,6 +297,28 @@ class CsvPreserveTest(unittest.TestCase):
         with self.assertNoLogs(csv.logger, level='WARNING'):
             csv.validate_before_save()
 
+    def test_highlight_color_names_are_literal_targets_even_at_the_end(self):
+        csv, _, row = self.rule('example')
+        for script, target in (
+            ('Highlight "vast fortune" highlight', 'highlight'),
+            ('SetTextHighlights "minor damage" bad', 'bad'),
+            ('SetTextHighlights insufficient bad', 'bad'),
+        ):
+            with self.subTest(script=script):
+                row['text'] = 'vast fortune, minor damage, insufficient'
+                row['script'] = script
+                with self.assertLogs(csv.logger, level='WARNING') as logs:
+                    csv.validate_before_save()
+                self.assertIn(f"{{'{target}'}}", logs.output[0])
+                row['text'] += ' ' + target
+                with self.assertNoLogs(csv.logger, level='WARNING'):
+                    csv.validate_before_save()
+
+        row['text'] = 'minor damage'
+        row['script'] = 'SetTextHighlightColors bad\nHighlight "minor damage"'
+        with self.assertNoLogs(csv.logger, level='WARNING'):
+            csv.validate_before_save()
+
     def test_highlights_allow_natural_chinese_in_text_and_options(self):
         data = b'id,text,script,options\n1,Hello,,leave:Leave\n'
         csv, _ = self.csv_file(data, name='rules.csv')

@@ -9,7 +9,6 @@ on:
       - 'packaging/**'
       - '!packaging/Output/**'
       - 'para_tranz/**'
-      - '!para_tranz/output/**'
       - '!para_tranz/logs/**'
       - 'pyproject.toml'
       - 'uv.lock'
@@ -24,7 +23,6 @@ on:
       - 'packaging/**'
       - '!packaging/Output/**'
       - 'para_tranz/**'
-      - '!para_tranz/output/**'
       - '!para_tranz/logs/**'
       - 'pyproject.toml'
       - 'uv.lock'
@@ -67,6 +65,9 @@ jobs:
 
       - name: Sync locked environment
         run: uv sync --locked
+
+      - name: Offline snapshot quality
+        run: uv run --locked ss check --snapshot
 
       - name: CSV preservation tests
         run: >-

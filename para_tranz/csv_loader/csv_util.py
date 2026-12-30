@@ -141,6 +141,8 @@ def parse_highlight_params(input_text: str) -> List[str]:
     """
     从 Highlight / SetTextHighlights 命令的参数中提取高亮目标。
     双引号包住的短语为一个目标；未加双引号的文字、数字和 $token 按空白分开。
+    SetTextHighlights.execute 将所有参数按文字处理，末尾的 bad、highlight 也不例外。
+    颜色由 SetTextHighlightColors 等调用 Token.getColor 的命令解析。
 
     Args:
         input_text (str): 命令参数部分

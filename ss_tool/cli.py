@@ -126,9 +126,16 @@ def make_parser():
     )
     package.add_argument('--full', action='store_true', help='生成含游戏的完整汉化版')
     check = commands.add_parser(
-        'check', help='校验原版文件', description='校验原版文件'
+        'check', help='校验原版文件或本地快照', description='校验原版文件或本地快照'
     )
-    check.add_argument('--full', action='store_true', help='校验整个原版目录')
+    scope = check.add_mutually_exclusive_group()
+    scope.add_argument('--full', action='store_true', help='校验整个原版目录')
+    scope.add_argument(
+        '--snapshot',
+        action='store_true',
+        default=argparse.SUPPRESS,
+        help='仅检查本地快照的占位符、剧情变量和不可见字符，无需原版',
+    )
     commands.add_parser(
         'review-groups',
         help='列出关联词条组编号、描述、文件和完整键（TSV），不访问平台',
