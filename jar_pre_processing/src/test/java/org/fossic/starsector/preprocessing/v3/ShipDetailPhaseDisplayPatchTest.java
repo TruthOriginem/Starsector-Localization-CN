@@ -33,7 +33,7 @@ public class ShipDetailPhaseDisplayPatchTest {
     private static final String EN = "Phase Cloak";
     private static final String ZH = "相位线圈";
     private static final List<Integer> FALLBACKS = List.of(365, 1617);
-    private static final Path TINY = Path.of("mappings", "0.98.5a-RC10", "windows", "display", "starfarer_obf.jar.tiny");
+    private static final Path TINY = Path.of("../data/mappings/jar/tiny", "0.98.5a-RC10", "windows", "display", "starfarer_obf.jar.tiny");
 
     @Test
     void rc10BothLayoutsKeepOriginalControlFlowAndReadTheLocalizedName() throws Exception {

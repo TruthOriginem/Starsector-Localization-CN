@@ -78,7 +78,7 @@ class MarketAdminDisplayPatchTest {
     void realRc10ChangesOnlyFiveLiteralsAndKeepsTheCodexProducerComposable() throws Exception {
         String stock = System.getProperty("marketAdmin.stockDir");
         assumeTrue(stock != null, "set -DmarketAdmin.stockDir to the RC10 starsector-core directory");
-        var maps = Path.of("mappings/0.98.5a-RC10/windows/display");
+        var maps = Path.of("../data/mappings/jar/tiny/0.98.5a-RC10/windows/display");
         var api = DisplayShadowMain.Symbols.load(maps.resolve(API + ".tiny"));
         var obf = DisplayShadowMain.Symbols.load(maps.resolve(OBF + ".tiny"));
         verify(Path.of(stock, API), api.owner(PRODUCER_OWNER), PRODUCER_METHOD, "()V",

@@ -1057,7 +1057,7 @@ def main(argv: list[str] | None = None) -> int:
                 reference_version=args.game_version,
                 include_drafts=args.include_drafts,
                 mappings=args.mappings
-                or Path(__file__).resolve().parents[2] / 'jar_pre_processing/mappings',
+                or Path(__file__).resolve().parents[2] / 'data/mappings/jar/tiny',
             )
         else:
             count = import_snapshot(

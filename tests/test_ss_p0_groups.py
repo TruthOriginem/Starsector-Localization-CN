@@ -6,6 +6,7 @@ from pathlib import Path
 
 from para_tranz.utils.util import DataFile
 from ss_tool import text_rules, texts
+from ss_tool.paths import RepoPaths
 from ss_tool.review_groups import render_text
 from ss_tool.snapshots import read_entries
 from tests.fixtures import copy_exclusions
@@ -59,7 +60,7 @@ class HullmodGroupsTest(unittest.TestCase):
         self.game = self.repo / 'game'
         core = self.game / 'starsector-core'
         self.loc = self.repo / 'rendered'
-        self.snapshot = self.repo / 'para_tranz/output'
+        self.snapshot = RepoPaths(self.repo).snapshot
         self.export = self.repo / 'export'
         self.snapshot.mkdir(parents=True)
         self.exclusions = copy_exclusions(self.repo)
@@ -68,7 +69,9 @@ class HullmodGroupsTest(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding='utf-8')
         mapping = texts._mapping(Path(__file__).resolve().parents[1])
-        (self.snapshot.parent / 'para_tranz_map.json').write_text(
+        mapping_path = RepoPaths(self.repo).text_mapping
+        mapping_path.parent.mkdir()
+        mapping_path.write_text(
             json.dumps([item for item in mapping if item['path'] in STOCK]),
             encoding='utf-8',
         )

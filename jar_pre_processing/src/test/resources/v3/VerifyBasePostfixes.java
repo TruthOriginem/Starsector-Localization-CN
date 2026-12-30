@@ -10,8 +10,11 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.objectweb.asm.*;
 
-/** Run from the repository root with paired RC8 API jars and optionally obfuscated jars and BMFonts. */
+/** Run from the repository root or jar_pre_processing/ with paired RC8 API jars and optionally obfuscated jars and BMFonts. */
 public final class VerifyBasePostfixes {
+    private static final Path SNAPSHOTS = Files.isDirectory(Path.of("jar_pre_processing"))
+            ? Path.of("data/snapshots") : Path.of("../data/snapshots");
+
     private static final String BASE = "com/fs/starfarer/api/impl/campaign/intel/bases/";
     private static final String PICKER = "com/fs/starfarer/api/util/WeightedRandomPicker";
     private static List<String> captured;
@@ -137,7 +140,7 @@ public final class VerifyBasePostfixes {
         return new Extracted(loader.define(writer.toByteArray()).getMethod("pick"), constants);
     }
     private static Map<String, String> pairs(String owner, List<String> originals, String jarName, Set<String> unmanaged) throws Exception {
-        JSONArray rows = new JSONArray(Files.readString(Path.of("para_tranz/output/" + jarName + ".json"), StandardCharsets.UTF_8));
+        JSONArray rows = new JSONArray(Files.readString(SNAPSHOTS.resolve(jarName + ".json"), StandardCharsets.UTF_8));
         Map<String, String> wanted = new LinkedHashMap<>();
         for (String original : originals) {
             check(!wanted.containsKey(original), "duplicate postfix " + original);

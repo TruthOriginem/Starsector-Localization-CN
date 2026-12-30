@@ -8,12 +8,12 @@
 
 ## 工作区与命令
 
-`ss_tool/` 编排命令、同步和构建；`para_tranz/` 保存快照、映射、文件解析器和共享规则。依赖方向为 `ss_tool` → `para_tranz`。仓库路径统一由 `ss_tool/paths.py` 的 `RepoPaths` 提供。`para_tranz/config.py` 只定义离线契约，下载导出和单条维护使用独立凭据。
+`ss_tool/` 编排命令、同步和构建；`para_tranz/` 提供文件解析器、共享规则和非 Jar 映射；`data/` 保存快照、排除清单、Jar 映射和联审数据。依赖方向为 `ss_tool` → `para_tranz`。仓库路径统一由 `ss_tool/paths.py` 的 `RepoPaths` 提供。`para_tranz/config.py` 只定义离线契约，下载导出和单条维护使用独立凭据。
 
 - 在仓库根目录用 uv 和 Python 3.14.x。依赖变更同步提交 `pyproject.toml` 和 `uv.lock`。文本使用 UTF-8：PowerShell 指定 `-Encoding UTF8`，Python 使用 `-X utf8`，Java 使用 `-Dfile.encoding=UTF-8`，编译指定 `-encoding UTF-8`。
 - `ORIGINAL_GAME_FOLDER` 指向仓库外含 `starsector-core/` 的只读原版根目录。不要在原版安装、调试或写入，不能用预处理 Jar 代替原版，也不能从待检副本自动更新 `packaging/stock/` 的受信清单。
 - `uv run ss` 打开中文菜单，命令细节见[管理员指南](docs/paratranz/tut_admin.md)。`search '关键词'` 搜索本地快照；`export` 只生成独立目录；`extract` 从已审核映射补一条本地 Jar 空译。
-- `sync` 仅在获准后手动运行，`--from-dir` 同样会更新 `para_tranz/output/` 和 `localization/`。操作前保存本地修改，完成后检查两处 `git diff`。校验失败立即停止，修正后再同步，不得绕过校验。
+- `sync` 仅在获准后手动运行，`--from-dir` 同样会更新 `data/snapshots/` 和 `localization/`。操作前保存本地修改，完成后检查两处 `git diff`。校验失败立即停止，修正后再同步，不得绕过校验。
 - 不提交凭据、平台备份、原版、预处理或汉化成品 Jar。构建输出在 `build/`，安装包在 `dist/`。
 
 ## 平台与词条
@@ -22,7 +22,7 @@
 - 清理 ParaTranz 时，只有旧版本才适用的词条暂留平台，注明最后适用版本，不进有效快照。当前版本确认不需要的词条（含开发、调试选项和日志专用文本）从提取范围、快照和平台直接删除，不用隐藏或退役标记代替删除。逐项核对用途、文件、完整键和平台 ID，按 ID 删除后回读核验。Jar 稳定编号仍永久退役。
 - 正式迁移按[人工迁移手册](docs/paratranz/migration.md)执行，读取、导出、写入、评论和恢复均只用 `jnxyp-agent`。不得复用演练项目的文件 ID、词条 ID 或回执。仅署名或贡献统计变化不阻塞；词条历史或评论缺失、错位或无法核实时停止。
 - 所有有效词条都要校验。状态 0 保留草稿，生成时使用目标版本原文；非空草稿命中不可拆分的联审组时整组回退。其他状态的非空译文照用。空译仅在状态 1、5 写入空串，其余回退原文。
-- 非 Jar 提取见 [映射配置](para_tranz/para_tranz_map.json)。Jar 编号、绑定与联审见 [v3 校验](para_tranz/jar_v3/README.md)。补映射前核实原版调用路径、用途、同文不同位置及非显示引用，不能只凭常量号或同文决定写入。
+- 非 Jar 提取见 [映射配置](para_tranz/para_tranz_map.json)。Jar 编号、绑定与联审见 [v3 校验](data/mappings/jar/README.md)。补映射前核实原版调用路径、用途、同文不同位置及非显示引用，不能只凭常量号或同文决定写入。
 
 ## 构建与分支
 

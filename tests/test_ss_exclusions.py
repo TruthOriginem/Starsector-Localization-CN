@@ -21,7 +21,7 @@ class ExclusionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = RepoPaths(Path(tmp)).exclusions
             self.assertFalse(path.parent.exists())
-            path.parent.mkdir()
+            path.parent.mkdir(parents=True)
             path.write_text(json.dumps({RULES: ['other']}), encoding='utf-8')
             self.assertEqual(load_exclusions(path), {RULES: frozenset({'other'})})
             self.assertIn(DEV, self.exclusions[RULES])
@@ -44,7 +44,7 @@ class ExclusionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
             game = repo / 'game'
-            snapshot = repo / 'para_tranz/output'
+            snapshot = RepoPaths(repo).snapshot
             dest = repo / 'render'
             (snapshot / group).parent.mkdir(parents=True)
             copy_exclusions(repo)
@@ -53,9 +53,9 @@ class ExclusionTests(unittest.TestCase):
                 type='txt',
                 combined_output=group,
             )
-            (repo / 'para_tranz/para_tranz_map.json').write_text(
-                json.dumps([mapping]), encoding='utf-8'
-            )
+            mapping_path = RepoPaths(repo).text_mapping
+            mapping_path.parent.mkdir()
+            mapping_path.write_text(json.dumps([mapping]), encoding='utf-8')
             key = 'data/missions/m1/mission_text.txt'
             test = 'data/missions/m2/mission_text.txt'
             for file in (key, test):
@@ -105,7 +105,7 @@ class ExclusionTests(unittest.TestCase):
             self.assertEqual(check(normal, {'menu': 'Back'}), [normal])
 
     def test_excluded_jar_keys_are_permanently_retired(self):
-        root = Path(__file__).resolve().parents[1] / 'para_tranz/jar_v3'
+        root = RepoPaths(REPO_ROOT).jar_data
         for name, keys in self.exclusions.items():
             if not name.startswith('starfarer'):
                 continue

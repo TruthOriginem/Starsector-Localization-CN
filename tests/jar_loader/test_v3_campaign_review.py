@@ -24,7 +24,7 @@ class CampaignReviewTest(unittest.TestCase):
         self.table = (
             (
                 Path(__file__).resolve().parents[2]
-                / 'para_tranz/jar_v3/review_groups/starfarer.api.jar.tsv'
+                / 'data/mappings/jar/review_groups/starfarer.api.jar.tsv'
             )
             .read_text(encoding='utf-8')
             .splitlines()[1:]

@@ -17,7 +17,7 @@
 
 ## 维护工具（Windows）
 
-日常维护以 `master` 为基线。三种字体均从同一提交构建，用 `--font` 选择，无需切换分支。正式快照只使用 ParaTranz 项目 `3489` 的导出。
+日常维护以 `master` 为基线。三种字体均从同一提交构建，用 `--font` 选择，无需切换分支。[正式快照](data/snapshots/)只使用 ParaTranz 项目 `3489` 的导出。
 在仓库根目录使用 uv 和 Python 3.14。交互终端运行 `uv run ss` 打开中文菜单；脚本请直接指定子命令。
 
 ```powershell
@@ -26,7 +26,7 @@ uv run --locked ss --help
 uv run --locked ss search 'Unknown Location'
 ```
 
-`search` 搜索本地词条，`review-groups` 列出关联词条组，两者均可离线运行，无需原版或凭据。其余操作需要在仓库外准备只读原版，将 `ORIGINAL_GAME_FOLDER` 指向包含
+`search` 搜索本地词条，`review-groups` 列出[关联词条组](data/review_groups.tsv)，两者均可离线运行，无需原版或凭据。其余操作需要在仓库外准备只读原版，将 `ORIGINAL_GAME_FOLDER` 指向包含
 `starsector-core` 的游戏根目录。缺少已确认的版本清单或输入不匹配时，工具会停止。
 
 | 命令 | 输入和输出 |

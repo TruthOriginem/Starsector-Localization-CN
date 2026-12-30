@@ -23,7 +23,7 @@ import org.objectweb.asm.tree.MethodNode;
 
 /** Run against an untouched RC10 Jar and optionally the structural stage from the same build. */
 public class ShipDetailStatDisplayPatchTest {
-    private static final Path TINY = Path.of("mappings", "0.98.5a-RC10", "windows", "display", "starfarer_obf.jar.tiny");
+    private static final Path TINY = Path.of("../data/mappings/jar/tiny", "0.98.5a-RC10", "windows", "display", "starfarer_obf.jar.tiny");
     private static final String ARC = "(IILjava/lang/String;Lcom/fs/starfarer/api/combat/StatBonus;FFZZZ)V";
     private static final String MANEUVER = "(IILjava/lang/String;Ljava/lang/String;Lcom/fs/starfarer/api/combat/MutableStat;Z)V";
     private DisplayShadowMain.ResolvedClass map;

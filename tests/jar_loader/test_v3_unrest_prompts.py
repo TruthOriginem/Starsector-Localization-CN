@@ -12,7 +12,7 @@ from tests.jar_loader.test_v3_snapshot import _row, _tsv
 
 _API = 'starfarer.api.jar'
 _OBF = 'starfarer_obf.jar'
-_TABLES = Path(__file__).resolve().parents[2] / 'para_tranz/jar_v3/review_groups'
+_TABLES = Path(__file__).resolve().parents[2] / 'data/mappings/jar/review_groups'
 
 
 class UnrestPromptsTest(unittest.TestCase):

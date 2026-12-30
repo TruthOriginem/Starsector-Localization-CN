@@ -27,7 +27,7 @@ class ExtractBatchTests(unittest.TestCase):
         self.repo = root / 'repo'
         self.game = root / 'game'
         self.game.mkdir()
-        self.snapshot = self.repo / 'para_tranz/output'
+        self.snapshot = RepoPaths(self.repo).snapshot
         self.output = root / 'candidate'
         _write(self.snapshot / 'other/nested.txt', '保留非 Jar 文件\n')
         self.keys = self._fixture(jars.TRANSLATABLE[0], 11) + self._fixture(

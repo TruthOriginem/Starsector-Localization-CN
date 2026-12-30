@@ -35,7 +35,7 @@ class CombatReadinessNounDisplayPatchTest {
             new Window(358, 363, 370), new Window(608, 617, 623), new Window(1344, 1349, 1356));
     private static final Map<Integer, String> NOUNS = Map.of(79, "舰船", 85, "战机联队", 97, "战机");
     private static final List<Integer> TIERS = List.of(58, 75, 92, 111, 130, 140);
-    private static final Path API_MAP = Path.of("mappings/0.98.5a-RC10/windows/display/starfarer.api.jar.tiny");
+    private static final Path API_MAP = Path.of("../data/mappings/jar/tiny/0.98.5a-RC10/windows/display/starfarer.api.jar.tiny");
     @TempDir Path temp;
 
     @Test

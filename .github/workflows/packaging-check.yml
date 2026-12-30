@@ -4,6 +4,7 @@ on:
   push:
     branches-ignore: ['legacy-097-*', 'legacy-098-*']
     paths:
+      - '.gitattributes'
       - 'pyproject.toml'
       - 'uv.lock'
       - '.python-version'
@@ -19,6 +20,7 @@ on:
   pull_request:
     branches-ignore: ['legacy-097-*', 'legacy-098-*']
     paths:
+      - '.gitattributes'
       - 'pyproject.toml'
       - 'uv.lock'
       - '.python-version'

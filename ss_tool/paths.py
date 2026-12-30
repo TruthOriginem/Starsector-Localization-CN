@@ -19,7 +19,7 @@ class RepoPaths:
 
     @property
     def snapshot(self) -> Path:
-        return self.root / 'para_tranz/output'
+        return self.root / 'data/snapshots'
 
     @property
     def text_mapping(self) -> Path:
@@ -27,15 +27,15 @@ class RepoPaths:
 
     @property
     def exclusions(self) -> Path:
-        return self.root / 'para_tranz/excluded.json'
+        return self.root / 'data/mappings/excluded.json'
 
     @property
     def review_groups(self) -> Path:
-        return self.root / 'para_tranz/review_groups.tsv'
+        return self.root / 'data/review_groups.tsv'
 
     @property
     def jar_data(self) -> Path:
-        return self.root / 'para_tranz/jar_v3'
+        return self.root / 'data/mappings/jar'
 
     def jar_stable(self, jar: str) -> Path:
         return self.jar_data / 'stable' / f'{jar}.tsv'
@@ -62,7 +62,7 @@ class RepoPaths:
 
     @property
     def mappings(self) -> Path:
-        return self.java_project / 'mappings'
+        return self.jar_data / 'tiny'
 
     @property
     def platform_mappings(self) -> Path:

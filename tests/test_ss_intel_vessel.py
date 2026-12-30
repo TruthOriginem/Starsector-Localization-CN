@@ -10,6 +10,7 @@ from para_tranz.json_loader.alexson.parser import AlexsonParser
 from para_tranz.utils.util import DataFile
 from ss_tool import intel_tags, jars, texts
 from ss_tool import unidentified_vessel as vessel
+from ss_tool.paths import RepoPaths
 from ss_tool.review_groups import render_text
 from ss_tool.snapshots import read_entries
 from tests.fixtures import copy_exclusions
@@ -22,7 +23,7 @@ class IntelAndVesselTest(unittest.TestCase):
         self.repo = Path(tmp.name)
         self.game = self.repo / 'game'
         self.core = self.game / 'starsector-core'
-        self.snapshot = self.repo / 'para_tranz/output'
+        self.snapshot = RepoPaths(self.repo).snapshot
         self.loc = self.repo / 'localization'
         self.export = self.repo / 'export'
         self.stock_tags = self.core / intel_tags.PATH
@@ -52,9 +53,9 @@ class IntelAndVesselTest(unittest.TestCase):
                 'text_column_names': ['text1', 'text2', 'text3'],
             },
         ]
-        (self.snapshot.parent / 'para_tranz_map.json').write_text(
-            json.dumps(mapping), encoding='utf-8'
-        )
+        mapping_path = RepoPaths(self.repo).text_mapping
+        mapping_path.parent.mkdir()
+        mapping_path.write_text(json.dumps(mapping), encoding='utf-8')
         for name, files in texts._group(self.repo, self.game, self.core).items():
             found = texts._extracted(files, self.exclusions)
             entries = [row for _, row in found.values()]

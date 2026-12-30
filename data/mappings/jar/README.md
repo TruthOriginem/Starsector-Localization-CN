@@ -1,8 +1,8 @@
 # Jar v3 本地快照
 
-[四 Jar 构建入口](../../jar_pre_processing/README.md#rc10-v3-四-jar-构建入口)读取当前版本的
+[四 Jar 构建入口](../../../jar_pre_processing/README.md#rc10-v3-四-jar-构建入口)读取当前版本的
 `stable/` 稳定目录、`bindings/` 中的补丁后绑定以及 `review_groups/` 联审组。
-快照位于 `para_tranz/output/`，文件名分别是 `starfarer.api.json` 和 `starfarer_obf.json`。
+快照位于 `data/snapshots/`，文件名分别是 `starfarer.api.json` 和 `starfarer_obf.json`。
 
 [编号账本](numbering/)按 Jar 记录下一可分配号 `nextEntryId`、暂挂号 `reserved` 和永久退役号 `retired`。
 六位编号从 `000001` 开始，同一 Jar 在各平台共用编号。新增身份从下一号顺序分配并递增，
@@ -22,11 +22,11 @@
 原始名：com.fs.starfarer.api.impl.campaign.intel.events.BaseEventIntel$2.createTooltip
 ```
 
-中间名保留 Jar 命名空间和非数字别名。原始名来自对应版本和 Jar 的 `windows/display` Tiny 映射，
+中间名保留 Jar 命名空间和非数字别名。原始名来自对应版本和 Jar 的 [Tiny 映射](tiny/)（`<版本>/windows/display/`），
 包括混淆名、内部类、构造和静态初始化方法。展示省略描述符和指令序号，重载可以同名；
 定位仍以完整绑定为准。已有人工附注保留在三行之后。译文格式限制和待校疑问使用对应词条的评论，勿写入自动头或译文。退役项保留原上下文和版本标记。
 
-面向平台的 `ss export` 和 `ss sync` 会转义普通文本（例如 `&lt;init&gt;` 在页面显示为 `<init>`），并为关联词条生成一行「关联词条组：00123」，其中五位数字链接到同组词条。使用 `uv run --locked ss review-groups` 核对[扁平导航清单](../../docs/paratranz/tut_admin.md#维护关联词条组)。例如两个 Jar 中依赖共享故事点前缀的成员统一归到 `00273`（登记描述 `story-points`），具体写入条件仍由下方的校验规则决定。
+面向平台的 `ss export` 和 `ss sync` 会转义普通文本（例如 `&lt;init&gt;` 在页面显示为 `<init>`），并为关联词条生成一行「关联词条组：00123」，其中五位数字链接到同组词条。使用 `uv run --locked ss review-groups` 核对[扁平导航清单](../../../docs/paratranz/tut_admin.md#维护关联词条组)。例如两个 Jar 中依赖共享故事点前缀的成员统一归到 `00273`（登记描述 `story-points`），具体写入条件仍由下方的校验规则决定。
 
 下例合并清单后，可运行 `uv run --locked python -B -X utf8 -m para_tranz.jar_loader.v3_snapshot export $manifest $snapshot --game-version 0.98.5a-RC10`。
 `$snapshot` 指向新的临时文件时生成空译快照，首次导出可加 `--include-drafts` 生成状态 0 的草稿。
@@ -39,7 +39,7 @@
 
 ```powershell
 $work = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
-$v3 = 'para_tranz/jar_v3'
+$v3 = 'data/mappings/jar'
 foreach ($name in 'starfarer.api', 'starfarer_obf') {
     $jar = "$name.jar"
     $manifest = Join-Path $work.FullName "$jar.manifest.tsv"
@@ -48,7 +48,7 @@ foreach ($name in 'starfarer.api', 'starfarer_obf') {
         "$v3/stable/$jar.tsv" "$v3/bindings/0.98.5a-RC10/windows/post-display/$jar.tsv" $manifest
     if ($LASTEXITCODE) { throw "$jar 绑定校验失败" }
     uv run --locked python -B -X utf8 -m para_tranz.jar_loader.v3_snapshot import `
-        $manifest "para_tranz/output/$name.json" $writes --review-groups "$v3/review_groups/$jar.tsv"
+        $manifest "data/snapshots/$name.json" $writes --review-groups "$v3/review_groups/$jar.tsv"
     if ($LASTEXITCODE) { throw "$jar 快照校验失败" }
 }
 ```
@@ -58,7 +58,7 @@ foreach ($name in 'starfarer.api', 'starfarer_obf') {
 普通词条仅在生效值与原文不同时写入。百科未绑定提示 `UNBOUND`（OBF `#005233`）独立写入或回退，不参与 `<none>` 的派生与判等。
 格式或完整性检查失败时，导入器不会生成或覆盖本次写入文件。单包通过后仍需用完整构建核对 Tiny 映射和跨 Jar 依赖。
 
-**OBF 交易行 ID 前缀** `#002169` 至 `#002172` 保留快照、译文和评论。[导入器](../jar_loader/v3_snapshot.py)核对位置和原文后排除这四个写点，状态 1、5 的空译也不写。开发者编辑器和纯日志等[专用词条](../excluded.json)不纳入稳定目录或当前绑定，已分配的编号永久退役。
+**OBF 交易行 ID 前缀** `#002169` 至 `#002172` 保留快照、译文和评论。[导入器](../../../para_tranz/jar_loader/v3_snapshot.py)核对位置和原文后排除这四个写点，状态 1、5 的空译也不写。开发者编辑器和纯日志等[专用词条](../excluded.json)不纳入稳定目录或当前绑定，已分配的编号永久退役。
 
 武器编组的 Shift 点击提示由 `starfarer_obf.jar#003331` 和 `starfarer_obf.jar#003332` 拼接，按 `weapon-groups-shift-3331` 一起核对。
 
@@ -92,7 +92,7 @@ foreach ($name in 'starfarer.api', 'starfarer_obf') {
 
 Windows RC10 的联审还包括以下跨组约束：
 
-- 市场位置提示的前缀分别生效。前缀须有正文，配套的模板后段须非空并保留格式参数。按[高亮文本规范](../../docs/paratranz/format_standard.md#高亮文本)自然排版。需要省略英文介词的提示生效时，OBF `#000835` 和 `#000836` 均须确认写空。
+- 市场位置提示的前缀分别生效。前缀须有正文，配套的模板后段须非空并保留格式参数。按[高亮文本规范](../../../docs/paratranz/format_standard.md#高亮文本)自然排版。需要省略英文介词的提示生效时，OBF `#000835` 和 `#000836` 均须确认写空。
 - 故事点正文与高亮沿用两个 Jar 的原生 `Misc.STORY` 读取。完整构建用 `import_snapshots` 联合检查两包，相关片段须配套写入或整体回退。单包命令只预览包内各组，不能替代跨包校验。中文生效时由构建程序同步派生「故事」和 12 处词内空串，保留数量后的空格。独立完整句不因包含同文自动入组。
 - 产业短缺 `#001360`、`#001361` 成组，两个搜索常量由显示片段派生。物品安装条件联审 11 个固定值和两个距离片段，不能把判断用的市场 ID 作为同文翻译。殖民警告把势力名放在句首，三处译文配套时派生空前缀。
 - `data/strings/descriptions.json` 中 12 个不明舰船 `SHIP.text2` 须全组统一。完整构建使用 `writes/unidentified-vessel.txt` 传递判据，禁止将判据另作普通译文。只有纯 Jar 测试输入才可从经核实的原版 CSV 取得英文值。
