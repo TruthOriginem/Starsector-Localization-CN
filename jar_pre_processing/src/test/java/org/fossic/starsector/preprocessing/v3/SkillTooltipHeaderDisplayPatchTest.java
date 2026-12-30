@@ -19,7 +19,7 @@ import org.objectweb.asm.tree.MethodInsnNode;
 
 class SkillTooltipHeaderDisplayPatchTest {
     private static final String JAR = "starfarer_obf.jar";
-    private static final Path TINY = Path.of("mappings", "0.98.5a-RC10", "windows", "display", JAR + ".tiny");
+    private static final Path TINY = Path.of("../data/mappings/jar/tiny", "0.98.5a-RC10", "windows", "display", JAR + ".tiny");
 
     @TempDir Path temp;
 

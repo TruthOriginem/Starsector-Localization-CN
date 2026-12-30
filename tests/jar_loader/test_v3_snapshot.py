@@ -14,7 +14,7 @@ _KEY = f'{_JAR}#004967'
 _OTHER = f'{_JAR}#004968'
 _UNGROUPED = f'{_JAR}#004969'
 _GROUP_HEADER = 'group\tkey\n'
-_MAPPINGS = Path(__file__).resolve().parents[2] / 'jar_pre_processing/mappings'
+_MAPPINGS = Path(__file__).resolve().parents[2] / 'data/mappings/jar/tiny'
 _VERSION = '0.98.5a-RC9'
 _OWNER = 'shadow/starfarer_obf/class_000551'
 _DESCRIPTOR = '(Lshadow/starfarer_obf/class_000115;Ljava/util/List;)V'
@@ -84,7 +84,7 @@ class SnapshotTest(unittest.TestCase):
     def test_internal_rows_and_developer_only_variants_keep_stock(self) -> None:
         bindings = (
             Path(__file__).resolve().parents[2]
-            / 'para_tranz/jar_v3/bindings/0.98.5a-RC10/windows/post-display'
+            / 'data/mappings/jar/bindings/0.98.5a-RC10/windows/post-display'
             / f'{_JAR}.tsv'
         )
         menu = {f'{_JAR}#002167', f'{_JAR}#002168'}
@@ -474,7 +474,7 @@ class SnapshotTest(unittest.TestCase):
         lookup, button = f'{_JAR}#004217', f'{_JAR}#004887'
         table = (
             Path(__file__).resolve().parents[2]
-            / 'para_tranz/jar_v3/review_groups'
+            / 'data/mappings/jar/review_groups'
             / f'{_JAR}.tsv'
         )
         rows = [

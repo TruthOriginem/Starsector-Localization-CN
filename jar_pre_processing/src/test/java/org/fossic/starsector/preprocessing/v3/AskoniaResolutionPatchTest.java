@@ -94,6 +94,6 @@ class AskoniaResolutionPatchTest {
     }
 
     private static DisplayShadowMain.ResolvedClass symbols() throws Exception {
-        return DisplayShadowMain.Symbols.load(Path.of("mappings/0.98.5a-RC10/windows/display/starfarer.api.jar.tiny")).owner(OWNER);
+        return DisplayShadowMain.Symbols.load(Path.of("../data/mappings/jar/tiny/0.98.5a-RC10/windows/display/starfarer.api.jar.tiny")).owner(OWNER);
     }
 }

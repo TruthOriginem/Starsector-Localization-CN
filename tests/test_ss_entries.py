@@ -57,7 +57,7 @@ class EntriesTest(unittest.TestCase):
             operation='add',
             journal=self.folder,
         )
-        self.local = self.root / 'repo/para_tranz/output/data/test.json'
+        self.local = self.root / 'repo/data/snapshots/data/test.json'
         self.local.parent.mkdir(parents=True)
         self.item = dict(
             key='C',

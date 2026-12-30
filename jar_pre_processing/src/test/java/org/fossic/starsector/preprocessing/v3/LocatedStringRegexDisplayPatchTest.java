@@ -207,7 +207,7 @@ class LocatedStringRegexDisplayPatchTest {
         var bountyMap = symbols.owner(BOUNTY_OWNER);
         var surveyMap = symbols.owner(SURVEY_OWNER);
         Path stockDir = Path.of(stockApi).getParent();
-        Path mappingsRoot = Path.of("mappings/0.98.5a-RC10");
+        Path mappingsRoot = Path.of("../data/mappings/jar/tiny/0.98.5a-RC10");
         Path obfTiny = mappingsRoot.resolve("windows/display/starfarer_obf.jar.tiny");
 
         // Add a forbidden control write to the actual current manifest, without modifying it.

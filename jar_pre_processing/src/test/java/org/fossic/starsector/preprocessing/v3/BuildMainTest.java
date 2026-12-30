@@ -22,7 +22,7 @@ final class BuildMainTest {
     void buildsAndPublishesAllFourJarsWithoutOrdinaryWrites() throws Exception {
         String stock = System.getProperty("rc10.guard.stock");
         assumeTrue(stock != null, "provide -Drc10.guard.stock=<core> for the RC10 build");
-        var maps = Path.of("mappings", "0.98.5a-RC10");
+        var maps = Path.of("../data/mappings/jar/tiny", "0.98.5a-RC10");
         var display = maps.resolve("windows/display");
         var output = temp.resolve("release");
         Files.createFile(manifest(API));

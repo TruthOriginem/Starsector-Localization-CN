@@ -19,15 +19,18 @@ import java.util.TreeSet;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** From the repository root, compare a patched English API Jar and its RC8 shadow. */
+/** From the repository root or jar_pre_processing/, compare a patched English API Jar and its RC8 shadow. */
 public final class VerifyAcademyDepartments {
+    private static final Path SNAPSHOTS = Files.isDirectory(Path.of("jar_pre_processing"))
+            ? Path.of("data/snapshots") : Path.of("../data/snapshots");
+
     private static final String OWNER =
             "com.fs.starfarer.api.impl.campaign.missions.academy.GADepartments";
     private static final String MODE =
             "com.fs.starfarer.api.impl.campaign.missions.hub.ReqMode";
     private static final String KEY_PREFIX = "starfarer.api.jar:"
             + "com/fs/starfarer/api/impl/campaign/missions/academy/GADepartments.class#";
-    private static final Path TRANSLATIONS = Path.of("para_tranz/output/starfarer.api.json");
+    private static final Path TRANSLATIONS = SNAPSHOTS.resolve("starfarer.api.json");
     private static final String[] TAGS = {"social", "industrial", "military", "science", "weird"};
     private static final String UNKNOWN = "__unknown_probe_tag__";
     private static final long[] SEEDS = {0, 1, 2, 17, 99, 123456789};

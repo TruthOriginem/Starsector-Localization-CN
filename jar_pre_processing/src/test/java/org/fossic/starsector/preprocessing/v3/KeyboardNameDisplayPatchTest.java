@@ -163,7 +163,7 @@ class KeyboardNameDisplayPatchTest {
         Path stock = stockCore();
         Path input = Files.createDirectory(temp.resolve("patched")).resolve(OBF);
         Files.copy(stock.resolve(OBF), input);
-        Path tiny = Path.of("mappings/0.98.5a-RC10/windows/display", OBF + ".tiny");
+        Path tiny = Path.of("../data/mappings/jar/tiny/0.98.5a-RC10/windows/display", OBF + ".tiny");
         var symbols = DisplayShadowMain.Symbols.load(tiny);
         String panelDesc = symbols.tree().getClass(PANEL).getMethod("getName", GET_NAME_DESC).getDesc(symbols.mid());
         runProbe(stock, input, NONE, false, "UNBOUND");

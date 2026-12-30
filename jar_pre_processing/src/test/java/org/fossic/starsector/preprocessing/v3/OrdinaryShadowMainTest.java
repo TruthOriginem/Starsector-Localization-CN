@@ -196,7 +196,7 @@ class OrdinaryShadowMainTest {
 
     @Test
     void rejectsOrdinaryWritesToDetailLabelsAndComparisons() throws IOException {
-        tiny = Path.of("mappings/0.98.5a-RC10/windows/display", JAR + ".tiny");
+        tiny = Path.of("../data/mappings/jar/tiny/0.98.5a-RC10/windows/display", JAR + ".tiny");
         checkProtected(214, "method_000373", "()V", 348, 361);
         checkProtected(216, "method_000377", "()V", 365, 378, 446, 531, 1617, 1630, 1698);
         checkProtected(216, "formatDetailStat", "(IILjava/lang/String;Lcom/fs/starfarer/api/combat/StatBonus;FFZZZ)V",
@@ -229,7 +229,7 @@ class OrdinaryShadowMainTest {
 
     @Test
     void rejectsUnsafeGroupSourcesDuringPlanValidation() throws IOException {
-        tiny = Path.of("mappings/0.98.5a-RC10/windows/display", JAR + ".tiny");
+        tiny = Path.of("../data/mappings/jar/tiny/0.98.5a-RC10/windows/display", JAR + ".tiny");
         for (var bad : List.of(linkedRow(true, ""), linkedRow(false, " "), linkedRow(false, "UNBOUND"),
                 linkedRow(true, "保存中").replace("\t366\t", "\t652\t"),
                 linkedRow(false, "<空>").replace("#003828", "#003829"))) {
@@ -242,7 +242,7 @@ class OrdinaryShadowMainTest {
     void derivedOperandsFollowOnlyTheirDisplaySourceAndDoNotInflateReceipts() throws IOException {
         var patched = System.getProperty("ordinary.patchedObf");
         org.junit.jupiter.api.Assumptions.assumeTrue(patched != null, "set ordinary.patchedObf to the RC10 display Jar");
-        tiny = Path.of("mappings/0.98.5a-RC10/windows/display", JAR + ".tiny");
+        tiny = Path.of("../data/mappings/jar/tiny/0.98.5a-RC10/windows/display", JAR + ".tiny");
         for (boolean save : List.of(true, false)) {
             Files.writeString(manifest, save ? linkedRow(true, "正在自动存档") : linkedRow(false, "<无按键>"));
             var out = Files.createDirectory(temp.resolve(save ? "save" : "keyboard")).resolve(JAR);

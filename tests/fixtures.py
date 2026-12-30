@@ -8,5 +8,6 @@ from ss_tool.paths import REPO_ROOT, RepoPaths
 
 def copy_exclusions(repo: Path) -> dict[str, frozenset[str]]:
     target = RepoPaths(repo).exclusions
+    target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(RepoPaths(REPO_ROOT).exclusions.read_bytes())
     return load_exclusions(target)

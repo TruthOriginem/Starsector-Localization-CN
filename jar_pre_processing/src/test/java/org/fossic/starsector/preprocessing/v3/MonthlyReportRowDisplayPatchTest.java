@@ -28,7 +28,7 @@ import org.objectweb.asm.tree.VarInsnNode;
 
 class MonthlyReportRowDisplayPatchTest {
     private static final String API = "starfarer.api.jar";
-    private static final Path TINY = Path.of("mappings/0.98.5a-RC10/windows/display/" + API + ".tiny");
+    private static final Path TINY = Path.of("../data/mappings/jar/tiny/0.98.5a-RC10/windows/display/" + API + ".tiny");
     private static final String STR = "Ljava/lang/String;";
     private static final String PRODUCTION = "doCustomProduction";
     private static final String END = "reportEconomyMonthEnd";

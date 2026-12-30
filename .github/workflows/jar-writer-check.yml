@@ -3,10 +3,16 @@ name: Jar writer checks
 on:
   push:
     branches-ignore: ['legacy-097-*', 'legacy-098-*']
-    paths: ['jar_pre_processing/**', '.github/workflows/jar-writer-check.yml']
+    paths:
+      - 'jar_pre_processing/**'
+      - 'data/mappings/jar/tiny/**'
+      - '.github/workflows/jar-writer-check.yml'
   pull_request:
     branches-ignore: ['legacy-097-*', 'legacy-098-*']
-    paths: ['jar_pre_processing/**', '.github/workflows/jar-writer-check.yml']
+    paths:
+      - 'jar_pre_processing/**'
+      - 'data/mappings/jar/tiny/**'
+      - '.github/workflows/jar-writer-check.yml'
 
 permissions:
   contents: read
@@ -27,7 +33,9 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-          sparse-checkout: jar_pre_processing
+          sparse-checkout: |
+            jar_pre_processing
+            data/mappings/jar/tiny
       - name: Test ASM write guards without game files
         shell: pwsh
         working-directory: jar_pre_processing

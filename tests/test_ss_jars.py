@@ -16,8 +16,10 @@ from ss_tool.jars import (
     extract_entry,
     validate_jars,
 )
+from ss_tool.paths import RepoPaths
 
 REPO = Path(__file__).resolve().parents[1]
+PATHS = RepoPaths(REPO)
 
 
 class JarAdapterTest(unittest.TestCase):
@@ -27,7 +29,7 @@ class JarAdapterTest(unittest.TestCase):
         cls.root = Path(cls.temp.name)
         cls.snapshot = cls.root / 'snapshot'
         cls.snapshot.mkdir()
-        data = REPO / 'para_tranz/jar_v3'
+        data = PATHS.jar_data
         bindings = data / 'bindings/0.98.5a-RC10/windows/post-display'
         for jar in ('starfarer.api.jar', 'starfarer_obf.jar'):
             manifest = cls.root / f'{jar}.tsv'
@@ -38,7 +40,7 @@ class JarAdapterTest(unittest.TestCase):
                 manifest,
                 cls.snapshot / f'{jar.removesuffix(".jar")}.json',
                 reference_version='0.98.5a-RC10',
-                mappings=REPO / 'jar_pre_processing/mappings',
+                mappings=PATHS.mappings,
             )
 
     @classmethod
@@ -154,7 +156,7 @@ class JarAdapterTest(unittest.TestCase):
         }
         for jar, (controls, displays) in cases.items():
             with self.subTest(jar=jar):
-                book = REPO / 'para_tranz/jar_v3/numbering' / f'{jar}.json'
+                book = PATHS.jar_numbering(jar)
                 retired = json.loads(book.read_text(encoding='utf-8'))['retired']
                 snapshot = self.snapshot / f'{jar.removesuffix(".jar")}.json'
                 active = {
@@ -273,7 +275,7 @@ class JarAdapterTest(unittest.TestCase):
                 tempfile.TemporaryDirectory(dir=self.root) as tmp,
             ):
                 manifest = self.root / f'{jar}.tsv'
-                groups = REPO / 'para_tranz/jar_v3/review_groups' / f'{jar}.tsv'
+                groups = PATHS.jar_review_groups(jar)
                 table = groups.read_text(encoding='utf-8').splitlines()
                 members = {
                     line.split('\t')[1]
@@ -328,7 +330,7 @@ class JarAdapterTest(unittest.TestCase):
 
     def test_story_draft_in_either_jar_defers_only_the_shared_unit(self):
         # Include the older groups that share Misc.STORY with story-* fragments.
-        tables = REPO / 'para_tranz/jar_v3/review_groups'
+        tables = PATHS.jar_data / 'review_groups'
         story = set()
         snapshots = {}
         for path in self.snapshot.iterdir():

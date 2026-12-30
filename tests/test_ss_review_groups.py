@@ -56,7 +56,7 @@ class ReviewGroupsTest(unittest.TestCase):
             by_key['rules.csv#ARCduringStandoffUnrest$script'], 'recent-unrest'
         )
         self.assertEqual(review_groups.registry()['recent-unrest'], '00271')
-        for path in (ROOT / 'para_tranz/jar_v3/review_groups').glob('*.tsv'):
+        for path in (RepoPaths(ROOT).jar_data / 'review_groups').glob('*.tsv'):
             for name, members in v3_snapshot.review_table(path, set(by_key)).items():
                 self.assertEqual(len({by_key[k] for k in members}), 1, name)
         for name, members in v3_snapshot.related_keys().items():
@@ -134,7 +134,7 @@ class ReviewGroupsTest(unittest.TestCase):
     def test_sync_and_single_upload_use_the_mapping_not_an_incoming_link(self):
         with TemporaryDirectory() as tmp:
             repo = Path(tmp)
-            base = repo / 'para_tranz/output'
+            base = RepoPaths(repo).snapshot
             file = 'data/campaign/rules.json'
             key = 'rules.csv#ARCduringStandoffUnrest$script'
             source = base / file

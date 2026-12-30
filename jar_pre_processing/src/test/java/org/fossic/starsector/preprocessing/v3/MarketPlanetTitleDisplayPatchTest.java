@@ -26,7 +26,7 @@ import org.objectweb.asm.commons.SimpleRemapper;
 import org.objectweb.asm.tree.*;
 
 public class MarketPlanetTitleDisplayPatchTest {
-    static final Path TINY = Path.of("mappings/0.98.5a-RC10/windows/display/starfarer_obf.jar.tiny");
+    static final Path TINY = Path.of("../data/mappings/jar/tiny/0.98.5a-RC10/windows/display/starfarer_obf.jar.tiny");
     private static final String PLANET = "com/fs/starfarer/campaign/CampaignPlanet";
 
     @Test

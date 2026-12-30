@@ -8,8 +8,11 @@ import org.json.*;
 import org.objectweb.asm.*;
 import org.objectweb.asm.commons.*;
 
-/** Offscreen RC8 method probe. Run from the repository root with English and shadow API jars. */
+/** Offscreen RC8 method probe. Run from the repository root or jar_pre_processing/ with English and shadow API jars. */
 public final class VerifySlipsurgeTable {
+    private static final Path SNAPSHOTS = Files.isDirectory(Path.of("jar_pre_processing"))
+            ? Path.of("data/snapshots") : Path.of("../data/snapshots");
+
     static final String OWNER = "com/fs/starfarer/api/impl/campaign/abilities/GenerateSlipsurgeAbility";
     static final String PREFIX = "starfarer.api.jar:" + OWNER + ".class#";
     static final String[] HEAD = {"Stellar object type", "Surge strength"};
@@ -165,7 +168,7 @@ public final class VerifySlipsurgeTable {
         }
         Map<String, String> result = new HashMap<>();
         JSONArray data = new JSONArray(Files.readString(
-                Path.of("para_tranz/output/starfarer.api.json"), StandardCharsets.UTF_8));
+                SNAPSHOTS.resolve("starfarer.api.json"), StandardCharsets.UTF_8));
         for (int i = 0; i < data.length(); i++) {
             JSONObject row = data.getJSONObject(i);
             String entryKey = row.getString("key");

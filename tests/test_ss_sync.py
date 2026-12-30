@@ -18,6 +18,7 @@ from urllib.error import HTTPError
 from para_tranz.utils import paratranz_api
 from ss_tool import migration as ss_migration
 from ss_tool import sync as ss_sync
+from ss_tool.paths import RepoPaths
 from tests.fixtures import copy_exclusions
 
 
@@ -55,6 +56,7 @@ class SyncTests(unittest.TestCase):
         self.addCleanup(self._tmp.cleanup)
         self.root = Path(self._tmp.name)
         self.repo = self.root / 'repo'
+        self.snapshot = RepoPaths(self.repo).snapshot
         self.game = self.root / 'game'
         self.source = self.root / 'source'
         self.game.mkdir()
@@ -98,16 +100,11 @@ class SyncTests(unittest.TestCase):
         ]
 
         _write_json(
-            self.repo / 'para_tranz' / 'output' / 'starfarer.api.json',
+            self.snapshot / 'starfarer.api.json',
             self.base_jar_rows,
         )
         _write_json(
-            self.repo
-            / 'para_tranz'
-            / 'output'
-            / 'data'
-            / 'campaign'
-            / 'abilities.json',
+            self.snapshot / 'data' / 'campaign' / 'abilities.json',
             self.base_csv_rows,
         )
         _write_json(self.repo / 'para_tranz' / 'para_tranz_map.json', {'keep': True})
@@ -271,9 +268,7 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(calls[1][2], self.game.resolve())
 
         out_jar = json.loads(
-            (self.repo / 'para_tranz' / 'output' / 'starfarer.api.json').read_text(
-                encoding='utf-8'
-            )
+            (self.snapshot / 'starfarer.api.json').read_text(encoding='utf-8')
         )
         self.assertEqual(
             [r['key'] for r in out_jar],
@@ -286,14 +281,9 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(out_jar[1]['extra_meta'], {'id': 202})
 
         out_csv = json.loads(
-            (
-                self.repo
-                / 'para_tranz'
-                / 'output'
-                / 'data'
-                / 'campaign'
-                / 'abilities.json'
-            ).read_text(encoding='utf-8')
+            (self.snapshot / 'data' / 'campaign' / 'abilities.json').read_text(
+                encoding='utf-8'
+            )
         )
         self.assertEqual(
             [r['key'] for r in out_csv],
@@ -346,7 +336,7 @@ class SyncTests(unittest.TestCase):
         before = self.version_path.read_bytes()
         ss_sync.sync(self.repo, self.game, src, update_version=False)
         self.assertEqual(self.version_path.read_bytes(), before)
-        snapshot = self.repo / 'para_tranz/output/starfarer.api.json'
+        snapshot = self.snapshot / 'starfarer.api.json'
         self.assertIn('你好 %s', snapshot.read_text(encoding='utf-8'))
         csv = self.repo / 'localization/data/campaign/abilities.csv'
         self.assertEqual(csv.read_text(encoding='utf-8'), 'new csv rendered')
@@ -379,7 +369,7 @@ class SyncTests(unittest.TestCase):
         self,
     ) -> None:
         self._install_fake_workers()
-        before_out = _read_tree(self.repo / 'para_tranz' / 'output')
+        before_out = _read_tree(self.snapshot)
         before_loc = _read_tree(self.repo / 'localization')
 
         cases: list[tuple[str, Path]] = []
@@ -650,9 +640,7 @@ class SyncTests(unittest.TestCase):
             with self.subTest(case=name):
                 with self.assertRaises(ValueError):
                     ss_sync.sync(self.repo, self.game, bad_dir)
-                self.assertEqual(
-                    _read_tree(self.repo / 'para_tranz' / 'output'), before_out
-                )
+                self.assertEqual(_read_tree(self.snapshot), before_out)
                 self.assertEqual(_read_tree(self.repo / 'localization'), before_loc)
 
     def test_cross_module_migration_plan_apply_and_sync_excludes_retired_and_reports(
@@ -805,16 +793,9 @@ class SyncTests(unittest.TestCase):
             active_keys=[r['key'] for r in cur_csv],
             snapshot_fields_only=True,
         )
+        _write_json(self.snapshot / 'starfarer.api.json', base_jar)
         _write_json(
-            self.repo / 'para_tranz' / 'output' / 'starfarer.api.json', base_jar
-        )
-        _write_json(
-            self.repo
-            / 'para_tranz'
-            / 'output'
-            / 'data'
-            / 'campaign'
-            / 'abilities.json',
+            self.snapshot / 'data' / 'campaign' / 'abilities.json',
             base_csv,
         )
 
@@ -852,7 +833,7 @@ class SyncTests(unittest.TestCase):
         )
         self.assertEqual([c[0] for c in calls], ['render_texts'])
 
-        out_dir = self.repo / 'para_tranz' / 'output'
+        out_dir = self.snapshot
         self.assertFalse((out_dir / 'data' / 'campaign' / 'reports.json').exists())
 
         synced_jar = json.loads(
@@ -1000,7 +981,7 @@ class SyncTests(unittest.TestCase):
 
     def test_rollback_when_validate_jars_or_render_texts_fails(self) -> None:
         src = self._write_valid_source()
-        before_out = _read_tree(self.repo / 'para_tranz' / 'output')
+        before_out = _read_tree(self.snapshot)
         before_loc = _read_tree(self.repo / 'localization')
 
         def boom_jars(repo: Path, snapshot: Path, work: Path) -> None:
@@ -1010,7 +991,7 @@ class SyncTests(unittest.TestCase):
         self._install_fake_workers(validate_jars=boom_jars)
         with self.assertRaisesRegex(RuntimeError, 'Jar 校验失败'):
             ss_sync.sync(self.repo, self.game, src)
-        self.assertEqual(_read_tree(self.repo / 'para_tranz' / 'output'), before_out)
+        self.assertEqual(_read_tree(self.snapshot), before_out)
         self.assertEqual(_read_tree(self.repo / 'localization'), before_loc)
 
         def boom_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
@@ -1022,13 +1003,13 @@ class SyncTests(unittest.TestCase):
         self._install_fake_workers(render_texts=boom_texts)
         with self.assertRaisesRegex(RuntimeError, '文本生成失败'):
             ss_sync.sync(self.repo, self.game, src)
-        self.assertEqual(_read_tree(self.repo / 'para_tranz' / 'output'), before_out)
+        self.assertEqual(_read_tree(self.snapshot), before_out)
         self.assertEqual(_read_tree(self.repo / 'localization'), before_loc)
 
     def test_atomic_rollback_when_swap_fails_mid_commit(self) -> None:
         src = self._write_valid_source()
         self._install_fake_workers()
-        before_out = _read_tree(self.repo / 'para_tranz' / 'output')
+        before_out = _read_tree(self.snapshot)
         before_loc = _read_tree(self.repo / 'localization')
         real_replace = ss_sync._replace_dir
 
@@ -1048,15 +1029,13 @@ class SyncTests(unittest.TestCase):
                     with self.assertRaises(PermissionError):
                         ss_sync.sync(self.repo, self.game, src)
 
-                self.assertEqual(
-                    _read_tree(self.repo / 'para_tranz' / 'output'), before_out
-                )
+                self.assertEqual(_read_tree(self.snapshot), before_out)
                 self.assertEqual(_read_tree(self.repo / 'localization'), before_loc)
                 leftovers = [
                     p.name
                     for p in (
                         *self.repo.iterdir(),
-                        *(self.repo / 'para_tranz').iterdir(),
+                        *self.snapshot.parent.iterdir(),
                     )
                     if p.name.startswith('.sync-')
                 ]
@@ -1067,7 +1046,7 @@ class SyncTests(unittest.TestCase):
         staged = self.root / 'staged'
         target.rename(staged)
         src = self._write_valid_source()
-        snapshot = self.repo / 'para_tranz' / 'output'
+        snapshot = self.snapshot
         before_out = _read_tree(snapshot)
         real_replace = ss_sync._replace_dir
         counter = {'n': 0}
@@ -1171,9 +1150,7 @@ class SyncTests(unittest.TestCase):
             dest: Path | None = None, *, configured, api_key, project=None
         ) -> bool:
             assert dest is not None
-            self.assertNotEqual(
-                dest.resolve(), (self.repo / 'para_tranz' / 'output').resolve()
-            )
+            self.assertNotEqual(dest.resolve(), self.snapshot.resolve())
             shutil.copytree(src, dest, dirs_exist_ok=True)
             return True
 
@@ -1203,9 +1180,7 @@ class SyncTests(unittest.TestCase):
         )
         self.assertIn(
             '你好 %s',
-            (self.repo / 'para_tranz' / 'output' / 'starfarer.api.json').read_text(
-                encoding='utf-8'
-            ),
+            (self.snapshot / 'starfarer.api.json').read_text(encoding='utf-8'),
         )
 
         # 下载返回 False 时不改动工作区

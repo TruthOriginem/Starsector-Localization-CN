@@ -16,7 +16,7 @@ uv run --locked ss build
 安装包输出到 `dist/`。两者均不下载译文，也不改写游戏目录。切换源码、映射或版本后应重新构建，
 不能拼接已有 Jar 或单独移植 class 文件。
 
-[构建驱动](../ss_tool/jars.py)按 Jar 合并稳定目录与补丁后绑定，校验[本地快照与联审组](../para_tranz/jar_v3/README.md)，
+[构建驱动](../ss_tool/jars.py)按 Jar 合并稳定目录与补丁后绑定，校验[本地快照与联审组](../data/mappings/jar/README.md)，
 生成 API、OBF 写入清单，并从舰船描述的有效值生成 `unidentified-vessel.txt`。`SnapshotPlanCheck`
 核对清单、显示层 Tiny 和跨包依赖。`BuildMain` 复核依赖后，从只读原版按以下顺序构建：
 
@@ -30,9 +30,9 @@ uv run --locked ss build
 其父目录应为 `java.io.tmpdir` 下已建的独立子目录。`structure-patches.tsv` 记录结构阶段补丁，
 `ordinary-site-delta.tsv` 记录普通位置变化，`ordinary-writes.tsv` 统计清单写入项，不把派生操作数另计为词条。
 
-普通词条的写入位置以[当前绑定](../para_tranz/jar_v3/bindings/)为准，指令序号只用于定位。
+普通词条的写入位置以[当前绑定](../data/mappings/jar/bindings/)为准，指令序号只用于定位。
 [快照导入器](../para_tranz/jar_loader/v3_snapshot.py)核验后从写入清单排除 OBF 的四处交易行 ID 前缀 `buy:`、`sell:`。开发者专用界面和日志不纳入当前绑定。交易显示动词、普通菜单和武器编组提示按各自绑定处理。
-[编号账本](../para_tranz/jar_v3/numbering/)中的退役号永久保留，禁止复用。
+[编号账本](../data/mappings/jar/numbering/)中的退役号永久保留，禁止复用。
 已退役用途转为普通写入时，可承接历史译文和评论，但须另用有效稳定键。
 
 ## 现行写入边界
@@ -120,7 +120,7 @@ uv run --locked ss build
 ## 结构补丁与核对要点
 
 [结构入口](src/main/java/org/fossic/starsector/preprocessing/v3/StructureMain.java)决定补丁的执行顺序和目标类。
-下文的 `patch/…` 是中间名，实际类名和方法名见 [OBF 映射](mappings/0.98.5a-RC10/structure/starfarer_obf.jar.tiny)和[渲染器映射](mappings/0.98.5a-RC10/structure/fs.common_obf.jar.tiny)。
+下文的 `patch/…` 是中间名，实际类名和方法名见 [OBF 映射](../data/mappings/jar/tiny/0.98.5a-RC10/structure/starfarer_obf.jar.tiny)和[渲染器映射](../data/mappings/jar/tiny/0.98.5a-RC10/structure/fs.common_obf.jar.tiny)。
 
 ### 舰船信息与提示框
 

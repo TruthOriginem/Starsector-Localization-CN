@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 from para_tranz.utils.util import DataFile
+from ss_tool.paths import RepoPaths
 from ss_tool.snapshots import check_snapshot
 from ss_tool.texts import (
     _extracted,
@@ -25,7 +26,7 @@ class TextsTest(unittest.TestCase):
         self.game = self.root / 'game'
         self.core = self.game / 'starsector-core'
         self.loc = self.root / 'localization'
-        self.snapshot = self.repo / 'para_tranz/output'
+        self.snapshot = RepoPaths(self.repo).snapshot
         self.dest = self.root / 'dest'
         self.mapping = [
             {
