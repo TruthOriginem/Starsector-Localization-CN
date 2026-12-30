@@ -8,6 +8,7 @@ import unittest
 import warnings
 import zipfile
 from collections.abc import Sequence
+from datetime import date
 from email.message import Message
 from pathlib import Path
 from typing import Any
@@ -114,9 +115,23 @@ class SyncTests(unittest.TestCase):
         (self.repo / 'localization' / 'graphics' / 'ui' / 'keep.png').write_bytes(
             b'PNG'
         )
-        (self.repo / 'localization' / 'localization_version.json').write_text(
-            '{"version": "test"}', encoding='utf-8'
-        )
+        self.version_path = self.repo / 'localization' / 'localization_version.json'
+        self.metadata = {
+            'name': '远行星号中文汉化包',
+            'author': '远星汉化组',
+            'version': '2026.12.31',
+            'branch': 'master',
+            'language': 'zh-Hans',
+            'game_version': ss_sync.GAME_VERSION,
+            'version_file_url': (
+                'https://raw.githubusercontent.com/TruthOriginem/'
+                'Starsector-Localization-CN/master/localization/localization_version.json'
+            ),
+            'release_url': 'https://www.fossic.org/',
+        }
+        _write_json(self.version_path, self.metadata)
+        self.today = self.enterContext(mock.patch.object(ss_sync, 'date')).today
+        self.today.return_value = date(2027, 1, 2)
         (self.repo / 'localization' / 'data' / 'campaign').mkdir(parents=True)
         (self.repo / 'localization' / 'data' / 'campaign' / 'abilities.csv').write_text(
             'old csv', encoding='utf-8'
@@ -277,13 +292,68 @@ class SyncTests(unittest.TestCase):
             (self.repo / 'localization' / 'graphics' / 'ui' / 'keep.png').read_bytes(),
             b'PNG',
         )
+        expected = json.dumps(
+            self.metadata | {'version': '2027.01.02'}, ensure_ascii=False, indent=2
+        )
         self.assertEqual(
-            (self.repo / 'localization' / 'localization_version.json').read_text(
-                encoding='utf-8'
-            ),
-            '{"version": "test"}',
+            self.version_path.read_bytes(), (expected + '\n').encode('utf-8')
         )
         self.assertTrue((self.repo / 'para_tranz' / 'para_tranz_map.json').is_file())
+
+    def test_repeat_sync_updates_only_on_a_new_day_even_with_identical_text(
+        self,
+    ) -> None:
+        src = self._write_valid_source()
+        self._install_fake_workers()
+        ss_sync.sync(self.repo, self.game, src)
+        # 用不同的排版确认同日同步不会重新序列化版本文件。
+        _write_json(self.version_path, self.metadata | {'version': '2027.01.02'})
+        before = _read_tree(self.repo)
+        ss_sync.sync(self.repo, self.game, src)
+        self.assertEqual(_read_tree(self.repo), before)
+
+        self.today.return_value = date(2027, 1, 3)
+        ss_sync.sync(self.repo, self.game, src)
+        after = _read_tree(self.repo)
+        key = self.version_path.relative_to(self.repo).as_posix()
+        self.assertEqual(json.loads(after.pop(key))['version'], '2027.01.03')
+        before.pop(key)
+        self.assertEqual(after, before)
+
+    def test_keep_version_still_syncs_snapshot_and_text(self) -> None:
+        src = self._write_valid_source()
+        self._install_fake_workers()
+        before = self.version_path.read_bytes()
+        ss_sync.sync(self.repo, self.game, src, update_version=False)
+        self.assertEqual(self.version_path.read_bytes(), before)
+        snapshot = self.repo / 'para_tranz/output/starfarer.api.json'
+        self.assertIn('你好 %s', snapshot.read_text(encoding='utf-8'))
+        csv = self.repo / 'localization/data/campaign/abilities.csv'
+        self.assertEqual(csv.read_text(encoding='utf-8'), 'new csv rendered')
+
+    def test_invalid_version_stops_before_replacing_either_directory(self) -> None:
+        src = self._write_valid_source()
+        self._install_fake_workers()
+        valid = json.dumps(self.metadata)
+        for label, content in (
+            ('缺失', None),
+            ('损坏', '{'),
+            ('重复字段', '{"version":"2026.12.30",' + valid[1:]),
+            ('日期无效', json.dumps(self.metadata | {'version': '2026.02.29'})),
+            ('字体标识不符', json.dumps(self.metadata | {'branch': 'font-simsong'})),
+        ):
+            with self.subTest(label=label):
+                if content is None:
+                    self.version_path.unlink()
+                else:
+                    self.version_path.write_text(content, encoding='utf-8')
+                before = _read_tree(self.repo)
+                for update in (True, False):
+                    with self.assertRaisesRegex(
+                        ValueError, r'localization_version\.json'
+                    ):
+                        ss_sync.sync(self.repo, self.game, src, update_version=update)
+                    self.assertEqual(_read_tree(self.repo), before)
 
     def test_sync_rejects_missing_duplicate_unexpected_and_bad_retired_context(
         self,
@@ -963,10 +1033,12 @@ class SyncTests(unittest.TestCase):
                 self.assertEqual(leftovers, [])
 
     def test_atomic_rollback_when_localization_did_not_exist_initially(self) -> None:
-        shutil.rmtree(self.repo / 'localization')
+        target = self.repo / 'localization'
+        staged = self.root / 'staged'
+        target.rename(staged)
         src = self._write_valid_source()
-        self._install_fake_workers()
-        before_out = _read_tree(self.repo / 'para_tranz' / 'output')
+        snapshot = self.repo / 'para_tranz' / 'output'
+        before_out = _read_tree(snapshot)
         real_replace = ss_sync._replace_dir
         counter = {'n': 0}
 
@@ -978,10 +1050,10 @@ class SyncTests(unittest.TestCase):
 
         with mock.patch.object(ss_sync, '_replace_dir', side_effect=flaky_replace):
             with self.assertRaises(PermissionError):
-                ss_sync.sync(self.repo, self.game, src)
+                ss_sync._commit_directories(src, snapshot, staged, target)
 
-        self.assertEqual(_read_tree(self.repo / 'para_tranz' / 'output'), before_out)
-        self.assertFalse((self.repo / 'localization').exists())
+        self.assertEqual(_read_tree(snapshot), before_out)
+        self.assertFalse(target.exists())
 
     def test_pinned_project_and_fresh_artifact(self):
         api = paratranz_api
@@ -1031,27 +1103,35 @@ class SyncTests(unittest.TestCase):
     ) -> None:
         src = self._write_valid_source()
         calls = self._install_fake_workers()
-        before_out = _read_tree(self.repo / 'para_tranz' / 'output')
-        before_loc = _read_tree(self.repo / 'localization')
 
         def fake_download(dest: Path | None = None, *, project=None) -> bool:
-            self.assertIsNone(project)
             assert dest is not None
             self.assertNotEqual(
                 dest.resolve(), (self.repo / 'para_tranz' / 'output').resolve()
             )
-            for rel, raw in _read_tree(src).items():
-                out = dest / rel
-                out.parent.mkdir(parents=True, exist_ok=True)
-                out.write_bytes(raw)
+            shutil.copytree(src, dest, dirs_exist_ok=True)
             return True
 
         with mock.patch.object(
             paratranz_api, 'download_paratranz_export', side_effect=fake_download
-        ):
+        ) as download:
             ss_sync.sync(self.repo, self.game, None)
+            download.assert_called_once_with(dest=mock.ANY, project=None)
+            self.assertEqual(
+                json.loads(self.version_path.read_bytes())['version'], '2027.01.02'
+            )
+            self.today.return_value = date(2027, 1, 3)
+            ss_sync.sync(self.repo, self.game, project=3489, update_version=False)
+            download.assert_called_with(dest=mock.ANY, project=3489)
+            self.assertEqual(
+                json.loads(self.version_path.read_bytes())['version'], '2027.01.02'
+            )
+            ss_sync.sync(self.repo, self.game, project=3489)
 
-        self.assertEqual(len(calls), 2)
+        self.assertEqual(len(calls), 6)
+        self.assertEqual(
+            json.loads(self.version_path.read_bytes())['version'], '2027.01.03'
+        )
         self.assertIn(
             '你好 %s',
             (self.repo / 'para_tranz' / 'output' / 'starfarer.api.json').read_text(
@@ -1060,30 +1140,15 @@ class SyncTests(unittest.TestCase):
         )
 
         # 下载返回 False 时不改动工作区
-        _write_json(
-            self.repo / 'para_tranz' / 'output' / 'starfarer.api.json',
-            self.base_jar_rows,
-        )
-        _write_json(
-            self.repo
-            / 'para_tranz'
-            / 'output'
-            / 'data'
-            / 'campaign'
-            / 'abilities.json',
-            self.base_csv_rows,
-        )
-        (self.repo / 'localization' / 'data' / 'campaign' / 'abilities.csv').write_text(
-            'old csv', encoding='utf-8'
-        )
+        self.today.return_value = date(2027, 1, 4)
+        before = _read_tree(self.repo)
         with mock.patch.object(
             paratranz_api, 'download_paratranz_export', return_value=False
         ):
             with self.assertRaises(RuntimeError):
                 ss_sync.sync(self.repo, self.game, None)
 
-        self.assertEqual(_read_tree(self.repo / 'para_tranz' / 'output'), before_out)
-        self.assertEqual(_read_tree(self.repo / 'localization'), before_loc)
+        self.assertEqual(_read_tree(self.repo), before)
 
     def test_paratranz_archive_extract_rejects_traversal_symlinks_and_duplicates(
         self,

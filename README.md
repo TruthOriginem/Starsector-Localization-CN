@@ -26,7 +26,7 @@ uv run --locked ss --help
 uv run --locked ss search 'Unknown Location'
 ```
 
-`search` 搜索本地词条。其余操作需要在仓库外准备只读原版，将 `ORIGINAL_GAME_FOLDER` 指向包含
+`search` 搜索本地词条，`review-groups` 列出关联词条组，两者均可离线运行，无需原版或凭据。其余操作需要在仓库外准备只读原版，将 `ORIGINAL_GAME_FOLDER` 指向包含
 `starsector-core` 的游戏根目录。缺少已确认的版本清单或输入不匹配时，工具会停止。
 
 | 命令 | 输入和输出 |
@@ -34,7 +34,7 @@ uv run --locked ss search 'Unknown Location'
 | `uv run ss check` | 按版本清单校验原版依赖；`--full` 校验整树。 |
 | `uv run ss export` | 从本地汉化文本和快照生成独立导出目录，不上传。 |
 | `uv run ss extract --key '完整 Jar 键'` | 从已审核的映射提取状态 0 空译，不上传。单键默认写入本地快照；多个键须在 `--key` 后一起列出，并用 `--output` 指定新目录。 |
-| `uv run ss sync` | 下载并校验词条，更新工作区快照和汉化文本。`--project ID` 核对配置并只用新导出；`--from-dir PATH` 从本地同步，同样会写工作区。 |
+| `uv run ss sync` | 下载并校验词条。`--project ID` 核对配置并只用新导出；`--from-dir PATH` 从本地同步。两种来源都会更新工作区快照和汉化文本，默认将汉化版本号更新为本机当天日期（`YYYY.MM.DD`），加 `--keep-version` 可保留原版本号。 |
 | `uv run ss entries add` / `delete` | 用于当前版本的日常补词或清理误建空项。预览也会读取平台，须先获授权，确认后才写入。 |
 | `uv run ss build` | 用干净检出的当前提交和原版重新构建，输出到 `build/`。 |
 | `uv run ss package` | 自动构建，默认在 `dist/` 生成三种字体的独立 EXE 和 ZIP；`--full` 单独生成含游戏的完整包。 |

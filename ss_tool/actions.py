@@ -155,10 +155,13 @@ def run(command: str, **options) -> int:
         source = options.get('from_dir')
         if source is not None and not source.strip():
             raise ValueError('请指定离线词条目录')
-        if source is None:
-            sync(repo, game, project=options.get('project'))
-        else:
-            sync(repo, game, Path(source))
+        sync(
+            repo,
+            game,
+            Path(source) if source is not None else None,
+            project=options.get('project'),
+            update_version=options.get('update_version', True),
+        )
         print(
             f'已同步至 {snapshot} 和 {repo / "localization"}。'
             '请检查两处 git diff，提交后再打包。'
