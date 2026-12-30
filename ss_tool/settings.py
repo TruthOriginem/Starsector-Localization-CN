@@ -10,7 +10,7 @@ from para_tranz.json_loader.design_colors import (
 from para_tranz.json_loader.design_colors import (
     SETTINGS as PATH,
 )
-from para_tranz.json_loader.json_file import _make_field_path
+from para_tranz.json_loader.json_file import make_field_path
 from para_tranz.values import has_translation
 
 SWITCHES = ('cjkMode', 'showCNTranslationCredits')
@@ -19,7 +19,7 @@ SWITCHES = ('cjkMode', 'showCNTranslationCredits')
 def _rows(stock, entries):
     root, colors = read_palette(stock)
     expected = {
-        _make_field_path(PATH + '$.designTypeColors', name) + '#key': name
+        make_field_path(PATH + '$.designTypeColors', name) + '#key': name
         for name in colors
     }
     if set(entries) != set(expected):

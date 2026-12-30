@@ -10,6 +10,7 @@ from datetime import date
 from pathlib import Path
 
 from ss_tool import installer, package_zip
+from ss_tool.paths import RepoPaths
 from ss_tool.stock import GAME_VERSION
 
 # 包内 branch 字段用于区分字体，不对应 Git 分支。
@@ -83,7 +84,7 @@ def package(
     ]:
         if dest.is_relative_to(input_dir) or input_dir.is_relative_to(dest):
             raise ValueError('打包目标与输入目录必须相互独立')
-    source = repo / 'packaging'
+    source = RepoPaths(repo).packaging
     metadata = {font: _metadata(Path(build), font) for font, build in builds.items()}
     if len(set(metadata.values())) != 1:
         raise ValueError('各字体构建的版本不一致')

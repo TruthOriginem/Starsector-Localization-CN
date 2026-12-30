@@ -3,15 +3,15 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from para_tranz.json_loader.json_file import JsonFile, _parse_path_segments
+from para_tranz.json_loader.json_file import JsonFile, parse_path_segments
 from para_tranz.utils.util import String
 
 
 class ScopedTextPathsTest(unittest.TestCase):
     def test_scope_rules_require_exact_relative_files(self):
         rule = {'path': '$.scopeStr', 'files': ['skills/example.skill']}
-        self.assertEqual(_parse_path_segments(rule), ['scopeStr'])
-        self.assertEqual(_parse_path_segments(rule, file_name='else/example.skill'), [])
+        self.assertEqual(parse_path_segments(rule), ['scopeStr'])
+        self.assertEqual(parse_path_segments(rule, file_name='else/example.skill'), [])
         for invalid in (
             {'path': '$.scopeStr'},
             {**rule, 'typo': True},
@@ -25,7 +25,7 @@ class ScopedTextPathsTest(unittest.TestCase):
             {**rule, 'files': [None]},
         ):
             with self.subTest(rule=invalid), self.assertRaises(ValueError):
-                _parse_path_segments(invalid)
+                parse_path_segments(invalid)
 
     def test_skill_scope_extraction_and_writeback(self):
         mapping = Path(__file__).resolve().parents[1] / 'para_tranz/para_tranz_map.json'

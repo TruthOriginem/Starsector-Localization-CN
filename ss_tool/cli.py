@@ -5,7 +5,7 @@ import os
 import sys
 
 from para_tranz.config import PROJECTS
-from ss_tool.stock import GAME_VERSION as VERSION
+from para_tranz.version import GAME_VERSION as VERSION
 
 FONTS = ('all', 'lantinghei', 'simsong', 'zongyi')
 FORMATS = ('all', 'exe', 'zip')

@@ -15,9 +15,10 @@ from pathlib import Path
 from typing import Any
 
 from para_tranz.utils.util import String
+from para_tranz.values import VALID_STAGES
 from para_tranz.version import GAME_VERSION
 from ss_tool import packages, quality, review_groups
-from ss_tool.exclusions import EXCLUDED
+from ss_tool.exclusions import load_exclusions
 from ss_tool.files import (
     collect_files,
     is_reparse_point,
@@ -29,9 +30,9 @@ from ss_tool.migration import (
     HISTORICAL_MARKER,
     HISTORICAL_PREFIX,
     RETIRED_CONTEXT_PREFIX,
-    VALID_STAGES,
     is_retired,
 )
+from ss_tool.paths import RepoPaths
 
 _VERSION_RE = re.compile(r'^([0-9]+(?:\.[0-9]+)+)([a-z]?)(?:-RC([0-9]+))?$')
 
@@ -158,8 +159,10 @@ def _validate_and_filter_file(
     path: Path,
     expected: dict[str, str] | None,
     current_version: str,
+    exclusions: dict[str, frozenset[str]],
     project: int = review_groups.DEFAULT_PROJECT,
 ) -> list[dict[str, Any]]:
+    excluded = exclusions.get(rel, frozenset())
     rows = _read_json_list(path)
     if expected is None and not rows:
         raise ValueError(f'输入包含空的意外词条文件：{rel}')
@@ -172,7 +175,7 @@ def _validate_and_filter_file(
         key = _validate_row_fields(rel, idx, row, seen_keys, seen_ids)
         context = row.get('context', '')
         retired_old = _is_retired_old_context(context, current_version)
-        if not retired_old and key in EXCLUDED.get(rel, ()):
+        if not retired_old and key in excluded:
             raise ValueError(f'{rel}: 当前版本已排除的词条仍在输入中：{key!r}')
         if any(line.strip() == HISTORICAL_MARKER for line in context.splitlines()):
             jar = key.split('#', 1)[0].split(':', 1)[0]
@@ -214,6 +217,7 @@ def _prepare_snapshot(
     input_dir: Path,
     manifest: dict[str, dict[str, str]],
     dest_snapshot: Path,
+    exclusions: dict[str, frozenset[str]],
     project: int = review_groups.DEFAULT_PROJECT,
 ) -> int:
     input_files = collect_files(input_dir, '输入词条目录')
@@ -226,13 +230,18 @@ def _prepare_snapshot(
         extra_path = input_files[rel]
         if extra_path.suffix != '.json':
             raise ValueError(f'输入包含非 JSON 意外文件：{rel}')
-        _validate_and_filter_file(rel, extra_path, None, GAME_VERSION)
+        _validate_and_filter_file(rel, extra_path, None, GAME_VERSION, exclusions)
 
     dest_snapshot.mkdir(parents=True, exist_ok=True)
     count = 0
     for rel, expected in manifest.items():
         active_rows = _validate_and_filter_file(
-            rel, input_files[rel], expected, GAME_VERSION, project
+            rel,
+            input_files[rel],
+            expected,
+            GAME_VERSION,
+            exclusions,
+            project,
         )
         count += len(active_rows)
         out_path = dest_snapshot / rel
@@ -395,8 +404,10 @@ def sync(
     repo_root = repo_root.resolve()
     game_root = game_root.resolve()
     temp = temporary_root(repo_root, game_root)
-    target_snapshot = repo_root / 'para_tranz' / 'output'
-    target_localization = repo_root / 'localization'
+    paths = RepoPaths(repo_root)
+    target_snapshot = paths.snapshot
+    target_localization = paths.localization
+    exclusions = load_exclusions(paths.exclusions)
     manifest = _load_baseline(target_snapshot)
 
     source_dir: Path | None = None
@@ -410,14 +421,17 @@ def sync(
         work_root = Path(tmp)
         link_project = review_groups.DEFAULT_PROJECT
         if source_dir is None:
-            from para_tranz import config
             from para_tranz.utils.paratranz_api import download_paratranz_export
+            from ss_tool.download_credentials import load_download_credentials
 
-            link_project = project or config.PARATRANZ_PROJECT_ID or link_project
+            configured, api_key = load_download_credentials(paths.env)
+            link_project = project or configured or link_project
 
             input_dir = work_root / 'download'
             input_dir.mkdir()
-            if not download_paratranz_export(dest=input_dir, project=project):
+            if not download_paratranz_export(
+                dest=input_dir, configured=configured, api_key=api_key, project=project
+            ):
                 raise RuntimeError('从 ParaTranz 平台下载词条导出失败')
         else:
             print(
@@ -427,7 +441,9 @@ def sync(
             input_dir = source_dir
 
         staged_snapshot = work_root / 'snapshot'
-        count = _prepare_snapshot(input_dir, manifest, staged_snapshot, link_project)
+        count = _prepare_snapshot(
+            input_dir, manifest, staged_snapshot, exclusions, link_project
+        )
         print(
             f'已核对 {len(manifest)} 个有效文件、{count:,} 条词条，'
             '正在校验 Jar 并生成汉化文本…',

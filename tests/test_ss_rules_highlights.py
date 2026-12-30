@@ -8,6 +8,8 @@ from para_tranz.csv_loader.csv_file import CsvFile
 from para_tranz.utils.util import DataFile, String
 from ss_tool import texts
 from ss_tool.rules_highlights import projected
+from ss_tool.snapshots import read_entries
+from tests.fixtures import copy_exclusions
 
 _RULES = Path('data/campaign/rules.csv')
 _FIRE = '\nFireBest gaTJ_briefing5response'
@@ -94,6 +96,7 @@ class RulesHighlightsTest(unittest.TestCase):
         game, dest, snapshot = root / 'game', root / 'dest', root / 'snapshot'
         mapping = root / 'para_tranz/para_tranz_map.json'
         mapping.parent.mkdir()
+        copy_exclusions(root)
         mapping.write_text(
             json.dumps(
                 [
@@ -177,7 +180,7 @@ class RulesHighlightsTest(unittest.TestCase):
         self.assertEqual(mercs['text'], '收到高优先级通讯请求。')
         self.assertEqual(mercs['options'], 'answer:接受')
         texts.export_texts(root, game, snapshot, dest, root / 'export')
-        exported = texts._entries(root / 'export' / rel)
+        exported = read_entries(root / 'export' / rel)
         for key, row in rows.items():
             self.assertEqual(
                 (exported[key].stage, exported[key].translation),

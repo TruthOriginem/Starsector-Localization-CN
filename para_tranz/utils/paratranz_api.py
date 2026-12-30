@@ -9,24 +9,10 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from para_tranz import config as _config
-
 _BASE_URL = 'https://paratranz.cn/api'
 _POLL_INTERVAL = 10  # 轮询间隔（秒）
 _POLL_TIMEOUT = 300  # 最长等待时间（秒）
 _REPARSE_FLAG = getattr(stat, 'FILE_ATTRIBUTE_REPARSE_POINT', 0x400)
-
-
-def _project_id() -> int:
-    if 'PARATRANZ_PROJECT_ID' in globals():
-        return int(globals()['PARATRANZ_PROJECT_ID'])
-    return int(_config.PARATRANZ_PROJECT_ID)
-
-
-def _api_key() -> str:
-    if 'PARATRANZ_API_KEY' in globals():
-        return str(globals()['PARATRANZ_API_KEY'])
-    return str(_config.PARATRANZ_API_KEY)
 
 
 def _is_reparse_point(path: Path) -> bool:
@@ -39,19 +25,19 @@ def _is_reparse_point(path: Path) -> bool:
     )
 
 
-def _request(path: str, method: str = 'GET') -> dict:
+def _request(path: str, api_key: str, method: str = 'GET') -> dict:
     req = Request(f'{_BASE_URL}{path}', method=method)
-    req.add_unredirected_header('Authorization', f'Bearer {_api_key()}')
+    req.add_unredirected_header('Authorization', f'Bearer {api_key}')
     with urlopen(req, timeout=120) as resp:
         data = resp.read()
         return json.loads(data) if data else {}
 
 
-def _new_artifact(project: int, *, required: bool) -> int | None:
+def _new_artifact(project: int, api_key: str, *, required: bool) -> int | None:
     """以平台任务时间判断新鲜度，不依赖本机时钟；锁定通过核对的导出 ID。"""
     base = f'/projects/{project}/artifacts'
     try:
-        job = _request(base, method='POST')
+        job = _request(base, api_key, method='POST')
     except HTTPError as exc:
         if exc.code != 403:
             raise
@@ -67,7 +53,7 @@ def _new_artifact(project: int, *, required: bool) -> int | None:
     print(f'等待平台导出（最多 {_POLL_TIMEOUT} 秒）…', flush=True)
     deadline = time.monotonic() + _POLL_TIMEOUT
     while time.monotonic() < deadline:
-        response = _request(base)
+        response = _request(base, api_key)
         results = response.get('results')
         artifact = (
             (results[0] if results else {}) if isinstance(results, list) else response
@@ -182,10 +168,11 @@ def _extract_zip(zip_bytes: bytes, dest: Path) -> None:
                     stream.write(data)
 
 
-def download_paratranz_export(dest: Path, *, project: int | None = None) -> bool:
+def download_paratranz_export(
+    dest: Path, *, configured: int, api_key: str, project: int | None = None
+) -> bool:
     """指定项目时要求配置匹配且导出成功；未指定时允许只读用户获取已有导出。"""
-    configured = _project_id()
-    if configured <= 0 or not _api_key():
+    if configured <= 0 or not api_key:
         raise ValueError('请配置 PARATRANZ_PROJECT_ID 和 PARATRANZ_API_KEY')
     if project is not None and project != configured:
         raise ValueError(f'指定项目 {project} 与配置的 {configured} 不一致，未访问平台')
@@ -193,11 +180,11 @@ def download_paratranz_export(dest: Path, *, project: int | None = None) -> bool
         f'在线同步：ParaTranz 项目 {configured}，校验通过后将更新本地快照和汉化文本。',
         flush=True,
     )
-    number = _new_artifact(configured, required=project is not None)
+    number = _new_artifact(configured, api_key, required=project is not None)
     suffix = '' if number is None else f'?id={number}'
     req = Request(f'{_BASE_URL}/projects/{configured}/artifacts/download{suffix}')
     # 平台可能重定向到签名下载地址，不向对象存储转发凭据。
-    req.add_unredirected_header('Authorization', f'Bearer {_api_key()}')
+    req.add_unredirected_header('Authorization', f'Bearer {api_key}')
     with urlopen(req, timeout=120) as resp:
         data = resp.read()
     _extract_zip(data, Path(dest))

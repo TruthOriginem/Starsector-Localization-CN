@@ -11,9 +11,10 @@ from urllib.parse import urlencode
 from para_tranz.config import DEFAULT_PROJECT, PROJECTS, text_context
 from para_tranz.jar_loader import v3_snapshot
 from ss_tool import text_rules
+from ss_tool.paths import REPO_ROOT, RepoPaths
 
 _JARS = {'starfarer.api.jar': 'api', 'starfarer_obf.jar': 'obf'}
-_REGISTER = Path(__file__).resolve().parents[1] / 'para_tranz/review_groups.tsv'
+_REGISTER = RepoPaths(REPO_ROOT).review_groups
 _DESCRIPTION = r'[A-Za-z0-9][A-Za-z0-9_:-]*'
 # 整行替换，兼容演练项目中按描述检索的旧链接。人工附注原样保留。
 _LINK = r'<a href="/projects/[0-9]+/strings\?context='
@@ -82,7 +83,7 @@ def render_text(file: str, key: str, text: str, project: int) -> str:
 
 def jar_index(repo: Path, jar: str, keys: set[str]) -> dict[str, str]:
     """一条词条只显示一个组。共享依赖贯穿多个写入组时，取所有成员的并集。"""
-    path = repo / 'para_tranz/jar_v3/review_groups' / f'{jar}.tsv'
+    path = RepoPaths(repo).jar_review_groups(jar)
     table = v3_snapshot.review_table(path, keys)
     assigned = _index(table)
     # 某些同译检查本就位于同一写入组内，不用给它们另起名字。
@@ -120,7 +121,7 @@ def catalog(repo: Path) -> list[tuple[str, str, str, str]]:
     files = [*TEXT_INDEX, *(jar.removesuffix('.jar') + '.json' for jar in _JARS)]
     rows = []
     for file in files:
-        path = repo / 'para_tranz/output' / file
+        path = RepoPaths(repo).snapshot / file
         keys = {row['key'] for row in json.loads(path.read_bytes())}
         groups = file_index(repo, file, keys)
         if missing := groups.keys() - keys:

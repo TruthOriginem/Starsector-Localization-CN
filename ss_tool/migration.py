@@ -26,9 +26,8 @@ from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 
 from para_tranz.jar_loader.v3_context import merge_context
-from para_tranz.values import is_intentional_empty
+from para_tranz.values import VALID_STAGES, is_intentional_empty
 
-VALID_STAGES: frozenset[int] = frozenset({-1, 0, 1, 2, 3, 5, 9})
 VALID_OPS: frozenset[str] = frozenset({'add', 'update', 'rename', 'retire'})
 SNAPSHOT_FIELDS: tuple[str, ...] = (
     'key',

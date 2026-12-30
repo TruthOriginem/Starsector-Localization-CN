@@ -7,6 +7,8 @@ from pathlib import Path
 from para_tranz import arc_unrest
 from para_tranz.utils.util import DataFile, String
 from ss_tool import texts
+from ss_tool.snapshots import check_snapshot, read_entries
+from tests.fixtures import copy_exclusions
 
 RULES = Path('data/campaign/rules.csv')
 RULE = 'ARCduringStandoffUnrest'
@@ -24,6 +26,7 @@ class ArcUnrestTest(unittest.TestCase):
         self.path = self.snapshot / RULES.with_suffix('.json')
         mapping = self.root / 'para_tranz/para_tranz_map.json'
         mapping.parent.mkdir()
+        copy_exclusions(self.root)
         rules = next(
             item
             for item in texts._mapping(Path(__file__).resolve().parents[1])
@@ -69,7 +72,7 @@ class ArcUnrestTest(unittest.TestCase):
     def export(self):
         dest = self.root / 'export'
         texts.export_texts(self.root, self.game, self.snapshot, self.dest, dest)
-        return texts._entries(dest / RULES.with_suffix('.json'))
+        return read_entries(dest / RULES.with_suffix('.json'))
 
     def test_draft_falls_back_and_round_trips_without_locking_other_rows(self):
         rendered = self.render(0, CHANGED)
@@ -116,7 +119,7 @@ class ArcUnrestTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '逐字同译'):
             self.render(1, SCRIPT)
         with self.assertRaisesRegex(ValueError, '逐字同译'):
-            texts.check_snapshot(self.snapshot)
+            check_snapshot(self.snapshot)
 
     def test_pending_jar_preserves_confirmed_csv(self):
         for stage, text in [(0, '草稿'), (0, ''), (3, '')]:

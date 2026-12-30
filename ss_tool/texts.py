@@ -4,21 +4,20 @@ import json
 from collections import defaultdict
 from pathlib import Path, PurePosixPath
 
-from para_tranz import arc_unrest
 from para_tranz.csv_loader.csv_file import CsvFile
 from para_tranz.java_loader.java_file import JavaSourceFile
-from para_tranz.json_loader.json_file import JsonFile, _parse_path_segments
+from para_tranz.json_loader.json_file import JsonFile, parse_path_segments
 from para_tranz.txt_loader.txt_file import TxtFile
 from para_tranz.utils.util import DataFile, String
 from para_tranz.values import has_translation
-from ss_tool import quality, review_groups, text_rules
-from ss_tool.exclusions import EXCLUDED
+from ss_tool import cross_format, quality, review_groups, text_rules
+from ss_tool.exclusions import load_exclusions
+from ss_tool.paths import RepoPaths
+from ss_tool.snapshots import read_entries
 
 
 def _mapping(repo):
-    data = json.loads(
-        (repo / 'para_tranz/para_tranz_map.json').read_text(encoding='utf-8')
-    )
+    data = json.loads(RepoPaths(repo).text_mapping.read_text(encoding='utf-8'))
     for item in data:
         if item['type'] not in ('csv', 'json', 'java', 'txt'):
             raise ValueError(f'未知文本映射类型：{item["type"]}')
@@ -75,7 +74,7 @@ def _files(repo, game, target, *, include_intel_tags=True):
                 )
             elif item['type'] == 'json':
                 for expression in item['text_paths']:
-                    _parse_path_segments(expression)
+                    parse_path_segments(expression)
                 loader = text_rules.json_loader(
                     rel, include_intel_tags=include_intel_tags
                 )
@@ -111,73 +110,14 @@ def _group(repo, game, target, *, include_intel_tags=True):
     return grouped
 
 
-def _entries(path):
-    data = json.loads(path.read_text(encoding='utf-8'))
-    if not isinstance(data, list):
-        raise ValueError(f'词条文件不是数组：{path}')
-    result = {}
-    for row in data:
-        if (
-            not isinstance(row, dict)
-            or not all(
-                isinstance(row.get(k), str)
-                for k in ('key', 'original', 'translation', 'context')
-            )
-            or type(row.get('stage')) is not int
-            or row['stage'] not in (-1, 0, 1, 2, 3, 5, 9)
-        ):
-            raise ValueError(f'词条字段无效：{path}')
-        entry = String(
-            **{
-                k: row[k]
-                for k in ('key', 'original', 'translation', 'stage', 'context')
-            }
-        )
-        if entry.key in result:
-            raise ValueError(f'重复词条：{entry.key}')
-        result[entry.key] = entry
-    return result
-
-
-def _fallback_keys(
-    snapshot: Path, name: str, entries: dict[str, String]
-) -> frozenset[str]:
-    arc = None
-    if Path(name) == Path(arc_unrest.RULES):
-        api = snapshot / arc_unrest.API
-        if api.exists():
-            arc = _entries(api).get(arc_unrest.ARC_UNREST)
-    return text_rules.fallback_keys(name, entries, arc_jar=arc)
-
-
-def check_snapshot(snapshot: Path) -> int:
-    """仅检查本地快照的词条内容，不依赖原版或渲染目录。"""
-    count = 0
-    jar = script = None
-    for path in sorted(snapshot.rglob('*.json')):
-        entries = _entries(path)
-        if path == snapshot / arc_unrest.API:
-            jar = entries.get(arc_unrest.ARC_UNREST)
-        if path == snapshot / arc_unrest.RULES:
-            script = entries.get(arc_unrest.SCRIPT_KEY)
-        for entry in entries.values():
-            quality.check_entry(entry)
-            count += 1
-    if jar or script:
-        arc_unrest.effective(jar, script)
-    if not count:
-        raise ValueError('本地词条快照缺失或为空')
-    return count
-
-
-def _extracted(files, *, output=None):
+def _extracted(files, exclusions, *, output=None):
     result = {}
     for obj in files:
         if isinstance(obj, JsonFile):
             for json_path, _, _, is_key in obj._iter_strings(obj._original_root):
                 obj._generate_key(json_path, is_key)
         name = output or obj.path.with_suffix('.json').as_posix()
-        excluded = EXCLUDED.get(name, ())
+        excluded = exclusions.get(name, ())
         for entry in obj.get_strings():
             if not entry.original or entry.key in excluded:
                 continue
@@ -192,14 +132,15 @@ def render_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
     if dest.resolve().is_relative_to(game.resolve()):
         raise ValueError('输出目录不能位于原版游戏目录中')
     # 构造 loader 时始终以原版作为译文基底，避免旧译文残留。
+    exclusions = load_exclusions(RepoPaths(repo).exclusions)
     for name, files in _group(repo, game, game / 'starsector-core').items():
-        expected = _extracted(files, output=name)
-        entries = _entries(snapshot / name)
+        expected = _extracted(files, exclusions, output=name)
+        entries = read_entries(snapshot / name)
         if expected.keys() != entries.keys():
             missing = sorted(expected.keys() - entries.keys())[:5]
             extra = sorted(entries.keys() - expected.keys())[:5]
             raise ValueError(f'词条清单不匹配 {name}：缺少 {missing}，多出 {extra}')
-        fallback = _fallback_keys(snapshot, name, entries)
+        fallback = cross_format.fallback_keys(snapshot, name, entries)
         by_file = defaultdict(list)
         for key, (obj, current) in expected.items():
             entry = entries[key]
@@ -258,9 +199,10 @@ def export_texts(
         raise ValueError('导出目录不能位于词条快照中')
     if dest.resolve().is_relative_to(game.resolve()):
         raise ValueError('输出目录不能位于原版游戏目录中')
+    exclusions = load_exclusions(RepoPaths(repo).exclusions)
     for name, files in _group(repo, game, localization).items():
-        extracted = _extracted(files, output=name)
-        old = _entries(snapshot / name)
+        extracted = _extracted(files, exclusions, output=name)
+        old = read_entries(snapshot / name)
         if extracted.keys() != old.keys():
             missing = sorted(extracted.keys() - old.keys())[:5]
             extra = sorted(old.keys() - extracted.keys())[:5]
@@ -268,7 +210,7 @@ def export_texts(
         by_file = defaultdict(list)
         for obj, entry in extracted.values():
             by_file[obj].append(entry)
-        fallback = _fallback_keys(snapshot, name, old)
+        fallback = cross_format.fallback_keys(snapshot, name, old)
         for obj in files:
             text_rules.verify_rendered(obj, old, by_file[obj], fallback=fallback)
         strings = []

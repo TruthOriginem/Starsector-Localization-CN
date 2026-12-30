@@ -14,6 +14,7 @@ on:
       - 'uv.lock'
       - '.python-version'
       - '.gitmodules'
+      - '.pre-commit-config.yaml'
       - '.github/workflows/paratranz-check.yml'
   pull_request:
     branches-ignore: ['legacy-097-*', 'legacy-098-*']
@@ -28,6 +29,7 @@ on:
       - 'uv.lock'
       - '.python-version'
       - '.gitmodules'
+      - '.pre-commit-config.yaml'
       - '.github/workflows/paratranz-check.yml'
 
 permissions:
@@ -69,11 +71,6 @@ jobs:
       - name: Offline snapshot quality
         run: uv run --locked ss check --snapshot
 
-      - name: CSV preservation tests
-        run: >-
-          uv run --locked python -B -X utf8 -m unittest
-          para_tranz.csv_loader.test_preserve
-
       - name: Lint
         run: uv run --locked ruff check .
 
@@ -83,11 +80,5 @@ jobs:
       - name: Check types
         run: uv run --locked ty check
 
-      - name: ss_tool tests
+      - name: Offline Python tests
         run: uv run --locked python -B -X utf8 -m unittest discover -s tests -t .
-
-      - name: Unit tests
-        run: uv run --locked python -B -X utf8 -m unittest discover -s para_tranz/jar_loader/test -t .
-
-      - name: Offline integration tests
-        run: uv run --locked python -B -X utf8 -m unittest discover -s para_tranz/jar_loader/integration -t .

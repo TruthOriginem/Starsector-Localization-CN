@@ -8,7 +8,7 @@
 
 ## 工作区与命令
 
-`ss_tool/` 编排命令、同步和构建；`para_tranz/` 保存快照、映射、文件解析器和共享规则。依赖方向为 `ss_tool` → `para_tranz`。
+`ss_tool/` 编排命令、同步和构建；`para_tranz/` 保存快照、映射、文件解析器和共享规则。依赖方向为 `ss_tool` → `para_tranz`。仓库路径统一由 `ss_tool/paths.py` 的 `RepoPaths` 提供。`para_tranz/config.py` 只定义离线契约，下载导出和单条维护使用独立凭据。
 
 - 在仓库根目录用 uv 和 Python 3.14.x。依赖变更同步提交 `pyproject.toml` 和 `uv.lock`。文本使用 UTF-8：PowerShell 指定 `-Encoding UTF8`，Python 使用 `-X utf8`，Java 使用 `-Dfile.encoding=UTF-8`，编译指定 `-encoding UTF-8`。
 - `ORIGINAL_GAME_FOLDER` 指向仓库外含 `starsector-core/` 的只读原版根目录。不要在原版安装、调试或写入，不能用预处理 Jar 代替原版，也不能从待检副本自动更新 `packaging/stock/` 的受信清单。
@@ -33,16 +33,14 @@
 
 ## 离线检查
 
-新检出先运行 `uv sync --locked` 和 `uv run --locked pre-commit install --config para_tranz/.pre-commit-config.yaml --allow-missing-config`。提交前按改动范围运行 [CI 检查](.github/workflows/paratranz-check.yml)，提交说明使用中文。
+新检出先运行 `uv sync --locked` 和 `uv run --locked pre-commit install`。主流程 Python 测试集中在 `tests/`，安装器测试在 `packaging/tests/` 独立运行。提交前按改动范围运行 [CI 检查](.github/workflows/paratranz-check.yml)，提交说明使用中文。
 
 ```powershell
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked ty check
-uv run --locked python -B -X utf8 -m unittest para_tranz.csv_loader.test_preserve
 uv run --locked python -B -X utf8 -m unittest discover -s tests -t .
-uv run --locked python -B -X utf8 -m unittest discover -s para_tranz/jar_loader/test -t .
-uv run --locked python -B -X utf8 -m unittest discover -s para_tranz/jar_loader/integration -t .
+uv run --locked python -B -X utf8 -m unittest discover -s packaging/tests
 ```
 
 原版核对（`uv run --locked ss check --full`）、全量导入、构建和安装测试须单独验收。

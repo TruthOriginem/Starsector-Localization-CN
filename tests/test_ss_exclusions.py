@@ -5,13 +5,27 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from ss_tool import sync, texts
-from ss_tool.exclusions import EXCLUDED
+from ss_tool.exclusions import load_exclusions
+from ss_tool.paths import REPO_ROOT, RepoPaths
+from tests.fixtures import copy_exclusions
 
 RULES = 'data/campaign/rules.json'
 DEV = 'rules.csv#DEVttOptionsBack$options'
 
 
 class ExclusionTests(unittest.TestCase):
+    def setUp(self):
+        self.exclusions = load_exclusions(RepoPaths(REPO_ROOT).exclusions)
+
+    def test_rules_are_loaded_from_the_requested_repository(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = RepoPaths(Path(tmp)).exclusions
+            self.assertFalse(path.parent.exists())
+            path.parent.mkdir()
+            path.write_text(json.dumps({RULES: ['other']}), encoding='utf-8')
+            self.assertEqual(load_exclusions(path), {RULES: frozenset({'other'})})
+            self.assertIn(DEV, self.exclusions[RULES])
+
     def test_exclude_only_reviewed_location_not_identical_text(self):
         stock = '200:defaultBack:Back'
         menu = 'rules.csv#normal$options'
@@ -19,8 +33,11 @@ class ExclusionTests(unittest.TestCase):
         obj = SimpleNamespace(
             path=Path('data/campaign/rules.csv'), get_strings=lambda: entries
         )
-        self.assertEqual(set(texts._extracted([obj])), {menu})
-        self.assertEqual(set(texts._extracted([obj], output='other.json')), {DEV, menu})
+        self.assertEqual(set(texts._extracted([obj], self.exclusions)), {menu})
+        self.assertEqual(
+            set(texts._extracted([obj], self.exclusions, output='other.json')),
+            {DEV, menu},
+        )
 
     def test_combined_txt_renders_stock_and_omits_test_mission_on_export(self):
         group = 'data/missions/mission_text_combined.json'
@@ -30,6 +47,7 @@ class ExclusionTests(unittest.TestCase):
             snapshot = repo / 'para_tranz/output'
             dest = repo / 'render'
             (snapshot / group).parent.mkdir(parents=True)
+            copy_exclusions(repo)
             mapping = dict(
                 path='data/missions/*/mission_text.txt',
                 type='txt',
@@ -65,7 +83,7 @@ class ExclusionTests(unittest.TestCase):
             def check(row, expected):
                 path.write_text(json.dumps([row]), encoding='utf-8')
                 return sync._validate_and_filter_file(
-                    RULES, path, expected, sync.GAME_VERSION
+                    RULES, path, expected, sync.GAME_VERSION, self.exclusions
                 )
 
             for change in [
@@ -88,7 +106,7 @@ class ExclusionTests(unittest.TestCase):
 
     def test_excluded_jar_keys_are_permanently_retired(self):
         root = Path(__file__).resolve().parents[1] / 'para_tranz/jar_v3'
-        for name, keys in EXCLUDED.items():
+        for name, keys in self.exclusions.items():
             if not name.startswith('starfarer'):
                 continue
             jar = name.removesuffix('.json') + '.jar'

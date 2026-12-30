@@ -11,25 +11,24 @@ import tempfile
 from pathlib import Path
 from urllib.parse import urlparse
 
-from para_tranz import arc_unrest
 from para_tranz.jar_loader.v3_catalog import merge_manifest
 from para_tranz.jar_loader.v3_snapshot import (
     SnapshotFiles,
     export_snapshot,
     import_snapshots,
 )
-from ss_tool import review_groups, texts, unidentified_vessel
+from para_tranz.version import GAME_VERSION
+from ss_tool import cross_format, review_groups
 from ss_tool.files import collect_files, temporary_root, unique_members
-from ss_tool.stock import GAME_VERSION, PLATFORM
+from ss_tool.paths import RepoPaths
 
 TRANSLATABLE = ('starfarer.api.jar', 'starfarer_obf.jar')
 BUILD_INPUTS = (*TRANSLATABLE, 'fs.common_obf.jar', 'fs.sound_obf.jar')
-_VERSION = f'{GAME_VERSION}/{PLATFORM}'
 _PACKAGE = 'org.fossic.starsector.preprocessing.v3'
 
 
 def _prepare_java(repo: Path, work: Path) -> Path:
-    source = repo / 'jar_pre_processing'
+    source = RepoPaths(repo).java_project
     project = work / 'java-project'
     project.mkdir()
     shutil.copy2(source / 'pom.xml', project / 'pom.xml')
@@ -38,7 +37,7 @@ def _prepare_java(repo: Path, work: Path) -> Path:
 
 
 def _cached_maven(repo: Path) -> Path:
-    properties = repo / 'jar_pre_processing/.mvn/wrapper/maven-wrapper.properties'
+    properties = RepoPaths(repo).java_project / '.mvn/wrapper/maven-wrapper.properties'
     lines = properties.read_text(encoding='utf-8').splitlines()
     url = next(
         line.split('=', 1)[1].strip()
@@ -197,34 +196,25 @@ def validate_jars(repo: Path, snapshot: Path, work: Path) -> None:
     work.mkdir(parents=True, exist_ok=True)
     if any(work.iterdir()):
         raise ValueError('Jar 工作目录必须为空')
-    data = repo / 'para_tranz/jar_v3'
-    bindings = data / 'bindings' / _VERSION / 'post-display'
-    tiny = repo / 'jar_pre_processing/mappings' / _VERSION / 'display'
+    paths = RepoPaths(repo)
+    tiny = paths.platform_mappings / 'display'
     writes = work / 'writes'
     writes.mkdir()
     try:
         sources = []
         for jar in TRANSLATABLE:
             manifest = work / f'{jar}.manifest.tsv'
-            merge_manifest(
-                data / 'stable' / f'{jar}.tsv', bindings / f'{jar}.tsv', manifest
-            )
-            _check_numbering(jar, manifest, data / 'numbering' / f'{jar}.json')
+            merge_manifest(paths.jar_stable(jar), paths.jar_bindings(jar), manifest)
+            _check_numbering(jar, manifest, paths.jar_numbering(jar))
             sources.append(
                 SnapshotFiles(
                     manifest,
                     snapshot / f'{jar.removesuffix(".jar")}.json',
                     writes / f'{jar}.writes.tsv',
-                    review_groups=data / 'review_groups' / f'{jar}.tsv',
+                    review_groups=paths.jar_review_groups(jar),
                 )
             )
-        rules = None
-        if (snapshot / 'data').exists():
-            entries = texts._entries(snapshot / unidentified_vessel.SNAPSHOT)
-            (writes / unidentified_vessel.PLAN).write_text(
-                unidentified_vessel.predicate(entries), encoding='utf-8'
-            )
-            rules = texts._entries(snapshot / arc_unrest.RULES)
+        rules = cross_format.prepare_jar_inputs(snapshot, writes)
         import_snapshots(sources, rules=rules)
         project = _prepare_java(repo, work)
         _run_java(
@@ -270,11 +260,11 @@ def _append_entries(
                 f'本地已存在 {key}，不会覆盖；如需预览上传，请用 ss entries add'
             )
 
-    data = repo / 'para_tranz/jar_v3'
+    paths = RepoPaths(repo)
     manifest = work / f'{jar}.catalog.tsv'
     merge_manifest(
-        data / 'stable' / f'{jar}.tsv',
-        data / 'bindings' / _VERSION / 'post-display' / f'{jar}.tsv',
+        paths.jar_stable(jar),
+        paths.jar_bindings(jar),
         manifest,
     )
     empty = work / f'{jar}.empty.json'
@@ -282,7 +272,7 @@ def _append_entries(
         manifest,
         empty,
         reference_version=GAME_VERSION,
-        mappings=repo / 'jar_pre_processing/mappings',
+        mappings=paths.mappings,
     )
     candidates = {r['key']: r for r in json.loads(empty.read_text(encoding='utf-8'))}
     groups = review_groups.jar_index(repo, jar, set(candidates))
@@ -369,7 +359,7 @@ def refresh_contexts(
             work / f'{jar}.manifest.tsv',
             path,
             reference_version=GAME_VERSION,
-            mappings=repo / 'jar_pre_processing/mappings',
+            mappings=RepoPaths(repo).mappings,
             format_context=lambda key, text, groups=groups: review_groups.render(
                 text, groups.get(key), project
             ),
@@ -380,15 +370,8 @@ def build_jars(repo: Path, game: Path, snapshot: Path, work: Path) -> Path:
     """从已校验的游戏目录和快照构建四个 Jar。"""
     repo, game, work = (Path(p).resolve() for p in (repo, game, work))
     validate_jars(repo, snapshot, work)
-    plan = work / 'writes' / unidentified_vessel.PLAN
-    if not (Path(snapshot) / 'data').exists():
-        # 纯 Jar 快照未提供任何非 Jar 文本，配套的是未汉化原版 CSV。
-        english = unidentified_vessel.ENGLISH.lower()
-        unidentified_vessel.verify(
-            game / 'starsector-core' / unidentified_vessel.PATH, english
-        )
-        plan.write_text(english, encoding='utf-8')
-    maps = repo / 'jar_pre_processing/mappings' / _VERSION
+    cross_format.prepare_stock_plan(Path(snapshot), game, work / 'writes')
+    maps = RepoPaths(repo).platform_mappings
     output_parent = work / 'java-temp' / 'build'
     output_parent.mkdir()
     output = output_parent / 'release'

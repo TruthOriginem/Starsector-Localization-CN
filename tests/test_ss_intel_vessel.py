@@ -11,6 +11,8 @@ from para_tranz.utils.util import DataFile
 from ss_tool import intel_tags, jars, texts
 from ss_tool import unidentified_vessel as vessel
 from ss_tool.review_groups import render_text
+from ss_tool.snapshots import read_entries
+from tests.fixtures import copy_exclusions
 
 
 class IntelAndVesselTest(unittest.TestCase):
@@ -40,6 +42,7 @@ class IntelAndVesselTest(unittest.TestCase):
             writer.writerow(['other', 'SHIP', 'first', 'second', 'third'])
             writer.writerow(['other', 'PLANET', 'first', vessel.ENGLISH, 'third'])
         self.snapshot.mkdir(parents=True)
+        self.exclusions = copy_exclusions(self.repo)
         mapping = [
             {'type': 'json', 'path': intel_tags.PATH, 'text_paths': ['$.*.name']},
             {
@@ -53,7 +56,7 @@ class IntelAndVesselTest(unittest.TestCase):
             json.dumps(mapping), encoding='utf-8'
         )
         for name, files in texts._group(self.repo, self.game, self.core).items():
-            found = texts._extracted(files)
+            found = texts._extracted(files, self.exclusions)
             entries = [row for _, row in found.values()]
             for row in entries:
                 row.translation, row.stage = '', 0
@@ -65,7 +68,7 @@ class IntelAndVesselTest(unittest.TestCase):
         texts.render_texts(self.repo, self.game, self.snapshot, self.loc)
 
     def captions(self, translation):
-        entries = texts._entries(self.desc)
+        entries = read_entries(self.desc)
         for key, entry in entries.items():
             if entry.original == vessel.ENGLISH and "'SHIP'" in key:
                 entry.translation, entry.stage = translation, 1 if translation else 0
@@ -74,7 +77,7 @@ class IntelAndVesselTest(unittest.TestCase):
 
     def test_tag_names_are_normal_translatable_fields_and_stock_is_unchanged(self):
         stock = self.stock_tags.read_bytes()
-        rows = texts._entries(self.tags)
+        rows = read_entries(self.tags)
         labels = {
             'Bounties': '赏金',
             'Gates': '星门',
@@ -119,7 +122,7 @@ class IntelAndVesselTest(unittest.TestCase):
                 for path in (self.desc, self.tags):
                     actual = self.export / path.relative_to(self.snapshot)
                     self.assertEqual(
-                        texts._entries(actual),
+                        read_entries(actual),
                         {
                             k: replace(
                                 v,
@@ -130,12 +133,14 @@ class IntelAndVesselTest(unittest.TestCase):
                                     3489,
                                 ),
                             )
-                            for k, v in texts._entries(path).items()
+                            for k, v in read_entries(path).items()
                         },
                     )
         self.assertEqual(self.stock_tags.read_bytes(), stock)
         raw = texts._group(self.repo, self.game, self.core, include_intel_tags=False)
-        self.assertEqual(len(texts._extracted(raw[intel_tags.PATH])), 1)
+        self.assertEqual(
+            len(texts._extracted(raw[intel_tags.PATH], self.exclusions)), 1
+        )
 
     def test_rejects_stock_collision_or_non_name_tag_overrides(self):
         self.render()
@@ -198,7 +203,7 @@ class IntelAndVesselTest(unittest.TestCase):
         vessel.verify(self.loc / vessel.PATH, 'unidentified vessel')
         texts.export_texts(self.repo, self.game, self.snapshot, self.loc, self.export)
         self.assertEqual(
-            texts._entries(self.export / vessel.SNAPSHOT),
+            read_entries(self.export / vessel.SNAPSHOT),
             {
                 k: replace(
                     v,

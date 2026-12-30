@@ -7,6 +7,8 @@ from pathlib import Path
 from para_tranz.utils.util import DataFile
 from ss_tool import text_rules, texts
 from ss_tool.review_groups import render_text
+from ss_tool.snapshots import read_entries
+from tests.fixtures import copy_exclusions
 
 CSV = 'data/hullmods/hull_mods.csv'
 JAVA = 'data/hullmods/SafetyOverrides.java'
@@ -60,6 +62,7 @@ class HullmodGroupsTest(unittest.TestCase):
         self.snapshot = self.repo / 'para_tranz/output'
         self.export = self.repo / 'export'
         self.snapshot.mkdir(parents=True)
+        self.exclusions = copy_exclusions(self.repo)
         for name, content in STOCK.items():
             path = core / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -82,7 +85,10 @@ class HullmodGroupsTest(unittest.TestCase):
         self.files = {}
         self.entries = {}
         for name, files in texts._group(self.repo, self.game, core).items():
-            rows = {key: row for key, (_, row) in texts._extracted(files).items()}
+            rows = {
+                key: row
+                for key, (_, row) in texts._extracted(files, self.exclusions).items()
+            }
             for key, row in rows.items():
                 row.translation = translations.get(key, '')
                 row.stage = 5 if row.translation else 0
@@ -117,13 +123,13 @@ class HullmodGroupsTest(unittest.TestCase):
         texts.export_texts(self.repo, self.game, self.snapshot, self.loc, self.export)
         for name, rows in self.files.items():
             self.assertEqual(
-                texts._entries(self.export / name),
+                read_entries(self.export / name),
                 {
                     k: replace(v, context=render_text(name, k, v.context, 3489))
                     for k, v in rows.items()
                 },
             )
-            self.assertEqual(texts._entries(self.snapshot / name), rows)
+            self.assertEqual(read_entries(self.snapshot / name), rows)
 
     def test_ready_groups_and_independent_hud(self):
         self.entries[PAIR[1]].stage = -1

@@ -18,6 +18,7 @@ from urllib.error import HTTPError
 from para_tranz.utils import paratranz_api
 from ss_tool import migration as ss_migration
 from ss_tool import sync as ss_sync
+from tests.fixtures import copy_exclusions
 
 
 def _write_json(path: Path, data: object) -> None:
@@ -110,6 +111,7 @@ class SyncTests(unittest.TestCase):
             self.base_csv_rows,
         )
         _write_json(self.repo / 'para_tranz' / 'para_tranz_map.json', {'keep': True})
+        self.exclusions = copy_exclusions(self.repo)
 
         (self.repo / 'localization' / 'graphics' / 'ui').mkdir(parents=True)
         (self.repo / 'localization' / 'graphics' / 'ui' / 'keep.png').write_bytes(
@@ -257,7 +259,7 @@ class SyncTests(unittest.TestCase):
         with mock.patch.dict(sys.modules):
             sys.modules.pop('para_tranz.utils.paratranz_api', None)
             with mock.patch(
-                'para_tranz.config.__getattr__',
+                'ss_tool.download_credentials.load_download_credentials',
                 side_effect=AssertionError('不应读取 .env'),
             ):
                 ss_sync.sync(self.repo, self.game, src)
@@ -838,7 +840,7 @@ class SyncTests(unittest.TestCase):
         with mock.patch.dict(sys.modules):
             sys.modules.pop('para_tranz.utils.paratranz_api', None)
             with mock.patch(
-                'para_tranz.config.__getattr__',
+                'ss_tool.download_credentials.load_download_credentials',
                 side_effect=AssertionError('不应读取 .env'),
             ):
                 ss_sync.sync(self.repo, self.game, src)
@@ -925,14 +927,24 @@ class SyncTests(unittest.TestCase):
         self.assertTrue(ss_sync._is_retired_old_context(context))
         path = self.repo / 'history.json'
         _write_json(path, rows)
+
         check = ss_sync._validate_and_filter_file
         self.assertEqual(
-            check('starfarer_obf.json', path, {}, ss_sync.GAME_VERSION), []
+            check(
+                'starfarer_obf.json', path, {}, ss_sync.GAME_VERSION, self.exclusions
+            ),
+            [],
         )
         with self.assertRaises(ValueError):
-            check('starfarer.api.json', path, {}, ss_sync.GAME_VERSION)
+            check('starfarer.api.json', path, {}, ss_sync.GAME_VERSION, self.exclusions)
         with self.assertRaises(ValueError):
-            check('starfarer_obf.json', path, {key: 'old'}, ss_sync.GAME_VERSION)
+            check(
+                'starfarer_obf.json',
+                path,
+                {key: 'old'},
+                ss_sync.GAME_VERSION,
+                self.exclusions,
+            )
         self.assertFalse(ss_sync._is_retired_old_context(context, '0.98a-RC8'))
         self.assertEqual(ss_migration.export_active(rows), [])
         self.assertEqual(ss_migration.apply(rows, ops, reverse=True), old)
@@ -1076,19 +1088,21 @@ class SyncTests(unittest.TestCase):
     def test_pinned_project_and_fresh_artifact(self):
         api = paratranz_api
         with (
-            mock.patch.object(api, '_project_id', return_value=21794),
-            mock.patch.object(api, '_api_key', return_value='test'),
             mock.patch.object(api, '_request') as request,
             mock.patch.object(api, 'urlopen') as download,
             mock.patch.object(api, '_extract_zip'),
             mock.patch.object(api.time, 'sleep'),
         ):
             with self.assertRaisesRegex(ValueError, '不一致'):
-                api.download_paratranz_export(self.repo, project=3489)
+                api.download_paratranz_export(
+                    self.repo, configured=21794, api_key='test', project=3489
+                )
             request.assert_not_called()
             request.side_effect = HTTPError('test', 403, 'no', Message(), None)
             with self.assertRaisesRegex(ValueError, '未使用旧包'):
-                api.download_paratranz_export(self.repo, project=21794)
+                api.download_paratranz_export(
+                    self.repo, configured=21794, api_key='test', project=21794
+                )
             download.assert_not_called()
             job = dict(project=21794, createdAt='2026-01-01T00:00:03Z')
             request.side_effect = [
@@ -1096,7 +1110,9 @@ class SyncTests(unittest.TestCase):
                 dict(results=[dict(job, id=1, createdAt='2026-01-01T00:00:00Z')]),
                 dict(results=[dict(job, id=2)]),
             ]
-            api.download_paratranz_export(self.repo, project=21794)
+            api.download_paratranz_export(
+                self.repo, configured=21794, api_key='test', project=21794
+            )
             req = download.call_args.args[0]
             self.assertTrue(
                 req.full_url.endswith('/projects/21794/artifacts/download?id=2')
@@ -1105,14 +1121,37 @@ class SyncTests(unittest.TestCase):
             self.assertEqual(req.unredirected_hdrs['Authorization'], 'Bearer test')
             request.side_effect = [job, dict(job, id=3, project=3489)]
             with self.assertRaisesRegex(ValueError, '不符'):
-                api.download_paratranz_export(self.repo, project=21794)
+                api.download_paratranz_export(
+                    self.repo, configured=21794, api_key='test', project=21794
+                )
             download.assert_called_once()
+
+    def test_download_credentials_only_use_download_settings(self):
+        import os
+
+        from ss_tool.download_credentials import load_download_credentials
+
+        env = self.repo / '.env'
+        env.write_text(
+            'PARATRANZ_AGENT_API_KEY=agent-only\n'
+            'PARATRANZ_PROJECT_ID=21794\nPARATRANZ_PROJECT_ID=3489\n',
+            encoding='utf-8',
+        )
+        with mock.patch.dict(
+            os.environ, {'PARATRANZ_AGENT_API_KEY': 'agent'}, clear=True
+        ):
+            self.assertEqual(load_download_credentials(env), (21794, ''))
+            env.write_text('PARATRANZ_API_KEY=file-key\n', encoding='utf-8')
+            self.assertEqual(load_download_credentials(env), (0, 'file-key'))
+            os.environ.update(PARATRANZ_PROJECT_ID='3489', PARATRANZ_API_KEY='env-key')
+            self.assertEqual(load_download_credentials(env), (3489, 'env-key'))
 
     def test_importing_paratranz_api_does_not_read_env(self) -> None:
         import importlib
 
         with mock.patch(
-            'para_tranz.config.__getattr__', side_effect=AssertionError('不应读取 .env')
+            'ss_tool.download_credentials.load_download_credentials',
+            side_effect=AssertionError('不应读取 .env'),
         ):
             importlib.reload(paratranz_api)
 
@@ -1121,8 +1160,16 @@ class SyncTests(unittest.TestCase):
     ) -> None:
         src = self._write_valid_source()
         calls = self._install_fake_workers()
+        self.enterContext(
+            mock.patch(
+                'ss_tool.download_credentials.load_download_credentials',
+                return_value=(3489, 'test'),
+            )
+        )
 
-        def fake_download(dest: Path | None = None, *, project=None) -> bool:
+        def fake_download(
+            dest: Path | None = None, *, configured, api_key, project=None
+        ) -> bool:
             assert dest is not None
             self.assertNotEqual(
                 dest.resolve(), (self.repo / 'para_tranz' / 'output').resolve()
@@ -1134,13 +1181,17 @@ class SyncTests(unittest.TestCase):
             paratranz_api, 'download_paratranz_export', side_effect=fake_download
         ) as download:
             ss_sync.sync(self.repo, self.game, None)
-            download.assert_called_once_with(dest=mock.ANY, project=None)
+            download.assert_called_once_with(
+                dest=mock.ANY, configured=3489, api_key='test', project=None
+            )
             self.assertEqual(
                 json.loads(self.version_path.read_bytes())['version'], '2027.01.02'
             )
             self.today.return_value = date(2027, 1, 3)
             ss_sync.sync(self.repo, self.game, project=3489, update_version=False)
-            download.assert_called_with(dest=mock.ANY, project=3489)
+            download.assert_called_with(
+                dest=mock.ANY, configured=3489, api_key='test', project=3489
+            )
             self.assertEqual(
                 json.loads(self.version_path.read_bytes())['version'], '2027.01.02'
             )

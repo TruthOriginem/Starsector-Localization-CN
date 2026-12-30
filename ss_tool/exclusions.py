@@ -6,8 +6,8 @@ from pathlib import Path
 from ss_tool.files import unique_members
 
 
-def _load() -> dict[str, frozenset[str]]:
-    path = Path(__file__).resolve().parents[1] / 'para_tranz/excluded.json'
+def load_exclusions(path: Path) -> dict[str, frozenset[str]]:
+    """只匹配完整文件名和词条键；同文、同一规则的其他列不受影响。"""
     groups = json.loads(
         path.read_text(encoding='utf-8'), object_pairs_hook=unique_members
     )
@@ -23,7 +23,3 @@ def _load() -> dict[str, frozenset[str]]:
         ):
             raise ValueError(f'排除清单须按文件列出有序且不重复的键：{name}')
     return {name: frozenset(keys) for name, keys in groups.items()}
-
-
-# 只匹配完整文件名和词条键；同文、同一规则的其他列不受影响。
-EXCLUDED = _load()
