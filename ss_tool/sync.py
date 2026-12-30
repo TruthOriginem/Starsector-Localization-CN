@@ -10,11 +10,12 @@ import shutil
 import stat
 import tempfile
 import uuid
+from datetime import date
 from pathlib import Path
 from typing import Any
 
 from para_tranz.version import GAME_VERSION
-from ss_tool import review_groups
+from ss_tool import packages, review_groups
 from ss_tool.exclusions import EXCLUDED
 from ss_tool.files import (
     collect_files,
@@ -272,6 +273,31 @@ def _assemble_localization(
         shutil.copytree(texts_dest, staged_localization, symlinks=False)
 
 
+def _update_localization_version(
+    staged_localization: Path, *, update_version: bool = True
+) -> None:
+    path = staged_localization / 'localization_version.json'
+    try:
+        info = json.loads(
+            path.read_text(encoding='utf-8'), object_pairs_hook=unique_members
+        )
+        version, _ = packages.validate_metadata(info, 'master')
+    except (OSError, ValueError) as exc:
+        raise ValueError(f'无法读取汉化版本信息 {path}：{exc}') from exc
+
+    if not update_version:
+        return
+    today = date.today().strftime('%Y.%m.%d')
+    if version == today:
+        return
+    info['version'] = today
+    path.write_text(
+        json.dumps(info, ensure_ascii=False, indent=2) + '\n',
+        encoding='utf-8',
+        newline='\n',
+    )
+
+
 def _commit_directories(
     staged_snapshot: Path,
     target_snapshot: Path,
@@ -345,7 +371,12 @@ def _commit_directories(
 
 
 def sync(
-    repo: Path, game: Path, source: Path | None = None, *, project: int | None = None
+    repo: Path,
+    game: Path,
+    source: Path | None = None,
+    *,
+    project: int | None = None,
+    update_version: bool = True,
 ) -> None:
     """在隔离目录校验与生成全部同步产物，成功后一并替换工作区目录。"""
     repo_root = Path(repo)
@@ -412,6 +443,7 @@ def sync(
 
         staged_localization = work_root / 'localization'
         _assemble_localization(target_localization, texts_dest, staged_localization)
+        _update_localization_version(staged_localization, update_version=update_version)
 
         _commit_directories(
             staged_snapshot,

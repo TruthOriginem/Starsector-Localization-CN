@@ -112,7 +112,13 @@ class ActionsTests(unittest.TestCase):
                 actions.run('sync', from_dir='  ')
             run.assert_not_called()
             actions.run('sync', from_dir=str(self.root))
-            run.assert_called_once_with(self.repo, self.game, self.root)
+            run.assert_called_once_with(
+                self.repo, self.game, self.root, project=None, update_version=True
+            )
+            actions.run('sync', project=3489, update_version=False)
+            run.assert_called_with(
+                self.repo, self.game, None, project=3489, update_version=False
+            )
 
     def test_no_temp_in_game(self):
         for name in ('TMPDIR', 'TEMP', 'TMP'):

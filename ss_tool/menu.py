@@ -105,10 +105,16 @@ def select_action():
             )
             if mode is None:
                 continue
-            if mode == 'online':
-                return command, {'from_dir': None}
-            source = input('词条目录（留空返回）：').strip()
-            if not source:
+            source = None
+            if mode == 'offline':
+                source = input('词条目录（留空返回）：').strip()
+                if not source:
+                    continue
+            update_version = _choose(
+                '汉化版本号',
+                [('1', '更新为本机当天日期', True), ('2', '保留当前版本号', False)],
+            )
+            if update_version is None:
                 continue
-            return command, {'from_dir': source}
+            return command, {'from_dir': source, 'update_version': update_version}
         return command, {'output': input('导出目录（留空自动创建）：').strip() or None}

@@ -23,7 +23,8 @@ Jar 校验及构建需要 JDK 17 或以上和预先缓存的 Maven Wrapper、插
 - **同步会写工作区。** 先保存本地修改。在线同步从 `PARATRANZ_PROJECT_ID` 指定的项目读取，需要配置 `PARATRANZ_API_KEY`。正式项目 `3489` 和 `master` 上的快照均使用 `0.98.5a-RC10/v3`。演练项目 `21794` 请使用独立工作区和凭据。正式迁移及补录的所有平台操作，包括下载、导出和评论，均使用专用账号 `jnxyp-agent`。
   获准更新正式快照后，运行 `uv run --locked ss sync --project 3489`。此处 `--project` 只核对配置中的项目号，不会切换项目，也不验证账号。项目不符时不联网，无权生成新导出时停止；请核对打印的项目号和导出编号。不指定项目时，若平台拒绝导出（403），工具会提示并尝试下载已有导出。
   只用本地数据时，运行 `uv run --locked ss sync --from-dir 'F:\temp\snapshot'`，输入目录的相对结构与 `para_tranz/output/` 相同。
-  两种方式都以现有快照核对文件、键和原文，先在隔离目录校验 Jar 和渲染文本，再整体替换 `para_tranz/output/`、`localization/`。
+  两种方式都以现有快照核对文件、键和原文，先在隔离目录校验 Jar、渲染文本并核对 `localization/localization_version.json`，再整体替换 `para_tranz/output/`、`localization/`。版本文件缺失、损坏、含重复键或元数据不合法时，同步停止，工作区保持不变。
+  默认将版本文件中的 `version` 更新为执行机器的本地日期（`YYYY.MM.DD`），即使译文没有变化也会更新。若已是当天日期，则不重写版本文件。在线同步和 `--from-dir` 均可加 `--keep-version` 保留版本文件原样，仍会校验该文件。交互菜单中可在选择同步来源后选择「保留当前版本号」。
   校验失败即停止；不要跳过检查、手改成品或用状态隐藏错误。成功后以 `git status` 和 `git diff` 核对两处变化。
 - **导出不做同步。** `uv run --locked ss export --output 'F:\temp\new-export'` 重新提取非 Jar 文本，复制校验过的 Jar 快照并刷新上下文。
   指定一个不存在的独立目录，省略时输出到 `build/` 下的新目录。导出的关联词条组链接默认指向正式项目，演练请加 `--project 21794`。导出不会覆盖快照，不会修改平台，也不负责分配新身份。

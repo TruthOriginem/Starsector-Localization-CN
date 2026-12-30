@@ -43,18 +43,32 @@ class CliTests(unittest.TestCase):
 
     def test_dispatch_options(self):
         cases = [
-            (['sync'], 'sync', {'from_dir': None}),
+            (['sync'], 'sync', {'from_dir': None, 'update_version': True}),
             (
                 ['sync', '--project', '21794'],
                 'sync',
-                {'from_dir': None, 'project': 21794},
+                {'from_dir': None, 'project': 21794, 'update_version': True},
+            ),
+            (
+                ['sync', '--project', '3489', '--keep-version'],
+                'sync',
+                {'from_dir': None, 'project': 3489, 'update_version': False},
+            ),
+            (
+                ['sync', '--from-dir', 'snapshot'],
+                'sync',
+                {'from_dir': 'snapshot', 'update_version': True},
+            ),
+            (
+                ['sync', '--from-dir', 'snapshot', '--keep-version'],
+                'sync',
+                {'from_dir': 'snapshot', 'update_version': False},
             ),
             (
                 ['extract', '--key', 'starfarer_obf.jar#005106'],
                 'extract',
                 {'key': 'starfarer_obf.jar#005106'},
             ),
-            (['sync', '--from-dir', 'snapshot'], 'sync', {'from_dir': 'snapshot'}),
             (['export', '--output', 'out'], 'export', {'output': 'out'}),
             (
                 ['export', '--project', '21794'],
@@ -126,6 +140,22 @@ class CliTests(unittest.TestCase):
         )
         self.assertIn('操作完成', output)
         self.assertNotIn('\x1b[', output)
+
+    def test_menu_sync_version_choice_and_cancel(self):
+        choices = (
+            '1\n1\nsnapshot\n2\n'  # 离线，保留版本号
+            '1\n2\n1\n'  # 在线，更新版本号
+            '1\n2\n0\n0\n'  # 返回主菜单并退出
+        )
+        result, _, _ = self.invoke([], input_text=choices, tty=True)
+        self.assertEqual(result, 0)
+        self.assertEqual(
+            self.calls,
+            [
+                ('sync', {'from_dir': 'snapshot', 'update_version': False}),
+                ('sync', {'from_dir': None, 'update_version': True}),
+            ],
+        )
 
     def test_menu_extract(self):
         result, output, _ = self.invoke(

@@ -94,6 +94,12 @@ def make_parser():
         default=argparse.SUPPRESS,
         help='核对配置的项目 ID 并要求新导出，禁止回退旧包',
     )
+    sync.add_argument(
+        '--keep-version',
+        dest='update_version',
+        action='store_false',
+        help='保留当前汉化版本号（默认更新为本机当天日期）',
+    )
     export = commands.add_parser('export', help='导出词条', description='导出词条')
     export.add_argument('--output', metavar='PATH', help='指定导出目录')
     export.add_argument(
