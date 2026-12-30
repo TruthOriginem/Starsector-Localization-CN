@@ -41,15 +41,27 @@ class QualityTest(unittest.TestCase):
                 check_entry(String(key, '$price', '价格', 1))
             self.assertIn('译文缺少变量 $price', logs.output[0])
 
-    def test_new_invisible_characters_reported_once_per_entry(self):
-        for stage, label in ((0, '草稿'), (1, '译文')):
-            row = String('file#example', 'a\u200b', '字\u200b\u200b\u200b\ufeff', stage)
-            with self.assertLogs('ss_tool.quality', level='WARNING') as logs:
+    def test_draft_warns_once_without_printing_invisible_characters(self):
+        row = String('file#example', 'a\u200b', '字\u200b\u200b\u200b\ufeff', 0)
+        with self.assertLogs('ss_tool.quality', level='WARNING') as logs:
+            check_entry(row)
+        self.assertEqual(len(logs.output), 1)
+        self.assertIn(row.key, logs.output[0])
+        self.assertIn('草稿', logs.output[0])
+        self.assertIn('U+200B × 2、U+FEFF × 1', logs.output[0])
+        self.assertNotIn('\u200b', logs.output[0])
+
+    def test_active_translation_must_not_add_format_characters(self):
+        for stage in (-1, 1, 2, 3, 5, 9):
+            row = String('file#example', 'a\u200b', '字\u200b\u200b\ufeff', stage)
+            with (
+                self.subTest(stage=stage),
+                self.assertRaisesRegex(
+                    ValueError,
+                    r'file#example：译文新增不可见字符 U\+200B × 1、U\+FEFF × 1',
+                ),
+            ):
                 check_entry(row)
-            self.assertEqual(len(logs.output), 1)
-            self.assertIn(row.key, logs.output[0])
-            self.assertIn(label, logs.output[0])
-            self.assertIn('U+200B × 2、U+FEFF × 1', logs.output[0])
-            self.assertNotIn('\u200b', logs.output[0])
         with self.assertNoLogs('ss_tool.quality'):
             check_entry(String('file#example', 'a\u200b', '字\u200b\t\n ', 5))
+            check_entry(String('file#example', 'a\u200b', '字', 1))

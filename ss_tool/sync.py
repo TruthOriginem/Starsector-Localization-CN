@@ -14,8 +14,9 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from para_tranz.utils.util import String
 from para_tranz.version import GAME_VERSION
-from ss_tool import packages, review_groups
+from ss_tool import packages, quality, review_groups
 from ss_tool.exclusions import EXCLUDED
 from ss_tool.files import (
     collect_files,
@@ -186,6 +187,11 @@ def _validate_and_filter_file(
             if rel.startswith('data/'):
                 active['context'] = review_groups.render_text(
                     rel, key, context, project
+                )
+            else:
+                # Jar 词条不经过非 Jar 渲染器，也须在联审回退前检查译文。
+                quality.check_entry(
+                    String(key, row['original'], row['translation'], row['stage'])
                 )
             active_rows.append(active)
         elif not retired_old:

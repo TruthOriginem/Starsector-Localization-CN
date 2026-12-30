@@ -44,4 +44,7 @@ def check_entry(row: String, *, check_active_tokens: bool = True) -> None:
         if extra > 0:
             invisible.append(f'U+{ord(char):04X} × {extra}')
     if invisible:
-        _LOG.warning('%s：%s新增不可见字符 %s', row.key, label, '、'.join(invisible))
+        message = f'{row.key}：{label}新增不可见字符 {"、".join(invisible)}'
+        if not draft:
+            raise ValueError(message)
+        _LOG.warning(message)

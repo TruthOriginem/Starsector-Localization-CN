@@ -13,6 +13,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from para_tranz import arc_unrest
+from para_tranz.utils.util import String
 from para_tranz.values import has_translation
 from para_tranz.version import GAME_VERSION as TARGET_VERSION
 
@@ -675,9 +677,12 @@ def shares_story(group: str) -> bool:
     return group.startswith('story-') or group in _STORY_GROUPS
 
 
-def import_snapshots(sources: list[SnapshotFiles]) -> int:
+def import_snapshots(
+    sources: list[SnapshotFiles], *, rules: dict[str, String] | None = None
+) -> int:
     """先核对所有身份，再按联审组选择生效值。草稿不改变快照或相邻键的状态。"""
     plans = []
+    arc = None
     inputs = set()
     outputs = set()
     story = set()
@@ -698,6 +703,11 @@ def import_snapshots(sources: list[SnapshotFiles]) -> int:
         if source.literal_percent_sites is not None:
             _read_display_percent_sites(source.literal_percent_sites, sites)
         rows = _snapshot_rows(source.snapshot, sites)
+        for row in rows:
+            if row['key'] == arc_unrest.ARC_UNREST:
+                arc = String(
+                    row['key'], row['original'], row['translation'], row['stage']
+                )
         groups = {}
         if source.review_groups is not None:
             groups = _read_review_groups(source.review_groups, sites)
@@ -723,6 +733,10 @@ def import_snapshots(sources: list[SnapshotFiles]) -> int:
         plans.append((source, sites, rows, groups))
     if len(outputs) != len(sources) or outputs & inputs:
         raise ValueError('output must be distinct from every input and other output')
+    if rules is not None or arc is not None:
+        script = rules.get(arc_unrest.SCRIPT_KEY) if rules is not None else None
+        if arc_unrest.effective(arc, script, jar_only=rules is None) is None:
+            pending.add(arc_unrest.ARC_UNREST)
     if len(sources) > 1 and pending.intersection(story):
         pending.update(story)
     for _, _, _, groups in plans:

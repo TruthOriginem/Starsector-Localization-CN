@@ -221,6 +221,10 @@ class JarAdapterTest(unittest.TestCase):
             rows['starfarer.api.jar#000061'],
             ('shadow/starfarer_api/class_000010', 'method_000017', 99),
         )
+        self.assertEqual(
+            rows['starfarer.api.jar#008199'],
+            ('shadow/starfarer_api/class_001075', 'review_site_008199', 40),
+        )
         self.assertNotIn('starfarer.api.jar#004976', rows)
         bounty = ('shadow/starfarer_api/class_000220', 'method_000534')
         self.assertNotIn((*bounty, 38), rows.values())

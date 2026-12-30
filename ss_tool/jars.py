@@ -11,6 +11,7 @@ import tempfile
 from pathlib import Path
 from urllib.parse import urlparse
 
+from para_tranz import arc_unrest
 from para_tranz.jar_loader.v3_catalog import merge_manifest
 from para_tranz.jar_loader.v3_snapshot import (
     SnapshotFiles,
@@ -217,12 +218,14 @@ def validate_jars(repo: Path, snapshot: Path, work: Path) -> None:
                     review_groups=data / 'review_groups' / f'{jar}.tsv',
                 )
             )
-        import_snapshots(sources)
+        rules = None
         if (snapshot / 'data').exists():
             entries = texts._entries(snapshot / unidentified_vessel.SNAPSHOT)
             (writes / unidentified_vessel.PLAN).write_text(
                 unidentified_vessel.predicate(entries), encoding='utf-8'
             )
+            rules = texts._entries(snapshot / arc_unrest.RULES)
+        import_snapshots(sources, rules=rules)
         project = _prepare_java(repo, work)
         _run_java(
             repo,

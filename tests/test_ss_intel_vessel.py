@@ -244,6 +244,9 @@ class IntelAndVesselTest(unittest.TestCase):
         ):
             entries = self.captions('不明舰船')
             work = self.repo / 'work'
+            rules = self.snapshot / 'data/campaign/rules.json'
+            rules.parent.mkdir(parents=True, exist_ok=True)
+            rules.write_text('[]', encoding='utf-8')
             jars.validate_jars(self.repo, self.snapshot, work)
             self.assertEqual(
                 (work / 'writes' / vessel.PLAN).read_bytes(), '不明舰船'.encode()

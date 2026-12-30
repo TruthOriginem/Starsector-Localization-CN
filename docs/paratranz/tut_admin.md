@@ -14,7 +14,7 @@ uv run --locked ss check
 uv run --locked ss check --full
 ```
 
-`ss check --snapshot` 和 CI 只读检查本地 `para_tranz/output/`，无需原版或平台凭据。检查船插 `%s` 数量、剧情变量和译文相对原文新增的 Unicode 格式字符（如零宽空格 `U+200B`）。不可见字符按词条列出码点和新增数量，只警告，不自动删除。快照检查不替代原版、映射或渲染校验。
+`ss check --snapshot` 和 CI 只读检查本地 `para_tranz/output/`，无需原版或平台凭据。检查船插 `%s` 数量、剧情变量和译文相对原文新增的 Unicode 格式字符（如零宽空格 `U+200B`）。快照检查、同步和非 Jar 渲染按词条列出新增格式字符的码点及数量。状态 0 的草稿只警告，其余状态新增格式字符会阻止生成。请在平台核对并修正译文，工具不会自动删除字符。快照检查不替代原版、映射或渲染校验。
 
 `ss check` 读取 `packaging/stock/` 中与游戏版本匹配的清单，核对构建所需输入。`ss check --full` 和完整包要求整树一致。
 清单缺失、版本不符或文件被修改时请先核对来源，不要用待检查的副本覆盖可信清单。
@@ -123,7 +123,7 @@ Jar 的稳定键、绑定与联审组见 [Jar v3 本地快照](../../para_tranz/
 | 情报标签 | [专用加载器](../../ss_tool/intel_tags.py)为 `data/config/tag_data.json` 补齐 17 项默认以英文 ID 显示的标签。保留英文 ID，只译 `name`。`putFirst` 计数和「重大事件」快捷键判定均读 ID，按钮显示译名。 |
 | 不明舰船 | 12 条 `SHIP.text2` 和 Jar 比较值共同决定是否回退；校验实际 CSV，防止混用、误匹配及丢失第三段。 |
 | 设置文件 | 从原版保留设计色键和值，为有效译名增加同色别名，拒绝重名和空白；开启 `cjkMode`、`showCNTranslationCredits`。导出时校验生成结果，沿用快照译名。 |
-| 剧情规则 | `rules.csv` 与 `askoniaCrisis2.csv` 写入前检查 `script`、`options` 等控制字段不能被译成空串。`rules.csv#ARCduringStandoffUnrest$script` 与 Jar 共用 `ARC insurgent activity` 作为动乱计时键，须保留完整原文。单独改译会把同一原因拆成两条计时记录。 |
+| 剧情规则 | `rules.csv` 与 `askoniaCrisis2.csv` 写入前检查 `script`、`options` 等控制字段不能被译成空串。`rules.csv#ARCduringStandoffUnrest$script` 只翻译 `SDR_CMD addSDInsurgentActivity 1 "ARC insurgent activity"` 引号内的原因，与 `starfarer.api.jar#008199` 逐字同译且非空白。任一侧为状态 0 或回退空译，两侧均用英文，反向导出保留快照译文。两项共享导航 `00271`，独立于其余 26 个动乱计时键同退。 |
 | 剧情高亮 | `rules.csv` 的 `StrandedInDeepSpace2`、`gaTJMissionText5`、`mercs_leavingInitial` 按[生效正文确定高亮参数](../../ss_tool/rules_highlights.py)，选项独立生效。正文回退时用英文目标；只有脚本未生效时，从正文匹配已核实的短语，不使用草稿。学院简报把人名和跳跃术语放在同一条命令中，保留后续 `FireBest`。目标缺失、重复或顺序不明时提示核对，无法确定时不猜译。控制命令损坏仍会阻断生成。导出核对生成结果后保留快照中的脚本译文和状态。 |
 
 新增规则时在适配层声明匹配范围和读写阶段。复杂规则用独立模块，在渲染后和导出前复核派生结果；用定向测试覆盖正常往返、空译与草稿回退、碰撞、控制字段损坏和无关文件不变。不要给通用加载器增加依赖工作区或平台的默认路径。

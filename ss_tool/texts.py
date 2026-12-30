@@ -4,6 +4,7 @@ import json
 from collections import defaultdict
 from pathlib import Path, PurePosixPath
 
+from para_tranz import arc_unrest
 from para_tranz.csv_loader.csv_file import CsvFile
 from para_tranz.java_loader.java_file import JavaSourceFile
 from para_tranz.json_loader.json_file import JsonFile, _parse_path_segments
@@ -138,13 +139,32 @@ def _entries(path):
     return result
 
 
+def _fallback_keys(
+    snapshot: Path, name: str, entries: dict[str, String]
+) -> frozenset[str]:
+    arc = None
+    if Path(name) == Path(arc_unrest.RULES):
+        api = snapshot / arc_unrest.API
+        if api.exists():
+            arc = _entries(api).get(arc_unrest.ARC_UNREST)
+    return text_rules.fallback_keys(name, entries, arc_jar=arc)
+
+
 def check_snapshot(snapshot: Path) -> int:
     """仅检查本地快照的词条内容，不依赖原版或渲染目录。"""
     count = 0
+    jar = script = None
     for path in sorted(snapshot.rglob('*.json')):
-        for entry in _entries(path).values():
+        entries = _entries(path)
+        if path == snapshot / arc_unrest.API:
+            jar = entries.get(arc_unrest.ARC_UNREST)
+        if path == snapshot / arc_unrest.RULES:
+            script = entries.get(arc_unrest.SCRIPT_KEY)
+        for entry in entries.values():
             quality.check_entry(entry)
             count += 1
+    if jar or script:
+        arc_unrest.effective(jar, script)
     if not count:
         raise ValueError('本地词条快照缺失或为空')
     return count
@@ -179,7 +199,7 @@ def render_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
             missing = sorted(expected.keys() - entries.keys())[:5]
             extra = sorted(entries.keys() - expected.keys())[:5]
             raise ValueError(f'词条清单不匹配 {name}：缺少 {missing}，多出 {extra}')
-        fallback = text_rules.fallback_keys(name, entries)
+        fallback = _fallback_keys(snapshot, name, entries)
         by_file = defaultdict(list)
         for key, (obj, current) in expected.items():
             entry = entries[key]
@@ -219,7 +239,7 @@ def render_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
                 obj.translation_path.parent.mkdir(parents=True, exist_ok=True)
                 obj.translation_path.write_bytes(obj._source)
             obj.save_file()
-            text_rules.verify_rendered(obj, entries, by_file[obj])
+            text_rules.verify_rendered(obj, entries, by_file[obj], fallback=fallback)
 
 
 def export_texts(
@@ -248,9 +268,9 @@ def export_texts(
         by_file = defaultdict(list)
         for obj, entry in extracted.values():
             by_file[obj].append(entry)
+        fallback = _fallback_keys(snapshot, name, old)
         for obj in files:
-            text_rules.verify_rendered(obj, old, by_file[obj])
-        fallback = text_rules.fallback_keys(name, old)
+            text_rules.verify_rendered(obj, old, by_file[obj], fallback=fallback)
         strings = []
         for key, (obj, entry) in extracted.items():
             previous = old[key]

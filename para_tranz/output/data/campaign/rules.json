@@ -9,8 +9,8 @@
     {
         "key": "rules.csv# gaFCReturnHubLeague$text",
         "original": "\"Some among their ranks, yes,\" a hint of smile forms on Baird's face, \"But others see that this is the way forward. The League can't pull the best and brightest from the entire Sector. The Galatia Academy can. They don't have the theoretical research and experimentation infrastructure we do. It's all practical matters with their Fleet Armamentarium; weapons, warships, heavy industry, and doling out contracts to gens-allies.\"\n\n\"Furthermore, subfactions within the League could not call an open vote on a matter so delicate as this. We merely resolved their political questions by other means,\" the provost tips her head toward you, acknowledging your role.",
-        "translation": "\"是的，他们中的一些人会。\" Baird 的脸上流露出一丝笑意，\"但其他人知道这其实能让星域更快地向前发展 —— 英仙座联盟 无法从整个星域中找出最优秀最聪明的人，但 Galatia 学院可以，再者他们也没有我们的理论研究基础和专业实验设备 —— 这可是与他们的舰队武器库有关的实际问题，武器、战舰、重工业，以及与盟国签订的各种合同。\"\n\n\"此外，联盟内部的各派不能就这样一个微妙的问题要求公开投票，我们只是用其他方式解决了他们的政治问题。\" 院长歪过头来看了你一眼，承认了你在事情发展中扮演的角色。",
-        "stage": 0,
+        "translation": "\"是的，他们中的一些人会。\" Baird 的脸上流露出一丝笑意，\"但其他人知道这这才是前进的方向 —— 英仙座联盟 无法从整个星域中找出最优秀最聪明的人，但 Galatia 学院可以，再者他们也没有我们的理论研究基础和专业实验设备 —— 这可是与他们的舰队武器库有关的实际问题，武器、战舰、重工业，以及与盟国签订的各种合同。\"\n\n\"此外，联盟内部的各派不能就这样一个微妙的问题要求公开投票，我们只是用其他方式解决了他们的政治问题。\" 院长歪过头来看了你一眼，承认了你在事情发展中扮演的角色。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：05088"
     },
     {
@@ -37,8 +37,8 @@
     {
         "key": "rules.csv#ARCduringStandoffUnrest$script",
         "original": "SDR_CMD addSDInsurgentActivity 1 \"ARC insurgent activity\"",
-        "translation": "",
-        "stage": 0,
+        "translation": "SDR_CMD addSDInsurgentActivity 1 \"ARC 叛乱活动\"",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：10188\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00271%3C%2Fa%3E\" target=\"_blank\">00271</a>"
     },
     {
@@ -191,99 +191,99 @@
     {
         "key": "rules.csv#ArroyoAskAboutInesis$options",
         "original": "arroyo_askAboutInesis1:\"I'd like to ask you about Faro Inesis.\"",
-        "translation": "",
-        "stage": 0,
+        "translation": "arroyo_askAboutInesis1:\"我想和你了解一下 Faro Inesis。\"",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：08688"
     },
     {
         "key": "rules.csv#ArroyoAskAboutInesis1$options",
         "original": "arroyo_askAboutInesis2a:\"I just want to know if he can be trusted.\"\narroyo_askAboutInesis2b:\"Correct. So how do you feel about him?\"\narroyo_askAboutInesis2c:\"If it bothers you, I won't ask. Please accept my apologies.\"",
-        "translation": "",
-        "stage": 0,
+        "translation": "arroyo_askAboutInesis2a:\"我只想知道他值不值得信任。\"\narroyo_askAboutInesis2b:\"没错。那你对他有什么看法？\"\narroyo_askAboutInesis2c:\"如果这让你感到不舒服，那我就不多问了。实在抱歉。\"",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：08689"
     },
     {
         "key": "rules.csv#ArroyoAskAboutInesis1$script",
         "original": "$askedAboutFaroInesis = true",
-        "translation": "",
-        "stage": 0,
+        "translation": "$askedAboutFaroInesis = true",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：08689"
     },
     {
         "key": "rules.csv#ArroyoAskAboutInesis1$text",
         "original": "He sighs.\n\n\"Isn't that nice. I suppose you won't let up until I tell you all about how I feel about him, is that right?\"",
-        "translation": "",
-        "stage": 0,
+        "translation": "他叹了口气。\n\n\"那可真是太好了。我猜，要是我不把对他的看法全都说出来，你是不会善罢甘休的，对吧？\"",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：08689"
     },
     {
         "key": "rules.csv#ArroyoAskAboutInesis2a$options",
         "original": "arroyo_askAboutInesis2b2:\"It's like what?\"",
-        "translation": "",
-        "stage": 0,
+        "translation": "arroyo_askAboutInesis2b2:\"就像什么？\"",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：08690"
     },
     {
         "key": "rules.csv#ArroyoAskAboutInesis2a$text",
         "original": "He thinks for a moment.\n\n\"Yes and no. He'll uphold contracts and agreements, and he will tell you the truth. To the letter, at least. Maybe not the full picture, if you don't ask very carefully.\"\n\nArroyo frowns and looks away.\n\n\"But I'm not sure he... likes anything. For himself. He follows the trends and fashions, the popular holos. But it's other people's words, not his own. It's like...\"\n\nHe shakes his head.",
-        "translation": "",
-        "stage": 0,
+        "translation": "他思索了片刻。\n\n\"能信，也不能全信。他会遵守合同和协议，也会对你说实话。至少，字面上的东西他会一字不差地做到。但你要是不问得特别仔细，他可能不会把事情的全貌都告诉你。\"\n\nArroyo 皱起眉头，把视线移向一旁。\n\n\"但我不确定他...真的喜欢什么。我是说，真正为自己而喜欢的。他会追随潮流和时尚，追捧时兴的全息节目。可那都是随大流的，不是他自己的。就像...\"\n\n他摇了摇头。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：08690"
     },
     {
         "key": "rules.csv#ArroyoAskAboutInesis2b$options",
         "original": "arroyo_askAboutInesis2b2:\"It's like what?\"",
-        "translation": "",
-        "stage": 0,
+        "translation": "arroyo_askAboutInesis2b2:\"就像什么？\"",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：08691"
     },
     {
         "key": "rules.csv#ArroyoAskAboutInesis2b$text",
         "original": "\"Fine.\" He crosses his arms and looks away.\n\n\"Runs a tight operation. Efficient. Fantastic profit margins.\"\n\n\"But I'm not sure he... likes anything. For himself, I mean. He follows the trends and fashions, the popular holos. But it's other people's words, not his own. It's like...\"\n\nHe shakes his head.",
-        "translation": "",
-        "stage": 0,
+        "translation": "\"好吧。\" 他抱起双臂，把视线移向一旁。\n\n\"把生意经营得滴水不漏。高效。利润率更是高得惊人。\"\n\n\"但我不确定他...真的喜欢什么。我是说，真正为自己而喜欢的。他会追随潮流和时尚，追捧时兴的全息节目。可那都是随大流的，不是他自己的。就像...\"\n\n他摇了摇头。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：08691"
     },
     {
         "key": "rules.csv#ArroyoAskAboutInesis2b2$script",
         "original": "FireAll PopulateOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll PopulateOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：08692"
     },
     {
         "key": "rules.csv#ArroyoAskAboutInesis2b2$text",
         "original": "Arroyo looks back at you, through the link. Uneasy.\n\nThe silence draws out.\n\n\"I don't want to talk about Inesis. Running any good schemes? You owe me at least a commodity futures tip-off, I swear.\"",
-        "translation": "",
-        "stage": 0,
+        "translation": "Arroyo 透过通讯链接再次看向你，神情透着不安。\n\n沉默越拖越久。\n\n\"我不想谈 Inesis。最近有没有什么赚钱的门路？你至少还欠我一条大宗商品期货的内幕消息，我发誓。\"",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：08692"
     },
     {
         "key": "rules.csv#ArroyoAskAboutInesis2c$options",
         "original": "arroyo_askAboutInesis3:\"Apologizing. I'm sorry to have upset you.\"",
-        "translation": "",
-        "stage": 0,
+        "translation": "arroyo_askAboutInesis3:\"我道歉。很抱歉惹你不快。\"",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：08693"
     },
     {
         "key": "rules.csv#ArroyoAskAboutInesis2c$text",
         "original": "Arroyo stares. The moment draws out.\n\n\"What are you doing?\"",
-        "translation": "",
-        "stage": 0,
+        "translation": "Arroyo 盯着你。这一刻显得格外漫长。\n\n\"你在干什么？\"",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：08693"
     },
     {
         "key": "rules.csv#ArroyoAskAboutInesis3$script",
         "original": "AdjustRepActivePerson 1\nFireAll PopulateOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "AdjustRepActivePerson 1\nFireAll PopulateOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：08694"
     },
     {
         "key": "rules.csv#ArroyoAskAboutInesis3$text",
         "original": "He leans back, into shadow. His expression is hard to parse.\n\n\"Don't. I... don't like apologies.\"\n\nHe looks away, perhaps out his window at a gorgeous landscape.\n\n\"I don't want to talk about Inesis. Running any good schemes? You owe me at least a commodity futures tip-off, I swear.\"",
-        "translation": "",
-        "stage": 0,
+        "translation": "他向后靠去，隐入阴影。神情让人难以捉摸。\n\n\"别这样。我...不喜欢道歉。\"\n\n他移开视线，可能是在欣赏窗外的瑰丽风景。\n\n\"我不想谈论 Inesis。最近有没有什么赚钱的门路？你至少还欠我一条大宗商品期货的内幕消息，我发誓。\"",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：08694"
     },
     {
@@ -20218,7 +20218,7 @@
     {
         "key": "rules.csv#HistorianBackstoryBlurb25$text",
         "original": "\"I find myself with a growing affinity for the developing itinerant spacer culture,\" $heOrShe gestures to the patrons around you. \"They have developed a colorful milieu, worldview, and even a shared mythology.\"\n\n\"Although,\" $heOrShe leans in, \"on a personal level, I cannot but wonder if something of the world itself has changed since the Collapse. Has hyperspace become more chaotic, mysterious; inhabited, almost, by alien phenomena? Or was it simply unobserved, or unreported before? Or were the reports suppressed? Or was there simply not enough intra-spacer contact to reinforce their observations - or shall we put it, for the skeptical -  these shared narrative projections?\"\n\n\"I am a mere historian and, now,\" $heOrShe smiles sadly, \"I am bereft of the corrective presence of my colleagues in the Academy. I both fear and admit that my documentation efforts might appear to drift toward dilettantism.\"",
-        "translation": "\"我发现自己越来越喜欢新兴的流浪太空佬文化了，\" $heOrShe向你周围的顾客比划了一下，\"他们发展出了丰富多彩的​社会环境​​、世界观，甚至共通的神话体系。\"\n\n\"不过，\" $heOrShe身体前倾，\"就我个人而言，我不禁怀疑自从大崩塌以来，是否宇宙本身发生了某种本质变化。超空间是否变得更加混乱、神秘，仿佛被陌生的现象所占据？还是说这些现象本就存在，只是从前未被观测或未被记录？亦或是相关报告以前遭到限制？又或者，当时的流动太空佬之间的接触不够频繁，缺乏足够交流来印证彼此的观察 —— 或者，对于怀疑论者来说 —— 仅仅是虚假故事的集体叙事投射？\"\n\n\"我只是一名历史学家，而现在，\" $heOrShe悲伤地笑了笑，\"还失去了学院同事们的纠正。我既担忧也承认，我的记录工作可能会朝着业余爱好者的方向发展。\"",
+        "translation": "\"我发现自己越来越喜欢新兴的流浪太空佬文化了，\" $heOrShe向你周围的顾客比划了一下，\"他们发展出了丰富多彩的社会环境、世界观，甚至共通的神话体系。\"\n\n\"不过，\" $heOrShe身体前倾，\"就我个人而言，我不禁怀疑自从大崩塌以来，是否宇宙本身发生了某种本质变化。超空间是否变得更加混乱、神秘，仿佛被陌生的现象所占据？还是说这些现象本就存在，只是从前未被观测或未被记录？亦或是相关报告以前遭到限制？又或者，当时的流动太空佬之间的接触不够频繁，缺乏足够交流来印证彼此的观察 —— 或者，对于怀疑论者来说 —— 仅仅是虚假故事的集体叙事投射？\"\n\n\"我只是一名历史学家，而现在，\" $heOrShe悲伤地笑了笑，\"还失去了学院同事们的纠正。我既担忧也承认，我的记录工作可能会朝着业余爱好者的方向发展。\"",
         "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：11239"
     },
@@ -40624,7 +40624,7 @@
         "key": "rules.csv#StrandedInDeepSpace2$text",
         "original": "The legendary smuggler captain who showed this trick to the senior tech made them promise never to tell a soul about it. But seeing as how she died some forty cycles previously, and given the current situation, the old spacer is willing to bend the spirit of the agreement slightly to get out of this mess.\n\nA modification to the hyperdrive field software will allow you to perform a kind of Transverse Jump directly to hyperspace from normal-space. It's also useful for jumping through sub-viable jump-points which are inaccessible when making hyperjumps within Domain-approved parameters. \n\nNav looks aghast and Engineering is shaking their head as they review the proposed modifications on a beaten-up TriPad.",
         "translation": "把这个诀窍交给资深技术员的那位传奇走私舰长曾让这位技术员发誓绝不将此告知外人。不过她既然都已经过世四十多年了，考虑到当前的处境，这位老宇宙民同意稍微通融一下来收拾面前的烂摊子。\n\n对超空间驱动场的控制软件进行改动可以让你进行某种从正常空间直达超空间的 横轴跳跃。这种技术也能让你使用人之领配置下无法使用的一些非理想跳跃点进行跳跃。\n\n领航官面露惊骇之色，工程师则对那个破烂 TriPad 上的改造方案大摇其头。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00291\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00001%3C%2Fa%3E\" target=\"_blank\">00001</a>"
     },
     {
@@ -86502,7 +86502,7 @@
         "key": "rules.csv#gaTJMissionText5$text",
         "original": "Sebestyen re-reads his datapad with a concerned look, then adds \"There's... a way to get back to hyperspace without using a jump-point. It might be useful.\" \n\nHe looks up at you, perhaps wondering if you'll think him insane, \"It's not a joke. Before the Hegemony arrested so many of our top hyperspace researchers after the, ah, big incident, one of them - Academician Scylla Coureuse - was working on this theory, and we were very close to finding an application for a sort of Transverse Jump which could move a ship directly to hyperspace from normal-space.\" \n\nHe puts down the datapad, looking worried, \"Theoretically.\"",
         "translation": "Sebestyen 焦虑地又重新看了看他的数据平板，然后补充道，\"其实还有一种方法，可以不通过跳跃点就能返回超空间，可能会有用。\"\n\n他抬头看着你，猜测着这个点子会不会让你觉得他很疯狂。\"我真没开玩笑。在之前的那场... 呃... 大事故中，霸主 逮捕了我们许多的顶尖超空间研究员。Scylla Coureuse 院士就在其中，她当时正在研究一种理论，并差点能把一种类似于横轴跳跃的理论付诸于应用了。这种方法可以让舰船从正常空间直接进入到超空间。\"\n\n他放下数据平板，忧心忡忡地说道：\"理论上是可行的。\"",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：06698\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00180%3C%2Fa%3E\" target=\"_blank\">00180</a>"
     },
     {
@@ -108433,7 +108433,7 @@
         "key": "rules.csv#mercs_leavingInitial$script",
         "original": "Highlight \"high-priority call\"",
         "translation": "Highlight \"高优先级通讯请求\"",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：04156\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00185%3C%2Fa%3E\" target=\"_blank\">00185</a>"
     },
     {

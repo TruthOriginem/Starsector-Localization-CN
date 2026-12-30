@@ -3500,6 +3500,7 @@ c	com/fs/starfarer/api/impl/campaign/enc/AbyssalRogueStellarObjectEPEC	shadow/st
 c	com/fs/starfarer/api/impl/campaign/procgen/themes/RemnantThemeGenerator	shadow/starfarer_api/class_001074
 	m	(Lcom/fs/starfarer/api/impl/campaign/procgen/themes/BaseThemeGenerator$StarSystemData;FIILcom/fs/starfarer/api/util/WeightedRandomPicker;)Ljava/util/List;	addBattlestations	review_site_008191
 c	com/fs/starfarer/api/impl/campaign/rulecmd/SDR_CMD	shadow/starfarer_api/class_001075
+	m	()V	addARCStartUnrest	review_site_008199
 	m	()V	addVSDCStartUnrest	review_site_008193
 c	com/fs/starfarer/api/impl/campaign/rulecmd/salvage/SalvageDefenderInteraction$1	shadow/starfarer_api/class_001076
 	m	(Lcom/fs/starfarer/api/campaign/InteractionDialogAPI;)V	notifyLeave	review_site_008194

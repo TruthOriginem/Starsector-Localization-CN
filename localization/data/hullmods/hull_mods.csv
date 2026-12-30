@@ -212,22 +212,22 @@ Cannot be used in combat.",提高另一舰船的最大宇宙航速。,,graphics/
 ,,,,,,,,,,,,,,,,,,,
 # threat stuff,,,,,,,,,,,,,,,,,,,
 威胁船体,threat_hullmod,,,,"codex_require_related, threat",,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.combat.threat.ThreatHullmod,用于管理 威胁 舰船特殊属性的隐藏式船体插件。描述信息通过脚本生成。,,,graphics/hullmods/the_threat.png
-碎片集群,fragment_swarm,,,Threat,"codex_unlockable, fragment, no_drop_salvage,
+碎片集群,fragment_swarm,,,威胁,"codex_unlockable, fragment, no_drop_salvage,
 do_not_apply_hullmod_during_autofit","武器, 特殊",30000,,,,6,12,18,30,com.fs.starfarer.api.impl.combat.threat.FragmentSwarmHullmod,"一群 威胁 碎片在舰船周围涌动，为碎片武器提供补给。
 
 碎片基准数量为 %s/%s/%s/%s，碎片补充频率为每秒 %s/%s/%s/%s 次，具体数值取决于船体级别。
 
 此船体插件是碎片武器正常运作的必要条件；若未安装该插件，或碎片集群中碎片数量不足，将无法启用碎片武器。",一群 威胁 碎片在舰船周围涌动。,战备值 (CR) 上限降低 %s，维护成本提高 %s。,graphics/hullmods/fragment_swarm.png
-加装仿织器,secondary_fabricator,,,Threat,"codex_unlockable, fragment, no_drop_salvage","武器, 特殊",20000,,,,3,6,9,15,com.fs.starfarer.api.impl.combat.threat.SecondaryFabricatorHullmod,碎片整备速度提高 %s。,提高碎片整备速度,碎片整备速度进一步提高 %s。,graphics/hullmods/secondary_fabricator.png
-碎片协调器,fragment_coordinator,,,Threat,"codex_unlockable, fragment, no_drop_salvage","武器, 特殊",15000,,,,3,6,9,15,com.fs.starfarer.api.impl.combat.threat.FragmentCoordinatorHullmod,将舰船碎片集群的最大数量提升 %s。,提升船碎片集群的规模。,将舰船碎片集群的最大数量进一步提升 %s。,graphics/hullmods/fragment_coordinator.png
+加装仿织器,secondary_fabricator,,,威胁,"codex_unlockable, fragment, no_drop_salvage","武器, 特殊",20000,,,,3,6,9,15,com.fs.starfarer.api.impl.combat.threat.SecondaryFabricatorHullmod,碎片整备速度提高 %s。,提高碎片整备速度,碎片整备速度进一步提高 %s。,graphics/hullmods/secondary_fabricator.png
+碎片协调器,fragment_coordinator,,,威胁,"codex_unlockable, fragment, no_drop_salvage","武器, 特殊",15000,,,,3,6,9,15,com.fs.starfarer.api.impl.combat.threat.FragmentCoordinatorHullmod,将舰船碎片集群的最大数量提升 %s。,提升船碎片集群的规模。,将舰船碎片集群的最大数量进一步提升 %s。,graphics/hullmods/fragment_coordinator.png
 ,,,,,,,,,,,,,,,,,,,
 # shrouded dweller stuff,,,,,,,,,,,,,,,,,,,
 渊幕原种改造,dweller_hullmod,,,,dweller,,,,TRUE,TRUE,0,0,0,0,com.fs.starfarer.api.impl.combat.dweller.DwellerHullmod,添加 渊幕原种 视觉特效及所有自定义机制。对玩家隐藏。,,,
-渊幕套膜,shrouded_mantle,,,Shrouded Dweller,"codex_unlockable, shrouded, no_drop_salvage",特殊,,,,,3,6,9,15,com.fs.starfarer.api.impl.combat.dweller.ShroudedMantleHullmod,"The ship will attempt to recoil (hopefully) away from danger when taking substantial hull damage.
+渊幕套膜,shrouded_mantle,,,渊幕原种,"codex_unlockable, shrouded, no_drop_salvage",特殊,,,,,3,6,9,15,com.fs.starfarer.api.impl.combat.dweller.ShroudedMantleHullmod,"舰船在受到严重船体损伤时，会尝试向后撤退以远离危险。
 
-Increases the ship's hull integrity by %s. Crew casualties in combat are increased by %s.",舰船会在受到伤害时向后撤退。,饥渴裂隙 为该舰船提供 %s 的治疗量。,graphics/hullmods/shrouded_mantle.png
-渊幕云砧,shrouded_thunderhead,,,Shrouded Dweller,"codex_unlockable, shrouded, no_drop_salvage","武器, 特殊",,,,,5,10,15,25,com.fs.starfarer.api.impl.combat.dweller.ShroudedThunderheadHullmod,<created by script>,该舰船会向其武器最近攻击过的目标发射 裂隙闪电。,,graphics/hullmods/shrouded_thunderhead.png
-渊幕瞳晶,shrouded_lens,,,Shrouded Dweller,"codex_unlockable, shrouded, no_drop_salvage",特殊,,,,,3,6,9,15,com.fs.starfarer.api.impl.combat.dweller.ShroudedLensHullmod,<created by script>,这些瞳晶会自动聚焦于附近目标，并对目标区域造成伤害。,Increases the rate of fire of the Lens by %s.,graphics/hullmods/shrouded_lens.png
+使舰船的船体结构值提高 %s。战斗中船员的损失增加 %s。",舰船会在受到伤害时向后撤退。,饥渴裂隙 为该舰船提供 %s 的治疗量。,graphics/hullmods/shrouded_mantle.png
+渊幕云砧,shrouded_thunderhead,,,渊幕原种,"codex_unlockable, shrouded, no_drop_salvage","武器, 特殊",,,,,5,10,15,25,com.fs.starfarer.api.impl.combat.dweller.ShroudedThunderheadHullmod,<created by script>,该舰船会向其武器最近攻击过的目标发射 裂隙闪电。,,graphics/hullmods/shrouded_thunderhead.png
+渊幕瞳晶,shrouded_lens,,,渊幕原种,"codex_unlockable, shrouded, no_drop_salvage",特殊,,,,,3,6,9,15,com.fs.starfarer.api.impl.combat.dweller.ShroudedLensHullmod,<created by script>,这些瞳晶会自动聚焦于附近目标，并对目标区域造成伤害。,Increases the rate of fire of the Lens by %s.,graphics/hullmods/shrouded_lens.png
 ,,,,,,,,,,,,,,,,,,,
 # ship skin buffs,,,,,,,,,,,,,,,,,,,
 第十四战斗群,fourteenth,,,,,,,,TRUE,,0,0,0,0,data.hullmods.Fourteenth,"霸主 的前身 (人之领 第十四战斗群) 所配备的战舰是现如今研究 人之领 海军 ""决战"" 教条的原始样本。该舰采用大崩塌前的工业技术进行了一系列激进化的结构改装，目的是安装更加厚重的装甲板。提高 %s 点装甲值，降低 %s 的最高航速与机动性。而调整到极佳状态下的能源系统让该舰的幅能耗散和幅能容量相较于标准实例提高 %s。",,,graphics/hullmods/fourteenth.png
