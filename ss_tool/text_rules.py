@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from para_tranz import arc_unrest
 from para_tranz.csv_loader import csv_preserve
 from para_tranz.csv_loader.csv_file import CsvFile
 from para_tranz.json_loader.json_file import JsonFile
@@ -14,8 +15,6 @@ from ss_tool import (
     settings,
     unidentified_vessel,
 )
-
-_ARC_UNREST = 'rules.csv#ARCduringStandoffUnrest$script'
 
 # 人物面板按文字相等省略重复职位。只绑定同一势力内会并列的军衔和职位。
 _TITLES = {
@@ -52,9 +51,9 @@ REVIEW_GROUPS: dict[str, dict[str, tuple[str, ...]]] = {
     Path(hullmods.JAVA).with_suffix('.json').as_posix(): {
         'safety-overrides': tuple(hullmods.SAFETY),
     },
-    'data/campaign/rules.json': {
+    arc_unrest.RULES: {
         **rules_highlights.REVIEW_GROUPS,
-        'recent-unrest': (_ARC_UNREST,),
+        'recent-unrest': (arc_unrest.SCRIPT_KEY,),
     },
 }
 
@@ -81,7 +80,14 @@ def json_loader(path: Path, *, include_intel_tags: bool):
     return JsonFile
 
 
-def fallback_keys(name: str, entries: dict[str, String]) -> frozenset[str]:
+def fallback_keys(
+    name: str, entries: dict[str, String], *, arc_jar: String | None = None
+) -> frozenset[str]:
+    if Path(name) == Path(arc_unrest.RULES):
+        script = entries.get(arc_unrest.SCRIPT_KEY)
+        if (arc_jar or script) and arc_unrest.effective(arc_jar, script) is None:
+            return frozenset({arc_unrest.SCRIPT_KEY})
+        return frozenset()
     if Path(name) == Path('data/world/factions/factions_combined.json'):
         return frozenset(
             key
@@ -98,19 +104,6 @@ def fallback_keys(name: str, entries: dict[str, String]) -> frozenset[str]:
         for key, value in hullmods.effective(Path(name), entries).items()
         if value == entries[key].original
     )
-
-
-def _check_arc_unrest(rows: list[String]) -> None:
-    # SDR_CMD.addARCStartUnrest 与援助规则共用 RecentUnrest 计时键。
-    # 生成时 rows 已处理草稿回退，反向导出时取的是 CSV 实值。
-    script = 'SDR_CMD addSDInsurgentActivity 1 "ARC insurgent activity"'
-    for row in rows:
-        if row.key == _ARC_UNREST and (
-            row.original != script or row.translation != script
-        ):
-            raise ValueError(
-                f'{row.key} 与 Jar 共用动乱计时键，不可单独修改，须保留：{script}'
-            )
 
 
 def _admiral_conditions(obj: CsvFile, *, prepare: bool) -> None:
@@ -160,7 +153,6 @@ def prepare_render(obj, rows, entries, dest: Path) -> bool:
         or obj.path.as_posix() == 'data/campaign/rules/askoniaCrisis2.csv'
     ):
         if obj.path.as_posix() == 'data/campaign/rules.csv':
-            _check_arc_unrest(rows)
             _admiral_conditions(obj, prepare=True)
             projected = rules_highlights.projected(entries, warn=obj.logger.warning)
             for row in rows:
@@ -187,10 +179,16 @@ def _fleet_name_flags(name: str) -> tuple[bool, ...]:
     )
 
 
-def verify_rendered(obj, entries, rows) -> None:
+def verify_rendered(obj, entries, rows, *, fallback=frozenset()) -> None:
     """实写后和反向导出前均以完整快照复核游戏派生内容。"""
     if isinstance(obj, CsvFile) and obj.path.as_posix() == 'data/campaign/rules.csv':
-        _check_arc_unrest(rows)
+        if arc := entries.get(arc_unrest.SCRIPT_KEY):
+            script = arc.original if arc.key in fallback else arc.translation
+            if (
+                obj.translation_id_data[('ARCduringStandoffUnrest',)]['script']
+                != script
+            ):
+                raise ValueError(f'{arc.key} 动乱计时键实写值不匹配')
         _admiral_conditions(obj, prepare=False)
         for key, expected in rules_highlights.projected(entries).items():
             rule, column = key.removeprefix('rules.csv#').rsplit('$', 1)

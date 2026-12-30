@@ -49,6 +49,11 @@ class ReviewGroupsTest(unittest.TestCase):
         self.assertEqual(by_key['starfarer_obf.jar#004217'], 'obf:tutorial-deploy')
         self.assertEqual(by_key['starfarer_obf.jar#004887'], 'obf:tutorial-deploy')
         self.assertEqual(by_key['starfarer.api.jar#000128'], 'story-points')
+        self.assertEqual(by_key['starfarer.api.jar#008199'], 'recent-unrest')
+        self.assertEqual(
+            by_key['rules.csv#ARCduringStandoffUnrest$script'], 'recent-unrest'
+        )
+        self.assertEqual(review_groups.registry()['recent-unrest'], '00271')
         for path in (ROOT / 'para_tranz/jar_v3/review_groups').glob('*.tsv'):
             for name, members in v3_snapshot.review_table(path, set(by_key)).items():
                 self.assertEqual(len({by_key[k] for k in members}), 1, name)

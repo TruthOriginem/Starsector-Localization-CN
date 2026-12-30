@@ -2,6 +2,8 @@
 
 import re
 
+from para_tranz.arc_unrest import ARC_UNREST, ENGLISH
+
 
 def _api(*numbers: int) -> tuple[str, ...]:
     return tuple(f'starfarer.api.jar#{n:06}' for n in numbers)
@@ -305,7 +307,6 @@ UNREST = _api(*range(8113, 8138), 8193)
 # SDR_CMD、MarketCMD 的规则参数及未映射常量，RC10 两张规则表仍用英文。
 _RULE_REASONS = {
     'ACA insurgent activity',
-    'ARC insurgent activity',
     'Strikes and protests due to vigilante anti-Luddic violence',
     'Ongoing protests and strikes due to vigilante raid on Luddic settlements',
     'Ongoing strikes and protests in response to vigilante raid on Luddic settlements',
@@ -326,6 +327,7 @@ def related_keys() -> dict[str, tuple[str, ...]]:
         'force-size': (*_SIZE.values(), *(k for name in _SIZE for k in GROUPS[name])),
         'recent-unrest': (
             *UNREST,
+            ARC_UNREST,
             *_FIXED_REASONS,
             *_REASON_SUFFIXES,
             _STABILIZED,
@@ -340,9 +342,8 @@ def related_keys() -> dict[str, tuple[str, ...]]:
 
 def validate_unrest(originals: dict[str, str], writes: dict[str, str]) -> None:
     """在两包都选定生效值后检查，单包预览的殖民地稳定操作按英文处理。"""
-    if originals.keys().isdisjoint(UNREST):
-        return
-    if not all(key in originals for key in UNREST):
+    keys = tuple(key for key in UNREST if key in originals)
+    if keys and keys != UNREST:
         raise ValueError('recent-unrest 缺少计时键')
     if not writes.keys().isdisjoint(UNREST) and not all(
         key in writes for key in UNREST
@@ -350,11 +351,15 @@ def validate_unrest(originals: dict[str, str], writes: dict[str, str]) -> None:
         raise ValueError('recent-unrest 不能只写入部分计时键')
     effective = originals | writes
     reserved = _RULE_REASONS | {effective[k] for k in _FIXED_REASONS if k in effective}
+    if ARC_UNREST in originals:
+        keys += (ARC_UNREST,)
+    else:
+        reserved.add(ENGLISH)
     reserved.add(effective.get(_STABILIZED, 'Colony stabilized'))
     suffixes = tuple(effective[k] for k in _REASON_SUFFIXES if k in effective)
     by_source: dict[str, str] = {}
     by_reason: dict[str, str] = {}
-    for key in UNREST:
+    for key in keys:
         source, reason = originals[key], effective[key]
         if not reason.strip() or reason in reserved or reason.endswith(suffixes):
             raise ValueError(

@@ -885,7 +885,7 @@
         "key": "starfarer.api.jar#000127",
         "original": "Extending the contract beyond that will require a %s.",
         "translation": "续签合同需要花费一个 %s。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000023#method_000042\n原始名：com.fs.starfarer.api.characters.SkillsChangeOfficerEffect$2.createTooltip\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00273%3C%2Fa%3E\" target=\"_blank\">00273</a>"
     },
     {
@@ -5316,7 +5316,7 @@
         "key": "starfarer.api.jar#000786",
         "original": "A disposable probe sends back a microburst of information: forces near the exit are assessed likely hostile and a possible threat to your fleet.",
         "translation": "你所发射的一次性探测器带来了一则敌我识别信息：出口附近的舰队抱有 敌意 且可能对我方舰队构成 威胁",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000064#method_000132\n原始名：com.fs.starfarer.api.impl.campaign.JumpPointInteractionDialogPluginImpl.showWarningIfNeeded"
     },
     {
@@ -8753,7 +8753,7 @@
         "key": "starfarer.api.jar#001286",
         "original": " points",
         "translation": "点",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000126#method_000256\n原始名：com.fs.starfarer.api.impl.campaign.econ.impl.BaseIndustry.addImproveDesc\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00273%3C%2Fa%3E\" target=\"_blank\">00273</a>"
     },
     {
@@ -9796,7 +9796,7 @@
         "key": "starfarer.api.jar#001451",
         "original": "Colony's ground defenses increased by %s, and the effects of a decivilized subpopulation are suppressed.",
         "translation": "殖民地的地面防御 %s，并抑制 法外之地 的影响。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000138#method_000312\n原始名：com.fs.starfarer.api.impl.campaign.econ.impl.ItemEffectsRepo$1$12.addItemDescriptionImpl"
     },
     {
@@ -10887,8 +10887,8 @@
     {
         "key": "starfarer.api.jar#001607",
         "original": "Reduces upkeep cost by %s. ",
-        "translation": "",
-        "stage": 0,
+        "translation": "维护成本降低 %s。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000159#method_000369\n原始名：com.fs.starfarer.api.impl.campaign.econ.impl.Waystation.addAlphaCoreDescription"
     },
     {
@@ -10901,8 +10901,8 @@
     {
         "key": "starfarer.api.jar#001609",
         "original": "Reduces upkeep cost by %s. ",
-        "translation": "",
-        "stage": 0,
+        "translation": "维护成本降低 %s。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000159#method_000369\n原始名：com.fs.starfarer.api.impl.campaign.econ.impl.Waystation.addAlphaCoreDescription"
     },
     {
@@ -13989,7 +13989,7 @@
         "key": "starfarer.api.jar#002108",
         "original": " rumored to be ",
         "translation": "据传已藏匿起来，",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000220#method_000530\n原始名：com.fs.starfarer.api.impl.campaign.intel.PersonBountyIntel.createSmallDescription"
     },
     {
@@ -36823,14 +36823,14 @@
         "key": "starfarer.api.jar#005448",
         "original": "You have %s ",
         "translation": "你拥有 %s 个",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000551#method_001451\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.SetStoryOption$1.createTooltip\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00273%3C%2Fa%3E\" target=\"_blank\">00273</a>"
     },
     {
         "key": "starfarer.api.jar#005449",
         "original": "This action requires a %s and does not grant any bonus experience.",
         "translation": "该抉择需要花费一个 %s，且不会获得额外经验。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000552#method_001452\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.SetStoryOption$BaseOptionStoryPointActionDelegate.addActionCostSection\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00273%3C%2Fa%3E\" target=\"_blank\">00273</a>"
     },
     {
@@ -36844,7 +36844,7 @@
         "key": "starfarer.api.jar#005451",
         "original": "This action requires a %s and grants %s bonus experience.",
         "translation": "该抉择需要花费一个 %s，并可获得 %s 额外经验。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000552#method_001452\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.SetStoryOption$BaseOptionStoryPointActionDelegate.addActionCostSection\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00273%3C%2Fa%3E\" target=\"_blank\">00273</a>"
     },
     {
@@ -40771,7 +40771,7 @@
         "key": "starfarer.api.jar#006030",
         "original": "    - Choose enough skills in lower tiers to unlock the next tier\n    - It's possible to skip a tier by taking more skills in lower tiers instead\n    - Reaching the top tier requires 4 skill points, plus 1 more to take one of the top skills\n    - Taking the second top tier skill requires an additional 2 points spent in lower tier skills\n    - Skills that only affect the piloted ship can be made \"elite\" at the cost of a ",
         "translation": "  - 选取足够数量的低阶技能即可解锁下一阶技能\n  - 可以通过选取大量低阶技能以跳过某些中间阶段直达高阶技能\n  - 抵达最高阶通常需要在过程中花费至少 4 技能点，计入最高阶技能则需要再花费 1 点\n  - 在最高阶选取第二个技能通常需要在低阶过程中再花费至少 2 技能点\n  - 仅对座舰起效的技能通常可以被 “精英化”，这需要一个 ",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000598#method_001564\n原始名：com.fs.starfarer.api.impl.campaign.skills.AptitudeDesc$Level0.getString\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00273%3C%2Fa%3E\" target=\"_blank\">00273</a>"
     },
     {
@@ -42059,7 +42059,7 @@
         "key": "starfarer.api.jar#006215",
         "original": "\n*Maximum effect reached at ",
         "translation": "\n* 达到增益上限的 D-插件 数量为 ",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000668#method_001652\n原始名：com.fs.starfarer.api.impl.campaign.skills.DerelictContingent$Level0.getString\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00095%3C%2Fa%3E\" target=\"_blank\">00095</a>"
     },
     {
@@ -46231,7 +46231,7 @@
         "key": "starfarer.api.jar#006811",
         "original": " points as you gain experience; these can be used to ",
         "translation": "点；由于这些点数可被用在一些特殊的行动上，",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000886#method_001969\n原始名：com.fs.starfarer.api.impl.campaign.tutorial.TutorialLevelUpDialogPluginImpl.optionSelected\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00273%3C%2Fa%3E\" target=\"_blank\">00273</a>"
     },
     {
@@ -50011,7 +50011,7 @@
         "key": "starfarer.api.jar#007354",
         "original": "In addition, the fleet's detected-at range is reduced by a multiplier based on the total sensor profile of the %s highest-profile ships in the fleet, and the total sensor strength of the %s ships with Phase Field with the highest sensor strength values. This effect only applies when the fleet's transponder is turned off.",
         "translation": "除此之外，舰队被探测到的距离将按比例缩短。缩短比例取决于舰队中传感器截面最大的 %s 艘舰船的传感器截面之和，以及传感器探测强度最高的 %s 艘装有 相位场 的舰船的传感器探测强度之和。此效果只有在舰队关闭 应答器 时方能生效。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000988#method_002138\n原始名：com.fs.starfarer.api.impl.hullmods.PhaseField.addPostDescriptionSection\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00142%3C%2Fa%3E\" target=\"_blank\">00142</a>"
     },
     {
@@ -50949,7 +50949,7 @@
         "key": "starfarer.api.jar#007493",
         "original": ".",
         "translation": "。",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000551#method_001451\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.SetStoryOption$1.createTooltip\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00273%3C%2Fa%3E\" target=\"_blank\">00273</a>"
     },
     {
@@ -55604,7 +55604,7 @@
         "key": "starfarer.api.jar#008158",
         "original": "ESCAPE",
         "translation": "ESC",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000166#method_000381\n原始名：com.fs.starfarer.api.impl.campaign.eventide.DuelTutorialPanel.showNext\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00096%3C%2Fa%3E\" target=\"_blank\">00096</a>"
     },
     {
@@ -55660,7 +55660,7 @@
         "key": "starfarer.api.jar#008166",
         "original": "Hegemony",
         "translation": "霸主",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000470#method_001232\n原始名：com.fs.starfarer.api.impl.campaign.missions.academy.GAKallichore.addDescriptionForNonEndStage\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00124%3C%2Fa%3E\" target=\"_blank\">00124</a>"
     },
     {
@@ -55681,7 +55681,7 @@
         "key": "starfarer.api.jar#008169",
         "original": "hyperspace topology",
         "translation": "超空间测绘",
-        "stage": 0,
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000573#method_001505\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.salvage.Objectives.printBurstCost\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00082%3C%2Fa%3E\" target=\"_blank\">00082</a>"
     },
     {
@@ -55886,5 +55886,12 @@
         "translation": "序列号 #2F38CB017",
         "stage": 0,
         "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_000898#review_site_008198\n原始名：com.fs.starfarer.api.impl.campaign.world.NamelessRock.addOnslaughtMkI"
+    },
+    {
+        "key": "starfarer.api.jar#008199",
+        "original": "ARC insurgent activity",
+        "translation": "ARC 叛乱活动",
+        "stage": 1,
+        "context": "版本：0.98.5a-RC10/v3\n中间名：starfarer_api.class_001075#review_site_008199\n原始名：com.fs.starfarer.api.impl.campaign.rulecmd.SDR_CMD.addARCStartUnrest\n关联词条组：<a href=\"/projects/3489/strings?context=%3E00271%3C%2Fa%3E\" target=\"_blank\">00271</a>"
     }
 ]

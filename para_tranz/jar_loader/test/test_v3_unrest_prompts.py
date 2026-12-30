@@ -5,8 +5,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from para_tranz import arc_unrest
 from para_tranz.jar_loader.test.test_v3_snapshot import _row, _tsv
 from para_tranz.jar_loader.v3_snapshot import SnapshotFiles, import_snapshots
+from para_tranz.utils.util import String
 
 _API = 'starfarer.api.jar'
 _OBF = 'starfarer_obf.jar'
@@ -24,7 +26,13 @@ class UnrestPromptsTest(unittest.TestCase):
         self.entries.update({f'{jar}#{n:06}': pair for n, pair in rows.items()})
 
     def load(
-        self, change: int = 0, value: str = '', stage: int = 1, *, omit: int = 0
+        self,
+        change: int = 0,
+        value: str = '',
+        stage: int = 1,
+        *,
+        omit: int = 0,
+        rules: dict[str, String] | None = None,
     ) -> set[str]:
         sources = []
         for jar in (_OBF, _API):
@@ -64,7 +72,7 @@ class UnrestPromptsTest(unittest.TestCase):
             source.manifest.write_text(''.join(manifest), encoding='utf-8')
             source.snapshot.write_text(json.dumps(rows), encoding='utf-8')
             sources.append(source)
-        count = import_snapshots(sources)
+        count = import_snapshots(sources, rules=rules)
         written = {
             line.split('\t')[0]
             for s in sources
@@ -98,6 +106,50 @@ class UnrestPromptsTest(unittest.TestCase):
                 self.load(n, text)
         with self.assertRaisesRegex(ValueError, '完整'):
             self.load(8114, '', 0, omit=8193)
+
+    def test_arc_waits_only_for_csv_and_uses_final_reasons(self) -> None:
+        self.unrest()
+        other = set(self.entries)
+        self.add(_API, {8199: (arc_unrest.ENGLISH, 'ARC 叛乱活动')})
+        script = String(arc_unrest.SCRIPT_KEY, arc_unrest.SCRIPT, '', 0)
+        rules = {script.key: script}
+        self.assertEqual(self.load(), other)
+        self.assertEqual(self.load(rules=rules), other)
+        script.stage = 3
+        self.assertEqual(self.load(rules=rules), other)
+        script.translation = arc_unrest.SCRIPT.replace(
+            arc_unrest.ENGLISH, 'ARC 叛乱活动'
+        )
+        self.assertEqual(self.load(rules=rules), set(self.entries))
+        self.assertEqual(self.load(8199, '草稿', 0, rules=rules), other)
+        self.assertEqual(self.load(8193, '', 0, rules=rules), {arc_unrest.ARC_UNREST})
+        self.assertEqual(
+            self.load(8193, arc_unrest.ENGLISH, rules=rules), set(self.entries)
+        )
+        with self.assertRaisesRegex(ValueError, '碰撞'):
+            self.load(8193, 'ARC 叛乱活动', rules=rules)
+        with self.assertRaisesRegex(ValueError, '逐字同译'):
+            self.load(8199, 'ARC 叛乱活动 ', rules=rules)
+        with self.assertRaisesRegex(ValueError, '动乱命令缺失'):
+            self.load(rules={})
+        with self.assertRaisesRegex(ValueError, '碰撞'):
+            self.load(8193, arc_unrest.ENGLISH)
+
+    def test_arc_without_the_26_still_checks_external_reasons(self) -> None:
+        self.add(_API, {8199: (arc_unrest.ENGLISH, '测试'), 5602: (' raid', ' 劫掠')})
+        self.add(_OBF, {1679: ('Colony stabilized', '殖民地稳定性')})
+        for reason in ('玩家 劫掠', '殖民地稳定性', 'ACA insurgent activity'):
+            script = String(
+                arc_unrest.SCRIPT_KEY,
+                arc_unrest.SCRIPT,
+                arc_unrest.SCRIPT.replace(arc_unrest.ENGLISH, reason),
+                1,
+            )
+            with (
+                self.subTest(reason=reason),
+                self.assertRaisesRegex(ValueError, '外部原因'),
+            ):
+                self.load(8199, reason, rules={script.key: script})
 
     def test_external_reasons_use_final_values_before_either_jar_is_written(
         self,

@@ -230,6 +230,24 @@ class SyncTests(unittest.TestCase):
         _write_json(src / 'data' / 'campaign' / 'abilities.json', csv_rows)
         return src
 
+    def test_sync_checks_jar_format_characters_before_publishing(self):
+        src = self._write_valid_source()
+        path = src / 'starfarer.api.json'
+        rows = json.loads(path.read_text(encoding='utf-8'))
+        rows[1]['translation'] = '你\u200b好 %s'
+        _write_json(path, rows)
+        before = _read_tree(self.repo)
+        calls = self._install_fake_workers()
+        with self.assertRaisesRegex(ValueError, r'jar#000001.*U\+200B'):
+            ss_sync.sync(self.repo, self.game, src)
+        self.assertEqual(calls, [])
+        self.assertEqual(before, _read_tree(self.repo))
+        rows[1]['stage'] = 0
+        _write_json(path, rows)
+        with self.assertLogs('ss_tool.quality', level='WARNING') as logs:
+            ss_sync.sync(self.repo, self.game, src)
+        self.assertIn('草稿', logs.output[0])
+
     def test_offline_sync_filters_retired_preserves_stages_and_workspace_files(
         self,
     ) -> None:

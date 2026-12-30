@@ -5,7 +5,14 @@ import unittest
 from pathlib import Path
 
 from para_tranz.utils.util import DataFile
-from ss_tool.texts import _extracted, _group, export_texts, render_texts, text_inputs
+from ss_tool.texts import (
+    _extracted,
+    _group,
+    check_snapshot,
+    export_texts,
+    render_texts,
+    text_inputs,
+)
 
 
 class TextsTest(unittest.TestCase):
@@ -64,6 +71,26 @@ class TextsTest(unittest.TestCase):
             for entry in entries:
                 entry.translation = ''
             DataFile.write_json_strings(self.snapshot / name, entries)
+
+    def test_snapshot_and_render_reject_new_zero_width_spaces(self):
+        path = self.snapshot / 'data/test.json'
+        rows = json.loads(path.read_text(encoding='utf-8'))
+        rows[0].update(translation='甲\u200b乙\u200b\u200b', stage=1)
+        path.write_text(json.dumps(rows), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, r'U\+200B × 3'):
+            check_snapshot(self.snapshot)
+        with self.assertRaisesRegex(ValueError, r'U\+200B × 3'):
+            render_texts(self.repo, self.game, self.snapshot, self.dest)
+        self.assertFalse((self.dest / 'data/test.csv').exists())
+        rows[0]['stage'] = 0
+        path.write_text(json.dumps(rows), encoding='utf-8')
+        with self.assertLogs('ss_tool.quality', level='WARNING') as logs:
+            check_snapshot(self.snapshot)
+            render_texts(self.repo, self.game, self.snapshot, self.dest)
+        self.assertEqual(len(logs.output), 2)
+        self.assertIn(
+            'Hello', (self.dest / 'data/test.csv').read_text(encoding='utf-8')
+        )
 
     def test_draft_renders_original_and_exports_preserved_metadata(self):
         self.assertIn('starsector-core/data/*.txt', text_inputs(self.repo))
