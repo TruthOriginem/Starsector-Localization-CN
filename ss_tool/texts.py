@@ -10,7 +10,7 @@ from para_tranz.json_loader.json_file import JsonFile, _parse_path_segments
 from para_tranz.txt_loader.txt_file import TxtFile
 from para_tranz.utils.util import DataFile, String
 from para_tranz.values import has_translation
-from ss_tool import review_groups, text_rules
+from ss_tool import quality, review_groups, text_rules
 from ss_tool.exclusions import EXCLUDED
 
 
@@ -138,6 +138,18 @@ def _entries(path):
     return result
 
 
+def check_snapshot(snapshot: Path) -> int:
+    """仅检查本地快照的词条内容，不依赖原版或渲染目录。"""
+    count = 0
+    for path in sorted(snapshot.rglob('*.json')):
+        for entry in _entries(path).values():
+            quality.check_entry(entry)
+            count += 1
+    if not count:
+        raise ValueError('本地词条快照缺失或为空')
+    return count
+
+
 def _extracted(files, *, output=None):
     result = {}
     for obj in files:
@@ -173,6 +185,8 @@ def render_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
             entry = entries[key]
             if entry.original != current.original:
                 raise ValueError(f'词条原文不匹配：{key}')
+            # 生效变量由 CsvFile 在派生脚本生成后检查，避免重复提示。
+            quality.check_entry(entry, check_active_tokens=False)
             by_file[obj].append(
                 String(
                     key,
@@ -254,6 +268,7 @@ def export_texts(
             else:
                 entry.translation = rendered
             entry.stage = previous.stage
+            quality.check_entry(entry)
             entry.context = review_groups.render_text(
                 name, key, previous.context, project
             )

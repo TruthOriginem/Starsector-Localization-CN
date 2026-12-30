@@ -127,6 +127,10 @@ def run(command: str, **options) -> int:
     if command == 'search':
         _search(snapshot, options['query'])
         return 0
+    if command == 'check' and options.get('snapshot'):
+        count = texts.check_snapshot(snapshot)
+        print(f'本地快照质量检查完成：{count} 条词条。')
+        return 0
     game = stock.resolve_game_root(repo)
     if command == 'entries':
         from ss_tool.entries import maintain

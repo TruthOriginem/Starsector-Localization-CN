@@ -9,11 +9,14 @@
 ```powershell
 $env:ORIGINAL_GAME_FOLDER = 'F:\Game\Starsector\0985-RC10'
 uv run --locked ss --version
+uv run --locked ss check --snapshot
 uv run --locked ss check
 uv run --locked ss check --full
 ```
 
-工具读取 `packaging/stock/` 中与游戏版本匹配的清单。普通命令核对所需输入，完整包还要求整树一致。
+`ss check --snapshot` 和 CI 只读检查本地 `para_tranz/output/`，无需原版或平台凭据。检查船插 `%s` 数量、剧情变量和译文相对原文新增的 Unicode 格式字符（如零宽空格 `U+200B`）。不可见字符按词条列出码点和新增数量，只警告，不自动删除。快照检查不替代原版、映射或渲染校验。
+
+`ss check` 读取 `packaging/stock/` 中与游戏版本匹配的清单，核对构建所需输入。`ss check --full` 和完整包要求整树一致。
 清单缺失、版本不符或文件被修改时请先核对来源，不要用待检查的副本覆盖可信清单。
 Jar 校验及构建需要 JDK 17 或以上和预先缓存的 Maven Wrapper、插件及依赖，详见[构建说明](../../jar_pre_processing/README.md)。
 生成 EXE 还需要 Inno Setup 6；非默认安装路径可用 `ISCC_PATH` 指向编译器。
@@ -115,6 +118,7 @@ Jar 的稳定键、绑定与联审组见 [Jar v3 本地快照](../../para_tranz/
 | 规则 | 渲染与回读要求 |
 |---|---|
 | 船插制造商 | `Threat` 三项统一用「威胁」，`Shrouded Dweller` 三项统一用「渊幕原种」。各组独立生效，任一项状态 0 时该组回退。译名也会用于接口返回值、筛选和排序，须核对设计色；空值保持原样，由游戏归到 `Common`。 |
+| 船插占位符 | `hull_mods.csv` 生效译文的 `%s` 数量必须与原文一致，包括状态 1、5 的有意空译。非空草稿数量不符只警告，生成时回退原文。 |
 | 安全协议超驰 | `SafetyOverrides.java` 的伤亡和补贴提示由两段组成，任一段状态 0 时两段一起回退，合计保留一个 `%s`。备用分支的同文句首不参与。 |
 | 情报标签 | [专用加载器](../../ss_tool/intel_tags.py)为 `data/config/tag_data.json` 补齐 17 项默认以英文 ID 显示的标签。保留英文 ID，只译 `name`。`putFirst` 计数和「重大事件」快捷键判定均读 ID，按钮显示译名。 |
 | 不明舰船 | 12 条 `SHIP.text2` 和 Jar 比较值共同决定是否回退；校验实际 CSV，防止混用、误匹配及丢失第三段。 |
@@ -136,7 +140,8 @@ Jar 的稳定键、绑定与联审组见 [Jar v3 本地快照](../../para_tranz/
 ```
 
 `id_column_name` 指定能唯一标识行的列名，组合键使用列名数组。`text_column_names` 列出需提取的列。
-剧情中的选项 ID、排序前缀、脚本命令及变量有控制作用，不能作为显示文本随意改写。实际换行与原文不一致、高亮目标缺失时保留警告，即使问题来自原版。警告不阻断生成。只有确认无误的显示差异才免除对应提示。
+剧情中的选项 ID、排序前缀、脚本命令及变量有控制作用，不能作为显示文本随意改写。`rules.csv` 与 `askoniaCrisis2.csv` 的非空草稿缺少 `$变量` 时，按生效译文相同的匹配和豁免规则提示，转正前须核对。
+`Highlight` 与 `SetTextHighlights` 的所有参数都是高亮目标，包括末尾的 `bad` 和 `highlight`。颜色由 `SetTextHighlightColors` 等命令单独解析。实际换行与原文不一致、高亮目标缺失时保留警告，即使问题来自原版。警告不阻断生成。只有确认无误的显示差异才免除对应提示。
 
 ## 添加新 JSON/游戏数据文件
 

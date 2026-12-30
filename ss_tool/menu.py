@@ -53,7 +53,7 @@ def select_action():
                 ('2', '导出词条', 'export'),
                 ('3', '构建汉化文件', 'build'),
                 ('4', '构建并打包', 'package'),
-                ('5', '校验原版文件', 'check'),
+                ('5', '校验原版文件或本地快照', 'check'),
                 ('6', '搜索字符串', 'search'),
                 ('7', '按已审核的 Jar 映射补一条本地空译', 'extract'),
             ],
@@ -81,13 +81,17 @@ def select_action():
                 options.update(format=format_, full=kind)
             return command, options
         if command == 'check':
-            full = _choose(
+            scope = _choose(
                 '选择校验范围',
-                [('1', '构建所需文件', False), ('2', '整个原版目录', True)],
+                [
+                    ('1', '构建所需文件', {'full': False}),
+                    ('2', '整个原版目录', {'full': True}),
+                    ('3', '本地快照质量（无需原版）', {'snapshot': True}),
+                ],
             )
-            if full is None:
+            if scope is None:
                 continue
-            return command, {'full': full}
+            return command, scope
         if command == 'extract':
             key = input('新 Jar 键（写入本地快照，不上传；留空返回）：').strip()
             if not key:

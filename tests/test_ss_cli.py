@@ -84,6 +84,7 @@ class CliTests(unittest.TestCase):
             ),
             (['package'], 'package', {'font': 'all', 'format': 'all', 'full': False}),
             (['check', '--full'], 'check', {'full': True}),
+            (['check', '--snapshot'], 'check', {'full': False, 'snapshot': True}),
             (['search', 'hello world'], 'search', {'query': 'hello world'}),
         ]
         for argv, command, options in cases:
@@ -112,6 +113,7 @@ class CliTests(unittest.TestCase):
         for argv in (
             ['search'],
             ['build', '--full'],
+            ['check', '--full', '--snapshot'],
             ['package', '--font', 'other'],
             ['sync', '--project', '21794', '--from-dir', 'tmp'],
             ['extract'],
@@ -164,6 +166,10 @@ class CliTests(unittest.TestCase):
         self.assertEqual(result, 0)
         self.assertIn('不上传', output)
         self.assertEqual(self.calls, [('extract', {'key': 'starfarer_obf.jar#005106'})])
+
+    def test_menu_snapshot_check(self):
+        self.assertEqual(self.invoke([], input_text='5\n3\n0\n', tty=True)[0], 0)
+        self.assertEqual(self.calls, [('check', {'snapshot': True})])
 
     def test_menu_cancel_and_eof(self):
         self.assertEqual(self.invoke([], input_text='3\n0\n0\n', tty=True)[0], 0)

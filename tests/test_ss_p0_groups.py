@@ -171,6 +171,26 @@ class HullmodGroupsTest(unittest.TestCase):
             for key in group:
                 self.entries[key].translation = saved
 
+    def test_hullmod_placeholder_checked_before_fallback_and_on_export(self):
+        row = self.entries['hull_mods.csv#other$desc']
+        row.translation = '增加 %s'
+        with self.assertLogs('ss_tool.quality', level='WARNING') as logs:
+            self.render()
+        self.assertIn(row.key, logs.output[0])
+        path = self.loc / CSV
+        data = path.read_text(encoding='utf-8')
+        self.assertIn('Other,other,,Threat,', data)
+        row.stage = 1
+        with self.assertRaisesRegex(ValueError, '%s'):
+            self.render()
+        row.translation = '威胁'
+        self.render()
+        path.write_text(data.replace(',,Threat,', ',,增加 %s,'), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, '%s'):
+            texts.export_texts(
+                self.repo, self.game, self.snapshot, self.loc, self.export
+            )
+
     def test_rejects_lost_duplicate_and_wrong_argument(self):
         for value in ('增加', '增加 %d', '增加 %s%s', '增加 %s%'):
             self.entries[PAIR[1]].translation = value
