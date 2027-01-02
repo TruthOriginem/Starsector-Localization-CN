@@ -33,7 +33,7 @@ name,id,tier,rarity,tech/manufacturer,tags,uiTags,base value,unlocked,hidden,hid
 电子对抗组件,ecm,2,,,"offensive, special, merc, standard","武器, 支援",4000,,,,6,12,18,24,com.fs.starfarer.api.impl.hullmods.ECMPackage,当部署于战斗中时，根据船体级别，提高 %s/%s/%s/%s 电子战强度。,提高舰船的电子战强度。,,graphics/hullmods/ecm_package.png
 护航套件,escort_package,1,,,"special, weapons, engines, standard","特殊, 武器, 引擎",8000,,,,0,7,15,0,com.fs.starfarer.api.impl.hullmods.EscortPackage,"当附近 %s 单位距离内存在更大的友方舰船时，提高 %s 机动性，并提高 %s 最高航速，还将提高实弹武器和能量武器 %s 射程。
 
-当自身为驱逐舰且附近存在友方主力舰时，上述增益将 %s。",靠近更大的友方舰船时，提高机动性、最高航速、以及武器的射程。,"Reduces damage taken by shields and armor by %s for destroyers, and by %s for cruisers.",graphics/hullmods/escort_package.png
+当自身为驱逐舰且附近存在友方主力舰时，上述增益将 %s。",靠近更大的友方舰船时，提高机动性、最高航速、以及武器的射程。,使驱逐舰的护盾和装甲所受伤害减少 %s，巡洋舰则改为减少 %s。,graphics/hullmods/escort_package.png
 扩编飞行甲板人员,expanded_deck_crew,1,,,"special, merc, standard",战机,4000,,,,5,10,15,25,com.fs.starfarer.api.impl.hullmods.ExpandedDeckCrew,"降低 %s 战机损失时整备下降速率，提高 %s 整备恢复速率。
 
 每个战机甲板都会让该舰的最低船员需求提高 %s 名。",提高战机整备速度，但需要更多的船员来维持。,,graphics/hullmods/expanded_deck_crew.png
@@ -62,14 +62,14 @@ In addition, all point-defense weapons deal %s more damage to all targets.","Red
 导航中继器,nav_relay,2,,,"engines, special, merc, standard","引擎, 支援",5000,,,,10,15,20,25,com.fs.starfarer.api.impl.hullmods.NavRelay,"当部署于战斗中时，根据船体级别，提高 %s/%s/%s/%s 导航效率。
 
 导航效率会提高你所部署舰船的最高航速。",提高已部署的舰船在战斗时的最高航速。,,graphics/hullmods/nav_relay.png
-神经接口,neural_interface,3,,,"special, no_drop, no_drop_salvage",特殊,10000,,,,3,6,9,15,com.fs.starfarer.api.impl.hullmods.NeuralInterface,"Links the flagship with another ship, allowing both ships to %s at the same time. As with ""transfer command,"" some skill effects - such as those increasing ammo capacity or combat readiness - do not apply to the other ship.
+神经接口,neural_interface,3,,,"special, no_drop, no_drop_salvage",特殊,10000,,,,3,6,9,15,com.fs.starfarer.api.impl.hullmods.NeuralInterface,"将旗舰与其他舰船连接起来，使它们均可 %s。但诸如提高武器备弹量之类需在战斗前更改舰船状态的技能效果将不在另一艘舰船上起作用。
 
-Also enables rapid switching between the linked ships without using a shuttle pod. The transfer is instant if the combined deployment points of the ships are %s or less. The destination ship must not be under the command of an officer or an AI core.",允许在舰船之间快速切换，并重置战术系统的冷却时间或恢复一次充能。,无论部署点总计为多少，舰船切换总是瞬间完成。,graphics/hullmods/neural_interface.png
-神经集成器,neural_integrator,,,,"special, no_drop, no_drop_salvage",特殊,10000,,,,3,6,9,15,com.fs.starfarer.api.impl.hullmods.NeuralIntegrator,"An augmented version of Neural Interface that works with automated ships by enabling direct control of all of the ship's systems via the link and allowing both ships to %s at the same time. As with ""transfer command,"" some skill effects - such as those increasing ammo capacity or combat readiness - do not apply to the other ship.
+允许在连接舰船之间快速切换，且无需通过穿梭机转移。如果二者的总部署成本小于或等于 %s，则切换将瞬间完成。切换目标舰船不能由副官或 AI 核心操控。",允许在舰船之间快速切换，并重置战术系统的冷却时间或恢复一次充能。,无论部署点总计为多少，舰船切换总是瞬间完成。,graphics/hullmods/neural_interface.png
+神经集成器,neural_integrator,,,,"special, no_drop, no_drop_salvage",特殊,10000,,,,3,6,9,15,com.fs.starfarer.api.impl.hullmods.NeuralIntegrator,"用于自主无人舰的增强版神经接口，通过链接直接控制无人舰的所有系统，可以与你的旗舰连接起来，使它们均可 %s。但诸如提高武器备弹量之类需在战斗前更改舰船状态的技能效果将不在另一艘舰船上起作用。
 
-Also enables rapid switching between the linked ships without using a shuttle pod. The transfer is instant if the combined deployment points of the ships are %s or less. The destination ship must not be under the command of an officer or an AI core.
+允许在连接舰船之间快速切换，且无需通过穿梭机转移。如果二者的总部署成本小于或等于 %s，则切换将瞬间完成。切换目标舰船不能由副官或 AI 核心操控。
 
-The complexity of the modifications increases the ship's deployment points and supply cost to recover from deployment by %s.",自动化舰船专用的神经接口。,无论部署点总计为多少，舰船切换总是瞬间完成。,graphics/hullmods/neural_integrator.png
+复杂的改装将提高 %s 舰船部署点与战后恢复所需的补给。",自动化舰船专用的神经接口。,无论部署点总计为多少，舰船切换总是瞬间完成。,graphics/hullmods/neural_integrator.png
 固化护盾转化器,frontemitter,2,,,"shields, defensive, merc, standard",护盾,7000,,,,3,5,8,12,data.hullmods.FrontShieldEmitter,"将全角护盾发生器锁定至正前方并额外获得 %s 的护盾角度。
 
 定向护盾的展开速度是全角护盾的两倍，这也适用于本插件转化而来的定向护盾。",将全盾转换为前盾，并增大护盾面积。,降低 %s 护盾所受伤害。,graphics/hullmods/front_shield_emitter.png
@@ -81,11 +81,11 @@ The complexity of the modifications increases the ship's deployment points and s
 
 因该行动会对相位空间造成严重扭曲，所以每场战斗 (无论敌友) 仅能进行一次这样的操作。",提高相位隐形时的软幅能耗散速率与武器充能速率，还能紧急下潜来规避致命伤害。,,graphics/hullmods/phase_anchor.png
 ,,,,,,,,,,,,,,,,,,,
-强化舱壁,reinforcedhull,0,,,"defensive, merc, standard",防御,2500,TRUE,,,5,10,15,30,data.hullmods.ReinforcedBulkheads,"Increases the ship's hull integrity by %s.
+强化舱壁,reinforcedhull,0,,,"defensive, merc, standard",防御,2500,TRUE,,,5,10,15,30,data.hullmods.ReinforcedBulkheads,"提高舰船 %s 的船体结构值。
 
-If disabled, the ship will not break apart and is almost always recoverable after the battle. Ships recovered after battle start with %s to %s hull integrity and combat readiness.
+当该舰停机时，不会四分五裂且几乎总是可在战后修复。战后打捞修复的舰船，初始船体结构值与战备值 (CR) 为 %s 至 %s。
 
-This effect stacks with other similar bonuses, but the combat readiness can not exceed what it would have been had the ship survived the battle.",提高船体结构值，避免该舰船在停机时碎裂，且几乎总是可在战后被打捞并修复。,,graphics/hullmods/reinforced_bulkheads.png
+该效果可与其他类似的加成叠加，但战备值 (CR) 不会超过舰船在战后存活时应有的数值。",提高船体结构值，避免该舰船在停机时碎裂，且几乎总是可在战后被打捞并修复。,,graphics/hullmods/reinforced_bulkheads.png
 幅散管道扩容,fluxbreakers,2,,,"defensive, merc, standard","特殊, 防御",7000,,,,3,6,9,15,data.hullmods.FluxBreakers,降低 %s 武器、引擎受到的 EMP 损害。并提高 %s 主动排幅速率。,降低受到的 EMP 损害，加快主动排幅速率。,额外提高 %s 的主动排幅速率。,graphics/hullmods/resistant_flux_conduits.png
 安全协议超驰,safetyoverrides,0,,,"special, engines, offensive, merc, no_build_in, standard","特殊, 引擎",2500,TRUE,,,15,30,45,70,data.hullmods.SafetyOverrides,"禁用舰船的安全协议，根据船体级别提高 %s/%s/%s 舰船战斗中的最高航速，也会对应提高加速度。零幅能加速在任何幅能水平下都能生效。幅能耗散将直接提高至 %s 倍 (其他改装的影响也会因此倍增)。
 
@@ -122,9 +122,9 @@ This effect stacks with other similar bonuses, but the combat readiness can not 
 军事化子系统,militarized_subsystems,0,,,"req_spaceport, merc, standard","特殊, 后勤, 需要船坞",6000,TRUE,,,4,8,12,20,com.fs.starfarer.api.impl.hullmods.MilitarizedSubsystems,"移除民用级船体的惩罚，并提高 %s 最大宇宙航速。
 
 提高 %s 最低船员需求。",消除传感器惩罚、提高最大宇宙航速、并增加所需船员数量。,取消本插件导致的额外船员需求。,graphics/hullmods/militarized_subsystems.png
-救援穿梭舱,recovery_shuttles,1,,,"req_spaceport, special, standard","Fighters, Logistics, Requires Dock",4000,,,,3,6,9,15,com.fs.starfarer.api.impl.hullmods.RecoveryShuttles,"Allows up to an extra %s/%s/%s/%s fighter pilots to be recovered after combat, depending on hull size. Not all pilots are guaranteed to be recovered.
+救援穿梭舱,recovery_shuttles,1,,,"req_spaceport, special, standard","战机, 后勤, 需要船坞",4000,,,,3,6,9,15,com.fs.starfarer.api.impl.hullmods.RecoveryShuttles,"允许在战后根据船体级别额外救援 %s/%s/%s/%s 名战机飞行员。无法保证所有飞行员都能被救援。
 
-The ship does not need to be deployed into combat to participate in fighter pilot recovery.",Reduces fleetwide fighter pilot casualties.,Increases number of fighter pilots recovered by %s.,graphics/hullmods/recovery_shuttles.png
+该舰无需被部署参战即可参与战机飞行员的救援。",降低舰队中因战机损失而导致的人员伤亡。,战机飞行员救援数量增加 %s。,graphics/hullmods/recovery_shuttles.png
 恒星防护层,solar_shielding,2,,,"defensive, req_spaceport, merc, standard","防御, 后勤, 需要船坞",5000,,,,3,6,9,15,data.hullmods.SolarShielding,"最早由辛达强权的工程师为应对 Askonia 星系核心区的独特环境而研发。降低 %s 恒星日冕对战备值 (CR) 的影响，对超空间内的风暴也有同样的作用。
 
 战斗中降低 %s 舰船所受到的能量伤害。",降低星冕影响与所受能量武器的伤害。,对恒星日冕和类似危害的防护提高至 %s。,graphics/hullmods/solar_shielding2.png
@@ -147,22 +147,22 @@ The ship does not need to be deployed into combat to participate in fighter pilo
 磁通分流,fluxshunt,,,,,,,,TRUE,,0,0,0,0,data.hullmods.FluxShunt,允许舰船以 %s 的正常耗散速率在护盾开启时耗散硬幅能。,允许舰船在展开护盾时耗散硬幅能。,,graphics/hullmods/flux_shunt.png
 民用级船体,civgrade,,,,,,,,TRUE,,0,0,0,0,data.hullmods.CivGrade,提高 %s 传感器截面，降低 %s 传感器探测强度。,提高传感器截面，降低传感器探测强度。,,graphics/hullmods/civilian_grade.png
 高维护需求,high_maintenance,,,,,,,,TRUE,,0,0,0,0,data.hullmods.HighMaintenance,提高 %s 的每月维护所需补给。,提高维护成本。,,graphics/hullmods/high_maintenance.png
-Low Maintenance,low_maintenance,,,,hide_in_codex,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.LowMaintenance,Reduces the monthly maintenance supply cost by %s.,Reduces maintenance cost.,,graphics/hullmods/low_maintenance.png
-Manual Systems,manual_systems,,,,hide_in_codex,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.ManualSystems,"A number of crew positions are classified as low-skilled, resulting in a reducation of %s to overall crew salary for this ship.",Reduces crew salary.,,graphics/hullmods/manual_systems.png
+低维护需求,low_maintenance,,,,hide_in_codex,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.LowMaintenance,降低 %s 的每月维护所需补给。,降低维护成本。,,graphics/hullmods/low_maintenance.png
+手动控制系统,manual_systems,,,,hide_in_codex,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.ManualSystems,部分船员岗位被归类为低技能岗位，因此该舰船的总体船员薪资减少了 %s。,降低船员薪资。,,graphics/hullmods/manual_systems.png
 能量弹体同调器,coherer,,,,,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.EnergyBoltCoherer,<tooltip created in the script>,提高非光束能量武器的基础射程。,,graphics/hullmods/coherer.png
-权衡设计,design_compromises,,,,,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.DesignCompromises,"The ship's performance suffers from competing design priorities, with multiple bleeding-edge projects integrated too late in the design cycle.
+权衡设计,design_compromises,,,,,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.DesignCompromises,"设计周期中，多个相互冲突的设计取向与仓促上舰的尖端项目被强行妥协，直接影响了舰船的性能表现。
 
-The ship's flux dissipation and capacity, even the nominal base values, are reduced by %s, and the effectiveness of its Temporal Shell system is reduced to %s time flow rate.
+包括基础值在内，舰船的幅能散热与幅能容量下降 %s，时流之壳系统的时间流速也降至 %s。
 
-The range of ballistic weapons is reduced by %s, the rate of fire of missile weapons is reduced by %s, and the flux generation of energy weapons is increased by %s.
+实弹武器射程缩短 %s，导弹武器射速降低 %s，能量武器的幅能产生量增加 %s。
 
-On the plus side, extra nanoforge capacity can be brought online more easily, allowing the installation of a %s despite the ship already having a fighter bay, increasing the number of operational fighter bays to %s.",减少导弹与实弹武器射程，并降低幅能耗散效率 / 幅能容量。,,graphics/hullmods/design_compromises.png
+不过也有可取之处：额外的纳米锻炉产能可以更容易地启用上线。即便舰船本身已配备一个战机甲板，仍能额外加装 %s，从而使甲板总数达到 %s 个。",减少导弹与实弹武器射程，并降低幅能耗散效率 / 幅能容量。,,graphics/hullmods/design_compromises.png
 ,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,
-牵引线缆,tow_cable,,,,hide_in_codex,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.campaign.TowCable,"Improves the maximum burn level of the slowest ship in the fleet by 1. Multiple tugs can not be used to speed up the same ship by more than 1.
+牵引线缆,tow_cable,,,,hide_in_codex,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.campaign.TowCable,"使舰队中最慢舰船的最大宇宙航速提高 1 点。多个拖船不能提高同一艘船的航速。
 
-Cannot be used in combat.",提高另一舰船的最大宇宙航速。,,graphics/hullmods/monofilament_cable.png
+战斗中无效。",提高另一舰船的最大宇宙航速。,,graphics/hullmods/monofilament_cable.png
 驱动场稳定器,drive_field_stabilizer,,,,,,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.DriveFieldStabilizer,"稳定舰队航行时的驱动泡，来提高 %s 的舰队最高航速。多个稳定器的效果可以累加。
 
 但提高 %s 传感器截面。",降低整支舰队的燃料消耗。,,graphics/hullmods/augmented_drive_field.png
@@ -227,7 +227,7 @@ do_not_apply_hullmod_during_autofit","武器, 特殊",30000,,,,6,12,18,30,com.fs
 
 使舰船的船体结构值提高 %s。战斗中船员的损失增加 %s。",舰船会在受到伤害时向后撤退。,饥渴裂隙 为该舰船提供 %s 的治疗量。,graphics/hullmods/shrouded_mantle.png
 渊幕云砧,shrouded_thunderhead,,,渊幕原种,"codex_unlockable, shrouded, no_drop_salvage","武器, 特殊",,,,,5,10,15,25,com.fs.starfarer.api.impl.combat.dweller.ShroudedThunderheadHullmod,<created by script>,该舰船会向其武器最近攻击过的目标发射 裂隙闪电。,,graphics/hullmods/shrouded_thunderhead.png
-渊幕瞳晶,shrouded_lens,,,渊幕原种,"codex_unlockable, shrouded, no_drop_salvage",特殊,,,,,3,6,9,15,com.fs.starfarer.api.impl.combat.dweller.ShroudedLensHullmod,<created by script>,这些瞳晶会自动聚焦于附近目标，并对目标区域造成伤害。,Increases the rate of fire of the Lens by %s.,graphics/hullmods/shrouded_lens.png
+渊幕瞳晶,shrouded_lens,,,渊幕原种,"codex_unlockable, shrouded, no_drop_salvage",特殊,,,,,3,6,9,15,com.fs.starfarer.api.impl.combat.dweller.ShroudedLensHullmod,<created by script>,这些瞳晶会自动聚焦于附近目标，并对目标区域造成伤害。,使瞳晶的武器射速提高 %s。,graphics/hullmods/shrouded_lens.png
 ,,,,,,,,,,,,,,,,,,,
 # ship skin buffs,,,,,,,,,,,,,,,,,,,
 第十四战斗群,fourteenth,,,,,,,,TRUE,,0,0,0,0,data.hullmods.Fourteenth,"霸主 的前身 (人之领 第十四战斗群) 所配备的战舰是现如今研究 人之领 海军 ""决战"" 教条的原始样本。该舰采用大崩塌前的工业技术进行了一系列激进化的结构改装，目的是安装更加厚重的装甲板。提高 %s 点装甲值，降低 %s 的最高航速与机动性。而调整到极佳状态下的能源系统让该舰的幅能耗散和幅能容量相较于标准实例提高 %s。",,,graphics/hullmods/fourteenth.png
@@ -289,9 +289,9 @@ do_not_apply_hullmod_during_autofit","武器, 特殊",30000,,,,6,12,18,30,com.fs
 自动化系统损毁,faulty_auto,,,,"dmod, damage, notAuto, DO_can_not_add",,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.FaultyAutomatedSystems,"提高最低所需船员数量 %s，并降低 %s 战备值 (CR) 上限。
 
 但部署所需补给下降 %s。",提高最低船员需求，并降低战备值 (CR) 上限。,,graphics/hullmods/faulty_automated_systems.png
-武器位损坏,damaged_mounts,,,,"dmod, damage",,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.DamagedWeaponMounts,"Reduces weapon turn rate by %s, increases recoil by %s, and reduces the durability of all weapons by %s.
+武器位损坏,damaged_mounts,,,,"dmod, damage",,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.DamagedWeaponMounts,"降低武器转向速度 %s，提高射击时的后坐力 %s，并降低 %s 武器耐久度。
 
-Supply cost to recover from deployment reduced by %s.",降低武器转向速度且提高后坐力。,,graphics/hullmods/damaged_weapon_mounts.png
+但部署所需补给下降 %s。",降低武器转向速度且提高后坐力。,,graphics/hullmods/damaged_weapon_mounts.png
 维生系统故障,degraded_life_support,,,,"dmod, damage, notAuto, DO_can_not_add",,,,TRUE,,0,0,0,0,com.fs.starfarer.api.impl.hullmods.DegradedLifeSupport,"降低最大载员数量 %s，并降低 %s 战备值 (CR) 上限。
 
 但部署所需补给下降 %s。",降低最大载员数，并降低战备值 (CR) 上限。,,graphics/hullmods/degraded_life_support.png

@@ -5,69 +5,69 @@ PrintDescription 3
 SetShortcut defaultLeave ""ESCAPE""",,defaultLeave:离开,
 defaultLeave,DialogOptionSelected,$option == defaultLeave,DismissDialog,,,
 defaultBack,DialogOptionSelected,$option == defaultBack,FireAll PopulateOptions,,,
-defaultBackConv,DialogOptionSelected,$option == defaultBackConv,FireAll PopulateOptions,"""Okay,"" $heOrShe says.
+defaultBackConv,DialogOptionSelected,$option == defaultBackConv,FireAll PopulateOptions,"""好的，"" $heOrShe说道。
 OR
-$HeOrShe nods.
+$heOrShe点了点头。
 OR
-""Sure,"" $heOrShe says.",,
+""当然，"" $heOrShe说道。",,
 defaultBackConvAristo,DialogOptionSelected,"$option == defaultBackConv
-$voice == aristo",FireAll PopulateOptions,"""Indeed,"" $heOrShe says.
+$voice == aristo",FireAll PopulateOptions,"""确实，"" $heOrShe说道。
 OR
-$HeOrShe nods, quite outwardly collected.
+$HeOrShe点了点头，依旧面不改色。
 OR
-""Quite,"" $heOrShe says.
+""没错，"" $heOrShe说道。
 OR
-$HeOrShe waves $hisOrHer hand placidly. On with it, the gesture suggests, but without a fuss.
+$HeOrShe平静地挥了挥手。这个手势的意思显然是：继续吧，但别大惊小怪了。
 OR
-""Best not tarry long on one subject,"" $heOrShe says. ""Lest it overstay its welcome.""
+""最好别在一个话题上耽搁太久了，"" $heOrShe说道，""毕竟多说无益。""
 OR
-$HeOrShe nods. ""Well then?""",,
+$HeOrShe点点头， ""所以呢？""",,
 defaultBackConvSpacer,DialogOptionSelected,"$option == defaultBackConv
-$voice == spacer",FireAll PopulateOptions,"""Aye,"" $heOrShe says.
+$voice == spacer",FireAll PopulateOptions,"""行，"" $heOrShe说道。
 OR
-""Aye,"" $heOrShe says. ""Channel clear.""",,
+""行，"" $heOrShe说道， ""频道畅通。""",,
 defaultBackConvSoldier,DialogOptionSelected,"$option == defaultBackConv
-$voice == soldier",FireAll PopulateOptions,"""Affirmative,"" $heOrShe says.
+$voice == soldier",FireAll PopulateOptions,"""收到，"" $heOrShe说道。
 OR
-""Understood,"" $heOrShe says.
+""明白，"" $heOrShe说道。
 OR
-$HeOrShe nods.",,
+$HeOrShe点了点头。",,
 defaultBackConvScientist,DialogOptionSelected,"$option == defaultBackConv
-$voice == scientist",FireAll PopulateOptions,"""Affirmative,"" $heOrShe says.
+$voice == scientist",FireAll PopulateOptions,"""收到，"" $heOrShe说道。
 OR
-""What else do you wish to discuss?""
+""还有别的想讨论的吗？""
 OR
-$HeOrShe nods, taking a moment to glance at another display.",,
+$HeOrShe点点头，一边瞥了下另一块显示屏。",,
 defaultBackConvBusiness,DialogOptionSelected,"$option == defaultBackConv
-$voice == business",FireAll PopulateOptions,"""Okay."" $heOrShe says, giving you a skeptical look. ""Perhaps there's a more profitable discussion we could have.""
+$voice == business",FireAll PopulateOptions,"""行吧。"" $heOrShe说着，一边将信将疑地看了你一眼，""也许我们可以谈点更有赚头的话题。""
 OR
-$HeOrShe almost frowns. ""My time isn't cheap, you know.""
+$HeOrShe几乎是皱着眉头说道： ""我的时间可不便宜，你知道吧。""
 OR
-""I could be charging by the minute,"" $heOrShe says to $himOrHerself under $hisOrHer breath.
+""我本来可以按分钟收费的，"" $heOrShe低声自语道。
 OR
-""Sure,"" $heOrShe says, with a hint of skepticism.",,
+""没问题，"" $heOrShe说道，语气里带着一丝怀疑。",,
 defaultBackConvOfficial,DialogOptionSelected,"$option == defaultBackConv
-$voice == official",FireAll PopulateOptions,"""I see,"" $heOrShe says.
+$voice == official",FireAll PopulateOptions,"""我明白了，"" $heOrShe说道。
 OR
-$HeOrShe nods.
+$HeOrShe点了点头
 OR
-$HeOrShe frowns.",,
+$HeOrShe皱起眉头。",,
 defaultBackConvVillain,DialogOptionSelected,"$option == defaultBackConv
-$voice == villain",FireAll PopulateOptions,"""I see,"" $heOrShe says with a warning look.
+$voice == villain",FireAll PopulateOptions,"""我明白了，"" $heOrShe带着警告的神情说道。
 OR
-""As you will,"" $heOrShe says disdainfully.
+""随你便吧，"" $heOrShe轻蔑地说道。
 OR
-$HeOrShe narrows $hisOrHer eyes, watching you.
+$HeOrShe眯起眼睛注视着你。
 OR
-$HeOrShe nods slowly, watching you carefully.",,
+$HeOrShe缓缓点头，一边警惕地观察着你。",,
 defaultBackConvFaithful,DialogOptionSelected,"$option == defaultBackConv
-$voice == faithful",FireAll PopulateOptions,"""As you will,"" $heOrShe says.
+$voice == faithful",FireAll PopulateOptions,"""如你所愿，"" $heOrShe说道。
 OR
-$HeOrShe nods, hands together.",,
+$HeOrShe点了点头，双手合十。",,
 defaultBackConvPather,DialogOptionSelected,"$option == defaultBackConv
-$voice == pather",FireAll PopulateOptions,"""As you will,"" $heOrShe says.
+$voice == pather",FireAll PopulateOptions,"""如你所愿，"" $heOrShe说道。
 OR
-$HeOrShe nods, hands together.",,
+$HeOrShe点了点头，双手合十。",,
 defaultBarReturn,DialogOptionSelected,$option == defaultBarReturn,BarCMD showOptions,,,# Don't use this when returning from a mission pitch
 defaultBarReturnFromConv,DialogOptionSelected,"$option == defaultBarReturn
 $isPerson","EndConversation DO_NOT_FIRE
@@ -260,9 +260,9 @@ FireAll PopulateGateOptions",,,
 ,,,,,,
 ,,,,,,
 # stellar mirror and shade interactions,,,,,,
-stellarMirrorOpenDialog,OpenInteractionDialog,$tag:stellar_mirror,"ShowDefaultVisual
-PrintDescription 1
-FireAll StellarMirrorOptions",,,
+stellarMirrorOpenDialog,OpenInteractionDialog,$tag:stellar_mirror,"EndConversation DO_NOT_FIRE
+ShowDefaultVisual
+BarCMD showOptions",,,
 stellarMirrorLeaveOpt,StellarMirrorOptions,,"SetShortcut stellarMirrorLeave ""ESCAPE""",,stellarMirrorLeave:离开,
 stellarMirrorLeave,DialogOptionSelected,$option == stellarMirrorLeave,DismissDialog,,,
 stellarShadeDialog,OpenInteractionDialog,$tag:stellar_shade,"ShowDefaultVisual
@@ -272,14 +272,14 @@ stellarShadeLeaveOpt,StellarShadeOptions,,"SetShortcut stellarShadeLeave ""ESCAP
 stellarShadeLeave,DialogOptionSelected,$option == stellarShadeLeave,DismissDialog,,,
 ,,,,,,
 # Faction titles,,,,,,
-SetPLtitleA,SetPLtitle,$player.isLeagueMember,"$titlePL = demarchon 0
-$TitlePL = Demarchon 0",,,
-SetPLtitleB,SetPLtitle,,"$titlePL = captain 0
-$TitlePL = Captain 0",,,
-SetHegTitleA,SetHegTitle,$player.fcm_faction == hegemony,"$titleHeg = ""captain-auxiliary"" 0
-$TitleHeg = ""Captain-auxiliary"" 0",,,
-SetHegTitleB,SetHegTitle,,"$titleHeg = captain 0
-$TitleHeg = Captain 0",,,
+SetPLtitleA,SetPLtitle,$player.isLeagueMember,"$titlePL = 统领 0
+$TitlePL = 统领 0",,,
+SetPLtitleB,SetPLtitle,,"$titlePL = 舰长 0
+$TitlePL = 舰长 0",,,
+SetHegTitleA,SetHegTitle,$player.fcm_faction == hegemony,"$titleHeg = ""辅助军舰长"" 0
+$TitleHeg = ""辅助军舰长"" 0",,,
+SetHegTitleB,SetHegTitle,,"$titleHeg = 舰长 0
+$TitleHeg = 舰长 0",,,
 ,,,,,,
 ,,,,,,
 ,,,,,,
@@ -2492,7 +2492,7 @@ $HeOrShe doesn't bother to hide $hisOrHer disappointment.
 OR
 $HeOrShe turns and shouts over one shoulder. ""Stand down! ARC has this one tagged as a 'comrade' so we're not supposed to loot 'em.""
 
-""Sorry about that, cappy,"" the pirate says. ""We'll be on gettin' gone.""",cutCommLink:Cut the comm link,
+""Sorry about that, cappy,"" the pirate says. ""We'll be on gettin' gone.""",cutCommLink:切断通讯链接,
 ,,,,,,
 greetingRogueMinerFriendly,OpenCommLink,"$faction.id == pirates
 $faction.friendlyToPlayer
@@ -44834,10 +44834,10 @@ BlancTalkCryosanctumStart,DialogOptionSelected,"$option == blanc_talkCryosanctum
 ""And although you are not insignificant, captain,"" his tone is magnanimity itself, ""-please take no offense, but I must inquire about your financial situation. We offer something approaching immortality and its price... is dear.""",,
 BlancCryoAccountsA,BlancCryoAccounts,,,,"blanc_cryoAccounts1mSel:""You'll find that I have over a million credits in my accounts."" (share data)",
 BlancCryoAccountsAno,BlancCryoAccounts,$player.credits < 1000000,"SetEnabled blanc_cryoAccounts1mSel false
-SetTooltip blanc_cryoAccounts1mSel ""You don't have enough credits.""",,,
+SetTooltip blanc_cryoAccounts1mSel ""没有足够的星币。""",,,
 BlancCryoAccountsB,BlancCryoAccounts,,,,"blanc_cryoAccounts500kSel:""You'll find that I have over a half million credits in my accounts.""",
 BlancCryoAccountsBno,BlancCryoAccounts,$player.credits < 500000,"SetEnabled blanc_cryoAccounts500kSel false
-SetTooltip blanc_cryoAccounts500kSel ""You don't have enough credits.""",,,
+SetTooltip blanc_cryoAccounts500kSel ""没有足够的星币。""",,,
 BlancCryoAccountsMilLie,BlancCryoAccounts,#$player.credits < 1000000,"SetStoryOption blanc_cryoAccountsMilLieSel 1 blanc_cryoAccountsMilLieSel general ""Fabricated financial data to impress Gallu Blanc, administrator of the Nomios cryosanctum.""",,"blanc_cryoAccountsMilLieSel:""You'll find that I have over a million credits in... various investments."" (fabricate data)",
 BlancCryoAccountsMilLieNoNeed,BlancCryoAccounts,$player.credits > 999999,"SetEnabled blanc_cryoAccountsMilLieSel false
 SetTooltip blanc_cryoAccountsMilLieSel ""You have no need to lie.""",,,
@@ -44878,7 +44878,7 @@ BlancCryoAccountsCsel,DialogOptionSelected,$option == blanc_cryoAccountsCsel,,""
 blanc_cryoAccountsC2:""No, I'd like to discuss it now. So I have something to work toward.""",
 BlancCryoAccountsC2,DialogOptionSelected,$option == blanc_cryoAccountsC2,,"""Your enthusiasm is most compelling, but we always put the client first.""
 
-He produces a pained little smile, like a vacuum-dessicated corpse.",blanc_cryoAccountsC3:Continue,
+He produces a pained little smile, like a vacuum-dessicated corpse.",blanc_cryoAccountsC3:继续,
 BlancCryoAccountsC3,DialogOptionSelected,$option == blanc_cryoAccountsC3,"EndConversation
 ShowDefaultVisual
 FireAll PopulateOptions","""I couldn't waste any more of your valuable time, captain,"" he says. ""I wish you profitable ventures.""

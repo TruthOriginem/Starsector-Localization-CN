@@ -10908,8 +10908,8 @@
     {
         "key": "rules.csv#BFFIstationMedConsultOut$script",
         "original": "FireBest MarketPostDock",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireBest MarketPostDock",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：03375"
     },
     {
@@ -14590,8 +14590,8 @@
     {
         "key": "rules.csv#BlancCryoAccounts1mSel$script",
         "original": "AdjustRepActivePerson FRIENDLY 5\n$option = blanc_cryoAccountsPass 0\nFireBest DialogOptionSelected",
-        "translation": "",
-        "stage": 0,
+        "translation": "AdjustRepActivePerson FRIENDLY 5\n$option = blanc_cryoAccountsPass 0\nFireBest DialogOptionSelected",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：11913"
     },
     {
@@ -14604,8 +14604,8 @@
     {
         "key": "rules.csv#BlancCryoAccounts500kSel$script",
         "original": "AdjustRepActivePerson FRIENDLY 3\n$option = blanc_cryoAccountsPass 0\nFireBest DialogOptionSelected",
-        "translation": "",
-        "stage": 0,
+        "translation": "AdjustRepActivePerson FRIENDLY 3\n$option = blanc_cryoAccountsPass 0\nFireBest DialogOptionSelected",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：11917"
     },
     {
@@ -14618,8 +14618,8 @@
     {
         "key": "rules.csv#BlancCryoAccounts500kSelBut$script",
         "original": "AdjustRepActivePerson FRIENDLY 5\n$option = blanc_cryoAccountsPass 0\nFireBest DialogOptionSelected",
-        "translation": "",
-        "stage": 0,
+        "translation": "AdjustRepActivePerson FRIENDLY 5\n$option = blanc_cryoAccountsPass 0\nFireBest DialogOptionSelected",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：11916"
     },
     {
@@ -14639,8 +14639,8 @@
     {
         "key": "rules.csv#BlancCryoAccountsAno$script",
         "original": "SetEnabled blanc_cryoAccounts1mSel false\nSetTooltip blanc_cryoAccounts1mSel \"You don't have enough credits.\"",
-        "translation": "",
-        "stage": 0,
+        "translation": "SetEnabled blanc_cryoAccounts1mSel false\nSetTooltip blanc_cryoAccounts1mSel \"没有足够的星币。\"",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：11906"
     },
     {
@@ -14653,8 +14653,8 @@
     {
         "key": "rules.csv#BlancCryoAccountsBno$script",
         "original": "SetEnabled blanc_cryoAccounts500kSel false\nSetTooltip blanc_cryoAccounts500kSel \"You don't have enough credits.\"",
-        "translation": "",
-        "stage": 0,
+        "translation": "SetEnabled blanc_cryoAccounts500kSel false\nSetTooltip blanc_cryoAccounts500kSel \"没有足够的星币。\"",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：11908"
     },
     {
@@ -14667,8 +14667,8 @@
     {
         "key": "rules.csv#BlancCryoAccountsC2$options",
         "original": "blanc_cryoAccountsC3:Continue",
-        "translation": "",
-        "stage": 0,
+        "translation": "blanc_cryoAccountsC3:继续",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：11920"
     },
     {
@@ -29241,8 +29241,8 @@
     {
         "key": "rules.csv#LOCRLoffloadNotYet$script",
         "original": "FireBest MarketPostDock",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireBest MarketPostDock",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07551"
     },
     {
@@ -39692,8 +39692,8 @@
     {
         "key": "rules.csv#SDRstandfastIntro3a$script",
         "original": "FireAll PopulateOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll PopulateOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07959"
     },
     {
@@ -39720,8 +39720,8 @@
     {
         "key": "rules.csv#SDRstandfastIntro3c$script",
         "original": "FireAll PopulateOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll PopulateOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：07961"
     },
     {
@@ -40168,29 +40168,29 @@
     {
         "key": "rules.csv#SetHegTitleA$script",
         "original": "$titleHeg = \"captain-auxiliary\" 0\n$TitleHeg = \"Captain-auxiliary\" 0",
-        "translation": "",
-        "stage": 0,
+        "translation": "$titleHeg = \"辅助军舰长\" 0\n$TitleHeg = \"辅助军舰长\" 0",
+        "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00084"
     },
     {
         "key": "rules.csv#SetHegTitleB$script",
         "original": "$titleHeg = captain 0\n$TitleHeg = Captain 0",
-        "translation": "",
-        "stage": 0,
+        "translation": "$titleHeg = 舰长 0\n$TitleHeg = 舰长 0",
+        "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00085"
     },
     {
         "key": "rules.csv#SetPLtitleA$script",
         "original": "$titlePL = demarchon 0\n$TitlePL = Demarchon 0",
-        "translation": "",
-        "stage": 0,
+        "translation": "$titlePL = 统领 0\n$TitlePL = 统领 0",
+        "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00082"
     },
     {
         "key": "rules.csv#SetPLtitleB$script",
         "original": "$titlePL = captain 0\n$TitlePL = Captain 0",
-        "translation": "",
-        "stage": 0,
+        "translation": "$titlePL = 舰长 0\n$TitlePL = 舰长 0",
+        "stage": 2,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00083"
     },
     {
@@ -41211,8 +41211,8 @@
     {
         "key": "rules.csv#TTmarketWeirdModsFakeCutOut$script",
         "original": "FireBest MarketPostDock",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireBest MarketPostDock",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00448"
     },
     {
@@ -46013,8 +46013,8 @@
     {
         "key": "rules.csv#abyssalLight_dwellerContSelJuv$script",
         "original": "DwellerCMD juvenileFleet",
-        "translation": "",
-        "stage": 0,
+        "translation": "DwellerCMD juvenileFleet",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00106"
     },
     {
@@ -47063,8 +47063,8 @@
     {
         "key": "rules.csv#aiCores_turnInResponsePath$script",
         "original": "FireAll PopulateOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll PopulateOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：03843"
     },
     {
@@ -49856,8 +49856,8 @@
     {
         "key": "rules.csv#bellamyAskKanta2a$script",
         "original": "FireAll PopulateOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll PopulateOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：08304"
     },
     {
@@ -54119,169 +54119,169 @@
     {
         "key": "rules.csv#defaultBack$script",
         "original": "FireAll PopulateOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll PopulateOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00004"
     },
     {
         "key": "rules.csv#defaultBackConv$script",
         "original": "FireAll PopulateOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll PopulateOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00005"
     },
     {
         "key": "rules.csv#defaultBackConv$text",
         "original": "\"Okay,\" $heOrShe says.\nOR\n$HeOrShe nods.\nOR\n\"Sure,\" $heOrShe says.",
-        "translation": "",
-        "stage": 0,
+        "translation": "\"好的，\" $heOrShe说道。\nOR\n$heOrShe点了点头。\nOR\n\"当然，\" $heOrShe说道。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00005"
     },
     {
         "key": "rules.csv#defaultBackConvAristo$script",
         "original": "FireAll PopulateOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll PopulateOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00006"
     },
     {
         "key": "rules.csv#defaultBackConvAristo$text",
         "original": "\"Indeed,\" $heOrShe says.\nOR\n$HeOrShe nods, quite outwardly collected.\nOR\n\"Quite,\" $heOrShe says.\nOR\n$HeOrShe waves $hisOrHer hand placidly. On with it, the gesture suggests, but without a fuss.\nOR\n\"Best not tarry long on one subject,\" $heOrShe says. \"Lest it overstay its welcome.\"\nOR\n$HeOrShe nods. \"Well then?\"",
-        "translation": "",
-        "stage": 0,
+        "translation": "\"确实，\" $heOrShe说道。\nOR\n$HeOrShe点了点头，依旧面不改色。\nOR\n\"没错，\" $heOrShe说道。\nOR\n$HeOrShe平静地挥了挥手。这个手势的意思显然是：继续吧，但别大惊小怪了。\nOR\n\"最好别在一个话题上耽搁太久了，\" $heOrShe说道，\"毕竟多说无益。\"\nOR\n$HeOrShe点点头， \"所以呢？\"",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00006"
     },
     {
         "key": "rules.csv#defaultBackConvBusiness$script",
         "original": "FireAll PopulateOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll PopulateOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00010"
     },
     {
         "key": "rules.csv#defaultBackConvBusiness$text",
         "original": "\"Okay.\" $heOrShe says, giving you a skeptical look. \"Perhaps there's a more profitable discussion we could have.\"\nOR\n$HeOrShe almost frowns. \"My time isn't cheap, you know.\"\nOR\n\"I could be charging by the minute,\" $heOrShe says to $himOrHerself under $hisOrHer breath.\nOR\n\"Sure,\" $heOrShe says, with a hint of skepticism.",
-        "translation": "",
-        "stage": 0,
+        "translation": "\"行吧。\" $heOrShe说着，一边将信将疑地看了你一眼，\"也许我们可以谈点更有赚头的话题。\"\nOR\n$HeOrShe几乎是皱着眉头说道： \"我的时间可不便宜，你知道吧。\"\nOR\n\"我本来可以按分钟收费的，\" $heOrShe低声自语道。\nOR\n\"没问题，\" $heOrShe说道，语气里带着一丝怀疑。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00010"
     },
     {
         "key": "rules.csv#defaultBackConvFaithful$script",
         "original": "FireAll PopulateOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll PopulateOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00013"
     },
     {
         "key": "rules.csv#defaultBackConvFaithful$text",
         "original": "\"As you will,\" $heOrShe says.\nOR\n$HeOrShe nods, hands together.",
-        "translation": "",
-        "stage": 0,
+        "translation": "\"如你所愿，\" $heOrShe说道。\nOR\n$HeOrShe点了点头，双手合十。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00013"
     },
     {
         "key": "rules.csv#defaultBackConvOfficial$script",
         "original": "FireAll PopulateOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll PopulateOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00011"
     },
     {
         "key": "rules.csv#defaultBackConvOfficial$text",
         "original": "\"I see,\" $heOrShe says.\nOR\n$HeOrShe nods.\nOR\n$HeOrShe frowns.",
-        "translation": "",
-        "stage": 0,
+        "translation": "\"我明白了，\" $heOrShe说道。\nOR\n$HeOrShe点了点头\nOR\n$HeOrShe皱起眉头。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00011"
     },
     {
         "key": "rules.csv#defaultBackConvPather$script",
         "original": "FireAll PopulateOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll PopulateOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00014"
     },
     {
         "key": "rules.csv#defaultBackConvPather$text",
         "original": "\"As you will,\" $heOrShe says.\nOR\n$HeOrShe nods, hands together.",
-        "translation": "",
-        "stage": 0,
+        "translation": "\"如你所愿，\" $heOrShe说道。\nOR\n$HeOrShe点了点头，双手合十。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00014"
     },
     {
         "key": "rules.csv#defaultBackConvScientist$script",
         "original": "FireAll PopulateOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll PopulateOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00009"
     },
     {
         "key": "rules.csv#defaultBackConvScientist$text",
         "original": "\"Affirmative,\" $heOrShe says.\nOR\n\"What else do you wish to discuss?\"\nOR\n$HeOrShe nods, taking a moment to glance at another display.",
-        "translation": "",
-        "stage": 0,
+        "translation": "\"收到，\" $heOrShe说道。\nOR\n\"还有别的想讨论的吗？\"\nOR\n$HeOrShe点点头，一边瞥了下另一块显示屏。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00009"
     },
     {
         "key": "rules.csv#defaultBackConvSoldier$script",
         "original": "FireAll PopulateOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll PopulateOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00008"
     },
     {
         "key": "rules.csv#defaultBackConvSoldier$text",
         "original": "\"Affirmative,\" $heOrShe says.\nOR\n\"Understood,\" $heOrShe says.\nOR\n$HeOrShe nods.",
-        "translation": "",
-        "stage": 0,
+        "translation": "\"收到，\" $heOrShe说道。\nOR\n\"明白，\" $heOrShe说道。\nOR\n$HeOrShe点了点头。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00008"
     },
     {
         "key": "rules.csv#defaultBackConvSpacer$script",
         "original": "FireAll PopulateOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll PopulateOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00007"
     },
     {
         "key": "rules.csv#defaultBackConvSpacer$text",
         "original": "\"Aye,\" $heOrShe says.\nOR\n\"Aye,\" $heOrShe says. \"Channel clear.\"",
-        "translation": "",
-        "stage": 0,
+        "translation": "\"行，\" $heOrShe说道。\nOR\n\"行，\" $heOrShe说道， \"频道畅通。\"",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00007"
     },
     {
         "key": "rules.csv#defaultBackConvVillain$script",
         "original": "FireAll PopulateOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll PopulateOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00012"
     },
     {
         "key": "rules.csv#defaultBackConvVillain$text",
         "original": "\"I see,\" $heOrShe says with a warning look.\nOR\n\"As you will,\" $heOrShe says disdainfully.\nOR\n$HeOrShe narrows $hisOrHer eyes, watching you.\nOR\n$HeOrShe nods slowly, watching you carefully.",
-        "translation": "",
-        "stage": 0,
+        "translation": "\"我明白了，\" $heOrShe带着警告的神情说道。\nOR\n\"随你便吧，\" $heOrShe轻蔑地说道。\nOR\n$HeOrShe眯起眼睛注视着你。\nOR\n$HeOrShe缓缓点头，一边警惕地观察着你。",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00012"
     },
     {
         "key": "rules.csv#defaultBarLeave$script",
         "original": "BarCMD leaveBar",
-        "translation": "",
-        "stage": 0,
+        "translation": "BarCMD leaveBar",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00017"
     },
     {
         "key": "rules.csv#defaultBarReturn$script",
         "original": "BarCMD showOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "BarCMD showOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00015"
     },
     {
         "key": "rules.csv#defaultBarReturnFromConv$script",
         "original": "EndConversation DO_NOT_FIRE\nShowDefaultVisual\nBarCMD showOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "EndConversation DO_NOT_FIRE\nShowDefaultVisual\nBarCMD showOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00016"
     },
     {
@@ -87586,8 +87586,8 @@
     {
         "key": "rules.csv#gaVIPWorkingForKanta2$script",
         "original": "MakeOtherFleetNonHostile gaVIP true\nMakeOtherFleetAvoidContact true\nMakeOtherFleetAllowDisengage true",
-        "translation": "",
-        "stage": 0,
+        "translation": "MakeOtherFleetNonHostile gaVIP true\nMakeOtherFleetAvoidContact true\nMakeOtherFleetAllowDisengage true",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00629"
     },
     {
@@ -88531,8 +88531,8 @@
     {
         "key": "rules.csv#greetingDefaultInfamous$script",
         "original": "AdjustRepActivePerson INHOSPITABLE -5\n$menuState = fleetConvMain 0\nFireAll PopulateOptions\n$ignorePlayerCommRequests = true 1\n#$recognizedAsInfamous",
-        "translation": "",
-        "stage": 0,
+        "translation": "AdjustRepActivePerson INHOSPITABLE -5\n$menuState = fleetConvMain 0\nFireAll PopulateOptions\n$ignorePlayerCommRequests = true 1\n#$recognizedAsInfamous",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00554"
     },
     {
@@ -89525,8 +89525,8 @@
     {
         "key": "rules.csv#greetingsPirateAskoniaARC$script",
         "original": "MakeOtherFleetNonHostile\nMakeOtherFleetNonAggressive\nMakeOtherFleetAllowDisengage true\nunset $entity.cfai_makeHostile_sdtu",
-        "translation": "",
-        "stage": 0,
+        "translation": "MakeOtherFleetNonHostile\nMakeOtherFleetNonAggressive\nMakeOtherFleetAllowDisengage true\nunset $entity.cfai_makeHostile_sdtu",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00636"
     },
     {
@@ -89539,8 +89539,8 @@
     {
         "key": "rules.csv#greetingsPirateAskoniaARC2$options",
         "original": "cutCommLink:Cut the comm link",
-        "translation": "",
-        "stage": 0,
+        "translation": "cutCommLink:切断通讯链接",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00637"
     },
     {
@@ -109398,8 +109398,8 @@
     {
         "key": "rules.csv#oc_endOfficerConvContSel$script",
         "original": "FireBest MarketPostDock",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireBest MarketPostDock",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：04152"
     },
     {
@@ -115999,8 +115999,8 @@
     {
         "key": "rules.csv#relLevelCooperativeDiktatAchilles$script",
         "original": "FireAll RelLevelMoreDescription",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll RelLevelMoreDescription",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00741"
     },
     {
@@ -116139,8 +116139,8 @@
     {
         "key": "rules.csv#relLevelFavorableDiktatAchilles$script",
         "original": "FireAll RelLevelMoreDescription",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll RelLevelMoreDescription",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00744"
     },
     {
@@ -116272,8 +116272,8 @@
     {
         "key": "rules.csv#relLevelFriendlyDiktatAchilles$script",
         "original": "FireAll RelLevelMoreDescription",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll RelLevelMoreDescription",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00742"
     },
     {
@@ -116412,8 +116412,8 @@
     {
         "key": "rules.csv#relLevelHostileDiktatAchilles$script",
         "original": "FireAll RelLevelMoreDescription",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll RelLevelMoreDescription",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00748"
     },
     {
@@ -116566,8 +116566,8 @@
     {
         "key": "rules.csv#relLevelInhospitableDiktatAchilles$script",
         "original": "FireAll RelLevelMoreDescription",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll RelLevelMoreDescription",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00747"
     },
     {
@@ -116713,8 +116713,8 @@
     {
         "key": "rules.csv#relLevelNeutralDiktatAchilles$script",
         "original": "FireAll RelLevelMoreDescription",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll RelLevelMoreDescription",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00745"
     },
     {
@@ -116944,8 +116944,8 @@
     {
         "key": "rules.csv#relLevelSuspiciousDiktatAchilles$script",
         "original": "FireAll RelLevelMoreDescription",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll RelLevelMoreDescription",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00746"
     },
     {
@@ -117084,8 +117084,8 @@
     {
         "key": "rules.csv#relLevelVengefulDiktatAchilles$script",
         "original": "FireAll RelLevelMoreDescription",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll RelLevelMoreDescription",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00749"
     },
     {
@@ -117231,8 +117231,8 @@
     {
         "key": "rules.csv#relLevelWelcomingDiktatAchilles$script",
         "original": "FireAll RelLevelMoreDescription",
-        "translation": "",
-        "stage": 0,
+        "translation": "FireAll RelLevelMoreDescription",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00743"
     },
     {
@@ -132995,22 +132995,22 @@
     {
         "key": "rules.csv#stellarMirrorLeaveOpt$script",
         "original": "SetShortcut stellarMirrorLeave \"ESCAPE\"",
-        "translation": "",
-        "stage": 0,
+        "translation": "SetShortcut stellarMirrorLeave \"ESCAPE\"",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00075"
     },
     {
         "key": "rules.csv#stellarMirrorOpenDialog$script",
         "original": "ShowDefaultVisual\nPrintDescription 1\nFireAll StellarMirrorOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "EndConversation DO_NOT_FIRE\nShowDefaultVisual\nBarCMD showOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00074"
     },
     {
         "key": "rules.csv#stellarShadeDialog$script",
         "original": "ShowDefaultVisual\nPrintDescription 1\nFireAll StellarShadeOptions",
-        "translation": "",
-        "stage": 0,
+        "translation": "ShowDefaultVisual\nPrintDescription 1\nFireAll StellarShadeOptions",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00077"
     },
     {
@@ -133030,8 +133030,8 @@
     {
         "key": "rules.csv#stellarShadeLeaveOpt$script",
         "original": "SetShortcut stellarShadeLeave \"ESCAPE\"",
-        "translation": "",
-        "stage": 0,
+        "translation": "SetShortcut stellarShadeLeave \"ESCAPE\"",
+        "stage": 1,
         "context": "版本：0.98.5a-RC10/v3\n文件：rules.csv\n行：00078"
     },
     {
