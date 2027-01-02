@@ -8,7 +8,12 @@ from http.client import HTTPException, HTTPSConnection
 from pathlib import Path
 from urllib.parse import urlencode
 
-from para_tranz.config import CONTEXT_HEADER, MAX_STRING_KEY_LENGTH, PROJECTS
+from para_tranz.config import (
+    CONTEXT_HEADER,
+    MAX_STRING_KEY_LENGTH,
+    PROJECTS,
+    require_sort_key,
+)
 from para_tranz.values import VALID_STAGES
 from ss_tool import review_groups
 from ss_tool.files import collect_files, unique_members
@@ -206,6 +211,7 @@ def _local_target(repo, operation, file, key, original, project):
         or target['translation'] != ''
     ):
         raise ValueError('只允许补充原文一致且包含当前版本头的状态 0 空译词条')
+    require_sort_key(target['context'])
     groups = review_groups.file_index(repo, file, keys)
     target['context'] = review_groups.render(
         target['context'], groups.get(key), project

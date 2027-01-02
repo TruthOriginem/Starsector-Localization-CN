@@ -8,21 +8,20 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlencode
 
-from para_tranz.config import DEFAULT_PROJECT, PROJECTS, text_context
+from para_tranz.config import (
+    DEFAULT_PROJECT,
+    GROUP_DESCRIPTION,
+    PROJECTS,
+    require_sort_key,
+    split_navigation,
+    text_context,
+)
 from para_tranz.jar_loader import v3_snapshot
 from ss_tool import text_rules
 from ss_tool.paths import REPO_ROOT, RepoPaths
 
 _JARS = {'starfarer.api.jar': 'api', 'starfarer_obf.jar': 'obf'}
 _REGISTER = RepoPaths(REPO_ROOT).review_groups
-_DESCRIPTION = r'[A-Za-z0-9][A-Za-z0-9_:-]*'
-# 整行替换，兼容演练项目中按描述检索的旧链接。人工附注原样保留。
-_LINK = r'<a href="/projects/[0-9]+/strings\?context='
-_LINE = re.compile(
-    rf'\r?\n(?:关联词条组：{_LINK}%3E([0-9]{{5}})%3C%2Fa%3E" target="_blank">\1'
-    rf'|联审组：\[RG:{_DESCRIPTION}\] {_LINK}%5BRG%3A[A-Za-z0-9_%:-]+%5D" '
-    r'target="_blank">查看本组词条)</a>(?=\r?\n|\Z)'
-)
 
 
 @cache
@@ -36,7 +35,10 @@ def registry(path: Path = _REGISTER) -> dict[str, str]:
             number, _, description = line.rstrip('\n').partition('\t')
             if number != f'{n:05d}' or n > 99999:
                 raise ValueError(f'{path}:{n + 1}: 关联词条组编号应为 {n:05d}')
-            if not re.fullmatch(_DESCRIPTION, description) or description in result:
+            if (
+                not re.fullmatch(GROUP_DESCRIPTION, description)
+                or description in result
+            ):
                 raise ValueError(f'{path}:{n + 1}: 描述无效或重复：{description!r}')
             result[description] = number
     return result
@@ -51,7 +53,7 @@ def group_id(description: str) -> str:
 
 def render(text: str, group: str | None, project: int = DEFAULT_PROJECT) -> str:
     """旧快照是纯文本，新快照已转义。只保留本工具产生的三种实体。"""
-    plain = _LINE.sub('', text)
+    plain, _ = split_navigation(text)
     plain = plain.replace('&lt;', '<').replace('&gt;', '>').replace('&amp;', '&')
     result = escape(plain, quote=False)
     if group is None:
@@ -77,8 +79,15 @@ def _index(groups: Mapping[str, Iterable[str]]) -> dict[str, str]:
 TEXT_INDEX = {file: _index(groups) for file, groups in text_rules.REVIEW_GROUPS.items()}
 
 
-def render_text(file: str, key: str, text: str, project: int) -> str:
-    return render(text_context(text), TEXT_INDEX.get(file, {}).get(key), project)
+def render_text(
+    file: str, key: str, text: str, project: int, *, source: str | None = None
+) -> str:
+    order = require_sort_key(source) if source is not None else ''
+    return render(
+        text_context(text or source or '', order),
+        TEXT_INDEX.get(file, {}).get(key),
+        project,
+    )
 
 
 def jar_index(repo: Path, jar: str, keys: set[str]) -> dict[str, str]:

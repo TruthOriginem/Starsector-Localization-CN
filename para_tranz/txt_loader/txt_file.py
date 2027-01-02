@@ -8,8 +8,9 @@ from typing import List, Optional, Union
 
 from para_tranz.config import (
     CONTEXT_HEADER,
-    EXPORTED_STRING_CONTEXT_PREFIX,
     IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS,
+    sort_path,
+    text_context,
 )
 from para_tranz.utils.util import (
     DataFile,
@@ -52,7 +53,7 @@ class TxtFile(DataFile):
         return str(self.path).replace('\\', '/')
 
     def _context(self) -> str:
-        return f'{EXPORTED_STRING_CONTEXT_PREFIX}源文件：{self.path}'
+        return text_context(f'源文件：{self.path}', f'txt {sort_path(self.path)}')
 
     def get_strings(self) -> List[String]:
         if self._original_text is None:

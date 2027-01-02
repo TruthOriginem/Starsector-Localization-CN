@@ -1,13 +1,15 @@
 import re
 from ast import literal_eval
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Dict, List, Set, Tuple, Union
+from typing import Dict, List, Tuple, Union
 
 from para_tranz.config import (
     CONTEXT_HEADER,
-    EXPORTED_STRING_CONTEXT_PREFIX,
     IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS,
     REMOVE_TRANSLATION_WHEN_ORIGINAL_IS_EMPTY,
+    sort_path,
+    text_context,
 )
 from para_tranz.csv_loader import csv_preserve
 from para_tranz.csv_loader.csv_util import (
@@ -36,7 +38,7 @@ class CsvFile(DataFile):
         self,
         path: Path,
         id_column_name: Union[str, List[str]],
-        text_column_names: Set[str],
+        text_column_names: Sequence[str],
         original_path: Path,
         translation_path: Path,
         type: str = 'csv',
@@ -47,7 +49,9 @@ class CsvFile(DataFile):
         self.id_column_name: Union[str, List[str]] = (
             id_column_name  # 作为id的列名，可能为多个
         )
-        self.text_column_names: Set[str] = text_column_names  # 包含要翻译文本的列名
+        self.text_column_names = list(text_column_names)
+        if len(set(text_column_names)) != len(text_column_names):
+            raise ValueError(f'{path} 文字列重复')
 
         self.column_names: List[str] = []
 
@@ -63,14 +67,16 @@ class CsvFile(DataFile):
     # 将数据转换为 ParaTranz 词条数据对象
     def get_strings(self) -> List[String]:
         strings = []
+        lines = {id(row): n for n, row in enumerate(self.original_data, 1)}
         for row_id, row in self.original_id_data.items():
             # 只导出id不为空且没有被注释行内的词条
             first_column = row[list(row.keys())[0]]
             if not any(row_id) or first_column.startswith('#'):
                 continue
 
-            context = self.generate_row_context(row)
-            for col in self.text_column_names:
+            line = lines[id(row)]
+            for column, col in enumerate(self.text_column_names, 1):
+                context = self.generate_row_context(line, column)
                 key = self.generate_string_key(row_id, col)
                 original = row[col]
                 translation = ''
@@ -407,10 +413,8 @@ class CsvFile(DataFile):
             data.append(row)
         return columns, data, id_data
 
-    # 根据行ID，生成该行的词条上下文内容，用于辅助翻译
-    def generate_row_context(self, row: dict) -> str:
-        row_num = self.original_data.index(row)
-        return (
-            f'{EXPORTED_STRING_CONTEXT_PREFIX}文件：{self.path.name}\n'
-            f'行：{str(row_num + 1).zfill(5)}'
+    def generate_row_context(self, line: int, column: int) -> str:
+        return text_context(
+            f'文件：{self.path.name}\n行：{line:05d}',
+            f'csv {sort_path(self.path, stem=True)}.{line:05d}.{column:02d}',
         )

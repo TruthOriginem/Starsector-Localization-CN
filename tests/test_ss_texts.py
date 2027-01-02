@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from para_tranz.config import CONTEXT_HEADER, require_sort_key
 from para_tranz.utils.util import DataFile
 from ss_tool.paths import RepoPaths
 from ss_tool.snapshots import check_snapshot
@@ -15,6 +16,13 @@ from ss_tool.texts import (
     text_inputs,
 )
 from tests.fixtures import copy_exclusions
+
+_SORT = {
+    'data/test.json': 'csv test.00001.01',
+    'combined.json': 'json test.json$.name',
+    'text.json': 'txt test.txt',
+    'data/Code.json': 'java code.0000',
+}
 
 
 class TextsTest(unittest.TestCase):
@@ -123,7 +131,11 @@ class TextsTest(unittest.TestCase):
             entry = json.loads(path.read_text(encoding='utf-8'))[0]
             self.assertEqual(
                 (entry['translation'], entry['stage'], entry['context']),
-                ('你好', 0, '版本：0.98.5a-RC10/v3\n保留备注'),
+                (
+                    '你好',
+                    0,
+                    f'{CONTEXT_HEADER}\n排序键：{_SORT[path.relative_to(out).as_posix()]}\n保留备注',
+                ),
             )
 
     def test_stock_quotes_survive_fallback_but_translated_quotes_are_rejected(self):
@@ -174,7 +186,10 @@ class TextsTest(unittest.TestCase):
                             entry.update(
                                 translation=translation,
                                 stage=stage,
-                                context='版本：0.98.5a-RC10/v3\n备注',
+                                context=CONTEXT_HEADER
+                                + '\n排序键：'
+                                + _SORT[path.relative_to(self.snapshot).as_posix()]
+                                + '\n备注',
                             )
                         path.write_text(
                             json.dumps(entries, ensure_ascii=False), encoding='utf-8'
@@ -221,12 +236,16 @@ class TextsTest(unittest.TestCase):
         expected = {}
         for path in self.snapshot.rglob('*.json'):
             (row,) = json.loads(path.read_text(encoding='utf-8'))
-            first, source = row['context'].split('\n', 1)
+            first, order, source = row['context'].split('\n', 2)
+            self.assertEqual(
+                require_sort_key(row['context']),
+                _SORT[path.relative_to(self.snapshot).as_posix()],
+            )
             self.assertEqual(first, header)
             tail = '\r\n' + source + '\n备注：保留下一行\n版本：0.98-RC8 词条格式：v2'
             row['context'] = '版本：0.98.5a-RC10 词条格式：v2' + tail
             path.write_text(json.dumps([row]), encoding='utf-8')
-            expected[path.relative_to(self.snapshot)] = header + tail
+            expected[path.relative_to(self.snapshot)] = header + '\r\n' + order + tail
         render_texts(self.repo, self.game, self.snapshot, self.dest)
         out = self.root / 'export'
         export_texts(self.repo, self.game, self.snapshot, self.dest, out)
@@ -244,9 +263,32 @@ class TextsTest(unittest.TestCase):
         out = self.root / 'export'
         export_texts(self.repo, self.game, snapshot, self.loc, out)
         (actual,) = json.loads((out / 'text.json').read_text(encoding='utf-8'))
-        self.assertEqual(actual, dict(row, context='版本：0.98.5a-RC10/v3\n独立备注'))
+        self.assertEqual(
+            actual,
+            dict(row, context=CONTEXT_HEADER + '\n排序键：txt test.txt\n独立备注'),
+        )
         with self.assertRaisesRegex(ValueError, '词条快照'):
             export_texts(self.repo, self.game, snapshot, self.loc, snapshot)
+
+    def test_staged_refresh_and_export_preserve_raw_newlines(self):
+        path = self.snapshot / 'data/test.json'
+        (row,) = json.loads(path.read_bytes())
+        row.update(
+            translation=r'甲\n\n乙',
+            stage=1,
+            id=7,
+            context=CONTEXT_HEADER + '\r\n排序键：csv test.00002.02\r\n备注',
+        )
+        path.write_text(json.dumps([row]), encoding='utf-8')
+        render_texts(
+            self.repo, self.game, self.snapshot, self.dest, refresh_project=3489
+        )
+        row['context'] = CONTEXT_HEADER + '\r\n排序键：csv test.00001.01\r\n备注'
+        self.assertEqual(json.loads(path.read_bytes()), [row])
+        out = self.root / 'export'
+        export_texts(self.repo, self.game, self.snapshot, self.dest, out)
+        row.pop('id')
+        self.assertEqual(json.loads((out / 'data/test.json').read_bytes()), [row])
 
     def test_export_rejects_snapshot_drift(self):
         path = self.snapshot / 'text.json'

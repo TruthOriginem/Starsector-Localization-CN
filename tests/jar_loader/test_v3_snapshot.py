@@ -227,6 +227,7 @@ class SnapshotTest(unittest.TestCase):
         expected = _row(original, '', 0)
         expected['context'] = (
             f'版本：{_VERSION}/v3\n'
+            '排序键：obf d142d5.78b93d.0000.0000.6a1244:0122\n'
             '中间名：starfarer_obf.class_000551#method_000914\n'
             '原始名：com.fs.starfarer.ui.newui.FleetMemberRecoveryDialog.addToList'
         )
@@ -311,9 +312,12 @@ class SnapshotTest(unittest.TestCase):
             expected = self.writes.read_bytes()
             refresh()
             once = self.snapshot.read_bytes()
+            refreshed = header.replace(
+                '/v3\n', '/v3\n排序键：obf 6ca5ca.559aea.0001.0000.c8d98d:0122\n'
+            )
             extra = '\n' + old if '人工注释' in old else ''
             self.assertEqual(
-                json.loads(once), [row | {'context': header + extra + note}]
+                json.loads(once), [row | {'context': refreshed + extra + note}]
             )
             refresh()
             self.assertEqual(self.snapshot.read_bytes(), once)

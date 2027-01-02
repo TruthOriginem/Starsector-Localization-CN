@@ -22,10 +22,12 @@
 from __future__ import annotations
 
 import copy
+import re
 from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 
-from para_tranz.jar_loader.v3_context import merge_context
+from para_tranz.config import merge_notes, split_header, split_navigation
+from para_tranz.jar_loader.v3_context import merge_context as merge_jar_context
 from para_tranz.values import VALID_STAGES, is_intentional_empty
 
 VALID_OPS: frozenset[str] = frozenset({'add', 'update', 'rename', 'retire'})
@@ -162,7 +164,7 @@ def _validate_current_rows(
             raise ValueError(f'current 存在重复 key：{key!r}')
         _require_str(row.get('original'), f'current[{index}].original')
         if 'context' in row:
-            _require_str(row['context'], f'current[{index}].context')
+            split_header(_require_str(row['context'], f'current[{index}].context'))
         item: dict[str, Any] = {
             'key': key,
             'original': row['original'],
@@ -252,6 +254,39 @@ def _normalize_questions(
     return normalized
 
 
+_SOURCE = re.compile(
+    r'\r?\n(?:文件：[^\r\n]+\.csv\r?\n行：[0-9]{5}'
+    r'|源文件：[^\r\n]+\.txt'
+    r'|源文件：[^\r\n]+\r?\n数据路径：\$[^\r\n]+(?:\r?\n（词条内容为json key值）)?'
+    r'|文件：[^\r\n]+\.java\r?\n源码序号：[0-9]+(?:\r?\n同值序号：[0-9]+)?'
+    r'\r?\n原始数据："[^\r\n]*"\r?\n译文数据："[^\r\n]*")(?=\r?\n|\Z)'
+)
+
+
+def _text_parts(text: str) -> tuple[str, str]:
+    version, _, body = split_header(text)
+    if not version:
+        return '', '\n' + text if text else ''
+    source = _SOURCE.match(body)
+    notes = body[source.end() :] if source else body
+    return text[: len(text) - len(notes)], notes
+
+
+def merge_context(key: str, current: str, previous: Mapping[str, Any]) -> str:
+    """只采用目标定义中的机器头和导航；双方的人工附注按整行合并。"""
+    current, link = split_navigation(current)
+    old, _ = split_navigation(previous.get('context', ''))
+    if key.partition('#')[0].endswith('.jar'):
+        merged = merge_jar_context(key, current, dict(previous, context=old))
+    else:
+        header, notes = _text_parts(current)
+        if not header:
+            return current + link
+        previous_header, prior = _text_parts(old)
+        merged = merge_notes(header, prior, notes, previous_header=previous_header)
+    return merged + link
+
+
 def _build_matched_after(
     old_row: Mapping[str, Any],
     cur_row: Mapping[str, Any],
@@ -285,12 +320,14 @@ def _build_matched_after(
         after['stage'] = 0
     elif question_note is not None:
         after['stage'] = 2
+        base_context, link = split_navigation(base_context or '')
         note_line = f'{QUESTION_CONTEXT_PREFIX}{question_note}'
         if not base_context:
             base_context = note_line
         elif note_line not in base_context.splitlines():
             separator = '' if base_context.endswith('\n') else '\n'
             base_context += separator + note_line
+        base_context += link
 
     if base_context is not None:
         after['context'] = base_context

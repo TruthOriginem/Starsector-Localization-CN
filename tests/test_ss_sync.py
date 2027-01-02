@@ -149,7 +149,15 @@ class SyncTests(unittest.TestCase):
         def _default_validate(repo: Path, snapshot: Path, work: Path) -> None:
             calls.append(('validate_jars', repo, snapshot, work, list(work.iterdir())))
 
-        def _default_render(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
+        def _default_render(
+            repo: Path,
+            game: Path,
+            snapshot: Path,
+            dest: Path,
+            *,
+            refresh_project: int,
+        ) -> None:
+            self.assertIn(refresh_project, (3489, 21794))
             calls.append(
                 ('render_texts', repo, game, snapshot, dest, list(dest.iterdir()))
             )
@@ -729,7 +737,8 @@ class SyncTests(unittest.TestCase):
                 'key': 'abilities.csv#burn$name',
                 'original': 'Emergency Burn',
                 'context': (
-                    '版本：0.98.5a-RC10 词条格式：v2\n文件：abilities.csv\n行：00004'
+                    '版本：0.98.5a-RC10/v3\n排序键：csv campaign/abilities.00004.01\n'
+                    '文件：abilities.csv\n行：00004'
                 ),
             },
         ]
@@ -864,7 +873,8 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(synced_csv[0]['translation'], '紧急推进')
         self.assertEqual(
             synced_csv[0]['context'],
-            '版本：0.98.5a-RC10/v3\n文件：abilities.csv\n行：00004',
+            '版本：0.98.5a-RC10/v3\n排序键：csv campaign/abilities.00004.01\n'
+            '文件：abilities.csv\n行：00004',
         )
 
         # 同步产物同样可直接通过 migration.export_active 完整性校验
@@ -994,7 +1004,14 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(_read_tree(self.snapshot), before_out)
         self.assertEqual(_read_tree(self.repo / 'localization'), before_loc)
 
-        def boom_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
+        def boom_texts(
+            repo: Path,
+            game: Path,
+            snapshot: Path,
+            dest: Path,
+            *,
+            refresh_project: int,
+        ) -> None:
             out = dest / 'data' / 'campaign' / 'abilities.csv'
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text('half written', encoding='utf-8')

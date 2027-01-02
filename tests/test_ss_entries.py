@@ -64,7 +64,7 @@ class EntriesTest(unittest.TestCase):
             original='A new item',
             stage=0,
             translation='',
-            context=CONTEXT_HEADER + '\n操作说明',
+            context=CONTEXT_HEADER + '\n排序键：json test.json$.item\n操作说明',
         )
         self.local.write_text(json.dumps([self.item]), encoding='utf-8')
         self.delete = dict(
@@ -135,7 +135,8 @@ class EntriesTest(unittest.TestCase):
                         original='A new item',
                         stage=0,
                         translation='',
-                        context=CONTEXT_HEADER + '\n操作说明',
+                        context=CONTEXT_HEADER
+                        + '\n排序键：json test.json$.item\n操作说明',
                     ),
                 )
             ],
@@ -204,6 +205,8 @@ class EntriesTest(unittest.TestCase):
             dict(stage=1),
             dict(translation='draft'),
             dict(context='旧版'),
+            dict(context=CONTEXT_HEADER),
+            dict(context=CONTEXT_HEADER + '\n排序键：待定'),
             dict(context=CONTEXT_HEADER + '\n历史退役：旧版'),
         ]:
             self.local.write_text(json.dumps([self.item | change]), encoding='utf-8')

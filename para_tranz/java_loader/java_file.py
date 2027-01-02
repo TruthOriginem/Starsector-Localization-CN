@@ -6,10 +6,11 @@ from typing import Dict, List, Optional, Union
 
 from para_tranz.config import (
     CONTEXT_HEADER,
-    EXPORTED_STRING_CONTEXT_PREFIX,
     IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS,
     MAX_STRING_KEY_LENGTH,
     UPDATE_STRING_ALLOW_EMPTY_TRANSLATION,
+    sort_path,
+    text_context,
 )
 from para_tranz.utils.mapping import JavaMapItem
 from para_tranz.utils.util import (
@@ -55,10 +56,10 @@ class JavaSourceFile(DataFile):
 
     logger = make_logger('JavaSourceFile')
     re_context = re.compile(
-        r'文件：(?P<path>.*?\.java)\n'
-        r'源码序号：(?P<source_index>\d+)\n'
-        r'(?:同值序号：(?P<occurrence>\d+)\n)?'
-        r'原始数据："(?P<original>.*?)"\n'
+        r'文件：(?P<path>.*?\.java)\r?\n'
+        r'源码序号：(?P<source_index>\d+)\r?\n'
+        r'(?:同值序号：(?P<occurrence>\d+)\r?\n)?'
+        r'原始数据："(?P<original>.*?)"\r?\n'
         r'译文数据：',
         re.DOTALL,
     )
@@ -402,9 +403,7 @@ class JavaSourceFile(DataFile):
                     stage = 0
 
             context = (
-                f'{EXPORTED_STRING_CONTEXT_PREFIX}'
-                f'文件：{self._path_key()}\n'
-                f'源码序号：{original_literal.source_index}\n'
+                f'文件：{self._path_key()}\n源码序号：{original_literal.source_index}\n'
             )
             if occurrence.include_occurrence_index:
                 context += f'同值序号：{occurrence.occurrence_index}\n'
@@ -419,7 +418,11 @@ class JavaSourceFile(DataFile):
                     original=original_literal.value,
                     translation=translation,
                     stage=stage,
-                    context=context,
+                    context=text_context(
+                        context,
+                        f'java {sort_path(self.path, stem=True)}.'
+                        f'{original_literal.source_index:04d}',
+                    ),
                 )
             )
         return strings
