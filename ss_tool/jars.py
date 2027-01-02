@@ -215,7 +215,7 @@ def validate_jars(repo: Path, snapshot: Path, work: Path) -> None:
                 )
             )
         rules = cross_format.prepare_jar_inputs(snapshot, writes)
-        import_snapshots(sources, rules=rules)
+        import_snapshots(sources, rules=rules, mappings=paths.mappings)
         project = _prepare_java(repo, work)
         _run_java(
             repo,

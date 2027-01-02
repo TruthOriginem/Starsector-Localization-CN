@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from para_tranz.config import require_sort_key
 from para_tranz.jar_loader.v3_catalog import merge_manifest
 from para_tranz.jar_loader.v3_snapshot import export_snapshot, import_snapshot
 from ss_tool.jars import (
@@ -85,9 +86,11 @@ class JarAdapterTest(unittest.TestCase):
                 'com.fs.starfarer.coreui.refit.L.createRow',
             ),
         ]:
+            order = require_sort_key(contexts[key])
+            self.assertTrue(order.startswith('api ' if '.api.jar' in key else 'obf '))
             self.assertEqual(
                 contexts[key],
-                f'版本：0.98.5a-RC10/v3\n中间名：{symbol}\n原始名：{original}',
+                f'版本：0.98.5a-RC10/v3\n排序键：{order}\n中间名：{symbol}\n原始名：{original}',
             )
 
     def test_current_control_ids_are_retired_but_display_neighbors_stay_bound(self):

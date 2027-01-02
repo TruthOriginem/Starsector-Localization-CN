@@ -1,9 +1,12 @@
 """Jar v3 展示信息。仅用完整绑定反查，绝不从展示文本反推写入位置。"""
 
+import hashlib
 import re
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
+
+from para_tranz.config import JAR_SORT_KEY, merge_notes, sort_line, split_header
 
 GAME_VERSION = re.compile(r'[0-9]+(?:\.[0-9]+)+[a-z]?(?:-RC[0-9]+)?')
 _NAMESPACE = {
@@ -13,7 +16,7 @@ _NAMESPACE = {
 _METHOD = r'(?:[\w$]+|<(?:cl)?init>|&lt;(?:cl)?init&gt;)'
 _SYMBOL = rf'(?P<ns>starfarer_api|starfarer_obf)\.[\w$.]+#{_METHOD}'
 _HEADER = re.compile(
-    rf'版本：{GAME_VERSION.pattern}/v3\r?\n中间名：{_SYMBOL}\r?\n'
+    rf'版本：{GAME_VERSION.pattern}/v3\r?\n(?:排序键：{JAR_SORT_KEY}\r?\n)?中间名：{_SYMBOL}\r?\n'
     rf'原始名：[\w$.]+\.{_METHOD}(?=\r?\n|\Z)'
 )
 _TYPE = r'\[*(?:[BCDFIJSZ]|L[\w$/]+;)'
@@ -29,7 +32,8 @@ _V2 = re.compile(
 
 def _suffix(row: Mapping[str, Any], namespace: str) -> str:
     text = row.get('context', '')
-    match = _HEADER.match(text) or _OLD_HEADER.match(text)
+    split_header(text)
+    match = _OLD_HEADER.match(text)
     if match and match['ns'] == namespace:
         return text[match.end() :]
     # v2 数据含未转义的引号和换行；必须逐字核对后再移除。
@@ -46,25 +50,30 @@ def _suffix(row: Mapping[str, Any], namespace: str) -> str:
 
 def merge_context(key: str, current: str, previous: Mapping[str, Any]) -> str:
     """只刷新可识别的 Jar 头；保留平台附注和本轮新增说明。"""
+    split_header(current)
     header = _HEADER.match(current)
     if not header or _NAMESPACE.get(key.partition('#')[0]) != header['ns']:
         return current
-    old = _suffix(previous, header['ns'])
+    text = previous.get('context', '')
+    prior = _HEADER.match(text)
     notes = current[header.end() :]
-    if not old:
-        return current
-    if not notes:
-        return header[0] + old
-    # 只合并完整行的重叠部分，保留附注内部的重复行、空白和原始换行符。
-    prior = old.replace('\r\n', '\n') + '\n'
-    incoming = notes.replace('\r\n', '\n')
-    if incoming + '\n' in prior:
-        return header[0] + old
-    for boundary in reversed(list(re.finditer(r'\r?\n', notes))):
-        prefix = notes[: boundary.start()].replace('\r\n', '\n')
-        if prior.endswith(prefix + '\n'):
-            return header[0] + old + notes[boundary.start() :]
-    return header[0] + old + notes
+    if prior and prior['ns'] == header['ns']:
+        return merge_notes(
+            header[0], text[prior.end() :], notes, previous_header=prior[0]
+        )
+    return merge_notes(header[0], _suffix(previous, header['ns']), notes)
+
+
+def _digest(value: str) -> str:
+    return hashlib.sha256(value.encode('utf-8')).hexdigest()[:6]
+
+
+def _inner(name: str) -> str:
+    if not re.fullmatch('[0-9]+', name):
+        return 'n' + _digest(name)
+    if int(name) > 9999:
+        raise ValueError(f'匿名内部类序号溢出：{name}')
+    return f'{int(name):04d}'
 
 
 class DisplayNames:
@@ -73,6 +82,7 @@ class DisplayNames:
     def __init__(self, mappings: Path, version: str, jar: str) -> None:
         if not GAME_VERSION.fullmatch(version) or jar not in _NAMESPACE:
             raise ValueError(f'未知 Jar 或版本：{jar} {version}')
+        self._groups: dict[tuple[str, str], str] = {}
         self.version = version
         self.namespace = _NAMESPACE[jar]
         self.path = mappings / version / 'windows/display' / f'{jar}.tiny'
@@ -103,7 +113,35 @@ class DisplayNames:
                     case _:
                         raise ValueError(f'{self.path}:{number}: 不支持的 Tiny 行')
 
-    def header(self, key: str, owner: str, method: str, descriptor: str) -> str:
+    def _claim(self, level: str, prefix: str, original: str) -> None:
+        prior = self._groups.setdefault((level, prefix), original)
+        if prior != original:
+            raise ValueError(f'{level}排序键碰撞 {prefix}：{prior!r} / {original!r}')
+
+    def _sort_key(
+        self, key: str, owner: str, method: str, desc: str, ordinal: int
+    ) -> str:
+        package, _, cls = owner.rpartition('.')
+        top, *nested = cls.split('$')
+        if len(nested) > 2 or not 0 <= ordinal <= 9999:
+            raise ValueError(f'{key}: 内部类层数或 ordinal 溢出：{owner} {ordinal}')
+        pkg = f'{self.namespace.removeprefix("starfarer_")} {_digest(package)}'
+        base = f'{pkg}.{_digest(top)}'
+        inner = [_inner(name) for name in nested] + ['0000'] * (2 - len(nested))
+        actual = f'{base}.{inner[0]}.{inner[1]}'
+        signature = method + '\0' + desc
+        group = f'{actual}.{_digest(signature)}'
+        value = f'{group}:{ordinal:04d}'
+        self._claim('包', pkg, package)
+        self._claim('顶级类', base, top)
+        self._claim('实际类', actual, owner)
+        self._claim('方法', group, signature)
+        self._claim('词条', value, key)
+        return value
+
+    def header(
+        self, key: str, owner: str, method: str, descriptor: str, ordinal: int
+    ) -> str:
         if not owner.startswith(f'shadow/{self.namespace}/'):
             raise ValueError(f'{key}: 中间名与 Jar 不匹配：{owner}')
         desc = re.sub(
@@ -116,8 +154,9 @@ class DisplayNames:
             )
         symbol = owner.removeprefix('shadow/').replace('/', '.')
         original = self.classes[owner].replace('/', '.')
+        order = self._sort_key(key, original, raw, desc, ordinal)
         text = (
-            f'版本：{self.version}/v3\n中间名：{symbol}#{method}\n'
+            f'版本：{self.version}/v3\n{sort_line(order)}\n中间名：{symbol}#{method}\n'
             f'原始名：{original}.{raw}'
         )
         if not _HEADER.fullmatch(text):

@@ -14,16 +14,17 @@
 | 合并快照中的任务难度 | `data/missions/ambush/descriptor.json$.difficulty` |
 | 含空格的设计色键名 | `data/config/settings.json$.designTypeColors["Low Tech"]#key` |
 
-新提取的 `context` 以 [config.py](../config.py) 的 `CONTEXT_HEADER` 开头。`EXPORTED_STRING_CONTEXT_PREFIX` 已包含版本行后的换行。源文件行使用本机路径分隔符，数据路径行不含 `#key`。以下是 Windows 上的示例，最后一行仅用于键名词条：
+新提取的 `context` 以 [config.py](../config.py) 的 `CONTEXT_HEADER` 开头。第二行的排序键使用相对 `data/` 的小写源文件路径，分隔符为 `/`，下划线转为连字符；具体路径只对数组下标补足四位，保留字段名和 `#key`。源文件行使用本机路径分隔符，数据路径行不含 `#key`。以下是 Windows 上的示例，最后一行仅用于键名词条：
 
 ```text
 版本：0.98.5a-RC10/v3
+排序键：json config/settings.json$.designTypeColors["Low Tech"]#key
 源文件：data\config\settings.json
 数据路径：$.designTypeColors["Low Tech"]
 （词条内容为json key值）
 ```
 
-同步和反向导出时，`text_context()` 将可识别的首行版本标识更新为 `CONTEXT_HEADER`，保留换行、来源和人工附注。首行不匹配时在原上下文前插入版本行；上下文为空时只写 `CONTEXT_HEADER`。
+同步和反向导出时，`text_context()` 刷新版本行和排序键，保留换行、来源和人工附注。紧跟版本行的排序键格式异常时停止。
 
 ## `text_paths` 规则
 

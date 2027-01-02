@@ -4,15 +4,17 @@
 格式和非标准语法的前提下提取和写回翻译字符串。
 """
 
+import re
 from collections.abc import Sequence
 from pathlib import Path, PurePosixPath
 from typing import Iterator, List, Optional, Set, Tuple, Union, cast
 
 from para_tranz.config import (
     CONTEXT_HEADER,
-    EXPORTED_STRING_CONTEXT_PREFIX,
     IGNORE_CONTEXT_PREFIX_MISMATCH_STRINGS,
     MAX_STRING_KEY_LENGTH,
+    sort_path,
+    text_context,
 )
 from para_tranz.json_loader.alexson.config import Config as AlexsonConfig
 from para_tranz.json_loader.alexson.parser import AlexsonParser
@@ -127,40 +129,31 @@ def _parse_exact_path(json_path: str) -> List[Union[str, int]]:
         '$.designTypeColors["Low Tech"]'-> ['designTypeColors', 'Low Tech']
         '$[0]'                          -> [0]
     """
-    path = json_path[1:]  # 去掉 '$'
-    segments: List[Union[str, int]] = []
+    return [part for part, _ in _exact_segments(json_path)]
 
-    while path:
-        if path.startswith('['):
-            end = path.index(']')
-            inner = path[1:end]
-            if inner.startswith('"') and inner.endswith('"'):
-                segments.append(inner[1:-1])
-            else:
-                segments.append(int(inner))
-            path = path[end + 1 :]
-            if path.startswith('.'):
-                path = path[1:]
-        elif path.startswith('.'):
-            path = path[1:]
-            end = len(path)
-            for i, c in enumerate(path):
-                if c in '.[]':
-                    end = i
-                    break
-            segments.append(path[:end])
-            path = path[end:]
-        else:
-            # 字段名在开头（理论上不应出现，但做兼容处理）
-            end = len(path)
-            for i, c in enumerate(path):
-                if c in '.[]':
-                    end = i
-                    break
-            segments.append(path[:end])
-            path = path[end:]
 
-    return segments
+_EXACT_SEGMENT = re.compile(r'\.([^.\[\]]+)|\["(.*?)"\](?=\.|\[|$)|\[([0-9]+)\]')
+
+
+def _exact_segments(json_path: str) -> Iterator[tuple[str | int, str]]:
+    """返回字段名或数组下标及其原始写法，括号字段内的数字不参与补位。"""
+    if not json_path.startswith('$'):
+        raise ValueError(f'非法 JSON 路径：{json_path}')
+    offset = 1
+    while offset < len(json_path):
+        match = _EXACT_SEGMENT.match(json_path, offset)
+        if not match:
+            raise ValueError(f'非法 JSON 路径：{json_path}')
+        field, quoted, index = match.groups()
+        yield int(index) if index is not None else (field or quoted), match[0]
+        offset = match.end()
+
+
+def _sort_path(json_path: str) -> str:
+    return '$' + ''.join(
+        f'[{part:04d}]' if isinstance(part, int) else raw
+        for part, raw in _exact_segments(json_path)
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -327,13 +320,13 @@ class JsonFile(DataFile):
         return key
 
     def _generate_context(self, json_path: str, is_key_rename: bool = False) -> str:
-        context = (
-            f'{EXPORTED_STRING_CONTEXT_PREFIX}源文件：{self.path}\n'
-            f'数据路径：{json_path}'
-        )
+        context = f'源文件：{self.path}\n数据路径：{json_path}'
         if is_key_rename:
             context += '\n（词条内容为json key值）'
-        return context
+        suffix = '#key' if is_key_rename else ''
+        return text_context(
+            context, f'json {sort_path(self.path)}{_sort_path(json_path)}{suffix}'
+        )
 
     def _iter_strings(
         self, root: Root

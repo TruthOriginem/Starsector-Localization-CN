@@ -13,7 +13,7 @@ from para_tranz.values import has_translation
 from ss_tool import cross_format, quality, review_groups, text_rules
 from ss_tool.exclusions import load_exclusions
 from ss_tool.paths import RepoPaths
-from ss_tool.snapshots import read_entries
+from ss_tool.snapshots import read_snapshot
 
 
 def _mapping(repo):
@@ -70,7 +70,7 @@ def _files(repo, game, target, *, include_intel_tags=True):
                 obj = CsvFile(
                     **kwargs,
                     id_column_name=item['id_column_name'],
-                    text_column_names=set(item['text_column_names']),
+                    text_column_names=item['text_column_names'],
                 )
             elif item['type'] == 'json':
                 for expression in item['text_paths']:
@@ -127,7 +127,14 @@ def _extracted(files, exclusions, *, output=None):
     return result
 
 
-def render_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
+def render_texts(
+    repo: Path,
+    game: Path,
+    snapshot: Path,
+    dest: Path,
+    *,
+    refresh_project: int | None = None,
+) -> None:
     repo, game, snapshot, dest = map(Path, (repo, game, snapshot, dest))
     if dest.resolve().is_relative_to(game.resolve()):
         raise ValueError('输出目录不能位于原版游戏目录中')
@@ -135,7 +142,7 @@ def render_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
     exclusions = load_exclusions(RepoPaths(repo).exclusions)
     for name, files in _group(repo, game, game / 'starsector-core').items():
         expected = _extracted(files, exclusions, output=name)
-        entries = read_entries(snapshot / name)
+        entries, rows = read_snapshot(snapshot / name)
         if expected.keys() != entries.keys():
             missing = sorted(expected.keys() - entries.keys())[:5]
             extra = sorted(entries.keys() - expected.keys())[:5]
@@ -146,6 +153,10 @@ def render_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
             entry = entries[key]
             if entry.original != current.original:
                 raise ValueError(f'词条原文不匹配：{key}')
+            if refresh_project is not None:
+                rows[key]['context'] = review_groups.render_text(
+                    name, key, entry.context, refresh_project, source=current.context
+                )
             # 生效变量由 CsvFile 在派生脚本生成后检查，避免重复提示。
             quality.check_entry(entry, check_active_tokens=False)
             by_file[obj].append(
@@ -181,6 +192,13 @@ def render_texts(repo: Path, game: Path, snapshot: Path, dest: Path) -> None:
                 obj.translation_path.write_bytes(obj._source)
             obj.save_file()
             text_rules.verify_rendered(obj, entries, by_file[obj], fallback=fallback)
+        if refresh_project is not None:
+            # 仅同步时写回暂存副本，不经 String 重新编码平台原始字段。
+            (snapshot / name).write_text(
+                json.dumps(list(rows.values()), ensure_ascii=False, indent=4),
+                encoding='utf-8',
+                newline='\n',
+            )
 
 
 def export_texts(
@@ -202,7 +220,7 @@ def export_texts(
     exclusions = load_exclusions(RepoPaths(repo).exclusions)
     for name, files in _group(repo, game, localization).items():
         extracted = _extracted(files, exclusions, output=name)
-        old = read_entries(snapshot / name)
+        old, raw = read_snapshot(snapshot / name)
         if extracted.keys() != old.keys():
             missing = sorted(extracted.keys() - old.keys())[:5]
             extra = sorted(old.keys() - extracted.keys())[:5]
@@ -232,7 +250,11 @@ def export_texts(
             entry.stage = previous.stage
             quality.check_entry(entry)
             entry.context = review_groups.render_text(
-                name, key, previous.context, project
+                name, key, previous.context, project, source=entry.context
             )
+            # 游戏视图解码了平台的字面量 \n；未改动的字段按原样导出。
+            entry.original = raw[key]['original']
+            if entry.translation == previous.translation:
+                entry.translation = raw[key]['translation']
             strings.append(entry)
         DataFile.write_json_strings(dest / name, strings)

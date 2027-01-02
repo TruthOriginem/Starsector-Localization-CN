@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from para_tranz import arc_unrest
+from para_tranz.config import split_header
 from para_tranz.utils.util import String
 from para_tranz.values import has_translation
 from para_tranz.version import GAME_VERSION as TARGET_VERSION
@@ -486,6 +487,7 @@ def _snapshot_rows(path: Path, sites: dict[str, _Site]) -> list[dict[str, Any]]:
             raise ValueError(f'{path}: invalid stage for {key}')
         if 'context' in row and not isinstance(row['context'], str):
             raise ValueError(f'{path}: context must be a string for {key}')
+        split_header(row.get('context', ''))
     missing = sites.keys() - seen
     if missing:
         example = ', '.join(sorted(missing)[:3])
@@ -593,6 +595,17 @@ def _write_output(output: Path, text: str, *inputs: Path) -> None:
             temporary.unlink(missing_ok=True)
 
 
+def _headers(
+    sites: dict[str, _Site], mappings: Path, version: str
+) -> tuple[dict[str, str], Path]:
+    names = DisplayNames(mappings, version, next(iter(sites)).partition('#')[0])
+    headers = {
+        key: names.header(key, site.owner, site.method, site.descriptor, site.ordinal)
+        for key, site in sites.items()
+    }
+    return headers, names.path
+
+
 def export_snapshot(
     manifest: Path,
     output: Path,
@@ -609,13 +622,8 @@ def export_snapshot(
     inputs = [manifest]
     headers = {}
     if sites:
-        jar = next(iter(sites)).partition('#')[0]
-        names = DisplayNames(mappings, reference_version, jar)
-        inputs.append(names.path)
-        headers = {
-            key: names.header(key, site.owner, site.method, site.descriptor)
-            for key, site in sites.items()
-        }
+        headers, tiny = _headers(sites, mappings, reference_version)
+        inputs.append(tiny)
     if output.exists():
         rows = _snapshot_rows(output, sites)
         changed = False
@@ -674,7 +682,10 @@ def shares_story(group: str) -> bool:
 
 
 def import_snapshots(
-    sources: list[SnapshotFiles], *, rules: dict[str, String] | None = None
+    sources: list[SnapshotFiles],
+    *,
+    rules: dict[str, String] | None = None,
+    mappings: Path | None = None,
 ) -> int:
     """先核对所有身份，再按联审组选择生效值。草稿不改变快照或相邻键的状态。"""
     plans = []
@@ -696,6 +707,9 @@ def import_snapshots(
         )
         outputs.add(source.output.resolve())
         sites = _read_manifest(source.manifest)
+        if sites and mappings is not None:
+            _, tiny = _headers(sites, mappings, TARGET_VERSION)
+            inputs.add(tiny.resolve())
         if source.literal_percent_sites is not None:
             _read_display_percent_sites(source.literal_percent_sites, sites)
         rows = _snapshot_rows(source.snapshot, sites)

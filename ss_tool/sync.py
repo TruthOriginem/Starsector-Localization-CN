@@ -160,7 +160,6 @@ def _validate_and_filter_file(
     expected: dict[str, str] | None,
     current_version: str,
     exclusions: dict[str, frozenset[str]],
-    project: int = review_groups.DEFAULT_PROJECT,
 ) -> list[dict[str, Any]]:
     excluded = exclusions.get(rel, frozenset())
     rows = _read_json_list(path)
@@ -188,9 +187,8 @@ def _validate_and_filter_file(
                 raise ValueError(f'{rel}: 词条原文与当前清单不匹配：{key!r}')
             active = dict(row)
             if rel.startswith('data/'):
-                active['context'] = review_groups.render_text(
-                    rel, key, context, project
-                )
+                # 完整上下文待原版定位核对后在暂存副本中一次渲染。
+                active['context'] = context
             else:
                 # Jar 词条不经过非 Jar 渲染器，也须在联审回退前检查译文。
                 quality.check_entry(
@@ -218,7 +216,6 @@ def _prepare_snapshot(
     manifest: dict[str, dict[str, str]],
     dest_snapshot: Path,
     exclusions: dict[str, frozenset[str]],
-    project: int = review_groups.DEFAULT_PROJECT,
 ) -> int:
     input_files = collect_files(input_dir, '输入词条目录')
     missing_files = manifest.keys() - input_files.keys()
@@ -241,7 +238,6 @@ def _prepare_snapshot(
             expected,
             GAME_VERSION,
             exclusions,
-            project,
         )
         count += len(active_rows)
         out_path = dest_snapshot / rel
@@ -441,9 +437,7 @@ def sync(
             input_dir = source_dir
 
         staged_snapshot = work_root / 'snapshot'
-        count = _prepare_snapshot(
-            input_dir, manifest, staged_snapshot, exclusions, link_project
-        )
+        count = _prepare_snapshot(input_dir, manifest, staged_snapshot, exclusions)
         print(
             f'已核对 {len(manifest)} 个有效文件、{count:,} 条词条，'
             '正在校验 Jar 并生成汉化文本…',
@@ -461,7 +455,13 @@ def sync(
         jars.refresh_contexts(
             repo_root, staged_snapshot, jars_work, project=link_project
         )
-        texts.render_texts(repo_root, game_root, staged_snapshot, texts_dest)
+        texts.render_texts(
+            repo_root,
+            game_root,
+            staged_snapshot,
+            texts_dest,
+            refresh_project=link_project,
+        )
 
         staged_localization = work_root / 'localization'
         _assemble_localization(target_localization, texts_dest, staged_localization)

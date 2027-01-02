@@ -20,7 +20,7 @@ class CsvPreserveTest(unittest.TestCase):
         translation.parent.mkdir(parents=True, exist_ok=True)
         original.write_bytes(data)
         translation.write_bytes(data)
-        return CsvFile(Path(name), ids, {'text'}, original, translation), translation
+        return CsvFile(Path(name), ids, ['text'], original, translation), translation
 
     def update(self, csv, row_id, value, stage=1):
         key = csv.generate_string_key(row_id, 'text')
@@ -31,7 +31,9 @@ class CsvPreserveTest(unittest.TestCase):
                     'English',
                     value,
                     stage,
-                    csv.generate_row_context(csv.original_id_data[row_id]),
+                    csv.generate_row_context(
+                        csv.original_data.index(csv.original_id_data[row_id]) + 1, 1
+                    ),
                 )
             ]
         )
@@ -64,7 +66,7 @@ class CsvPreserveTest(unittest.TestCase):
         csv.save_file()
         self.assertEqual(path.read_bytes(), expected)
         reloaded = CsvFile(
-            Path('sample.csv'), ['id', 'variant'], {'text'}, csv.original_path, path
+            Path('sample.csv'), ['id', 'variant'], ['text'], csv.original_path, path
         )
         self.assertEqual(
             reloaded.translation_id_data[('A', 'two')]['text'],
@@ -202,7 +204,7 @@ class CsvPreserveTest(unittest.TestCase):
     def test_bad_option_id_still_rejected(self):
         data = b'id,text,options\n1,Hello,leave:Leave\n'
         csv, path = self.csv_file(data, name='rules.csv')
-        csv.text_column_names.add('options')
+        csv.text_column_names.append('options')
         csv.translation_id_data[('1',)]['options'] = 'other:离开'
         with self.assertRaisesRegex(ValueError, '选项ID'):
             csv.save_file()

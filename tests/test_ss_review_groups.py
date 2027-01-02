@@ -137,6 +137,7 @@ class ReviewGroupsTest(unittest.TestCase):
             base = RepoPaths(repo).snapshot
             file = 'data/campaign/rules.json'
             key = 'rules.csv#ARCduringStandoffUnrest$script'
+            header = CONTEXT_HEADER + '\n排序键：csv campaign/rules.00001.03'
             source = base / file
             source.parent.mkdir(parents=True)
             row = dict(
@@ -144,7 +145,10 @@ class ReviewGroupsTest(unittest.TestCase):
                 original='text',
                 translation='',
                 stage=0,
-                context=render(CONTEXT_HEADER, 'obf:tutorial-deploy'),
+                context=render(
+                    header,
+                    'obf:tutorial-deploy',
+                ),
             )
             source.write_text(json.dumps([row]), encoding='utf-8')
             dest = repo / 'copy'
@@ -153,10 +157,13 @@ class ReviewGroupsTest(unittest.TestCase):
                 {file: {key: 'text'}},
                 dest,
                 load_exclusions(RepoPaths(ROOT).exclusions),
-                21794,
             )
             target = entries._local_target(repo, 'add', file, key, None, 21794)
-            self.assertEqual([target], json.loads((dest / file).read_bytes()))
+            (staged,) = json.loads((dest / file).read_bytes())
+            staged['context'] = review_groups.render_text(
+                file, key, staged['context'], 21794, source=header
+            )
+            self.assertEqual(target, staged)
             assert target is not None
             self.assertIn('>00271</a>', target['context'])
             self.assertIn('/projects/21794/', target['context'])
